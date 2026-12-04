@@ -1,0 +1,345 @@
+<svg viewBox="-326.202 -58.1 801.36 445.2" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M-138.564 80L0 160"
+    style="fill: none; stroke: #1a1a1a; stroke-width: 1.2; stroke-linecap: round;"
+  ></path>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:8.5px;fill:#8A8F96;"
+    x="-63.2820323027551"
+    y="113.99999999999999"
+  >
+    ask
+  </text>
+  <path
+    d="M0 160L138.564 240"
+    style="fill: none; stroke: #2f7fc1; stroke-width: 2.6; stroke-linecap: round;"
+  ></path>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:8.5px;fill:#8A8F96;fill:#2F7FC1;"
+    x="75.2820323027551"
+    y="193.99999999999997"
+  >
+    again
+  </text>
+  <path
+    d="M138.564 240L277.128 320"
+    style="fill: none; stroke: #1a1a1a; stroke-width: 1.2; stroke-linecap: round;"
+  ></path>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:8.5px;fill:#8A8F96;"
+    x="213.84609690826528"
+    y="273.99999999999994"
+  >
+    reads
+  </text>
+  <path
+    d="M0 160L138.564 80"
+    style="fill: none; stroke: #1a1a1a; stroke-width: 1.2; stroke-linecap: round;"
+  ></path>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:8.5px;fill:#8A8F96;"
+    x="75.2820323027551"
+    y="113.99999999999999"
+  >
+    runs
+  </text>
+  <g>
+    <g>
+      <path
+        d="M99.531 56L99.74 55.085L100.352 54.232L101.325 53.5L130.77 36.5L132.038 35.938L133.515 35.585L135.1 35.464L136.685 35.585L138.162 35.938L139.43 36.5L175.803 57.5L176.776 58.232L177.388 59.085L177.597 60L177.597 82L177.388 82.915L176.776 83.768L175.803 84.5L146.358 101.5L145.09 102.062L143.613 102.415L142.028 102.536L140.443 102.415L138.966 102.062L137.698 101.5L101.325 80.5L100.352 79.768L99.74 78.915L99.531 78Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 146.358 79.5)">
+        <rect
+          height="22"
+          style="fill: #dce0e5; stroke: none;"
+          width="34"
+        ></rect>
+      </g>
+      <path
+        d="M99.531 56L99.74 55.085L100.352 54.232L101.325 53.5L130.77 36.5L132.038 35.938L133.515 35.585L135.1 35.464L136.685 35.585L138.162 35.938L139.43 36.5L175.803 57.5L176.776 58.232L177.388 59.085L177.597 60L177.597 82L177.388 82.915L176.776 83.768L175.803 84.5L146.358 101.5L145.09 102.062L143.613 102.415L142.028 102.536L140.443 102.415L138.966 102.062L137.698 101.5L101.325 80.5L100.352 79.768L99.74 78.915L99.531 78Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1.4; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 135.1 34)">
+        <rect
+          height="44"
+          rx="5"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="52"
+        ></rect>
+      </g>
+      <g transform="matrix(0.866 0.5 0 1 96.995 56)">
+        <g>
+          <line
+            style="fill: none; stroke: #c9cdd2; stroke-width: 1; stroke-linecap: round;"
+            x1="8"
+            x2="44"
+            y1="11"
+            y2="11"
+          ></line>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;"
+    text-anchor="middle"
+    x="138.5640646055102"
+    y="45.999999999999986"
+  >
+    Calendar
+  </text>
+  <g>
+    <g>
+      <path
+        d="M-159.892 36L-159.224 33.072L-157.267 30.343L-154.153 28L-152.42 27L-148.362 25.202L-143.636 24.072L-138.564 23.686L-133.492 24.072L-128.766 25.202L-124.708 27L-122.976 28L-119.861 30.343L-117.904 33.072L-117.236 36L-117.236 80L-117.904 82.928L-119.861 85.657L-122.976 88L-124.708 89L-128.766 90.798L-133.492 91.928L-138.564 92.314L-143.636 91.928L-148.362 90.798L-152.42 89L-154.153 88L-157.267 85.657L-159.224 82.928L-159.892 80Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 -124.708 45)">
+        <rect height="44" style="fill: #dce0e5; stroke: none;" width="2"></rect>
+      </g>
+      <path
+        d="M-159.892 36L-159.224 33.072L-157.267 30.343L-154.153 28L-152.42 27L-148.362 25.202L-143.636 24.072L-138.564 23.686L-133.492 24.072L-128.766 25.202L-124.708 27L-122.976 28L-119.861 30.343L-117.904 33.072L-117.236 36L-117.236 80L-117.904 82.928L-119.861 85.657L-122.976 88L-124.708 89L-128.766 90.798L-133.492 91.928L-138.564 92.314L-143.636 91.928L-148.362 90.798L-152.42 89L-154.153 88L-157.267 85.657L-159.224 82.928L-159.892 80Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1.4; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 -138.564 19)">
+        <rect
+          height="34"
+          rx="16"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="34"
+        ></rect>
+      </g>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 -138.564 19)">
+        <circle
+          cx="17"
+          cy="17"
+          r="8"
+          style="fill: none; stroke: #1a1a1a; stroke-width: 1.2;"
+        ></circle>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;"
+    text-anchor="middle"
+    x="-138.5640646055102"
+    y="23.999999999999986"
+  >
+    You
+  </text>
+  <g>
+    <g>
+      <path
+        d="M-55.846 128L-55.595 126.902L-54.861 125.879L-53.694 125L-12.124 101L-10.602 100.326L-8.83 99.902L-6.928 99.757L-5.026 99.902L-3.254 100.326L-1.732 101L53.694 133L54.861 133.879L55.595 134.902L55.846 136L55.846 164L55.595 165.098L54.861 166.121L53.694 167L12.124 191L10.602 191.674L8.83 192.098L6.928 192.243L5.026 192.098L3.254 191.674L1.732 191L-53.694 159L-54.861 158.121L-55.595 157.098L-55.846 156Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 12.124 163)">
+        <rect
+          height="28"
+          style="fill: #dce0e5; stroke: none;"
+          width="48"
+        ></rect>
+      </g>
+      <path
+        d="M-55.846 128L-55.595 126.902L-54.861 125.879L-53.694 125L-12.124 101L-10.602 100.326L-8.83 99.902L-6.928 99.757L-5.026 99.902L-3.254 100.326L-1.732 101L53.694 133L54.861 133.879L55.595 134.902L55.846 136L55.846 164L55.595 165.098L54.861 166.121L53.694 167L12.124 191L10.602 191.674L8.83 192.098L6.928 192.243L5.026 192.098L3.254 191.674L1.732 191L-53.694 159L-54.861 158.121L-55.595 157.098L-55.846 156Z"
+        style="fill: none; stroke: #2f7fc1; stroke-width: 2.6; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 -6.928 98)">
+        <rect
+          height="60"
+          rx="6"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="76"
+        ></rect>
+      </g>
+      <g transform="matrix(0.866 0.5 0 1 -58.89 128)">
+        <g>
+          <rect
+            height="18"
+            rx="3"
+            style="fill: #dcebf7; stroke: #1a1a1a; stroke-width: 0.8;"
+            width="64"
+            x="6"
+            y="5"
+          ></rect>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;fill:#2F7FC1;"
+    text-anchor="middle"
+    x="0"
+    y="119.99999999999997"
+  >
+    Harness
+  </text>
+  <g>
+    <g>
+      <path
+        d="M56.948 190L57.073 189.451L57.44 188.939L58.024 188.5L66.684 183.5L67.445 183.163L68.331 182.951L69.282 182.879L70.233 182.951L71.119 183.163L71.88 183.5L80.54 188.5L81.124 188.939L81.491 189.451L81.617 190L81.617 200L81.491 200.549L81.124 201.061L80.54 201.5L71.88 206.5L71.119 206.837L70.233 207.049L69.282 207.121L68.331 207.049L67.445 206.837L66.684 206.5L58.024 201.5L57.44 201.061L57.073 200.549L56.948 200Z"
+        style="fill: #2f7fc1; stroke: none;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 71.88 196.5)">
+        <rect height="10" style="fill: #1e5f96;" width="10"></rect>
+      </g>
+      <path
+        d="M56.948 190L57.073 189.451L57.44 188.939L58.024 188.5L66.684 183.5L67.445 183.163L68.331 182.951L69.282 182.879L70.233 182.951L71.119 183.163L71.88 183.5L80.54 188.5L81.124 188.939L81.491 189.451L81.617 190L81.617 200L81.491 200.549L81.124 201.061L80.54 201.5L71.88 206.5L71.119 206.837L70.233 207.049L69.282 207.121L68.331 207.049L67.445 206.837L66.684 206.5L58.024 201.5L57.44 201.061L57.073 200.549L56.948 200Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 69.282 182)">
+        <rect
+          height="16"
+          rx="3"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="16"
+        ></rect>
+      </g>
+    </g>
+    <text
+      style="font-family:'Martian Mono',ui-monospace,monospace;font-size:9px;font-weight:700;fill:#2F7FC1;"
+      text-anchor="end"
+      x="63.2820323027551"
+      y="223.99999999999997"
+    >
+      result
+    </text>
+  </g>
+  <g>
+    <g>
+      <path
+        d="M86.034 224.5L86.201 223.768L86.69 223.086L87.469 222.5L129.038 198.5L130.052 198.051L131.234 197.768L132.502 197.672L133.77 197.768L134.951 198.051L135.966 198.5L189.66 229.5L190.438 230.086L190.928 230.768L191.094 231.5L191.094 243.5L190.928 244.232L190.438 244.914L189.66 245.5L148.09 269.5L147.076 269.949L145.894 270.232L144.626 270.328L143.358 270.232L142.177 269.949L141.162 269.5L87.469 238.5L86.69 237.914L86.201 237.232L86.034 236.5Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 148.09 257.5)">
+        <rect
+          height="12"
+          style="fill: #dce0e5; stroke: none;"
+          width="48"
+        ></rect>
+      </g>
+      <path
+        d="M86.034 224.5L86.201 223.768L86.69 223.086L87.469 222.5L129.038 198.5L130.052 198.051L131.234 197.768L132.502 197.672L133.77 197.768L134.951 198.051L135.966 198.5L189.66 229.5L190.438 230.086L190.928 230.768L191.094 231.5L191.094 243.5L190.928 244.232L190.438 244.914L189.66 245.5L148.09 269.5L147.076 269.949L145.894 270.232L144.626 270.328L143.358 270.232L142.177 269.949L141.162 269.5L87.469 238.5L86.69 237.914L86.201 237.232L86.034 236.5Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1.4; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 132.502 196.5)">
+        <rect
+          height="56"
+          rx="4"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="70"
+        ></rect>
+      </g>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 132.502 196.5)">
+        <g>
+          <rect
+            height="46"
+            rx="2"
+            style="fill: #f7f8fa; stroke: #c9cdd2; stroke-width: 0.8;"
+            width="60"
+            x="5"
+            y="5"
+          ></rect>
+          <rect
+            height="46"
+            rx="2"
+            style="fill: #dcebf7; stroke: #2f7fc1; stroke-width: 0.8;"
+            width="7.199999999999999"
+            x="5"
+            y="5"
+          ></rect>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;"
+    text-anchor="middle"
+    x="138.5640646055102"
+    y="215.99999999999997"
+  >
+    Input
+  </text>
+  <g>
+    <g>
+      <path
+        d="M-177.597 216L-177.388 215.085L-176.776 214.232L-175.803 213.5L-146.358 196.5L-145.09 195.938L-143.613 195.585L-142.028 195.464L-140.443 195.585L-138.966 195.938L-137.698 196.5L-101.325 217.5L-100.352 218.232L-99.74 219.085L-99.531 220L-99.531 242L-99.74 242.915L-100.352 243.768L-101.325 244.5L-130.77 261.5L-132.038 262.062L-133.515 262.415L-135.1 262.536L-136.685 262.415L-138.162 262.062L-139.43 261.5L-175.803 240.5L-176.776 239.768L-177.388 238.915L-177.597 238Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 -130.77 239.5)">
+        <rect
+          height="22"
+          style="fill: #dce0e5; stroke: none;"
+          width="34"
+        ></rect>
+      </g>
+      <path
+        d="M-177.597 216L-177.388 215.085L-176.776 214.232L-175.803 213.5L-146.358 196.5L-145.09 195.938L-143.613 195.585L-142.028 195.464L-140.443 195.585L-138.966 195.938L-137.698 196.5L-101.325 217.5L-100.352 218.232L-99.74 219.085L-99.531 220L-99.531 242L-99.74 242.915L-100.352 243.768L-101.325 244.5L-130.77 261.5L-132.038 262.062L-133.515 262.415L-135.1 262.536L-136.685 262.415L-138.162 262.062L-139.43 261.5L-175.803 240.5L-176.776 239.768L-177.388 238.915L-177.597 238Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1.4; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 -142.028 194)">
+        <rect
+          height="44"
+          rx="5"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="52"
+        ></rect>
+      </g>
+      <g transform="matrix(0.866 0.5 0 1 -180.133 216)">
+        <g>
+          <line
+            style="fill: none; stroke: #c9cdd2; stroke-width: 1; stroke-linecap: round;"
+            x1="8"
+            x2="44"
+            y1="11"
+            y2="11"
+          ></line>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;"
+    text-anchor="middle"
+    x="-138.5640646055102"
+    y="205.99999999999997"
+  >
+    Rooms
+  </text>
+  <g>
+    <g>
+      <path
+        d="M229.225 270L229.559 268.536L230.538 267.172L232.095 266L270.2 244L272.229 243.101L274.592 242.536L277.128 242.343L279.664 242.536L282.027 243.101L284.056 244L322.161 266L323.719 267.172L324.697 268.536L325.031 270L325.031 320L324.697 321.464L323.719 322.828L322.161 324L284.056 346L282.027 346.899L279.664 347.464L277.128 347.657L274.592 347.464L272.229 346.899L270.2 346L232.095 324L230.538 322.828L229.559 321.464L229.225 320Z"
+        style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 -0.5 0 1 284.056 296)">
+        <rect
+          height="50"
+          style="fill: #dce0e5; stroke: none;"
+          width="44"
+        ></rect>
+      </g>
+      <path
+        d="M229.225 270L229.559 268.536L230.538 267.172L232.095 266L270.2 244L272.229 243.101L274.592 242.536L277.128 242.343L279.664 242.536L282.027 243.101L284.056 244L322.161 266L323.719 267.172L324.697 268.536L325.031 270L325.031 320L324.697 321.464L323.719 322.828L322.161 324L284.056 346L282.027 346.899L279.664 347.464L277.128 347.657L274.592 347.464L272.229 346.899L270.2 346L232.095 324L230.538 322.828L229.559 321.464L229.225 320Z"
+        style="fill: none; stroke: #1a1a1a; stroke-width: 1.4; stroke-linejoin: round;"
+      ></path>
+      <g transform="matrix(0.866 0.5 -0.866 0.5 277.128 240)">
+        <rect
+          height="60"
+          rx="8"
+          style="fill: #f7f8fa; stroke: #1a1a1a; stroke-width: 1; stroke-linejoin: round; fill: #ffffff;"
+          width="60"
+        ></rect>
+      </g>
+    </g>
+  </g>
+  <text
+    style="font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;font-weight:700;fill:#1A1A1A;"
+    text-anchor="middle"
+    x="277.1281292110204"
+    y="257.99999999999994"
+  >
+    Model
+  </text>
+</svg>
