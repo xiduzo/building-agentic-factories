@@ -1,0 +1,401 @@
+# Architecture
+
+How the application is built: the system, the packages, the lesson format, the
+scene engine, the simulator and the small server. Read this before you add or
+change a package, a lesson format field, a scene part or a server slice. Entry
+point: [AGENTS.md](../../AGENTS.md), which holds the guardrail table (G1-G18).
+
+**Status on 2026-12-04:** the three pure packages and the web app exist; the
+server is still the scaffold. "What exists today" in
+[AGENTS.md](../../AGENTS.md) lists what is real. Where this document
+describes something that is not built, it is a design decision, not a fact
+about the code.
+
+## The eight decisions
+
+1. **The course runs in the browser.** Learn and Practice make no API call.
+   Every lesson page is prerendered. The course works with the server off.
+2. **A lesson is data.** One typed TypeScript file per lesson, in the
+   repository, checked by a schema and by content rules in CI.
+3. **Authors write scenes; the engine derives the animation.** Each step
+   holds the full state of the diagram. Nobody writes a tween.
+4. **One stage for lessons and for practice.** A lesson is a scripted list of
+   scenes. A simulator run is a computed list of scenes. Both play on the same
+   stage.
+5. **The simulator is a pure function.** The same factory configuration and
+   seed give the same run, in the browser, with no model call and no API key.
+6. **Facts that age live in one registry.** A number, a price or a product
+   name has a source and a review date, and lessons refer to it by id.
+7. **The server is small.** It holds accounts and synced progress, nothing
+   else. It is built as vertical slices on a hexagonal core.
+8. **Progress only grows.** The browser is the first store. Merging two
+   stores is a union, so sync can never lose a completed step.
+
+## System
+
+- Two apps: `apps/web` (TanStack Start) and `apps/server` (Hono + oRPC +
+  Better Auth).
+- Three pure packages hold the product: `packages/scene`,
+  `packages/curriculum` and `packages/simulator`. They import no framework,
+  no DOM and no network.
+- The web app renders lessons at build time and plays them in the browser.
+  It calls the server only for sign-in and progress sync.
+- The server is the only writer to the database. It never serves lesson
+  content.
+- A visitor who never signs in gets the whole course. An account adds one
+  thing: the same progress on every device.
+
+```
+                 packages/scene          pure: model, diff, frames, SVG
+                   ▲          ▲
+   packages/curriculum      packages/simulator      pure, no framework
+   (lessons, facts)         (factory runs)          simulator does not draw
+                   ▲          ▲
+                    apps/web  ─────►  packages/contracts  ◄─────  apps/server
+                    learn, practice   (oRPC, zod)                 identity, progress
+                    (no API call)                                       │
+                                                                  packages/db
+```
+
+## Repository layout
+
+| Path                        | What                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| `apps/web`                  | TanStack Start. Prerenders the course, plays lessons, runs the simulator            |
+| `apps/server`               | Hono + oRPC + Better Auth, vertical slices on a hexagonal core                      |
+| `packages/scene`            | the scene model, the builders, the transition engine and the SVG renderer           |
+| `packages/curriculum`       | the lesson schema, `defineLesson`, the lessons, the fact registry, the course index |
+| `packages/simulator`        | the factory simulation: configuration and seed in, a run out                        |
+| `packages/contracts`        | oRPC contracts (zod) and the generated `openapi.json`: the API source of truth      |
+| `packages/db`               | Drizzle schema and SQL migrations                                                   |
+| `packages/ui`               | shadcn/ui component library and the design tokens                                   |
+| `packages/config`           | tsconfig, Biome and dependency-cruiser presets                                      |
+| `tooling/guardrails`        | the guardrail scripts for code and for content                                      |
+| `turbo/generators`          | `bun run gen <lesson\|slice\|use-case\|port>`                                       |
+| `openspec`                  | `specs/` (the application as built), `changes/`                                     |
+| `docs/steering`             | these steering documents                                                            |
+| `reports`, `research_notes` | the research behind the curriculum. Lessons cite sources, not these files           |
+
+## Where each capability lives
+
+| Capability     | What it covers                                                                   | Code                                                      |
+| -------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `curriculum`   | levels, modules, lessons, steps, facts and sources                               | `packages/curriculum`                                     |
+| `stage`        | drawing a scene and moving from one scene to the next                            | `packages/scene`, `apps/web/src/features/stage`           |
+| `player`       | walking through one lesson: steps, keys, links to a step, predictions and checks | `apps/web/src/features/learn`                             |
+| `practice`     | the factory simulator and its dials                                              | `packages/simulator`, `apps/web/src/features/practice`    |
+| `progress`     | what a learner has completed, in the browser and synced                          | `apps/web/src/features/progress`, server slice `progress` |
+| `search`       | the command palette over lessons, steps and terms                                | `apps/web/src/features/search`                            |
+| `identity`     | sign-in and the account                                                          | server slice `identity`, `apps/web/src/features/identity` |
+| `localization` | interface text and translated lessons                                            | `apps/web/messages`, `packages/curriculum/locales`        |
+
+One capability has one name everywhere: the spec folder, the package or
+slice, and the web feature folder.
+
+## The scene engine (`packages/scene`)
+
+The engine is the deepest module in the product. Its interface is four pure
+functions; everything hard sits behind them.
+
+```ts
+scene(...parts): Scene                               // build a full diagram state
+plan(from: Scene, to: Scene): Transition             // what enters, leaves, moves, changes
+frame(transition: Transition, t: number): Frame      // the picture at time t, 0..1
+toSvg(frame: Frame, view: View): string              // markup, the same on server and client
+```
+
+- A `Scene` is the **full state** of the diagram: nodes, links, packets on
+  links, labels and highlights. A step never says "move this there".
+- `plan` matches parts by id. A part in both scenes moves or changes. A part
+  only in `to` enters. A part only in `from` leaves. This is why ids must be
+  stable inside a lesson (G12).
+- `frame` and `toSvg` are pure, so the first frame of every step is rendered
+  at build time, a test can compare frames without a browser, and the same
+  code makes the social preview image.
+- A node carries its glyph as path data, set by the kit. The colours come
+  from the theme; the web app sets them as CSS variables in `index.css`,
+  for light and dark.
+- The package has two layers. `core` knows nodes, links and packets. `kit`
+  holds the drawing vocabulary of this course: model, context window, tool,
+  agent, human, queue, station, gate, sandbox, repository. A new lesson uses
+  the kit. A new kind of part is a change to the kit, with a spec.
+- A `View` holds the theme, the projection (isometric or flat) and the
+  extent: the grid area of all scenes of a lesson, so every frame fits one
+  box. The projection and the theme are arguments. No colour,
+  font or size is written in a lesson.
+- The package imports nothing: no React, no DOM types, no npm package (G1).
+
+`apps/web/src/features/stage` is the only code that touches the DOM for the
+diagram. It is one React component that owns an `<svg>`, runs the clock with
+`requestAnimationFrame` and writes each frame to the DOM directly. React
+mounts it and passes `from`, `to` and `playing`; React does not render per
+frame. When the learner asks for reduced motion, it shows the last frame at
+once.
+
+- Each kind of part has its own isometric object (`stage/parts.tsx`): a
+  figure for a human, a cabinet with a screen for an app, a black block for
+  the model, a tray that fills for the context window, a toolbox, a stack of
+  sheets, a gate, a drum for a repository. A reader tells the kinds apart
+  by shape alone.
+- **The order of a scene's links is the order of its flow.** When a step
+  opens, and again when the learner presses "Play the flow", a pulse runs
+  along each link in turn. A packet waits for its link's turn, then travels
+  from the link's start to its place. A lesson that wants a different flow
+  lists its links in a different order. A packet always travels in the
+  direction of its link.
+
+## Lessons as data (`packages/curriculum`)
+
+```
+packages/curriculum/
+├─ src/schema.ts                     zod: Lesson, Step, Chapter, Metric, Check
+├─ src/define-lesson.ts              the only authoring API a lesson may import
+├─ src/facts.ts                      the fact registry
+├─ src/course.ts                     levels, modules, the order of lessons
+├─ lessons/<nn-module>/<nn-lesson>.lesson.ts
+└─ locales/<locale>/<lesson-id>.json translated text, by stable key
+```
+
+The shape of a lesson:
+
+```ts
+export default defineLesson({
+  id: "the-loop", // stable: links and progress use it
+  module: "02-from-chat-to-agent",
+  title: "The loop",
+  minutes: 9,
+  difficulty: "beginner", // "level" means the rung 0-6, set by the module
+  volatility: "evergreen", // or "fast"
+  reviewedAt: "2026-12-04",
+  metrics: [
+    { id: "turns", label: "Turns" },
+    { id: "tokens", label: "Input size", unit: "tokens" },
+  ],
+  steps: [
+    {
+      id: "one-call", // stable: progress uses it
+      chapter: "setup", // setup | problem | technique | solution | trade-off | insight | recap
+      label: "One call, one answer",
+      body: ["The model answers once and stops."],
+      callout: "Nothing here can read a file.",
+      changed: [],
+      metrics: { turns: 1, tokens: 2 },
+      scene: scene(
+        human("you", { at: [0, 0] }),
+        model("model", { at: [1, 0] }),
+        link("ask", "you", "model")
+      ),
+    },
+    // …
+  ],
+});
+```
+
+The real example is
+`packages/curriculum/lessons/01-the-model-call/01-one-call-no-memory.lesson.ts`.
+
+- A lesson file imports only `define-lesson`, `facts`, and `scene` and the
+  kit from `packages/scene`. It
+  has no logic: no `Date`, no `Math.random`, no loops that hide content from
+  a reviewer (G3).
+- Every step carries the full values of every metric and the full scene.
+  The player shows the difference; the author does not write it.
+- A step may hold a `predict` prompt (asked on its step; the learner thinks,
+  then reveals the answer) and a
+  `check` (an ordering or free-recall question). Both are data in the same
+  schema, so the player needs no second format.
+- Product names, prices and commands do not go in `body`. They go in the
+  lesson's `tools` layer (one tab per tool) and in facts. The diagram and
+  the narration stay vendor-neutral, so they age slowly.
+- English is the source language and lives in the lesson file. A
+  translation is a JSON file per lesson per locale, keyed by
+  `<step-id>.<field>`. A missing key falls back to English (G16).
+- `course.ts` lists every lesson of every module as an id and a title,
+  published or not. A lesson is published when a `.lesson.ts` file with
+  that id is registered there. The file's title must equal the listed one.
+- A path is a list of lesson ids in `course.ts`. `FOUNDATION` is the list
+  every path includes; a test checks that. A path never changes the order
+  of lessons and never holds lesson content. The course map takes the path
+  from the `path` search parameter; the default path has none.
+- `course.ts` is the one place that orders levels, modules and lessons. The
+  course index, the search index, the sitemap and `llms.txt` are generated
+  from it at build time.
+
+### Facts and sources
+
+This subject changes every month. A lesson that states a number from memory
+is wrong within a quarter.
+
+```ts
+fact("metr.time-horizon", {
+  value: "about 40 hours",
+  asOf: "2026-11",
+  source: { url: "https://…", read: "2026-12-01", standing: "primary" }, // primary | secondary
+  volatility: "fast",
+});
+```
+
+- A lesson refers to a fact with `fact("metr.time-horizon")`. The text of
+  the value is filled in at build time, with a link to the source and the
+  date.
+- A claim with a number, a date, a price or a product name must be a fact
+  (G10). A fact with no first-hand or second-hand source cannot be published.
+- A `fast` fact or lesson that was not reviewed in the last 90 days fails
+  the freshness check (G11). The fix is to read the source again and update
+  the date, or to change the value.
+
+## The simulator (`packages/simulator`)
+
+Practice is a factory the learner can break. It is a discrete-event
+simulation, not a model call.
+
+```ts
+simulate(config: FactoryConfig, seed: number): Run
+// Run = { ticks: FactoryState[], metrics: Series[], events: Event[] }
+```
+
+- `FactoryConfig` is the set of dials: work arriving, number of agents,
+  model tier, cache hit rate, test strictness, review policy and capacity,
+  CI capacity, merge queue.
+- A `Run` reports what the course teaches: throughput, cost per merged
+  change, review queue length, time to merge, escaped defects.
+- The same configuration and seed give the same run (G13). The random
+  numbers come from a seeded generator inside the package. A run fits in a
+  link, so a learner can share the factory they broke.
+- The simulator knows nothing about drawing. `apps/web/src/features/practice`
+  maps a `FactoryState` to a `Scene` with the kit, and the stage plays it.
+- The rates inside the model (how often an agent fails a test, what a review
+  costs) are facts with sources where a source exists, and are marked as
+  assumptions where none does. The interface shows which is which.
+- From module 07 on, the metric values in a lesson come from a recorded
+  simulator run where the simulator covers the subject, so the lesson and
+  the practice never disagree.
+
+## Web shape
+
+```
+apps/web/src/
+├─ routes/                          one file per route
+│  ├─ index.tsx                     the course map
+│  ├─ learn/$lesson/$step.tsx       a step of a lesson; step 1 is prerendered
+│  └─ practice/…                    the simulator
+├─ features/
+│  ├─ stage/                        the SVG component (the only diagram DOM code)
+│  ├─ learn/                        the player: reducer, keys, predictions, checks
+│  ├─ practice/                     dials, state-to-scene mapping, run sharing
+│  ├─ progress/                     the browser store and the sync client
+│  ├─ search/                       the palette and its index
+│  └─ identity/                     sign-in
+├─ components/                      the shell: header, course navigation
+└─ lib/                             error messages, the oRPC client
+```
+
+- **A lesson has a real address.** `/learn/<lesson>/<step>` works without
+  JavaScript for reading: the narration and the first frame are in the HTML.
+  The reference site uses one page and a hash, which no search engine and no
+  agent can read.
+- **The player is a reducer.** `(state, event) → state`, with no effects,
+  tested as a function. The route applies it and the stage plays the result.
+- **Learn and Practice import no API client** (G5). Only `features/progress`
+  and `features/identity` call the server, and both fail quietly: a learner
+  who is offline keeps learning.
+- **The layout responds.** Wide screens show navigation, stage and narration
+  side by side. Narrow screens stack the stage above the narration. The
+  scene scales through its `viewBox`; no fixed canvas is scaled as a whole.
+- The web app holds no server rule. It may hide what a person cannot do; the
+  server refuses it.
+
+## Progress
+
+- The browser store is one versioned record in `localStorage`: per lesson,
+  the set of completed step ids, plus the last position. Step ids, not step
+  numbers, so a lesson that gains a step does not corrupt anybody's record.
+- A lesson is complete when every step id it has **today** is in the set. A
+  lesson that changes becomes incomplete again by itself.
+- Merge is a union of the sets and the later of the two last positions. It
+  has no conflict and is safe to repeat. The server merges: on sign-in and
+  after each completed step the browser sends its record and stores the
+  merged record it gets back.
+- Reset is the one operation that shrinks progress. It is an explicit action
+  with its own use case and time stamp.
+
+## Server shape
+
+```
+apps/server/src/
+├─ features/<capability>/          identity, progress
+│  ├─ domain/                      pure TS rules. No I/O, no npm packages
+│  ├─ application/
+│  │  ├─ ports.ts                  driven ports (interfaces)
+│  │  └─ <verb-noun>.ts (+ .test)  one use case per file, one per request
+│  ├─ adapters/in/rpc.ts           oRPC: parse, call one use case, map the Result
+│  ├─ adapters/out/                real + in-memory adapters, <port>.contract.ts suite
+│  └─ index.ts                     the slice's public API
+├─ shared/kernel/                  Result, Brand, Clock
+├─ platform/                       config, auth, http, persistence
+└─ main.ts                         composition root: the only place adapters are created
+```
+
+- Inside a slice, dependencies point inward: adapters, then use cases, then
+  domain. Every request is exactly one use case.
+- Use cases take their dependencies as an argument and return a `Result`.
+  They never throw for an outcome the spec describes. Who may do what is
+  decided in the use case.
+- Every port has a real adapter, an in-memory adapter and one contract suite
+  that both pass.
+- Every API error comes from one catalogue in `packages/contracts`.
+- The server calls no outside service and sends no mail. Sign-in is through
+  an identity provider (see the open decisions).
+- The merge rule of progress is written once, in
+  `features/progress/domain`. The browser does not merge: it sends its
+  record and stores the merged record the server returns.
+
+## Tests in short
+
+A steering document for tests comes with the scaffold. The principle is
+fixed now: test each behaviour once, at the lowest layer that can catch it,
+and write no browser test.
+
+| Layer                          | Owns                                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Static                         | types, lint, import boundaries, contract drift, every content rule                                                        |
+| Scene                          | `plan` and `frame` as functions; a snapshot of the first frame of every step                                              |
+| Curriculum                     | the schema and the content rules, run over every lesson                                                                   |
+| Simulator                      | invariants as property tests (no work is lost, queues never go negative), the same seed gives the same run, recorded runs |
+| Player                         | the reducer as a function                                                                                                 |
+| Use case                       | each server scenario, with in-memory adapters                                                                             |
+| Port contract, API integration | adapters and wiring, against Postgres in Testcontainers                                                                   |
+| Web render                     | what a screen shows, in happy-dom                                                                                         |
+
+The engine is pure so that the animation needs no browser to be tested.
+
+## What we take from the reference site, and what we do not
+
+[designed-to-scale.vercel.app](https://designed-to-scale.vercel.app) has no
+licence. We take the pattern and write everything ourselves; we copy no text,
+no code, no drawing and not its look.
+
+| Pattern                                                   | Here                                              |
+| --------------------------------------------------------- | ------------------------------------------------- |
+| lesson = data, step = full scene, engine derives motion   | the same idea, our own engine                     |
+| typed chapters, one callout, "what changed", live metrics | the same idea, in our schema                      |
+| fixes that cause the next problem                         | the rule for every module's storyline             |
+| one page with `#/lesson/step`                             | real, prerendered addresses                       |
+| a fixed canvas scaled to fit                              | a responsive layout                               |
+| the English sentence as translation key                   | stable keys per step                              |
+| Practice, Design Lab and Cheatsheets as empty tabs        | Practice is built; nothing ships as a placeholder |
+| no sources, no dates                                      | the fact registry and the freshness check         |
+
+## Open decisions
+
+Each needs an answer from the owner before the change that depends on it.
+
+| Decision                                | Proposal                                                                                                              | Blocks               |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Is there a server in the first release? | Scaffold it now, because Better-T-Stack cannot add a backend later. Ship the first three modules without deploying it | the scaffold command |
+| How do people sign in?                  | GitHub only. The learners are developers, and the server then stores no password and sends no mail                    | `identity`           |
+| Which languages at launch?              | English only, with the translation files in place. Dutch second                                                       | `localization`       |
+| Flat or isometric drawings?             | Decide with a prototype of one lesson in both projections. The engine takes the projection as an argument either way  | the kit              |
+| Where does it run?                      | Containers for web and server, Postgres beside them                                                                   | deployment           |
+| Do we measure where learners stop?      | Not in the first release. Later, counts per step without cookies or accounts                                          | none yet             |
+| The name and the package scope          | `@factories/*` as a working name                                                                                      | the scaffold command |

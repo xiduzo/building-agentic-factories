@@ -1,0 +1,179 @@
+# Building Software Factories
+
+The words we use for the application: a visual course a learner steps
+through. Use these words in specs, code, messages and conversations.
+
+The words of the subject itself (agent, harness, context window, factory)
+are taught by the lessons and are not defined here. When a lesson and the
+application need the same word for different things, the application's word
+below wins in code.
+
+## The course
+
+**Course**:
+Everything a learner can study: all levels, modules and lessons.
+_Avoid_: curriculum (that is the capability and the package), track
+
+**Level**:
+One rung of autonomy, numbered 0 to 6. A level holds one or more modules.
+_Avoid_: stage (that is the drawing area), tier, phase
+
+**Module**:
+A group of lessons on one subject. The core modules are numbered 01 to 10;
+a branch module has a letter for its discipline, such as `d1`.
+_Avoid_: chapter (that is a kind of step), unit, section
+
+**Path**:
+The lessons one discipline follows through the course, such as Designer or
+Finance. A path is a list of lesson ids; the course gives the order. A
+lesson can be on many paths.
+_Avoid_: track, roadmap, role, persona
+
+**Foundation**:
+The lessons every path shares. They use no word of one discipline and need
+no knowledge of code.
+_Avoid_: trunk, basics, core (the core modules are 01 to 10)
+
+**Branch**:
+A module that belongs to one discipline.
+_Avoid_: specialisation, elective
+
+**Lesson**:
+One sitting of about ten minutes: an ordered list of steps with one diagram.
+_Avoid_: page, tutorial, article
+
+**Step**:
+One state of a lesson: a label, short text, a callout, the metric values and
+a scene. The learner moves one step at a time.
+_Avoid_: slide, frame (that is one picture in a transition), screen
+
+**Chapter**:
+The kind of a step: setup, problem, technique, solution, trade-off, insight
+or recap.
+_Avoid_: step type, phase
+
+**Callout**:
+The one highlighted remark of a step.
+_Avoid_: tip, note box, aside
+
+**Prediction**:
+A question the player asks before it shows a fix.
+_Avoid_: quiz, poll
+
+**Check**:
+An ordering or free-recall question on what the learner just saw.
+_Avoid_: quiz, test (tests are code)
+
+**Tools layer**:
+The dated part of a lesson that names products and commands, one tab per
+tool.
+_Avoid_: vendor tabs, examples
+
+## The diagram
+
+**Scene**:
+The full state of the diagram at one step: every part and where it is.
+_Avoid_: diagram state, slide, keyframe
+
+**Part**:
+One thing in a scene. A part is a node, a link or a packet, and has an id
+that is stable inside a lesson.
+_Avoid_: element, shape, object
+
+**Node**:
+A part that stands somewhere: a model, a tool, a queue, a person.
+_Avoid_: box, entity, actor
+
+**Link**:
+A part that joins two nodes.
+_Avoid_: edge, arrow, connection
+
+**Packet**:
+A part that travels along a link: tokens, a ticket, a pull request.
+_Avoid_: particle, message, dot
+
+**Kit**:
+The fixed set of node, link and packet kinds this course draws with.
+_Avoid_: library, components, palette
+
+**Transition**:
+The change from one scene to the next, computed by the engine.
+_Avoid_: animation (in code), tween
+
+**Frame**:
+The picture at one moment of a transition.
+_Avoid_: step, snapshot
+
+**Stage**:
+The area of the screen where scenes play, and the component that draws it.
+_Avoid_: canvas, viewport, level
+
+**Metric**:
+A named number shown next to the stage that changes from step to step.
+_Avoid_: stat, KPI, counter
+
+## Facts
+
+**Fact**:
+A claim with a number, a date, a price or a product name, kept in the
+registry with its source and the month it was true.
+_Avoid_: figure, data point, stat
+
+**Source**:
+The page a fact comes from, with the date we read it and its standing:
+primary (the party itself) or secondary (a report about it).
+_Avoid_: reference, citation, link
+
+**Volatility**:
+How fast a fact or a lesson ages: evergreen or fast.
+_Avoid_: stability, freshness
+
+**Reviewed**:
+The date a person last read the source again and confirmed the fact or the
+lesson.
+_Avoid_: updated, verified
+
+## Practice
+
+**Simulator**:
+The part of the application that computes what a factory does over time.
+_Avoid_: sandbox (a subject word), playground, lab
+
+**Dial**:
+One setting of a factory the learner can change.
+_Avoid_: knob, parameter, slider (that is the control, not the setting)
+
+**Factory configuration**:
+The values of all dials.
+_Avoid_: setup, scenario (a subject word)
+
+**Run**:
+What the simulator returns for one configuration and one seed.
+_Avoid_: simulation, session, playthrough
+
+**Assumption**:
+A rate inside the simulator that has no source. The interface marks it.
+_Avoid_: default, guess
+
+## People and progress
+
+**Learner**:
+Anyone who uses the course, signed in or not.
+_Avoid_: user, student, visitor
+
+**Author**:
+A person or an agent who writes a lesson.
+_Avoid_: editor, content creator
+
+**Account**:
+What a learner gets when they sign in.
+_Avoid_: profile, user
+
+**Progress**:
+The set of steps a learner completed, and where they last were.
+_Avoid_: history, state, completion data
+
+**Complete**:
+A lesson is complete when every step it has today is in the learner's
+progress.
+_Avoid_: done, finished
