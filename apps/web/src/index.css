@@ -1,0 +1,642 @@
+@import "@factories/ui/globals.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource-variable/martian-mono/wght.css";
+@import "react-isokit/styles.css";
+
+/*
+ * The visual layer. The components are shadcn/ui, unchanged; this file only
+ * sets their tokens. The look is a technical manual: white paper, black ink,
+ * hairline rules, square corners, no shadows, one signal blue and one alarm
+ * red. The home figure adds amber for work in progress and green for work
+ * done. Isometric figures are react-isokit, coloured by the same tokens.
+ */
+@theme inline {
+  --font-sans:
+    "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --color-signal: var(--signal);
+  --color-signal-tint: var(--signal-tint);
+  --color-alarm: var(--alarm);
+  --color-alarm-tint: var(--alarm-tint);
+  --color-busy: var(--busy);
+  --color-done: var(--done);
+  --color-ink: var(--foreground);
+  --color-panel: var(--panel);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f4f5f7;
+  --muted-foreground: #5a5f66;
+  --accent: #f4f5f7;
+  --accent-foreground: #1a1a1a;
+  --destructive: #c8462f;
+  --border: #e3e6eb;
+  --input: #1a1a1a;
+  --ring: #2f7fc1;
+  --panel: #f7f8fa;
+  --signal: #2f7fc1;
+  --signal-tint: #dce9f7;
+  --signal-front: #c6daf0;
+  --signal-side: #b2cce9;
+  --alarm: #c8462f;
+  --alarm-tint: #f6d6ce;
+  --alarm-front: #efc0b4;
+  --alarm-side: #e6ab9c;
+  --busy: #8a5a00;
+  --busy-tint: #f2b45a;
+  --busy-front: #d99a3e;
+  --busy-side: #c08530;
+  --done: #237a4b;
+  --done-tint: #6fcf9f;
+  --done-front: #4fb383;
+  --done-side: #3e9a6e;
+  --chart-1: #c8462f;
+  --chart-2: #2f7fc1;
+  --chart-3: #1a1a1a;
+  --chart-4: #9ca3af;
+  --chart-5: #5a5f66;
+
+  /* Read by `cssTheme` in packages/scene, for the flat SVG renderer. */
+  --scene-font: "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
+  --scene-paper: #ffffff;
+  --scene-ink: #1a1a1a;
+  --scene-muted: #5a5f66;
+  --scene-accent: #2f7fc1;
+  --scene-neutral-fill: #e6e8eb;
+  --scene-neutral-stroke: #1a1a1a;
+  --scene-blue-fill: #dce9f7;
+  --scene-blue-stroke: #2f7fc1;
+  --scene-green-fill: #e6e8eb;
+  --scene-green-stroke: #1a1a1a;
+  --scene-amber-fill: #e6e8eb;
+  --scene-amber-stroke: #1a1a1a;
+  --scene-red-fill: #f6d6ce;
+  --scene-red-stroke: #c8462f;
+  --scene-violet-fill: #e6e8eb;
+  --scene-violet-stroke: #1a1a1a;
+}
+
+.dark {
+  --background: #111317;
+  --foreground: #eceef1;
+  --card: #111317;
+  --card-foreground: #eceef1;
+  --popover: #181b20;
+  --popover-foreground: #eceef1;
+  --primary: #eceef1;
+  --primary-foreground: #111317;
+  --secondary: #1c2026;
+  --secondary-foreground: #eceef1;
+  --muted: #1c2026;
+  --muted-foreground: #9aa2ad;
+  --accent: #1c2026;
+  --accent-foreground: #eceef1;
+  --destructive: #ee7a62;
+  --border: #2a2f37;
+  --input: #eceef1;
+  --ring: #6aa8e8;
+  --panel: #161a1f;
+  --signal: #6aa8e8;
+  --signal-tint: #1b3350;
+  --signal-front: #162a43;
+  --signal-side: #122337;
+  --alarm: #ee7a62;
+  --alarm-tint: #4a2219;
+  --alarm-front: #3d1c15;
+  --alarm-side: #321711;
+  --busy: #f2b45a;
+  --busy-tint: #f2b45a;
+  --busy-front: #c98f3c;
+  --busy-side: #a87630;
+  --done: #5fd3a2;
+  --done-tint: #5fd3a2;
+  --done-front: #44a87e;
+  --done-side: #378a67;
+
+  --scene-paper: #111317;
+  --scene-ink: #eceef1;
+  --scene-muted: #9aa2ad;
+  --scene-accent: #6aa8e8;
+  --scene-neutral-fill: #1c2026;
+  --scene-neutral-stroke: #eceef1;
+  --scene-blue-fill: #1b3350;
+  --scene-blue-stroke: #6aa8e8;
+  --scene-green-fill: #1c2026;
+  --scene-green-stroke: #eceef1;
+  --scene-amber-fill: #1c2026;
+  --scene-amber-stroke: #eceef1;
+  --scene-red-fill: #4a2219;
+  --scene-red-stroke: #ee7a62;
+  --scene-violet-fill: #1c2026;
+  --scene-violet-stroke: #eceef1;
+}
+
+body {
+  font-feature-settings: "ss01" 0;
+}
+
+/* Big numerals, as on a manual's section openers. */
+.font-display {
+  font-feature-settings:
+    "zero" 1,
+    "tnum" 1;
+}
+
+/* Each kind of step keeps its own colour where a step is tagged. */
+[data-chapter] {
+  --chapter: var(--foreground);
+}
+[data-chapter="problem"],
+[data-chapter="trade-off"] {
+  --chapter: var(--alarm);
+}
+[data-chapter="solution"],
+[data-chapter="insight"] {
+  --chapter: var(--signal);
+}
+
+/*
+ * The isometric look: ink outlines, white lids, two greys for the sides,
+ * blue for what the step is about, red for what went wrong.
+ */
+.ik-plate {
+  --ik-panel: transparent;
+  --ik-border: transparent;
+  --ik-top: #ffffff;
+  --ik-front: #e6e8eb;
+  --ik-side: #d6d9de;
+  --ik-well: #eef0f3;
+  --ik-line: var(--foreground);
+  --ik-detail: #b9bec6;
+  --ik-live: var(--signal);
+  --ik-ink: var(--muted-foreground);
+  --ik-ink-hi: var(--foreground);
+  --ik-mono: var(--font-mono);
+  --ik-weight-edge: 1.25;
+  --ik-weight-crease: 1;
+  --ik-weight-fine: 0.75;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  border-radius: 0;
+}
+.dark .ik-plate {
+  --ik-top: #22262d;
+  --ik-front: #1a1d23;
+  --ik-side: #15181d;
+  --ik-well: #1c2026;
+  --ik-detail: #3a4049;
+}
+.ik-plate .live {
+  --ik-top: var(--signal-tint);
+  --ik-front: var(--signal-front);
+  --ik-side: var(--signal-side);
+  --ik-line: var(--signal);
+}
+.ik-plate .alarm {
+  --ik-top: var(--alarm-tint);
+  --ik-front: var(--alarm-front);
+  --ik-side: var(--alarm-side);
+  --ik-line: var(--alarm);
+}
+.ik-plate .busy {
+  --ik-top: var(--busy-tint);
+  --ik-front: var(--busy-front);
+  --ik-side: var(--busy-side);
+  --ik-line: var(--busy);
+}
+.ik-plate .done {
+  --ik-top: var(--done-tint);
+  --ik-front: var(--done-front);
+  --ik-side: var(--done-side);
+  --ik-line: var(--done);
+}
+.ik-plate .solid {
+  --ik-top: var(--foreground);
+}
+.ik-plate .ik-grid,
+.ik-plate .ik-drafting,
+.ik-plate [fill^="url(#ik-grid"] {
+  display: none;
+  opacity: 0;
+}
+/*
+ * A figure takes the height its drawing needs, unless it fills a box: then
+ * the drawing takes the whole box.
+ */
+.ik-plate:not(.fig-fill) > svg {
+  height: auto;
+}
+.ik-plate .fig-rung {
+  font: 500 17px / 1 var(--font-sans);
+  fill: var(--foreground);
+}
+.ik-plate .fig-rung-number {
+  font: 600 15px / 1 var(--font-mono);
+}
+.ik-plate .live .fig-rung {
+  fill: var(--signal);
+}
+.ik-plate .fig-name {
+  font: 600 13px / 1 var(--font-sans);
+  fill: var(--foreground);
+}
+.ik-plate .live .fig-name {
+  fill: var(--signal);
+}
+.ik-plate .alarm .fig-name {
+  fill: var(--alarm);
+}
+.ik-plate .fig-note,
+.ik-plate .fig-link {
+  font: 400 10px / 1 var(--font-mono);
+  fill: var(--muted-foreground);
+  stroke: var(--background);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.ik-plate .fig-tag {
+  fill: var(--signal);
+}
+.ik-plate .fig-tag-text {
+  font: 500 10px / 1 var(--font-mono);
+  fill: #ffffff;
+}
+.ik-plate .fig-mark {
+  fill: var(--foreground);
+}
+.ik-plate .fig-mark-text {
+  font: 600 10px / 1 var(--font-mono);
+  fill: var(--background);
+}
+.ik-plate .fig-level {
+  fill: var(--signal);
+}
+.ik-plate .alarm .fig-tag,
+.ik-plate .alarm .fig-level {
+  fill: var(--alarm);
+}
+.ik-plate .fig-dashed {
+  stroke-dasharray: 4 4;
+}
+/* The screen on the front of a program's cabinet. */
+.ik-plate .fig-screen {
+  fill: var(--signal-tint);
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-weight-fine);
+  vector-effect: non-scaling-stroke;
+}
+.ik-plate .alarm .fig-screen {
+  fill: var(--alarm-tint);
+}
+/* A part bobs when a pulse of the flow reaches it. */
+.ik-plate .fig-part {
+  transition: transform 180ms var(--ik-ease-out, ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-plate .fig-part {
+    transition: none;
+  }
+}
+.ik-plate .ik-live,
+.ik-plate .ik-signal {
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ik-plate .fig-dashed {
+    animation: link-flow 1.2s linear infinite;
+  }
+}
+
+@keyframes link-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/*
+ * The factory on the home page. A layer lifts when the reader points at
+ * it, and the others step back. A request's tile drops onto the layer it
+ * reaches; a failed task glides back to its agent or on to a person.
+ */
+.fig-factory .fig-layer {
+  pointer-events: none;
+  transition:
+    transform 260ms var(--ik-ease-out, ease-out),
+    opacity 200ms ease;
+}
+.fig-factory .fig-layer.lift {
+  transform: translateY(-14px);
+}
+.fig-factory .fig-layer.dim {
+  opacity: 0.3;
+}
+/* The pointer targets: invisible, and they never move. */
+.fig-factory .fig-hit {
+  cursor: pointer;
+  outline: none;
+}
+.fig-factory .fig-hit > g {
+  transform: none;
+}
+.fig-factory .fig-hit-area,
+.fig-factory .fig-hit-label {
+  pointer-events: all;
+  fill: transparent;
+  stroke: none;
+}
+.fig-factory .fig-hit:focus-visible .fig-hit-area {
+  stroke: var(--ring);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.fig-factory .fig-label {
+  font: 500 12px / 1 var(--font-mono);
+  fill: var(--muted-foreground);
+}
+.fig-factory .live .fig-label {
+  fill: var(--signal);
+}
+.fig-factory .fig-person.alarm .fig-label {
+  fill: var(--alarm);
+}
+.fig-factory .fig-person.live .fig-label {
+  fill: var(--signal);
+}
+/* The names of the agents and checks, drawn on the layer. */
+.fig-factory .fig-bay {
+  font: 500 8px / 1 var(--font-mono);
+  fill: var(--muted-foreground);
+}
+.fig-factory .live .fig-bay {
+  fill: var(--signal);
+}
+.fig-factory .fig-person,
+.fig-factory .fig-loops {
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.fig-factory .fig-person.dim,
+.fig-factory .fig-loops.dim {
+  opacity: 0.3;
+}
+.fig-factory .fig-desk {
+  transition: transform 260ms var(--ik-ease-out, ease-out);
+}
+.fig-factory .fig-person.lift .fig-desk {
+  transform: translateY(-8px);
+}
+/* The escalation riser and the stub from every layer to it. */
+.fig-factory .fig-route {
+  fill: none;
+  stroke: var(--ik-detail);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+.fig-factory .fig-person.alarm .fig-riser,
+.fig-factory .fig-stub.on {
+  stroke: var(--alarm);
+}
+.fig-factory .fig-person.live .fig-route {
+  stroke: var(--signal);
+}
+/* The loops between layers: down to the next, and back up. */
+.fig-factory .fig-loop path {
+  fill: none;
+  stroke: var(--ik-detail);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.fig-factory .fig-loop > path:not(.fig-head) {
+  stroke-dasharray: 4 4;
+}
+.fig-factory .fig-loop.back.alarm path {
+  stroke: var(--alarm);
+}
+
+/*
+ * A tile follows the arrows, one leg at a time: it sinks through a layer
+ * to the next, climbs back up, goes out back to escalation. A tile drawn
+ * anew in another group slides on from where it was; a new request drops
+ * in from above.
+ */
+.fig-factory .fig-tile {
+  pointer-events: none;
+}
+.fig-factory .fig-tile.gone,
+.fig-factory .fig-tile.folded {
+  opacity: 0;
+}
+/* Leaving the output: slow to start, and fading as it goes. */
+@media (prefers-reduced-motion: no-preference) {
+  .fig-factory .fig-tile.gone {
+    transition:
+      transform 1800ms cubic-bezier(0.5, 0, 0.75, 0.4),
+      opacity 1600ms ease-in 200ms;
+  }
+  .fig-factory .fig-person.alarm .fig-riser,
+  .fig-factory .fig-stub.on,
+  .fig-factory .fig-loop:not(.back) > path:not(.fig-head),
+  .fig-factory .fig-loop.back.alarm > path:not(.fig-head) {
+    animation: link-flow 1.2s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* One leg of a path takes two ticks of the factory: 560ms. */
+  .fig-factory .fig-tile {
+    transition:
+      transform 560ms cubic-bezier(0.4, 0, 0.6, 1),
+      opacity 400ms ease;
+    animation: tile-move 560ms cubic-bezier(0.4, 0, 0.6, 1) backwards;
+  }
+  .fig-factory .fig-tile.fresh {
+    animation: tile-in 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  }
+  .fig-factory .fig-packet.busy {
+    animation: packet-work 1.6s ease-in-out infinite;
+  }
+  .fig-factory .fig-person.alarm {
+    animation: packet-work 1.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig-factory .fig-layer {
+    transition: none;
+  }
+}
+
+@keyframes tile-move {
+  from {
+    transform: translate(var(--from));
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from));
+  }
+}
+
+@keyframes packet-work {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/*
+ * The home hero. On a wide screen it is one screen high, at most 1920px
+ * wide. The copy takes the left half and lies over the factory, which
+ * stands behind it, reaches in under the copy, and is always whole.
+ */
+@media (width >= 64rem) {
+  .hero {
+    /* Where the copy column ends, measured from the left of the window. */
+    --copy-end: calc(max(0px, 50% - 60rem) + min(100%, 120rem) / 2);
+    /* The copy column's left padding; its text is at most 44rem wide. */
+    --copy-pad: 3rem;
+  }
+  .hero-frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(28rem, 1fr) 1fr;
+    height: calc(100svh - 4rem);
+  }
+  /* Over the factory, but only the copy itself takes the pointer. */
+  .hero-copy-column {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-copy {
+    pointer-events: auto;
+  }
+  /* One drafting grid behind the whole hero, faded out under the copy. */
+  .hero-grid {
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(var(--copy-end) - 16rem),
+      black calc(var(--copy-end))
+    );
+  }
+  .hero-figure {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    /* Just past the end of the copy text, measured inside the frame. */
+    left: calc(min(50% - 2rem, var(--copy-pad) + 44rem) + 2rem);
+    display: flex;
+    min-width: 0;
+    padding: 2.5rem 2.5rem 5.5rem 0;
+  }
+  /*
+   * The drawing fills the box, as large as fits, so the whole factory is
+   * always in view and grows with the screen.
+   */
+  .hero-figure > .ik-plate.fig-factory {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-caption {
+    position: absolute;
+    right: 8rem;
+    bottom: 1.5rem;
+    width: 20rem;
+    height: auto;
+    border-top: 0;
+  }
+}
+
+@media (width >= 96rem) {
+  .hero {
+    --copy-pad: 6rem;
+  }
+}
+
+/* Below the wide layout the figure is as tall as its width needs. */
+@media (width < 64rem) {
+  .hero-figure > .ik-plate.fig-factory > svg {
+    height: auto;
+  }
+}
+
+/* A short wide screen: tighten the copy so all of it stays in view. */
+@media (width >= 64rem) and (height < 50rem) {
+  .hero-copy {
+    gap: 1rem;
+  }
+  .hero-copy h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/*
+ * The status list scrolls like a ticker: each row stands at its place,
+ * moves when the rows above it leave, scrolls in from below when it
+ * arrives, and scrolls out over the top when it leaves.
+ */
+.ticker-row {
+  transform: translateY(var(--y));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-row {
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 400ms ease;
+    animation: row-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+.ticker-free {
+  animation: free-in 400ms ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-free {
+    animation: none;
+  }
+}
+.ticker-row.leaving {
+  opacity: 0;
+}
+
+@keyframes free-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--y) + 64px));
+  }
+}

@@ -1,0 +1,34 @@
+import { LESSONS } from "@factories/curriculum/course";
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { varlockVitePlugin } from "@varlock/vite-integration";
+import viteReact from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  server: {
+    port: 3001,
+  },
+  resolve: {
+    tsconfigPaths: true,
+  },
+  plugins: [
+    varlockVitePlugin({ ssrInjectMode: "auto-load" }),
+    tailwindcss(),
+    tanstackStart({
+      // The course is prerendered: the course map, Practice, and every step
+      // of every lesson. The list comes from the course itself.
+      pages: [
+        { path: "/" },
+        { path: "/practice" },
+        ...LESSONS.flatMap((lesson) =>
+          lesson.steps.map((_step, index) => ({
+            path: `/learn/${lesson.id}/${index + 1}`,
+          }))
+        ),
+      ],
+      prerender: { crawlLinks: false, enabled: true },
+    }),
+    viteReact(),
+  ],
+});
