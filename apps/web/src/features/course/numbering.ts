@@ -1,23 +1,17 @@
-import type { Module, Path } from "@factories/curriculum/course";
-import {
-  DEFAULT_PATH,
-  findPath,
-  LEVELS,
-  MODULES,
-  modulesOf,
-} from "@factories/curriculum/course";
+import type { Module } from "@factories/curriculum/course";
+import { LEVELS, MODULES } from "@factories/curriculum/course";
 
 /** Two digits, as the manual numbers its sections: 01, 02, … */
 export const twoDigits = (value: number): string =>
   String(value).padStart(2, "0");
 
-/** The lesson's place on a path, counted from one over its modules. */
-export const lessonNumber = (lessonId: string, path?: Path): number => {
-  const on = path ?? findPath(DEFAULT_PATH);
-  const ids = on
-    ? modulesOf(on).flatMap((module) => module.lessons.map((entry) => entry.id))
-    : [];
-  const index = ids.indexOf(lessonId);
+const ORDER: readonly string[] = MODULES.flatMap((module) =>
+  module.lessons.map((entry) => entry.id)
+);
+
+/** The lesson's place in the course, counted from one over its modules. */
+export const lessonNumber = (lessonId: string): number => {
+  const index = ORDER.indexOf(lessonId);
   return index === -1 ? 0 : index + 1;
 };
 

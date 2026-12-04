@@ -10,6 +10,11 @@
  * red. The home figure adds amber for work in progress and green for work
  * done. Isometric figures are react-isokit, coloured by the same tokens.
  */
+/* Every page is at most 1920px wide: `max-w-page`. */
+@theme {
+  --container-page: 120rem;
+}
+
 @theme inline {
   --font-sans:
     "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
@@ -262,8 +267,12 @@ body {
   fill: var(--signal);
 }
 .ik-plate .fig-name {
-  font: 600 13px / 1 var(--font-sans);
+  font: 600 16px / 1 var(--font-sans);
   fill: var(--foreground);
+  stroke: var(--background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 .ik-plate .live .fig-name {
   fill: var(--signal);
@@ -273,25 +282,30 @@ body {
 }
 .ik-plate .fig-note,
 .ik-plate .fig-link {
-  font: 400 10px / 1 var(--font-mono);
+  font: 400 12px / 1 var(--font-mono);
   fill: var(--muted-foreground);
   stroke: var(--background);
-  stroke-width: 3px;
+  stroke-width: 4px;
   stroke-linejoin: round;
   paint-order: stroke;
+}
+.ik-plate .fig-link {
+  font-size: 13px;
 }
 .ik-plate .fig-tag {
   fill: var(--signal);
 }
 .ik-plate .fig-tag-text {
-  font: 500 10px / 1 var(--font-mono);
+  font: 500 12px / 1 var(--font-mono);
   fill: #ffffff;
 }
 .ik-plate .fig-mark {
-  fill: var(--foreground);
+  fill: var(--signal);
+  stroke: var(--background);
+  stroke-width: 2px;
 }
 .ik-plate .fig-mark-text {
-  font: 600 10px / 1 var(--font-mono);
+  font: 600 12px / 1 var(--font-mono);
   fill: var(--background);
 }
 .ik-plate .fig-level {
@@ -304,6 +318,85 @@ body {
 .ik-plate .fig-dashed {
   stroke-dasharray: 4 4;
 }
+/*
+ * The pad every part stands on: quieter than the object, so the object
+ * leads. It takes the state colour with its part.
+ */
+.ik-plate .fig-pad {
+  --ik-line: var(--ik-detail);
+  --ik-front: var(--ik-well);
+  --ik-side: var(--ik-well);
+}
+.ik-plate .live .fig-pad {
+  --ik-line: var(--signal);
+  --ik-front: var(--signal-tint);
+  --ik-side: var(--signal-front);
+}
+.ik-plate .alarm .fig-pad {
+  --ik-line: var(--alarm);
+  --ik-front: var(--alarm-tint);
+  --ik-side: var(--alarm-front);
+}
+/* In a state colour the dim inner lines of a block take that colour. */
+.ik-plate .fig-part.live,
+.ik-plate .fig-part .live {
+  --ik-detail: color-mix(in srgb, var(--signal) 50%, var(--signal-tint));
+  --ik-well: var(--signal-tint);
+}
+.ik-plate .fig-part.alarm,
+.ik-plate .fig-part .alarm {
+  --ik-detail: color-mix(in srgb, var(--alarm) 50%, var(--alarm-tint));
+  --ik-well: var(--alarm-tint);
+}
+/* The marks a block draws on its faces. */
+.ik-plate .fig-fine,
+.ik-plate .fig-cut {
+  fill: none;
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-weight-fine);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ik-plate .fig-cut {
+  stroke: var(--background);
+  stroke-width: var(--ik-weight-edge);
+}
+.ik-plate .fig-ink {
+  fill: var(--ik-line);
+  stroke: none;
+}
+.ik-plate .fig-plate {
+  fill: var(--ik-top);
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-weight-fine);
+  vector-effect: non-scaling-stroke;
+}
+.ik-plate .fig-led {
+  fill: var(--signal);
+  stroke: none;
+}
+.ik-plate .alarm .fig-led {
+  fill: var(--alarm);
+}
+/* A link: a line on the floor from pad to pad, with an arrowhead. */
+.ik-plate .fig-track {
+  fill: none;
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-weight-edge);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.ik-plate .fig-head {
+  fill: var(--ik-line);
+  stroke: var(--ik-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ik-plate .fig-run.live .fig-track {
+  stroke-width: 2;
+}
 /* The screen on the front of a program's cabinet. */
 .ik-plate .fig-screen {
   fill: var(--signal-tint);
@@ -314,12 +407,41 @@ body {
 .ik-plate .alarm .fig-screen {
   fill: var(--alarm-tint);
 }
-/* A part bobs when a pulse of the flow reaches it. */
-.ik-plate .fig-part {
-  transition: transform 180ms var(--ik-ease-out, ease-out);
+/*
+ * A part bobs when a pulse of the flow reaches it. It lifts when the
+ * reader points at it, and the others step back, as on the home page.
+ */
+.ik-plate .fig-part,
+.ik-plate .fig-caption {
+  transition:
+    transform 260ms var(--ik-ease-out, ease-out),
+    opacity 200ms ease;
+}
+.ik-plate .fig-part.dim,
+.ik-plate .fig-caption.dim {
+  opacity: 0.3;
+}
+.ik-plate .fig-caption {
+  pointer-events: none;
+}
+.ik-plate .fig-press {
+  cursor: pointer;
+}
+/* Only the outline at rest takes the pointer, so a lifted part keeps it. */
+.ik-plate .fig-press .fig-part {
+  pointer-events: none;
+}
+/* The home page factory's pointer targets take the same rule. */
+.fig-factory .fig-hit-area,
+.fig-factory .fig-hit-label,
+.ik-plate .fig-press .fig-hit-area {
+  pointer-events: all;
+  fill: transparent;
+  stroke: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ik-plate .fig-part {
+  .ik-plate .fig-part,
+  .ik-plate .fig-caption {
     transition: none;
   }
 }
@@ -365,12 +487,6 @@ body {
 .fig-factory .fig-hit > g {
   transform: none;
 }
-.fig-factory .fig-hit-area,
-.fig-factory .fig-hit-label {
-  pointer-events: all;
-  fill: transparent;
-  stroke: none;
-}
 .fig-factory .fig-hit:focus-visible .fig-hit-area {
   stroke: var(--ring);
   stroke-width: 1.5;
@@ -398,17 +514,30 @@ body {
 .fig-factory .live .fig-bay {
   fill: var(--signal);
 }
-.fig-factory .fig-person,
-.fig-factory .fig-loops {
+/*
+ * What belongs to a layer moves with it: the work on it, the shafts down
+ * to it and its stub to the riser lift and dim as the layer does.
+ */
+.fig-factory .fig-person {
   pointer-events: none;
-  transition: opacity 200ms ease;
 }
-.fig-factory .fig-person.dim,
-.fig-factory .fig-loops.dim {
+.fig-factory .fig-person > *,
+.fig-factory .fig-loops,
+.fig-factory .fig-tiles {
+  pointer-events: none;
+  transition:
+    transform 260ms var(--ik-ease-out, ease-out),
+    opacity 200ms ease;
+}
+.fig-factory .fig-person.dim > :not(.live),
+.fig-factory .fig-loops.dim,
+.fig-factory .fig-tiles.dim {
   opacity: 0.3;
 }
-.fig-factory .fig-desk {
-  transition: transform 260ms var(--ik-ease-out, ease-out);
+.fig-factory .fig-loops.lift,
+.fig-factory .fig-tiles.lift,
+.fig-factory .fig-stub.lift {
+  transform: translateY(-14px);
 }
 .fig-factory .fig-person.lift .fig-desk {
   transform: translateY(-8px);
@@ -420,6 +549,9 @@ body {
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
   vector-effect: non-scaling-stroke;
+}
+.fig-factory .fig-stub.live {
+  stroke: var(--signal);
 }
 .fig-factory .fig-person.alarm .fig-riser,
 .fig-factory .fig-stub.on {
@@ -437,6 +569,10 @@ body {
 }
 .fig-factory .fig-loop > path:not(.fig-head) {
   stroke-dasharray: 4 4;
+}
+.fig-factory .fig-loops.live .fig-loop path,
+.fig-factory .fig-output.live .fig-loop path {
+  stroke: var(--signal);
 }
 .fig-factory .fig-loop.back.alarm path {
   stroke: var(--alarm);
@@ -489,7 +625,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fig-factory .fig-layer {
+  .fig-factory .fig-layer,
+  .fig-factory .fig-person > *,
+  .fig-factory .fig-loops,
+  .fig-factory .fig-tiles {
     transition: none;
   }
 }
@@ -521,7 +660,11 @@ body {
 @media (width >= 64rem) {
   .hero {
     /* Where the copy column ends, measured from the left of the window. */
-    --copy-end: calc(max(0px, 50% - 60rem) + min(100%, 120rem) / 2);
+    --copy-end: calc(
+      max(0px, 50% - var(--container-page) / 2) +
+      min(100%, var(--container-page)) /
+      2
+    );
     /* The copy column's left padding; its text is at most 44rem wide. */
     --copy-pad: 3rem;
   }
@@ -597,6 +740,34 @@ body {
   }
   .hero-copy h1 {
     font-size: 2.5rem;
+  }
+}
+
+/*
+ * The word in the home headline types itself out, and the caret after it
+ * blinks while the word rests.
+ */
+.headline-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.8em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline-caret[data-resting] {
+    animation: caret-blink 1s steps(1) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline-caret {
+    display: none;
+  }
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
   }
 }
 

@@ -1,7 +1,5 @@
 import { Button } from "@factories/ui/components/button";
-import { cn } from "@factories/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
@@ -10,37 +8,21 @@ const LINKS = [
 ] as const;
 
 /**
- * The page header. A lesson puts where the learner is in the middle. On
- * the home page it is as wide as the hero, so the two line up.
+ * The page header. It has the frame of every page, at most 1920px wide, so
+ * the two line up.
  */
-export default function Header({
-  crumb,
-  wide = false,
-}: {
-  readonly crumb?: ReactNode;
-  readonly wide?: boolean;
-}) {
+export default function Header() {
   return (
     <header className="bg-background sticky top-0 z-20 border-b">
-      <div
-        className={cn(
-          "mx-auto flex h-16 w-full items-center gap-6 px-6 sm:px-12",
-          wide ? "max-w-[120rem] 2xl:px-24" : "max-w-[90rem]"
-        )}
-      >
+      <div className="max-w-page mx-auto flex h-16 w-full items-center gap-6 px-6 sm:px-12 2xl:px-24">
         <Link
-          aria-label="Building software factories, home"
+          aria-label="Building agentic factories, home"
           className="flex-none font-mono text-xs tracking-wide"
           to="/"
         >
-          <span className="hidden sm:inline">building software factories</span>
-          <span className="sm:hidden">bsf</span>
+          <span className="hidden sm:inline">building agentic factories</span>
+          <span className="sm:hidden">baf</span>
         </Link>
-        {crumb === undefined ? null : (
-          <div className="hidden min-w-0 flex-1 justify-center lg:flex">
-            {crumb}
-          </div>
-        )}
         <nav
           aria-label="Main"
           className="ml-auto flex flex-none items-center gap-1"

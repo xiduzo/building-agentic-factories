@@ -33,7 +33,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Building Software Factories",
+        title: "Building Agentic Factories",
       },
     ],
     links: [
@@ -69,7 +69,7 @@ function RootDocument() {
           <Outlet />
         ) : (
           <div className="flex min-h-svh flex-col">
-            <Header wide={atHome} />
+            <Header />
             <div className="flex-1">
               <Outlet />
             </div>
