@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/type-aware",
+    "ultracite/biome/react",
+    "ultracite/biome/tanstack",
+    "ultracite/biome/vitest",
+    "ultracite/biome/drizzle"
+  ],
+  "files": {
+    // The research is a record of what was read. Tools do not rewrite it.
+    "includes": ["!reports", "!research_notes"]
+  },
+  "overrides": [
+    {
+      // Components installed from the shadcn registry. We take them as they
+      // come, so an update stays a clean replacement.
+      "includes": ["packages/ui/src/components/**"],
+      "linter": { "enabled": false }
+    },
+    {
+      // The sign-in screens the scaffold made. The identity change replaces
+      // them; until then they keep the scaffold's inline handlers.
+      "includes": [
+        "apps/web/src/components/sign-in-form.tsx",
+        "apps/web/src/components/sign-up-form.tsx",
+        "apps/web/src/components/user-menu.tsx",
+        "apps/web/src/routes/login.tsx"
+      ],
+      "linter": {
+        "rules": { "performance": { "noJsxPropsBind": "off" } }
+      }
+    }
+  ]
+}
