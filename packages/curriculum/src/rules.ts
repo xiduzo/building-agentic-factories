@@ -1,8 +1,8 @@
 import { check } from "@factories/scene/build";
 import type { FactRegistry } from "./facts.ts";
 import { factIdsIn, withoutFacts } from "./facts.ts";
-import type { Lesson, Step } from "./schema.ts";
-import { lessonSchema } from "./schema.ts";
+import type { Choice, Cut, Dial, Lesson, Step, Switches } from "./schema.ts";
+import { LEVER_TOKENS, lessonSchema, wordsOf } from "./schema.ts";
 
 /**
  * The content rules. Each function returns the problems it finds as
@@ -17,12 +17,251 @@ const SPACE = /\s+/u;
 const words = (text: string): number =>
   text.trim().split(SPACE).filter(Boolean).length;
 
+const withoutLeverTokens = (text: string): string =>
+  LEVER_TOKENS.reduce(
+    (rest, token) => rest.replaceAll(`{{${token}}}`, ""),
+    text
+  );
+
+type LeverPart = NonNullable<Step["lever"]>;
+
+const strings = (values: readonly unknown[]): string[] =>
+  values.filter((value): value is string => typeof value === "string");
+
+/** The words of a lever that are its own: all but the numbers it shows. */
+const leverTexts = (lever: LeverPart): string[] => {
+  const shared = [lever.outcome, lever.prompt, lever.task];
+  switch (lever.kind) {
+    case "cut":
+      return strings([...shared, lever.label, lever.unit]);
+    case "dial":
+      return strings([
+        ...shared,
+        lever.goal?.found,
+        lever.goal?.reading,
+        ...lever.readings,
+      ]);
+    case "choice":
+      return strings([
+        ...shared,
+        lever.goal?.found,
+        lever.goal?.reading,
+        ...lever.options.flatMap((option) => [option.label, option.reading]),
+      ]);
+    case "switches":
+      return strings([
+        ...shared,
+        lever.goal?.found,
+        lever.goal?.reading,
+        lever.otherwise,
+        ...lever.switches.map((item) => item.label),
+        ...lever.rules.map((rule) => rule.reading),
+      ]);
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/** Every reading a lever can show. */
+const readingsOf = (lever: LeverPart): (number | string)[] => {
+  switch (lever.kind) {
+    case "cut":
+      return [];
+    case "dial":
+      return lever.readings;
+    case "choice":
+      return lever.options.map((option) => option.reading);
+    case "switches":
+      return [lever.otherwise, ...lever.rules.map((rule) => rule.reading)];
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+const tokenProblems = (step: Step, texts: readonly string[]): string[] =>
+  texts
+    .filter((text) => withoutLeverTokens(text).includes("{{"))
+    .map(
+      (text) =>
+        `step "${step.id}" has a lever with a token it does not know ("${text}")`
+    );
+
+const NO_VALUE = "has a lever whose prompt has no {{value}} to drag";
+
+const cutProblems = (step: Step, lever: Cut): string[] => [
+  ...(lever.start > lever.bars.length
+    ? [`step "${step.id}" starts its lever past the last of its bars`]
+    : []),
+  ...(lever.prompt.includes("{{value}}")
+    ? []
+    : [`step "${step.id}" ${NO_VALUE}`]),
+  ...tokenProblems(step, [lever.prompt, lever.outcome]),
+];
+
+const dialProblems = (step: Step, lever: Dial): string[] => [
+  ...(lever.start < lever.min ||
+  lever.start >= lever.min + lever.readings.length
+    ? [`step "${step.id}" starts its lever at a value with no reading`]
+    : []),
+  ...(lever.prompt.includes("{{value}}")
+    ? []
+    : [`step "${step.id}" ${NO_VALUE}`]),
+];
+
+const choiceProblems = (step: Step, lever: Choice): string[] => {
+  const parts = new Set(step.scene.nodes.map((node) => node.id));
+  return [
+    ...(lever.start !== undefined && lever.start >= lever.options.length
+      ? [`step "${step.id}" starts its lever at an option it does not have`]
+      : []),
+    ...lever.options
+      .flatMap((option) => option.spot ?? [])
+      .filter((part) => !parts.has(part))
+      .map(
+        (part) =>
+          `step "${step.id}" has an option that points at "${part}", which is not in its scene`
+      ),
+  ];
+};
+
+const switchesProblems = (step: Step, lever: Switches): string[] =>
+  lever.rules
+    .flatMap((rule) => [...(rule.on ?? []), ...(rule.off ?? [])])
+    .some((at) => at >= lever.switches.length)
+    ? [`step "${step.id}" has a rule for a switch it does not have`]
+    : [];
+
+/** The problems of the control itself, apart from its goal. */
+const controlProblems = (step: Step, lever: LeverPart): string[] => {
+  switch (lever.kind) {
+    case "cut":
+      return cutProblems(step, lever);
+    case "dial":
+      return dialProblems(step, lever);
+    case "choice":
+      return choiceProblems(step, lever);
+    case "switches":
+      return switchesProblems(step, lever);
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/** What a lever shows when its step opens. Nothing for an open choice. */
+const openingOf = (lever: LeverPart): number | string | undefined => {
+  switch (lever.kind) {
+    case "cut":
+      return;
+    case "dial":
+      return lever.readings[lever.start - lever.min];
+    case "choice":
+      return lever.start === undefined
+        ? undefined
+        : lever.options[lever.start]?.reading;
+    case "switches": {
+      const rule = lever.rules.find(
+        (item) =>
+          (item.on ?? []).every((at) => lever.switches[at]?.on === true) &&
+          (item.off ?? []).every((at) => lever.switches[at]?.on !== true)
+      );
+      return rule === undefined ? lever.otherwise : rule.reading;
+    }
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/**
+ * A goal is a thing to find: a reading the lever can show, and does not
+ * show when the step opens.
+ */
+const goalProblems = (step: Step, lever: LeverPart): string[] => {
+  if (lever.kind === "cut" || lever.goal === undefined) {
+    return [];
+  }
+  const goal = lever.goal.reading;
+  const problems: string[] = [];
+  if (!readingsOf(lever).includes(goal)) {
+    problems.push(
+      `step "${step.id}" has a lever with a goal that no reading can reach`
+    );
+  }
+  if (openingOf(lever) === goal) {
+    problems.push(
+      `step "${step.id}" has a lever that opens on its goal, so there is nothing to find`
+    );
+  }
+  return problems;
+};
+
+const leverProblems = (step: Step): string[] =>
+  step.lever === undefined
+    ? []
+    : [...controlProblems(step, step.lever), ...goalProblems(step, step.lever)];
+
+const predictionProblems = (step: Step): string[] => {
+  const { predict } = step;
+  if (predict === undefined) {
+    return [];
+  }
+  if ((predict.options === undefined) !== (predict.right === undefined)) {
+    return [
+      `step "${step.id}" needs both options and the right one, or neither`,
+    ];
+  }
+  if (
+    predict.options !== undefined &&
+    predict.right !== undefined &&
+    predict.right >= predict.options.length
+  ) {
+    return [`step "${step.id}" calls an option right that it does not have`];
+  }
+  return [];
+};
+
+/** A note points at a part of its own scene, and no part has two notes. */
+const noteProblems = (step: Step): string[] => {
+  const parts = new Set(step.scene.nodes.map((node) => node.id));
+  const noted = new Set<string>();
+  const problems: string[] = [];
+  for (const paragraph of step.body) {
+    if (typeof paragraph === "string") {
+      continue;
+    }
+    if (!parts.has(paragraph.at)) {
+      problems.push(
+        `step "${step.id}" has a note at "${paragraph.at}", which is not in its scene`
+      );
+    }
+    if (noted.has(paragraph.at)) {
+      problems.push(`step "${step.id}" has two notes at "${paragraph.at}"`);
+    }
+    noted.add(paragraph.at);
+  }
+  return problems;
+};
+
 const textsOf = (step: Step): string[] => [
   step.label,
-  ...step.body,
+  ...step.body.map(wordsOf),
   step.callout,
   ...step.changed,
-  ...(step.predict ? [step.predict.question, step.predict.answer] : []),
+  ...(step.predict
+    ? [
+        step.predict.question,
+        step.predict.answer,
+        ...(step.predict.options ?? []),
+      ]
+    : []),
+  ...(step.lever ? leverTexts(step.lever).map(withoutLeverTokens) : []),
 ];
 
 const textProblems = (step: Step, facts: FactRegistry): string[] => {
@@ -40,7 +279,7 @@ const textProblems = (step: Step, facts: FactRegistry): string[] => {
     }
   }
   for (const paragraph of step.body) {
-    if (words(paragraph) > MAX_PARAGRAPH_WORDS) {
+    if (words(wordsOf(paragraph)) > MAX_PARAGRAPH_WORDS) {
       problems.push(
         `step "${step.id}" has a paragraph of more than ${MAX_PARAGRAPH_WORDS} words`
       );
@@ -116,6 +355,9 @@ export const lessonProblems = (
     problems.push(
       ...textProblems(step, facts),
       ...metricProblems(step, lesson),
+      ...leverProblems(step),
+      ...predictionProblems(step),
+      ...noteProblems(step),
       ...check(step.scene).map((problem) => `step "${step.id}": ${problem}`)
     );
   }

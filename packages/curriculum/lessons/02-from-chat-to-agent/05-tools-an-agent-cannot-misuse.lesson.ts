@@ -1,0 +1,539 @@
+import { scene } from "@factories/scene/build";
+import {
+  app,
+  contextWindow,
+  human,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+
+export default defineLesson({
+  difficulty: "beginner",
+  id: "tools-an-agent-cannot-misuse",
+  metrics: [
+    { id: "tools", label: "Tools described in every call" },
+    { id: "mistakes", label: "Mistakes in ten tasks" },
+    { id: "calls", label: "Tool calls to move one meeting" },
+    { id: "cannot", label: "Requests no tool can do" },
+  ],
+  minutes: 9,
+  module: "02-from-chat-to-agent",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "Your agent plans meetings. The calendar system has two dozen functions. You offered each function to the agent as a tool: list people, list events, create event, change event, delete event and many more.",
+        {
+          at: "input",
+          text: "Every call describes all the tools, so the context is partly full before you ask a question. The drawing shows five tools.",
+        },
+      ],
+      callout:
+        "A tool is a choice that the model must make. Two dozen tools are two dozen ways to choose.",
+      changed: [],
+      chapter: "setup",
+      id: "every-function-becomes-a-tool",
+      label: "Every function becomes a tool",
+      metrics: { calls: "—", cannot: 0, mistakes: "—", tools: 24 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.4 }),
+        model("model", { at: [3, 1] }),
+        tool("people", { at: [1, 0], block: "table", label: "List people" }),
+        tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
+        tool("create", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Create event",
+        }),
+        tool("change", {
+          at: [2, 2],
+          block: "calendar",
+          label: "Change event",
+        }),
+        tool("remove", {
+          at: [3, 2],
+          block: "calendar",
+          label: "Delete event",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "model",
+          text: "You ask: move the team meeting to Thursday. The model must pick one tool out of two dozen, and some of them sound alike.",
+        },
+        {
+          at: "create",
+          text: "The model picks create event. Now there are two team meetings, one on the old day and one on Thursday. The harness did what the model asked. Nothing failed, so nobody saw the mistake.",
+        },
+      ],
+      callout: "Many tools that sound alike invite the wrong choice.",
+      changed: [
+        "The model asks for create event",
+        "The meeting exists two times",
+      ],
+      chapter: "problem",
+      id: "the-wrong-tool",
+      label: "It picks the wrong tool",
+      metrics: { calls: 5, cannot: 0, mistakes: 4, tools: 24 },
+      predict: {
+        answer:
+          "Two team meetings. Create event adds a meeting on Thursday and does not remove the old one. Nothing fails, so nobody sees the mistake.",
+        options: [
+          "One meeting, on Thursday",
+          "Two team meetings",
+          "An error message",
+        ],
+        question:
+          "You ask the agent to move the team meeting to Thursday. The model picks the tool create event, and the harness runs it. What do you find in the calendar?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.45 }),
+        model("model", { at: [3, 1], note: "create?" }),
+        tool("people", { at: [1, 0], block: "table", label: "List people" }),
+        tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
+        tool("create", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Create event",
+          note: "wrong tool",
+          tone: "red",
+        }),
+        tool("change", {
+          at: [2, 2],
+          block: "calendar",
+          label: "Change event",
+        }),
+        tool("remove", {
+          at: [3, 2],
+          block: "calendar",
+          label: "Delete event",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runcreate", "harness", "create", {
+          highlight: true,
+          label: "runs",
+        }),
+        packet("twice", "runcreate", { label: "a second one", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "change",
+          text: "The next time the model picks change event. That tool wants the meeting as a long code and the day as an exact date.",
+        },
+        {
+          at: "input",
+          text: "List events returned thirty rows of codes. The model copies the wrong code and writes the day as next Thursday. The tool answers: error, invalid input. That tells the model nothing, so the model tries the same thing again.",
+        },
+      ],
+      callout:
+        "The model picks the wrong tool, or it fills in the right tool wrongly. These are the two common failures of tool use.",
+      changed: [
+        "The model asks for change event",
+        "The tool rejects what it filled in",
+        "Rows of codes fill the context",
+      ],
+      chapter: "problem",
+      id: "filled-in-wrong",
+      label: "The right tool, filled in wrong",
+      metrics: { calls: 7, cannot: 0, mistakes: 4, tools: 24 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Context",
+          level: 0.6,
+          note: "rows of codes",
+        }),
+        model("model", { at: [3, 1], note: "tries again" }),
+        tool("people", { at: [1, 0], block: "table", label: "List people" }),
+        tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
+        tool("create", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Create event",
+        }),
+        tool("change", {
+          at: [2, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Change event",
+          note: "invalid input",
+          tone: "red",
+        }),
+        tool("remove", {
+          at: [3, 2],
+          block: "calendar",
+          label: "Delete event",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runchange", "harness", "change", {
+          highlight: true,
+          label: "runs",
+        }),
+        packet("result", "call", { label: "error", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "schedule",
+          text: "Build tools for the jobs of the agent, and do not copy the functions of the system. One tool, schedule meeting, finds a free hour for the people that you name and books it. Another tool, move meeting, takes a title and a new day.",
+        },
+        {
+          at: "input",
+          text: "The work to join small steps now happens in the tool, in code. The model makes one choice among a small number of clear tools, and fewer descriptions fill the context.",
+        },
+      ],
+      callout:
+        "Give the agent a small number of tools shaped like its tasks. Do not give it the full system one function at a time.",
+      changed: [
+        "The small tools are gone",
+        "Task-shaped tools replace them",
+        "The context is smaller",
+      ],
+      chapter: "technique",
+      id: "fewer-tools-shaped-like-the-task",
+      label: "Fewer tools, shaped like the task",
+      lever: {
+        goal: {
+          found:
+            "The model makes one choice among four clear tools, so it makes fewer mistakes. Some mistakes remain. The next steps remove them.",
+          reading: "one tool call, and two mistakes in ten tasks",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Two dozen small tools",
+            reading: "five tool calls, and four mistakes in ten tasks",
+          },
+          {
+            label: "Four task-shaped tools",
+            reading: "one tool call, and two mistakes in ten tasks",
+            spot: ["schedule", "move"],
+          },
+        ],
+        outcome: "To move one meeting",
+        prompt: "The agent has",
+        task: "The numbers are the example of this lesson. Pick each set of tools. Find how many mistakes remain with the better set.",
+      },
+      metrics: { calls: 1, cannot: 0, mistakes: 2, tools: 4 },
+      predict: {
+        answer:
+          "Offer fewer tools, each shaped like a full task such as the move of a meeting. The small steps happen in the tool.",
+        options: [
+          "Offer fewer tools, each for a full task",
+          "Write a longer description for each tool",
+          "Add a tool that picks the right tool",
+        ],
+        question:
+          "The model chooses wrongly among two dozen small tools. What can you change in the tools, and not in the model?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [3, 1] }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Schedule meeting",
+        }),
+        tool("move", {
+          at: [2, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Move meeting",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "input",
+          text: "The result of a tool goes into the context, and the model reads it. So return what a person wants to read: team meeting, Thursday at ten, room Oak, with Ana and Ben.",
+        },
+        "Omit internal codes that the model cannot use. Return little: the meeting that matches, and never the full calendar. A long result fills the context, costs more and hides the line that matters.",
+      ],
+      callout:
+        "Write the result of a tool for a reader. Names are better than codes, and short is better than complete.",
+      changed: ["The result holds names and times", "The result is short"],
+      chapter: "technique",
+      id: "results-that-carry-meaning",
+      label: "Results that carry meaning",
+      metrics: { calls: 1, cannot: 0, mistakes: 1, tools: 4 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.12,
+        }),
+        model("model", { at: [3, 1] }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Schedule meeting",
+        }),
+        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { label: "runs" }),
+        packet("result", "call", { label: "names, no codes", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "The agent still makes mistakes, so an error is part of the conversation. The harness puts the error in the context like each other result.",
+        {
+          at: "move",
+          text: "Invalid input helps nobody. Write the error as an instruction: that day is in the past, today is Tuesday, give a later day. The model reads the error and corrects itself on the next turn.",
+        },
+      ],
+      callout:
+        "In an error message, the tool can tell the agent how to do it right.",
+      changed: ["The tool refuses a past day", "The error says what to send"],
+      chapter: "technique",
+      id: "errors-that-say-what-to-do",
+      label: "Errors that say what to do",
+      metrics: { calls: 2, cannot: 0, mistakes: "1, then fixed", tools: 4 },
+      predict: {
+        answer:
+          "What was wrong and what to send. The model reads the error in the context, so the error can be an instruction for the next turn.",
+        options: [
+          "Only that the call failed",
+          "What was wrong and what to send",
+          "The internal code of the error",
+        ],
+        question:
+          "The tool answered: error, invalid input. The model tried the same thing again. What must an error say so that the model can correct itself?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.14 }),
+        model("model", { at: [3, 1], note: "corrects" }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Schedule meeting",
+        }),
+        tool("move", {
+          at: [2, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Move meeting",
+          note: "says why",
+          tone: "amber",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { label: "runs" }),
+        packet("result", "call", { label: "give a later day" })
+      ),
+    },
+    {
+      body: [
+        "A mistake that the model cannot make is better than a good error. Look at each value that the model fills in, and ask how it can go wrong.",
+        {
+          at: "schedule",
+          text: "The room was free text, so the model invented rooms. Make the room a pick from the list of real rooms. The person who books was a field, so the model could book in another name. Let your code fill in that field.",
+        },
+      ],
+      callout:
+        "Shape each value so that a wrong value does not fit. Do not ask the model for what your code already knows.",
+      changed: [
+        "The room is a pick from a list",
+        "Code fills in who books",
+        "The meeting moves in one call",
+      ],
+      chapter: "solution",
+      id: "make-the-mistake-impossible",
+      label: "Make the mistake impossible",
+      lever: {
+        goal: {
+          found:
+            "Only the request holds the new day, so the model must fill it in. The tool can still refuse a wrong day and say what to send.",
+          reading: "the model fills it in, and a clear error guards it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The room",
+            reading: "a pick from a list: an invented room does not fit",
+          },
+          {
+            label: "The new day",
+            reading: "the model fills it in, and a clear error guards it",
+          },
+          {
+            label: "The person who books",
+            reading: "code fills it in: the model cannot change it",
+          },
+        ],
+        outcome: "How to shape it",
+        prompt: "The tool needs",
+        task: "Pick each value. Find the value that you cannot fix before the model fills it in.",
+      },
+      metrics: { calls: 1, cannot: 0, mistakes: 0, tools: 4 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
+        model("model", { at: [3, 1] }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Schedule meeting",
+          note: "fixed choices",
+        }),
+        tool("move", {
+          at: [2, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Move meeting",
+          note: "fixed choices",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { highlight: true, label: "runs" }),
+        packet("answer", "ask", { label: "moved", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "model",
+          text: "You ask for a meeting every two weeks. No tool can do that. Each new kind of task is a tool that you must build.",
+        },
+        "Good tools also come from what you see. You run real tasks, read where the agent went wrong and change the tool. A fix that helps one model does not always help another.",
+        "Most of this advice comes from the tests of the vendors. Use it as a start and measure on your own tasks.",
+      ],
+      callout:
+        "Fewer, stricter tools mean fewer mistakes and fewer things that the agent can do. You choose where that line is.",
+      changed: ["A request arrives that no tool covers"],
+      chapter: "trade-off",
+      id: "only-what-you-shaped",
+      label: "A shaped tool does only what you shaped",
+      lever: {
+        goal: {
+          found:
+            "The model can combine the small tools into this task, and the shaped tools cannot do it. Reach costs mistakes, and fewer mistakes cost reach.",
+          reading: "the model can combine them, with more mistakes",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Four task-shaped tools",
+            reading: "no tool fits, until you build one",
+            spot: ["schedule", "move"],
+          },
+          {
+            label: "Two dozen small tools",
+            reading: "the model can combine them, with more mistakes",
+          },
+        ],
+        outcome: "For a meeting every two weeks",
+        prompt: "The agent has",
+        task: "Pick each set of tools. Find the set that can do this request, and look at its price.",
+      },
+      metrics: { calls: "—", cannot: 1, mistakes: 0, tools: 4 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "every two weeks?" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
+        model("model", {
+          at: [3, 1],
+          highlight: true,
+          note: "no tool fits",
+          tone: "red",
+        }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Schedule meeting",
+        }),
+        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { dashed: true, label: "runs" })
+      ),
+    },
+    {
+      body: [
+        "An agent misuses tools in two ways: it picks the wrong tool, or it fills in the right tool wrongly.",
+        "Offer a small number of tools shaped like tasks. Return results that a reader can use. Write errors that say what to do. Shape each value so that the wrong value does not fit.",
+        "The price is reach: the agent can do only what its tools allow, and you must keep the tools up to date.",
+      ],
+      callout:
+        "Next: tools that you did not write, from the systems that you already use.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { calls: 1, cannot: 1, mistakes: 0, tools: 4 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
+        model("model", { at: [3, 1] }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Schedule meeting",
+        }),
+        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { label: "runs" })
+      ),
+    },
+  ],
+  subtitle: "Why agents pick and fill in tools wrongly, and how to shape them",
+  title: "Tools an agent cannot misuse",
+  volatility: "evergreen",
+});

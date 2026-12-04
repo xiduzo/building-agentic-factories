@@ -25,10 +25,10 @@ export default defineLesson({
     {
       body: [
         "You ask: book a room for the team meeting tomorrow. That is more than one look-up.",
-        "Someone has to read the calendar, find a free hour, look for a room that is free then, and book it. Each step needs the result of the one before.",
+        "Someone must read the calendar, find a free hour, find a room that is free at that hour, and book it. Each step needs the result of the step before.",
       ],
       callout:
-        "Real work is a chain of steps, and each step depends on the last.",
+        "Real work is a chain of steps, and each step depends on the step before.",
       changed: [],
       chapter: "setup",
       id: "more-than-one-step",
@@ -36,45 +36,68 @@ export default defineLesson({
       metrics: { calls: 0, pushes: 0, ran: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.05 }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.05 }),
         model("model", { at: [3, 1] }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         packet("task", "ask", { label: "the task" })
       ),
     },
     {
       body: [
-        "With the harness from the last lesson, the model asks for the calendar and gets it. Then it answers: you are free at ten. Shall I look for a room?",
-        "You say yes. It finds a room and asks again. You are carrying the work from step to step.",
+        {
+          at: "model",
+          text: "With the harness from the last lesson, the model asks for the calendar and gets the result. Then the model answers: you are free at ten. Shall I look for a room?",
+        },
+        {
+          at: "you",
+          text: "You say yes. The model finds a room and asks again. You carry the work from step to step.",
+        },
       ],
       callout: "If you must say go on after every step, you are the loop.",
-      changed: ["One tool ran, then the work stopped", "You had to push"],
+      changed: ["One tool ran, then the work stopped", "You had to say go on"],
       chapter: "problem",
       id: "it-stops-after-one-step",
       label: "It stops after one step",
       metrics: { calls: 2, pushes: 1, ran: 1 },
+      predict: {
+        answer:
+          "The work stops. That harness runs one tool and calls the model one more time. The model answers you, and you must tell it to continue.",
+        options: [
+          "The harness does the other steps too",
+          "The work stops with an answer to you",
+          "The model books a room without the calendar",
+        ],
+        question:
+          "The harness from the last lesson runs one tool and then calls the model one more time. What happens to this task after the first tool?",
+        right: 1,
+      },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "go on" }),
-        app("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.12 }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" })
       ),
     },
     {
       body: [
-        "Give the harness one rule. If the reply is a request for a tool, run the tool, add the result, and call the model again.",
-        "If the reply is plain text, stop and show it to you. The harness repeats this without asking.",
+        {
+          at: "harness",
+          text: "Give the harness one rule. If the reply is a request for a tool, run the tool, add the result, and call the model again.",
+        },
+        "If the reply is plain text, stop and show the text to the person. The harness repeats this rule and does not ask you.",
       ],
       callout:
         "Call, run the tool, add the result, call again. That is the loop.",
@@ -85,46 +108,87 @@ export default defineLesson({
       metrics: { calls: 2, pushes: 0, ran: 1 },
       predict: {
         answer:
-          "The harness can do it: after each tool result it calls the model again, until the reply is no longer a request.",
+          "The harness can do it. After each tool result it calls the model again, until the reply is not a request.",
+        options: [
+          "The harness, until a reply is not a request",
+          "The model, which calls itself again",
+          "The harness, with one more call each time",
+        ],
         question:
-          "You keep saying go on. What could take over that job, and how would it know when to stop?",
+          "You say go on after each step. Which part can do that for you, and when does it stop?",
+        right: 0,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], highlight: true, label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.12 }),
+        app("harness", {
+          at: [1, 1],
+          block: "rack",
+          highlight: true,
+          label: "Harness",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         packet("turn", "call", { label: "result" })
       ),
     },
     {
       body: [
-        "Now the task runs through. The model asks for the calendar, then for free rooms, then to book one. The harness runs each request.",
-        "The last reply is plain text: the room is booked for ten. The loop ends and you see the answer.",
+        {
+          at: "harness",
+          text: "Now the task runs to the end. The model asks for the calendar, then for free rooms, then to book one room. The harness runs each request.",
+        },
+        {
+          at: "model",
+          text: "The last reply is plain text: the room is booked for ten. The loop ends and you see the answer.",
+        },
       ],
       callout:
         "You asked once. The model chose each next step from the last result.",
-      changed: ["Three tools ran in a row", "The loop ended on a plain answer"],
+      changed: [
+        "Three tools ran in a row",
+        "The loop ended with a plain answer",
+      ],
       chapter: "solution",
       id: "it-runs-to-the-end",
       label: "It runs to the end",
+      lever: {
+        goal: {
+          found:
+            "Each tool needs one model call that asks for it. One more call writes the plain answer that ends the loop.",
+          reading: 7,
+        },
+        kind: "dial",
+        min: 1,
+        outcome: "Model calls",
+        prompt: "The task needs {{value}} tools in a row.",
+        readings: [2, 3, 4, 5, 6, 7],
+        start: 3,
+        task: "Make the task as long as you can. Then make it as short as you can. Compare the model calls with the tools each time.",
+      },
       metrics: { calls: 4, pushes: 0, ran: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.3 }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "booked" }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], highlight: true, label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Rooms",
+        }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { highlight: true, label: "runs" }),
         packet("answer", "ask", { label: "booked", tone: "green" })
@@ -132,63 +196,142 @@ export default defineLesson({
     },
     {
       body: [
-        "This is what people mean by an agent: a model, in a loop, with tools.",
-        "The model decides the next step. The harness carries it out. Nobody wrote the order of the steps down in advance.",
+        "People call this an agent: a model, in a loop, with tools.",
+        { at: "model", text: "The model decides the next step." },
+        {
+          at: "harness",
+          text: "The harness does that step. Nobody wrote the order of the steps before the work started.",
+        },
       ],
       callout:
-        "An agent is a model that uses tools in a loop until it says it is done.",
+        "An agent is a model that uses tools in a loop until it says that it is done.",
       changed: ["Nothing new in the drawing: this is an agent"],
       chapter: "insight",
       id: "this-is-an-agent",
       label: "This is an agent",
+      lever: {
+        goal: {
+          found:
+            "Without the loop the work stops after each tool, and you must say go on. The loop makes a chatbot with tools an agent.",
+          reading: "a chatbot that stops after each step",
+        },
+        kind: "switches",
+        otherwise: "a program with no model",
+        outcome: "You have",
+        prompt: "The system has",
+        rules: [
+          { on: [0, 1, 2], reading: "an agent" },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "a chatbot that stops after each step",
+          },
+          { off: [2], on: [0], reading: "a model that only writes text" },
+        ],
+        switches: [
+          { label: "A model", on: true },
+          { label: "A loop", on: true },
+          { label: "Tools", on: true },
+        ],
+        task: "Remove one part at a time. Find what remains when only the loop is off.",
+      },
       metrics: { calls: 4, pushes: 0, ran: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], highlight: true, label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.3 }),
+        app("harness", {
+          at: [1, 1],
+          block: "rack",
+          highlight: true,
+          label: "Harness",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], highlight: true }),
-        tool("calendar", { at: [1, 0], highlight: true, label: "Calendar" }),
-        tool("rooms", { at: [1, 2], highlight: true, label: "Rooms" }),
+        tool("calendar", {
+          at: [1, 0],
+          block: "calendar",
+          highlight: true,
+          label: "Calendar",
+        }),
+        tool("rooms", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Rooms",
+        }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" })
       ),
     },
     {
       body: [
-        "Every turn sends everything again, plus the new result. The input grows with each step, and so does the cost.",
-        "The loop ends when the model stops asking. It may stop too early and call half the work done. It may also never stop. A harness needs a limit on turns.",
+        {
+          at: "input",
+          text: "Every turn sends everything again, plus the new result. The context grows with each step, and the cost grows too.",
+        },
+        {
+          at: "model",
+          text: "The loop ends when the model stops its requests. The model can stop too early and call half the work done. It can also never stop. A harness needs a limit on turns.",
+        },
       ],
       callout:
-        "The model decides when the loop ends. That is the weak spot of every agent.",
+        "The model decides when the loop ends. That is the weak point of every agent.",
       changed: [
         "Many turns later",
-        "The input is nearly full",
+        "The context nearly fills the window",
         "The model still asks for more",
       ],
       chapter: "trade-off",
       id: "no-brake",
       label: "The loop has no brake",
+      lever: {
+        kind: "cut",
+        bars: [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+        ],
+        label: "Context sent, turn by turn",
+        outcome:
+          "The loop stops after turn {{value}}. Turns that never run: {{rest}}. You pay for {{share}} of the context of the full run.",
+        prompt: "Give the harness a limit of {{value}} turns.",
+        start: 20,
+        task: "Move the limit down. Find the limit at which you pay for about half of the context. Count the turns that it cuts.",
+        unit: "Turn",
+      },
       metrics: { calls: 30, pushes: 0, ran: 29 },
+      predict: {
+        answer:
+          "Each turn costs more than the turn before. Every turn sends everything again, plus the new result.",
+        options: [
+          "Each turn costs the same",
+          "Each turn costs more than the turn before",
+          "Later turns cost less",
+        ],
+        question:
+          "Each call sends the full context again, and each tool result adds to the context. What happens to the cost of a turn in a long loop?",
+        right: 1,
+      },
       scene: scene(
         human("you", { at: [0, 1], note: "waiting" }),
-        app("harness", { at: [1, 1], label: "Harness" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
-          label: "Input",
+          label: "Context",
           level: 0.9,
           note: "nearly full",
           tone: "red",
         }),
         model("model", { at: [3, 1], note: "one more" }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" }),
         packet("turn", "call", { label: "all of it", tone: "red" })
@@ -197,10 +340,10 @@ export default defineLesson({
     {
       body: [
         "An agent is a model, in a loop, with tools. The harness calls the model again after every tool result.",
-        "The model chooses each step. That is why an agent can do work nobody scripted.",
-        "Each turn costs more than the last, and the model decides when to stop. Both need a limit from outside.",
+        "The model chooses each step. Thus an agent can do work that nobody wrote as a script.",
+        "Each turn costs more than the turn before, and the model decides when to stop. Both need a limit from outside.",
       ],
-      callout: "Next: written instructions, and why an agent may ignore them.",
+      callout: "Next: who decides that the work is done.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -208,14 +351,15 @@ export default defineLesson({
       metrics: { calls: 30, pushes: 0, ran: 29 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.9 }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.9 }),
         model("model", { at: [3, 1] }),
-        tool("calendar", { at: [1, 0], label: "Calendar" }),
-        tool("rooms", { at: [1, 2], label: "Rooms" }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" })
       ),

@@ -1,0 +1,556 @@
+import { scene } from "@factories/scene/build";
+import {
+  agent,
+  app,
+  contextWindow,
+  human,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+
+export default defineLesson({
+  difficulty: "beginner",
+  id: "sub-agents-as-firewalls",
+  metrics: [
+    { id: "main", label: "Main context used", unit: "%" },
+    { id: "lands", label: "Lands in the main context", unit: "tokens" },
+    { id: "total", label: "Spent in total", unit: "tokens" },
+    { id: "fits", label: "The answer fits your question" },
+  ],
+  minutes: 9,
+  module: "03-context-engineering",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "Your agent writes a proposal with you. Its context holds your brief, the wishes of the client and the current draft.",
+        "Now it needs one thing: what did similar projects cost? The answer is somewhere in a folder with hundreds of old project files.",
+      ],
+      callout: "A small question can need a very large quantity of reading.",
+      changed: [],
+      chapter: "setup",
+      id: "one-question-a-big-search",
+      label: "One question, a big search",
+      metrics: { fits: "—", lands: 0, main: 20, total: 40_000 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Main context",
+          level: 0.2,
+          note: "your brief",
+        }),
+        model("model", { at: [3, 1] }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("run", "harness", "docs", { dashed: true, label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "input",
+          text: "The agent opens file after file. Each page that it reads goes into the context and stays there. The harness sends the page again with each later call.",
+        },
+        {
+          at: "model",
+          text: "The agent finds the costs. But the window is now almost full of old project files, and your brief is a small part of it. The next paragraphs of the proposal drift away from the wishes of the client.",
+        },
+      ],
+      callout:
+        "The agent needed the pages one time. You pay for them for the rest of the session, and they get in the way.",
+      changed: [
+        "The agent reads the full folder",
+        "Every page goes into the main context",
+        "Your brief is a small part of the context",
+      ],
+      chapter: "problem",
+      id: "the-search-floods-the-input",
+      label: "The search floods the context",
+      metrics: { fits: "yes", lands: 150_000, main: 85, total: 190_000 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Main context",
+          level: 0.85,
+          note: "old files",
+          tone: "red",
+        }),
+        model("model", { at: [3, 1], note: "drifts" }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("run", "harness", "docs", { highlight: true, label: "runs" }),
+        packet("pages", "call", { label: "every page", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "sub",
+          text: "Let a second agent do the search. The harness starts it with its own empty context. This is a sub-agent: the same kind of loop, in a separate window.",
+        },
+        {
+          at: "subinput",
+          text: "The main agent writes a task for it: find the cost of similar projects. The context of the sub-agent starts with that message.",
+        },
+      ],
+      callout:
+        "A sub-agent is an agent that a different agent starts, with its own context.",
+      changed: [
+        "A sub-agent starts with an empty context",
+        "The main agent sends it a task",
+      ],
+      chapter: "technique",
+      id: "give-the-search-its-own-input",
+      label: "Give the search its own context",
+      metrics: { fits: "—", lands: 0, main: 21, total: 42_000 },
+      predict: {
+        answer:
+          "In a second agent with its own context. It reads the pages there and sends back only the answer.",
+        options: [
+          "In a second agent with its own context",
+          "In this context, with a summary after it",
+          "In the instruction file",
+        ],
+        question:
+          "The agent needs the answer, not the pages. Where can the reading happen to keep the pages out of this context?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Main context",
+          level: 0.21,
+          note: "your brief",
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          highlight: true,
+          label: "Its context",
+          level: 0.03,
+        }),
+        agent("sub", { at: [3, 2], highlight: true, label: "Sub-agent" }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", {
+          highlight: true,
+          label: "task",
+        }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { dashed: true, label: "searches" }),
+        packet("task", "brief", { label: "find the costs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "subinput",
+          text: "The sub-agent reads the full folder. Its context fills with old files, as before. The difference is the place where that happens.",
+        },
+        {
+          at: "sub",
+          text: "After the search, the sub-agent writes a short summary: three projects and the cost of each. Only the summary goes into the main context. The harness discards the context of the sub-agent.",
+        },
+        {
+          at: "input",
+          text: "The main agent continues with your brief still in view.",
+        },
+      ],
+      callout:
+        "The sub-agent works as a firewall: the bulk stays on its side, and only the answer crosses.",
+      changed: [
+        "The context of the sub-agent fills",
+        "A short summary comes back",
+        "The main context stays small",
+      ],
+      chapter: "solution",
+      id: "only-the-answer-comes-back",
+      label: "Only the answer comes back",
+      metrics: { fits: "yes", lands: 1500, main: 23, total: 235_000 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Main context",
+          level: 0.23,
+          note: "your brief",
+          tone: "green",
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          label: "Its context",
+          level: 0.85,
+          note: "old files",
+        }),
+        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", { label: "task" }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { label: "searches" }),
+        link("back", "sub", "input", { highlight: true, label: "summary" }),
+        packet("answer", "back", { label: "three costs", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "sub",
+          text: "The sub-agent starts empty. It did not see your conversation, or the things that the main agent read. It has the task message and almost nothing else.",
+        },
+        {
+          at: "subinput",
+          text: "Earlier you said: compare only projects from after the price change. The main agent did not put that in the task. The sub-agent returns three older projects, in a tidy summary that is wrong for your purpose.",
+        },
+      ],
+      callout:
+        "The task message is all that the sub-agent knows. A thing that is not in the message does not exist for the sub-agent.",
+      changed: [
+        "The task message left out a condition",
+        "The answer is tidy and wrong",
+      ],
+      chapter: "trade-off",
+      id: "it-knows-only-what-it-was-told",
+      label: "It knows only what it was told",
+      lever: {
+        goal: {
+          found:
+            "The sub-agent knows only the task message. Write the message as for a stranger: the goal, the conditions and what to send back.",
+          reading: "the right projects, in the form that you need",
+        },
+        kind: "switches",
+        otherwise: "the right projects, in the form that you need",
+        outcome: "The sub-agent returns",
+        prompt: "The task message holds",
+        rules: [
+          { off: [0], reading: "nothing useful: it does not know the goal" },
+          { off: [1], reading: "older projects, in a tidy summary" },
+          { off: [2], reading: "the right projects, in a form that it chose" },
+        ],
+        switches: [
+          { label: "The goal: find the costs", on: true },
+          { label: "Only after price change", on: false },
+          { label: "What to send back", on: true },
+        ],
+        task: "Each switch is one part of the task message. Find what the message must hold before the answer fits your question.",
+      },
+      metrics: { fits: "no", lands: 1500, main: 23, total: 235_000 },
+      predict: {
+        answer:
+          "It searches without the condition. The sub-agent sees only the task message, so the condition does not exist for it.",
+        options: [
+          "It asks the main agent for conditions",
+          "It searches without the condition",
+          "It reads the condition in the main context",
+        ],
+        question:
+          "Earlier you told the main agent: compare only projects from after the price change. The task message does not say this. What does the sub-agent do?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Main context",
+          level: 0.23,
+          note: "has the condition",
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          highlight: true,
+          label: "Its context",
+          level: 0.85,
+          note: "no condition",
+          tone: "red",
+        }),
+        agent("sub", {
+          at: [3, 2],
+          label: "Sub-agent",
+          note: "never heard it",
+        }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", {
+          highlight: true,
+          label: "task",
+        }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { label: "searches" }),
+        link("back", "sub", "input", { label: "summary" }),
+        packet("task", "brief", { label: "half the task", tone: "red" }),
+        packet("answer", "back", { label: "wrong projects", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "sub",
+          text: "You correct the task message and run the search again. The right projects come back. But a summary is a choice, and the sub-agent does not know what you need next.",
+        },
+        {
+          at: "subinput",
+          text: "The summary gives the totals. It leaves out a remark in one file: that price did not include travel.",
+        },
+        {
+          at: "input",
+          text: "The main agent cannot ask about a remark that it never saw, and you cannot ask about it either.",
+        },
+      ],
+      callout:
+        "A summary is short because it leaves things out. From the outside you cannot see which things.",
+      changed: [
+        "The task message is complete",
+        "The summary leaves out a remark",
+      ],
+      chapter: "trade-off",
+      id: "the-summary-can-lose-what-mattered",
+      label: "The summary can lose what mattered",
+      lever: {
+        goal: {
+          found:
+            "Each run pays for the full reading again, because a new sub-agent starts empty. The main context gets only a short summary each time.",
+          reading: 625_000,
+        },
+        kind: "dial",
+        min: 0,
+        outcome: "Spent in total",
+        prompt: "A sub-agent runs the search {{value}} times.",
+        readings: [40_000, 235_000, 430_000, 625_000],
+        start: 2,
+        task: "The numbers are an example. Each run is a full search by a new sub-agent. Run the search one more time, then go back to no search. Look at the total each time.",
+        unit: "tokens",
+      },
+      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
+      predict: {
+        answer:
+          "No. The main agent never saw the remark, and the harness discarded the context of the sub-agent. Nobody on the main side knows that the remark exists.",
+        options: [
+          "No, it never saw the remark",
+          "Yes, the pages are in its context",
+          "Yes, the sub-agent keeps its context",
+        ],
+        question:
+          "The sub-agent returns a short summary with the totals. One file held a remark that the summary left out. Can the main agent ask about that remark?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Main context",
+          level: 0.24,
+          note: "totals only",
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          highlight: true,
+          label: "Its context",
+          level: 0.85,
+          note: "the remark",
+          tone: "amber",
+        }),
+        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", { label: "task" }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { label: "searches" }),
+        link("back", "sub", "input", { highlight: true, label: "summary" }),
+        packet("answer", "back", { label: "totals only" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "subinput",
+          text: "The main context stayed small, but the reading still happened and you paid for it. The sub-agent also had to find its way first, and the main agent knew part of that way already.",
+        },
+        "So the total goes up, and sometimes the wait too. The makers of these harnesses say so in their own guides. The sub-agent uses the same model on the same question: you get a clean context, not a better answer.",
+        "A sub-agent pays when the reading is large and the answer is small: a search, a pile of logs. It does not pay when the job needs the full conversation.",
+      ],
+      callout:
+        "Use a sub-agent to keep bulk out, when a short answer is all that you need back.",
+      changed: ["Nothing new in the drawing: count both contexts"],
+      chapter: "trade-off",
+      id: "more-tokens-in-total",
+      label: "More tokens in total",
+      lever: {
+        goal: {
+          found:
+            "This job needs your brief, the wishes of the client and the draft. A sub-agent starts empty, so the main agent must do it.",
+          reading: "the main agent: the job needs the full conversation",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Find a date in old mail",
+            reading: "a sub-agent: much reading, a short answer",
+            spot: ["sub", "subinput"],
+          },
+          {
+            label: "Improve the draft",
+            reading: "the main agent: the job needs the full conversation",
+            spot: ["model", "input"],
+          },
+          {
+            label: "Find an error in logs",
+            reading: "a sub-agent: much reading, a short answer",
+            spot: ["sub", "subinput"],
+          },
+        ],
+        outcome: "Give it to",
+        prompt: "The job is",
+        task: "Pick each job. Find the job that you must not give to a sub-agent.",
+      },
+      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Main context",
+          level: 0.24,
+          note: "small",
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          highlight: true,
+          label: "Its context",
+          level: 0.85,
+          note: "also paid for",
+        }),
+        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        tool("docs", {
+          at: [2, 3],
+          block: "filebox",
+          label: "Project files",
+          note: "hundreds",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", { label: "task" }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { label: "searches" }),
+        link("back", "sub", "input", { label: "summary" })
+      ),
+    },
+    {
+      body: [
+        "A large search fills the context with material that you need one time. A sub-agent does that work in its own context and returns a short summary.",
+        "The price: the sub-agent knows only its task message, its summary can drop important things, and the total number of tokens goes up.",
+        "Write the task message as for a stranger: the goal, the conditions and what to send back.",
+      ],
+      callout:
+        "Next: guardrails. Until now the model read your rules as advice. Now the harness enforces one.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          label: "Main context",
+          level: 0.24,
+        }),
+        model("model", { at: [3, 1] }),
+        contextWindow("subinput", {
+          at: [2, 2],
+          label: "Its context",
+          level: 0.03,
+        }),
+        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        tool("docs", { at: [2, 3], block: "filebox", label: "Project files" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("brief", "harness", "subinput", { label: "task" }),
+        link("subread", "subinput", "sub", { label: "reads" }),
+        link("subwrite", "sub", "subinput", { label: "writes" }),
+        link("search", "sub", "docs", { label: "searches" }),
+        link("back", "sub", "input", { label: "summary" })
+      ),
+    },
+  ],
+  subtitle:
+    "How to keep a bulky search out of the context, and what the detour costs",
+  title: "Sub-agents as context firewalls",
+  volatility: "evergreen",
+});

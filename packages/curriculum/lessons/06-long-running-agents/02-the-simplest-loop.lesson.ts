@@ -1,0 +1,617 @@
+import { scene } from "@factories/scene/build";
+import {
+  agent,
+  app,
+  contextWindow,
+  gate,
+  human,
+  instructions,
+  link,
+  packet,
+  repository,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+
+export default defineLesson({
+  difficulty: "intermediate",
+  id: "the-simplest-loop",
+  metrics: [
+    { id: "byhand", label: "Times you pressed start" },
+    { id: "rounds", label: "Rounds in this run" },
+    { id: "broken", label: "Broken rounds saved" },
+    { id: "working", label: "Items that work" },
+  ],
+  minutes: 9,
+  module: "06-long-running-agents",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        {
+          at: "plan",
+          text: "The booking site from the last lesson is partly built. Its state is in files: a plan with the open items, and notes.",
+        },
+        {
+          at: "prompt",
+          text: "Each session does one item and stops. Then you start the next session. The prompt is always the same: read the plan, take the most important open item, build it, save, stop.",
+        },
+      ],
+      callout:
+        "When each session gets the same prompt, you can start a session without thought.",
+      changed: [],
+      chapter: "setup",
+      id: "the-same-prompt",
+      label: "You start every session yourself",
+      metrics: { broken: 0, byhand: 3, rounds: 3, working: 13 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "start" }),
+        instructions("prompt", {
+          at: [1, 0],
+          label: "Prompt",
+          note: "always the same",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        repository("repo", { at: [4, 1], label: "Repository" }),
+        link("byhand", "you", "session", { label: "starts" }),
+        link("typed", "prompt", "session", { label: "prompt" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("write", "session", "repo", { label: "saves" }),
+        packet("go", "byhand", { label: "start" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "you",
+          text: "By evening, you started eight sessions. Then you go home, and nothing happens until morning.",
+        },
+        "You saw this before with one tool call: the work stopped until you said continue. This is the same job, one level higher.",
+      ],
+      callout: "If the work moves only when you press start, you are the loop.",
+      changed: ["You started eight sessions", "At night nothing runs"],
+      chapter: "problem",
+      id: "you-are-the-loop-again",
+      label: "You are the loop again",
+      metrics: { broken: 0, byhand: 8, rounds: 8, working: 18 },
+      scene: scene(
+        human("you", {
+          at: [0, 1],
+          highlight: true,
+          note: "gone home",
+          tone: "red",
+        }),
+        instructions("prompt", {
+          at: [1, 0],
+          label: "Prompt",
+          note: "always the same",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.02 }),
+        agent("session", { at: [2, 1], label: "Fresh session", note: "idle" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        repository("repo", { at: [4, 1], label: "Repository" }),
+        link("byhand", "you", "session", {
+          dashed: true,
+          highlight: true,
+          label: "starts",
+        }),
+        link("typed", "prompt", "session", { label: "prompt" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("write", "session", "repo", { label: "saves" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "loop",
+          text: "Write a script of a few lines. It starts a fresh session, gives it the prompt, and waits until the session stops. Then it does that again. It never stops by itself.",
+        },
+        {
+          at: "plan",
+          text: "The script knows nothing about the work. All the knowledge is in the prompt, the plan and the notes.",
+        },
+        {
+          at: "session",
+          text: "Each round starts with an empty context and takes one item.",
+        },
+      ],
+      callout:
+        "The simplest long-running setup: the same prompt, given to a fresh window, again and again.",
+      changed: [
+        "An outer loop stands between you and the session",
+        "You start it once",
+        "The loop starts each round",
+      ],
+      chapter: "technique",
+      id: "a-loop-around-the-agent",
+      label: "A loop around the agent",
+      metrics: { broken: 0, byhand: 9, rounds: 1, working: 19 },
+      predict: {
+        answer:
+          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh session that reads the plan, does one item and stops.",
+        options: [
+          "A longer prompt that lists all items",
+          "A script that starts the agent again and again",
+          "A second agent that plans the work",
+        ],
+        question:
+          "You give each session the same prompt. What is the smallest thing that can start the sessions for you?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("prompt", {
+          at: [1, 0],
+          label: "Prompt",
+          note: "always the same",
+        }),
+        app("loop", {
+          at: [1, 1],
+          block: "rack",
+          highlight: true,
+          label: "Outer loop",
+          tone: "green",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        repository("repo", { at: [4, 1], label: "Repository" }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", {
+          highlight: true,
+          label: "new round",
+        }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("write", "session", "repo", { label: "saves" }),
+        packet("again", "round", { label: "again", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "repo",
+          text: "By morning, the loop ran sixty rounds. The site does not start.",
+        },
+        {
+          at: "session",
+          text: "Round twelve saved work with a fault in it. Nothing stopped it. Each later round built on the fault, and some rounds marked their item as working.",
+        },
+        {
+          at: "loop",
+          text: "The loop continues with good work and with bad work. It cannot tell the difference.",
+        },
+      ],
+      callout:
+        "A loop with nothing that pushes back saves bad work as easily as good work.",
+      changed: [
+        "Sixty rounds ran in the night",
+        "A round saved a fault and later rounds built on it",
+        "The site does not start",
+      ],
+      chapter: "problem",
+      id: "broken-in-the-morning",
+      label: "You wake up to broken work",
+      lever: {
+        goal: {
+          found:
+            "A fault in round one breaks all sixty rounds, because each later round builds on it. The loop does not stop.",
+          reading: 60,
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Round one",
+            reading: 60,
+          },
+          {
+            label: "Round twelve",
+            reading: 49,
+          },
+          {
+            label: "Round thirty",
+            reading: 31,
+          },
+          {
+            label: "Round sixty",
+            reading: 1,
+          },
+        ],
+        outcome: "Broken rounds saved",
+        prompt: "A round saves a fault in",
+        task: "The loop runs sixty rounds. Pick the round that saves the fault. Find the fault that breaks the most rounds.",
+      },
+      metrics: { broken: 49, byhand: 9, rounds: 60, working: 0 },
+      predict: {
+        answer:
+          "It continues. The script knows nothing about the work, so it cannot see a fault. Each later round builds on the fault.",
+        options: [
+          "It stops at the fault",
+          "It repairs the fault in the next round",
+          "It continues and builds on the fault",
+        ],
+        question:
+          "The loop runs all night with nobody awake. One round saves work with a fault in it. What does the loop do next?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], note: "morning" }),
+        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        app("loop", {
+          at: [1, 1],
+          block: "rack",
+          label: "Outer loop",
+          note: "still going",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        repository("repo", {
+          at: [4, 1],
+          highlight: true,
+          label: "Repository",
+          note: "does not start",
+          tone: "red",
+        }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("write", "session", "repo", { highlight: true, label: "saves" }),
+        packet("fault", "write", { label: "fault", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "You go back to the last good save point. Then you put checks in each round: the tests, and a checker that reads the code for mistakes and does not run it.",
+        {
+          at: "checks",
+          text: "A round can save only when each check passes. When a check fails, its output goes back to the session. The session must repair the work first.",
+        },
+        "People who run such loops call this backpressure. The checks run in each round.",
+      ],
+      callout:
+        "Backpressure is a check in the round that bad work cannot pass.",
+      changed: [
+        "Checks stand before the repository",
+        "A round saves work only when the checks pass",
+      ],
+      chapter: "technique",
+      id: "checks-that-push-back",
+      label: "Checks that push back",
+      lever: {
+        goal: {
+          found:
+            "Sixty rounds run the checks sixty times. Checks of eight minutes use eight hours of the night. Thus the checks must be fast.",
+          reading: 8,
+        },
+        kind: "dial",
+        min: 1,
+        outcome: "Hours of checks in sixty rounds",
+        prompt: "Minutes for the checks in one round: {{value}}.",
+        readings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        start: 1,
+        task: "The numbers are an example. A night has sixty rounds, and each round runs the checks. Find the check time that uses eight hours.",
+      },
+      metrics: { broken: 0, byhand: 10, rounds: 0, working: 18 },
+      predict: {
+        answer:
+          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure goes back to the session, and the session repairs the work.",
+        options: [
+          "A stricter prompt",
+          "Checks in each round before the save",
+          "Fewer rounds each night",
+        ],
+        question:
+          "The loop saved a fault and built on it. What can stop bad work before the save, with nobody awake?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        gate("checks", {
+          at: [3, 1],
+          highlight: true,
+          label: "Checks",
+          note: "pass or repair",
+          tone: "green",
+        }),
+        repository("repo", { at: [4, 1], label: "Repository" }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("try", "session", "checks", { highlight: true, label: "tries" }),
+        link("save", "checks", "repo", { dashed: true, label: "if all pass" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "repo",
+          text: "You start the loop again. By morning, sixty more rounds ran, and the site still starts.",
+        },
+        {
+          at: "checks",
+          text: "Eleven rounds had a check that failed. Each of them repaired its work in the round, or stopped without a save. The next round started from good work.",
+        },
+      ],
+      callout:
+        "With backpressure, a bad round costs one round. Without backpressure, it costs each round after it.",
+      changed: [
+        "Sixty rounds ran",
+        "The checks stopped work that failed",
+        "The loop saved no broken round",
+      ],
+      chapter: "solution",
+      id: "the-second-night",
+      label: "The second night",
+      metrics: { broken: 0, byhand: 10, rounds: 60, working: 36 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "morning" }),
+        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        gate("checks", {
+          at: [3, 1],
+          highlight: true,
+          label: "Checks",
+          note: "stopped eleven",
+          tone: "green",
+        }),
+        repository("repo", {
+          at: [4, 1],
+          label: "Repository",
+          note: "still starts",
+          tone: "green",
+        }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("try", "session", "checks", { label: "tries" }),
+        link("save", "checks", "repo", { label: "if all pass" }),
+        packet("stopped", "try", { at: 0.8, label: "sent back", tone: "red" }),
+        packet("good", "save", { label: "passes", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "loop",
+          text: "The last items do not come. The loop continues, and the count stays the same.",
+        },
+        {
+          at: "repo",
+          text: "Some rounds build a thing that exists already: the session searched, did not find it, and decided that it was absent. Other rounds save an empty shell.",
+        },
+        {
+          at: "plan",
+          text: "Each round also reads the plan and the notes again from the start. You pay for that each time.",
+        },
+      ],
+      callout:
+        "A loop moves toward what its checks measure. What the checks do not measure, the loop does not protect.",
+      changed: [
+        "Thirty more rounds, one more item",
+        "The repository holds empty shells and things built twice",
+      ],
+      chapter: "trade-off",
+      id: "what-the-checks-do-not-see",
+      label: "What the checks do not see",
+      lever: {
+        goal: {
+          found:
+            "The checks reward work that passes. An empty shell passes, and a thing built twice passes too. The checks do not measure whether the work adds something.",
+          reading: "it passes, but no more items work",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "A working item",
+            reading: "it passes, and one more item works",
+            spot: ["repo"],
+          },
+          {
+            label: "An empty shell",
+            reading: "it passes, but no more items work",
+            spot: ["checks"],
+          },
+          {
+            label: "A thing built twice",
+            reading: "it passes, but no more items work",
+            spot: ["checks"],
+          },
+          {
+            label: "Work that breaks a test",
+            reading: "it fails, and goes back to the session",
+            spot: ["session"],
+          },
+        ],
+        outcome: "At the checks",
+        prompt: "The round wants to save",
+        task: "Pick each kind of work. Find the work that passes the checks but adds no item that works.",
+      },
+      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        app("loop", {
+          at: [1, 1],
+          block: "rack",
+          label: "Outer loop",
+          note: "still going",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+          note: "read again",
+        }),
+        gate("checks", {
+          at: [3, 1],
+          highlight: true,
+          label: "Checks",
+          note: "sees no gap",
+          tone: "amber",
+        }),
+        repository("repo", {
+          at: [4, 1],
+          label: "Repository",
+          note: "shells, doubles",
+          tone: "amber",
+        }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("try", "session", "checks", { label: "tries" }),
+        link("save", "checks", "repo", { highlight: true, label: "passes" }),
+        packet("shell", "save", { label: "empty shell", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "repo",
+          text: "The person who made this loop known is plain about its limits. He does not point it at an existing product. He uses it to start new products. He expects it to bring a new project most of the way, not to the end.",
+        },
+        {
+          at: "you",
+          text: "He also says that it needs a skilled person. This person watches the rounds, and changes the prompt each time the loop fails in the same way.",
+        },
+        "The evidence is stories from people who ran the loop. We found no measured study of how frequently such a loop succeeds.",
+      ],
+      callout:
+        "Use the simple loop on new work, with strong checks and a person who watches. Its author keeps it away from existing products.",
+      changed: ["You are back in the drawing: you watch and tune the prompt"],
+      chapter: "trade-off",
+      id: "where-not-to-use-it",
+      label: "Where its author would not use it",
+      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
+      scene: scene(
+        human("you", {
+          at: [0, 1],
+          highlight: true,
+          note: "watches, tunes",
+        }),
+        instructions("prompt", {
+          at: [1, 0],
+          highlight: true,
+          label: "Prompt",
+          note: "changed",
+        }),
+        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        gate("checks", { at: [3, 1], label: "Checks" }),
+        repository("repo", {
+          at: [4, 1],
+          label: "Repository",
+          note: "new work only",
+        }),
+        link("once", "you", "loop", { label: "once" }),
+        link("tune", "you", "prompt", { highlight: true, label: "tunes" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("try", "session", "checks", { label: "tries" }),
+        link("save", "checks", "repo", { label: "if all pass" })
+      ),
+    },
+    {
+      body: [
+        "A small outer loop gives the same prompt to a fresh session again and again. Each round does one item from the plan.",
+        "Without checks in the round, you wake up to broken work. Checks that reject bad work before the save are backpressure.",
+        "The loop follows its checks and nothing else. Its author uses it only for new projects, with a skilled person who watches.",
+      ],
+      callout:
+        "Next: the plan file. A long written plan goes stale, and a task graph can answer what is ready now.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Plan and notes",
+        }),
+        gate("checks", { at: [3, 1], label: "Checks" }),
+        repository("repo", { at: [4, 1], label: "Repository" }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { label: "new round" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("try", "session", "checks", { label: "tries" }),
+        link("save", "checks", "repo", { label: "if all pass" })
+      ),
+    },
+  ],
+  subtitle:
+    "A few lines that restart the agent all night, and the checks that keep it honest",
+  title: "The simplest loop that keeps going",
+  volatility: "evergreen",
+});

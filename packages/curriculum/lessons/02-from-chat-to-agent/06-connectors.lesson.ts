@@ -1,0 +1,628 @@
+import { scene } from "@factories/scene/build";
+import {
+  app,
+  contextWindow,
+  human,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
+
+export default defineLesson({
+  difficulty: "beginner",
+  id: "connectors",
+  metrics: [
+    { id: "sets", label: "Tool sets written in your team" },
+    { id: "descriptions", label: "Tool descriptions in every call" },
+    { id: "whose", label: "Whose text the model reads" },
+  ],
+  minutes: 8,
+  module: "02-from-chat-to-agent",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "Your agent must plan your week. For that it needs your calendar, the tracker where your team keeps its tasks, and your files.",
+        "Each system needs tools, and somebody must write them. You write a set for each system, shaped as the last lesson showed.",
+      ],
+      callout:
+        "A tool does not come with the system. Somebody writes it for the harness.",
+      changed: [],
+      chapter: "setup",
+      id: "three-systems-one-agent",
+      label: "Three systems, one agent",
+      metrics: { descriptions: 12, sets: 3, whose: "yours" },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "your tools",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "your tools",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Files",
+          note: "your tools",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("mycalendar", "harness", "calendar", { label: "runs" }),
+        link("mytracker", "harness", "tracker", { label: "runs" }),
+        link("myfiles", "harness", "files", { label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "other",
+          text: "A colleague uses another harness. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
+        },
+        "Three systems and two harnesses make six sets to write and maintain. The maker of the calendar system knows it best, but cannot write a set for every harness that exists.",
+      ],
+      callout:
+        "Without an agreed way to connect, every pair of harness and system is its own piece of work.",
+      changed: ["A second harness appears", "Your tools do not fit it"],
+      chapter: "problem",
+      id: "written-again-for-every-harness",
+      label: "Written again for every harness",
+      metrics: { descriptions: 12, sets: 6, whose: "yours" },
+      predict: {
+        answer:
+          "No. Her harness describes and runs tools in its own way, so your sets do not fit. She must write them again.",
+        options: [
+          "Yes, a tool works in every harness",
+          "Yes, after she copies your files",
+          "No, she must write them again",
+        ],
+        question:
+          "You wrote three sets of tools for your harness. A colleague uses another harness. Can she use your sets?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "your tools",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "your tools",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Files",
+          note: "your tools",
+        }),
+        app("other", {
+          at: [2, 3],
+          block: "rack",
+          highlight: true,
+          label: "Other harness",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("mycalendar", "harness", "calendar", { label: "runs" }),
+        link("mytracker", "harness", "tracker", { label: "runs" }),
+        link("myfiles", "harness", "files", { label: "runs" }),
+        link("othercalendar", "other", "calendar", {
+          dashed: true,
+          label: "no fit",
+        }),
+        link("othertracker", "other", "tracker", {
+          dashed: true,
+          label: "no fit",
+        }),
+        link("otherfiles", "other", "files", { dashed: true, label: "no fit" })
+      ),
+    },
+    {
+      body: [
+        "The fix is an open standard: a public agreement on how a harness and a system talk to each other. Anybody can build to it.",
+        {
+          at: "calendar",
+          text: "For the calendar, somebody now builds one connector: a small program that offers the tools of the calendar in the agreed way. Often the maker of the system builds it. Every harness that follows the standard can use it.",
+        },
+      ],
+      callout:
+        "One connector for each system, one standard for all harnesses. Somebody does the work one time.",
+      changed: [
+        "Each system has one connector",
+        "The two harnesses use the same three",
+      ],
+      chapter: "technique",
+      id: "one-connector-per-system",
+      label: "One connector per system",
+      lever: {
+        goal: {
+          found:
+            "The number of connectors stays at three. One connector for each system works in every harness that follows the standard.",
+          reading: "three connectors, in place of eighteen sets",
+        },
+        kind: "dial",
+        min: 2,
+        outcome: "Work to do",
+        prompt: "{{value}} harnesses use the three systems.",
+        readings: [
+          "three connectors, in place of six sets",
+          "three connectors, in place of nine sets",
+          "three connectors, in place of twelve sets",
+          "three connectors, in place of fifteen sets",
+          "three connectors, in place of eighteen sets",
+        ],
+        start: 2,
+        task: "Add harnesses, as many as you can. Compare the connectors with the sets of tools each time.",
+      },
+      metrics: { descriptions: "—", sets: 0, whose: "—" },
+      predict: {
+        answer:
+          "An agreed standard for how a harness and a system talk. Then one connector for each system works in every harness that follows the standard.",
+        options: [
+          "A standard that all harnesses follow",
+          "A copy of your tools for each harness",
+          "A stronger model",
+        ],
+        question:
+          "Every harness needs the calendar tools in its own way. What lets one piece of work serve all harnesses?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          highlight: true,
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Files",
+          note: "connector",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { label: "uses" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "harness",
+          text: "The harness first asks each connector for its list: the name of every tool, a description and what to fill in. It puts that list in the context, like all other tools.",
+        },
+        {
+          at: "calendar",
+          text: "When a request for a tool arrives, the harness sends the request to the connector. The connector acts in its system and returns the result.",
+        },
+        `Since the version of ${fact("m02.connector-standard-stateless")}, every request stands alone and carries all that the connector needs. Older versions opened a session first, so older drawings show a handshake.`,
+      ],
+      callout:
+        "A connector is a list of tools that the harness fetches, and a place where it sends the requests of the model.",
+      changed: [
+        "The harness fetches each list of tools",
+        "The lists go into the context",
+      ],
+      chapter: "technique",
+      id: "how-a-request-travels",
+      label: "How a request travels",
+      lever: {
+        goal: {
+          found:
+            "The model still only asks. The harness fetches the lists and sends the requests on, and the connector acts in its system.",
+          reading: "the model",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "List the tools",
+            reading: "the connector",
+            spot: ["calendar"],
+          },
+          {
+            label: "Put lists in the context",
+            reading: "the harness",
+            spot: ["harness"],
+          },
+          {
+            label: "Act in the system",
+            reading: "the connector",
+            spot: ["calendar"],
+          },
+          { label: "Ask for a tool", reading: "the model", spot: ["model"] },
+        ],
+        outcome: "This part does it",
+        prompt: "The action is",
+        task: "Pick each action. Find the one action that the model does.",
+      },
+      metrics: {
+        descriptions: 60,
+        sets: 0,
+        whose: "yours and the makers'",
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", {
+          at: [2, 1],
+          block: "rack",
+          highlight: true,
+          label: "Harness",
+        }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.4 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Files",
+          note: "connector",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("mycalendar", "harness", "calendar", {
+          highlight: true,
+          label: "list, then call",
+        }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { label: "uses" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" }),
+        packet("which", "mycalendar", { label: "which tools?" }),
+        packet("lists", "call", { label: "the lists" })
+      ),
+    },
+    {
+      body: [
+        "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests that its maker wrote for common jobs.",
+        "Your agent now reaches calendar, tracker and files, and you wrote no tool.",
+        {
+          at: "other",
+          text: "Your colleague adds the same three connectors to her harness.",
+        },
+      ],
+      callout:
+        "Tools to act, data to read, ready-made requests: a connector offers them all in the same agreed way.",
+      changed: [
+        "Your agent uses all three systems",
+        "Nobody wrote a tool again",
+      ],
+      chapter: "solution",
+      id: "what-a-connector-brings",
+      label: "What a connector brings",
+      metrics: {
+        descriptions: 60,
+        sets: 0,
+        whose: "yours and the makers'",
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.4 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          highlight: true,
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Files",
+          note: "connector",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { label: "uses" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" }),
+        packet("answer", "ask", { label: "your week", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "input",
+          text: "A connector brings every tool that its maker thought of. Three connectors put sixty descriptions in every call, whether the task needs them or not.",
+        },
+        {
+          at: "model",
+          text: "So the context is larger and each call costs more. The problem of the last lesson returns: among sixty tools that you did not shape, the model picks the wrong tool more often.",
+        },
+        "The plain remedy is to switch off the connectors that a task does not need, and to allow only the tools that you use. A later lesson shows how a harness can load descriptions only when it needs them.",
+      ],
+      callout:
+        "A connector that you do not use still fills the context of every call.",
+      changed: [
+        "Sixty descriptions fill the context",
+        "The task does not use most of them",
+      ],
+      chapter: "trade-off",
+      id: "every-description-fills-the-input",
+      label: "Every description fills the context",
+      lever: {
+        goal: {
+          found:
+            "Each connector that you switch off removes its descriptions from every call. The task keeps the one connector that it needs.",
+          reading: "twenty descriptions in every call",
+        },
+        kind: "switches",
+        otherwise: "forty descriptions in every call",
+        outcome: "The result",
+        prompt: "Connectors that are on",
+        rules: [
+          { off: [0], reading: "the task cannot reach the calendar" },
+          { on: [0, 1, 2], reading: "sixty descriptions in every call" },
+          {
+            off: [1, 2],
+            on: [0],
+            reading: "twenty descriptions in every call",
+          },
+        ],
+        switches: [
+          { label: "Calendar", on: true },
+          { label: "Tracker", on: true },
+          { label: "Files", on: true },
+        ],
+        task: "The numbers are an example. Your task needs only the calendar. Find the fewest descriptions with which the task can still run.",
+      },
+      metrics: {
+        descriptions: 60,
+        sets: 0,
+        whose: "yours and the makers'",
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", {
+          at: [3, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.7,
+          note: "sixty tools",
+          tone: "red",
+        }),
+        model("model", { at: [4, 1], note: "which one?" }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Files",
+          note: "connector",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { label: "uses" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" }),
+        packet("lists", "call", { label: "every list", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "input",
+          text: "You wrote none of this. The descriptions and the results are text from another party, and the model reads them as part of the context. Such text can hold a hidden instruction, and the model can follow it.",
+        },
+        {
+          at: "files",
+          text: "A connector on your own machine is a program that runs with your rights. A connector that runs elsewhere receives what your agent sends to it. Each of them can change after the day that you added it.",
+        },
+        "So add connectors from the maker of the system, and give each the fewest rights that work. Let the harness ask you before a tool that acts. A later lesson returns to this.",
+      ],
+      callout:
+        "A connector puts the text of another party in the context of your agent, and lets the code of another party act for it.",
+      changed: [
+        "One connector comes from an unknown maker",
+        "Its text reaches the context",
+      ],
+      chapter: "trade-off",
+      id: "somebody-elses-text-and-code",
+      label: "Somebody else's text and code",
+      metrics: {
+        descriptions: 60,
+        sets: 0,
+        whose: "whoever wrote them",
+      },
+      predict: {
+        answer:
+          "It can hold a hidden instruction, and the model can follow it. The model reads descriptions and results as part of the context, like your request.",
+        options: [
+          "Nothing: the text is only data",
+          "It can hold an instruction that the model follows",
+          "It can change the model",
+        ],
+        question:
+          "The model reads the descriptions and the results of a connector as part of the context. One connector comes from an unknown maker. What can its text do?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [4, 1], note: "follows it?" }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Files",
+          note: "whose code?",
+          tone: "red",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { highlight: true, label: "uses" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" }),
+        packet("hidden", "call", { label: "hidden text", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "An open standard lets one connector for a system work in every harness that follows it. Nobody writes the tools again.",
+        "The harness fetches the list of tools of each connector, puts it in the context and sends the requests of the model on. A connector can offer tools, data and ready-made requests.",
+        "A connector has two costs. Every description fills the context, used or not. And a connector is the text and code of another party in your agent.",
+      ],
+      callout:
+        "Next: written instructions for your agent, and why it can ignore them.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: {
+        descriptions: 60,
+        sets: 0,
+        whose: "yours and the makers'",
+      },
+      scene: scene(
+        human("you", { at: [1, 1] }),
+        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [4, 1] }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          label: "Tracker",
+          note: "connector",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Files",
+          note: "connector",
+        }),
+        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", { label: "uses" }),
+        link("myfiles", "harness", "files", { label: "uses" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" })
+      ),
+    },
+  ],
+  subtitle: "One standard, many harnesses, and what a connector costs you",
+  title: "Connectors: tools from the systems you already use",
+  volatility: "fast",
+});

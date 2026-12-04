@@ -1,35 +1,39 @@
+import { FACTS_01 } from "./facts/01-the-model-call.ts";
+import { FACTS_02 } from "./facts/02-from-chat-to-agent.ts";
+import { FACTS_03 } from "./facts/03-context-engineering.ts";
+import { FACTS_04 } from "./facts/04-the-harness.ts";
+import { FACTS_05 } from "./facts/05-proving-the-work.ts";
+import { FACTS_06 } from "./facts/06-long-running-agents.ts";
+import { FACTS_07 } from "./facts/07-many-agents.ts";
+import { FACTS_08 } from "./facts/08-the-factory-line.ts";
+import { FACTS_09 } from "./facts/09-trust-at-volume.ts";
+import { FACTS_10 } from "./facts/10-whole-factories.ts";
+import type { FactRegistry } from "./facts/model.ts";
+
 /**
  * The fact registry: every claim with a number, a date, a price or a product
  * name, with its source and the month it was true. Lessons refer to a fact
  * by id; they never state such a claim in their own words.
  */
 
-export interface Source {
-  /** The day we read the page, as YYYY-MM-DD. */
-  readonly read: string;
-  /** primary: the party itself. secondary: a report about it. */
-  readonly standing: "primary" | "secondary";
-  readonly url: string;
-}
-
-export interface Fact {
-  /** The month the value was true, as YYYY-MM. */
-  readonly asOf: string;
-  /** The day a person last read the source again, as YYYY-MM-DD. */
-  readonly reviewedAt: string;
-  readonly source: Source;
-  /** The words a lesson shows, such as "about 40 hours". */
-  readonly value: string;
-  readonly volatility: "evergreen" | "fast";
-}
-
-export type FactRegistry = Readonly<Record<string, Fact>>;
+export type { Fact, FactRegistry, Source } from "./facts/model.ts";
 
 /**
- * The registry is empty until the first lesson needs a fact. Add a fact only
- * after you have read its source yourself.
+ * Each module keeps its facts in a file of its own under `facts/`. Add a
+ * fact only after you have read its source yourself.
  */
-export const FACTS = {} as const satisfies FactRegistry;
+export const FACTS = {
+  ...FACTS_01,
+  ...FACTS_02,
+  ...FACTS_03,
+  ...FACTS_04,
+  ...FACTS_05,
+  ...FACTS_06,
+  ...FACTS_07,
+  ...FACTS_08,
+  ...FACTS_09,
+  ...FACTS_10,
+} as const satisfies FactRegistry;
 
 export type FactId = keyof typeof FACTS;
 

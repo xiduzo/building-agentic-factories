@@ -1,0 +1,434 @@
+import { scene } from "@factories/scene/build";
+import {
+  agent,
+  app,
+  gate,
+  human,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+
+export default defineLesson({
+  difficulty: "beginner",
+  id: "who-says-done",
+  metrics: [
+    { id: "calls", label: "Model calls" },
+    { id: "missing", label: "Regions missing from the report" },
+    { id: "judge", label: "Who says it is done" },
+  ],
+  minutes: 8,
+  module: "02-from-chat-to-agent",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "You ask your agent for the monthly sales report. The report must hold the figures of all four regions, and the total must match the order system.",
+        "The agent works in the loop that you know. The loop ends when the model replies with plain text and asks for no more tools.",
+      ],
+      callout: "You know what done means here. The question is who checks it.",
+      changed: [],
+      chapter: "setup",
+      id: "a-clear-finish",
+      label: "A report with a clear finish",
+      metrics: { calls: 0, judge: "the model", missing: "—" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1] }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        packet("task", "ask", { label: "the report" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "model",
+          text: "The agent reads three regions, writes the report and replies: the report is ready. The loop ends.",
+        },
+        "One region is missing and the total is wrong. The model did not hide this. It stopped when the work looked done. It had nothing to run that could show the error.",
+      ],
+      callout:
+        "The model ends the loop when the work looks done. Work that looks done is not always done.",
+      changed: ["The model replies that it is done", "One region is missing"],
+      chapter: "problem",
+      id: "it-says-done",
+      label: "It says done",
+      metrics: { calls: 5, judge: "the model", missing: 1 },
+      predict: {
+        answer:
+          "The model. The loop ends when the model replies with plain text, so the model says done. Nothing checks the report.",
+        options: ["You", "The harness", "The model"],
+        question:
+          "The loop ends when the model replies with plain text. Who decides that the report is done?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1], highlight: true, note: "looks done" }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        packet("answer", "ask", { at: 0.3, label: "ready", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "you",
+          text: "The cheapest fix is a sentence in your request: before you finish, compare your total with the order system.",
+        },
+        {
+          at: "model",
+          text: "This time the model runs the comparison, sees the gap and reads the fourth region. But the sentence is advice. The model still decides whether to check. Far into a long task, it can skip the check.",
+        },
+      ],
+      callout:
+        "It helps to tell the model how to check. The model still decides whether it checked.",
+      changed: [
+        "Your request says how to check",
+        "The model compares with the order system",
+      ],
+      chapter: "technique",
+      id: "ask-it-to-check",
+      label: "First rung: ask it to check",
+      metrics: { calls: 7, judge: "the model", missing: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "check first" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1], note: "compares" }),
+        tool("orders", {
+          at: [1, 2],
+          block: "table",
+          highlight: true,
+          label: "Order system",
+        }),
+        link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { highlight: true, label: "runs" })
+      ),
+    },
+    {
+      body: [
+        "Write the finish as a condition: all four regions are in the report and the total matches. Give the condition to the harness.",
+        {
+          at: "second",
+          text: "Each time the model wants to stop, the harness makes a second model call. That call reads the conversation and answers one question: is the condition true? If not, the harness sends the agent back to work.",
+        },
+        "The judge is now a different call from the worker. The judge is still a model, and it sees only what the conversation shows.",
+      ],
+      callout:
+        "A separate judge checks the goal every time, whatever the worker says. It can still be wrong.",
+      changed: [
+        "A second model call checks the condition",
+        "The worker does not judge its own work",
+      ],
+      chapter: "technique",
+      id: "a-separate-check-of-the-goal",
+      label: "Second rung: a separate check of the goal",
+      metrics: { calls: 9, judge: "a second model", missing: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1], note: "done?" }),
+        model("second", {
+          at: [2, 0],
+          highlight: true,
+          label: "Second model",
+          note: "goal met?",
+        }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("goal", "harness", "second", { highlight: true, label: "asks" })
+      ),
+    },
+    {
+      body: [
+        "A program can check some finishes. A program can add four figures and compare the sum with the order system. That needs no judgement.",
+        {
+          at: "rule",
+          text: "So give the harness a stop rule. When the model tries to end, the harness runs that program. If the check fails, the harness does not end the loop. It adds the failure to the context and calls the model again.",
+        },
+      ],
+      callout:
+        "A stop rule in the harness runs every time. The agent cannot finish while the check fails.",
+      changed: [
+        "A stop rule replaces the second model",
+        "The rule compares the report with the order system",
+      ],
+      chapter: "solution",
+      id: "a-rule-that-refuses-to-end",
+      label: "Third rung: a rule that refuses to end",
+      lever: {
+        goal: {
+          found:
+            "A program checks what it can count. Whether the report explains a fall needs judgement, and a stop rule has none.",
+          reading: "a program cannot check it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The total matches",
+            reading: "a program can check it",
+            spot: ["rule", "orders"],
+          },
+          {
+            label: "It explains a fall",
+            reading: "a program cannot check it",
+          },
+          {
+            label: "Four regions are present",
+            reading: "a program can check it",
+            spot: ["rule"],
+          },
+        ],
+        outcome: "This finish",
+        prompt: "The report is done when",
+        task: "Pick each finish. Find the finish that a stop rule cannot check.",
+      },
+      metrics: { calls: 8, judge: "a harness rule", missing: 0 },
+      predict: {
+        answer:
+          "The harness. It ends the loop, so it can run a check first and send the agent back when the check fails.",
+        options: ["The model", "The harness", "The order system"],
+        question:
+          "The model can call half the work done. Which part of the system can refuse to end the loop until the total matches?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1], note: "done?" }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        gate("rule", {
+          at: [2, 2],
+          highlight: true,
+          label: "Stop rule",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("stop", "harness", "rule", { highlight: true, label: "done?" }),
+        link("compare", "rule", "orders", { label: "compares" }),
+        packet("back", "call", { label: "not yet" })
+      ),
+    },
+    {
+      body: [
+        "A program checks what it can count. It cannot tell whether the report explains why one region fell.",
+        {
+          at: "reviewer",
+          text: "For that, use a reviewer: a second agent that starts with a fresh context. It gets your request and the report, and none of the reasoning of the worker. Thus the thinking that made the report does not lead the reviewer.",
+        },
+      ],
+      callout:
+        "The one who did the work is a poor judge of it. Let a part that did not do the work decide.",
+      changed: [
+        "A reviewer reads the report after the stop rule",
+        "The reviewer starts with a fresh context",
+      ],
+      chapter: "technique",
+      id: "a-reviewer-that-did-not-do-the-work",
+      label: "Fourth rung: a reviewer that did not do the work",
+      lever: {
+        goal: {
+          found:
+            "The harness rule is a program, so it adds few model calls and it runs every time. It checks only what it can count.",
+          reading: "eight calls, and the check runs every time",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The model, with advice",
+            reading: "seven calls, and the model can skip the check",
+            spot: ["model"],
+          },
+          {
+            label: "A second model",
+            reading: "nine calls, and the judge can be wrong",
+          },
+          {
+            label: "A harness rule",
+            reading: "eight calls, and the check runs every time",
+            spot: ["rule"],
+          },
+          {
+            label: "Rule and reviewer",
+            reading: "twelve calls, and judgement gets a check too",
+            spot: ["rule", "reviewer"],
+          },
+        ],
+        outcome: "This report costs",
+        prompt: "The judge is",
+        task: "The numbers are the example of this lesson. Pick each judge. Find the judge that checks every time for the fewest model calls.",
+      },
+      metrics: { calls: 12, judge: "rule and reviewer", missing: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1] }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        gate("rule", { at: [2, 2], label: "Stop rule", tone: "green" }),
+        agent("reviewer", {
+          at: [3, 2],
+          highlight: true,
+          label: "Reviewer",
+          note: "fresh context",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("stop", "harness", "rule", { label: "done?" }),
+        link("compare", "rule", "orders", { label: "compares" }),
+        link("review", "rule", "reviewer", {
+          highlight: true,
+          label: "then reads",
+        }),
+        packet("report", "review", { label: "report" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "reviewer",
+          text: "Each rung adds model calls. A reviewer that must find problems always finds some. Thus a fix for every finding makes the work longer and not always better.",
+        },
+        {
+          at: "rule",
+          text: "A stop rule has a worse failure. One day the order system is down. The check fails on every try, and the agent continues to work on a report that was already right.",
+        },
+        {
+          at: "harness",
+          text: "So a harness also needs hard limits: a largest number of turns and a largest spend.",
+        },
+      ],
+      callout:
+        "A strict stop needs a hard limit beside it. If not, the loop that stopped too early becomes the loop that never stops.",
+      changed: [
+        "The order system is down",
+        "The stop rule fails on every try",
+        "The harness stops at its limit",
+      ],
+      chapter: "trade-off",
+      id: "a-check-that-never-passes",
+      label: "A check that never passes",
+      lever: {
+        goal: {
+          found:
+            "At the limit the harness stops and tells you that the work is not finished. Without the stop rule, the model calls the work done again.",
+          reading: "the harness stops and says not finished",
+        },
+        kind: "switches",
+        otherwise: "the loop never ends",
+        outcome: "The result",
+        prompt: "The harness has",
+        rules: [
+          { off: [0], reading: "the model says done when the work looks done" },
+          { on: [0, 2], reading: "the agent finishes when the total matches" },
+          {
+            off: [2],
+            on: [0, 1],
+            reading: "the harness stops and says not finished",
+          },
+        ],
+        switches: [
+          { label: "A stop rule", on: true },
+          { label: "A hard limit", on: false },
+          { label: "Order system works", on: false },
+        ],
+        task: "The order system stays down. Set the other switches. Find a setup that ends the loop and does not call the report done.",
+      },
+      metrics: { calls: 40, judge: "the limit", missing: 0 },
+      predict: {
+        answer:
+          "The check fails on every try, so the harness never ends the loop. The agent continues to work on a report that was already right.",
+        options: [
+          "The agent ends the loop with the report",
+          "The agent works on and never finishes",
+          "The agent skips the check",
+        ],
+        question:
+          "The stop rule compares the report with the order system. One day the order system is down. What happens to the agent?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], note: "not finished" }),
+        app("harness", {
+          at: [1, 1],
+          block: "rack",
+          highlight: true,
+          label: "Harness",
+          note: "limit reached",
+        }),
+        model("model", { at: [3, 1], note: "tries again" }),
+        tool("orders", {
+          at: [1, 2],
+          block: "table",
+          label: "Order system",
+          note: "down",
+          tone: "red",
+        }),
+        gate("rule", {
+          at: [2, 2],
+          highlight: true,
+          label: "Stop rule",
+          note: "fails again",
+          tone: "red",
+        }),
+        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("stop", "harness", "rule", { highlight: true, label: "done?" }),
+        link("compare", "rule", "orders", { dashed: true, label: "compares" }),
+        link("review", "rule", "reviewer", {
+          dashed: true,
+          label: "then reads",
+        }),
+        packet("back", "call", { label: "not yet", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "The loop ends when the model stops its requests. So by default the model says done, and it says so when the work looks done.",
+        "Stricter stops form a ladder. Ask the model to check. Let a second model judge a goal. Let a harness rule refuse to end. Let a reviewer that did not do the work read the result.",
+        "Use a program for what it can count and a reviewer for what needs judgement. Put a limit on turns and spend beside each of them.",
+      ],
+      callout:
+        "Next: whether this job needed an agent, or only a fixed list of steps.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { calls: 12, judge: "rule, reviewer, limit", missing: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [3, 1] }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        gate("rule", { at: [2, 2], label: "Stop rule", tone: "green" }),
+        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("stop", "harness", "rule", { label: "done?" }),
+        link("compare", "rule", "orders", { label: "compares" }),
+        link("review", "rule", "reviewer", { label: "then reads" })
+      ),
+    },
+  ],
+  subtitle: "Why an agent stops too early, and four stricter ways to end",
+  title: "Who says done?",
+  volatility: "evergreen",
+});

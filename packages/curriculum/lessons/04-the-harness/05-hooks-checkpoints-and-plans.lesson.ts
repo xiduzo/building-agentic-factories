@@ -1,0 +1,623 @@
+import { scene } from "@factories/scene/build";
+import {
+  app,
+  gate,
+  human,
+  instructions,
+  link,
+  model,
+  packet,
+  repository,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
+
+export default defineLesson({
+  difficulty: "intermediate",
+  id: "hooks-checkpoints-and-plans",
+  metrics: [
+    { id: "skipped", label: "House rules the agent skipped" },
+    { id: "redo", label: "Files you must repair by hand" },
+    { id: "gone", label: "Things you cannot take back" },
+  ],
+  minutes: 10,
+  module: "04-the-harness",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "Your agent changes the order system: returning customers get a discount. The work changes many files in the project.",
+        "Your instruction file has two house rules. After every change, run the tests. A test is a small program that checks that a different program still works correctly. And do not change the file with the tax rules.",
+      ],
+      callout:
+        "The two rules are in the instruction file. So far, the agent obeyed them.",
+      changed: [],
+      chapter: "setup",
+      id: "a-long-task-with-house-rules",
+      label: "A long task with house rules",
+      metrics: { gone: 0, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], note: "knows the rules" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+        }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "edit", { label: "runs" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "model",
+          text: "Late in the task, the agent changes four files one after the other and runs no test. Then it also changes the tax file, because the discount seemed to need it.",
+        },
+        {
+          at: "harness",
+          text: "Nothing stopped the agent. You know why from the first lesson of this module: the rules were advice that the model read. The harness did not know them.",
+        },
+      ],
+      callout:
+        "A rule that the model must remember is a rule that the model can forget.",
+      changed: ["Four edits and no test", "The agent changes the tax file"],
+      predict: {
+        answer:
+          "No part stops the agent. The rules were advice that the model read. The harness did not know them.",
+        options: ["The harness", "The instruction file", "No part"],
+        question:
+          "Late in the long task, the agent changes four files and runs no test. Then it starts to change the tax file. Which part stops it?",
+        right: 2,
+      },
+      chapter: "problem",
+      id: "the-rules-were-advice",
+      label: "The rules were advice",
+      metrics: { gone: 0, redo: 1, skipped: 2 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], highlight: true, note: "no tests run" }),
+        tool("edit", {
+          at: [2, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Edit files",
+        }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+          note: "tax file changed",
+          tone: "red",
+        }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "edit", { highlight: true, label: "runs" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        packet("bad", "change", { label: "tax file", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "hook",
+          text: "A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent wants to stop.",
+        },
+        "A hook before a tool can refuse the request and tell the model why. A hook after an edit can run the tests. A hook at the end can send the agent back to work until the tests pass.",
+      ],
+      callout:
+        "A hook always runs, because the harness runs it. The harness does not ask the model.",
+      changed: ["A hook stands before the edit tool"],
+      chapter: "technique",
+      id: "hooks",
+      label: "Hooks: your code at fixed moments",
+      lever: {
+        goal: {
+          found:
+            "Only a hook before the tool can stop a change. A hook after the tool runs when the file is already different.",
+          reading: "the tax file stays as it was",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "After the edit tool",
+            reading: "the tax file is already different",
+          },
+          {
+            label: "When the agent stops",
+            reading: "the tax file is already different",
+          },
+          {
+            label: "Before the edit tool",
+            reading: "the tax file stays as it was",
+            spot: ["hook"],
+          },
+        ],
+        outcome: "The result",
+        prompt: "The hook refuses at this moment",
+        task: "The rule is: do not change the tax file. Pick each moment for the hook. Find the moment that protects the file.",
+      },
+      metrics: { gone: 0, redo: 1, skipped: 2 },
+      predict: {
+        answer:
+          "Before a tool runs, after a tool ran, and when the agent wants to stop. The harness passes those moments every time, so code at those moments always runs.",
+        options: [
+          "When the model remembers the check",
+          "When the model asks for the check",
+          "Before and after each tool, and at the end",
+        ],
+        question:
+          "The harness runs every tool. At which moments can it run a check of yours, so that the agent cannot forget the check?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        gate("hook", {
+          at: [1, 2],
+          highlight: true,
+          label: "Hook",
+          note: "before and after",
+          tone: "green",
+        }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+        }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "hook", {
+          highlight: true,
+          label: "request",
+        }),
+        link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" })
+      ),
+    },
+    {
+      body: [
+        "You undo the tax change by hand and write two hooks. One hook refuses every edit to the tax file. The other hook runs the tests after every edit and gives the model the result.",
+        {
+          at: "hook",
+          text: "The agent tries the tax file again. The hook refuses and says why, and the model finds a different way.",
+        },
+        {
+          at: "edit",
+          text: "A test run now follows each edit, whether the model thinks of it or not.",
+        },
+      ],
+      callout:
+        "If you repeat a rule again and again and the agent still breaks it, put the rule in a hook.",
+      lever: {
+        goal: {
+          found:
+            "A hook enforces only the rule that you put in it. Each rule that must hold needs its own hook.",
+          reading: "no rule",
+        },
+        kind: "switches",
+        otherwise: "the two rules",
+        outcome: "The agent can still skip",
+        prompt: "Hooks in the harness",
+        rules: [
+          { on: [0, 1], reading: "no rule" },
+          { on: [0], reading: "the test rule" },
+          { on: [1], reading: "the tax file rule" },
+        ],
+        switches: [
+          { label: "Before: refuse tax file", on: false },
+          { label: "After: run the tests", on: false },
+        ],
+        task: "Late in a long task, the model forgets the two house rules. Try each hook alone. Find the setting where the agent can skip no rule.",
+      },
+      changed: ["The hook refuses the tax file", "Tests run after every edit"],
+      chapter: "solution",
+      id: "the-checks-always-run",
+      label: "The checks always run",
+      metrics: { gone: 0, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], note: "another way" }),
+        gate("hook", {
+          at: [1, 2],
+          highlight: true,
+          label: "Hook",
+          note: "refused",
+          tone: "green",
+        }),
+        tool("edit", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Edit files",
+          note: "then tests",
+        }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+        }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        packet("stopped", "request", { label: "tax file", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "project",
+          text: "The tests pass, and the work is still wrong. The agent understood returning customers as all customers. It rewrote twenty files around that idea.",
+        },
+        {
+          at: "mail",
+          text: "The agent also sent a mail that tells every customer about the new discount. No hook covered that. You want to go back to the state of an hour ago.",
+        },
+      ],
+      callout:
+        "A hook holds the rules that you thought of. It does not see that the agent misunderstood the task.",
+      changed: [
+        "Twenty files changed in the wrong direction",
+        "A mail went out",
+      ],
+      predict: {
+        answer:
+          "The hooks let the wrong work pass. A hook holds the rules that you thought of. It does not see that the agent misunderstood the task.",
+        options: ["They stop the wrong work", "They let the wrong work pass"],
+        question:
+          "The two hooks hold. Now the agent misunderstands the task: it reads returning customers as all customers. What do the hooks do?",
+        right: 1,
+      },
+      chapter: "problem",
+      id: "a-wrong-turn",
+      label: "A wrong turn across twenty files",
+      metrics: { gone: 1, redo: 20, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "go back" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], note: "all customers" }),
+        gate("hook", { at: [1, 2], label: "Hook" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Project files",
+          note: "wrong idea",
+          tone: "red",
+        }),
+        tool("mail", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Mail",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { label: "allowed" }),
+        link("change", "edit", "project", {
+          highlight: true,
+          label: "changes",
+        }),
+        link("send", "harness", "mail", { highlight: true, label: "runs" }),
+        packet("out", "send", { label: "sent", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "saved",
+          text: "Many harnesses keep checkpoints. Before the agent edits a file, the harness saves a copy. Each request that you type marks a point to which you can return. You rewind, and the twenty files are as they were.",
+        },
+        "A checkpoint does not cover every change to a file. The tool that made the change matters.",
+        {
+          at: "mail",
+          text: "And nothing that left the computer comes back: a sent mail, a changed row in a database, a version that went live.",
+        },
+      ],
+      lever: {
+        goal: {
+          found:
+            "A checkpoint covers what the edit tool of the harness changed. In several harnesses, a file that only a command changed has no saved copy.",
+          reading: "a checkpoint returns it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The mail tool",
+            reading: "nothing returns it",
+            spot: ["mail"],
+          },
+          { label: "A command", reading: "often no saved copy" },
+          {
+            label: "The edit tool",
+            reading: "a checkpoint returns it",
+            spot: ["edit", "saved"],
+          },
+        ],
+        outcome: "The change",
+        prompt: "The change came from",
+        task: "Pick each tool. Find the tool whose changes you can rewind in every harness with checkpoints.",
+      },
+      predict: {
+        answer:
+          "The twenty files only. The saved copies bring the files back. The mail left the computer, and no copy can return it.",
+        options: [
+          "The twenty files only",
+          "The twenty files and the mail",
+          "Nothing, because the tests passed",
+        ],
+        question:
+          "Many harnesses save a copy of a file before the agent edits it, and you can return to the copies. What can you get back now?",
+        right: 0,
+      },
+      callout: "You can rewind files. You cannot rewind the world.",
+      changed: [
+        "The harness keeps copies of edited files",
+        "You rewind the files",
+        "The mail stays sent",
+      ],
+      chapter: "solution",
+      id: "checkpoints",
+      label: "Checkpoints: rewind what the agent changed",
+      metrics: { gone: 1, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "rewind" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        gate("hook", { at: [1, 2], label: "Hook" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+          note: "as before",
+          tone: "green",
+        }),
+        repository("saved", {
+          at: [3, 3],
+          highlight: true,
+          label: "Saved copies",
+          tone: "green",
+        }),
+        tool("mail", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Mail",
+          note: "still sent",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("back", "saved", "project", { highlight: true, label: "rewind" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        packet("copies", "back", { label: "old files", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "plan",
+          text: "It is better to catch the wrong idea before the first change. In plan mode, the harness lets the agent read and explore, and blocks its edits. The agent writes a plan: what it will change and why.",
+        },
+        {
+          at: "you",
+          text: "You read one page. It says: discount for all customers. You send it back with one sentence. The agent changed nothing and sent nothing.",
+        },
+        `A plan is a question that people do read. One maker counted that its users reject ${fact("m04.plans-rejected")} plans. Of single permission prompts, they reject ${fact("m04.prompts-rejected")}.`,
+      ],
+      callout:
+        "The cheapest moment to stop a wrong turn is before the first change.",
+      changed: [
+        "The harness blocks edits until you approve",
+        "The agent writes a plan",
+        "You read the plan and send it back",
+      ],
+      predict: {
+        answer:
+          "A plan. The agent reads and explores, and the harness blocks its edits. You read what the agent wants to change, before it changes a file.",
+        options: [
+          "A plan that you read",
+          "A test for each file",
+          "A copy of each file",
+        ],
+        question:
+          "You want to catch a wrong idea before the first change. What can the harness make the agent give you first?",
+        right: 0,
+      },
+      chapter: "technique",
+      id: "plan-mode",
+      label: "Plan mode: propose before acting",
+      metrics: { gone: 1, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], highlight: true, note: "not this" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], note: "reads only" }),
+        instructions("plan", {
+          at: [1, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Plan",
+          tone: "green",
+        }),
+        gate("hook", { at: [1, 2], label: "Hook" }),
+        tool("edit", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Edit files",
+          note: "blocked",
+        }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+        }),
+        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("propose", "model", "plan", { highlight: true, label: "writes" }),
+        link("review", "plan", "you", { highlight: true, label: "you read" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { dashed: true, label: "after approval" }),
+        link("change", "edit", "project", { dashed: true, label: "changes" }),
+        packet("page", "review", { label: "the plan" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "hook",
+          text: "Each of the three has a price. A hook is a program with your rights. A slow hook slows all the work, and a wrong hook blocks honest work. A hook after a tool cannot undo what the tool did.",
+        },
+        {
+          at: "saved",
+          text: "Checkpoints tempt you to let the agent try anything. They hold only for files.",
+        },
+        {
+          at: "plan",
+          text: "A plan costs a round of reading, so skip it for a small fix. And an approved plan is a promise. It is not proof that the agent did the work as planned.",
+        },
+      ],
+      callout:
+        "Hooks enforce what you foresaw. Checkpoints undo file changes. A plan catches a wrong idea early. None of them checks the result.",
+      changed: ["You approved the plan", "The work still needs a check"],
+      lever: {
+        goal: {
+          found:
+            "Each part catches one kind of problem. An approved plan and passed hooks do not show that the result is correct. Something must still check the work itself.",
+          reading: "none of the three checks it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "A forgotten house rule",
+            reading: "a hook enforces it",
+            spot: ["hook"],
+          },
+          {
+            label: "Twenty wrong files",
+            reading: "a checkpoint returns them",
+            spot: ["saved"],
+          },
+          {
+            label: "A wrong idea of the task",
+            reading: "a plan shows it early",
+            spot: ["plan"],
+          },
+          {
+            label: "A wrong result",
+            reading: "none of the three checks it",
+            spot: ["project"],
+          },
+        ],
+        outcome: "Who catches it",
+        prompt: "The problem is",
+        task: "Pick each problem. Find the problem that stays open with all three parts in use.",
+      },
+      chapter: "trade-off",
+      id: "what-each-one-costs",
+      label: "What each one costs",
+      metrics: { gone: 1, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], note: "is it right?" }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1], note: "done" }),
+        instructions("plan", {
+          at: [1, 0],
+          block: "checklist",
+          label: "Plan",
+          note: "approved",
+        }),
+        gate("hook", { at: [1, 2], label: "Hook", note: "every step" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Project files",
+          note: "unchecked",
+          tone: "amber",
+        }),
+        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("propose", "model", "plan", { label: "writes" }),
+        link("review", "plan", "you", { label: "you read" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { label: "allowed" }),
+        link("change", "edit", "project", {
+          highlight: true,
+          label: "changes",
+        }),
+        packet("work", "change", { label: "as planned?" })
+      ),
+    },
+    {
+      body: [
+        "A hook is your own code, which the harness runs at a fixed moment. It can refuse a request, and it never forgets.",
+        "A checkpoint lets you rewind the files that the agent edited. It does not bring back anything that left the computer.",
+        "Plan mode makes the agent propose before it acts. A plan is short, so you read it with care. There you catch a wrong idea.",
+      ],
+      callout:
+        "Next: the same model in two harnesses gives two results, and what a score really measures.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { gone: 1, redo: 0, skipped: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        instructions("plan", { at: [1, 0], block: "checklist", label: "Plan" }),
+        gate("hook", { at: [1, 2], label: "Hook" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+        }),
+        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("propose", "model", "plan", { label: "writes" }),
+        link("review", "plan", "you", { label: "you read" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("back", "saved", "project", { dashed: true, label: "rewind" })
+      ),
+    },
+  ],
+  subtitle:
+    "Three harness parts: code that always runs, a way back, and a proposal before the work",
+  title: "Hooks, checkpoints and plan mode",
+  volatility: "fast",
+});

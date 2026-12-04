@@ -15,7 +15,7 @@ export default defineLesson({
   id: "one-call-no-memory",
   metrics: [
     { id: "sent", label: "Messages in this call" },
-    { id: "input", label: "Input size", unit: "tokens" },
+    { id: "input", label: "Context size", unit: "tokens" },
     { id: "name", label: "Knows your name" },
   ],
   minutes: 6,
@@ -24,11 +24,11 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "You type a question into a chat app. The app passes it to a language model, and the model writes a reply.",
-        "This lesson follows that round trip and asks one thing: what does the model know when it answers?",
+        "You type a question into a chat app. The app sends the question to a language model, and the model writes a reply.",
+        "This lesson follows that round trip and asks one question: what does the model know when it answers?",
       ],
       callout:
-        "The app and the model are two separate things. Keep them apart in your head.",
+        "The app and the model are two different things. Keep them apart in your mind.",
       changed: [],
       chapter: "setup",
       id: "round-trip",
@@ -40,16 +40,27 @@ export default defineLesson({
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         packet("message", "call", { label: "question" })
       ),
     },
     {
       body: [
-        "A call is a list of messages going in and one message coming out. The model reads the whole list, writes its reply, and the call is over.",
-        "Everything the model knows about your conversation is in that list.",
+        {
+          at: "input",
+          text: "A call sends a list of messages to the model. That list is the context of the call. The model reads the full context.",
+        },
+        {
+          at: "model",
+          text: "Then the model writes its reply into the same context, one token at a time. It reads each new token before it writes the next token. Then the call ends.",
+        },
+        "All that the model knows about your conversation is in that context.",
       ],
-      callout: "If it is not in the call, the model has not seen it.",
-      changed: ["The input of the call is drawn as its own part"],
+      callout: "If something is not in the context, the model did not see it.",
+      changed: [
+        "The context of the call shows as a separate part",
+        "The reply goes into the same context",
+      ],
       chapter: "setup",
       id: "what-the-model-sees",
       label: "What the model sees",
@@ -60,47 +71,72 @@ export default defineLesson({
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
-          label: "Input",
+          label: "Context",
           level: 0.08,
         }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" })
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { highlight: true, label: "writes" }),
+        link("reply", "input", "app", { label: "reply" })
       ),
     },
     {
       body: [
-        "You tell the model your name and it greets you. Then you ask: what is my name? The app sends only that new question.",
-        "The model says it does not know. Nothing is broken. Your earlier message is not in this call.",
+        {
+          at: "app",
+          text: "You tell the model your name, and the model greets you. Then you ask: what is my name? The app sends only that new question.",
+        },
+        {
+          at: "model",
+          text: "The model says that it does not know. Nothing is broken. Your earlier message is not in this context.",
+        },
       ],
-      callout: "The model did not forget. It was never told.",
+      callout: "The model did not forget. This call did not give it your name.",
       changed: [
-        "A second call, with only the new question in it",
+        "A second context holds only the new question",
         "The model cannot answer",
       ],
       chapter: "problem",
       id: "it-forgets",
       label: "It does not know your name",
       metrics: { input: 9, name: "no", sent: 1 },
+      predict: {
+        answer:
+          "The model says that it does not know. Your name is not in this context, and the model sees only the context.",
+        options: [
+          "It gives your name",
+          "It says that it does not know",
+          "It gets your name from the app",
+        ],
+        question:
+          "You told the model your name in one call. The app now sends a second call with only a new question: what is my name? What does the model do?",
+        right: 1,
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.06 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
         model("model", { at: [3, 1], highlight: true, note: "no idea" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "app", { label: "reply" }),
         packet("message", "call", { label: "my name?", tone: "red" })
       ),
     },
     {
       body: [
-        "A model call is a function: text in, text out. When the call ends, nothing about it stays behind in the model.",
-        "The call that greeted you and the call that could not name you share nothing. Every call starts from zero.",
+        {
+          at: "model",
+          text: "A model call is a function: text goes in, and text comes out. When the call ends, the context is gone. The model keeps nothing from it.",
+        },
+        "One call greeted you. The next call could not give your name. The two calls share nothing. Each call starts from zero.",
       ],
-      callout: "This is what stateless means: every call stands alone.",
-      changed: ["The call is over and the input is gone"],
+      callout: "This is the meaning of stateless: each call stands alone.",
+      changed: ["The call ended and its context is gone"],
       chapter: "insight",
       id: "the-model-keeps-nothing",
       label: "The model keeps nothing",
@@ -111,25 +147,33 @@ export default defineLesson({
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
-          label: "Input",
+          label: "Context",
           level: 0,
           note: "empty",
         }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "input", { dashed: true, label: "call" }),
-        link("read", "input", "model", { dashed: true, label: "reads" })
+        link("read", "input", "model", { dashed: true, label: "reads" }),
+        link("write", "model", "input", { dashed: true, label: "writes" }),
+        link("reply", "input", "app", { dashed: true, label: "reply" })
       ),
     },
     {
       body: [
-        "So the app keeps the conversation. Before each call it puts every earlier message in front of the new one and sends the whole list.",
-        "The model reads it all from the top, as if for the first time.",
+        {
+          at: "history",
+          text: "Thus the app keeps the conversation. It saves each question and each reply. Before each call, the app puts all earlier messages before the new message.",
+        },
+        {
+          at: "model",
+          text: "The model reads the full context from the top, as if for the first time.",
+        },
       ],
-      callout: "Memory in a chat app is the app sending the history again.",
+      callout: "A chat app has memory because the app sends the history again.",
       changed: [
-        "The app saves every message",
-        "Each call carries the saved messages and the new one",
+        "The app saves each question and each reply",
+        "Each context holds the saved messages and the new message",
       ],
       chapter: "technique",
       id: "send-it-again",
@@ -137,74 +181,145 @@ export default defineLesson({
       metrics: { input: 34, name: "—", sent: 3 },
       predict: {
         answer:
-          "The app has to send the earlier messages along with the new one. The model itself cannot be changed.",
+          "The app must send the earlier messages together with the new message. An instruction to remember does not help, because the model keeps nothing after a call.",
+        options: [
+          "Tell the model to remember your name",
+          "Send the earlier messages with the new one",
+          "Ask the question two times",
+        ],
         question:
-          "The model keeps nothing between calls. What could the app do so that the model still knows your name?",
+          "The model keeps nothing between calls, and you cannot change the model. What can the app do so that the model still knows your name?",
+        right: 1,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
         repository("history", {
           at: [1, 0],
+          block: "ledger",
           highlight: true,
           label: "History",
         }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.22 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { highlight: true, label: "save" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "app", { label: "reply" }),
         packet("message", "call", { label: "history + new" })
       ),
     },
     {
       body: [
-        "Ask for your name again. This call carries your first message, the greeting and the new question.",
-        "The model finds your name in the list and answers. It looks like memory. It is reading.",
+        {
+          at: "input",
+          text: "Ask for your name again. This context holds your first message, the greeting of the model and the new question.",
+        },
+        {
+          at: "model",
+          text: "The model finds your name in the context and answers. This looks like memory, but the model only reads.",
+        },
       ],
-      callout: "What feels like remembering is reading the same text again.",
+      callout: "The model does not remember. It reads the same text again.",
       changed: ["The model answers with your name"],
       chapter: "solution",
       id: "now-it-knows",
       label: "Now it knows",
+      lever: {
+        goal: {
+          found:
+            "Only the content of this call decides. An earlier call leaves nothing in the model, so it does not help.",
+          reading: "no",
+        },
+        kind: "switches",
+        otherwise: "no",
+        outcome: "Knows your name",
+        prompt: "Your name",
+        rules: [{ on: [1], reading: "yes" }],
+        switches: [
+          { label: "An earlier call had it", on: true },
+          { label: "This call has it", on: true },
+        ],
+        task: "Change one switch at a time. Find the switch that decides if the model knows your name.",
+      },
       metrics: { input: 34, name: "yes", sent: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        repository("history", { at: [1, 0], label: "History" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.22 }),
+        repository("history", {
+          at: [1, 0],
+          block: "ledger",
+          label: "History",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
         model("model", { at: [3, 1], highlight: true, note: "knows" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { label: "call" }),
-        link("read", "input", "model", { highlight: true, label: "reads" })
+        link("read", "input", "model", { highlight: true, label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "app", { label: "reply" })
       ),
     },
     {
       body: [
-        "The fix has a price. Each new turn sends all earlier turns again, so the input grows with every message.",
-        "You pay for the input on every call, and the window that holds it has an end. In a long chat the first message is sent again and again.",
+        "The fix has a price. Each new turn sends all earlier turns again. Thus the context grows with each question and each reply.",
+        {
+          at: "input",
+          text: "You pay for the full context on each call, and the window that holds the context has a limit. In a long conversation, the app sends the first message again and again.",
+        },
       ],
       callout:
         "Cost and window use follow the length of the conversation, not the size of your question.",
       changed: [
         "Many turns later",
-        "The input holds the whole conversation",
-        "The window is nearly full",
+        "The context holds the full conversation",
+        "The window is almost full",
       ],
       chapter: "trade-off",
       id: "everything-again",
       label: "Every turn reads everything again",
+      lever: {
+        bars: [
+          1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37,
+          39, 41,
+        ],
+        kind: "cut",
+        label: "Messages in each call",
+        outcome:
+          "The last call holds the full conversation. In all {{value}} turns, the model read {{sum}} messages.",
+        prompt: "Let the conversation run for {{value}} turns.",
+        start: 8,
+        task: "Make the conversation longer, then shorter. Compare the messages in the last call with the messages that the model read in all turns.",
+        unit: "Turn",
+      },
       metrics: { input: 2400, name: "yes", sent: 41 },
+      predict: {
+        answer:
+          "The context grows with each turn. Each call carries all earlier messages, so a short question still gives a large context.",
+        options: [
+          "It stays the same size",
+          "It grows with each turn",
+          "It grows only for a long question",
+        ],
+        question:
+          "The app now sends the full history on each call. Your questions stay short. What happens to the context while the conversation continues?",
+        right: 1,
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        repository("history", { at: [1, 0], label: "History" }),
+        repository("history", {
+          at: [1, 0],
+          block: "ledger",
+          label: "History",
+        }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
-          label: "Input",
+          label: "Context",
           level: 0.86,
           note: "nearly full",
           tone: "red",
@@ -214,6 +329,8 @@ export default defineLesson({
         link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "app", { label: "reply" }),
         packet("message", "call", {
           label: "whole chat",
           tone: "red",
@@ -222,11 +339,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A model call is stateless. The model sees only what is in the call.",
-        "Chat memory is the app sending the history again on every turn.",
-        "That history costs input each time and fills the window. A long chat gets slower, dearer and less sharp.",
+        "A model call is stateless. The model sees only the context of the call, and it writes its reply into that context.",
+        "A chat app has memory because the app saves each reply and sends the history again on each turn.",
+        "That history goes into each context, costs money each time and fills the window. A long conversation becomes slower, costs more and gives less reliable answers.",
       ],
-      callout: "Next: how a model that only writes text gets things done.",
+      callout:
+        "Next: why a long conversation becomes less reliable long before the window is full.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -235,17 +353,23 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        repository("history", { at: [1, 0], label: "History" }),
-        contextWindow("input", { at: [2, 1], label: "Input", level: 0.86 }),
+        repository("history", {
+          at: [1, 0],
+          block: "ledger",
+          label: "History",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.86 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" })
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "app", { label: "reply" })
       ),
     },
   ],
-  subtitle: "Why a chatbot only knows what the app sends it",
+  subtitle: "Why a chatbot knows only the text that the app sends",
   title: "One call, no memory",
   volatility: "evergreen",
 });

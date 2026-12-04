@@ -1,0 +1,548 @@
+import { scene } from "@factories/scene/build";
+import {
+  agent,
+  gate,
+  human,
+  instructions,
+  link,
+  packet,
+  repository,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+
+export default defineLesson({
+  difficulty: "intermediate",
+  id: "planners-workers-and-handoffs",
+  metrics: [
+    { id: "workers", label: "Workers" },
+    { id: "right", label: "Pages done right" },
+    { id: "wrong", label: "Pages done wrong" },
+    { id: "piled", label: "Workers on the same fault" },
+  ],
+  minutes: 10,
+  module: "07-many-agents",
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "A shop moves to a new design. Dozens of pages need a rebuild: product pages, the cart, the help pages. One writer needs days for this.",
+        "This job is different from the booking page. The pages are separate pieces. A choice on a help page does not change the cart.",
+      ],
+      callout:
+        "One writer is the safe default. A job of truly separate pieces is the case for more writers.",
+      changed: [],
+      chapter: "setup",
+      id: "a-job-too-wide",
+      label: "A job too wide for one writer",
+      metrics: { piled: 0, right: 0, workers: 0, wrong: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Writer", note: "days of work" }),
+        gate("check", { at: [4, 1], label: "Site check" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("solo", "planner", "check", { label: "writes" }),
+        link("pass", "check", "repo", { label: "merge" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "planner",
+          text: "Make the first agent a planner. It owns the whole job and writes no page. It divides the job into tasks and writes a brief for each task.",
+        },
+        {
+          at: "wa",
+          text: "Each task goes to a worker: a fresh agent with its own context window and its own worktree. A worker talks to no other worker.",
+        },
+        {
+          at: "wc",
+          text: "When a worker finishes, it sends a written result back to the planner. This transfer of work in writing is a handoff.",
+        },
+      ],
+      callout:
+        "The planner holds the whole picture. A worker holds one piece and nothing else.",
+      changed: [
+        "The first agent becomes the planner",
+        "Three workers each get a brief",
+        "A result goes back to the planner",
+      ],
+      chapter: "technique",
+      id: "a-planner-and-workers",
+      label: "A planner and isolated workers",
+      metrics: { piled: 0, right: 0, workers: 3, wrong: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], highlight: true, label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wb", { at: [3, 1], label: "Worker" }),
+        agent("wc", { at: [3, 2], label: "Worker" }),
+        gate("check", { at: [4, 1], label: "Site check" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("work-a", "wa", "check", { dashed: true }),
+        link("work-b", "wb", "check", { dashed: true }),
+        link("work-c", "wc", "check", { dashed: true }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("task-a", "brief-a", { label: "one page" }),
+        packet("task-b", "brief-b", { label: "one page" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "planner",
+          text: "The brief of the planner is one line: rebuild this page in the new design. The planner knows more, for example that prices must show tax. That knowledge stays in its context window.",
+        },
+        {
+          at: "wa",
+          text: "So each worker fills the gaps in its own way. The same weak brief goes to each worker, and the same mistake comes back many times.",
+        },
+        {
+          at: "wc",
+          text: "The way back loses things too. A worker sees a broken price on its page and is not sure about it. It reports only: done.",
+        },
+      ],
+      callout:
+        "A handoff carries only what the sender wrote. What the sender knew and did not write is lost.",
+      changed: [
+        "Thin briefs go to the workers",
+        "A thin result comes back",
+        "Pages come back wrong",
+      ],
+      chapter: "problem",
+      id: "the-handoff-loses-things",
+      label: "The handoff loses things",
+      metrics: { piled: 0, right: 1, workers: 3, wrong: 2 },
+      predict: {
+        answer:
+          "Each worker guesses. A worker has only the brief, and the knowledge about tax stays in the context window of the planner.",
+        options: [
+          "Each worker asks the planner",
+          "Each worker guesses in its own way",
+          "Each worker reads the planner's window",
+        ],
+        question:
+          "The planner knows that each price must show tax. Its brief is one line: rebuild this page in the new design. What do the workers do about tax?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner", note: "knows more" }),
+        agent("wa", { at: [3, 0], label: "Worker", note: "guesses" }),
+        agent("wb", { at: [3, 1], label: "Worker", note: "guesses" }),
+        agent("wc", { at: [3, 2], label: "Worker", note: "has a doubt" }),
+        gate("check", { at: [4, 1], label: "Site check" }),
+        repository("repo", {
+          at: [5, 1],
+          label: "Repository",
+          note: "no tax shown",
+          tone: "red",
+        }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
+        link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("hand-c", "wc", "planner", { highlight: true, label: "handoff" }),
+        link("work-a", "wa", "check", { dashed: true }),
+        link("work-b", "wb", "check", { dashed: true }),
+        link("work-c", "wc", "check", { dashed: true }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("task-a", "brief-a", { label: "one line", tone: "red" }),
+        packet("task-b", "brief-b", { label: "one line", tone: "red" }),
+        packet("result-c", "hand-c", { label: "done", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "planner",
+          text: "Correct the brief first. It states the goal, the limits, what the worker must not touch and what done means. Tax on prices is now in the brief.",
+        },
+        {
+          at: "wc",
+          text: "Then correct the result. A worker reports what it did. It also reports its doubts, where it left the plan and what it found on the way.",
+        },
+        "The planner reads this and can act. The broken price becomes a new task.",
+      ],
+      callout:
+        "A good handoff says what the sender did, what it did not do, and what it is not sure about.",
+      changed: [
+        "Briefs say what done means",
+        "The result carries the doubt of the worker",
+      ],
+      chapter: "technique",
+      id: "write-both-directions-down",
+      label: "Put both directions in writing",
+      lever: {
+        goal: {
+          found:
+            "The brief stops the guesses of the workers. The result brings the doubt to the planner. A handoff needs both directions.",
+          reading: "right pages, and the broken price becomes a task",
+        },
+        kind: "switches",
+        otherwise: "right pages, and the broken price becomes a task",
+        outcome: "The planner gets",
+        prompt: "The handoff",
+        rules: [
+          {
+            off: [0, 1],
+            reading: "guessed pages, and no word about the broken price",
+          },
+          {
+            off: [1],
+            on: [0],
+            reading: "right pages, and no word about the broken price",
+          },
+          {
+            off: [0],
+            on: [1],
+            reading: "guessed pages, and a report of the broken price",
+          },
+        ],
+        switches: [
+          { label: "Brief says what done is", on: false },
+          { label: "Result holds the doubt", on: false },
+        ],
+        task: "Set one switch at a time and look at what the planner gets. Then find the setting that repairs both problems.",
+      },
+      metrics: { piled: 0, right: 3, workers: 3, wrong: 0 },
+      predict: {
+        answer:
+          "Write more into the handoff, in both directions. The brief says what done means and where the limits are. The result adds doubts and changes of plan.",
+        options: [
+          "Write more, in both directions",
+          "Let the workers talk to each other",
+          "Give each worker a stronger model",
+        ],
+        question:
+          "Workers return wrong pages and do not report their doubts. A worker cannot see the context window of the planner. What do you change in the handoff?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wb", { at: [3, 1], label: "Worker" }),
+        agent("wc", { at: [3, 2], label: "Worker" }),
+        gate("check", { at: [4, 1], label: "Site check" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
+        link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("hand-c", "wc", "planner", { highlight: true, label: "handoff" }),
+        link("work-a", "wa", "check", { dashed: true }),
+        link("work-b", "wb", "check", { dashed: true }),
+        link("work-c", "wc", "check", { dashed: true }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("task-a", "brief-a", { label: "goal, limits", tone: "green" }),
+        packet("task-b", "brief-b", { label: "goal, limits", tone: "green" }),
+        packet("result-c", "hand-c", {
+          label: "done, one doubt",
+          tone: "green",
+        })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "check",
+          text: "The work continues. Then a shared part breaks: the page header that each page uses. Now the site check fails for each worker, with the same error.",
+        },
+        {
+          at: "wa",
+          text: "Each worker wants to pass its check, so each worker repairs the header. The workers do not know about each other. Three repairs go to the same lines and cancel each other.",
+        },
+      ],
+      callout:
+        "Workers who see the same failure all try to repair it. Parallel work becomes one crowd.",
+      changed: [
+        "One shared part breaks",
+        "The check fails for each worker",
+        "All three workers repair the same thing",
+      ],
+      chapter: "problem",
+      id: "everyone-on-the-same-fault",
+      label: "Every worker on the same fault",
+      lever: {
+        goal: {
+          found:
+            "One worker makes one repair. Each extra worker adds one more repair to the same lines, because each worker sees the same error.",
+          reading: 1,
+        },
+        kind: "dial",
+        min: 1,
+        outcome: "Repairs to the same lines of the header",
+        prompt: "Run the job with {{value}} workers.",
+        readings: [1, 2, 3, 4, 5, 6],
+        start: 3,
+        task: "The numbers are an example. Each worker sees the same error. Find the team in which no repair cancels another repair.",
+      },
+      metrics: { piled: 3, right: 3, workers: 3, wrong: 0 },
+      predict: {
+        answer:
+          "Each worker repairs the header itself. No worker knows that the others do the same, so three repairs go to the same lines.",
+        options: [
+          "It waits for the planner",
+          "It repairs the header itself",
+          "It reports the error and continues",
+        ],
+        question:
+          "The page header breaks, and each page uses it. The site check now fails for each worker, with the same error. Each worker wants its check to pass. What does a worker do?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker", note: "fixes header" }),
+        agent("wb", { at: [3, 1], label: "Worker", note: "fixes header" }),
+        agent("wc", { at: [3, 2], label: "Worker", note: "fixes header" }),
+        gate("check", {
+          at: [4, 1],
+          highlight: true,
+          label: "Site check",
+          note: "same error",
+          tone: "red",
+        }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("work-a", "wa", "check", { highlight: true }),
+        link("work-b", "wb", "check", { highlight: true }),
+        link("work-c", "wc", "check", { highlight: true }),
+        link("pass", "check", "repo", { dashed: true, label: "merge" }),
+        packet("fix-a", "work-a", { label: "header", tone: "red" }),
+        packet("fix-b", "work-b", { label: "header", tone: "red" }),
+        packet("fix-c", "work-c", { label: "header", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "ref",
+          text: "One published project found a solution: a known-good version. Its check built most of the whole from that trusted version, picked at random, and the rest from the new work. Workers then met different faults.",
+        },
+        {
+          at: "check",
+          text: "Here the same idea is simple. The check of a worker uses the old pages that work, on each page except its own. A failure that the worker sees is now its own.",
+        },
+        {
+          at: "wc",
+          text: "The header gets one task and one owner.",
+        },
+      ],
+      callout:
+        "Give each worker a failure that belongs to it alone, and the workers separate again.",
+      changed: [
+        "A known-good version joins the check",
+        "Each worker sees only its own failures",
+      ],
+      chapter: "solution",
+      id: "something-that-scatters-them",
+      label: "Something that scatters them",
+      metrics: { piled: 0, right: 6, workers: 3, wrong: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker", note: "own page" }),
+        agent("wb", { at: [3, 1], label: "Worker", note: "own page" }),
+        agent("wc", { at: [3, 2], label: "Worker", note: "the header" }),
+        gate("check", { at: [4, 1], label: "Site check", tone: "green" }),
+        repository("ref", {
+          at: [5, 0],
+          highlight: true,
+          label: "Known-good version",
+          tone: "green",
+        }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("work-a", "wa", "check"),
+        link("work-b", "wb", "check"),
+        link("work-c", "wc", "check"),
+        link("compare", "ref", "check", { highlight: true, label: "the rest" }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("fix-a", "work-a", { label: "cart", tone: "green" }),
+        packet("fix-b", "work-b", { label: "help", tone: "green" }),
+        packet("fix-c", "work-c", { label: "header", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "One gap stays. A worker says done, and the checker reads the result in its own way. Another published setup closes this gap before the work starts.",
+        {
+          at: "contract",
+          text: "The builder writes what it will build and how to test it. The checker reviews the list. They exchange versions until both accept it. This is a contract.",
+        },
+        {
+          at: "check",
+          text: "The same report says that an agent that checks is often mild about the work of an agent. Fixed points to test give it less room for that.",
+        },
+      ],
+      callout:
+        "Builder and checker must agree what done means before the work, not argue about it after the work.",
+      changed: ["Builder and checker agree a contract before the work starts"],
+      chapter: "technique",
+      id: "agree-on-done-first",
+      label: "Agree on done before the work",
+      metrics: { piled: 0, right: 9, workers: 3, wrong: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wb", { at: [3, 1], label: "Worker" }),
+        agent("wc", { at: [3, 2], label: "Worker" }),
+        instructions("contract", {
+          at: [4, 2],
+          highlight: true,
+          label: "Contract",
+          note: "what done means",
+          tone: "green",
+        }),
+        gate("check", { at: [4, 1], highlight: true, label: "Checker" }),
+        repository("ref", { at: [5, 0], label: "Known-good version" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("propose", "wc", "contract", {
+          highlight: true,
+          label: "proposes",
+        }),
+        link("agree", "contract", "check", {
+          highlight: true,
+          label: "agreed",
+        }),
+        link("work-a", "wa", "check"),
+        link("work-b", "wb", "check"),
+        link("work-c", "wc", "check"),
+        link("compare", "ref", "check", { label: "the rest" }),
+        link("pass", "check", "repo", { label: "merge" })
+      ),
+    },
+    {
+      body: [
+        "You pay for each layer. The plan, the briefs, the results, the contracts and the checks all use tokens and time before one page is better.",
+        {
+          at: "planner",
+          text: "The workers still cannot see each other. If the pieces are not truly separate, the decisions clash as in the last lesson, many times. A wrong plan also goes to each worker, and each worker follows it.",
+        },
+        "All of this comes from builders who describe their own projects. One of them says that its result was never for use outside the company.",
+      ],
+      callout:
+        "A planner with workers is worth its cost on wide jobs with separate pieces and a strong check. For other jobs, one writer is cheaper and safer.",
+      changed: ["The mistakes of the planner go to each worker"],
+      chapter: "trade-off",
+      id: "what-the-tree-costs",
+      label: "What the tree costs",
+      lever: {
+        goal: {
+          found:
+            "Only this job has all three conditions. Without one of them, the layers cost more than they give, and one writer is the better choice.",
+          reading: "a planner with workers",
+        },
+        kind: "switches",
+        otherwise: "a planner with workers",
+        outcome: "Give the job to",
+        prompt: "The job",
+        rules: [
+          {
+            off: [0],
+            reading: "one writer: the layers cost too much for a small job",
+          },
+          {
+            off: [1],
+            reading: "one writer: the decisions of the workers clash",
+          },
+          {
+            off: [2],
+            reading: "one writer: nothing catches a wrong page",
+          },
+        ],
+        switches: [
+          { label: "The job is wide", on: true },
+          { label: "The pieces are separate", on: false },
+          { label: "The check is strong", on: false },
+        ],
+        task: "Set the three switches. Find the only job that you give to a planner with workers. Read why each other job goes to one writer.",
+      },
+      metrics: { piled: 0, right: 9, workers: 3, wrong: 3 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", {
+          at: [1, 1],
+          highlight: true,
+          label: "Planner",
+          note: "a wrong plan",
+          tone: "red",
+        }),
+        agent("wa", { at: [3, 0], label: "Worker", note: "follows it" }),
+        agent("wb", { at: [3, 1], label: "Worker", note: "follows it" }),
+        agent("wc", { at: [3, 2], label: "Worker", note: "follows it" }),
+        instructions("contract", { at: [4, 2], label: "Contract" }),
+        gate("check", { at: [4, 1], label: "Checker" }),
+        repository("ref", { at: [5, 0], label: "Known-good version" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
+        link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("propose", "wc", "contract", { label: "proposes" }),
+        link("agree", "contract", "check", { label: "agreed" }),
+        link("work-a", "wa", "check"),
+        link("work-b", "wb", "check"),
+        link("work-c", "wc", "check"),
+        link("compare", "ref", "check", { label: "the rest" }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("task-a", "brief-a", { label: "wrong", tone: "red" }),
+        packet("task-b", "brief-b", { label: "wrong", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "A planner divides a wide job. Isolated workers each do one piece and send a written result back to the planner.",
+        "A handoff loses what the sender does not write, so briefs and results must say more than done. Workers crowd onto a shared failure unless the check gives each worker its own.",
+        "Builder and checker agree on done first. Each layer costs tokens and time.",
+      ],
+      callout:
+        "Next: when many agents share one repository, how do they stay clear of each other?",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { piled: 0, right: 9, workers: 3, wrong: 3 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner" }),
+        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wb", { at: [3, 1], label: "Worker" }),
+        agent("wc", { at: [3, 2], label: "Worker" }),
+        instructions("contract", { at: [4, 2], label: "Contract" }),
+        gate("check", { at: [4, 1], label: "Checker" }),
+        repository("ref", { at: [5, 0], label: "Known-good version" }),
+        repository("repo", { at: [5, 1], label: "Repository" }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("propose", "wc", "contract", { label: "proposes" }),
+        link("agree", "contract", "check", { label: "agreed" }),
+        link("work-a", "wa", "check"),
+        link("work-b", "wb", "check"),
+        link("work-c", "wc", "check"),
+        link("compare", "ref", "check", { label: "the rest" }),
+        link("pass", "check", "repo", { label: "merge" })
+      ),
+    },
+  ],
+  subtitle: "How a planner divides a wide job, and what a handoff loses",
+  title: "Planners, workers and handoffs",
+  volatility: "fast",
+});

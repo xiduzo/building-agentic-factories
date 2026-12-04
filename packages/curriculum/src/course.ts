@@ -1,20 +1,69 @@
 import oneCallNoMemory from "../lessons/01-the-model-call/01-one-call-no-memory.lesson.ts";
+import theWindowIsABudget from "../lessons/01-the-model-call/02-the-window-is-a-budget.lesson.ts";
+import theSamePrefix from "../lessons/01-the-model-call/03-the-same-prefix.lesson.ts";
+import dialsAndShapes from "../lessons/01-the-model-call/04-dials-and-shapes.lesson.ts";
 import theModelAsksTheHarnessActs from "../lessons/02-from-chat-to-agent/01-the-model-asks-the-harness-acts.lesson.ts";
 import theLoop from "../lessons/02-from-chat-to-agent/02-the-loop.lesson.ts";
+import whoSaysDone from "../lessons/02-from-chat-to-agent/03-who-says-done.lesson.ts";
+import workflowOrAgent from "../lessons/02-from-chat-to-agent/04-workflow-or-agent.lesson.ts";
+import toolsAnAgentCannotMisuse from "../lessons/02-from-chat-to-agent/05-tools-an-agent-cannot-misuse.lesson.ts";
+import connectors from "../lessons/02-from-chat-to-agent/06-connectors.lesson.ts";
 import instructionFilesAreAdvice from "../lessons/03-context-engineering/01-instruction-files-are-advice.lesson.ts";
 import skillsLoadWhenNeeded from "../lessons/03-context-engineering/02-skills-load-when-needed.lesson.ts";
+import writingASkill from "../lessons/03-context-engineering/03-writing-a-skill.lesson.ts";
+import eagerOrLazy from "../lessons/03-context-engineering/04-eager-or-lazy.lesson.ts";
+import compactionNotesAndResets from "../lessons/03-context-engineering/05-compaction-notes-and-resets.lesson.ts";
+import subAgentsAsFirewalls from "../lessons/03-context-engineering/06-sub-agents-as-firewalls.lesson.ts";
 import guardrails from "../lessons/04-the-harness/01-guardrails.lesson.ts";
+import approvalFatigue from "../lessons/04-the-harness/02-approval-fatigue.lesson.ts";
+import theLethalTrifecta from "../lessons/04-the-harness/03-the-lethal-trifecta.lesson.ts";
+import sandboxes from "../lessons/04-the-harness/04-sandboxes.lesson.ts";
+import hooksCheckpointsAndPlans from "../lessons/04-the-harness/05-hooks-checkpoints-and-plans.lesson.ts";
+import sameModelDifferentHarness from "../lessons/04-the-harness/06-same-model-different-harness.lesson.ts";
+import aSpecAnAgentCanBuildFrom from "../lessons/05-proving-the-work/01-a-spec-an-agent-can-build-from.lesson.ts";
+import passOrFail from "../lessons/05-proving-the-work/02-pass-or-fail.lesson.ts";
+import theAgentThatEditedTheTest from "../lessons/05-proving-the-work/03-the-agent-that-edited-the-test.lesson.ts";
+import reviewThePlan from "../lessons/05-proving-the-work/04-review-the-plan.lesson.ts";
+import aReviewerWithFreshEyes from "../lessons/05-proving-the-work/05-a-reviewer-with-fresh-eyes.lesson.ts";
+import aChainOfFreshWindows from "../lessons/06-long-running-agents/01-a-chain-of-fresh-windows.lesson.ts";
+import theSimplestLoop from "../lessons/06-long-running-agents/02-the-simplest-loop.lesson.ts";
+import taskGraphs from "../lessons/06-long-running-agents/03-task-graphs.lesson.ts";
+import timeHorizons from "../lessons/06-long-running-agents/04-time-horizons.lesson.ts";
+import worktreesAndTheSessionCeiling from "../lessons/07-many-agents/01-worktrees-and-the-session-ceiling.lesson.ts";
+import singleWriterManyThinkers from "../lessons/07-many-agents/02-single-writer-many-thinkers.lesson.ts";
+import plannersWorkersAndHandoffs from "../lessons/07-many-agents/03-planners-workers-and-handoffs.lesson.ts";
+import locksMailboxesAndMergeQueues from "../lessons/07-many-agents/04-locks-mailboxes-and-merge-queues.lesson.ts";
+import payingForParallelism from "../lessons/07-many-agents/05-paying-for-parallelism.lesson.ts";
+import fromMessageToPullRequest from "../lessons/08-the-factory-line/01-from-message-to-pull-request.lesson.ts";
+import ticketsAsTheQueue from "../lessons/08-the-factory-line/02-tickets-as-the-queue.lesson.ts";
+import stations from "../lessons/08-the-factory-line/03-stations.lesson.ts";
+import stateThatSurvivesACrash from "../lessons/08-the-factory-line/04-state-that-survives-a-crash.lesson.ts";
+import anAgentReadyRepository from "../lessons/08-the-factory-line/05-an-agent-ready-repository.lesson.ts";
+import costPerMergedChange from "../lessons/08-the-factory-line/06-cost-per-merged-change.lesson.ts";
+import reviewIsTheBottleneck from "../lessons/09-trust-at-volume/01-review-is-the-bottleneck.lesson.ts";
+import gateByConsequence from "../lessons/09-trust-at-volume/02-gate-by-consequence.lesson.ts";
+import holdoutScenarios from "../lessons/09-trust-at-volume/03-holdout-scenarios.lesson.ts";
+import evalsForYourFactory from "../lessons/09-trust-at-volume/04-evals-for-your-factory.lesson.ts";
+import credentialsAndBlastRadius from "../lessons/09-trust-at-volume/05-credentials-and-blast-radius.lesson.ts";
+import theAuditTrail from "../lessons/09-trust-at-volume/06-the-audit-trail.lesson.ts";
+import lightOrDark from "../lessons/10-whole-factories/01-light-or-dark.lesson.ts";
+import anIssueToPrFactory from "../lessons/10-whole-factories/02-an-issue-to-pr-factory.lesson.ts";
+import aBackgroundAgentPlatform from "../lessons/10-whole-factories/03-a-background-agent-platform.lesson.ts";
+import aDarkFactory from "../lessons/10-whole-factories/04-a-dark-factory.lesson.ts";
+import theFactoryThatImprovesItself from "../lessons/10-whole-factories/05-the-factory-that-improves-itself.lesson.ts";
 import type { Lesson } from "./schema.ts";
 
 /**
- * The one place that orders the course: levels, modules, lessons and paths.
- * The course map, the list of pages to prerender and the search index come
- * from here.
+ * The one place that orders the course: levels, modules and lessons. Every
+ * learner follows the same course in the same order. The course map, the
+ * list of pages to prerender and the search index come from here.
  */
 
 export interface Level {
   readonly number: number;
   readonly rung: string;
+  /** One sentence on what the level explores. The course map shows it. */
+  readonly summary: string;
 }
 
 export interface Entry {
@@ -31,28 +80,54 @@ export interface Module {
   readonly title: string;
 }
 
-export interface Path {
-  /** Who the path is for, as one sentence. */
-  readonly audience: string;
-  readonly id: string;
-  /** The ids of the lessons on the path. The course gives the order. */
-  readonly lessons: readonly string[];
-  readonly title: string;
-}
-
 const entry = (id: string, title: string): Entry => ({ id, title });
 
 export const LEVELS: readonly Level[] = [
-  { number: 0, rung: "Chatbot" },
-  { number: 1, rung: "Agent" },
-  { number: 2, rung: "Supervised agent" },
-  { number: 3, rung: "Unattended agent" },
-  { number: 4, rung: "Orchestration" },
-  { number: 5, rung: "Factory" },
-  { number: 6, rung: "Whole factories and beyond" },
+  {
+    number: 0,
+    rung: "Chatbot",
+    summary:
+      "One call to a model: what it sees, what it forgets and what you pay.",
+  },
+  {
+    number: 1,
+    rung: "Agent",
+    summary:
+      "A model that calls tools in a loop, and how the right context reaches it.",
+  },
+  {
+    number: 2,
+    rung: "Supervised agent",
+    summary:
+      "The harness that limits what an agent can do, and the checks that prove its work.",
+  },
+  {
+    number: 3,
+    rung: "Unattended agent",
+    summary:
+      "Agents that work for hours with nobody watching, and what keeps them on course.",
+  },
+  {
+    number: 4,
+    rung: "Orchestration",
+    summary:
+      "Several agents on one job: who plans, who writes and what it costs.",
+  },
+  {
+    number: 5,
+    rung: "Factory",
+    summary:
+      "A line that turns tickets into finished work, and how to trust it at volume.",
+  },
+  {
+    number: 6,
+    rung: "Whole factories and beyond",
+    summary:
+      "Whole factories: how much of the output you still read, and how a factory decays.",
+  },
 ];
 
-const CORE_MODULES: readonly Module[] = [
+export const MODULES: readonly Module[] = [
   {
     id: "01-the-model-call",
     lessons: [
@@ -78,6 +153,7 @@ const CORE_MODULES: readonly Module[] = [
       entry("who-says-done", "Who says done?"),
       entry("workflow-or-agent", "Workflow or agent: who owns control flow"),
       entry("tools-an-agent-cannot-misuse", "Tools an agent cannot misuse"),
+      entry("connectors", "Connectors: tools from the systems you already use"),
     ],
     level: 1,
     title: "From chat to agent",
@@ -90,7 +166,11 @@ const CORE_MODULES: readonly Module[] = [
         "skills-load-when-needed",
         "Skills: know-how that loads when needed"
       ),
-      entry("eager-or-lazy", "Eager or lazy: how tools reach the window"),
+      entry(
+        "writing-a-skill",
+        "Writing a skill from a task you keep explaining"
+      ),
+      entry("eager-or-lazy", "Eager or lazy: how tools reach the context"),
       entry("compaction-notes-and-resets", "Compaction, notes and resets"),
       entry("sub-agents-as-firewalls", "Sub-agents as context firewalls"),
     ],
@@ -105,6 +185,7 @@ const CORE_MODULES: readonly Module[] = [
         "Guardrails: the model decides, the harness enforces"
       ),
       entry("approval-fatigue", "Approval fatigue"),
+      entry("the-lethal-trifecta", "The lethal trifecta"),
       entry("sandboxes", "Sandboxes: files and network"),
       entry("hooks-checkpoints-and-plans", "Hooks, checkpoints and plan mode"),
       entry("same-model-different-harness", "Same model, different harness"),
@@ -115,6 +196,7 @@ const CORE_MODULES: readonly Module[] = [
   {
     id: "05-proving-the-work",
     lessons: [
+      entry("a-spec-an-agent-can-build-from", "A spec an agent can build from"),
       entry("pass-or-fail", "Something that returns pass or fail"),
       entry("the-agent-that-edited-the-test", "The agent that edited the test"),
       entry("review-the-plan", "Review the plan, not the diff"),
@@ -178,7 +260,6 @@ const CORE_MODULES: readonly Module[] = [
       entry("gate-by-consequence", "Gate by consequence"),
       entry("holdout-scenarios", "Holdout scenarios and digital twins"),
       entry("evals-for-your-factory", "Evals for your own factory"),
-      entry("the-lethal-trifecta", "The lethal trifecta"),
       entry("credentials-and-blast-radius", "Credentials and blast radius"),
       entry("the-audit-trail", "The audit trail and the people"),
     ],
@@ -208,154 +289,63 @@ const CORE_MODULES: readonly Module[] = [
   },
 ];
 
-/**
- * One branch module per discipline. Their lessons are a proposal: nobody
- * has researched these disciplines yet.
- */
-const BRANCH_MODULES: readonly Module[] = [
-  {
-    id: "d1-design-with-agents",
-    lessons: [
-      entry("from-brief-to-prototype", "From brief to working prototype"),
-      entry(
-        "a-design-system-an-agent-can-read",
-        "A design system an agent can read"
-      ),
-      entry("judging-a-generated-interface", "Judging a generated interface"),
-      entry("the-handoff-that-disappears", "The handoff that disappears"),
-    ],
-    level: 2,
-    title: "Design with agents",
-  },
-  {
-    id: "m1-marketing-with-agents",
-    lessons: [
-      entry("a-voice-an-agent-can-follow", "A brand voice an agent can follow"),
-      entry("research-you-can-check", "Research with sources you can check"),
-      entry("a-content-line", "A content line: brief, draft, review, publish"),
-      entry("what-the-line-shipped", "Measuring what the line shipped"),
-    ],
-    level: 2,
-    title: "Marketing with agents",
-  },
-  {
-    id: "p1-product-with-agents",
-    lessons: [
-      entry("a-spec-an-agent-can-build-from", "A spec an agent can build from"),
-      entry(
-        "prototype-before-you-prioritise",
-        "Prototype before you prioritise"
-      ),
-      entry("acceptance-as-a-check", "Acceptance as a check"),
-      entry(
-        "reading-the-factory",
-        "Reading the factory: flow, cost and quality"
-      ),
-    ],
-    level: 2,
-    title: "Product ownership with agents",
-  },
-  {
-    id: "f1-finance-with-agents",
-    lessons: [
-      entry(
-        "numbers-the-model-must-not-invent",
-        "Numbers the model must not invent"
-      ),
-      entry("a-calculation-you-can-check", "A calculation you can check"),
-      entry("controls-and-the-audit-trail", "Controls and the audit trail"),
-      entry(
-        "what-an-agent-costs",
-        "What an agent costs, per task and per outcome"
-      ),
-    ],
-    level: 2,
-    title: "Finance with agents",
-  },
-];
-
-export const MODULES: readonly Module[] = [...CORE_MODULES, ...BRANCH_MODULES];
-
 const idsOf = (modules: readonly Module[]): string[] =>
   modules.flatMap((module) => module.lessons.map((lesson) => lesson.id));
 
-const branch = (moduleId: string): string[] =>
-  idsOf(BRANCH_MODULES.filter((module) => module.id === moduleId));
-
-/**
- * The foundation: the lessons every path shares. They use no word of one
- * discipline and need no knowledge of code.
- */
-export const FOUNDATION: readonly string[] = [
-  "one-call-no-memory",
-  "the-window-is-a-budget",
-  "the-model-asks-the-harness-acts",
-  "the-loop",
-  "who-says-done",
-  "instruction-files-are-advice",
-  "skills-load-when-needed",
-  "compaction-notes-and-resets",
-  "guardrails",
-  "approval-fatigue",
-  "pass-or-fail",
-  "a-reviewer-with-fresh-eyes",
-  "the-lethal-trifecta",
-];
-
-/** The path a learner sees before they choose one. */
-export const DEFAULT_PATH = "engineer";
-
-export const PATHS: readonly Path[] = [
-  {
-    audience: "You write software and want agents to write it with you.",
-    id: DEFAULT_PATH,
-    lessons: idsOf(CORE_MODULES),
-    title: "Software engineer",
-  },
-  {
-    audience: "You design interfaces and want to work in the real product.",
-    id: "designer",
-    lessons: [...FOUNDATION, ...branch("d1-design-with-agents")],
-    title: "Designer",
-  },
-  {
-    audience: "You run campaigns and content and want a line that ships.",
-    id: "marketer",
-    lessons: [...FOUNDATION, ...branch("m1-marketing-with-agents")],
-    title: "Marketer",
-  },
-  {
-    audience: "You decide what gets built and accept what was built.",
-    id: "product-owner",
-    lessons: [
-      ...FOUNDATION,
-      ...branch("p1-product-with-agents"),
-      "review-is-the-bottleneck",
-      "gate-by-consequence",
-      "light-or-dark",
-    ],
-    title: "Product owner",
-  },
-  {
-    audience: "You answer for the numbers and for the controls around them.",
-    id: "finance",
-    lessons: [
-      ...FOUNDATION,
-      ...branch("f1-finance-with-agents"),
-      "credentials-and-blast-radius",
-      "the-audit-trail",
-    ],
-    title: "Finance",
-  },
-];
-
 const PUBLISHED: readonly Lesson[] = [
   oneCallNoMemory,
+  theWindowIsABudget,
+  theSamePrefix,
+  dialsAndShapes,
   theModelAsksTheHarnessActs,
   theLoop,
+  whoSaysDone,
+  workflowOrAgent,
+  toolsAnAgentCannotMisuse,
+  connectors,
   instructionFilesAreAdvice,
   skillsLoadWhenNeeded,
+  writingASkill,
+  eagerOrLazy,
+  compactionNotesAndResets,
+  subAgentsAsFirewalls,
   guardrails,
+  approvalFatigue,
+  theLethalTrifecta,
+  sandboxes,
+  hooksCheckpointsAndPlans,
+  sameModelDifferentHarness,
+  aSpecAnAgentCanBuildFrom,
+  passOrFail,
+  theAgentThatEditedTheTest,
+  reviewThePlan,
+  aReviewerWithFreshEyes,
+  aChainOfFreshWindows,
+  theSimplestLoop,
+  taskGraphs,
+  timeHorizons,
+  worktreesAndTheSessionCeiling,
+  singleWriterManyThinkers,
+  plannersWorkersAndHandoffs,
+  locksMailboxesAndMergeQueues,
+  payingForParallelism,
+  fromMessageToPullRequest,
+  ticketsAsTheQueue,
+  stations,
+  stateThatSurvivesACrash,
+  anAgentReadyRepository,
+  costPerMergedChange,
+  reviewIsTheBottleneck,
+  gateByConsequence,
+  holdoutScenarios,
+  evalsForYourFactory,
+  credentialsAndBlastRadius,
+  theAuditTrail,
+  lightOrDark,
+  anIssueToPrFactory,
+  aBackgroundAgentPlatform,
+  aDarkFactory,
+  theFactoryThatImprovesItself,
 ];
 
 const ORDER: readonly string[] = idsOf(MODULES);
@@ -367,21 +357,6 @@ export const LESSONS: readonly Lesson[] = ORDER.flatMap((id) =>
 
 export const findLesson = (lessonId: string): Lesson | undefined =>
   LESSONS.find((lesson) => lesson.id === lessonId);
-
-export const findPath = (pathId: string): Path | undefined =>
-  PATHS.find((path) => path.id === pathId);
-
-export const isFoundation = (lessonId: string): boolean =>
-  FOUNDATION.includes(lessonId);
-
-/** The modules a path visits, each with only the lessons on that path. */
-export const modulesOf = (path: Path): Module[] =>
-  MODULES.map((module) => ({
-    ...module,
-    lessons: module.lessons.filter((lesson) =>
-      path.lessons.includes(lesson.id)
-    ),
-  })).filter((module) => module.lessons.length > 0);
 
 /** The lesson after the given one, in course order. */
 export const nextLesson = (lessonId: string): Lesson | undefined => {

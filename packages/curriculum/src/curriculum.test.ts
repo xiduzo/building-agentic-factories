@@ -4,16 +4,7 @@ import { app, human, link, model } from "@factories/scene/kit";
 import { extentOf, toSvg } from "@factories/scene/svg";
 import { lightTheme } from "@factories/scene/theme";
 import { describe, expect, it } from "vitest";
-import {
-  DEFAULT_PATH,
-  FOUNDATION,
-  findPath,
-  LESSONS,
-  LEVELS,
-  MODULES,
-  modulesOf,
-  PATHS,
-} from "./course.ts";
+import { LESSONS, LEVELS, MODULES } from "./course.ts";
 import type { FactRegistry } from "./facts.ts";
 import { FACTS, factIdsIn, staleFacts, withoutFacts } from "./facts.ts";
 import { lessonProblems } from "./rules.ts";
@@ -159,6 +150,177 @@ describe("the content rules", () => {
     expect(lessonProblems(withStep(0, { callout: long }), {})).toHaveLength(1);
   });
 
+  it("accept a lever whose numbers stand in its tokens", () => {
+    const lever = {
+      kind: "cut" as const,
+      bars: [1, 2, 3],
+      label: "Input sent, turn by turn",
+      outcome: "It stops at turn {{value}}. Turns never sent: {{rest}}.",
+      prompt: "A limit of {{value}} turns.",
+      start: 2,
+      unit: "Turn",
+    };
+    expect(lessonProblems(withStep(1, { lever }), {})).toEqual([]);
+  });
+
+  it("refuse a lever that starts past its bars, names no number or an unknown token", () => {
+    const lever = {
+      kind: "cut" as const,
+      bars: [1, 2, 3],
+      label: "Input sent",
+      outcome: "It stops at turn {{turn}}.",
+      prompt: "A limit of some turns.",
+      start: 4,
+      unit: "Turn",
+    };
+    const problems = lessonProblems(withStep(1, { lever }), {});
+    expect(problems.some((text) => text.includes("past the last"))).toBe(true);
+    expect(problems.some((text) => text.includes("no {{value}}"))).toBe(true);
+    expect(problems.some((text) => text.includes("does not know"))).toBe(true);
+  });
+
+  it("refuse a number in the text of a lever", () => {
+    const lever = {
+      kind: "cut" as const,
+      bars: [1, 2, 3],
+      label: "Input sent",
+      outcome: "It stops at turn {{value}} of 3.",
+      prompt: "A limit of {{value}} turns.",
+      start: 2,
+      unit: "Turn",
+    };
+    expect(lessonProblems(withStep(1, { lever }), {})).toHaveLength(1);
+  });
+
+  it("accept a dial, a choice and a row of switches", () => {
+    const dial = {
+      goal: { found: "Two turns cost the least.", reading: "cheap" },
+      kind: "dial" as const,
+      min: 1,
+      outcome: "The cost",
+      prompt: "Run {{value}} turns.",
+      readings: ["cheap", 4, 9],
+      start: 2,
+      task: "Find the cheap run.",
+      unit: "×",
+    };
+    const choice = {
+      kind: "choice" as const,
+      options: [
+        { label: "You", reading: "asks", spot: ["you"] },
+        { label: "Model", reading: "answers" },
+      ],
+      outcome: "What it does",
+      prompt: "Pick a part",
+    };
+    const switches = {
+      kind: "switches" as const,
+      otherwise: "no",
+      outcome: "The harm can complete",
+      prompt: "Abilities",
+      rules: [{ on: [0, 1], reading: "yes" }],
+      switches: [
+        { label: "Files", on: true },
+        { label: "Mail", on: false },
+      ],
+    };
+    for (const lever of [dial, choice, switches]) {
+      expect(lessonProblems(withStep(1, { lever }), {})).toEqual([]);
+    }
+  });
+
+  it("refuse a lever that starts off its values, or has a goal out of reach", () => {
+    const lever = {
+      goal: { found: "Found.", reading: "never" },
+      kind: "dial" as const,
+      min: 1,
+      outcome: "The cost",
+      prompt: "Run {{value}} turns.",
+      readings: ["cheap", "costly"],
+      start: 3,
+    };
+    const problems = lessonProblems(withStep(1, { lever }), {});
+    expect(problems.some((text) => text.includes("no reading"))).toBe(true);
+    expect(problems.some((text) => text.includes("can reach"))).toBe(true);
+  });
+
+  it("refuse a lever that opens on its goal", () => {
+    const lever = {
+      goal: { found: "Found.", reading: "cheap" },
+      kind: "dial" as const,
+      min: 1,
+      outcome: "The cost",
+      prompt: "Run {{value}} turns.",
+      readings: ["cheap", "costly"],
+      start: 1,
+    };
+    const problems = lessonProblems(withStep(1, { lever }), {});
+    expect(problems.some((text) => text.includes("nothing to find"))).toBe(
+      true
+    );
+  });
+
+  it("refuse an option or a rule that points at nothing", () => {
+    const choice = {
+      kind: "choice" as const,
+      options: [
+        { label: "You", reading: "asks", spot: ["nobody"] },
+        { label: "Model", reading: "answers" },
+      ],
+      outcome: "What it does",
+      prompt: "Pick a part",
+      start: 2,
+    };
+    const switches = {
+      kind: "switches" as const,
+      otherwise: "no",
+      outcome: "The harm",
+      prompt: "Abilities",
+      rules: [{ on: [2], reading: "yes" }],
+      switches: [
+        { label: "Files", on: true },
+        { label: "Mail", on: false },
+      ],
+    };
+    expect(lessonProblems(withStep(1, { lever: choice }), {})).toHaveLength(2);
+    expect(lessonProblems(withStep(1, { lever: switches }), {})).toHaveLength(
+      1
+    );
+  });
+
+  it("want a note at a part of the scene, one note for each part", () => {
+    const note = (at: string) => ({ at, text: "About this part." });
+    expect(lessonProblems(withStep(1, { body: [note("you")] }), {})).toEqual(
+      []
+    );
+    expect(
+      lessonProblems(withStep(1, { body: [note("nobody")] }), {})
+    ).toHaveLength(1);
+    expect(
+      lessonProblems(withStep(1, { body: [note("you"), note("you")] }), {})
+    ).toHaveLength(1);
+  });
+
+  it("want the options of a prediction and the right one together", () => {
+    const predict = { answer: "The model.", question: "Who answers?" };
+    const options = ["You", "The model"];
+    expect(
+      lessonProblems(withStep(1, { predict: { ...predict, options } }), {})
+    ).toHaveLength(1);
+    expect(
+      lessonProblems(
+        withStep(1, { predict: { ...predict, options, right: 2 } }),
+        {}
+      )
+    ).toHaveLength(1);
+    expect(
+      lessonProblems(
+        withStep(1, { predict: { ...predict, options, right: 1 } }),
+        {}
+      )
+    ).toEqual([]);
+  });
+
   it("report a broken scene with its step", () => {
     const broken = scene(human("you", { at: [0, 0] }), link("ask", "you", "x"));
     expect(lessonProblems(withStep(1, { scene: broken }), {})).toEqual([
@@ -246,48 +408,6 @@ describe("the course", () => {
         for (const step of lesson.steps) {
           expect(toSvg(still(step.scene), view)).toMatchSnapshot(step.id);
         }
-      });
-    }
-  );
-});
-
-describe("the paths", () => {
-  const known = new Set(
-    MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id))
-  );
-
-  it("has a default path", () => {
-    expect(findPath(DEFAULT_PATH)).toBeDefined();
-  });
-
-  it("gives every path an id of its own", () => {
-    const ids = PATHS.map((path) => path.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("builds the foundation from lessons of the course", () => {
-    expect(FOUNDATION.filter((id) => !known.has(id))).toEqual([]);
-  });
-
-  describe.each(PATHS.map((path) => [path.id, path] as const))(
-    "path %s",
-    (_id, path) => {
-      it("visits only lessons of the course, each once", () => {
-        expect(path.lessons.filter((id) => !known.has(id))).toEqual([]);
-        expect(new Set(path.lessons).size).toBe(path.lessons.length);
-      });
-
-      it("holds the whole foundation", () => {
-        expect(FOUNDATION.filter((id) => !path.lessons.includes(id))).toEqual(
-          []
-        );
-      });
-
-      it("shows every one of its lessons in a module", () => {
-        const shown = modulesOf(path).flatMap((module) =>
-          module.lessons.map((lesson) => lesson.id)
-        );
-        expect(shown.toSorted()).toEqual(path.lessons.toSorted());
       });
     }
   );
