@@ -1,4 +1,4 @@
-# Building Software Factories
+# Building Agentic Factories
 
 The words we use for the application: a visual course a learner steps
 through. Use these words in specs, code, messages and conversations.
@@ -11,7 +11,8 @@ below wins in code.
 ## The course
 
 **Course**:
-Everything a learner can study: all levels, modules and lessons.
+Everything a learner can study: all levels, modules and lessons. There is
+one course, in one order, for everyone.
 _Avoid_: curriculum (that is the capability and the package), track
 
 **Level**:
@@ -19,24 +20,8 @@ One rung of autonomy, numbered 0 to 6. A level holds one or more modules.
 _Avoid_: stage (that is the drawing area), tier, phase
 
 **Module**:
-A group of lessons on one subject. The core modules are numbered 01 to 10;
-a branch module has a letter for its discipline, such as `d1`.
+A group of lessons on one subject, numbered from 01.
 _Avoid_: chapter (that is a kind of step), unit, section
-
-**Path**:
-The lessons one discipline follows through the course, such as Designer or
-Finance. A path is a list of lesson ids; the course gives the order. A
-lesson can be on many paths.
-_Avoid_: track, roadmap, role, persona
-
-**Foundation**:
-The lessons every path shares. They use no word of one discipline and need
-no knowledge of code.
-_Avoid_: trunk, basics, core (the core modules are 01 to 10)
-
-**Branch**:
-A module that belongs to one discipline.
-_Avoid_: specialisation, elective
 
 **Lesson**:
 One sitting of about ten minutes: an ordered list of steps with one diagram.
@@ -57,8 +42,21 @@ The one highlighted remark of a step.
 _Avoid_: tip, note box, aside
 
 **Prediction**:
-A question the player asks before it shows a fix.
+A question the player asks before it shows a fix. It can give options to
+pick from.
 _Avoid_: quiz, poll
+
+**Note**:
+A paragraph of a step that is about one part of the figure. The paragraph
+and the part show the same number.
+_Avoid_: annotation, marker, hotspot
+
+**Lever**:
+The control of a step that the learner works, to see what it leads to.
+There are four kinds: a cut (a row of bars cut in two), a dial (one number
+to drag), a choice (pick one option) and switches.
+_Avoid_: knob, slider (that is the control on screen), widget, quiz. A
+dial of a lever is not a dial of the simulator: say "simulator dial" there.
 
 **Check**:
 An ordering or free-recall question on what the learner just saw.
@@ -95,6 +93,14 @@ _Avoid_: particle, message, dot
 **Kit**:
 The fixed set of node, link and packet kinds this course draws with.
 _Avoid_: library, components, palette
+
+**Block**:
+The isometric object a part is drawn as: a figure, a cabinet, a tray.
+_Avoid_: icon, sprite, shape (that is the outline in the flat drawing)
+
+**Pad**:
+The floor tile a block stands on. A link runs from pad to pad.
+_Avoid_: base, tile, plate (that is the frame of a figure)
 
 **Transition**:
 The change from one scene to the next, computed by the engine.

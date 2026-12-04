@@ -7,17 +7,18 @@ propose a change or name something. Entry point: [AGENTS.md](../../AGENTS.md).
 
 ## What it is
 
-Building Software Factories (working title) is a free, visual, step-by-step
-course on how software gets built by agents: from one model call, through one
-reliable agent, to a factory that turns tickets into merged changes, and what
+Building Agentic Factories (working title) is a free, visual, step-by-step
+course on how work gets built by agents: from one model call, through one
+reliable agent, to a factory that turns requests into delivered work, and what
 lies past that. Each lesson is an animated diagram the learner steps through,
 with short text and live numbers. Each fix in a lesson causes the next
 problem.
 
-The course has one ladder and several paths. Every path starts with the
-same foundation and then follows one discipline: software engineer,
-designer, marketer, product owner, finance. The working title names only
-the first of these; the name is an open decision.
+The course is one ladder, in one order, for everyone who works with
+agents: engineers, designers, marketers, product owners, finance. There
+are no paths per discipline. Some lessons matter more to one reader than
+to another, and that is fine: the course builds up, and each lesson
+leans on the ones before it. The working title is an open decision.
 
 The course differs from others in three ways:
 
@@ -41,10 +42,9 @@ There is no admin screen. Content changes through pull requests.
 
 ## The course
 
-Seven levels and ten core modules of fifty lessons, plus one branch module
-per discipline. `packages/curriculum/src/course.ts` is the source of truth.
-The core structure comes from the research. The branch modules are a
-proposal that no research backs yet.
+Seven levels and ten modules of fifty-three lessons.
+`packages/curriculum/src/course.ts` is the source of truth. The structure
+comes from the research.
 
 | Level | Rung                       | Module                                         |
 | ----- | -------------------------- | ---------------------------------------------- |
@@ -56,27 +56,14 @@ proposal that no research backs yet.
 | 5     | Factory                    | 08 The factory line · 09 Trust at volume       |
 | 6     | Whole factories and beyond | 10 Whole factories                             |
 
-### Paths
-
-| Path              | Follows                                                                 |
-| ----------------- | ----------------------------------------------------------------------- |
-| Software engineer | every core module, 01 to 10                                             |
-| Designer          | the foundation, then "Design with agents"                               |
-| Marketer          | the foundation, then "Marketing with agents"                            |
-| Product owner     | the foundation, "Product ownership with agents", three factory lessons  |
-| Finance           | the foundation, "Finance with agents", two lessons on control and audit |
-
-- The foundation is the set of lessons on every path: the model call, tools
-  and the loop, instruction files, skills, guardrails, approval, checks,
-  review, and the lethal trifecta. A foundation lesson uses no word of one
-  discipline and needs no knowledge of code.
-- A path does not copy a lesson. One lesson can be on many paths.
-- The ladder (levels 0 to 6) is the same for every path. Only the work on
-  each rung differs.
+- Every learner sees the same lessons with the same numbers. Nothing
+  filters or reorders the course.
+- A lesson explains with examples from more than one kind of work where it
+  can, so it does not read as written for engineers only.
 - A lesson that is planned shows on the course map as planned, without a
   link.
 
-First release: modules 01 to 03, one capstone lesson (47, an issue-to-PR
+First release: modules 01 to 03, one capstone lesson (50, an issue-to-PR
 factory for a small team) and the first version of the simulator.
 
 ## Capabilities

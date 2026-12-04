@@ -118,7 +118,8 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
 - The package has two layers. `core` knows nodes, links and packets. `kit`
   holds the drawing vocabulary of this course: model, context window, tool,
   agent, human, queue, station, gate, sandbox, repository. A new lesson uses
-  the kit. A new kind of part is a change to the kit, with a spec.
+  the kit. A new kind of part is a change to the kit, with a spec. A new
+  block is a smaller change: a name in `Block` and a drawing in the stage.
 - A `View` holds the theme, the projection (isometric or flat) and the
   extent: the grid area of all scenes of a lesson, so every frame fits one
   box. The projection and the theme are arguments. No colour,
@@ -132,14 +133,40 @@ mounts it and passes `from`, `to` and `playing`; React does not render per
 frame. When the learner asks for reduced motion, it shows the last frame at
 once.
 
-- Each kind of part has its own isometric object (`stage/parts.tsx`): a
-  figure for a human, a cabinet with a screen for an app, a black block for
-  the model, a tray that fills for the context window, a toolbox, a stack of
-  sheets, a gate, a drum for a repository. A reader tells the kinds apart
-  by shape alone.
-- **The order of a scene's links is the order of its flow.** When a step
-  opens, and again when the learner presses "Play the flow", a pulse runs
-  along each link in turn. A packet waits for its link's turn, then travels
+- **A part is drawn as a block.** A block is one isometric object: a figure
+  for a person, a black block for the model, a cabinet of bays for a
+  harness, a tray that fills for the context window, a gate, a drum for
+  stored state. Every kind has a block of its own, so a reader tells the
+  kinds apart by shape alone. A part names another block when its kind
+  covers things that look different: `tool("cal", { block: "calendar" })`.
+  The names are the `Block` type in `packages/scene`; the flat drawing
+  ignores them.
+- **Blocks are built from shared pieces**, in three layers. A change goes in
+  the lowest layer that can hold it.
+
+  | File                | Holds                                                                                |
+  | ------------------- | ------------------------------------------------------------------------------------ |
+  | `stage/solids.tsx`  | the solids: a box, a drum or cone, a ball. They know nothing of the course           |
+  | `stage/details.tsx` | the details: marks on a face of a box, such as rules, a grid, lamps, a tick          |
+  | `stage/blocks.tsx`  | the blocks: each one a short list of solids with details, painted back to front      |
+  | `stage/parts.tsx`   | puts the block of a part at the part's place on the grid                             |
+  | `stage/runs.ts`     | the run of a link: where its line starts and ends, its arrowhead, its side of a pair |
+
+- **Every block stands on a pad** of one size and stays inside it; a test
+  checks this for every block. A link runs on the floor from the edge of
+  one pad to the edge of the next and ends in an arrowhead. Two links
+  between the same two parts each keep to their own side: the lower one
+  has its name under the line, the upper one above it. The flat SVG
+  drawing does the same. A model that reads the context and writes into
+  it has both links: `reads` from the context, `writes` back to it.
+- A block takes its state from its part: `level` fills a tray or a queue, a
+  red tone shuts a gate. It names no colour: the state classes (`live`,
+  `alarm`) and the tokens in `index.css` colour every block alike.
+- `/kit` shows every block at rest, live and in alarm, and the fullest
+  figure of every lesson. Look at it after a change to a block.
+- **The order of a scene's links is the order of its flow.** The flow plays on
+  a loop: a pulse runs along each link in turn, the figure rests, then the
+  flow starts again. A new step starts the loop from the first link. A packet waits for its link's turn, then travels
   from the link's start to its place. A lesson that wants a different flow
   lists its links in a different order. A packet always travels in the
   direction of its link.
@@ -148,9 +175,10 @@ once.
 
 ```
 packages/curriculum/
-├─ src/schema.ts                     zod: Lesson, Step, Chapter, Metric, Check
+├─ src/schema.ts                     zod: Lesson, Step, Chapter, Metric, Lever, Check
 ├─ src/define-lesson.ts              the only authoring API a lesson may import
 ├─ src/facts.ts                      the fact registry
+├─ src/facts/<nn-module>.ts          the facts of one module; facts.ts joins them
 ├─ src/course.ts                     levels, modules, the order of lessons
 ├─ lessons/<nn-module>/<nn-lesson>.lesson.ts
 └─ locales/<locale>/<lesson-id>.json translated text, by stable key
@@ -169,7 +197,7 @@ export default defineLesson({
   reviewedAt: "2026-12-04",
   metrics: [
     { id: "turns", label: "Turns" },
-    { id: "tokens", label: "Input size", unit: "tokens" },
+    { id: "tokens", label: "Context size", unit: "tokens" },
   ],
   steps: [
     {
@@ -204,6 +232,30 @@ The real example is
   then reveals the answer) and a
   `check` (an ordering or free-recall question). Both are data in the same
   schema, so the player needs no second format.
+- A step may hold a `lever`: the control that the learner works. The
+  `kind` says which: a `cut` (a row of `bars` cut in two by one number,
+  with the tokens `{{value}}`, `{{rest}}`, `{{sum}}` and `{{share}}`), a
+  `dial` (one number to drag, with one reading for each value), a `choice`
+  (options, each with its reading) or `switches` (the first rule that
+  agrees with the switches gives the reading). A lever can hold a `task`
+  (what to find out) and a `goal` (the reading to find, and what to say
+  then). The player reads the lever (`features/learn/lever.ts`); the lesson
+  holds no formula. A lever does not change the scene or the metrics. An
+  option of a choice can put parts of the figure in the spot.
+- A prediction can hold `options` and the place of the `right` one. Then
+  the learner picks an option to see the answer.
+- A paragraph of `body` is a text, or a note: `{ at, text }`, where `at` is
+  the id of a part of the scene. The player gives the note and the part the
+  same number. When a step has notes, the numbers in the figure belong to
+  them and not to the lines of `changed`.
+- The player works out "what changed" for the figure. It compares the scene
+  of a step with the scene before it (`features/learn/changes.ts`). A line
+  of `changed` that names a part by its label points at that part, and the
+  figure shows the number of the line; any other line points at every part
+  that changed. The same file sets each metric next to its value one step
+  earlier.
+- While a prediction is open, the player shows only the question, and the
+  figure and the metrics stay one step back. The answer plays the change.
 - Product names, prices and commands do not go in `body`. They go in the
   lesson's `tools` layer (one tab per tool) and in facts. The diagram and
   the narration stay vendor-neutral, so they age slowly.
@@ -213,10 +265,6 @@ The real example is
 - `course.ts` lists every lesson of every module as an id and a title,
   published or not. A lesson is published when a `.lesson.ts` file with
   that id is registered there. The file's title must equal the listed one.
-- A path is a list of lesson ids in `course.ts`. `FOUNDATION` is the list
-  every path includes; a test checks that. A path never changes the order
-  of lessons and never holds lesson content. The course map takes the path
-  from the `path` search parameter; the default path has none.
 - `course.ts` is the one place that orders levels, modules and lessons. The
   course index, the search index, the sitemap and `llms.txt` are generated
   from it at build time.
@@ -281,7 +329,7 @@ apps/web/src/
 │  └─ practice/…                    the simulator
 ├─ features/
 │  ├─ stage/                        the SVG component (the only diagram DOM code)
-│  ├─ learn/                        the player: reducer, keys, predictions, checks
+│  ├─ learn/                        the player: reducer, keys, predictions, levers, checks
 │  ├─ practice/                     dials, state-to-scene mapping, run sharing
 │  ├─ progress/                     the browser store and the sync client
 │  ├─ search/                       the palette and its index

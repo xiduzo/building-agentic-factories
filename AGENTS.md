@@ -1,4 +1,4 @@
-# Building Software Factories: agent guide
+# Building Agentic Factories: agent guide
 
 Read this before you change code or a lesson. The aim is that CI enforces
 every rule here: a rule that a machine does not check gets broken.
@@ -10,15 +10,15 @@ says so.
 
 ## What exists today
 
-| Part                                                          | State                                                                                                                                                                                                         |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/scene`                                              | built: model, kit, `plan`, `frame`, `toSvg`, flat and isometric projection                                                                                                                                    |
-| `packages/curriculum`                                         | built: schema, content rules, fact registry (empty), course order, five paths, six foundation lessons (one call, tools, the loop, instruction files, skills, guardrails)                                      |
-| `packages/simulator`                                          | built: a first factory model with ten dials, all defaults are assumptions                                                                                                                                     |
-| `apps/web`                                                    | built: home page, course map with a path chooser, shadcn/ui screens with a manual-style token layer, isometric figures with react-isokit, lesson player, Practice, progress in the browser, prerendered pages |
-| `apps/server`, `packages/api`, `packages/auth`, `packages/db` | as Better-T-Stack made them. Not yet the slices of [ARCHITECTURE](docs/steering/ARCHITECTURE.md); no `packages/contracts` yet                                                                                 |
-| Sign-in                                                       | the scaffold's email and password screens. The identity change replaces them                                                                                                                                  |
-| Not started                                                   | search, localization, progress sync, the tools layer, checks, OpenSpec, generators, CI workflow                                                                                                               |
+| Part                                                          | State                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/scene`                                              | built: model, kit, `plan`, `frame`, `toSvg`, flat and isometric projection                                                                                                                                                                  |
+| `packages/curriculum`                                         | built: schema, content rules, fact registry (one file per module under `src/facts/`), course order, all fifty-three lessons of the ten modules                                                                                              |
+| `packages/simulator`                                          | built: a first factory model with ten dials, all defaults are assumptions                                                                                                                                                                   |
+| `apps/web`                                                    | built: home page, course map, shadcn/ui screens with a manual-style token layer, isometric figures built from shared blocks with react-isokit (see them all on `/kit`), lesson player, Practice, progress in the browser, prerendered pages |
+| `apps/server`, `packages/api`, `packages/auth`, `packages/db` | as Better-T-Stack made them. Not yet the slices of [ARCHITECTURE](docs/steering/ARCHITECTURE.md); no `packages/contracts` yet                                                                                                               |
+| Sign-in                                                       | the scaffold's email and password screens. The identity change replaces them                                                                                                                                                                |
+| Not started                                                   | search, localization, progress sync, the tools layer, checks, OpenSpec, generators, CI workflow                                                                                                                                             |
 
 Guardrails that run today: G1 to G5 (`bun run lint:arch`), G7, G9, G10 and
 G12 to G14 (`bun run test`), G18 (the build prerenders with no server). The
@@ -28,8 +28,9 @@ name.
 
 ## Product
 
-Building Software Factories (working title) is a free, visual course on how
-software gets built by agents, from one model call to a whole factory. A
+Building Agentic Factories (working title) is a free, visual course on how
+work gets built by agents, from one model call to a whole factory. The work
+can be software, and just as well a report, a campaign or a lesson plan. A
 learner steps through animated diagrams and can break a factory in a
 simulator. The course makes no model call. [GLOSSARY.md](GLOSSARY.md) has
 the one word we use for each thing and the words to avoid.
@@ -71,9 +72,8 @@ Bun monorepo (Turborepo + Bun workspaces), scaffolded with Better-T-Stack.
   with no logic in it.
 - **A step holds the full scene and every metric value.** The engine
   derives the transition. Nobody writes a tween.
-- **A path is a list of lesson ids.** Every path holds the whole
-  foundation. A foundation lesson uses no word of one discipline and needs
-  no knowledge of code.
+- **There is one course, in one order.** No paths per discipline, no
+  filter. `course.ts` gives every lesson its place and its number.
 - **The interface is shadcn/ui.** Screens compose components from
   `packages/ui`; the look is tokens in `apps/web/src/index.css`. Do not
   write a custom component where a shadcn one exists.
