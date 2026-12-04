@@ -2,34 +2,49 @@ import type { Frame, FrameNode, FramePacket } from "@factories/scene/frame";
 import { frame, still } from "@factories/scene/frame";
 import type { NodePart, Scene } from "@factories/scene/model";
 import { plan } from "@factories/scene/plan";
-import { Button } from "@factories/ui/components/button";
-import { Play } from "lucide-react";
-import type { ReactNode } from "react";
+import { cn } from "@factories/ui/lib/utils";
+import type { FocusEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Box3, Vec3 } from "react-isokit";
-import { Box, Plate, Press, path, project, Signal } from "react-isokit";
+import { Box, corners, hull, Plate, Press, path, project } from "react-isokit";
 import { boundsOf, CELL, crownOf, heightOf, PartBody } from "./parts";
+import type { Run } from "./runs";
+import { along, headOf, runOf, twoWayOf } from "./runs";
 
 /** How long one step takes to change into the next. */
 const DURATION_MS = 700;
-/** The flow: a pulse runs along each link in turn, this far apart. */
-const STEP_MS = 650;
-/** How long a pulse takes to run along one link. */
-const PULSE_MS = 600;
+/**
+ * The flow: a block runs along each link in turn, this far apart. The step
+ * is longer than the run, so the block rests at a part before the next
+ * link starts and only one thing moves at a time.
+ */
+const STEP_MS = 1150;
+/** How long a block takes to run along one link. */
+const PULSE_MS = 900;
 /** A part that a pulse reaches bobs for this share of a pulse. */
 const HIT_FROM = 0.85;
 const HIT_TO = 1.3;
 const HIT_LIFT = 5;
+/** A part the reader points at lifts this far, as on the home page. */
+const FOCUS_LIFT = 12;
+/** The share of the frame left free around the drawing. */
+const PAD = 0.12;
+/** How far the name of a link stands off its line. */
+const LINK_ASIDE = 14;
+const LINK_BELOW = 20;
+/** How far above its line the name of an upper two-way link stands. */
+const LINK_ABOVE = 15;
 /** Room above a part for its name and note. */
-const HEADROOM = 44;
-const PACKET = 14;
-const NAME_RISE = 20;
-const NOTE_RISE = 7;
-const MARK_RADIUS = 9;
-const MARK_OFFSET = 40;
-const TAG_CHAR = 6.2;
+const HEADROOM = 54;
+const PACKET = 20;
+const PACKET_HEIGHT = 6;
+const NAME_RISE = 25;
+const NOTE_RISE = 9;
+const MARK_RADIUS = 11;
+const MARK_OFFSET = 52;
+const TAG_CHAR = 7.4;
 
-/** What each kind of part is, for the read-out when a reader presses it. */
+/** What each kind of part is, for the caption when a reader points at it. */
 const KIND_TEXT: Readonly<Record<string, string>> = {
   agent: "a model in a loop with tools",
   app: "a program around the model",
@@ -85,35 +100,82 @@ const classOf = (node: NodePart): string => {
   if (node.highlight) {
     return node.tone === "red" ? "alarm" : "live";
   }
-  return node.kind === "model" ? "solid" : "";
+  return "";
 };
 
-const lerp = (from: Vec3, to: Vec3, t: number): Vec3 => [
-  from[0] + (to[0] - from[0]) * t,
-  from[1] + (to[1] - from[1]) * t,
-  0,
-];
+/** What a reader does with a part: point at it or leave it. */
+interface Pointing {
+  /** The part the reader points at, if it is in this scene. */
+  readonly focus: string | undefined;
+  readonly onFocus: (id: string | undefined) => void;
+  /** The pointer left this part; the focus goes, unless it is on another. */
+  readonly onLeave: (id: string) => void;
+  /** The parts the page asks the reader to look at, when none is in focus. */
+  readonly spot: ReadonlySet<string>;
+}
+
+/**
+ * Whether a part steps forward or back: for the part the reader points at,
+ * or else for the parts the page puts in the spot.
+ */
+const focusClass = (id: string, pointing: Pointing): string => {
+  const { focus, spot } = pointing;
+  if (focus !== undefined) {
+    return focus === id ? "live" : "dim";
+  }
+  if (spot.size === 0) {
+    return "";
+  }
+  return spot.has(id) ? "live" : "dim";
+};
+
+/**
+ * Where a part takes the pointer: its outline at rest. It never moves, so a
+ * lifted part cannot slide out from under the pointer.
+ */
+const hitAreaOf = (node: NodePart): string => {
+  const points = hull(
+    boundsOf(node).flatMap((bound) =>
+      corners(bound).map(([x, y, z]) => project(x, y, z))
+    )
+  );
+  return `M${points.map(([x, y]) => `${x} ${y}`).join("L")}Z`;
+};
 
 function Solid({
   hit,
   node,
-  onPress,
+  pointing,
 }: {
   readonly hit: boolean;
   readonly node: FrameNode;
-  readonly onPress: (id: string) => void;
+  readonly pointing: Pointing;
 }) {
-  const press = useCallback(() => onPress(node.id), [node.id, onPress]);
+  const { focus, onFocus, onLeave } = pointing;
+  const enter = useCallback(() => onFocus(node.id), [node.id, onFocus]);
+  const leave = useCallback(() => onLeave(node.id), [node.id, onLeave]);
+  const area = useMemo(() => hitAreaOf(node), [node]);
+  const blur = useCallback(
+    (_event: FocusEvent<SVGGElement>) => onFocus(undefined),
+    [onFocus]
+  );
+  const lift = (focus === node.id ? FOCUS_LIFT : 0) + (hit ? HIT_LIFT : 0);
   return (
     <Press
-      label={node.note === "" ? node.label : `${node.label}, ${node.note}`}
-      onPress={press}
+      className="fig-press"
+      label={`${node.label}: show what it is`}
+      onBlur={blur}
+      onFocus={enter}
+      onPointerEnter={enter}
+      onPointerLeave={leave}
+      onPress={enter}
       sound={false}
     >
+      <path className="fig-hit-area" d={area} />
       <g
-        className={`fig-part ${classOf(node)}`}
+        className={cn("fig-part", classOf(node), focusClass(node.id, pointing))}
         opacity={node.opacity}
-        transform={hit ? `translate(0 ${-HIT_LIFT})` : undefined}
+        transform={`translate(0 ${-lift})`}
       >
         <PartBody node={node} />
       </g>
@@ -124,14 +186,25 @@ function Solid({
 function Caption({
   node,
   mark,
+  pointing,
 }: {
   readonly node: FrameNode;
   readonly mark: number;
+  readonly pointing: Pointing;
 }) {
+  const { focus } = pointing;
   const [x] = project(node.at.x * CELL, node.at.y * CELL, 0);
   const y = crownOf(node);
   return (
-    <g className={classOf(node)} opacity={node.opacity}>
+    <g
+      className={cn(
+        "fig-caption",
+        classOf(node),
+        focusClass(node.id, pointing)
+      )}
+      opacity={node.opacity}
+      transform={`translate(0 ${focus === node.id ? -FOCUS_LIFT : 0})`}
+    >
       <text
         className="fig-name"
         textAnchor="middle"
@@ -169,57 +242,178 @@ function Caption({
 }
 
 /**
- * A piece of work on a link, with its tag. While the flow plays, it waits
- * for its link's turn, then travels from the start of the link to its place.
+ * The work on its way. While the flow plays, one block runs the whole
+ * length of each link in turn, so a reader sees the work pass through every
+ * part and not only where it rests.
+ */
+function Carrier({
+  alarm,
+  label,
+  pulse,
+  run,
+}: {
+  readonly alarm: boolean;
+  /** What the work is on this link: the tag changes from link to link. */
+  readonly label: string;
+  readonly pulse: number;
+  readonly run: Run;
+}) {
+  const [px, py] = along(run, ease(Math.min(1, pulse)));
+  return (
+    <g>
+      <Work alarm={alarm} x={px} y={py} />
+      <Tag alarm={alarm} label={label} x={px} y={py} />
+    </g>
+  );
+}
+
+/** A piece of work: a small tile, in the live colour or the alarm colour. */
+function Work({
+  alarm,
+  x,
+  y,
+}: {
+  readonly alarm: boolean;
+  readonly x: number;
+  readonly y: number;
+}) {
+  return (
+    <g className={alarm ? "alarm" : "live"}>
+      <Box
+        d={PACKET}
+        h={PACKET_HEIGHT}
+        top={
+          <path
+            className="ik-line"
+            d={`M4 5h${PACKET - 8}M4 9h${PACKET - 12}`}
+          />
+        }
+        w={PACKET}
+        x={x - PACKET / 2}
+        y={y - PACKET / 2}
+        z={0}
+      />
+    </g>
+  );
+}
+
+/** The tag of a block: what the work is at this moment. */
+function Tag({
+  alarm,
+  label,
+  x,
+  y,
+}: {
+  readonly alarm: boolean;
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+}) {
+  if (label === "") {
+    return null;
+  }
+  const [lx, ly] = project(x, y, PACKET_HEIGHT);
+  return (
+    <g className={alarm ? "alarm" : ""}>
+      <rect
+        className="fig-tag"
+        height={19}
+        width={label.length * TAG_CHAR + 14}
+        x={lx + 14}
+        y={ly - 17}
+      />
+      <text className="fig-tag-text" x={lx + 21} y={ly - 4}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
+/**
+ * A piece of work at rest on a link, with its tag. While the flow plays, it
+ * stays out of sight until the block has run its link.
  */
 function Packet({
   flow,
-  from,
   packet,
-  to,
+  run,
   turn,
 }: {
   readonly flow: number | undefined;
-  readonly from: FrameNode;
   readonly packet: FramePacket;
-  readonly to: FrameNode;
+  readonly run: Run;
   readonly turn: number;
 }) {
   const pulse = flow === undefined ? 1 : pulseAt(turn, flow);
-  if (pulse < 0) {
+  if (pulse < STEP_MS / PULSE_MS) {
     return null;
   }
-  const along = packet.at * ease(Math.min(1, pulse));
-  const [px, py] = lerp(centre(from), centre(to), along);
-  const [lx, ly] = project(px, py, PACKET);
+  const [px, py] = along(run, packet.at);
   const alarm = packet.tone === "red";
   return (
     <g opacity={packet.opacity}>
-      <g className={alarm ? "alarm" : "live"}>
-        <Box
-          d={PACKET}
-          h={PACKET}
-          w={PACKET}
-          x={px - PACKET / 2}
-          y={py - PACKET / 2}
-          z={0}
-        />
-      </g>
-      {packet.label === "" ? null : (
-        <g className={alarm ? "alarm" : ""}>
-          <rect
-            className="fig-tag"
-            height={16}
-            width={packet.label.length * TAG_CHAR + 12}
-            x={lx + 12}
-            y={ly - 14}
-          />
-          <text className="fig-tag-text" x={lx + 18} y={ly - 3}>
-            {packet.label}
-          </text>
-        </g>
-      )}
+      <Work alarm={alarm} x={px} y={py} />
+      <Tag alarm={alarm} label={packet.label} x={px} y={py} />
     </g>
+  );
+}
+
+/** Whether a run is the upper one of a two-way pair, as the reader sees it. */
+const isUpperLane = (run: Run): boolean => {
+  if (run.side === undefined) {
+    return false;
+  }
+  const middle = along(run, 1 / 2);
+  const [, y] = project(...middle);
+  const [, sideY] = project(
+    middle[0] + run.side[0],
+    middle[1] + run.side[1],
+    0
+  );
+  return sideY < y;
+};
+
+/**
+ * The name of a link. It stands under the line, on the side where the line
+ * climbs away from it, so the two never cross. The upper link of a two-way
+ * pair has its name centred above the line instead, so the two names stay
+ * apart.
+ */
+function LinkName({
+  label,
+  opacity,
+  run,
+}: {
+  readonly label: string;
+  readonly opacity: number;
+  readonly run: Run;
+}) {
+  const [ax, ay] = project(...run.from);
+  const [bx, by] = project(...run.to);
+  const falls = (bx - ax) * (by - ay) > 0;
+  if (isUpperLane(run)) {
+    return (
+      <text
+        className="fig-link"
+        opacity={opacity}
+        textAnchor="middle"
+        x={(ax + bx) / 2}
+        y={(ay + by) / 2 - LINK_ABOVE}
+      >
+        {label}
+      </text>
+    );
+  }
+  return (
+    <text
+      className="fig-link"
+      opacity={opacity}
+      textAnchor={falls ? "end" : "start"}
+      x={(ax + bx) / 2 + (falls ? -LINK_ASIDE : LINK_ASIDE)}
+      y={(ay + by) / 2 + LINK_BELOW}
+    >
+      {label}
+    </text>
   );
 }
 
@@ -243,138 +437,148 @@ interface LinkMarks {
   readonly hits: ReadonlySet<string>;
   readonly labels: ReactNode[];
   readonly links: ReactNode[];
-  readonly signals: ReactNode[];
 }
 
 /** The lines, pulses and names of a frame's links. */
 const linkMarks = (
   current: Frame,
-  byId: ReadonlyMap<string, FrameNode>,
-  flow: number | undefined,
-  run: number
+  runs: ReadonlyMap<string, Run>,
+  flow: number | undefined
 ): LinkMarks => {
   const hits = new Set<string>();
   const links: ReactNode[] = [];
-  const signals: ReactNode[] = [];
   const labels: ReactNode[] = [];
   for (const [index, link] of current.links.entries()) {
-    const from = byId.get(link.from);
-    const to = byId.get(link.to);
-    if (from === undefined || to === undefined) {
+    const run = runs.get(link.id);
+    if (run === undefined) {
       continue;
     }
-    const points = [centre(from), centre(to)];
     const { hit, running } = pulseState(index, flow);
     if (hit) {
       hits.add(link.to);
     }
     const live = link.highlight || running;
-    const style = [
-      live ? "ik-live" : "ik-line",
-      link.dashed ? "fig-dashed" : "",
-    ];
     links.push(
-      <path
-        className={style.join(" ").trim()}
-        d={path(points)}
+      <g
+        className={cn("fig-run", live && "live")}
         key={link.id}
         opacity={link.opacity}
-      />
+      >
+        <path
+          className={cn("fig-track", link.dashed && "fig-dashed")}
+          d={path([run.from, run.to])}
+        />
+        <path className="fig-head" d={headOf(run)} />
+      </g>
     );
-    if (flow !== undefined) {
-      signals.push(
-        <Signal
-          delay={index * STEP_MS}
-          duration={PULSE_MS}
-          key={`${link.id}-${run}`}
-          points={points}
+    if (link.label !== "") {
+      labels.push(
+        <LinkName
+          key={`${link.id}-label`}
+          label={link.label}
+          opacity={link.opacity}
+          run={run}
         />
       );
     }
-    if (link.label !== "") {
-      const [x, y] = project(
-        ...lerp(points[0] ?? [0, 0, 0], points[1] ?? [0, 0, 0], 0.5)
-      );
-      labels.push(
-        <text
-          className="fig-link"
-          key={`${link.id}-label`}
-          opacity={link.opacity}
-          textAnchor="middle"
-          x={x}
-          y={y - 6}
-        >
-          {link.label}
-        </text>
-      );
+  }
+  return { hits, labels, links };
+};
+
+/** The run of every link whose two parts are in the frame, by link id. */
+const runsOf = (
+  current: Frame,
+  byId: ReadonlyMap<string, FrameNode>
+): ReadonlyMap<string, Run> => {
+  const twoWay = twoWayOf(current.links);
+  const runs = new Map<string, Run>();
+  for (const link of current.links) {
+    const from = byId.get(link.from);
+    const to = byId.get(link.to);
+    if (from !== undefined && to !== undefined) {
+      runs.set(link.id, runOf(centre(from), centre(to), twoWay.has(link.id)));
     }
   }
-  return { hits, labels, links, signals };
+  return runs;
 };
 
 /**
  * The figure for one frame, back to front. While the flow plays, `flow` is
- * the time since it started: pulses run along the links in turn, a packet
- * travels to its place when its link's turn comes, and a part bobs when a
- * pulse reaches it.
+ * the time since it started: a block runs along each link in turn, a packet
+ * shows at its place once the block on its link gets there, and a part bobs
+ * when a block reaches it.
  */
 function Drawing({
   current,
   flow,
-  marked,
-  onPress,
-  run,
+  marks,
+  pointing,
 }: {
   readonly current: Frame;
   readonly flow: number | undefined;
-  readonly marked: boolean;
-  readonly onPress: (id: string) => void;
-  readonly run: number;
+  readonly marks: ReadonlyMap<string, number>;
+  readonly pointing: Pointing;
 }) {
   const byId = new Map(current.nodes.map((node) => [node.id, node]));
   const nodes = current.nodes.toSorted(
     (a, b) => a.at.x + a.at.y - (b.at.x + b.at.y)
   );
-  const marks = new Map(
-    marked
-      ? current.nodes
-          .filter((node) => node.highlight)
-          .map((node, index) => [node.id, index + 1])
-      : []
-  );
   const turnOf = new Map(current.links.map((link, index) => [link.id, index]));
-  const { hits, labels, links, signals } = linkMarks(current, byId, flow, run);
+  const runs = runsOf(current, byId);
+  const { hits, labels, links } = linkMarks(current, runs, flow);
   const packets = current.packets.map((packet) => {
-    const link = current.links.find((item) => item.id === packet.on);
-    const from = link ? byId.get(link.from) : undefined;
-    const to = link ? byId.get(link.to) : undefined;
-    return from === undefined || to === undefined ? null : (
+    const run = runs.get(packet.on);
+    return run === undefined ? null : (
       <Packet
         flow={flow}
-        from={from}
         key={packet.id}
         packet={packet}
-        to={to}
+        run={run}
         turn={turnOf.get(packet.on) ?? 0}
       />
     );
   });
+  const carriers =
+    flow === undefined
+      ? []
+      : current.links.map((link, index) => {
+          const pulse = pulseAt(index, flow);
+          const run = runs.get(link.id);
+          if (pulse < 0 || pulse >= STEP_MS / PULSE_MS || !run) {
+            return null;
+          }
+          const carried = current.packets.find((item) => item.on === link.id);
+          return (
+            <Carrier
+              alarm={carried?.tone === "red"}
+              key={`${link.id}-carrier`}
+              label={carried?.label || link.label}
+              pulse={pulse}
+              run={run}
+            />
+          );
+        });
   return (
     <>
       {links}
-      {signals}
-      {labels}
       {nodes.map((node) => (
         <Solid
           hit={hits.has(node.id)}
           key={node.id}
           node={node}
-          onPress={onPress}
+          pointing={pointing}
         />
       ))}
+      {labels}
+      {carriers}
       {packets}
       {nodes.map((node) => (
-        <Caption key={node.id} mark={marks.get(node.id) ?? 0} node={node} />
+        <Caption
+          key={node.id}
+          mark={marks.get(node.id) ?? 0}
+          node={node}
+          pointing={pointing}
+        />
       ))}
     </>
   );
@@ -383,8 +587,6 @@ function Drawing({
 interface StageProps {
   /** Wider for a line of parts, squarer for a cluster. */
   readonly aspect?: number;
-  /** Play the flow by itself when the scene changes. Default: yes. */
-  readonly autoplay?: boolean;
   /** A sentence that says what the figure shows, for screen readers. */
   readonly description: string;
   readonly fig?: string;
@@ -397,11 +599,24 @@ interface StageProps {
   readonly fit: readonly Scene[];
   /** The scene shown before. Pass the same scene as `to` for no movement. */
   readonly from: Scene;
-  /** Number the highlighted parts, to match a list of what changed. */
-  readonly marked?: boolean;
+  /** A number to draw at a part, by part id, to match a list on the page. */
+  readonly marks?: ReadonlyMap<string, number>;
   readonly name?: string;
+  /**
+   * Start the flow loop again from the first link when the scene changes.
+   * Default: yes. Turn it off for a scene that changes all the time.
+   */
+  readonly restart?: boolean;
+  /**
+   * The parts the page points at, by id: they step forward and the others
+   * step back, until the reader points at a part of their own.
+   */
+  readonly spot?: readonly string[];
   readonly to: Scene;
 }
+
+const NO_MARKS: ReadonlyMap<string, number> = new Map();
+const NO_SPOT: readonly string[] = [];
 
 /**
  * The shape of the drawing area of a figure that fills its box, measured
@@ -433,61 +648,67 @@ const useBoxAspect = (on: boolean) => {
 const prefersStillness = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The pause after the last part bobs, before the flow starts again. */
+const REST_MS = 1200;
+
 /**
- * The flow clock: the time since the flow last started, or undefined when
- * it is not playing. Each call of `play` starts it again from zero.
+ * The flow clock: the time since the current loop of the flow started, or
+ * undefined in the pause between loops. The flow plays on a loop for as
+ * long as the scene has links. A change of `start` begins it again from the
+ * first link. A reader who asks for less motion gets no flow.
  */
-const useFlow = (length: number) => {
-  const [run, setRun] = useState(0);
+const useFlow = (length: number, start: unknown) => {
   const [elapsed, setElapsed] = useState<number | undefined>(undefined);
+  // The length can change while the loop runs; the next loop takes it up.
+  const lengthRef = useRef(length);
+  lengthRef.current = length;
+  const on = length > 0;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `start` only restarts the loop; its value is not read.
   useEffect(() => {
-    if (run === 0 || length === 0) {
+    if (!on || prefersStillness()) {
+      setElapsed(undefined);
       return;
     }
     let request = 0;
     let startedAt: number | undefined;
     const tick = (now: number) => {
       startedAt ??= now;
-      const time = now - startedAt;
-      if (time >= length + PULSE_MS * (HIT_TO - 1)) {
-        setElapsed(undefined);
-        return;
-      }
-      setElapsed(time);
+      const active = lengthRef.current + PULSE_MS * (HIT_TO - 1);
+      const time = (now - startedAt) % (active + REST_MS);
+      setElapsed(time < active ? time : undefined);
       request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(request);
-  }, [run, length]);
-  const play = useCallback(() => setRun((value) => value + 1), []);
-  return { elapsed, play, run };
+  }, [on, start]);
+  return elapsed;
 };
 
 /**
  * The stage: draws a scene as an isometric figure with react-isokit. The
  * scene engine computes each frame of a change; this component only draws
- * it. A reader can press any part to read what it is, and play the flow of
- * the step again.
+ * it. A reader points at a part to lift it out and read what it is, as on
+ * the home page; a press keeps it. The flow of the step plays on a loop.
  */
 export function Stage({
   aspect = 1.6,
-  autoplay = true,
   description,
   fig,
   fill = false,
   fit,
   from,
-  marked = false,
+  marks = NO_MARKS,
   name,
+  restart = true,
+  spot = NO_SPOT,
   to,
 }: StageProps) {
   const measured = useBoxAspect(fill);
   const resting = useMemo(() => still(to), [to]);
   const [current, setCurrent] = useState<Frame>(resting);
-  const [picked, setPicked] = useState<string | undefined>(undefined);
+  const [hover, setHover] = useState<string | undefined>(undefined);
   const fitted = useMemo(() => fitOf(fit), [fit]);
-  const flow = useFlow(flowLength(to));
-  const { play } = flow;
+  const flow = useFlow(flowLength(to), restart ? to : undefined);
   const last = useRef(to);
 
   useEffect(() => {
@@ -514,19 +735,21 @@ export function Stage({
     return () => cancelAnimationFrame(request);
   }, [from, to, resting]);
 
-  // Each new scene plays its flow once, unless the reader asked for less
-  // motion. The button plays it again at any time.
-  useEffect(() => {
-    if (autoplay && to.links.length > 0 && !prefersStillness()) {
-      play();
-    }
-  }, [autoplay, play, to]);
-
-  const pickedNode = to.nodes.find((node) => node.id === picked);
-  const readout =
-    pickedNode === undefined
-      ? undefined
-      : `${pickedNode.label}: ${pickedNode.note === "" ? (KIND_TEXT[pickedNode.kind] ?? pickedNode.kind) : pickedNode.note}`;
+  const leave = useCallback(() => setHover(undefined), []);
+  const leavePart = useCallback(
+    (id: string) => setHover((before) => (before === id ? undefined : before)),
+    []
+  );
+  const focused = to.nodes.find((node) => node.id === hover);
+  const pointing = useMemo<Pointing>(
+    () => ({
+      focus: focused?.id,
+      onFocus: setHover,
+      onLeave: leavePart,
+      spot: new Set(spot),
+    }),
+    [focused?.id, leavePart, spot]
+  );
 
   const plate = (
     <Plate
@@ -535,35 +758,51 @@ export function Stage({
       credit={false}
       fig={fig}
       fit={fitted}
-      hint={readout === undefined ? "Press a part to read it" : undefined}
-      label={description}
+      label={`${description} Point at a part to read what it is.`}
       name={name}
-      readout={readout}
+      onPointerLeave={leave}
+      pad={PAD}
     >
       <Drawing
         current={current}
-        flow={flow.elapsed}
-        marked={marked}
-        onPress={setPicked}
-        run={flow.run}
+        flow={flow}
+        marks={marks}
+        pointing={pointing}
       />
     </Plate>
   );
-  const replay =
-    to.links.length === 0 ? null : (
-      <Button
-        className="border-foreground bg-background absolute right-0 bottom-0"
-        onClick={play}
-        size="sm"
-        variant="outline"
-      >
-        <Play /> Play the flow
-      </Button>
-    );
+  const caption = (
+    <div aria-live="polite" className="grid min-w-0 gap-1 text-sm">
+      {focused === undefined ? (
+        <p className="text-muted-foreground">
+          Point at a part to see what it is.
+        </p>
+      ) : (
+        <>
+          <p className="text-signal font-mono">{focused.label}</p>
+          <p>
+            {focused.note === ""
+              ? (KIND_TEXT[focused.kind] ?? focused.kind)
+              : focused.note}
+          </p>
+        </>
+      )}
+    </div>
+  );
   return (
-    <div className={fill ? "absolute inset-0" : "relative"} ref={measured.ref}>
+    <div
+      className={fill ? "absolute inset-0" : "relative grid gap-3"}
+      ref={measured.ref}
+    >
       {plate}
-      {replay}
+      <div
+        className={cn(
+          "flex items-end justify-between gap-4",
+          fill && "pointer-events-none absolute inset-x-0 bottom-0"
+        )}
+      >
+        {caption}
+      </div>
     </div>
   );
 }

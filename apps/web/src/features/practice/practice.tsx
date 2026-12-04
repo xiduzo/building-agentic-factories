@@ -114,7 +114,7 @@ export function Practice({ config, onChange, seed }: PracticeProps) {
     : [];
 
   return (
-    <main className="mx-auto grid w-full max-w-[90rem] gap-6 p-4 sm:p-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
+    <main className="max-w-page mx-auto grid w-full gap-6 p-4 sm:p-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <Card className="content-start self-start">
         <CardHeader>
           <CardTitle className="font-display text-2xl">Practice</CardTitle>
@@ -176,12 +176,12 @@ export function Practice({ config, onChange, seed }: PracticeProps) {
             <CardContent className="grid gap-4">
               <Stage
                 aspect={3.2}
-                // The drawing changes with every hour of the run; the flow
-                // plays only when the reader asks.
-                autoplay={false}
                 description={`The factory on day ${Math.floor(state.hour / HOURS_PER_DAY) + 1}`}
                 fit={[drawing]}
                 from={drawing}
+                // The drawing changes with every hour of the run; the flow
+                // loop keeps going and does not start again each hour.
+                restart={false}
                 to={drawing}
               />
               <Slider

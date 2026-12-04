@@ -31,6 +31,7 @@ export const toScene = (state: FactoryState, config: FactoryConfig): Scene => {
     }),
     agent("agents", {
       at: [1, 0],
+      block: config.agents > 1 ? "crew" : "agent",
       highlight: state.working === config.agents,
       label: `Agents (${config.agents})`,
       note: `${state.working} busy`,
@@ -50,6 +51,7 @@ export const toScene = (state: FactoryState, config: FactoryConfig): Scene => {
     }),
     human("reviewer", {
       at: [4, 0],
+      block: "team",
       label: reviewed ? `Reviewers (${config.reviewsPerDay} a day)` : "Nobody",
     }),
     repository("main", {
