@@ -10,10 +10,10 @@ import { cn } from "@factories/ui/lib/utils";
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Job, Segment, Tone } from "./factory";
-import { CAPACITY, LAYERS, segments, status } from "./factory";
+import { LAYERS, segments, status } from "./factory";
 
 /** The height of one row, in pixels. Rows move by whole rows. */
-const ROW_PX = 64;
+export const ROW_PX = 64;
 /** How long a row that left stays on screen while it scrolls away. */
 const LEAVE_MS = 600;
 
@@ -120,18 +120,23 @@ function Row({
   );
 }
 
-/** The places a row can stand, one per request the factory can hold. */
-const PLACES: readonly number[] = Array.from(
-  { length: CAPACITY },
-  (_, place) => place
-);
-
 /**
  * The requests in the factory, oldest on top. A new request scrolls in
  * from below; one that leaves scrolls out over the top and the rest move
- * up. The list keeps one height, so nothing around it moves.
+ * up. The list keeps one height, a row per request the factory can hold,
+ * so nothing around it moves.
  */
-export function StatusTicker({ jobs }: { readonly jobs: readonly Job[] }) {
+export function StatusTicker({
+  capacity,
+  jobs,
+}: {
+  readonly capacity: number;
+  readonly jobs: readonly Job[];
+}) {
+  const places = useMemo(
+    () => Array.from({ length: capacity }, (_, place) => place),
+    [capacity]
+  );
   const rows = useMemo(() => [...jobs].sort((a, b) => a.id - b.id), [jobs]);
   const leaving = useLeaving(rows);
   const shown = [
@@ -147,9 +152,9 @@ export function StatusTicker({ jobs }: { readonly jobs: readonly Job[] }) {
     <ItemGroup
       className="ticker relative gap-0 overflow-hidden"
       role="list"
-      style={{ height: CAPACITY * ROW_PX }}
+      style={{ height: capacity * ROW_PX }}
     >
-      {PLACES.slice(rows.length).map((place) => (
+      {places.slice(rows.length).map((place) => (
         <div
           aria-hidden="true"
           className="ticker-free text-muted-foreground absolute inset-x-0 flex h-16 items-center border-b font-mono text-xs"

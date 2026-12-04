@@ -1,9 +1,10 @@
 /**
  * The factory in the hero figure: requests come in at the intake layer,
  * move down four more layers, one tick at a time, and leave as one
- * delivered change. The orchestrator splits each request into one to three
+ * delivered result. A request can be any work: code, a report, a lesson,
+ * a campaign. The orchestrator splits each request into one to three
  * tasks, one per agent. The checks run side by side on the work of the
- * agents; the delivered change puts it back together.
+ * agents; the delivered result puts it back together.
  *
  * Work does not only move forward. Each layer can send work back to the
  * layer before it: specs finds the request unclear, the orchestrator finds
@@ -30,14 +31,17 @@ export type Layer = (typeof LAYERS)[number];
 export type Stage = Layer | "human" | "delivered";
 
 /**
- * Where requests come from: the team, with ideas of its own; clients and
- * users of the product; and watcher agents, which watch what shipped and
- * bring back what they find.
+ * Where requests come from: the team, with ideas of its own; clients, who
+ * ask for work; and watcher agents, which watch the work that went out
+ * and bring back what they find.
  */
 export const SOURCES = ["team", "clients", "watchers"] as const;
-/** The agents, one per task, and the checks that run on all work. */
+/**
+ * The agents, one per task, and the checks that run on all work: evals
+ * hold it to the spec, review reads it, policy holds it to the rules.
+ */
 export const AGENTS = ["a", "b", "c"] as const;
-export const CHECKS = ["tests", "review", "policy"] as const;
+export const CHECKS = ["evals", "review", "policy"] as const;
 /** The most tasks one request is split into: one per agent. */
 export const TASKS = AGENTS.length;
 
@@ -92,8 +96,14 @@ export interface Factory {
   readonly quiet: number;
 }
 
-/** The most requests the status list shows at once. */
+/** The requests the status list shows at once on a screen of any height. */
 export const CAPACITY = 4;
+/** The most it shows, however tall the screen is. */
+export const MOST = 8;
+
+/** How many requests the list holds when it has room for this many rows. */
+export const capacityOf = (rows: number): number =>
+  Math.min(MOST, Math.max(CAPACITY, Math.floor(rows)));
 
 const NONE: PerLayer = {
   agents: 0,
@@ -249,21 +259,58 @@ export const SAMPLES: readonly {
   source: number;
   text: string;
 }[] = [
-  { flaws: {}, source: 1, text: "add a dark mode toggle" },
+  { flaws: {}, source: 1, text: "draft the quarterly board report" },
   { flaws: { checks: 1 }, source: 2, text: "fix the login redirect" },
-  { flaws: { orchestrator: 1 }, source: 1, text: "export the report as CSV" },
+  {
+    flaws: { orchestrator: 1 },
+    source: 1,
+    text: "plan a week of lessons on fractions",
+  },
   {
     flaws: { agents: 1, checks: 1 },
     source: 0,
-    text: "add alt text to the logo",
+    text: "translate the manual into Spanish",
   },
-  { flaws: { specs: 1 }, source: 1, text: "make the settings page nicer" },
-  { flaws: { checks: 2 }, source: 2, text: "cache the search results" },
-  { flaws: {}, source: 0, text: "rename the billing page" },
-  { flaws: { agents: 2 }, source: 1, text: "move the blog to a new address" },
-  { flaws: { specs: 2 }, source: 0, text: "make it feel faster" },
+  { flaws: { specs: 1 }, source: 1, text: "make the pitch deck punchier" },
+  {
+    flaws: { checks: 2 },
+    source: 2,
+    text: "correct the prices in the catalogue",
+  },
+  { flaws: {}, source: 0, text: "answer the open refund emails" },
+  { flaws: { agents: 2 }, source: 1, text: "review the supplier contract" },
+  { flaws: { specs: 2 }, source: 0, text: "make it feel more like us" },
   { flaws: { orchestrator: 2 }, source: 1, text: "redo the onboarding" },
+  { flaws: {}, source: 1, text: "summarize the new privacy rules" },
+  { flaws: { checks: 1 }, source: 0, text: "launch the spring newsletter" },
+  { flaws: {}, source: 2, text: "update the out-of-date help pages" },
+  { flaws: { agents: 1 }, source: 1, text: "move the blog to a new address" },
+  { flaws: { specs: 1 }, source: 0, text: "find papers on sleep and memory" },
+  { flaws: {}, source: 1, text: "add a dark mode toggle" },
 ];
+
+/**
+ * The requests the input offers the reader, one at a time. None of them
+ * is a sample, so the list never shows the same request twice.
+ */
+export const PROMPTS: readonly string[] = [
+  "sum up this week's customer feedback",
+  "write the release notes for this sprint",
+  "plan the team offsite in spring",
+  "turn the survey results into a report",
+  "draft a job ad for a designer",
+  "compare our prices with the competition",
+  "write a lesson plan on photosynthesis",
+  "tidy up the shared drive",
+  "prepare the agenda for the board meeting",
+  "rewrite the welcome email for new clients",
+  "check the contract for missing clauses",
+  "make a budget for the summer campaign",
+];
+
+/** The request the input offers after this many were offered before it. */
+export const promptOf = (offered: number): string =>
+  PROMPTS[offered % PROMPTS.length] ?? "";
 
 /** A request the reader sends goes round two loops, so they see them. */
 const MINE_FLAWS: Partial<PerLayer> = { checks: 1, orchestrator: 1 };
@@ -302,7 +349,7 @@ const job = (
 export const INITIAL: Factory = {
   feed: 2,
   jobs: [
-    job(1, "add a dark mode toggle", "agents", {
+    job(1, "draft the quarterly board report", "agents", {
       previous: "orchestrator",
       slot: 0,
       tasks: 2,
@@ -317,7 +364,7 @@ export const INITIAL: Factory = {
       task: 2,
       tasks: 3,
     }),
-    job(3, "move the blog to a new address", "human", {
+    job(3, "review the supplier contract", "human", {
       escalated: "agents",
       failed: { agents: ATTEMPTS },
       previous: "agents",
@@ -431,17 +478,20 @@ const freeSlot = (jobs: readonly Job[]): number => {
 };
 
 /** Makes room for one more request by dropping the oldest, delivered first. */
-const makeRoom = (jobs: readonly Job[]): readonly Job[] => {
-  if (jobs.length < CAPACITY) {
+const makeRoom = (jobs: readonly Job[], capacity: number): readonly Job[] => {
+  if (jobs.length < capacity) {
     return jobs;
   }
   const delivered = jobs.find((item) => item.stage === "delivered");
   const drop = delivered ?? jobs[0];
-  return jobs.filter((item) => item !== drop);
+  return makeRoom(
+    jobs.filter((item) => item !== drop),
+    capacity
+  );
 };
 
 /** The factory one tick later. Feeds a sample request when there is room. */
-export const tick = (factory: Factory): Factory => {
+export const tick = (factory: Factory, capacity = CAPACITY): Factory => {
   const jobs = factory.jobs.flatMap((item) => {
     const next = step(item);
     return next === undefined ? [] : [next];
@@ -449,7 +499,7 @@ export const tick = (factory: Factory): Factory => {
   const quiet = factory.quiet + 1;
   const sample = SAMPLES[factory.feed % SAMPLES.length];
   if (
-    jobs.length >= CAPACITY ||
+    jobs.length >= capacity ||
     quiet < spacingOf(factory.feed) ||
     sample === undefined
   ) {
@@ -472,12 +522,16 @@ export const tick = (factory: Factory): Factory => {
 };
 
 /** The reader sends a request, as one of the team. Blank text is ignored. */
-export const send = (factory: Factory, text: string): Factory => {
+export const send = (
+  factory: Factory,
+  text: string,
+  capacity = CAPACITY
+): Factory => {
   const trimmed = text.trim();
   if (trimmed === "") {
     return factory;
   }
-  const jobs = makeRoom(factory.jobs);
+  const jobs = makeRoom(factory.jobs, capacity);
   return {
     ...factory,
     jobs: [
@@ -539,8 +593,8 @@ const PROBLEM: Readonly<
 /** Where a request came from, as the intake layer says it. */
 const FROM: readonly string[] = [
   "intake · a colleague brought an idea",
-  "intake · a client or user asked for it",
-  "intake · a watcher agent spotted it in what shipped",
+  "intake · a client asked for it",
+  "intake · a watcher agent spotted it in work that went out",
 ];
 
 /** What the status says while a layer works, before any problem. */
@@ -603,8 +657,8 @@ export const status = (item: Job): { tone: Tone; text: string } => {
       return {
         text:
           item.tasks === 1
-            ? "delivered · one change"
-            : `delivered · ${countOf(item.tasks, "change")} in one`,
+            ? "delivered · one result"
+            : `delivered · ${countOf(item.tasks, "part")} in one`,
         tone: "done",
       };
     default: {

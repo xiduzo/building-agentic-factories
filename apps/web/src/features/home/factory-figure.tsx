@@ -555,6 +555,18 @@ function tilesOf(item: Job): readonly Tile[] {
   });
 }
 
+/** The part a group of tiles belongs to: it lifts and dims with it. */
+const partOf = (group: Group): Part => {
+  switch (group) {
+    case "back":
+      return "escalation";
+    case "out":
+      return "delivered";
+    default:
+      return group;
+  }
+};
+
 /** Where a world point lands on screen, relative to the world origin. */
 const ORIGIN = project(0, 0, 0);
 const px = (x: number, y: number, z: number): string => {
@@ -599,14 +611,23 @@ function TileView({ tile }: { readonly tile: Tile }) {
  * next one, and glides on from where it was.
  */
 function Tiles({
+  focus,
   group,
   tiles,
 }: {
+  readonly focus: Part | undefined;
   readonly group: Group;
   readonly tiles: readonly Tile[];
 }) {
+  const part = partOf(group);
   return (
-    <g className="fig-tiles">
+    <g
+      className={cn(
+        "fig-tiles",
+        focus === part && (part === "escalation" ? "live" : "live lift"),
+        focus !== undefined && focus !== part && "dim"
+      )}
+    >
       {tiles
         .filter((tile) => tile.group === group)
         .map((tile) => (
@@ -620,14 +641,16 @@ function Tiles({
  * The shafts between a layer and the one above it: down to this layer,
  * and back up. A shaft runs on under the layer above, so work sinks out
  * of sight through it. The up shaft lights up while work goes back.
+ * The shafts lift with the layer they land on, and stay lit while the
+ * reader points at either layer they join.
  */
 function Shafts({
   back,
-  dim,
+  focus,
   layer,
 }: {
   readonly back: boolean;
-  readonly dim: boolean;
+  readonly focus: Part | undefined;
   readonly layer: Layer;
 }) {
   const above = aboveOf(layer);
@@ -636,8 +659,16 @@ function Shafts({
   }
   const top = zOf(above);
   const low = lidOf(layer);
+  const live = focus === layer || focus === above;
   return (
-    <g className={cn("fig-loops", dim && "dim")}>
+    <g
+      className={cn(
+        "fig-loops",
+        live && "live",
+        focus === layer && "lift",
+        focus !== undefined && !live && "dim"
+      )}
+    >
       <Arrow from={[...DOWN, top]} to={[...DOWN, low]} />
       <Arrow
         className={cn("back", back && "alarm")}
@@ -673,18 +704,18 @@ function PartLabel({
  * Where work goes that a layer cannot settle: a person, or another agent
  * with more say. It stands behind the stack. Every layer has a stub back
  * to the riser, which runs up and back to the desk. A stub lights up
- * while its layer escalates.
+ * while its layer escalates, and lifts with its layer.
  */
 function Escalation({
-  dim,
+  focus,
   from,
-  lifted,
 }: {
-  readonly dim: boolean;
+  readonly focus: Part | undefined;
   /** The layers escalating now, or with work at or from the desk. */
   readonly from: ReadonlySet<Layer>;
-  readonly lifted: boolean;
 }) {
+  const lifted = focus === "escalation";
+  const dim = focus !== undefined && !lifted;
   const [rx, ry] = RISER;
   const top: Vec3 = [rx, ry, lidOf(TOP)];
   return (
@@ -702,7 +733,11 @@ function Escalation({
       />
       {LAYERS.map((layer) => (
         <path
-          className={cn("fig-route fig-stub", from.has(layer) && "on")}
+          className={cn(
+            "fig-route fig-stub",
+            from.has(layer) && "on",
+            focus === layer && "live lift"
+          )}
           d={line([rx, 0, lidOf(layer)], [rx, ry, lidOf(layer)])}
           key={layer}
         />
@@ -876,7 +911,7 @@ function LayerGroup({
         layer={layer}
         lifted={focus === layer}
       />
-      <Shafts back={back} dim={focus !== undefined} layer={layer} />
+      <Shafts back={back} focus={focus} layer={layer} />
       {children}
     </>
   );
@@ -910,16 +945,12 @@ export function FactoryFigure({
       className="fig-factory fig-fill"
       credit={false}
       fit={FIT}
-      label="A software factory as five layers: intake, where the team, clients and users, and watcher agents bring in work; specs; the orchestrator; agents a, b and c; and checks with guardrails. Work sinks from layer to layer. The orchestrator splits each request into one to three tasks, one per agent. Tests, review and policy run side by side on the work, which comes together again on the delivered output in front. Each layer can send work back up to the layer before it, and any layer can escalate work to the escalation desk behind the factory. Press a part to read what it does."
+      label="An agentic factory as five layers: intake, where the team, clients and watcher agents bring in work; specs; the orchestrator; agents a, b and c; and checks with guardrails. Work sinks from layer to layer. The orchestrator splits each request into one to three tasks, one per agent. Evals, review and policy run side by side on the work, which comes together again on the delivered output in front. Each layer can send work back up to the layer before it, and any layer can escalate work to the escalation desk behind the factory. Press a part to read what it does."
       onPointerLeave={leave}
       pad={0.01}
     >
-      <Escalation
-        dim={focus !== undefined && focus !== "escalation"}
-        from={up}
-        lifted={focus === "escalation"}
-      />
-      <Tiles group="back" tiles={tiles} />
+      <Escalation focus={focus} from={up} />
+      <Tiles focus={focus} group="back" tiles={tiles} />
       {BOTTOM_UP.map((layer) => (
         <LayerGroup
           back={back.has(layer)}
@@ -927,14 +958,14 @@ export function FactoryFigure({
           key={layer}
           layer={layer}
         >
-          <Tiles group={layer} tiles={tiles} />
+          <Tiles focus={focus} group={layer} tiles={tiles} />
           {layer === BOTTOM ? (
             <>
               <Output
                 dim={focus !== undefined && focus !== "delivered"}
                 lifted={focus === "delivered"}
               />
-              <Tiles group="out" tiles={tiles} />
+              <Tiles focus={focus} group="out" tiles={tiles} />
             </>
           ) : null}
         </LayerGroup>

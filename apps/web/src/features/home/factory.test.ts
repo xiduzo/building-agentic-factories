@@ -5,9 +5,14 @@ import {
   arrivalOf,
   CAPACITY,
   CHECKS,
+  capacityOf,
   checkDone,
   durationOf,
   INITIAL,
+  MOST,
+  PROMPTS,
+  promptOf,
+  SAMPLES,
   segments,
   send,
   status,
@@ -234,7 +239,7 @@ describe("the hero factory", () => {
       (item) => item.stage === "checks"
     );
     expect(status(checks[0] as Job).text).toBe(
-      "checks · tests, review and policy running"
+      "checks · evals, review and policy running"
     );
     const doneAt = CHECKS.map((_, check) =>
       checks.findIndex((item) => checkDone(item, check))
@@ -263,6 +268,43 @@ describe("the hero factory", () => {
       current = send(tick(current), `request ${count}`);
       expect(current.jobs.length).toBeLessThanOrEqual(CAPACITY);
     }
+  });
+
+  it("offers the reader a different request each time, none a sample", () => {
+    expect(new Set(PROMPTS).size).toBe(PROMPTS.length);
+    expect(promptOf(1)).not.toBe(promptOf(0));
+    expect(promptOf(PROMPTS.length)).toBe(promptOf(0));
+    const samples = new Set(SAMPLES.map((sample) => sample.text));
+    expect(PROMPTS.filter((text) => samples.has(text))).toEqual([]);
+    expect(PROMPTS.every((text) => text.length <= 60)).toBe(true);
+  });
+
+  it("holds more requests on a taller screen, within its limits", () => {
+    expect(capacityOf(1)).toBe(CAPACITY);
+    expect(capacityOf(6.9)).toBe(6);
+    expect(capacityOf(40)).toBe(MOST);
+  });
+
+  it("fills the room a taller screen gives it, and no more", () => {
+    let current = INITIAL;
+    let most = 0;
+    for (let count = 0; count < 400; count += 1) {
+      current = tick(current, MOST);
+      most = Math.max(most, current.jobs.length);
+    }
+    expect(most).toBeGreaterThan(CAPACITY);
+    expect(most).toBeLessThanOrEqual(MOST);
+  });
+
+  it("drops down to a smaller capacity when the reader sends", () => {
+    const full = run(INITIAL, 0);
+    let current = full;
+    for (let count = 0; count < 400; count += 1) {
+      current = tick(current, MOST);
+    }
+    const sent = send(current, "mine", CAPACITY);
+    expect(sent.jobs.length).toBeLessThanOrEqual(CAPACITY);
+    expect(sent.jobs.at(-1)?.mine).toBe(true);
   });
 
   it("keeps each request in its row until it leaves", () => {
