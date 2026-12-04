@@ -2,36 +2,22 @@ import { nextLesson } from "@factories/curriculum/course";
 import type { FactRegistry } from "@factories/curriculum/facts";
 import { FACTS } from "@factories/curriculum/facts";
 import type { Lesson, Step } from "@factories/curriculum/schema";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@factories/ui/components/alert";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@factories/ui/components/breadcrumb";
+import { wordsOf } from "@factories/curriculum/schema";
 import { Button } from "@factories/ui/components/button";
 import { cn } from "@factories/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Eye } from "lucide-react";
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Header from "@/components/header";
-import {
-  lessonNumber,
-  moduleNumber,
-  moduleOf,
-  rungOf,
-  twoDigits,
-} from "@/features/course/numbering";
+import { lessonNumber, twoDigits } from "@/features/course/numbering";
 import { useProgress } from "@/features/progress/store";
 import { Stage } from "@/features/stage/stage";
+import type { Change, Note, Reading } from "./changes";
+import { changesOf, marksOf, noteMarks, notesOf, readingsOf } from "./changes";
+import { LeverPanel } from "./lever-panel";
 import type { PlayerEvent, PlayerState } from "./player";
-import { isLastStep, reduce, start } from "./player";
+import { reduce, start, viewOf } from "./player";
 
 const FACT = /\{\{fact:(?<id>[a-z0-9.-]+)\}\}/u;
 const registry: FactRegistry = FACTS;
@@ -64,58 +50,333 @@ function Words({ text }: { readonly text: string }) {
 }
 
 const NUMBER = new Intl.NumberFormat("en");
+const LETTER_A = 65;
 
-/** The small blue capitals that name a block: KEEP THIS, ANSWER, … */
+/** Parts of the figure to put in the spot. */
+type Spot = readonly string[];
+
+const figure = (value: number | string): string =>
+  typeof value === "number" ? NUMBER.format(value) : value;
+
+/** The small blue capitals that name a part of the page: the question, … */
 const LABEL =
-  "text-signal font-mono text-[10px] font-bold uppercase tracking-wider";
+  "text-signal font-mono text-[11px] font-bold uppercase tracking-wider";
 
-/** Where the learner is, in the header: level, module, lesson, chapter. */
-function Crumb({
-  lesson,
+/** The one sentence set large: the callout, a question. */
+const LARGE =
+  "font-display text-xl leading-snug font-bold tracking-[-0.3px] text-pretty";
+
+/** What the learner points at: a line, and its parts of the figure. */
+interface Pointer {
+  readonly onPoint: (parts: readonly string[] | undefined) => void;
+}
+
+/**
+ * A line that belongs to parts of the figure: point at it or give it focus
+ * to find those parts. With a number, the figure shows the same number.
+ */
+function PointLine({
+  children,
   number,
-  step,
-}: {
-  readonly lesson: Lesson;
-  readonly number: string;
-  readonly step: Step;
+  onPoint,
+  parts,
+}: Pointer & {
+  readonly children: ReactNode;
+  /** The number of the line; 0 gives a dash. */
+  readonly number: number;
+  readonly parts: readonly string[];
 }) {
-  const module = moduleOf(lesson.module);
-  const parts = [
-    module === undefined
-      ? undefined
-      : `Level ${module.level} · ${rungOf(module.level)}`,
-    module === undefined
-      ? undefined
-      : `Module ${moduleNumber(lesson.module)} · ${module.title}`,
-    `Lesson ${number}`,
-  ].filter((part) => part !== undefined);
+  const point = useCallback(() => onPoint(parts), [parts, onPoint]);
+  const leave = useCallback(() => onPoint(undefined), [onPoint]);
   return (
-    <Breadcrumb aria-label="Where you are" className="min-w-0">
-      <BreadcrumbList className="flex-nowrap gap-1.5 font-mono text-[10px] tracking-wide whitespace-nowrap uppercase sm:gap-2">
-        {parts.flatMap((part, index) => [
-          <BreadcrumbItem className="min-w-0" key={part}>
-            {index === 1 ? (
-              <BreadcrumbLink className="truncate" render={<Link to="/map" />}>
-                {part}
-              </BreadcrumbLink>
-            ) : (
-              <span className="truncate">{part}</span>
-            )}
-          </BreadcrumbItem>,
-          <BreadcrumbSeparator key={`${part}/`}>/</BreadcrumbSeparator>,
-        ])}
-        <BreadcrumbItem>
-          <BreadcrumbPage className="text-muted-foreground">
-            {step.chapter}
-          </BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+    <Button
+      className="-mx-2 h-auto w-[calc(100%+1rem)] items-start justify-start gap-3 px-2 py-1.5 text-left text-[15px] leading-6 font-normal whitespace-normal"
+      onBlur={leave}
+      onFocus={point}
+      onPointerEnter={point}
+      onPointerLeave={leave}
+      title="Show this in the figure"
+      variant="ghost"
+    >
+      {number > 0 ? (
+        <span
+          aria-hidden="true"
+          className="bg-signal text-background mt-0.5 grid size-5 flex-none place-items-center rounded-full font-mono text-[11px] font-bold"
+        >
+          {number}
+        </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground w-5 flex-none text-center"
+        >
+          –
+        </span>
+      )}
+      <span className="min-w-0 flex-1">{children}</span>
+    </Button>
   );
 }
 
-/** Every step of the lesson, as links; the current one set large. */
-function Steps({
+/**
+ * The text of a step. A note carries the name of its part and a number
+ * that the figure repeats at that part.
+ */
+function Narration({
+  notes,
+  ...pointer
+}: Pointer & { readonly notes: readonly Note[] }) {
+  return (
+    <div aria-live="polite" className="grid gap-4">
+      {notes.map((note) =>
+        note.number === 0 ? (
+          <p className="text-[15px] leading-6 text-pretty" key={note.text}>
+            <Words text={note.text} />
+          </p>
+        ) : (
+          <PointLine
+            key={note.text}
+            number={note.number}
+            parts={note.parts}
+            {...pointer}
+          >
+            {note.name === undefined ? null : (
+              <span className={cn(LABEL, "block")}>{note.name}</span>
+            )}
+            <span className="block text-pretty">
+              <Words text={note.text} />
+            </span>
+          </PointLine>
+        )
+      )}
+    </div>
+  );
+}
+
+/**
+ * What this step changed, one line each. A line the learner points at
+ * puts its parts of the figure in the spot. The lines carry the
+ * numbers of the figure only when the step has no notes.
+ */
+function WhatChanged({
+  changes,
+  numbered,
+  ...pointer
+}: Pointer & {
+  readonly changes: readonly Change[];
+  readonly numbered: boolean;
+}) {
+  if (changes.length === 0) {
+    return null;
+  }
+  return (
+    <section className="grid gap-2">
+      <h2 className={LABEL}>What changed</h2>
+      <ol className="grid">
+        {changes.map((change, index) => (
+          <li key={change.text}>
+            <PointLine
+              number={numbered ? index + 1 : 0}
+              parts={change.parts}
+              {...pointer}
+            >
+              <span className="font-medium">
+                <Words text={change.text} />
+              </span>
+            </PointLine>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** The sentence to keep from a step. On the recap it says what comes next. */
+function KeepThis({ step }: { readonly step: Step }) {
+  return (
+    <p className={`border-signal border-l-2 pl-4 ${LARGE}`}>
+      <Words text={step.callout} />
+    </p>
+  );
+}
+
+/** On the recap: the sentence of every step before it, each a way back. */
+function KeptSoFar({ lesson }: { readonly lesson: Lesson }) {
+  return (
+    <section aria-label="Summary of this lesson" className="border-t pt-5">
+      <ol className="grid gap-2">
+        {lesson.steps.map((step, index) =>
+          step.chapter === "recap" ? null : (
+            <li className="flex gap-3" key={step.id}>
+              <span className="text-muted-foreground w-6 flex-none pt-1.5 font-mono text-[11px] font-bold tabular-nums">
+                {twoDigits(index + 1)}
+              </span>
+              <Link
+                className="hover:text-signal text-[15px] leading-6 font-medium text-pretty transition-colors"
+                params={{ lesson: lesson.id, step: String(index + 1) }}
+                to="/learn/$lesson/$step"
+              >
+                <Words text={step.callout} />
+              </Link>
+            </li>
+          )
+        )}
+      </ol>
+    </section>
+  );
+}
+
+/** One answer to choose from. To pick it shows the answer of the step. */
+function Option({
+  index,
+  onPick,
+  text,
+}: {
+  readonly index: number;
+  readonly onPick: (index: number) => void;
+  readonly text: string;
+}) {
+  const pick = useCallback(() => onPick(index), [index, onPick]);
+  return (
+    <Button
+      className="h-auto w-full justify-start gap-3 px-3 py-2.5 text-left text-[15px] leading-6 font-medium whitespace-normal"
+      onClick={pick}
+      variant="outline"
+    >
+      <span
+        aria-hidden="true"
+        className="text-muted-foreground font-mono text-[11px] font-bold"
+      >
+        {String.fromCodePoint(LETTER_A + index)}
+      </span>
+      <span className="min-w-0 flex-1">
+        <Words text={text} />
+      </span>
+    </Button>
+  );
+}
+
+/** The question of a step, asked before the step shows what it holds. */
+function Question({
+  onPick,
+  onReveal,
+  step,
+}: {
+  readonly onPick: (index: number) => void;
+  readonly onReveal: () => void;
+  readonly step: Step;
+}) {
+  if (step.predict === undefined) {
+    return null;
+  }
+  const { options } = step.predict;
+  return (
+    <section className="grid justify-items-start gap-4">
+      <h2 className={LABEL}>Predict · before you go on</h2>
+      <p className={LARGE}>
+        <Words text={step.predict.question} />
+      </p>
+      <p className="text-muted-foreground text-[15px] leading-6">
+        {options === undefined
+          ? "The figure still shows the step before. Think of an answer, then look."
+          : "The figure still shows the step before. Pick the answer you think is right."}
+      </p>
+      {options === undefined ? (
+        <Button onClick={onReveal} size="lg">
+          Show the answer <Eye />
+        </Button>
+      ) : (
+        <ol className="grid w-full gap-2">
+          {options.map((option, index) => (
+            <li key={option}>
+              <Option index={index} onPick={onPick} text={option} />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+/** The verdict on the option the learner picked, if they picked one. */
+function Verdict({
+  picked,
+  step,
+}: {
+  readonly picked: number | undefined;
+  readonly step: Step;
+}) {
+  const choice = step.predict?.options?.[picked ?? -1];
+  if (choice === undefined) {
+    return null;
+  }
+  const right = picked === step.predict?.right;
+  return (
+    <p className="text-[15px] leading-6 text-pretty">
+      <span className="text-muted-foreground">You picked: </span>
+      <Words text={choice} />{" "}
+      <strong className={right ? "text-signal" : undefined}>
+        {right ? "That is right." : "Not this one."}
+      </strong>
+    </p>
+  );
+}
+
+function Answer({
+  picked,
+  step,
+}: {
+  readonly picked: number | undefined;
+  readonly step: Step;
+}) {
+  if (step.predict === undefined) {
+    return null;
+  }
+  return (
+    <section className="grid gap-2">
+      <h2 className={LABEL}>You were asked</h2>
+      <p className="text-muted-foreground text-[15px] leading-6 text-pretty">
+        <Words text={step.predict.question} />
+      </p>
+      <Verdict picked={picked} step={step} />
+      <p className="text-[15px] leading-6 font-medium text-pretty">
+        <Words text={step.predict.answer} />
+      </p>
+    </section>
+  );
+}
+
+/** Each metric of the lesson; one that moved in this step stands in blue. */
+function Metrics({ readings }: { readonly readings: readonly Reading[] }) {
+  return (
+    <dl className="flex flex-wrap gap-x-10 gap-y-3">
+      {readings.map((reading) => (
+        <div className="flex min-w-0 flex-col-reverse gap-0.5" key={reading.id}>
+          <dt className="text-muted-foreground text-xs leading-snug">
+            {reading.label}
+            {reading.moved && reading.was !== undefined ? (
+              <span className="font-mono"> · was {figure(reading.was)}</span>
+            ) : null}
+          </dt>
+          <dd
+            className={cn(
+              "font-mono text-base leading-none font-bold whitespace-nowrap tabular-nums",
+              reading.moved && "text-signal"
+            )}
+          >
+            {figure(reading.value)}
+            {reading.unit && typeof reading.value === "number"
+              ? ` ${reading.unit}`
+              : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** One tick per step, each a link: done thin and black, current thick. */
+function Ticks({
   current,
   lesson,
 }: {
@@ -123,22 +384,24 @@ function Steps({
   readonly lesson: Lesson;
 }) {
   return (
-    <ol className="grid gap-1.5 py-2.5">
-      {lesson.steps.map((item, index) => (
-        <li key={item.id}>
+    <ol className="hidden min-w-0 flex-1 items-center gap-1 sm:flex">
+      {lesson.steps.map((step, index) => (
+        <li className="min-w-0 flex-1" key={step.id}>
           <Link
             aria-current={index === current ? "step" : undefined}
-            className={cn(
-              "hover:text-foreground block text-[15px] leading-snug transition-colors",
-              index < current && "text-muted-foreground",
-              index > current && "text-muted-foreground/60",
-              index === current &&
-                "font-display text-foreground text-2xl leading-tight font-bold tracking-[-0.6px]"
-            )}
+            aria-label={`Step ${index + 1}: ${step.label}`}
+            className="group flex h-8 items-center"
             params={{ lesson: lesson.id, step: String(index + 1) }}
+            title={step.label}
             to="/learn/$lesson/$step"
           >
-            {item.label}
+            <span
+              className={cn(
+                "group-hover:bg-signal h-0.5 w-full transition-colors",
+                index <= current ? "bg-foreground" : "bg-muted-foreground/30",
+                index === current && "h-1.5"
+              )}
+            />
           </Link>
         </li>
       ))}
@@ -146,152 +409,137 @@ function Steps({
   );
 }
 
-function Narration({ step }: { readonly step: Step }) {
-  return (
-    <div aria-live="polite" className="grid gap-[23px]">
-      {step.body.map((paragraph) => (
-        <p className="text-[15px] leading-[23px]" key={paragraph}>
-          <Words text={paragraph} />
-        </p>
-      ))}
-    </div>
-  );
-}
+/** The two lines of a way on or back: the direction, and where it leads. */
+const WAY =
+  "h-auto max-w-[40%] flex-none flex-col gap-0.5 px-0 py-1 hover:bg-transparent sm:max-w-64";
+const WAY_LABEL =
+  "text-muted-foreground flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase";
+const WAY_TITLE =
+  "group-hover/button:text-signal w-full truncate text-sm font-bold transition-colors";
 
-/** What this step added to the figure. Nothing when nothing changed. */
-function Changed({ step }: { readonly step: Step }) {
-  if (step.changed.length === 0) {
-    return null;
-  }
-  return (
-    <div className="grid gap-1.5 border-t pt-3">
-      <h2 className={LABEL}>What changed</h2>
-      <ul className="text-muted-foreground grid gap-1.5 text-[13px] leading-snug">
-        {step.changed.map((change) => (
-          <li key={change}>
-            + <Words text={change} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Each metric of the lesson, with its value in this step. */
-function Metrics({
+/** The way back, the ticks and the way on, at the bottom of the screen. */
+function Ways({
+  asking,
   lesson,
+  onBack,
+  onNext,
   step,
 }: {
+  readonly asking: boolean;
   readonly lesson: Lesson;
-  readonly step: Step;
+  readonly onBack: () => void;
+  readonly onNext: () => void;
+  readonly step: number;
 }) {
+  const before = lesson.steps[step - 1];
+  const after = lesson.steps[step + 1];
+  const following = nextLesson(lesson.id);
+  const leaves = after === undefined && !asking;
   return (
-    <dl className="border-foreground flex flex-none border">
-      {lesson.metrics.map((metric) => {
-        const value = step.metrics[metric.id];
-        const shown = typeof value === "number" ? NUMBER.format(value) : value;
-        return (
-          <div
-            className="border-foreground flex min-w-0 flex-1 flex-col-reverse justify-end gap-0.5 border-l px-4 py-3.5 first:border-l-0"
-            key={metric.id}
+    <nav
+      aria-label="Steps of this lesson"
+      className="bg-background sticky bottom-0 z-10 border-t"
+    >
+      <div className="max-w-page mx-auto flex w-full items-center justify-between gap-6 px-6 py-3 sm:px-12 2xl:px-24">
+        <Button
+          className={cn(
+            WAY,
+            "items-start",
+            before === undefined && "invisible"
+          )}
+          disabled={before === undefined}
+          onClick={onBack}
+          variant="ghost"
+        >
+          <span className={WAY_LABEL}>
+            <ArrowLeft /> Previous
+          </span>
+          <span className={cn(WAY_TITLE, "text-left")}>{before?.label}</span>
+        </Button>
+        <Ticks current={step} lesson={lesson} />
+        {leaves ? (
+          <Button
+            className={cn(WAY, "items-end")}
+            nativeButton={false}
+            render={
+              following === undefined ? (
+                <Link to="/map" />
+              ) : (
+                <Link
+                  params={{ lesson: following.id, step: "1" }}
+                  to="/learn/$lesson/$step"
+                />
+              )
+            }
+            variant="ghost"
           >
-            <dt className="text-muted-foreground text-xs leading-snug">
-              {metric.label}
-            </dt>
-            <dd className="font-mono text-xl font-bold whitespace-nowrap">
-              {shown}
-              {metric.unit && typeof value === "number"
-                ? ` ${metric.unit}`
-                : null}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+            <span className={WAY_LABEL}>
+              {following === undefined ? "Done" : "Next lesson"} <ArrowRight />
+            </span>
+            <span className={cn(WAY_TITLE, "text-right")}>
+              {following?.title ?? "Back to the course map"}
+            </span>
+          </Button>
+        ) : (
+          <Button
+            className={cn(WAY, "items-end")}
+            onClick={onNext}
+            variant="ghost"
+          >
+            <span className={WAY_LABEL}>
+              Next <ArrowRight />
+            </span>
+            <span className={cn(WAY_TITLE, "text-right")}>
+              {asking ? "Show the answer" : after?.label}
+            </span>
+          </Button>
+        )}
+      </div>
+    </nav>
   );
 }
 
-const BOX = "border-foreground flex-none border p-5";
-
-/** The sentence to keep from a step, under the figure. */
-function Callout({ step }: { readonly step: Step }) {
-  return (
-    <Alert className={cn(BOX, "flex items-center gap-6")}>
-      <AlertTitle className={cn(LABEL, "flex-none")}>
-        {step.chapter === "recap" ? "Next" : "Keep this"}
-      </AlertTitle>
-      <AlertDescription className="font-display text-foreground flex-1 text-[22px] leading-[26px] font-bold tracking-[-0.4px] text-pretty">
-        <Words text={step.callout} />
-      </AlertDescription>
-    </Alert>
-  );
-}
-
-/**
- * A step that asks something first shows the question; the learner thinks,
- * then reveals the answer and the sentence to keep.
- */
-function Prediction({
+/** The left of the page: the question, or else everything the step says. */
+function Content({
+  asking,
+  changes,
+  lesson,
+  notes,
+  onPick,
   onReveal,
-  revealed,
+  onSpot,
+  picked,
   step,
-}: {
+  ...pointer
+}: Pointer & {
+  readonly asking: boolean;
+  readonly changes: readonly Change[];
+  readonly lesson: Lesson;
+  readonly notes: readonly Note[];
+  readonly onPick: (index: number) => void;
   readonly onReveal: () => void;
-  readonly revealed: boolean;
+  readonly onSpot: (parts: readonly string[] | undefined) => void;
+  readonly picked: number | undefined;
   readonly step: Step;
 }) {
-  if (step.predict === undefined) {
-    return null;
+  if (asking) {
+    return <Question onPick={onPick} onReveal={onReveal} step={step} />;
   }
   return (
-    <Alert className={cn(BOX, "flex flex-wrap items-center gap-6")}>
-      <div className="grid min-w-64 flex-1 gap-1.5">
-        <AlertTitle className={LABEL}>Predict · before you go on</AlertTitle>
-        <AlertDescription className="font-display text-foreground text-lg leading-[23px] font-bold">
-          <Words text={step.predict.question} />
-        </AlertDescription>
-      </div>
-      {revealed ? (
-        <div className="border-signal grid min-w-64 flex-1 gap-1.5 border-l-2 pl-5">
-          <p className={LABEL}>Answer</p>
-          <p className="text-[15px] leading-[21px]">
-            <Words text={step.predict.answer} />
-          </p>
-          <p className="text-[13px] leading-[18px] font-bold">
-            <Words text={step.callout} />
-          </p>
-        </div>
-      ) : (
-        <Button className="flex-none" onClick={onReveal} size="lg">
-          Think first, then reveal <Eye />
-        </Button>
+    <>
+      <Answer picked={picked} step={step} />
+      <Narration notes={notes} {...pointer} />
+      <WhatChanged
+        changes={changes}
+        numbered={notes.every((note) => note.number === 0)}
+        {...pointer}
+      />
+      {step.lever === undefined ? null : (
+        <LeverPanel key={step.id} lever={step.lever} onSpot={onSpot} />
       )}
-    </Alert>
-  );
-}
-
-/** One tick per step: done thin and black, current thick, to come grey. */
-function Ticks({
-  current,
-  total,
-}: {
-  readonly current: number;
-  readonly total: number;
-}) {
-  return (
-    <div aria-hidden="true" className="flex flex-1 items-center gap-1">
-      {Array.from({ length: total }, (_, index) => (
-        <span
-          className={cn(
-            "h-0.5 flex-1",
-            index <= current ? "bg-foreground" : "bg-muted-foreground/30",
-            index === current && "h-1.5"
-          )}
-          // biome-ignore lint/suspicious/noArrayIndexKey: a tick is only its place
-          key={index}
-        />
-      ))}
-    </div>
+      {step.chapter === "recap" ? <KeptSoFar lesson={lesson} /> : null}
+      <KeepThis step={step} />
+    </>
   );
 }
 
@@ -300,6 +548,12 @@ const KEYS: Readonly<Record<string, PlayerEvent>> = {
   ArrowRight: { type: "next" },
 };
 
+/** A key pressed inside a control belongs to that control, not to the step. */
+const isInControl = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  target.closest("input, textarea, select, [role='slider'], [data-lever]") !==
+    null;
+
 interface LessonPlayerProps {
   readonly lesson: Lesson;
   /** The step in the address, counted from 0. */
@@ -307,20 +561,28 @@ interface LessonPlayerProps {
 }
 
 /**
- * The lesson screen, an assembly sheet that fills the window: the step
- * index and the text on the left; the metrics, the figure and the sentence
- * to keep on the right; the step bar at the bottom.
+ * The lesson screen, an open page with no panels: the name of the step
+ * large at the top; under it the text, what changed and the sentence to
+ * keep on the left, and the figure with its metrics on the right, where it
+ * stays in view. The way on and back is at the bottom.
  */
 export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   const navigate = useNavigate();
   const { complete } = useProgress();
   // The address holds the step. This component adds what the address does
-  // not hold: the step shown before, and whether the answer is revealed.
+  // not hold: the step shown before, whether the answer is revealed, and
+  // the line of "what changed" the learner points at.
   const [shown, setShown] = useState({ from: addressed, step: addressed });
   const [revealed, setRevealed] = useState(false);
+  const [picked, setPicked] = useState<number | undefined>(undefined);
+  const [pointed, setPointed] = useState<Spot | undefined>(undefined);
+  const [tried, setTried] = useState<Spot | undefined>(undefined);
   if (shown.step !== addressed) {
     setShown({ from: shown.step, step: addressed });
     setRevealed(false);
+    setPicked(undefined);
+    setPointed(undefined);
+    setTried(undefined);
   }
   const state: PlayerState = useMemo(
     () => ({ from: shown.from, revealed, step: start(lesson, addressed).step }),
@@ -347,11 +609,18 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   const goBack = useCallback(() => apply({ type: "back" }), [apply]);
   const goNext = useCallback(() => apply({ type: "next" }), [apply]);
   const reveal = useCallback(() => apply({ type: "reveal" }), [apply]);
+  const pick = useCallback(
+    (index: number) => {
+      setPicked(index);
+      apply({ type: "reveal" });
+    },
+    [apply]
+  );
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const move = KEYS[event.key];
-      if (move !== undefined) {
+      if (move !== undefined && !isInControl(event.target)) {
         apply(move);
       }
     };
@@ -359,115 +628,100 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [apply]);
 
-  const current = lesson.steps[state.step];
-  const previous = lesson.steps[state.from] ?? current;
+  const view = useMemo(() => viewOf(lesson, state), [lesson, state]);
+  const changes = useMemo(
+    () => (view === undefined ? [] : changesOf(view.step, view.before.scene)),
+    [view]
+  );
+  const notes = useMemo(
+    () => (view === undefined ? [] : notesOf(view.step)),
+    [view]
+  );
+  // The numbers in the figure belong to the notes. A step with no note
+  // gives them to the lines of "what changed".
+  const marks = useMemo(() => {
+    const noted = noteMarks(notes);
+    return noted.size > 0 ? noted : marksOf(changes);
+  }, [changes, notes]);
 
   useEffect(() => {
-    if (current !== undefined) {
-      complete(lesson.id, current.id);
+    if (view !== undefined) {
+      complete(lesson.id, view.step.id);
     }
-  }, [complete, lesson.id, current]);
+  }, [complete, lesson.id, view]);
 
-  if (current === undefined || previous === undefined) {
+  if (view === undefined) {
     return null;
   }
-  const following = nextLesson(lesson.id);
-  const atEnd = isLastStep(lesson, state);
+  const { asking, drawn, step } = view;
   const number = twoDigits(lessonNumber(lesson.id));
 
   return (
-    <div className="flex min-h-svh flex-col lg:h-svh">
-      <Header
-        crumb={<Crumb lesson={lesson} number={number} step={current} />}
-      />
-      <main className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col gap-8 px-6 py-8 sm:px-12 lg:min-h-0 lg:flex-row lg:gap-12">
-        <aside className="flex flex-col gap-2 lg:w-64 lg:flex-none lg:overflow-y-auto xl:w-72">
-          <h1 className="grid gap-2">
-            <span className="font-mono text-[44px] leading-none font-bold tracking-[-2px]">
-              {number}
-            </span>
-            <span className="text-muted-foreground text-[13px]">
-              {lesson.title}
-            </span>
-          </h1>
-          <div className="bg-foreground h-px flex-none" />
-          <nav aria-label="Steps of this lesson">
-            <Steps current={state.step} lesson={lesson} />
-          </nav>
-          <div className="flex-1" />
-          <Narration step={current} />
-          <Changed step={current} />
-        </aside>
-        <section
-          aria-label="Figure"
-          className="flex min-w-0 flex-1 flex-col gap-6"
+    <div className="flex min-h-svh flex-col">
+      <Header />
+      <main className="max-w-page mx-auto w-full flex-1 px-6 pt-6 pb-12 sm:px-12 2xl:px-24">
+        <header
+          className="grid gap-1.5 border-b pb-4"
+          data-chapter={step.chapter}
         >
-          <Metrics lesson={lesson} step={current} />
-          <div className="border-foreground flex h-[60vw] max-h-[32rem] flex-none overflow-hidden border p-4 lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1">
-            <div className="relative min-w-0 flex-1">
+          <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs font-bold tracking-widest uppercase">
+            <Link className="text-signal hover:underline" to="/map">
+              Lesson {number} · {lesson.title}
+            </Link>
+            <span className="text-(--chapter)">{step.chapter}</span>
+            <span className="text-muted-foreground font-normal">
+              Step {state.step + 1} of {lesson.steps.length}
+            </span>
+          </p>
+          <h1 className="font-display text-2xl leading-tight font-bold tracking-[-0.5px] text-balance">
+            {step.label}
+          </h1>
+        </header>
+        <div className="grid gap-x-16 gap-y-8 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <article className="grid content-start gap-7">
+            <Content
+              asking={asking}
+              changes={changes}
+              lesson={lesson}
+              notes={notes}
+              onPick={pick}
+              onPoint={setPointed}
+              onReveal={reveal}
+              onSpot={setTried}
+              picked={picked}
+              step={step}
+            />
+          </article>
+          <figure className="order-first flex flex-col gap-4 lg:sticky lg:top-24 lg:order-none lg:h-[calc(100svh-20rem)] lg:min-h-[28rem] lg:self-start">
+            <Metrics readings={readingsOf(lesson, drawn, view.drawnBefore)} />
+            <div className="relative h-[70vw] max-h-[30rem] flex-none border-y lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1">
               <Stage
-                description={`${current.label}. ${current.body.join(" ")}`}
-                fig={`FIG. ${Number(number)}.${state.step + 1}`}
+                description={`${drawn.label}. ${drawn.body.map(wordsOf).join(" ")}`}
                 fill
                 fit={scenes}
-                from={previous.scene}
-                name={current.label}
-                to={current.scene}
+                from={view.drawnFrom.scene}
+                marks={asking ? undefined : marks}
+                spot={asking ? undefined : (pointed ?? tried)}
+                to={drawn.scene}
               />
             </div>
-          </div>
-          {current.predict === undefined ? (
-            <Callout step={current} />
-          ) : (
-            <Prediction
-              onReveal={reveal}
-              revealed={state.revealed}
-              step={current}
-            />
-          )}
-        </section>
-      </main>
-      <nav aria-label="Steps" className="bg-background border-t">
-        <div className="mx-auto flex w-full max-w-[90rem] items-center gap-6 px-6 py-4 sm:px-12">
-          <Button
-            className="border-foreground"
-            disabled={state.step === 0}
-            onClick={goBack}
-            size="lg"
-            variant="outline"
-          >
-            <ArrowLeft /> Back
-          </Button>
-          <Ticks current={state.step} total={lesson.steps.length} />
-          <span className="font-mono text-[11px] tabular-nums">
-            {state.step + 1} / {lesson.steps.length}
-          </span>
-          {atEnd ? null : (
-            <Button onClick={goNext} size="lg">
-              Next step <ArrowRight />
-            </Button>
-          )}
-          {atEnd && following !== undefined ? (
-            <Button
-              nativeButton={false}
-              render={
-                <Link
-                  params={{ lesson: following.id, step: "1" }}
-                  to="/learn/$lesson/$step"
-                />
-              }
-              size="lg"
-            >
-              Next lesson <ArrowRight />
-            </Button>
-          ) : null}
-          {atEnd && following === undefined ? (
-            <Button nativeButton={false} render={<Link to="/map" />} size="lg">
-              Back to the course map
-            </Button>
-          ) : null}
+            <figcaption className="text-muted-foreground text-sm italic">
+              Fig. {Number(number)}.{state.step + (asking ? 0 : 1)} —{" "}
+              {drawn.label}.
+              {!asking && marks.size > 0
+                ? " The numbers match the numbered lines on the left."
+                : null}
+            </figcaption>
+          </figure>
         </div>
-      </nav>
+      </main>
+      <Ways
+        asking={asking}
+        lesson={lesson}
+        onBack={goBack}
+        onNext={goNext}
+        step={state.step}
+      />
     </div>
   );
 }

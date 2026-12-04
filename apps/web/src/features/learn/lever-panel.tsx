@@ -1,0 +1,355 @@
+import type {
+  Choice,
+  Cut,
+  Dial,
+  Lever,
+  LeverReading,
+  Switches,
+} from "@factories/curriculum/schema";
+import { Label } from "@factories/ui/components/label";
+import { Slider } from "@factories/ui/components/slider";
+import { Switch } from "@factories/ui/components/switch";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@factories/ui/components/toggle-group";
+import { cn } from "@factories/ui/lib/utils";
+import { Check } from "lucide-react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
+import type { Piece } from "./lever";
+import {
+  clampCut,
+  clampDial,
+  fill,
+  fillValue,
+  reached,
+  readChoice,
+  readDial,
+  readLever,
+  readSwitches,
+  say,
+} from "./lever";
+
+const LABEL =
+  "text-signal font-mono text-[11px] font-bold uppercase tracking-wider";
+const PROMPT =
+  "font-display text-lg leading-snug font-bold tracking-tight text-pretty";
+
+/** What the learner does with each kind of lever. */
+const HINT: Readonly<Record<Lever["kind"], string>> = {
+  choice: "Pick one",
+  cut: "Drag the handle",
+  dial: "Drag the handle",
+  switches: "Flip a switch",
+};
+
+/** A sentence of the lever, with the numbers that follow the drag in blue. */
+function Sentence({ pieces }: { readonly pieces: readonly Piece[] }) {
+  return pieces.map((piece, index) =>
+    piece.token === undefined ? (
+      piece.text
+    ) : (
+      <strong
+        className="text-signal font-mono font-bold tabular-nums"
+        // biome-ignore lint/suspicious/noArrayIndexKey: a piece is only its place
+        key={index}
+      >
+        {piece.text}
+      </strong>
+    )
+  );
+}
+
+/** What the lever leads to: the name of the reading, and the reading in blue. */
+function Outcome({
+  lever,
+  shown,
+}: {
+  readonly lever: Choice | Dial | Switches;
+  readonly shown: LeverReading | undefined;
+}) {
+  const unit = lever.kind === "dial" ? lever.unit : undefined;
+  const found = reached(lever, shown);
+  return (
+    <div aria-live="polite" className="grid gap-3 border-t pt-4">
+      <p className="text-[15px] leading-6 text-pretty">
+        {lever.outcome}:{" "}
+        <strong className="text-signal font-bold">
+          {shown === undefined ? "—" : say(shown, unit)}
+        </strong>
+      </p>
+      {found && lever.goal !== undefined ? (
+        <p className="flex gap-2 text-[15px] leading-6 font-medium text-pretty">
+          <Check
+            aria-hidden="true"
+            className="text-signal mt-1 size-4 flex-none"
+          />
+          <span>{lever.goal.found}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+const barClass = (index: number, cut: number): string => {
+  if (index === cut - 1) {
+    return "bg-signal";
+  }
+  return index < cut ? "bg-foreground" : "border-foreground/50 border";
+};
+
+const first = (next: number | readonly number[]): number | undefined =>
+  typeof next === "number" ? next : next[0];
+
+/**
+ * A row of bars cut in two. The bars before the cut stand solid, the bars
+ * after it hollow, and the sentence under them says what the cut leads to.
+ */
+function CutControl({ lever }: { readonly lever: Cut }) {
+  const [value, setValue] = useState(lever.start);
+  const change = useCallback(
+    (next: number | readonly number[]) =>
+      setValue(clampCut(lever, first(next) ?? lever.start)),
+    [lever]
+  );
+  const reading = readLever(lever, value);
+  const tallest = Math.max(...lever.bars);
+  const last = lever.bars.length;
+  return (
+    <>
+      <p className={PROMPT}>
+        <Sentence pieces={fill(lever.prompt, reading)} />
+      </p>
+      <figure className="grid gap-2">
+        <div aria-hidden="true" className="flex h-24 items-end gap-[3px]">
+          {lever.bars.map((bar, index) => (
+            <span
+              className={cn(
+                "min-w-0 flex-1 transition-colors",
+                barClass(index, reading.value)
+              )}
+              // biome-ignore lint/suspicious/noArrayIndexKey: a bar is only its place
+              key={index}
+              style={{ height: `${(bar / tallest) * 100}%` }}
+            />
+          ))}
+        </div>
+        <Slider
+          aria-label={`${lever.unit}, from 1 to ${last}`}
+          max={last}
+          min={1}
+          onValueChange={change}
+          value={[reading.value]}
+        />
+        <figcaption className="text-muted-foreground flex justify-between gap-4 font-mono text-[11px] uppercase">
+          <span>{lever.unit} 1</span>
+          <span className="text-foreground font-bold">{lever.label}</span>
+          <span>
+            {lever.unit} {last}
+          </span>
+        </figcaption>
+      </figure>
+      <p
+        aria-live="polite"
+        className="border-t pt-4 text-[15px] leading-6 text-pretty"
+      >
+        <Sentence pieces={fill(lever.outcome, reading)} />
+      </p>
+    </>
+  );
+}
+
+/** One number to drag, and what that number leads to. */
+function DialControl({ lever }: { readonly lever: Dial }) {
+  const [value, setValue] = useState(lever.start);
+  const change = useCallback(
+    (next: number | readonly number[]) =>
+      setValue(clampDial(lever, first(next) ?? lever.start)),
+    [lever]
+  );
+  const at = clampDial(lever, value);
+  const last = lever.min + lever.readings.length - 1;
+  return (
+    <>
+      <p className={PROMPT}>
+        <Sentence pieces={fillValue(lever.prompt, at)} />
+      </p>
+      <div className="grid gap-2">
+        <Slider
+          aria-label={`From ${lever.min} to ${last}`}
+          max={last}
+          min={lever.min}
+          onValueChange={change}
+          value={[at]}
+        />
+        <p
+          aria-hidden="true"
+          className="text-muted-foreground flex justify-between font-mono text-[11px]"
+        >
+          <span>{lever.min}</span>
+          <span>{last}</span>
+        </p>
+      </div>
+      <Outcome lever={lever} shown={readDial(lever, at)} />
+    </>
+  );
+}
+
+/** A few options, of which the learner picks one. */
+function ChoiceControl({
+  lever,
+  onSpot,
+}: {
+  readonly lever: Choice;
+  readonly onSpot: (parts: readonly string[] | undefined) => void;
+}) {
+  const [picked, setPicked] = useState(lever.start);
+  const change = useCallback((next: readonly string[]) => {
+    const [value] = next;
+    setPicked(value === undefined ? undefined : Number(value));
+  }, []);
+  const spot = picked === undefined ? undefined : lever.options[picked]?.spot;
+  useEffect(() => {
+    onSpot(spot);
+    return () => onSpot(undefined);
+  }, [onSpot, spot]);
+  return (
+    <>
+      <p className={PROMPT}>{lever.prompt}</p>
+      <ToggleGroup
+        aria-label={lever.prompt}
+        className="w-full flex-wrap"
+        onValueChange={change}
+        spacing={0}
+        value={picked === undefined ? [] : [String(picked)]}
+        variant="outline"
+      >
+        {lever.options.map((option, index) => (
+          <ToggleGroupItem
+            className="aria-pressed:bg-foreground aria-pressed:text-background h-auto min-h-10 flex-1 rounded-none py-2 whitespace-normal"
+            key={option.label}
+            value={String(index)}
+          >
+            {option.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <Outcome lever={lever} shown={readChoice(lever, picked)} />
+    </>
+  );
+}
+
+function SwitchLine({
+  index,
+  label,
+  on,
+  onFlip,
+}: {
+  readonly index: number;
+  readonly label: string;
+  readonly on: boolean;
+  readonly onFlip: (index: number, on: boolean) => void;
+}) {
+  const id = useId();
+  const flip = useCallback(
+    (next: boolean) => onFlip(index, next),
+    [index, onFlip]
+  );
+  return (
+    <div
+      className={cn(
+        "flex min-w-0 flex-1 items-center gap-3 border px-3 py-2.5 transition-colors",
+        on ? "border-foreground" : "bg-muted text-muted-foreground"
+      )}
+    >
+      <Switch
+        checked={on}
+        className="data-checked:bg-signal"
+        id={id}
+        onCheckedChange={flip}
+      />
+      <Label className="min-w-0 flex-1 leading-snug" htmlFor={id}>
+        {label}
+      </Label>
+    </div>
+  );
+}
+
+/** A row of switches, and what their positions lead to together. */
+function SwitchesControl({ lever }: { readonly lever: Switches }) {
+  const [on, setOn] = useState(() => lever.switches.map((item) => item.on));
+  const flip = useCallback(
+    (index: number, next: boolean) =>
+      setOn((held) => held.map((value, at) => (at === index ? next : value))),
+    []
+  );
+  return (
+    <>
+      <p className={PROMPT}>{lever.prompt}</p>
+      <div className="flex flex-wrap gap-2">
+        {lever.switches.map((item, index) => (
+          <SwitchLine
+            index={index}
+            key={item.label}
+            label={item.label}
+            on={on[index] === true}
+            onFlip={flip}
+          />
+        ))}
+      </div>
+      <Outcome lever={lever} shown={readSwitches(lever, on)} />
+    </>
+  );
+}
+
+const control = (
+  lever: Lever,
+  onSpot: (parts: readonly string[] | undefined) => void
+): ReactNode => {
+  switch (lever.kind) {
+    case "cut":
+      return <CutControl lever={lever} />;
+    case "dial":
+      return <DialControl lever={lever} />;
+    case "choice":
+      return <ChoiceControl lever={lever} onSpot={onSpot} />;
+    case "switches":
+      return <SwitchesControl lever={lever} />;
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/**
+ * The lever of a step: the one framed part of the lesson screen, because it
+ * is the one part the learner works. It says what to find out, holds the
+ * control, and shows what the control leads to.
+ */
+export function LeverPanel({
+  lever,
+  onSpot,
+}: {
+  readonly lever: Lever;
+  /** Puts parts of the figure in the spot; a choice does this for its options. */
+  readonly onSpot: (parts: readonly string[] | undefined) => void;
+}) {
+  return (
+    <section
+      aria-label="Try it"
+      className="border-foreground grid gap-4 border p-5"
+      data-lever=""
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className={LABEL}>Try it</h2>
+        <p className="text-muted-foreground text-sm">{HINT[lever.kind]}</p>
+      </div>
+      {lever.task === undefined ? null : (
+        <p className="text-[15px] leading-6 text-pretty">{lever.task}</p>
+      )}
+      {control(lever, onSpot)}
+    </section>
+  );
+}
