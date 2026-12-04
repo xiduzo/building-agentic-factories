@@ -9,9 +9,43 @@ export type Tone = "neutral" | "blue" | "green" | "amber" | "red" | "violet";
 
 export type Shape = "box" | "pill" | "cylinder" | "diamond" | "stack" | "meter";
 
+/**
+ * The isometric object a part is drawn as. Every kind has a block of its
+ * own; a part names another block when its kind covers things that look
+ * different, such as a calendar and a mail tool.
+ */
+export type Block =
+  | "agent"
+  | "calendar"
+  | "checklist"
+  | "console"
+  | "crew"
+  | "drum"
+  | "envelope"
+  | "filebox"
+  | "gate"
+  | "keycard"
+  | "ledger"
+  | "machine"
+  | "model"
+  | "page"
+  | "pen"
+  | "person"
+  | "queue"
+  | "rack"
+  | "server"
+  | "sheets"
+  | "table"
+  | "team"
+  | "terminal"
+  | "toolbox"
+  | "tray";
+
 /** A part that stands somewhere. `at` is a grid position, not pixels. */
 export interface NodePart {
   readonly at: Point;
+  /** The object the isometric stage draws. The flat drawing ignores it. */
+  readonly block: Block;
   /**
    * A small line drawing inside the node, as SVG path data in a box of 24
    * by 24. Empty for none.

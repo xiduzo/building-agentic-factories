@@ -37,6 +37,8 @@ const LABEL_GAP = 20;
 const LABEL_ROOM = 26;
 const SIDE_GAP = 14;
 const NOTE_GAP = 12;
+/** How far a line steps aside when another link runs the other way. */
+const LANE = 7;
 const PRECISION = 100;
 
 const round = (value: number): number =>
@@ -216,8 +218,36 @@ const drawNode = (node: FrameNode, view: View): string => {
 
 interface Segment {
   readonly from: Point;
+  /** For a link with a partner the other way: the unit step to its own side. */
+  readonly side?: Point;
   readonly to: Point;
 }
+
+/** The ids of the links that share their two nodes with a link the other way. */
+const twoWayOf = (links: readonly FrameLink[]): ReadonlySet<string> => {
+  const ways = new Set(links.map((link) => `${link.from}>${link.to}`));
+  return new Set(
+    links
+      .filter((link) => ways.has(`${link.to}>${link.from}`))
+      .map((link) => link.id)
+  );
+};
+
+/** Move a segment to its own lane, so that two links the other way both show. */
+const toLane = (line: Segment): Segment => {
+  const dx = line.to.x - line.from.x;
+  const dy = line.to.y - line.from.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) {
+    return line;
+  }
+  const side = { x: -dy / length, y: dx / length };
+  return {
+    from: { x: line.from.x + side.x * LANE, y: line.from.y + side.y * LANE },
+    side,
+    to: { x: line.to.x + side.x * LANE, y: line.to.y + side.y * LANE },
+  };
+};
 
 /** The visible stretch of a link: from the edge of one node to the edge of the other. */
 const segment = (
@@ -255,6 +285,27 @@ const segment = (
 };
 
 const HALF_WAY = 0.45;
+/** Text below a line needs room for its own height. */
+const TEXT_DROP = 16;
+
+/** How the words of a link line up with their place. */
+const anchorOf = (
+  upright: boolean,
+  away: boolean
+): "start" | "middle" | "end" => {
+  if (!upright) {
+    return "middle";
+  }
+  return away ? "end" : "start";
+};
+
+/** Where the words of a link stand: on its usual side, or `away` from it. */
+const labelPlace = (centre: Point, upright: boolean, away: boolean): Point => {
+  if (upright) {
+    return { x: centre.x + (away ? -SIDE_GAP : SIDE_GAP), y: centre.y + 4 };
+  }
+  return { x: centre.x, y: centre.y + (away ? TEXT_DROP : -NOTE_GAP) };
+};
 
 const drawLink = (link: FrameLink, line: Segment, theme: Theme): string => {
   const stroke = link.highlight ? theme.accent : theme.ink;
@@ -263,14 +314,16 @@ const drawLink = (link: FrameLink, line: Segment, theme: Theme): string => {
     x: (line.from.x + line.to.x) / 2,
     y: (line.from.y + line.to.y) / 2,
   };
-  // The words sit above a level link and beside an upright one.
+  // The words sit above a level link and beside an upright one. A link in a
+  // lane has its words on the outer side of that lane.
   const upright =
     Math.abs(line.to.y - line.from.y) > Math.abs(line.to.x - line.from.x);
-  const middle = upright
-    ? { x: centre.x + SIDE_GAP, y: centre.y + 4 }
-    : { x: centre.x, y: centre.y - NOTE_GAP };
+  const outward = line.side;
+  const away =
+    outward !== undefined && (upright ? outward.x < 0 : outward.y > 0);
+  const middle = labelPlace(centre, upright, away);
   const label = drawText(link.label, middle, theme, {
-    anchor: upright ? "start" : "middle",
+    anchor: anchorOf(upright, away),
     colour: theme.muted,
     size: 12,
     weight: 500,
@@ -316,8 +369,11 @@ export const toSvg = (input: Frame, view: View): string => {
   const nodes = new Map(input.nodes.map((node) => [node.id, node]));
   const lines = new Map<string, Segment>();
   const links: string[] = [];
+  const twoWay = twoWayOf(input.links);
   for (const link of input.links) {
-    const line = segment(link, nodes, view.projection);
+    const found = segment(link, nodes, view.projection);
+    const line =
+      found !== undefined && twoWay.has(link.id) ? toLane(found) : found;
     if (line !== undefined) {
       lines.set(link.id, line);
       links.push(drawLink(link, line, view.theme));

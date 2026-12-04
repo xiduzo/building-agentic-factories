@@ -1,4 +1,11 @@
-import type { LinkPart, NodePart, PacketPart, Shape, Tone } from "./model.ts";
+import type {
+  Block,
+  LinkPart,
+  NodePart,
+  PacketPart,
+  Shape,
+  Tone,
+} from "./model.ts";
 
 /**
  * The kit: the fixed set of node, link and packet kinds this course draws
@@ -8,6 +15,8 @@ import type { LinkPart, NodePart, PacketPart, Shape, Tone } from "./model.ts";
 export interface NodeOptions {
   /** Grid position as [column, row]. */
   readonly at: readonly [number, number];
+  /** Another object than the one the kind is drawn as by default. */
+  readonly block?: Block;
   readonly highlight?: boolean;
   readonly label?: string;
   readonly level?: number;
@@ -18,6 +27,8 @@ export interface NodeOptions {
 type NodeBuilder = (id: string, options: NodeOptions) => NodePart;
 
 interface Kind {
+  /** The object a part of this kind is drawn as, unless it names another. */
+  readonly block: Block;
   /** Path data in a box of 24 by 24. */
   readonly glyph?: string;
   readonly label: string;
@@ -30,6 +41,7 @@ const nodeKind =
   (kind: Kind): NodeBuilder =>
   (id, options) => ({
     at: { x: options.at[0], y: options.at[1] },
+    block: options.block ?? kind.block,
     glyph: kind.glyph ?? "",
     highlight: options.highlight ?? false,
     id,
@@ -44,6 +56,7 @@ const nodeKind =
 
 /** A person: the learner's stand-in, a reviewer, an approver. */
 export const human = nodeKind({
+  block: "person",
   glyph:
     "M12 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7zM5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5",
   label: "You",
@@ -53,6 +66,7 @@ export const human = nodeKind({
 });
 /** A language model: text in, text out. */
 export const model = nodeKind({
+  block: "model",
   glyph: "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",
   label: "Model",
   name: "model",
@@ -61,6 +75,7 @@ export const model = nodeKind({
 });
 /** A program around the model: a chat app, a harness. */
 export const app = nodeKind({
+  block: "console",
   glyph: "M4 6h16v12H4zM4 10h16M7 8h.01M10 8h.01",
   label: "App",
   name: "app",
@@ -69,6 +84,7 @@ export const app = nodeKind({
 });
 /** Something an agent can call. */
 export const tool = nodeKind({
+  block: "toolbox",
   glyph: "M13 3L6 13h5l-1 8l7-10h-5z",
   label: "Tool",
   name: "tool",
@@ -77,6 +93,7 @@ export const tool = nodeKind({
 });
 /** A model in a loop with tools. */
 export const agent = nodeKind({
+  block: "agent",
   glyph: "M5 12a7 7 0 0 1 12-5M19 12a7 7 0 0 1-12 5M17 3v4h-4M7 21v-4h4",
   label: "Agent",
   name: "agent",
@@ -85,6 +102,7 @@ export const agent = nodeKind({
 });
 /** Work that waits. `level` is how full it is. */
 export const queue = nodeKind({
+  block: "queue",
   label: "Queue",
   name: "queue",
   shape: "stack",
@@ -92,6 +110,7 @@ export const queue = nodeKind({
 });
 /** A fixed step of a factory line. */
 export const station = nodeKind({
+  block: "machine",
   glyph: "M4 19h16M6 19V10l4 3v-3l4 3V6h4v13",
   label: "Station",
   name: "station",
@@ -100,6 +119,7 @@ export const station = nodeKind({
 });
 /** A check that lets work through or sends it back. */
 export const gate = nodeKind({
+  block: "gate",
   glyph:
     "M12 4l6 2.5V11c0 3.8-2.5 6.8-6 8.5C8.5 17.8 6 14.8 6 11V6.5zM9.5 11.5l2 2l3.5-3.5",
   label: "Gate",
@@ -109,6 +129,7 @@ export const gate = nodeKind({
 });
 /** A closed place where an agent may act. */
 export const sandbox = nodeKind({
+  block: "pen",
   glyph: "M4 4h16v16H4zM9 9h6v6H9z",
   label: "Sandbox",
   name: "sandbox",
@@ -117,6 +138,7 @@ export const sandbox = nodeKind({
 });
 /** Stored code or stored state. */
 export const repository = nodeKind({
+  block: "drum",
   label: "Repository",
   name: "repository",
   shape: "cylinder",
@@ -124,6 +146,7 @@ export const repository = nodeKind({
 });
 /** Written text the model reads: an instruction file, a skill. */
 export const instructions = nodeKind({
+  block: "sheets",
   glyph: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5",
   label: "Instructions",
   name: "instructions",
@@ -132,6 +155,7 @@ export const instructions = nodeKind({
 });
 /** A context window. `level` is how full it is. */
 export const contextWindow = nodeKind({
+  block: "tray",
   label: "Window",
   name: "window",
   shape: "meter",
