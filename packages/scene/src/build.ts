@@ -1,0 +1,74 @@
+import type { LinkPart, NodePart, PacketPart, Part, Scene } from "./model.ts";
+
+/** Build a scene from its parts, in any order. */
+export const scene = (...parts: readonly Part[]): Scene => {
+  const nodes: NodePart[] = [];
+  const links: LinkPart[] = [];
+  const packets: PacketPart[] = [];
+  for (const part of parts) {
+    if (part.type === "node") {
+      nodes.push(part);
+    } else if (part.type === "link") {
+      links.push(part);
+    } else {
+      packets.push(part);
+    }
+  }
+  return { links, nodes, packets };
+};
+
+const duplicates = (ids: readonly string[]): string[] => {
+  const seen = new Set<string>();
+  const twice = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) {
+      twice.add(id);
+    }
+    seen.add(id);
+  }
+  return [...twice];
+};
+
+const inUnitRange = (value: number): boolean => value >= 0 && value <= 1;
+
+/**
+ * The problems in a scene, as sentences. An empty list means the scene is
+ * sound: ids are unique, every link joins two nodes that exist, every packet
+ * rides a link that exists.
+ */
+export const check = (input: Scene): string[] => {
+  const problems: string[] = [];
+  const ids = [
+    ...input.nodes.map((part) => part.id),
+    ...input.links.map((part) => part.id),
+    ...input.packets.map((part) => part.id),
+  ];
+  for (const id of duplicates(ids)) {
+    problems.push(`part id "${id}" is used more than once`);
+  }
+  const nodeIds = new Set(input.nodes.map((part) => part.id));
+  const linkIds = new Set(input.links.map((part) => part.id));
+  for (const node of input.nodes) {
+    if (!inUnitRange(node.level)) {
+      problems.push(`node "${node.id}" has a level outside 0..1`);
+    }
+  }
+  for (const link of input.links) {
+    for (const end of [link.from, link.to]) {
+      if (!nodeIds.has(end)) {
+        problems.push(`link "${link.id}" joins "${end}", which is not a node`);
+      }
+    }
+  }
+  for (const packet of input.packets) {
+    if (!linkIds.has(packet.on)) {
+      problems.push(
+        `packet "${packet.id}" rides "${packet.on}", which is not a link`
+      );
+    }
+    if (!inUnitRange(packet.at)) {
+      problems.push(`packet "${packet.id}" has a position outside 0..1`);
+    }
+  }
+  return problems;
+};
