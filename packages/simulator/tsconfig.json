@@ -1,0 +1,10 @@
+{
+  "extends": "@factories/config/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ESNext"],
+    "types": []
+  },
+  "include": ["src/**/*.ts", "lessons/**/*.ts"]
+}
