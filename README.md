@@ -1,111 +1,76 @@
-# building-software-factories
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="docs/assets/banner-dark.png"
+  >
+  <img
+    alt="Building Agentic Factories: how work gets built by agents, from one model call to a factory."
+    src="docs/assets/banner-light.png"
+  >
+</picture>
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Hono, ORPC, and more.
+# Building Agentic Factories
 
-## Features
+A free, visual course on how work gets built by agents, from one model call
+to a whole factory. The work can be software, and just as well a report, a
+campaign or a lesson plan.
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Start** - SSR framework with TanStack Router
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **Hono** - Lightweight, performant server framework
-- **oRPC** - End-to-end type-safe APIs with OpenAPI integration
-- **Bun** - Runtime environment
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Turborepo** - Optimized monorepo build system
+**[Take the course →](https://xiduzo.github.io/building-agentic-factories/)**
 
-## Getting Started
+You step through animated diagrams. At each step you predict what happens,
+pull a lever, or diagnose a factory that went wrong. When you finish, you can
+design a factory, find out why one fails, and defend your choices. You do not
+write code, and the course makes no model call: it runs in your browser.
 
-First, install the dependencies:
+## The course
+
+One course, in one order. Each module builds on the one before it.
+
+| #   | Module              |
+| --- | ------------------- |
+| 01  | The model call      |
+| 02  | From chat to agent  |
+| 03  | Context engineering |
+| 04  | The harness         |
+| 05  | Proving the work    |
+| 06  | Long-running agents |
+| 07  | Many agents         |
+| 08  | The factory line    |
+| 09  | Trust at volume     |
+| 10  | Whole factories     |
+
+## How it is built
+
+- **A lesson is data.** Each lesson is one `.lesson.ts` file with no logic in
+  it. A step holds the full scene; the engine works out the animation.
+- **The scene engine and the simulator are pure.** No React, no DOM, no
+  clock. The same input always gives the same drawing and the same run.
+- **The course is prerendered.** Every step of every lesson is a static page.
+  GitHub Pages serves it; no server and no database are needed.
+- **A claim that ages is a fact** with a source and a review date.
+
+| Path                  | What                                                           |
+| --------------------- | -------------------------------------------------------------- |
+| `apps/web`            | the course: TanStack Start, shadcn/ui, isometric figures       |
+| `packages/curriculum` | the lesson schema, the lessons, the facts and the course order |
+| `packages/scene`      | the scene model, the transition engine and the SVG renderer    |
+| `packages/simulator`  | the factory simulation                                         |
+| `apps/server`         | accounts and synced progress (not deployed yet)                |
+
+## Run it yourself
+
+You need [Bun](https://bun.sh) and Node 26 (see `.nvmrc`).
 
 ```bash
 bun install
-```
-## Database Setup
-
-This project uses PostgreSQL with Drizzle ORM.
-
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/server/.env` file with your PostgreSQL connection details.
-
-3. Apply the schema to your database:
-```bash
-bun run db:push
+bun run dev:web     # the course on http://localhost:3001, no server needed
+bun run ci          # lint, import boundaries, type check, build and tests
+bun run course:md   # the whole course as one Markdown file, COURSE.md
 ```
 
-Then, run the development server:
+## Contributing
 
-```bash
-bun run dev
-```
-
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
-The API is running at [http://localhost:3000](http://localhost:3000).
-
-## UI Customization
-
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
-
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
-
-### Add more shared components
-
-Run this from the project root to add more primitives to the shared UI package:
-
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
-```
-
-Import shared components like this:
-
-```tsx
-import { Button } from "@factories/ui/components/button";
-```
-
-### Add app-specific blocks
-
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
-
-## Environment Configuration
-
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `bun run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
-
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
-
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
-
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Project Structure
-
-```
-building-software-factories/
-├── apps/
-│   ├── web/         # Frontend application (React + TanStack Start)
-│   └── server/      # Backend API (Hono, ORPC)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── api/         # API layer / business logic
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
-```
-
-## Available Scripts
-
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run dev:server`: Start only the server
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:generate`: Generate database client/types
-- `bun run db:migrate`: Run database migrations
-- `bun run db:studio`: Open database studio UI
-
-## Better Auth Schema Generation
-
-After changing auth plugins or schema options, run `bun run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.
+Read [AGENTS.md](AGENTS.md) first. It has the rules every change follows and
+the guardrails that CI checks. [GLOSSARY.md](GLOSSARY.md) has the one word we
+use for each thing. Found a wrong claim or a step that confuses you? Open an
+issue.
