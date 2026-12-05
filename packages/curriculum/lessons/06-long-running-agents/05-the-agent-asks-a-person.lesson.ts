@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A designed pause. A guess looks as finished as the rest of the work, and you find it only when it causes harm.",
+        "A designed pause. The question goes to the person, the task waits with its state saved, and the other tasks continue.",
       options: [
-        "A tool that asks a person: the run saves its state, waits, and resumes with the answer",
-        "The agent guesses and continues",
-        "The agent stops and discards the work",
+        "It asks through a tool, saves its state and stops",
+        "It takes the likely answer and marks the result as a guess",
+        "It stops the run, so that no guess can enter the results",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "The mark makes the guess visible, and that is better than a silent guess. But the agent acts before a person sees the mark.",
+        },
       ],
       question:
         "An unattended agent lacks one fact that only a person knows. Which design is best?",
       right: 0,
+      wrong: [
+        {
+          at: 2,
+          why: "No guess ships, but the other ready tasks stop too. The person finds a night with no work done.",
+        },
+      ],
     },
     {
       answer:
-        "The person no longer reads the questions. Ask rarely, gather the questions and offer options. Otherwise decide, and record why.",
+        "The person reads each question less, as with approval fatigue. So ask rarely, gather the questions and offer options.",
       options: [
-        "The answers become better",
-        "The agent becomes faster",
-        "The person no longer reads the questions",
+        "The person reads each question less, and poor answers ship",
+        "The runs wait so long that the work of the night is not done",
+        "The agent loses its work each time it stops to ask",
       ],
       question:
         "An agent asks a person about each small doubt. What goes wrong?",
-      right: 2,
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A task that waits for a person does not block the other tasks. The night still does its work.",
+        },
+        {
+          at: 2,
+          why: "The run saves its state before it stops. The answer starts it again where it stopped.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -103,15 +125,27 @@ export default defineLesson({
       label: "It guesses, and the guess looks finished",
       predict: {
         answer:
-          "A decision with no sign of a guess. The agent can only complete the task or fail, so it picks the likely answer. Nothing in the result shows that it guessed.",
+          "A decision with no sign of a guess. The agent can only complete the task or fail, so it picks the likely answer.",
         options: [
-          "A claim marked as unclear",
-          "A decision with no sign of a guess",
-          "No result at all",
+          "A claim that the agent left open, with a note about the receipt",
+          "A decision on the claim, with no sign that it is a guess",
+          "A run that stopped at the claim, with the later tasks not done",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This can happen: the run fails on the question, and the other tasks stop with it. But a guess looks like progress, so the agent more frequently guesses.",
+          },
         ],
         question:
           "The expense claim has no receipt, nobody is awake, and the agent has no way to ask. What do you most likely find in the morning?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Nothing tells the agent to leave a task open or to write a note. An open task looks like a failure to it.",
+          },
+        ],
       },
       scene: scene(
         queue("tasks", {
@@ -481,13 +515,14 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "At seven, the agent asks about the unclear cases and rarely acts wrongly. Lower, wrong actions cost the most time. Higher, the questions cost more. The model did not change. Only the threshold moved. A second, lower threshold can make the agent stop and leave the task with no guess.",
+            "At seven, the agent asks about the kinds of task with a poor record, and wrong actions are few. Lower, wrong actions cost the most time. Higher, the questions cost more. The dial uses counted results. The score that a model gives its own work is not a measurement: a model can be very sure and wrong.",
           reading: 42,
         },
         kind: "dial",
         min: 0,
         outcome: "Minutes that the person spends each night",
-        prompt: "The agent acts alone at a confidence of {{value}} or more.",
+        prompt:
+          "The agent acts alone on a kind of task with a record of {{value}} right in ten, or more.",
         readings: [160, 160, 142, 124, 88, 72, 56, 42, 52, 70, 80],
         scenes: [
           {
@@ -535,14 +570,14 @@ export default defineLesson({
             put: [
               agent("agent", {
                 at: [2, 1],
-                note: "asks if unclear",
+                note: "asks on weak kinds",
                 tone: "green",
               }),
               repository("out", {
                 at: [4, 1],
                 block: "ledger",
                 label: "Results",
-                note: "no guesses",
+                note: "few wrong",
                 tone: "green",
               }),
               human("person", {
@@ -576,7 +611,7 @@ export default defineLesson({
           },
         ],
         start: 0,
-        task: "The numbers are an example. The agent gives each task a confidence from zero to ten. Below the threshold it asks, and above it acts. A wrong action costs much more time than a question. Find the cheapest threshold.",
+        task: "The numbers are an example. For each kind of task, the team counts how many of ten past results were right. The agent acts alone only on a kind with a record at or above the dial. A wrong action costs much more time than a question. Find the cheapest setting.",
       },
       scene: scene(
         instructions("rules", { at: [1, 0], label: "When to ask" }),
@@ -761,15 +796,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "They get worse. As with approval fatigue, a person who gets a question for every small doubt reads each question less, and approves what the agent suggests.",
+          "They get worse. As with approval fatigue, a person who gets a question for every small doubt reads each question less.",
         options: [
-          "They stay careful",
-          "They get worse: the person reads less",
-          "They get better with practice",
+          "They get worse, because the person reads each question less",
+          "They get better, because the person learns the usual cases",
+          "They stay as good, but they take more of the time of the person",
         ],
         question:
           "To be safe, you make the agent ask about every unclear case. After a week, what happens to the answers of the person?",
-        right: 1,
+        right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Many questions do not train the person. The person learns that most questions are small, and approves what the agent suggests.",
+          },
+          {
+            at: 2,
+            why: "The person does not give more time. The person gives each question less attention, so the answers get worse.",
+          },
+        ],
       },
       scene: scene(
         instructions("rules", { at: [1, 0], label: "When to ask" }),

@@ -21,26 +21,52 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A schema that limits what the model can write. A shape that you ask for is a request. A schema is a limit on the output.",
+        "A schema that the provider enforces limits each piece that the model writes. Thus a reply in a wrong shape becomes rare.",
       options: [
-        "A stronger model",
-        "A schema that limits what the model can write",
-        "A longer prompt with examples",
+        "A stronger model with more effort",
+        "A schema that the provider enforces",
+        "A firmer instruction at the top of the prompt",
       ],
       question:
-        "A program reads the replies of a model. You ask for a fixed shape in the prompt, and most replies fit. What makes each reply fit the shape?",
+        "A program reads the replies of a model. You ask for a fixed shape in the prompt, and most replies fit. Which change removes the most replies that do not fit?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A stronger model follows a request better, but the shape is still a request. Each call also costs more.",
+        },
+        {
+          at: 2,
+          why: "Firm words are still a request. The model can still write a reply that does not fit.",
+        },
+      ],
     },
     {
       answer:
-        "If the content is correct. A reply in the correct shape can still be wrong. Check the content apart from the shape.",
+        "The schema limits the shape, not the content. A permitted value can be the wrong value, so check the content apart from the shape.",
       options: [
-        "If the content of the reply is correct",
-        "If the program can read the reply",
-        "If the reply has all its fields",
+        "A value that is permitted but wrong",
+        "A field that the reply omits",
+        "A value that the schema does not list",
+        "A sentence before the first field",
       ],
-      question: "Each reply now fits the schema. What do you still not know?",
+      question:
+        "Almost all replies now fit the schema. Which fault can a reply that fits still have?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A reply that omits a field does not fit the schema. The schema names each field.",
+        },
+        {
+          at: 2,
+          why: "A value that the schema does not list breaks the shape, so such a reply does not fit.",
+        },
+        {
+          at: 3,
+          why: "A sentence before the first field is outside the shape, so such a reply does not fit.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -125,15 +151,27 @@ export default defineLesson({
       label: "The effort dial",
       predict: {
         answer:
-          "Tell the model how much effort to use. Low effort fits simple mails: each reply comes sooner and costs less.",
+          "Effort sets how much work the model does on the reply, thinking included. Low effort fits simple mails: each reply comes sooner and costs less.",
         options: [
-          "To write a shorter reply",
-          "How much effort to use",
-          "To skip the hard mails",
+          "How long the reply can be",
+          "How much work to do on the reply",
+          "That it must not think at all",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This saves time and money on the simple mails. But some mails are hard, and with no thinking the model files them wrong.",
+          },
         ],
         question:
           "Most mails are simple, but each mail gets long and careful thought. What do you want to tell the model with each call?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The replies are short already. The cost is in the thinking, and a limit on the reply does not tell the model to think less.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.15 }),
@@ -257,15 +295,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The model can file the mail as a plain question. With less thinking, it can miss the hard part of a mail.",
+          "With less thinking, the model can miss the hard part of a mail. It files the mail in the wrong place, and no error shows.",
         options: [
-          "File it correctly, but more slowly",
-          "File it as a plain question",
-          "Refuse to file it",
+          "It files the mail as a plain question",
+          "It writes a reply that does not fit the fields",
+          "It refuses the mail, because the mail is too hard",
         ],
         question:
-          "One customer writes about two orders, is angry about the first order and asks a question about the second. What can low effort do with this mail?",
-        right: 1,
+          "One customer writes about two orders, is angry about the first order and asks a question about the second. What is the largest risk when the model sorts this mail at low effort?",
+        right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "The shape of a reply does not depend on effort. That is a different problem with a different fix.",
+          },
+          {
+            at: 2,
+            why: "Low effort does not make a model refuse. It answers with less thought, and the answer looks normal.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", {
@@ -380,15 +428,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Start with the strongest model. It shows what is possible and gives a baseline. Then you can see what each smaller model loses.",
+          "The strongest model shows what is possible and gives a baseline. Then you can see what each smaller model loses.",
         options: [
-          "The cheapest model",
-          "The strongest model",
-          "The newest model",
+          "The cheapest model, then larger ones until it works",
+          "The strongest model, then smaller ones while it works",
+          "The middle model, as a balance of cost and quality",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "You can find a model that works in this way. But with no baseline you do not know how good the result can be, so you can stop too soon.",
+          },
         ],
         question:
           "You build the mail sorter for the first time, and you do not know yet which model is good enough. With which model do you start?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A middle model can be the end result. But as a start it gives no baseline: you do not know what a stronger model adds.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
@@ -518,26 +578,38 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "A model writes its reply piece by piece. With a schema, the provider permits for each piece only the choices that keep the reply in the shape. The model cannot write a reply that does not fit.",
+          text: "A model writes its reply piece by piece. With a schema that the provider enforces, each piece can only be one that keeps the reply in the shape. Thus a wrong shape becomes rare. The next step shows why it is not impossible.",
         },
         "The name for this is constrained output, or structured output. It works for any program that reads a reply. A model reads receipts and returns an expense table: date, amount, cost code. The table fits the ledger template with no edits.",
       ],
       callout:
-        "A shape that you ask for in the prompt is a request. A schema that limits the output is a guarantee.",
+        "A shape that you ask for in the prompt is a request. A schema that the provider enforces is a limit on each piece of the reply.",
       chapter: "solution",
       id: "constrain-the-output",
       label: "Constrain the output",
       predict: {
         answer:
-          "Do not only ask for the shape. Limit what the model can write, so that a reply outside the shape is not possible.",
+          "A limit applies to each piece that the model writes. A request does not. With the limit, a reply outside the shape becomes rare.",
         options: [
-          "Ask again with firmer words",
-          "Limit what the model can write",
-          "Set the effort to high",
+          "A prompt with examples of a correct reply",
+          "A limit on what the model can write",
+          "A higher level of effort for each mail",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Examples help, and more replies fit. But examples are still a request, and the model can still write a reply that does not fit.",
+          },
         ],
         question:
-          "You asked for the shape in the prompt, and most replies fit. What makes each reply fit?",
+          "You asked for the shape in the prompt, and most replies fit. Which change removes the most replies that do not fit?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "More effort makes the model think more about the content. The shape is still only a request.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
@@ -572,9 +644,9 @@ export default defineLesson({
       body: [
         {
           at: "schema",
-          text: "The schema guarantees the shape, not the content. A reply with a correct shape can file an angry mail as a calm question, and nothing stops.",
+          text: "The schema limits the shape, not the content. A reply with a correct shape can file an angry mail as a calm question, and nothing stops.",
         },
-        "The guarantee has gaps. A reply that stops at the length limit can still break the shape. A model that refuses to answer can break it too.",
+        "The limit has gaps. A reply that stops at the length limit can still break the shape. A model that refuses to answer can break it too.",
         "Studies also disagree on whether a strict shape makes the reasoning worse. Test this on your own work.",
       ],
       callout:
@@ -750,7 +822,7 @@ export default defineLesson({
     {
       body: [
         "The model and the effort are dials on the call. Start with the strongest model, then try smaller models. Use the smallest model and the lowest effort that still do your work well.",
-        "A schema limits what the model can write. Thus a program can always read the reply. The schema guarantees the shape, not the content. Give the shape an exit for unknown.",
+        "A schema limits what the model can write. Thus a program can almost always read the reply. The schema limits the shape, not the content. Give the shape an exit for unknown.",
         "A program can act on a reply in a fixed shape. A tool call is such a reply: the model asks for an action in a fixed shape.",
       ],
       callout: "Next: how a model that only writes text completes a task.",

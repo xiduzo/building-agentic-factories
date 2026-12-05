@@ -20,25 +20,48 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Fixed steps in code. Give the agent the steps that need judgment. Give code the steps that must always happen.",
+        "Fixed steps in code. Code does the work that must always happen, with no model call.",
       options: [
-        "A stronger model",
-        "A reminder in the prompt",
-        "Fixed steps in code for the work that must always happen",
+        "A firm rule in the prompt to do this work each time",
+        "A second, cheaper agent that does only this work",
+        "A fixed step in code that does this work each time",
       ],
       question:
         "In each run an agent uses turns to format files and to file the result, and sometimes it forgets. What is the repair?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "A rule in the prompt is advice. The agent still uses turns for the work, and it can still forget.",
+        },
+        {
+          at: 1,
+          why: "A cheaper agent is still a model. Each step costs a call, and the agent can still forget a step.",
+        },
+      ],
     },
     {
-      answer: "A named end state. A run that only says failed teaches nothing.",
+      answer:
+        "A named end state, such as flawed or blocked. It says what to repair in the line, and you can count it.",
       options: [
-        "A second run",
+        "A second run that shows if the failure repeats",
         "A named end state that says what to repair",
-        "A longer log",
+        "The full log of the run, with each turn in it",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "The log holds the cause. But a person must read it for each failed run, and nobody can count logs. A named state says the repair at once.",
+        },
       ],
       question: "A line reports only: the run failed. What is missing?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A second failure shows that the fault repeats. It still does not say what the fault is.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -229,13 +252,25 @@ export default defineLesson({
         answer:
           "Ordinary code. To format, to run checks and to push are the same each time. A program does them with no model call, and it never forgets.",
         options: [
-          "A second agent with a small context",
-          "Ordinary code that calls no model",
-          "The engineer, before review",
+          "A second agent with a small model and a small context",
+          "Ordinary code that runs the steps and calls no model",
+          "A firm line in the instructions to always format first",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Each turn costs less. But it is still a model: each step costs a call, and the agent can still forget a step.",
+          },
         ],
         question:
           "To format and to push need no judgment, but each costs a model turn. What can do that work in place of the agent?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "An instruction is advice. The agent still uses a turn for each step, and it can still ignore the line.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -339,15 +374,30 @@ export default defineLesson({
       label: "The same split for an invoice",
       predict: {
         answer:
-          "The match of the lines to the order. Each supplier writes its lines in a different way, so that needs judgment. To check the totals, to file and to route are the same each time.",
+          "The match of the lines to the order. Each supplier writes names and units in a different way, so that needs judgment.",
         options: [
-          "Check that the totals are correct",
+          "Check that the lines add up to the total",
           "Match the invoice lines to the order",
           "File the invoice under its number",
+          "Put the invoice in the approval queue",
         ],
         question:
           "A line handles supplier invoices. Which of these steps needs an agent step?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "To add numbers and compare them with the total is arithmetic. Code does it the same way each time.",
+          },
+          {
+            at: 2,
+            why: "The number is on the invoice, and the rule for the file is fixed. Code can file it.",
+          },
+          {
+            at: 3,
+            why: "Each invoice goes to the same queue by a fixed rule. A fixed step can route it.",
+          },
+        ],
       },
       scene: scene(
         queue("inbox", { at: [0, 1], label: "Invoice tickets", level: 0.5 }),
@@ -526,15 +576,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The line. It counts the rounds and stops at a fixed limit. The agent that repairs can always think that one more round will help.",
+          "The line. It counts the rounds and stops at a fixed limit, and the agent cannot argue with a count.",
         options: [
-          "The agent that repairs",
-          "The line, with a fixed limit",
-          "The full checks",
+          "The agent that repairs, because it sees each failure",
+          "The line, which counts the rounds up to a fixed limit",
+          "The engineer, who looks at the run after each round",
         ],
         question:
           "On another ticket, the full checks fail, the agent repairs, and the checks fail again. Who must decide when the repair loop stops?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent that repairs can always think that one more round will help. It has no reason to stop.",
+          },
+          {
+            at: 2,
+            why: "An engineer who looks after each round follows a session again. The line exists to end that.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -747,15 +807,25 @@ export default defineLesson({
       label: "Forward pressure and back pressure",
       predict: {
         answer:
-          "They collect at the engineer, and their number grows. A change became cheap to make, but not cheap to read. Only back pressure in the line keeps poor changes away from the person.",
+          "They collect at the engineer, and their number grows. A change became cheap to make, but not cheap to read.",
         options: [
-          "They wait less",
-          "They collect at the engineer",
-          "Their number stays the same",
+          "They collect at the engineer, and the queue grows",
+          "The line slows the agent step until the queue is empty",
+          "The checks stop the surplus, and the queue stays level",
         ],
         question:
           "The agent step now writes a change in minutes. The engineer still needs an hour to review each change. What happens to the changes that wait for review?",
-        right: 1,
+        right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Nothing in the line looks at the review queue. The agent step continues at its own pace.",
+          },
+          {
+            at: 2,
+            why: "The checks stop the changes that fail. A change that passes still needs an hour of the engineer.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", {
@@ -820,15 +890,25 @@ export default defineLesson({
       label: "A line fits only what you foresaw",
       predict: {
         answer:
-          "It ends as manual, and a person takes it. A fixed line does only the work that you foresaw. A ticket with no code does not fit its stations.",
+          "It ends as manual, and a person takes it. A fixed line does only the work that you foresaw.",
         options: [
-          "Each station runs anyway",
-          "It ends as manual",
-          "The agent adds a station",
+          "It runs each station on an empty change, and it passes",
+          "It ends the run as manual, and a person takes the work",
+          "It lets the agent add a station for the new kind of work",
         ],
         question:
           "The stations of the line are write, format, push and full checks. A ticket asks for a change in the settings of an outside service, with no code. What does the line do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A line that passes an empty change reports success for work that nobody did. The setting does not change.",
+          },
+          {
+            at: 2,
+            why: "The stations are fixed code. The agent works inside a station and cannot change the line.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", {

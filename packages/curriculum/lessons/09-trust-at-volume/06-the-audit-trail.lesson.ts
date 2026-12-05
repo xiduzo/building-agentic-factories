@@ -20,21 +20,45 @@ export default defineLesson({
       answer:
         "A named person. Agents can do the work. A named person stays answerable for it.",
       options: [
-        "A third agent",
-        "A longer log",
-        "A named person who is answerable",
+        "A third agent that checks the approval",
+        "A log of each step of the two agents",
+        "A named person who answers for the work",
       ],
       question:
         "One agent wrote a change, and a second agent approved it. An auditor asks who answers for it. What does the record lack?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "A third agent is one more judge. It still names no person who can answer.",
+        },
+        {
+          at: 1,
+          why: "A log tells what the agents did. It does not make a person answerable.",
+        },
+      ],
     },
     {
       answer:
-        "Understanding. It costs speed to keep it. Without it, you run work that nobody can explain.",
-      options: ["Speed", "Its understanding of the work", "Its checks"],
+        "Understanding. Nobody can explain the system after that. It costs speed to keep understanding.",
+      options: [
+        "The speed that the agents gave it",
+        "The ability to explain its own system",
+        "The trail of who approved each change",
+      ],
       question:
-        "What does a team lose when nobody reads the work of the agents?",
+        "A team stops reading the work of its agents. The checks stay green. What does the team lose?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The line stays fast, or becomes faster. Reading is the part that costs speed.",
+        },
+        {
+          at: 2,
+          why: "The line can still record each approval. A trail tells who approved, not who understands.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -89,10 +113,26 @@ export default defineLesson({
       predict: {
         answer:
           "Nobody. The record names two agents on the account of the team, and no person.",
-        options: ["The approver agent", "The full finance team", "Nobody"],
+        options: [
+          "The team whose account the agents use",
+          "The person who set the lane to automatic",
+          "Nobody: the record names no person",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "That person decided that nobody reads this lane. But the record does not name that person, and that person approved no single payment.",
+          },
+        ],
         question:
           "An agent prepared the payment. A second agent approved it, and the line sent the bank file automatically. The auditor asks which person approved the payment. What is the honest answer?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A team account is not a person. The auditor cannot ask an account why it approved.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Invoices", level: 0.3 }),
@@ -635,15 +675,22 @@ export default defineLesson({
       label: "Nobody can explain the code",
       predict: {
         answer:
-          "Who understands the code. The trail tells who approved a change. It does not tell who can explain how the code works.",
+          "Who can explain the code. The trail tells who approved a change. It does not tell who understands how the code works.",
         options: [
-          "Who approved the change",
-          "Who or what wrote the change",
-          "Who understands the code",
+          "Which evidence passed for the change",
+          "Who or what wrote each part of it",
+          "Who can explain how the code works",
         ],
         question:
           "The trail now names an approver for each change. Nobody on the team read the refund code for months. Which question can the trail not answer?",
         right: 2,
+        wrong: [
+          { at: 0, why: "The trail records the evidence for each change." },
+          {
+            at: 1,
+            why: "The trail records who or what wrote each part: a person, a model, the two together or unknown.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -808,10 +855,26 @@ export default defineLesson({
       predict: {
         answer:
           "The agent. It filled each open question with its own choice. The polish of the result hides that no person made those decisions.",
-        options: ["The person who asked", "The agent", "The reviewer agent"],
+        options: [
+          "The owner, when she approved the change",
+          "The agent, with choices of its own",
+          "The old code, which the agent copied",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Her approval makes her answerable for those choices. But she did not see them, so she decided nothing.",
+          },
+        ],
         question:
           "An agent delivers a complete, tidy change to the refund rule. Nobody told it how to round the amount or which time limit to use. Who decided those things?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "The agent can copy the old code, but that is also a choice of the agent. No person made it.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.5 }),
@@ -857,7 +920,7 @@ export default defineLesson({
         "A trail tells you who approved the work. Understanding needs people who still read intent, and some of the work itself.",
       ],
       callout:
-        "Next: light or dark. You choose how much of the output of the factory you read.",
+        "Next: the line does wrong work at night. How do you stop it, contain the harm and start again?",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

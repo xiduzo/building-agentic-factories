@@ -19,27 +19,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Only the description is always there. The model picks the skill from that line, and the harness then loads the rest.",
+        "Only the one-line description is always in the context. The model picks the skill from that line, and the harness then loads the rest.",
       options: [
-        "It makes each procedure shorter",
-        "Only its one-line description is always in the context, and the rest loads when a task needs it",
-        "It stores the procedures in the model",
+        "It loads the full procedure, and drops it after the task",
+        "It loads one line always, and the rest when a task fits",
+        "It keeps a short summary of each procedure in the context",
       ],
       question:
         "You have twenty procedures, and each task needs one of them. How does a skill keep the context small?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A skill does not load its procedure for every task. The procedure loads only when the model asks for the skill.",
+        },
+        {
+          at: 2,
+          why: "The line in the context says when to use the skill. It is not a summary of the steps, and the full steps still load for the task.",
+        },
+      ],
     },
     {
       answer:
-        "At the description. The model sees only that line when it decides. A vague description means that the skill does not load.",
+        "The model sees only the description when it decides. With a vague description, the model never asks for the skill.",
       options: [
-        "At its description: the model picks a skill from that line",
-        "At the size of the context window",
-        "At the steps inside the skill",
+        "At its description, the line that the model picks from",
+        "At its instructions, which the model can find unclear",
+        "At the context window, which can be too full to load it",
       ],
       question:
-        "A skill exists, and the agent never uses it. Where do you look first?",
+        "A skill exists, and the agent never uses it for its task. Where do you look first?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The model reads the instructions only after the skill loads. A skill that never loads has a problem before that point.",
+        },
+        {
+          at: 2,
+          why: "A full window makes the work worse, but it does not hide one skill each time. The choice comes from the description.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -190,15 +210,32 @@ export default defineLesson({
       label: "A shelf of skills",
       predict: {
         answer:
-          "Only that the procedure exists and when to use it. One line is enough until the task comes. With no line, the model cannot ask for the procedure.",
+          "One line is enough until the task comes. The line lets the model see the moment and ask for the procedure.",
         options: [
-          "The full steps, to be ready",
+          "Its steps in a short form, to be ready",
           "That it exists and when to use it",
-          "Nothing, until the task comes",
+          "Its name only, until the task comes",
+          "Nothing, until you ask for the task",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A name tells the model that the procedure exists. But a name does not say when to use it, so the model can miss the moment.",
+          },
         ],
         question:
           "The task of today does not use a procedure. What is the least that the model must know about that procedure?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Short steps for every procedure still fill every call. The task of today uses none of them.",
+          },
+          {
+            at: 3,
+            why: "With no line in the context, the model does not know that the procedure exists. It cannot ask for it when the task comes.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -320,15 +357,30 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Only the report skill loads in full. The model sees from the descriptions that this skill fits, and it asks the harness for it.",
+          "The model sees from the descriptions that the report skill fits, and it asks the harness for it. The harness adds only those instructions.",
         options: [
-          "The instructions of all three skills",
-          "The instructions of the report skill",
-          "Nothing more: one line is enough",
+          "The harness matches your words to a skill and loads it",
+          "The model picks the report skill, and the harness loads it",
+          "The harness loads all three skills, and the model picks one",
+          "The model writes the report from the one line of the skill",
         ],
         question:
-          "The context holds one line for each of the three skills. You ask for the monthly report. What does the harness add to the context?",
+          "The context holds one line for each of the three skills. You ask for the monthly report. What happens next?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The harness does not choose. The model reads the descriptions and asks for the skill that fits.",
+          },
+          {
+            at: 2,
+            why: "All three skills in the context is the old problem again. Only the skill that the model asks for loads.",
+          },
+          {
+            at: 3,
+            why: "The line says when to use the skill, not how to do the task. The steps are in the instructions.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -495,15 +547,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The model sees no match, so it does not ask for the skill. The instructions stay on the shelf, and the agent works without them.",
+          "The model sees no match between your ask and the vague line. The skill does not load, and the agent works without it.",
         options: [
-          "The harness loads the skill, to be safe",
+          "The model opens the skill to read more",
+          "The model asks you which skill to use",
           "The model does not ask for the skill",
-          "The model opens the folder to decide",
         ],
         question:
           "The model picks a skill from its one-line description. The line of one skill is vague. You ask for the task of that skill. What happens?",
-        right: 1,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The model has no reason to open a skill that does not seem to fit. It reads the instructions only after it asks for the skill.",
+          },
+          {
+            at: 1,
+            why: "The model does not know that a fitting skill exists, so it sees nothing to ask about. It starts the task.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

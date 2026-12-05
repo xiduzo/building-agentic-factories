@@ -19,23 +19,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The halves do not agree. A clean merge does not mean that the pieces agree. One writer means one set of decisions.",
+        "Each writer made its own choices, such as how to count a customer. Neither writer saw the choices of the other. A join with no clash shows only that no line has two changes.",
       options: [
-        "The merge tool failed",
-        "The files were too long",
-        "Each writer made its own decisions, and the halves do not agree",
+        "The join lost lines from one half",
+        "The task text was too short for two writers",
+        "Each writer made its own choices alone",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "A longer task text removes the choices that you thought of. But the writers make more choices after the text ends, and nobody records them.",
+        },
       ],
       question:
-        "Two agents each write half of a report, in separate files. The files merge with no clash. Why can the report still be wrong?",
+        "Two agents get the same task text. Each agent writes half of a report in its own file, and each half is right alone. The files join with no clash. Why can the report still be wrong?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The join kept each line. The halves are complete, but they disagree, for example on what an active customer is.",
+        },
+      ],
     },
     {
       answer:
-        "The reading and the judgment. Keep the writing in one agent. You cannot divide writing that must fit together.",
-      options: ["The writing", "The reading and the judgment", "Nothing"],
+        "The research and the review. Agents that only read change nothing, so they cannot clash. Each edit holds choices that another writer cannot see, so the writing stays with one agent.",
+      options: [
+        "The chapters, one for each agent",
+        "The research and the review",
+        "The writing, under one style guide",
+      ],
       question:
-        "You want to use more agents on one piece of writing. Which work can you divide among them?",
+        "One report must read as one piece. You want to use more agents on it. Which work can you divide among them?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "Each agent makes its own choices in its chapter and cannot see the choices of the others. The chapters do not clash as files, but they disagree.",
+        },
+        {
+          at: 2,
+          why: "A style guide removes only the choices that you thought of. The writers make more choices that no guide names.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -80,15 +106,25 @@ export default defineLesson({
       label: "The halves do not fit",
       predict: {
         answer:
-          "No. A clean merge shows only that no file has two changes. Each agent made its own choices, and the halves can still disagree.",
+          "Only that they changed different files. A merge compares lines, not meaning. Each agent made its own choices, and the halves can still disagree.",
         options: [
-          "Yes, a clean merge shows that",
-          "No, the halves can still disagree",
-          "Yes, if each agent tested its half",
+          "They work together as one page",
+          "They changed different files",
+          "They follow the same choices",
         ],
         question:
-          "Each agent builds its half alone and does not see the work of the other agent. No file has two changes, so the merge is clean. Does a clean merge show that the halves work together?",
+          "Each agent builds its half alone and tests it. Neither agent sees the work of the other. Then the merge is clean. What does the clean merge show about the two halves?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "No test ran on the two halves together. The merge only joins the files. It does not try the page.",
+          },
+          {
+            at: 2,
+            why: "A merge compares lines, not choices. The two agents can write a date in two ways, each in its own file.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -227,12 +263,22 @@ export default defineLesson({
           "Let one agent do all the writing. Its earlier choices stay in its own context, so its later edits follow them.",
         options: [
           "Let one agent do all the writing",
-          "Give both agents a longer task text",
+          "Give the two agents a longer task text",
           "Merge the two halves more often",
         ],
         question:
-          "Two writers made choices that clash. How can you make sure that the next writer knows each earlier choice?",
+          "Two writers made choices that clash. You want each later edit to follow each earlier choice. What do you change?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "A longer text removes only the choices that you thought of. The agents make more choices after the task text ends.",
+          },
+          {
+            at: 2,
+            why: "A merge joins files. It does not show an agent the choices of the other agent, so the choices still clash.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -509,15 +555,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "No. The one writer sets the pace. A reader adds knowledge or a fresh look, but it does not write.",
+          "The cost grows, and the pace stays. Each reader is one more context window to pay for. The one writer still writes each line, so it sets the pace.",
         options: [
-          "Yes, three agents work faster than one",
-          "No, the one writer sets the pace",
-          "Yes, but only with more readers",
+          "The pace grows with each reader",
+          "The cost grows, and the pace stays",
+          "The mistakes all come to light",
         ],
         question:
-          "Two readers now help the one writer. Does the writer finish the booking page sooner than it did alone?",
+          "Two readers now help the one writer of the booking page. What changes against the writer alone?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A reader writes nothing. The one writer still writes each line, so more readers do not make the page arrive sooner.",
+          },
+          {
+            at: 2,
+            why: "A reviewer finds some mistakes, and it can be wrong. Its report is not a verdict, so the writer must weigh it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "waits" }),

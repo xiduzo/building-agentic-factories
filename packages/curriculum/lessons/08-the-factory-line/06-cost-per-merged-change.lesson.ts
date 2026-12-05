@@ -20,27 +20,54 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The cost of an accepted result. A run is an attempt. A lever that makes runs cheaper can make results more expensive.",
+        "The cost of an accepted result. It holds the two effects: the cheaper runs and the runs that fail.",
       options: [
-        "The cost of a run",
-        "The number of runs",
-        "The cost of an accepted result",
+        "The cost of one run, before and after",
+        "The total of the model invoice",
+        "The cost of one accepted result",
+        "The share of runs that pass review",
+      ],
+      partly: [
+        {
+          at: 3,
+          why: "This figure shows the damage. But it does not show if the saving on each run is larger than the damage.",
+        },
       ],
       question:
         "A change makes each run cheaper. More runs now fail review. Which figure tells you if the change helped?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "This figure decreases whatever happens at review. It does not count the runs that give no result.",
+        },
+        {
+          at: 1,
+          why: "The total also changes with the number of requests. More use and more waste look the same in it.",
+        },
+      ],
     },
     {
       answer:
-        "The time of the person. A cheap run that takes a long review is not a cheap result.",
+        "The time of the person. It is on no model invoice, and a cheap run that takes a long review is not a cheap result.",
       options: [
-        "Nothing",
-        "The time of the person who accepts it",
-        "The price of the laptop",
+        "The runs that failed and gave no result",
+        "The time of the person who reviews each result",
+        "The model calls of the sub-agents in each run",
       ],
       question:
-        "What does the cost of an accepted result include, apart from tokens?",
+        "A team divides its model invoice by the number of accepted results. Which cost does this figure still leave out?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The failed runs are on the invoice. When you divide the whole invoice by the accepted results, they stay in the sum.",
+        },
+        {
+          at: 2,
+          why: "Each model call is on the invoice, whichever agent makes it. The figure already holds these calls.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -137,11 +164,11 @@ export default defineLesson({
         "Divide the total into six factors. The first three are requests, runs per request and turns per run. The last three are model calls per turn, tokens per call and the price of a token. The total is their product.",
         {
           at: "bill",
-          text: "Multiply the factors, and you get the invoice. But the factors are not fully separate. Each turn sends the whole context again, so more turns also make each call larger. Measure each factor, and find its cause.",
+          text: "The product is the invoice of the model provider, not the full cost of the factory. And the factors are not fully separate. Each turn sends the whole context again, so more turns also make each call larger. Measure each factor, and find its cause.",
         },
       ],
       callout:
-        "Spend is requests times runs times turns times calls times tokens times price. Measure each factor before you decrease one.",
+        "Spend on the model is requests times runs times turns times calls times tokens times price. Measure each factor before you decrease one.",
       chapter: "technique",
       id: "a-product-of-factors",
       label: "Spend is a product of factors",
@@ -336,15 +363,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Divide it into things that you can count apart. These are the requests, the runs for each request, the turns per run, the calls and tokens per turn, and the price. The invoice is the product of all of them.",
+          "By factor. Requests, runs per request, turns per run, calls per turn, tokens per call and price multiply to the model invoice. Each factor has its own cause.",
         options: [
-          "The spend of each day of the month",
-          "Requests, runs, turns, calls, tokens, price",
-          "The spend of each team",
+          "By day: the spend of each day, from first to last",
+          "By factor: requests, runs, turns, calls, tokens, price",
+          "By team: the spend of each team that uses the line",
+          "By model: the spend on each model that the line calls",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This shows who owns the spend, and a later step uses it. But a team with a larger sum can have more work or more waste. The sum does not say which.",
+          },
         ],
         question:
           "The total increased, and you cannot see why. Into which counts can you divide one month of spend, so that each count shows a cause?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The spend of each day shows when the total grew. It does not show if the cause is more work or more waste.",
+          },
+          {
+            at: 3,
+            why: "The spend on each model shows where the money goes. More spend on one model can still be more requests or longer runs.",
+          },
+        ],
       },
       scene: scene(
         human("people", {
@@ -526,15 +570,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Requests. They are use: more of them show that people want the line. Runs per request and the other factors are work that the line adds.",
+          "Requests. They are use: more of them show that people want the line.",
         options: [
-          "Requests",
-          "Runs per request",
-          "Turns per run and calls per turn",
+          "Requests: how often people ask the line for work",
+          "Runs per request: how many attempts one request takes",
+          "Tokens per call: how much context each call sends",
         ],
         question:
           "You want a smaller invoice, and you can work on each of the six factors. Which factor must you not decrease?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Each failed run adds an attempt to a request. Fewer attempts for one request is a saving with no loss.",
+          },
+          {
+            at: 2,
+            why: "A call that sends less context costs less. Compaction decreases the tokens and keeps what the run needs.",
+          },
+        ],
       },
       scene: scene(
         human("people", {
@@ -852,13 +906,25 @@ export default defineLesson({
         answer:
           "By the merged changes. Failed runs and stopped runs cost money too, and the team paid that money to get the merged changes.",
         options: [
-          "By all runs of the month",
-          "By the merged changes of the month",
-          "By the people who use the line",
+          "By all the runs that the line started in the month",
+          "By the changes that the engineer merged in the month",
+          "By the pull requests that the line opened in the month",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This is nearer than the runs: a run that opens nothing does not count. But an open pull request is not an accepted result. Some need more work, and some never merge.",
+          },
         ],
         question:
           "The invoice button took three runs, and only the last run merged. You want the cost of a result. By what do you divide the spend of the month?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "This gives the cost of an attempt. The button took three attempts, so its real cost is three times that figure.",
+          },
+        ],
       },
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "Requests" }),
@@ -1286,15 +1352,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The time of the clerk. The fee per seat stays the same with more use, so a few more runs cost nothing extra until the usage limit. Each minute of review still costs.",
+          "The time of the clerk. Each minute of review costs, and it is on no model invoice.",
         options: [
-          "The model tokens",
-          "The time of the clerk who reviews",
-          "Nothing: the fee is fixed",
+          "The tokens of each run, with a shorter context",
+          "The time of the clerk who reviews each match",
+          "The fee for each seat, with fewer runs each month",
         ],
         question:
           "A finance team pays a fixed fee for each seat. Which cost of an approved match can it still make smaller?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "With a fixed fee, fewer tokens do not decrease the bill. Tokens show only as a usage limit.",
+          },
+          {
+            at: 2,
+            why: "The fee for a seat stays the same with more or fewer runs. Fewer runs save nothing.",
+          },
+        ],
       },
       scene: scene(
         queue("inbox", { at: [0, 1], label: "Invoices", level: 0.6 }),
@@ -1338,7 +1414,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Spend is a product: requests, runs per request, turns, calls, tokens and price. Measure each factor. Do not decrease requests, and work on the other factors.",
+        "Spend on the model is a product: requests, runs per request, turns, calls, tokens and price. Measure each factor. Do not decrease requests, and work on the other factors.",
         "Cost figures from other companies count different things, and the companies report them themselves. Compare with your own past.",
         "Count the cost per accepted result, such as a merged change or an approved invoice match. You pay for failed runs too. Add the time of the reviewer, which can be the largest cost.",
       ],

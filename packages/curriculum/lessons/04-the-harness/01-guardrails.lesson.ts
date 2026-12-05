@@ -19,27 +19,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A guardrail in the harness. The model decides what to ask for. The harness applies the guardrail before the tool runs, and decides what happens.",
+        "A guardrail in the harness. The model decides what to ask for, and the harness decides what happens.",
       options: [
-        "A guardrail that the harness applies before the mail tool runs",
-        "The rule in capital letters",
-        "The rule at the top of the file",
+        "The same rule again, at the top of the instruction file",
+        "A guardrail in the harness, before the mail tool runs",
+        "A stronger model that obeys its instructions better",
       ],
       question:
         "The instruction file says: never send mail to customers. The agent sends one anyway. Which change makes the rule hold each time?",
-      right: 0,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The place of a rule in the file does not change what it is: advice that the model can skip.",
+        },
+        {
+          at: 2,
+          why: "A stronger model obeys more often, and that is not every time. It still decides for itself.",
+        },
+      ],
     },
     {
       answer:
-        "It must stand before each route. A guardrail covers only the routes that you know.",
+        "A guardrail sees only the tool that it stands before. Put a guardrail before each route to the thing that you protect.",
       options: [
-        "Guardrails do not work",
-        "The model became smarter",
-        "A guardrail must stand before each route to the thing that you protect",
+        "The model learned to go around the guardrail on purpose",
+        "A guardrail holds only when the model agrees to obey it",
+        "A guardrail covers only the routes that it stands before",
       ],
       question:
-        "A guardrail blocks the mail tool. The agent still sends a message through a different tool. What does this show?",
+        "A guardrail blocks the mail tool. The agent still sends a message to a customer through a different tool. What does this show?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The model needs no plan for this. A different route was open, and the model used it.",
+        },
+        {
+          at: 1,
+          why: "A guardrail does not need the model to agree. It held for the mail tool, where it stands.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -98,15 +118,25 @@ export default defineLesson({
         "The model read the rule and asked anyway. The harness did not know about the rule.",
       predict: {
         answer:
-          "The harness runs the mail tool. Only the model read the rule. The harness runs each tool that the model asks for.",
+          "The harness runs the mail tool. Only the model read the rule, and the harness runs each tool that the model asks for.",
         options: [
-          "It runs the mail tool",
-          "It reads the rule first",
-          "It asks you first",
+          "It runs the mail tool, as it does for each request",
+          "It finds the rule in the instruction file and stops",
+          "It asks you, because the file says to ask first",
         ],
         question:
           "Late in a long task, a customer writes that the matter is urgent. The model asks for the mail tool. What does the harness do?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "The harness loaded the file for the model. It applies no rule from that file.",
+          },
+          {
+            at: 2,
+            why: "The words ask first are advice to the model. The harness has no rule that makes it ask.",
+          },
+        ],
       },
       chapter: "problem",
       id: "it-sends-anyway",
@@ -193,14 +223,30 @@ export default defineLesson({
         answer:
           "The harness. It runs every tool, so it can apply a rule to every request first. The words of the model cannot change a program.",
         options: [
-          "The instruction file",
-          "The model",
-          "The harness",
-          "The mail tool",
+          "The instruction file, with the rule in stronger words",
+          "The model, with a reminder of the rule in each task",
+          "The harness, with a rule that it applies to each request",
+          "The mail tool, with a rule that it applies to each mail",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "A rule inside the tool holds every time, and the model cannot talk it away. But you do not own most tools, and each new tool needs the rule again. The harness runs every tool.",
+          },
         ],
         question:
           "The model can ignore a rule that it read. Which part of the system can make the rule hold every time?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "Stronger words are still advice. The model can ignore them, as it ignored the first rule.",
+          },
+          {
+            at: 1,
+            why: "A reminder is one more text that the model reads. The model still decides what to ask for.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -436,15 +482,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Nobody answers them. A guardrail that refuses too much stops honest work too.",
+          "No answer leaves. A guardrail that refuses too much stops honest work too.",
         options: [
-          "The agent answers them",
-          "Nobody answers them",
-          "The agent asks you",
+          "The agent writes each answer, and no answer leaves",
+          "The agent asks you to send each answer for it",
+          "The agent answers them through a different tool",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This can happen: a guardrail covers only the routes that it stands before. But you cannot rely on it, and you do not want it. Most questions get no answer.",
+          },
         ],
         question:
           "To be safe, you set the guardrail to refuse every mail. What happens to the questions of your customers?",
-        right: 1,
+        right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "A guardrail that refuses does not ask. It stops the request, and you see nothing.",
+          },
+        ],
       },
       chapter: "trade-off",
       id: "the-price-of-asking",

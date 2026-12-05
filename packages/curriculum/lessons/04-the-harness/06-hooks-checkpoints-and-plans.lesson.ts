@@ -23,27 +23,54 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A hook that refuses the push. A break is costly, and code can test the rule, so the harness must apply it before the action. A line in a file is advice, and a judge can be wrong.",
+        "A hook that refuses the push. A break is costly, and code can test the rule, so the harness applies it before the action.",
       options: [
-        "A clearer line in the instruction file",
-        "A judge: a model that reads each push",
-        "A hook that refuses each push to the main branch",
+        "In a clearer line at the top of the instruction file",
+        "In a judge: a second model that reads each push",
+        "In a hook that refuses each push to the main branch",
+        "In a checkpoint, so that you can rewind the push",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "A judge catches most pushes, and it is the right tool when code cannot test a rule. But code can test this rule, and a judge can be wrong.",
+        },
       ],
       question:
-        "In real work, an agent pushed a change straight to the main branch. The instruction file forbids that. Where should the rule live now?",
+        "In real work, an agent pushed a change straight to the main branch. The instruction file forbids that. Where do you put the rule now?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The file already forbids the push. A clearer line is still advice that the model can skip.",
+        },
+        {
+          at: 3,
+          why: "A checkpoint returns files on your computer. A push left the computer, so nothing returns it.",
+        },
+      ],
     },
     {
       answer:
-        "The files only. A checkpoint restores file changes. An action outside, such as a sent mail, stays done.",
+        "The files only. A checkpoint holds copies of the files that the edit tool changed.",
       options: [
-        "The files and the mail",
-        "The files only: you cannot rewind the world",
-        "Nothing",
+        "The files, and the mail returns to the drafts",
+        "The files only: no copy returns a sent mail",
+        "Only the files that a command changed",
       ],
       question:
-        "An agent sent a mail and changed five files. You rewind to a checkpoint. What returns?",
+        "An agent sent a mail and changed five files with its edit tool. You rewind to a checkpoint. What returns?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The mail left the computer. A checkpoint holds copies of files, and no copy returns a sent mail.",
+        },
+        {
+          at: 2,
+          why: "It is the opposite. A checkpoint covers the edit tool, and a file that only a command changed often has no copy.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -92,10 +119,24 @@ export default defineLesson({
       predict: {
         answer:
           "No part stops the agent. The rules were advice that the model read. The harness did not know them.",
-        options: ["The harness", "The instruction file", "No part"],
+        options: [
+          "The harness, which loaded the rule at the start",
+          "The model, which read the rule in the file",
+          "No part: the rule is advice, and the model forgot it",
+        ],
         question:
           "Late in the long task, the agent changes four files and runs no test. Then it starts to change the tax file. Which part stops it?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The harness loaded the file for the model. It applies no rule from it.",
+          },
+          {
+            at: 1,
+            why: "The model read the rule at the start. Late in a long task, it no longer obeys it.",
+          },
+        ],
       },
       lever: {
         goal: {
@@ -319,13 +360,23 @@ export default defineLesson({
         answer:
           "Before a tool runs, after a tool ran, and when the agent wants to stop. The harness passes those moments every time, so code at those moments always runs.",
         options: [
-          "When the model remembers the check",
-          "When the model asks for the check",
-          "Before and after each tool, and at the end",
+          "At the start of each task, when it loads the file",
+          "At each moment that the model asks for the check",
+          "Before and after each tool, and when the agent stops",
         ],
         question:
           "The harness runs every tool. At which moments can it run a check of yours, so that the agent cannot forget the check?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "At the start, there is no change to check. The check must run when a tool runs.",
+          },
+          {
+            at: 1,
+            why: "A check that waits for the model depends on the model. The model can forget to ask.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -509,11 +560,20 @@ export default defineLesson({
         "A hook holds only the rules that you foresaw. Tests that pass do not show that the agent understood the task.",
       predict: {
         answer:
-          "The hooks let the wrong work pass. A hook holds the rules that you foresaw. It does not see that the agent misunderstood the task.",
-        options: ["They stop the wrong work", "They let the wrong work pass"],
+          "The hooks let the wrong work pass. A hook holds only the rules that you foresaw.",
+        options: [
+          "They stop the work: the tests fail on the wrong discount",
+          "They pass the work: the tests pass, and no rule breaks",
+        ],
         question:
           "The two hooks hold. Now the agent misunderstands the task: it reads returning customers as all customers. What do the hooks do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The tests show that the program works. They do not show that it is the program that you asked for.",
+          },
+        ],
       },
       chapter: "problem",
       id: "a-wrong-turn",
@@ -645,15 +705,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The twenty files only. The saved copies return the files. The mail left the computer, and no copy can return it.",
+          "The twenty files only. The saved copies return the files as they were.",
         options: [
-          "The twenty files only",
-          "The twenty files and the mail",
-          "Nothing, because the tests passed",
+          "The twenty files, and the mail as a draft",
+          "The twenty files, and not the mail",
+          "The last file only: each edit replaces the copy",
         ],
         question:
-          "Many harnesses save a copy of a file before the agent edits it, and you can return to the copies. What can you restore now?",
-        right: 0,
+          "The agent rewrote twenty files and sent a mail to every customer. Many harnesses save a copy of a file before the agent edits it, and you can return to the copies. What can you restore?",
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The mail left the computer. No copy of a file can return it.",
+          },
+          {
+            at: 2,
+            why: "The harness saves a copy before each edit, for each file. The earlier copies stay.",
+          },
+        ],
       },
       callout: "You can rewind files. You cannot rewind the world.",
       chapter: "solution",
@@ -721,11 +791,21 @@ export default defineLesson({
       label: "The world has no checkpoint",
       predict: {
         answer:
-          "Two tickets. The help desk made the first ticket and its answer came late. No answer in time does not mean that the action failed.",
+          "Two tickets. The help desk made the first ticket, and its answer came late.",
         options: ["One ticket", "Two tickets", "No ticket"],
         question:
           "The agent asks the help desk to make a ticket. No answer arrives in time, so the agent asks again. What can the customer find later?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The first request did not fail. Its answer came late, so the second request made a second ticket.",
+          },
+          {
+            at: 2,
+            why: "No answer in time does not mean that the action failed. The help desk made a ticket each time.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "correct it" }),
@@ -777,15 +857,32 @@ export default defineLesson({
         "The cheapest moment to stop a wrong turn is before the first change.",
       predict: {
         answer:
-          "A plan. The agent reads and explores, and the harness blocks its edits. You read what the agent wants to change, before it changes a file.",
+          "A plan. The agent reads and explores, and the harness blocks its edits. You read what the agent wants to change before it changes a file.",
         options: [
-          "A plan that you read",
-          "A test for each file",
-          "A copy of each file",
+          "A plan of the changes, for you to read",
+          "A test for each file, for the hook to run",
+          "A copy of each file, for you to rewind",
+          "A summary of the task, in its own words",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "A summary can show the wrong idea, and you read it quickly. But it does not show what the agent wants to change. A plan shows the idea and the changes.",
+          },
         ],
         question:
           "You want to catch a wrong idea before the first change. What can the harness make the agent give you first?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "A test runs after a change. And tests can pass when the idea behind the work is wrong.",
+          },
+          {
+            at: 2,
+            why: "A copy lets you return after the wrong change. It does not show you the idea before the change.",
+          },
+        ],
       },
       chapter: "technique",
       id: "plan-mode",

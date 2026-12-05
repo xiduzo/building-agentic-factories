@@ -19,26 +19,51 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The decisions, the assumptions and the checks. Actions are quick to read. Decisions steer the work.",
+        "The decisions, the assumptions and the check of each step. Decisions steer the work, and a wrong assumption is cheapest to fix in the plan.",
       options: [
-        "Each action, from top to bottom",
-        "Only the last step",
-        "The decisions, the assumptions and the check of each step",
+        "Each action in order, from the first to the last",
+        "The first steps, because a wrong start costs the most",
+        "The decisions, the assumptions and the checks",
       ],
       question:
         "You have ten minutes to review the plan of an agent before it starts. What do you read?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "Most lines are actions, and ten minutes do not cover them all. Actions seldom steer the work.",
+        },
+        {
+          at: 1,
+          why: "A wrong assumption can sit in any step. The place of a step in the plan does not tell you.",
+        },
+      ],
     },
     {
       answer:
-        "For a small task. Plan first when a wrong start is expensive. A plan can cost more than the mistake.",
+        "When the task is small. Plan first when a wrong start is expensive. For a small task, the plan can cost more than the mistake.",
       options: [
-        "When the task is large",
-        "When the task is small, and a mistake is cheap to repair",
-        "When the agent is new",
+        "When the task is large and has many steps",
+        "When the task is small and a mistake is cheap",
+        "When the agent runs on a strong model",
+        "When the checks of the work are honest",
       ],
       question: "When is a plan before the work not worth its cost?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "In a large task a wrong start costs much work. There the plan is worth its cost.",
+        },
+        {
+          at: 2,
+          why: "A strong model can still build on a wrong assumption. The plan is where you see it.",
+        },
+        {
+          at: 3,
+          why: "Checks test what you thought of. They do not show a wrong choice before the work starts.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -87,15 +112,27 @@ export default defineLesson({
       label: "Too much to read",
       predict: {
         answer:
-          "You read the start, scroll through the rest and approve. Nobody can read that much with care every day. You know this from approval fatigue.",
+          "They read the start, skim the rest and approve. You know this from approval fatigue. A review that nobody can complete gives approval without reading.",
         options: [
-          "You read each line with care",
-          "You read the start, scroll through the rest and approve",
-          "You refuse the change",
+          "They read each line, and their other work waits",
+          "They read the start, skim the rest and approve",
+          "They refuse it and ask for smaller changes",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A smaller change is easier to read, so this helps. But the agent makes the choice that hundreds of lines rest on before a diff exists. A review of the plan finds it there.",
+          },
         ],
         question:
-          "The diff is two thousand lines long, and the checks are green. Such a diff comes to you every day. What do you do with it?",
+          "The diff is two thousand lines long, and the checks are green. Such a diff comes to a reviewer every day. What do most reviewers do with it?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Nobody reads that much with care every day. After some days the reviewer only skims.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "skims", tone: "red" }),
@@ -294,15 +331,27 @@ export default defineLesson({
       label: "Read the assumptions",
       predict: {
         answer:
-          "That the list in the folder is the list of this year. Nothing in the plan says which year the list is from, and the list of last year is in the same folder.",
+          "That the list in the folder is current. Nothing in the plan says which year the list is from.",
         options: [
-          "That the list in the folder is the list of this year",
-          "That the agent can read the folder",
-          "That the shop sells products",
+          "That the list in the folder is the current list",
+          "That the agent has access to the shared folder",
+          "That the discount codes need prices from a list",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "The line assumes this too. But if it is wrong, the tool call fails at once and you see it. An old list gives wrong prices and no error.",
+          },
         ],
         question:
-          "One line of the plan says: take the prices from the price list in the shared folder. What does that line treat as true without saying it?",
+          "One line of the plan says: take the prices from the price list in the shared folder. Which assumption in that line do you check first?",
         right: 0,
+        wrong: [
+          {
+            at: 2,
+            why: "The plan states this choice in the line itself. An assumption is a thing that the plan does not say.",
+          },
+        ],
       },
       scene: scene(
         human("you", { note: "change one line", at: [0, 1] }),
@@ -607,15 +656,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Nothing yet. The plan is advice to the agent, and the work comes after your review.",
+          "Only that the plan was sound. The work comes after your review, so keep the checks and look at the result.",
         options: [
-          "The work follows the plan",
-          "Nothing yet: the plan is advice, and the work comes after it",
-          "The work has no mistakes",
+          "That the work follows each step of the plan",
+          "That the plan was sound, and nothing about the work",
+          "That the work rests on no wrong assumption now",
         ],
         question:
           "You corrected the plan and approved it. Then the agent built from it. What does your approval of the plan prove about the work?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The plan is advice to the agent. An agent does not always follow advice.",
+          },
+          {
+            at: 2,
+            why: "The agent makes new choices while it builds. Your review did not see them.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

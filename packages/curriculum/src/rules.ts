@@ -7,6 +7,7 @@ import type {
   Dial,
   Lesson,
   LeverSceneChange,
+  Question,
   Step,
   Switches,
 } from "./schema.ts";
@@ -282,6 +283,108 @@ const leverProblems = (step: Step): string[] =>
         ...leverSceneProblems(step, step.lever),
       ];
 
+/** The right option is longer than each other option by at least this much. */
+const LONGER = 5;
+
+/**
+ * How much longer than the longest other option the right option may be.
+ * Options of about one length give no hint.
+ */
+const MAX_RIGHT_LENGTH = 1.4;
+/** A short option may be this many characters longer, whatever the share. */
+const LENGTH_SLACK = 12;
+/** In at most this share of the questions of a lesson is the right option the longest. */
+const MAX_LONGEST_SHARE = 0.5;
+/** The player shows the options in an order of its own, so none can point at another. */
+const POINTS_AT_OPTIONS =
+  /\b(?:of the above|the above|the two above|both answers|both options|the other (?:two )?options?|all of these|none of these)\b/iu;
+
+/** The right option of a question, when the question has options. */
+const rightOf = (question: Question): string | undefined =>
+  question.right === undefined ? undefined : question.options?.[question.right];
+
+const others = (question: Question): string[] =>
+  (question.options ?? []).filter((_option, at) => at !== question.right);
+
+/** True when the right option is longer than each other option. */
+const rightIsLongest = (question: Question): boolean => {
+  const right = rightOf(question);
+  return (
+    right !== undefined &&
+    others(question).every((option) => option.length + LONGER <= right.length)
+  );
+};
+
+/**
+ * Each option but the right one has one reason: it is wrong, or it is right
+ * in part. A learner who picks it then sees why. One option at least is
+ * plainly wrong.
+ */
+const reasonProblems = (name: string, question: Question): string[] => {
+  const count = question.options?.length ?? 0;
+  const partly = (question.partly ?? []).map((item) => item.at);
+  const places = [...partly, ...(question.wrong ?? []).map((item) => item.at)];
+  const missing = Array.from({ length: count }, (_item, at) => at).filter(
+    (at) => at !== question.right && !places.includes(at)
+  );
+  return [
+    ...(places.some((at) => at >= count)
+      ? [`${name} gives a reason for an option that it does not have`]
+      : []),
+    ...(places.includes(question.right ?? -1)
+      ? [`${name} calls its right option wrong, or right in part`]
+      : []),
+    ...(new Set(places).size === places.length
+      ? []
+      : [`${name} gives one option two reasons`]),
+    ...(count > 2 && partly.length >= count - 1
+      ? [`${name} has no option that is plainly wrong`]
+      : []),
+    ...(missing.length === 0
+      ? []
+      : [
+          `${name} does not say why option ${missing.map((at) => at + 1).join(" and ")} is wrong, or right in part`,
+        ]),
+  ];
+};
+
+/** The right option is about as long as the others, and no option points at another. */
+const cueProblems = (name: string, question: Question): string[] => {
+  const options = question.options ?? [];
+  const key = rightOf(question) ?? "";
+  const longest = Math.max(...others(question).map((option) => option.length));
+  return [
+    ...(key.length > longest * MAX_RIGHT_LENGTH &&
+    key.length > longest + LENGTH_SLACK
+      ? [
+          `${name} has a right option that is much longer than the others, so its length gives it away`,
+        ]
+      : []),
+    ...(new Set(options).size === options.length
+      ? []
+      : [`${name} has the same option twice`]),
+    ...options
+      .filter((option) => POINTS_AT_OPTIONS.test(option))
+      .map(
+        (option) =>
+          `${name} has an option that points at another option ("${option}"); the order of the options is not fixed`
+      ),
+  ];
+};
+
+/**
+ * A question does not give its answer away, and an option that is right in
+ * part is a real option. A question with no options has neither.
+ */
+const questionProblems = (name: string, question: Question): string[] => {
+  if (question.options === undefined || question.right === undefined) {
+    return question.partly === undefined && question.wrong === undefined
+      ? []
+      : [`${name} gives a reason for an option, but has no options`];
+  }
+  return [...cueProblems(name, question), ...reasonProblems(name, question)];
+};
+
 const predictionProblems = (step: Step): string[] => {
   const { predict } = step;
   if (predict === undefined) {
@@ -299,17 +402,37 @@ const predictionProblems = (step: Step): string[] => {
   ) {
     return [`step "${step.id}" calls an option right that it does not have`];
   }
-  return [];
+  return questionProblems(`step "${step.id}": the prediction`, predict);
 };
 
-/** A recall question calls an option right that it has. */
+/** A recall question calls an option right that it has, and does not give it away. */
 const recallProblems = (lesson: Lesson): string[] =>
-  lesson.recall
-    .filter((item) => item.right >= item.options.length)
-    .map(
-      (item) =>
-        `the recall question "${item.question}" calls an option right that it does not have`
-    );
+  lesson.recall.flatMap((item) =>
+    item.right >= item.options.length
+      ? [
+          `the recall question "${item.question}" calls an option right that it does not have`,
+        ]
+      : questionProblems(`the recall question "${item.question}"`, item)
+  );
+
+/**
+ * Over a whole lesson, the longest option is not the right one most of the
+ * time. A learner who picks the longest option must not pass.
+ */
+const lengthCueProblems = (lesson: Lesson): string[] => {
+  const questions: Question[] = [
+    ...lesson.steps.flatMap((step) =>
+      step.predict?.options === undefined ? [] : [step.predict]
+    ),
+    ...lesson.recall,
+  ];
+  const longest = questions.filter(rightIsLongest).length;
+  return questions.length > 0 && longest > questions.length * MAX_LONGEST_SHARE
+    ? [
+        `the right option is the longest option in ${longest} of ${questions.length} questions; make it the longest in half of them at most`,
+      ]
+    : [];
+};
 
 /** A fault and its clues are parts of the scene; no clue is at the fault. */
 const diagnosisProblems = (step: Step): string[] => {
@@ -375,6 +498,8 @@ const textsOf = (step: Step): string[] => [
         step.predict.question,
         step.predict.answer,
         ...(step.predict.options ?? []),
+        ...(step.predict.partly ?? []).map((item) => item.why),
+        ...(step.predict.wrong ?? []).map((item) => item.why),
       ]
     : []),
   ...(step.lever ? leverTexts(step.lever).map(withoutLeverTokens) : []),
@@ -394,7 +519,13 @@ const textsOf = (step: Step): string[] => [
 /** The words of a recall question hold no number that is not a fact. */
 const recallTextProblems = (lesson: Lesson, facts: FactRegistry): string[] =>
   lesson.recall
-    .flatMap((item) => [item.question, item.answer, ...item.options])
+    .flatMap((item) => [
+      item.question,
+      item.answer,
+      ...item.options,
+      ...(item.partly ?? []).map((part) => part.why),
+      ...(item.wrong ?? []).map((part) => part.why),
+    ])
     .flatMap((text) => [
       ...factIdsIn(text)
         .filter((factId) => !(factId in facts))
@@ -580,6 +711,7 @@ export const lessonProblems = (
     ...duplicateStepIds(lesson),
     ...partProblems(lesson),
     ...recallProblems(lesson),
+    ...lengthCueProblems(lesson),
     ...recallTextProblems(lesson, facts),
   ];
   if (lesson.steps.at(-1)?.chapter !== "recap") {

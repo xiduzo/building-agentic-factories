@@ -21,26 +21,52 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "It goes stale, and it can miss an exact name or number. Retrieval is quick, but it shows the store as it was when a program made the index.",
+        "An index is a copy from one moment, so it goes stale. A search by meaning can also miss an exact name or number.",
       options: [
-        "It goes stale, and a search by meaning can miss an exact name",
-        "It fills the context with the full archive",
-        "It needs a stronger model",
+        "It goes stale, and it can miss an exact name",
+        "It costs one more model call for each search",
+        "It puts the full archive into each context",
       ],
       question:
         "An agent must answer questions from a large archive that seldom changes. What is the weak point of an index made in advance?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "More calls are the price of a search by the agent. With an index, the search happens before the model reads.",
+        },
+        {
+          at: 2,
+          why: "An index gives the context a few close passages. The full archive in each call is the fault of loading all at the start.",
+        },
+      ],
     },
     {
       answer:
-        "The few lines that each task needs. Eager loading is wrong for a library. Find the rest at the moment that the task needs it.",
+        "Load at the start only what every task needs. The rules steer each task, and the map tells the agent where to look.",
       options: [
-        "The full library, to be safe",
-        "Nothing at all",
-        "The few lines that each task needs",
+        "A summary of each document in the store",
+        "The description of each tool that exists",
+        "The pages that most questions need",
+        "The rules and a short map of the store",
       ],
-      question: "Which text is right to load at the start of each call?",
-      right: 2,
+      question:
+        "An agent works with a large store of documents and many tools. Which text is right to load at the start of each call?",
+      right: 3,
+      wrong: [
+        {
+          at: 0,
+          why: "A summary for each document of a large store fills every call. The agent can find a document when a task needs it.",
+        },
+        {
+          at: 1,
+          why: "Each tool description fills every call and makes the choice harder. The model can search for a tool when it needs one.",
+        },
+        {
+          at: 2,
+          why: "A page that most questions need is still unused in the other calls. The agent can find it with one search.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -99,15 +125,27 @@ export default defineLesson({
       label: "Load it all: eager",
       predict: {
         answer:
-          "A library of hundreds of documents does not fit. A part that fits still crowds the window, and the one right paragraph is easy to miss.",
+          "The window has a limit, and hundreds of documents are larger than that limit. A part that fits still hides the one right paragraph.",
         options: [
-          "It does not fit in the window",
-          "Nothing: more text gives better answers",
-          "The model reads it faster",
+          "The library does not fit in the window",
+          "Each call costs more than you can pay",
+          "The answers come slowly, but stay right",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "A call of that size does cost much. But the library does not fit in the window, so the call fails before the cost matters.",
+          },
         ],
         question:
-          "You put the full policy library into every call. What goes wrong first?",
+          "You put the full policy library, hundreds of documents, into every call. What goes wrong first?",
         right: 0,
+        wrong: [
+          {
+            at: 2,
+            why: "More text does not only slow the model. The right paragraph hides among the others, and the answers get worse.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -275,15 +313,30 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The old rule. The index holds the passage as it was last month, and nothing tells the model that the policy changed.",
+          "The index holds the passage as it was last month. The model gets that passage and answers from it.",
         options: [
-          "The new rule",
-          "The old rule, with confidence",
-          "That it does not know",
+          "The new rule, which it reads in the library",
+          "The old rule, with no sign of doubt",
+          "A warning that its passage can be out of date",
+          "That it does not know the current rule",
         ],
         question:
           "The leave policy changed on Monday. The index is from last month. What does the agent answer?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "With retrieval, the model does not read the library. It reads the passages from the index, and the index is a copy from last month.",
+          },
+          {
+            at: 2,
+            why: "The passage does not show its age to the model. Nothing in the context says that the policy changed.",
+          },
+          {
+            at: 3,
+            why: "The model has a passage that looks like the answer. It has no reason to doubt it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -343,15 +396,27 @@ export default defineLesson({
       label: "Agentic search: look when needed",
       predict: {
         answer:
-          "A search for the exact words. The number is a fixed string of characters, and a search for words finds that string. A search by meaning finds passages that are about invoices.",
+          "The number is a fixed string of characters. A search for words finds that string in the files as they are now.",
         options: [
-          "An index that searches by meaning",
-          "A search for the exact words",
-          "All invoices in the context",
+          "An index that finds passages by meaning",
+          "A search of the files for that number",
+          "The same index, with more passages returned",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "More passages raise the odds that the right one is among them. But they fill the context, and a search by meaning still does not look for the exact number.",
+          },
         ],
         question:
           "Finance asks for the invoice with one exact number. Which way finds it most surely?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A search by meaning finds passages that are about invoices. The one with the exact number is not always among the closest.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -411,13 +476,23 @@ export default defineLesson({
       predict: {
         answer: `The agent with the index: ${fact("m03.index-search-cost")}, in one small test of that team. Its passages did not hold the code around them, so it searched again and again. Each search was one more model call.`,
         options: [
-          "The agent with the index",
-          "The agent that searched files",
-          "They cost the same",
+          "The agent that searched the index",
+          "The agent that searched the files",
+          "The two agents cost about the same",
         ],
         question:
           "One team gave two agents the same hunts for faults in code. One agent searched an index by meaning. The other agent searched the files for words. Both found the same share of faults. Which agent cost more?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "A search of the files does cost one call for each look. But in this test, the agent with the index made more searches.",
+          },
+          {
+            at: 2,
+            why: "The same share of faults did not mean the same cost. One agent made many more searches to get there.",
+          },
+        ],
       },
       label: "What a search costs",
       scene: scene(
@@ -481,15 +556,25 @@ export default defineLesson({
       label: "The first likely hit wins",
       predict: {
         answer:
-          "It stops at the leave page. That page looks like the answer, and nothing tells the agent that a memo changes it.",
+          "The page looks like the answer, and nothing tells the agent that a memo changes it. So the agent stops the search.",
         options: [
-          "It reads every leave document",
-          "It stops at the first page that fits",
-          "It asks you where to look",
+          "It opens the related pages, to be sure",
+          "It searches again with different words",
+          "It answers from that page and stops",
         ],
         question:
           "The agent searches for leave after a move. The first page that it opens looks like the answer. What does the agent do next?",
-        right: 1,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent has no sign that a different page matters. It opens related pages only when a list tells it to check them.",
+          },
+          {
+            at: 1,
+            why: "A second search needs a doubt, and the agent has none. The first page fits the question.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

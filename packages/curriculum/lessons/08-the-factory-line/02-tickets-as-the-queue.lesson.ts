@@ -20,27 +20,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Write, answer and judge. Between those points the work moves without them. The wait moves to the points where people still act.",
+        "Write, answer and judge. Between those points the work moves without a person.",
       options: [
-        "Follow each session",
-        "Write the ticket, answer its questions and judge the result",
-        "Nothing",
+        "Approve each risky step before the agent takes it",
+        "Write the ticket, answer on it, and judge the result",
+        "Start a stalled run again and find why it stalled",
       ],
       question:
         "The work moves from sessions that a person follows to tickets in a tracker. What does a person still do?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The agent works on a closed machine that limits the damage. Thus it needs no approval at each step.",
+        },
+        {
+          at: 2,
+          why: "A program reads the tracker and starts a stalled run again. That is not work for a person.",
+        },
+      ],
     },
     {
       answer:
-        "Into the tracker. A question is a status. The run waits, and the tracker shows who must answer.",
+        "Onto the ticket. A question is a status: the run waits, and the tracker shows who must answer.",
       options: [
-        "Into the tracker, as a status that shows who must answer",
-        "Into the log of the run",
-        "Into the next run",
+        "Onto the ticket, with a status that shows who must answer",
+        "Into the log of the run, where each event has its place",
+        "Into the result, as a note for the person who reviews it",
       ],
       question:
-        "A run has a question for a person, and nobody watches the run. Where must the question go?",
+        "A run works on a ticket, and nobody watches the run. It has a question for a person. Where must the question go?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "Nobody reads the log of a run that nobody watches. The question waits there for hours.",
+        },
+        {
+          at: 2,
+          why: "A note in the result arrives after the work. By then the agent did the work on a guess.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -111,15 +131,25 @@ export default defineLesson({
       label: "The ticket is the unit of work",
       predict: {
         answer:
-          "A program. Put each piece of work on a list with a status. The program starts an agent for each item and starts it again when it stalls.",
+          "A program. Put each piece of work on a list with a status. The program starts an agent for each item and starts a stalled run again.",
         options: [
-          "A second engineer for the other sessions",
-          "A program that tracks each piece of work",
-          "Longer sessions that each do more work",
+          "A second engineer who follows half of the sessions",
+          "A program that reads a list of the work on a timer",
+          "A message from each agent to the chat when it stalls",
         ],
         question:
           "One person cannot follow eight sessions. What can track the work in her place, and see a run that stalls?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A second person has the same limit. When the number of sessions grows again, the two of them miss questions too.",
+          },
+          {
+            at: 2,
+            why: "A run that dies sends no message. Something outside the run must see that it stalled.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -352,15 +382,27 @@ export default defineLesson({
       label: "A question becomes a status",
       predict: {
         answer:
-          "Onto the ticket. The agent writes the question there and sets the status to waiting for a person. Everyone who opens the tracker sees who must answer.",
+          "Onto the ticket. The agent writes the question there and sets the status to waiting for a person. The orchestrator sees your answer and continues the run.",
         options: [
-          "Into the session, where it waits",
-          "Onto the ticket, with a new status",
-          "Nowhere: the agent guesses and continues",
+          "Into the team chat, as a message with your name",
+          "Onto the ticket, with a status that names a person",
+          "Into the pull request, as a note for the reviewer",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The message reaches you. But the state of the work is now in two places, and the orchestrator does not see that the run waits or that you answered.",
+          },
         ],
         question:
           "Nobody follows the sessions now. The invoice agent has a question that only you can answer. Where must the question go?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A pull request comes at the end of the run. By then the agent did the work on a guess.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "answers" }),
@@ -421,13 +463,30 @@ export default defineLesson({
         answer:
           "A person writes the ticket, answers a question on it, and reviews the result. Between those points, the orchestrator and the agents move the work.",
         options: [
-          "At each risky step of the agent",
-          "At the ticket, a question and the result",
-          "Only when a run stalls",
+          "At each risky step, to approve what the agent does",
+          "At the ticket, at a question on it, and at the result",
+          "At a stalled run, to find the cause and start it again",
+          "At the result only, to review the pull request",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "Review is one of the points. But a person also writes the ticket, and answers a question that the agent puts on it.",
+          },
         ],
         question:
           "The orchestrator starts the agents and starts a stalled run again. At which points must a person still act?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The closed machine limits the damage, so the agent needs no approval at each step.",
+          },
+          {
+            at: 2,
+            why: "The orchestrator sees a stalled run and starts it again. No person must watch for that.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -558,13 +617,23 @@ export default defineLesson({
         answer:
           "At review. A ticket runs to the end first, so a vague ticket gives a wrong result before a person sees it.",
         options: [
-          "After the first turn of the agent",
-          "At review, after the run ends",
-          "When the orchestrator starts the run again",
+          "When the agent puts a question on the ticket",
+          "At review, after the run reaches its end",
+          "When the checks of the line fail on the change",
         ],
         question:
           "With tickets, nobody steers the agent during the run. You write a vague ticket. When do you learn that the result is wrong?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "An agent with a vague ticket rarely asks. It picks one meaning and works to the end.",
+          },
+          {
+            at: 2,
+            why: "The checks test that the change works. They cannot test that the change is what you wanted.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "more tickets" }),

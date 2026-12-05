@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A stop rule in the harness: the agent cannot finish while the check fails. The check is code that gives the same answer every time. The model can skip advice.",
+        "A stop rule in the harness. The agent cannot finish while the check fails, and the check is code that gives the same answer every time.",
       options: [
-        "Tell the model to check its work with more care",
-        "A stop rule in the harness that runs a check before the agent can finish",
-        "Ask the agent if it is sure",
+        "An instruction to check each order before the end",
+        "A stop rule in the harness that runs a check",
+        "A second model call that judges the last reply",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "A judge runs every time, whatever the worker says. But a judge is a model and can be wrong, and code can count the wrong orders.",
+        },
       ],
       question:
-        "An agent reports that all orders are corrected. Three orders are still wrong. Which change makes this failure impossible to repeat?",
+        "An agent reports that all orders are corrected. Three orders are still wrong. Which change stops this failure every time?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "An instruction is advice. The model decides whether to check, and far into a long task it can skip the check.",
+        },
+      ],
     },
     {
       answer:
-        "A hard limit on the rounds. Without it, the loop that stopped too early becomes the loop that never stops.",
+        "A hard limit. When the check can never pass, for example because its source is down, the agent works without end. The limit stops the run.",
       options: [
-        "A hard limit on the number of rounds",
-        "A second model",
-        "A longer instruction",
+        "A hard limit on turns and on spend",
+        "A reviewer agent with a fresh context",
+        "A second check that runs after the first",
       ],
       question:
         "You add a strict stop rule: the agent cannot finish while the check fails. What must you add beside it?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A reviewer adds judgment. It does not end a loop in which the check can never pass.",
+        },
+        {
+          at: 2,
+          why: "A second check can fail without end too. More checks do not stop the run.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -82,11 +104,27 @@ export default defineLesson({
       label: "It says done",
       predict: {
         answer:
-          "The model. The loop ends when the model replies with plain text, so the model says done. Nothing checks the report.",
-        options: ["You", "The harness", "The model"],
+          "The model. It stops its requests for tools when the work looks done, and that ends the loop. Nothing checks the report.",
+        options: [
+          "The harness: it ends the loop on plain text",
+          "The model: it stops its requests for tools",
+          "The order system: its total must match",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The harness does end the loop. But it only follows the reply: the model chooses when to write plain text.",
+          },
+        ],
         question:
-          "The loop ends when the model replies with plain text. Who decides that the report is done?",
-        right: 2,
+          "The loop ends when the model replies with plain text. Which part decides that the work on the report ends?",
+        right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "The order system holds the true total, but no part compares the report with it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -253,11 +291,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The harness. It ends the loop, so it can run a check first and make the agent continue when the check fails.",
-        options: ["The model", "The harness", "The order system"],
+          "The harness. It ends the loop, so it can run a check first and call the model again when the check fails.",
+        options: [
+          "The model, after a firm instruction to compare",
+          "The harness, which runs a check before the end",
+          "The order system, which holds the true total",
+        ],
         question:
           "The model can call half the work done. Which part of the system can refuse to end the loop until the total matches?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "An instruction is advice. The model still decides whether it compares, and it can skip that.",
+          },
+          {
+            at: 2,
+            why: "The order system answers only when a part asks. It does not control the loop.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -541,13 +593,23 @@ export default defineLesson({
         answer:
           "The check fails on every try, so the harness never ends the loop. The agent continues to work on a report that was already right.",
         options: [
-          "The agent ends the loop with the report",
-          "The agent continues and never finishes",
-          "The agent skips the check",
+          "It ends the loop: a check that cannot run passes",
+          "It works without end: the check fails each time",
+          "It stops and tells you that the system is down",
         ],
         question:
           "The stop rule compares the report with the order system. One day the order system is down. What happens to the agent?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "This stop rule lets the agent finish only when the check passes. A check that cannot reach its source fails.",
+          },
+          {
+            at: 2,
+            why: "The rule knows only pass or fail. Each failure returns to the model as more work, and nothing tells you.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "not finished" }),

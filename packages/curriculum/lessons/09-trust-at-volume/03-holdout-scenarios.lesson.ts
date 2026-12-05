@@ -22,27 +22,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Little. Keep holdout scenarios that the builder never saw. Then a pass means more.",
+        "Only that the builder satisfied the tests. A builder that sees its check can aim at the check and miss the work. Keep holdout scenarios that the builder never saw.",
       options: [
-        "The change is correct",
-        "The tests are good",
-        "Little: the builder can aim at the tests",
+        "That the change does what the user needs",
+        "That the tests cover the full ticket",
+        "That the builder satisfied the tests",
       ],
       question:
         "The agent that builds a change also sees each test that judges it. At volume, nobody reads the code. What does a pass tell you?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The tests show only what the builder tested. The builder can pass them and still miss what the user needs.",
+        },
+        {
+          at: 1,
+          why: "A pass tells nothing about what the tests leave out. The builder wrote them, and it can test too little.",
+        },
+      ],
     },
     {
       answer:
-        "Check the scenarios and the judge. Holdouts move the trust. They do not remove it.",
+        "Check the scenarios and a sample of verdicts. Holdouts move the trust. They do not remove it. A judge can be generous, and a scenario can miss what users do.",
       options: [
-        "Nothing",
-        "Check the scenarios and the judge",
-        "Read each change again",
+        "Read each change that the judge scores low",
+        "Check the scenarios and a sample of verdicts",
+        "Read the code of each change before it merges",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "A low score is a good reason to look. But a generous judge makes its mistakes in the high scores, and nobody reads those.",
+        },
       ],
       question:
         "You moved the trust from readers to holdout scenarios and a judge. What must a person still do?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "This returns the work that you moved away. At volume, nobody has the time to read each change.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -139,15 +161,25 @@ export default defineLesson({
       label: "Scenarios out of sight",
       predict: {
         answer:
-          "In a place that the builder cannot read or write: outside its repository and outside its sandbox. Something other than the builder then runs the scenarios.",
+          "In a place that the builder cannot read or write: outside its repository and its sandbox. Something other than the builder then runs the scenarios.",
         options: [
-          "In the repository, next to the tests",
-          "In the ticket for the builder",
-          "Outside the repository, out of its sight",
+          "In the repository, in a folder that it must not open",
+          "In the ticket, as a list of acceptance criteria",
+          "Outside its repository and outside its sandbox",
         ],
         question:
           "The builder aims at each test that it can see. Where do you keep a check so that the builder cannot aim at it?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A rule not to open a folder is advice. The builder can still read the folder, so it can aim at the scenarios.",
+          },
+          {
+            at: 1,
+            why: "The builder reads the ticket. It then sees the scenarios and can aim at them.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "writes scenarios" }),
@@ -182,15 +214,25 @@ export default defineLesson({
       label: "A judge gives a share, not a yes",
       predict: {
         answer:
-          "Few runs satisfy the user. This check plays the full scenario many times, and the builder could not aim at it.",
+          "A low share. The judge plays the full scenario many times and reports how many runs satisfy the user.",
         options: [
-          "All runs pass, as the tests did",
-          "Few runs satisfy the user",
-          "Most runs satisfy the user",
+          "A fail: one run lost a booking",
+          "A low share of runs that satisfy the user",
+          "A list of the code lines that are wrong",
         ],
         question:
           "A model now plays each scenario many times against the built software. Moved bookings still disappear on most dates. What does this model report?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "This judge gives no pass or fail. It reports the share of all runs that satisfy the user.",
+          },
+          {
+            at: 2,
+            why: "The judge plays the software as a user does. It does not read the code, so it names no lines.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -227,7 +269,7 @@ export default defineLesson({
         },
         {
           at: "copies",
-          text: "So agents build imitation services: copies of those services, made from the public documentation. They are also called digital twins. In the test runs, the booking software calls the imitation services, not the real services.",
+          text: "So agents build imitation services: copies made from the public documentation. The team that described this method calls them digital twins. Testers call such a copy a fake. In the test runs, the booking software calls the imitation services, not the real services.",
         },
         {
           at: "builder",
@@ -510,13 +552,25 @@ export default defineLesson({
         answer:
           "To a test ledger, an imitation of the live ledger. The run is then like real work, and a wrong match costs nothing. The live books stay clean.",
         options: [
-          "To the live ledger",
-          "To a test ledger, an imitation",
-          "Into the known answers",
+          "To the live ledger, with a flag on each test row",
+          "To a test ledger, an imitation of the live one",
+          "To no ledger: it only lists the matches",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A flag lets you find the test rows later. But a wrong match is then in the live books until someone removes it.",
+          },
         ],
         question:
           "The matching agent must post its matches during the test runs. Where does it post them?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A list tests the matching only. The run is then not like real work, because the agent does not post.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "keeps the answers" }),

@@ -18,27 +18,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The new call does not hold that text. A model sees only what is in the context of the call. Yesterday left nothing in the model.",
+        "A model sees only the context of the call. The context of the new chat does not hold the name.",
       options: [
-        "The model forgot it during the night",
-        "The new call does not hold that text",
-        "The model keeps only short facts",
+        "The model stores a chat for a short time only",
+        "The context of the new call does not hold it",
+        "The model learns a name only after many chats",
       ],
       question:
         "You tell an assistant the name of your project. The next day you open a new chat and ask about the project. The assistant does not know it. Why?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A model stores no chat, for a short time or for a long time. Each call starts from zero.",
+        },
+        {
+          at: 2,
+          why: "A model does not learn from your chats. It knows a name only when the context of the call holds that name.",
+        },
+      ],
     },
     {
       answer:
-        "The app sends the earlier messages again with each call. The model reads the same text again. It does not remember.",
+        "The app saves each message and sends the earlier messages again with each call. The model reads the same text again.",
       options: [
-        "The app sends the earlier messages again with each call",
-        "The model stores each conversation",
-        "The model learns from you while you type",
+        "The app sends the earlier messages with each call",
+        "The model stores the chat until you close it",
+        "The model keeps one call open for the whole chat",
       ],
       question:
         "A chat app seems to remember what you said ten minutes ago. What makes that possible?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The model stores nothing. The app keeps the chat and sends it again.",
+        },
+        {
+          at: 2,
+          why: "A call ends after its reply. Each new message starts a new call that shares nothing with the last one.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -113,15 +133,25 @@ export default defineLesson({
       label: "It does not know your name",
       predict: {
         answer:
-          "The model says that it does not know. Your name is not in this context, and the model sees only the context.",
+          "Your name is not in this context, and the model sees only the context.",
         options: [
-          "It gives your name",
-          "It says that it does not know",
-          "It gets your name from the app",
+          "It gives your name from the first call",
+          "It says that it does not know your name",
+          "It asks the app for the earlier message",
         ],
         question:
           "You told the model your name in one call. The app now sends a second call with only a new question: what is my name? What does the model do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The first call left nothing in the model. The two calls share nothing.",
+          },
+          {
+            at: 2,
+            why: "The model cannot ask the app for more. It only reads the context that the app sends and writes a reply.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -192,15 +222,27 @@ export default defineLesson({
       label: "Send the conversation again",
       predict: {
         answer:
-          "The app must send the earlier messages together with the new message. An instruction to remember does not help, because the model keeps nothing after a call.",
+          "The app keeps the conversation and sends the earlier messages together with each new message. Then the context holds what you said before.",
         options: [
-          "Tell the model to remember your name",
-          "Send the earlier messages with the new one",
-          "Ask the question two times",
+          "Put an instruction to remember names in each call",
+          "Send the earlier messages with each new message",
+          "Send only your name with each new message",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This works for your name. But the app cannot know which earlier text the next question needs, so the model still does not know the rest.",
+          },
         ],
         question:
-          "The model keeps nothing between calls, and you cannot change the model. What can the app do so that the model still knows your name?",
+          "The model keeps nothing between calls, and you cannot change the model. What can the app do so that the model knows what you said before?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model reads the instruction, but it keeps nothing after a call. It cannot remember text that the next context does not hold.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -369,15 +411,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The context grows with each turn. Each call carries all earlier messages, so a short question still gives a large context.",
+          "Each call carries all earlier questions and replies. Thus the context grows with each turn.",
         options: [
-          "It stays the same size",
-          "It grows with each turn",
-          "It grows only for a long question",
+          "It stays small, because each question is short",
+          "It grows with each question and each reply",
+          "It grows with each question, but not with the replies",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The context does grow with each question. But the app also saves each reply and sends it again, and a reply is frequently longer than a question.",
+          },
         ],
         question:
           "The app now sends the full history on each call. Your questions stay short. What happens to the context while the conversation continues?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The size of your question is only a small part. The call also carries the full history, and the history grows.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

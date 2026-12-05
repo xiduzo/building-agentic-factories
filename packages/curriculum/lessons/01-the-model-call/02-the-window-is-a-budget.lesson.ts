@@ -19,26 +19,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The extra text takes attention from the part that matters. Attention is a smaller budget than the window, and each part of the context uses some of it.",
+        "Attention is a smaller budget than the window, and each part of the context uses some of it. Six documents leave less for the request.",
       options: [
-        "The window is full",
-        "The model became slower",
-        "The extra text takes attention from the part that matters",
+        "The model stops reading before the end of the text",
+        "The documents are in a form that the model reads badly",
+        "The request now competes with much more text",
       ],
       question:
         "You add six long background documents to a request, to be safe. The window still has room. The answer becomes worse. What is the most likely cause?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The model reads the full context. It does not stop early, but it gives each part less weight.",
+        },
+        {
+          at: 1,
+          why: "The form of a text can do harm, but nothing here points to it. The quantity of extra text is the more likely cause.",
+        },
+      ],
     },
     {
       answer:
-        "Text that looks like the answer but is not the answer. It takes the attention of the model from the correct part.",
+        "A page that looks like the answer takes the attention of the model from the correct part.",
       options: [
-        "Text that is clearly about a different subject",
-        "Text that looks like the answer but is not the answer",
-        "Text that the model read in an earlier call",
+        "A page on a different subject than the question",
+        "A page that looks like the answer but is not it",
+        "A page that repeats what the context already says",
       ],
-      question: "Which text in the context does the most harm to an answer?",
+      question:
+        "You add one page of extra text to a context. Which page does the most harm to the answer?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A page on a different subject uses some attention, but it competes less with the correct part than a look-alike.",
+        },
+        {
+          at: 2,
+          why: "Text that repeats the context adds length, but it does not point the model to a wrong answer.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -101,15 +122,25 @@ export default defineLesson({
       label: "It misses your rule with room left",
       predict: {
         answer:
-          "The answer can break your rule, and no warning shows. The rule is in the context, but the model can give it too little weight.",
+          "The rule is in the context, but the model can give it too little weight between the brochures.",
         options: [
-          "It always follows your rule",
-          "It can break your rule",
-          "The app warns that the context is long",
+          "A place that you can reach by train, as before",
+          "A place that you can reach only by car",
+          "A warning that the chat is too long",
         ],
         question:
           "You paste three long brochures into the chat. Your rule stays in the context, and the window is only a third full. You ask which place to book. What can you get?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The rule is still in the context, but that is not sufficient. Much new text now competes with it.",
+          },
+          {
+            at: 2,
+            why: "No warning shows while the window has room. The answers become worse with no sign.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -170,15 +201,25 @@ export default defineLesson({
       label: "Attention is the budget",
       predict: {
         answer:
-          "The two in the middle. A model gives the most weight to the start and the end of a long context, and the least to the middle. In an agent, tool results fill most of that middle.",
+          "A model gives the most weight to the start and the end of a long context, and the least to the middle.",
         options: [
-          "The first and the last request",
+          "The two at the start",
           "The two in the middle",
-          "None, because the window has room",
+          "The two at the end",
         ],
         question:
           "In one long message you ask for four things in a row: a place, a date, a menu and a budget. The answer omits two of them. Which two does it omit most often?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The start of a context gets much weight. A model does not lose the first text first.",
+          },
+          {
+            at: 2,
+            why: "The end of a context gets much weight, because it is nearest to the reply.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -365,15 +406,32 @@ export default defineLesson({
       label: "Send less, and send what matters",
       predict: {
         answer:
-          "Send less. Omit what this question does not need. Then your rule competes with less text. A larger window does not help, because the window already had room.",
+          "With less text in the context, your rule competes with less. The model then gives the rule more weight.",
         options: [
-          "Use a larger window",
+          "Write the rule again at the end of the chat",
           "Omit what the question does not need",
-          "Add more detail about each place",
+          "Add more detail on how to reach each place",
+          "Use a model with a larger window",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The end of a context gets much weight, so this frequently works for one rule. But the brochures still compete with each other part of the context.",
+          },
         ],
         question:
-          "Your rule is in the context and the window has room, but the answer ignores the rule. What do you change in the context?",
+          "Your rule is in the context and the window has room, but the answer ignores the rule. What do you change?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "More detail on travel is more text that looks like your rule. It competes with the rule.",
+          },
+          {
+            at: 3,
+            why: "The window already had room. The limit here is attention, and a larger window does not add attention.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -586,15 +644,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The model can propose one of those days. The call does not hold them, and the model sees only the call.",
+          "The brief does not hold the rejected days, and the model sees only the context of the call. Thus it can propose one of them.",
         options: [
-          "The model avoids those days",
-          "The model proposes one of those days",
-          "The model reads the old chat",
+          "The model reads the rejected days in the old chat",
+          "The model proposes one of the rejected days",
+          "The model asks which days you rejected",
         ],
         question:
           "On Tuesday you rejected some days. Your short brief does not hold them. You ask the model for a day. What can happen?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The app has the old chat, but the old chat is not in this call. The model cannot read it.",
+          },
+          {
+            at: 2,
+            why: "The model does not know that you rejected days, so it has no reason to ask.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "chooses" }),

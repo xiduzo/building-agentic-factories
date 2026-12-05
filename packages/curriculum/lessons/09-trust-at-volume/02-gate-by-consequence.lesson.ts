@@ -22,26 +22,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "By consequence. Size tells you little. An action that you cannot undo goes to a person before it occurs.",
+        "By consequence: what can go wrong, and can you undo it. An action that you cannot undo goes to a person before it occurs.",
       options: [
-        "By their size",
-        "By what can go wrong, and how hard it is to undo",
-        "By the agent that made them",
+        "By the number of lines that they change",
+        "By the harm of a mistake, and the way back",
+        "By the risk score that a model gives them",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "A model can suggest how risky a change is. But a model can be wrong, so its score is an opinion. Written rules that people own decide.",
+        },
       ],
       question:
         "How do you sort changes into those that a person must read and those that can pass on evidence?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "Size tells you little. One changed line in the refund code can do more harm than a long change to a help text.",
+        },
+      ],
     },
     {
       answer:
-        "A wrong label of low risk. Keep the fast lane narrow, and check it.",
+        "The risky change in the fast lane. This mistake ships a defect that nobody saw. Keep the fast lane narrow, and check it.",
       options: [
-        "A dangerous change with a label of low risk",
-        "A harmless change with a label of high risk",
-        "A change with no label",
+        "A risky change that merges on evidence alone",
+        "A safe change that waits for a named owner",
+        "A fast lane so narrow that the queue returns",
       ],
-      question: "Which mistake in the routing of changes costs the most?",
+      question:
+        "A router sends low-risk changes to a fast lane that merges on evidence. It sends the rest to a named owner. Which mistake costs the most?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "This mistake costs one more review and some hours. Nothing wrong ships.",
+        },
+        {
+          at: 2,
+          why: "A narrow fast lane costs time for the reviewers. That is a real cost, but no defect ships because of it.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -92,15 +115,25 @@ export default defineLesson({
       label: "The same glance for every change",
       predict: {
         answer:
-          "The refund change. Two minutes is more than the spelling fix needs, and much less than the refund change needs.",
+          "The refund change ships with a wrong rule. Two minutes is more than the spelling fix needs, and much less than the refund change needs.",
         options: [
-          "The spelling fix",
-          "The refund change",
-          "Neither: equal attention is safe",
+          "The queue grows, but each change is safe",
+          "The refund change ships with a wrong rule",
+          "The reviewers find the wrong refund rule",
         ],
         question:
-          "The reviewers give each change the same two minutes. Which of the two changes in the queue ships with a mistake?",
+          "The reviewers give each change the same two minutes: the spelling fix, and then the change to the refund code. What is the result?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Equal attention is not safe attention. Two minutes is too short to find a wrong rule in the refund code.",
+          },
+          {
+            at: 2,
+            why: "The reviewers know the system, but two minutes is much too short for a refund rule.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
@@ -342,15 +375,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Hold the run before the bank sends it. A person can stop a wrong payment during the hold. After the bank sends it, a return depends on the other bank.",
+          "Hold the run before the bank sends it. A person can stop a wrong payment during the hold.",
         options: [
-          "Ask the bank to return it later",
+          "Ask the bank to return a wrong payment",
           "Hold the run before the bank sends it",
-          "Read each payment after it leaves",
+          "Keep a version history of each run",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A bank can sometimes return a payment. But the return depends on the other bank, and you ask for it after the harm.",
+          },
         ],
         question:
           "An agent prepares the supplier payment run each night. How do you make a wrong payment undoable?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A history lets you restore a file. It does not return money that the bank sent.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
@@ -395,6 +440,7 @@ export default defineLesson({
           at: "rules",
           text: "People own the routing rules. A model can suggest how risky a change is, but the fixed rule decides. When two opinions differ, the higher risk wins.",
         },
+        "Area alone is not enough. A change to a shared part, such as a price table, can affect payments and touch no payment file. So the rules also ask what a change can affect. When the router cannot tell, the change goes to a person.",
       ],
       callout:
         "People write the routing rules. The model gives an opinion. A fixed rule decides.",
@@ -404,7 +450,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A change to payments, bank details, sign-in, deletion, deploy settings or the routing rules themselves goes to a person, always. The routing rules are in the list because they decide where each later change goes.",
+            "A change to payments, sign-in, deletion, deploy settings or the routing rules themselves goes to a person, always. So does a shared part that can affect such an area, such as a price table. The routing rules decide where each later change goes.",
           reading: "a person, always",
         },
         kind: "choice",
@@ -439,7 +485,7 @@ export default defineLesson({
             spot: ["owner"],
           },
           {
-            label: "Supplier bank details",
+            label: "A shared price table",
             reading: "a person, always",
             scene: {
               put: [
@@ -448,7 +494,7 @@ export default defineLesson({
                   label: "high risk",
                 }),
                 packet("change", "high", {
-                  label: "bank details",
+                  label: "price table",
                   tone: "red",
                 }),
               ],
@@ -482,15 +528,30 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "People decide, in written rules, and a script applies the rules. The agent that wrote the change does not decide.",
+          "People decide, in written rules, and a script applies them. The same type of change then goes the same way each time.",
         options: [
-          "The agent that wrote the change",
-          "A model that rates the risk",
-          "People, in written rules",
+          "The agent that wrote it, with a label",
+          "A model that rates the risk of each one",
+          "People, in rules that a script applies",
+          "The reviewers, when each change arrives",
         ],
         question:
           "You cannot read each change with care. A person must still read the changes where a mistake is costly. Who decides which changes those are?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The writer of a change wants the change to merge. It can label a risky change as low risk.",
+          },
+          {
+            at: 1,
+            why: "A model can suggest the risk, but it can be wrong. Its score is an opinion, and a fixed rule decides.",
+          },
+          {
+            at: 3,
+            why: "The reviewers must then read each change to sort it. That uses the attention that the costly changes need.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
@@ -646,15 +707,25 @@ export default defineLesson({
       label: "Three duties, three owners",
       predict: {
         answer:
-          "No. An average can hide a zero. Give each dimension its own minimum, and let a failed rule check stop the change alone.",
+          "It stops. An average can hide a zero. Give each dimension its own minimum, and let a failed rule check stop the change alone.",
         options: [
-          "Yes: the average is high",
-          "No: each dimension needs its minimum",
-          "Only if the reviewer agent agrees",
+          "It passes: the average is above the minimum",
+          "It stops: a failed rule check stops it alone",
+          "It passes if the reviewer agent finds nothing",
         ],
         question:
-          "A judge scores a change on four dimensions. The average is high, but the score for the rule check is zero. Does the change pass?",
+          "A judge scores a change on four dimensions. The average is high, but the score for the rule check is zero. What happens to the change?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "An average can hide a zero. One failed dimension is sufficient to make the change wrong.",
+          },
+          {
+            at: 2,
+            why: "The silence of a reviewer agent is no approval. It does not repair a rule check that failed.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
@@ -786,15 +857,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "No. Under segregation of duties, the party that prepares a payment cannot approve it. Strong evidence does not change that. A person approves.",
+          "A person approves it. Under segregation of duties, the party that prepares a payment cannot approve it. Strong evidence does not change that.",
         options: [
-          "Yes: the evidence is strong",
-          "Yes, if the reviewer agent agrees",
-          "No: a person must approve it",
+          "Nothing more: the evidence is complete",
+          "A second agent approves the payment",
+          "A person approves the payment",
+          "The payment waits in a hold for a day",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "A hold gives a person time to stop the payment. But the control asks for a second party who approves, and a hold makes nobody look.",
+          },
         ],
         question:
-          "A supplier payment passes each check, and the reviewer agent finds nothing. May it go to the bank with no person?",
+          "A supplier payment passes each check, and the reviewer agent finds nothing. What must occur before it goes to the bank?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "For a payment, the control decides, not the evidence. One party cannot prepare and approve.",
+          },
+          {
+            at: 1,
+            why: "A second agent of the same team is not a second party. The control asks for a different party, and here that is a person.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
@@ -848,15 +936,25 @@ export default defineLesson({
       label: "The fast lane widens quietly",
       predict: {
         answer:
-          "The risky change sent to merge on evidence. The other mistake costs one more review. This mistake ships a defect that nobody saw.",
+          "The risky change that merges on evidence. The other mistake costs one more review. This mistake ships a defect that nobody saw.",
         options: [
-          "A low-risk change sent to a person",
-          "A risky change sent to merge on evidence",
-          "The two mistakes cost the same",
+          "The low-risk change: the queue returns",
+          "The risky change: nobody sees the defect",
+          "Neither: the monthly sample finds them",
         ],
         question:
           "The router can make two mistakes. It can send a low-risk change to a person, or a risky change to merge on evidence. Which mistake costs more?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "One more review costs some minutes of a person. The queue returns only when the router does this for many changes.",
+          },
+          {
+            at: 2,
+            why: "The sample finds a defect after it shipped. It measures the fast lane, but it does not stop the harm.",
+          },
+        ],
       },
       scene: scene(
         agent("line", {
@@ -955,15 +1053,25 @@ export default defineLesson({
       label: "Autonomy in stages",
       predict: {
         answer:
-          "Either one. The agent can be better, or the review became shallow. Only an independent sample of the work tells you which.",
+          "The number alone tells you too little. The agent can be better, or the review became shallow. An independent sample of the work tells you which.",
         options: [
-          "The agent became better",
-          "The owner reads less deeply",
-          "Either one: a sample tells",
+          "That the agent became better at the work",
+          "That the owner now reads less deeply",
+          "That you need an independent sample",
         ],
         question:
-          "The agent reads only exceptions now. Each week, the owner overrides it less. What does the fall in overrides tell you?",
+          "The owner reads only the exceptions now. Each week, she overrides the agent less. What does the fall in overrides tell you?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "This can be true. But an owner who reads less deeply also overrides less, and the number looks the same.",
+          },
+          {
+            at: 1,
+            why: "This can be true. But a better agent also needs fewer overrides, and the number looks the same.",
+          },
+        ],
       },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),

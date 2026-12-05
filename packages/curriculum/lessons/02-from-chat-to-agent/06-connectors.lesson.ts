@@ -19,27 +19,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The descriptions of all ten. In a harness that loads all tools at the start, a connector that you do not use still fills the context of each call.",
+        "The descriptions of all ten. A connector that you do not use still fills the context of each call.",
       options: [
-        "Only the tools of the one connector that you use",
+        "The descriptions of the one connector in use",
         "The tool descriptions of all ten connectors",
-        "Nothing until the agent uses a tool",
+        "No descriptions, until the agent calls a tool",
       ],
       question:
         "You enable ten connectors and use one of them. The harness loads all tools at the start. What does each call pay for?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "This harness loads the tools of each enabled connector at the start, used or not.",
+        },
+        {
+          at: 2,
+          why: "That is true only for a harness that loads descriptions when it needs them. This harness loads all at the start.",
+        },
+      ],
     },
     {
       answer:
-        "Text and code of that party. Its tool descriptions and results are part of the context, and its code acts for your agent.",
+        "Text and code of that party. The model reads its descriptions and results as part of the context, and its code acts for your agent.",
       options: [
-        "Text and code of that party, which the agent reads and uses",
-        "A second model",
-        "A larger context window",
+        "Text and code of that party, inside your agent",
+        "Results that are data only, with no instructions",
+        "A standard that checks its tools for safety",
       ],
       question:
-        "What does a connector from another party add to your agent, apart from useful tools?",
+        "A connector from another party gives your agent useful tools. What else comes with it?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The model reads a result as part of the context. A result can hold an instruction, and the model can follow it.",
+        },
+        {
+          at: 2,
+          why: "The standard says how a harness and a connector talk. It does not check the connector or its maker.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -104,13 +124,23 @@ export default defineLesson({
         answer:
           "No. Her harness describes and runs tools in its own way, so your sets do not fit. She must write them again.",
         options: [
-          "Yes, a tool works in every harness",
-          "Yes, after she copies your files",
-          "No, she must write them again",
+          "Yes: both harnesses reach the same three systems",
+          "No: her harness runs tools in a way of its own",
+          "Yes: each model reads the same tool descriptions",
         ],
         question:
           "You wrote three sets of tools for your harness. A colleague uses another harness. Can she use your sets?",
-        right: 2,
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The systems are the same, but you wrote each set for one harness, not for a system alone.",
+          },
+          {
+            at: 2,
+            why: "The model reads the descriptions, but the harness runs the tools. Her harness cannot run yours.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [1, 1] }),
@@ -255,13 +285,25 @@ export default defineLesson({
         answer:
           "An agreed standard for how a harness and a system talk. Then one connector for each system works in every harness that follows the standard.",
         options: [
-          "A standard that all harnesses follow",
-          "A copy of your tools for each harness",
-          "A stronger model",
+          "A public standard that each harness follows",
+          "A translator from your set to each harness",
+          "One harness that every team agrees to use",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "With one harness, one set of tools does serve everyone. But teams choose different harnesses for different work, and nobody can make them all change.",
+          },
         ],
         question:
           "Every harness needs the calendar tools in its own way. What lets one piece of work serve all harnesses?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Somebody must write a translator for each harness. The work still grows with each new harness.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [1, 1] }),
@@ -694,13 +736,25 @@ export default defineLesson({
         answer:
           "It can hold a hidden instruction, and the model can follow it. The model reads descriptions and results as part of the context, like your request.",
         options: [
-          "Nothing: the text is only data",
-          "It can hold an instruction that the model follows",
-          "It can change the model",
+          "It does nothing: the model reads it as data only",
+          "It gives the model an instruction to follow",
+          "It fills the context, and that is all it does",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "That is true, and the step before showed it. But the larger risk is in what the text says: the model can follow an instruction in it.",
+          },
         ],
         question:
           "The model reads the descriptions and the results of a connector as part of the context. One connector comes from an unknown maker. What can its text do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model has no separate place for data. It reads tool text as part of the context, like your request.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [1, 1] }),

@@ -22,27 +22,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "At the workspace. When most runs fail the same way, look at what they share. A new colleague can ask a person. An unattended agent cannot.",
+        "At the workspace. When most runs fail the same way, look at what they share.",
       options: [
-        "At the model",
-        "At the workspace that all the runs share",
-        "At each task",
+        "At the model, which is too weak for this work",
+        "At the workspace, which all of the runs share",
+        "At the tasks, which are possibly not clear enough",
       ],
       question:
-        "Most runs of an agent fail the same way, on different tasks. Where do you look first?",
+        "Most runs of an agent fail the same way, on different tasks. Other teams use the same model with success. Where do you look first?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The same model succeeds for other teams. Thus the model is not what makes these runs fail.",
+        },
+        {
+          at: 2,
+          why: "The tasks differ, but the failure is the same. A separate cause in each task is not likely.",
+        },
+      ],
     },
     {
       answer:
-        "The agent sees it in seconds. A rule in a head shows at review. A rule as a check shows at once.",
+        "The agent sees the fault in seconds, and the message can say the repair. Before, the rule showed only at review.",
       options: [
-        "The agent sees the fault in seconds, and the message can say the repair",
-        "The rule becomes less strict",
-        "Nothing",
+        "The agent learns of a fault in seconds, with its repair",
+        "The agent reads the rule before it starts each task",
+        "The reviewers no longer need to read the change",
       ],
       question:
         "A team rule lives only in the heads of the reviewers. What changes when the rule becomes an automatic check?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A check does not show the rule at the start. It runs on the work, and it speaks when the work breaks the rule.",
+        },
+        {
+          at: 2,
+          why: "A check covers one rule. A person still reads the change for all that no check tests.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -284,13 +304,25 @@ export default defineLesson({
         answer:
           "Write the setup as a program in the repository: one command that installs everything and starts the shop with test data. Secrets come from a store, so no step needs a person.",
         options: [
-          "Write a better prompt for the agent",
-          "Put the setup in the repository as a program",
-          "Let the agent wait until the colleague answers",
+          "A prompt that tells the agent to find the steps itself",
+          "A program in the repository that does the whole setup",
+          "A new page that lists each step and the password",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "Correct steps help. But the agent still does each step by hand and can miss one, and a password on a page is open to each reader.",
+          },
         ],
         question:
           "The agent cannot ask a person how to start the shop. The steps are in an old page and in the head of a colleague. What lets a fresh machine start the shop alone?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The steps are in the head of a colleague, and the agent cannot ask. No prompt gives it the password.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -406,15 +438,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The fast checks. The format step and simple rules answer in seconds on the machine. The full suite runs one time, at the end.",
+          "The fast checks. The format step and simple rules answer in seconds, so many tries fit in a run. The full suite runs one time, at the end.",
         options: [
-          "The full suite, because it finds the most",
+          "The full suite, because it finds the most failures",
           "The fast checks, because they answer in seconds",
-          "No checks before the review",
+          "A random half of the suite, because it costs half",
         ],
         question:
           "The full test suite takes forty minutes, and the line permits two rounds of the full checks. Which checks must give the first answer?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The full suite finds the most, but one answer takes forty minutes. Two rounds leave the agent almost no tries.",
+          },
+          {
+            at: 2,
+            why: "A random half is still slow. It also gives a different answer for the same work from try to try.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -534,13 +576,25 @@ export default defineLesson({
         answer:
           "Make the rule a check. The check finds the error in seconds, and its message tells the agent the rule and the repair.",
         options: [
-          "The engineer explains it at each review",
-          "A check tests the rule and says the repair",
-          "The agent reads all old pull requests",
+          "She writes the rule as a line in the instruction file",
+          "A check tests the rule, and its message says the repair",
+          "The agent reads the old pull requests that she rejected",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Now the agent can read the rule. But a line in the instruction file is advice: nothing stops a change that ignores it.",
+          },
         ],
         question:
           "The engineer rejects a pull request because of a rule of the team. The rule was only in her head. How can the agent learn the rule before review?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "Old pull requests fill the context, and the agent must guess the rule from them. Nothing confirms that the guess is correct.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),

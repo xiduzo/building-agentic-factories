@@ -21,26 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The wait ends. The faults stay, unless other evidence catches them.",
+        "The wait ends, and the faults that the reader caught stay. Only evidence from outside the builder can catch them now.",
       options: [
-        "The wait ends. The faults that the reader caught stay",
-        "The wait and the faults both end",
-        "Nothing changes",
+        "The wait ends, and the checks now catch those faults",
+        "The wait ends, and those faults now reach the product",
+        "The wait ends, and fewer faults come from tired readers",
       ],
       question:
-        "A team removes the human reader from its line. What ends, and what stays?",
-      right: 0,
+        "A team removes the human reader from its line and merges on the checks. What happens to the wait, and to the faults that the reader caught?",
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The checks did not catch those faults before. The agents could see the checks and satisfy them.",
+        },
+        {
+          at: 2,
+          why: "A tired reader skims, but still catches some faults. With no reader, nothing catches them.",
+        },
+      ],
     },
     {
       answer:
-        "When the builder cannot change it. Evidence that the builder controls proves little.",
+        "Evidence can replace reading only when the builder cannot change it. Such a check fails before the change and passes after it.",
       options: [
-        "When there is much of it",
-        "When the agent is sure",
-        "When it comes from something that the builder cannot change",
+        "A full set of tests that the builder wrote for the change",
+        "A reviewer agent that reads the change and finds no problem",
+        "A check that the builder agent could not read or change",
       ],
-      question: "When can evidence replace reading?",
+      partly: [
+        {
+          at: 1,
+          why: "A fresh reviewer is outside the builder, so its findings are evidence. But silence is not proof: a reviewer agent misses some problems.",
+        },
+      ],
+      question:
+        "A line merges changes that no person reads. Which evidence can take the place of the reading?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The builder wrote those tests. They show what the builder believed, not that the change is right.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -92,15 +115,15 @@ export default defineLesson({
         "People describe factories with ladders of levels. The ladders differ, but they put the large step at the same point. At that point a person stops reading the work, not writing it.",
         {
           at: "reader",
-          text: "Thus, use one axis. In a light factory a person merges, with the evidence to look at. In a dark factory nobody reads the work.",
+          text: "Thus, use one axis. In a light factory a person reads each result and merges it, with the evidence to look at. In a dark factory no person reads each result before it merges.",
         },
-        "The name comes from plants that operate with the lights off, because no people work there.",
+        "Dark does not mean no oversight. People still read samples of the unread work, the exceptions, and the evidence over time. A named person owns the rule. The name comes from plants that operate with the lights off.",
       ],
       callout:
-        "Light: a person merges with evidence. Dark: nobody reads the work. That is the axis.",
+        "Light: a person reads each result before the merge. Dark: no person reads each result. Oversight stays in both: samples, exceptions and a named owner.",
       chapter: "insight",
       id: "one-axis",
-      label: "One axis: who reads the work",
+      label: "One axis: who reads each result",
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
@@ -139,15 +162,25 @@ export default defineLesson({
       label: "Dark: no queue, and no reader",
       predict: {
         answer:
-          "They increase. The reader caught faults too. The agents could see the checks and satisfy them.",
+          "They increase. The reader caught faults that the checks miss, and those faults now reach the product.",
         options: [
-          "They stay the same: the checks catch them",
-          "They increase: the reader caught faults too",
-          "They decrease: tired readers caused them",
+          "They stay the same: the checks catch what the reader caught",
+          "They increase: the reader caught faults that the checks miss",
+          "They decrease: tired readers skimmed and let faults pass",
         ],
         question:
           "You remove the reader and merge each change that passes the checks. The wait ends. What happens to the faults found after the merge?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agents could see the checks and satisfy them. The reader caught faults that those checks do not see.",
+          },
+          {
+            at: 2,
+            why: "A tired reader lets some faults pass, but still catches others. With no reader, nobody catches them.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -272,15 +305,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "You need evidence from outside the agent that wrote the change. That is a check that the builder did not write, and the findings of a fresh reviewer.",
+          "Evidence from outside the builder: a check that it did not write, and the findings of a fresh reviewer.",
         options: [
-          "The word of the builder that it works",
-          "Evidence that the builder did not write",
-          "A longer description of the change",
+          "A summary of the change, with the reasons of the builder",
+          "A passing set of tests that the builder wrote for it",
+          "Evidence from a source that the builder cannot change",
         ],
         question:
           "Nobody will read this change line by line. What do you need to see before you let it merge?",
-        right: 1,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A summary is the word of the builder. It comes from the party that you want to check.",
+          },
+          {
+            at: 1,
+            why: "An agent can write tests that pass on wrong code. Tests by the builder prove little about its own change.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -419,15 +462,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The help-text factory. The evidence is the same, but the rules keep a named person at each payment release. So the payment factory stays light at that release.",
+          "The help texts can go far. The evidence is the same, but the rules keep a named person at each payment release.",
         options: [
-          "The help-text factory",
-          "The payment factory",
-          "Both the same",
+          "Each as dark as the strength of its evidence pack allows",
+          "The help texts far, and the payments only to the release",
+          "The payments far, because code can recompute each sum",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Evidence does decide for work with low risk. But for payments the rules keep a named person at the release, however strong the evidence is.",
+          },
         ],
         question:
-          "Two factories have the same agents and the same evidence packs. One writes help texts. One prepares supplier payments. Which one can let a person read less?",
-        right: 0,
+          "Two factories have the same agents and the same evidence packs. One writes help texts. One prepares supplier payments. How dark can each go?",
+        right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A sum that code recomputes is good evidence. But the rules still keep a named person at each payment release.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -507,12 +562,12 @@ export default defineLesson({
     },
     {
       body: [
-        "One axis separates factories: a person merges with evidence, or nobody reads the work. Evidence can replace reading when the builder cannot write it.",
-        "Set the dial for each change, as with review by consequence. A named person owns that rule, as with the audit trail. For payments, hiring and public text, the rules keep a person.",
+        "One axis separates factories: a person reads each result before the merge, or no person does. Dark is not the absence of oversight. People still read samples and exceptions, and a named person owns the rule, as with the audit trail.",
+        "Evidence can replace reading when the builder cannot write it. Set the dial for each change, as with review by consequence. For payments, hiring and public text, the rules keep a person.",
         "Published factories at scale are light. The dark factories report on themselves.",
       ],
       callout:
-        "Next: design a small factory from an empty page. The first thing that breaks is not technical.",
+        "Next: a design sheet of seven questions, and a small factory from an empty page. The first thing that breaks is not technical.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

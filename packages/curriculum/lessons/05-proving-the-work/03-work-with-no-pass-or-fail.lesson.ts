@@ -21,27 +21,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "It does not say what to fix. A rubric changes one question of taste into small questions with a yes or a no.",
+        "The score hides the reason, so it does not say what to fix. A rubric changes one question of taste into small questions with a yes or a no.",
       options: [
-        "A score tells you how much the judge liked the mail, not what to fix",
-        "A score costs too much",
-        "A score is too strict",
+        "A score does not say what to fix in the mail",
+        "A judge is a model, so its score means nothing",
+        "A scale of ten is too coarse to show a small fault",
       ],
       question:
         "An agent writes campaign mails. No test can return pass or fail. A judge gives each mail a score from one to ten. What is wrong with that?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A judge can be useful. Give it small questions with a yes or a no, and compare it with a person.",
+        },
+        {
+          at: 2,
+          why: "A finer scale hides the reason too. No number says what to fix.",
+        },
+      ],
     },
     {
       answer:
-        "When someone opened the source. A figure or a citation is a claim until then. Make that a step of the work.",
+        "When a person or a tool opens the source and finds it there. Until then the figure is a claim.",
       options: [
-        "When the agent says that it checked",
-        "When the figure looks probable",
-        "When someone opened the source",
+        "When the agent reports that it checked the source",
+        "When a judge reads the report and passes it",
+        "When a person or a tool finds it in the source",
       ],
       question:
         "A report from an agent quotes a figure and names a source. When is the figure more than a claim?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "That report is more text from the model. It can be wrong as the figure can.",
+        },
+        {
+          at: 1,
+          why: "A judge that reads only the report cannot see the source.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -88,15 +108,27 @@ export default defineLesson({
       label: "A score from one to ten",
       predict: {
         answer:
-          "Little. A seven does not say what is wrong or what to fix. And nobody can say what makes a draft a seven and not a six.",
+          "Only how much the judge liked each draft. A seven hides the reason: a wrong price or a wrong tone. Nobody can say what makes a draft a seven and not a six.",
         options: [
-          "The two drafts are equally good",
-          "Little: not what is wrong, and not what to fix",
-          "Each draft needs three more points",
+          "That the two drafts are about equally good",
+          "That the judge liked both, but not what to fix",
+          "That the judge was not sure and chose the middle",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A judge that is not sure does pick a number in the middle. But a seven from a sure judge also does not say what to fix.",
+          },
         ],
         question:
           "You ask a second model to grade each draft from one to ten. Two very different drafts both get a seven. What does the seven tell you?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "One draft can have a wrong price and the other a wrong tone. The same score hides that difference.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -250,15 +282,30 @@ export default defineLesson({
       label: "Test the judge before you trust it",
       predict: {
         answer:
-          "When its grades agree with the labels of a person on the same drafts. A clear reason can still be wrong, and a strong model can still apply a rule that you did not mean.",
+          "When its grades agree with the labels of a person on the same drafts. Measure that before you let the judge grade alone.",
         options: [
-          "When it explains each grade",
-          "When its grades agree with the labels of a person on the same drafts",
-          "When it is a stronger model than the writer",
+          "When it gives a clear reason for each grade",
+          "When its grades agree with the labels of a person",
+          "When it runs on a stronger model than the writer",
+          "When it gives the same grade on a second run",
         ],
         question:
           "The judge now grades every draft against the rubric. When can you trust its grades?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A clear reason can still be wrong. A model writes a reason as easily as a grade.",
+          },
+          {
+            at: 2,
+            why: "A strong model can still apply a rule that you did not mean.",
+          },
+          {
+            at: 3,
+            why: "A judge can give the same wrong grade two times. A stable grade is not always a correct grade.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -583,15 +630,30 @@ export default defineLesson({
       label: "A figure is a claim until someone opens the source",
       predict: {
         answer:
-          "Nobody knows yet. A model can write a citation that looks exact for a case that does not exist. Only the source can show it.",
+          "Nobody knows yet. Only the source can show that the case exists and that it holds the figure.",
         options: [
-          "Yes: the judge passed it",
-          "Nobody knows until someone opens the source",
-          "Yes: the model quotes the case word for word",
+          "Probably: the judge passed each item of the rubric",
+          "Unknown: nobody opened the source of the citation",
+          "Probably: the letter quotes the case word for word",
+          "Probably not: a model invents such exact details",
         ],
         question:
           "A draft letter for a legal team cites a court case and quotes a figure from it. The judge passes every item of the rubric. Is the citation correct?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The judge reads only the draft. It cannot see if the case exists.",
+          },
+          {
+            at: 2,
+            why: "A model can write a quote that looks exact for a case that does not exist.",
+          },
+          {
+            at: 3,
+            why: "Many citations from a model are correct. You cannot tell which ones until you open the source.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

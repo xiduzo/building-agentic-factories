@@ -35,15 +35,17 @@ const sound: Lesson = {
   recall: [
     {
       answer: "The model answers.",
-      options: ["You", "The model"],
+      options: ["A person", "The model"],
       question: "Who answers?",
       right: 1,
+      wrong: [{ at: 0, why: "A person asks." }],
     },
     {
       answer: "You ask.",
-      options: ["You", "The model"],
+      options: ["A person", "The model"],
       question: "Who asks?",
       right: 0,
+      wrong: [{ at: 1, why: "The model answers." }],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -377,10 +379,91 @@ describe("the content rules", () => {
     ).toHaveLength(1);
     expect(
       lessonProblems(
-        withStep(1, { predict: { ...predict, options, right: 1 } }),
+        withStep(1, {
+          predict: {
+            ...predict,
+            options,
+            right: 1,
+            wrong: [{ at: 0, why: "You ask." }],
+          },
+        }),
         {}
       )
     ).toEqual([]);
+  });
+
+  it("refuse a right option that its length gives away", () => {
+    const predict = {
+      answer: "A check.",
+      options: ["A promise", "The output of a check that returns pass or fail"],
+      question: "What do you ask for?",
+      right: 1,
+      wrong: [{ at: 0, why: "A promise proves nothing." }],
+    };
+    expect(lessonProblems(withStep(1, { predict }), {})).toHaveLength(1);
+    const even = { ...predict, options: ["A promise", "A check"] };
+    expect(lessonProblems(withStep(1, { predict: even }), {})).toEqual([]);
+  });
+
+  it("refuse a lesson in which the longest option is right most of the time", () => {
+    const question = {
+      answer: "The model answers.",
+      options: ["You do", "The model does"],
+      question: "Who answers?",
+      right: 1,
+      wrong: [{ at: 0, why: "You ask." }],
+    };
+    const again = { ...question, question: "Who answers then?" };
+    expect(
+      lessonProblems({ ...sound, recall: [question, again] }, {})
+    ).toHaveLength(1);
+  });
+
+  it("refuse an option that points at another option", () => {
+    const predict = {
+      answer: "The model.",
+      options: ["You", "The model", "None of these"],
+      question: "Who answers?",
+      right: 1,
+      wrong: [
+        { at: 0, why: "You ask." },
+        { at: 2, why: "One of them answers." },
+      ],
+    };
+    expect(lessonProblems(withStep(1, { predict }), {})).toHaveLength(1);
+  });
+
+  it("want one reason for each option but the right one", () => {
+    const predict = {
+      answer: "The model.",
+      options: ["A person", "The model", "The harness"],
+      question: "Who answers?",
+      right: 1,
+    };
+    const person = [{ at: 0, why: "A person asks." }];
+    const sender = [{ at: 2, why: "It sends the answer on." }];
+    const problems = (change: object) =>
+      lessonProblems(withStep(1, { predict: { ...predict, ...change } }), {});
+    expect(problems({ partly: sender, wrong: person })).toEqual([]);
+    expect(problems({ wrong: [...person, ...sender] })).toEqual([]);
+    // No reason for the harness; a reason for the right option; an option
+    // that the question does not have; two reasons for one option.
+    expect(problems({ wrong: person })).toHaveLength(1);
+    expect(
+      problems({ partly: sender, wrong: [...person, { at: 1, why: "No." }] })
+    ).toHaveLength(1);
+    expect(
+      problems({ partly: sender, wrong: [...person, { at: 3, why: "No." }] })
+    ).toHaveLength(1);
+    expect(
+      problems({ partly: sender, wrong: [...person, ...sender] })
+    ).toHaveLength(1);
+    // Each wrong option right in part leaves no plain mistake.
+    expect(problems({ partly: [...person, ...sender] })).toHaveLength(1);
+    // A reason is text of the lesson: no number in it.
+    expect(
+      problems({ partly: sender, wrong: [{ at: 0, why: "A person asks 3." }] })
+    ).toHaveLength(1);
   });
 
   it("want two recall questions, each with a right option that it has", () => {

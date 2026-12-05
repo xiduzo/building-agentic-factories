@@ -18,27 +18,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The handoff carries only what the sender wrote. A good handoff says what the sender did, what it did not do, and what it is not sure about.",
+        "A handoff carries only what the sender wrote. The worker cannot see the context of the planner, and it does not know what is absent. So a good handoff states limits and doubts.",
       options: [
-        "The handoff carried only what the planner wrote, not what the planner knew",
-        "The worker ignored the message",
-        "The worker used a weaker model",
+        "The message held less than the planner knew",
+        "The worker did not ask before it chose",
+        "The worker ran on a model that was too weak",
       ],
       question:
         "A planner gives a task to a worker in a short message. Later the worker makes a choice that the planner knew was wrong. Why?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A worker asks when it knows that something is absent. Here the message gave no sign of a rule, so the worker saw nothing to ask about.",
+        },
+        {
+          at: 2,
+          why: "A stronger model also has only the message. It cannot know a rule that the planner did not write.",
+        },
+      ],
     },
     {
       answer:
-        "For wide jobs with separate pieces and a strong check. For other jobs, one writer is cheaper and safer.",
+        "The pieces must be separate, or the decisions of the workers clash. The check must be strong, or nothing catches a wrong piece. For other jobs, one writer is cheaper and safer.",
       options: [
-        "For each job",
-        "When the job is urgent",
-        "For a wide job of separate pieces, with a strong check",
+        "A wide job of linked pieces, with a strong planner",
+        "A wide job with a near deadline, on a strong model",
+        "A wide job of separate pieces, with a strong check",
       ],
       question:
-        "When is a planner with several workers that write worth its cost?",
+        "A planner with several workers that write costs more than one writer. For which job is it worth that cost?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The workers cannot see each other. When the pieces are linked, their decisions clash, and no planner can write each decision into a brief.",
+        },
+        {
+          at: 1,
+          why: "A deadline does not make the pieces separate, and a strong model does not catch a wrong piece. That needs a check.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -130,15 +150,25 @@ export default defineLesson({
       label: "The handoff loses things",
       predict: {
         answer:
-          "Each worker guesses. A worker has only the brief, and the knowledge about tax stays in the context window of the planner.",
+          "Each worker guesses. A worker has only the brief, and the rule about tax stays in the context window of the planner.",
         options: [
-          "Each worker asks the planner",
+          "Each worker asks the planner about tax",
           "Each worker guesses in its own way",
-          "Each worker reads the window of the planner",
+          "Each worker shows tax, as the planner wants",
         ],
         question:
           "The planner knows that each price must show tax. Its brief is one line: rebuild this page in the new design. What do the workers do about tax?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A worker does not ask about a rule that it does not know exists. The brief gives no sign that tax matters.",
+          },
+          {
+            at: 2,
+            why: "The worker cannot see what the planner wants. That knowledge is in the context window of the planner, not in the brief.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -272,15 +302,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Write more into the handoff, in both directions. The brief says what done means and where the limits are. The result adds doubts and changes of plan.",
+          "The two directions each need more. The brief states the goal, the limits and what done means. The result adds doubts and changes of plan.",
         options: [
-          "Write more, in both directions",
-          "Let the workers talk to each other",
-          "Give each worker a stronger model",
+          "A full brief, and a result that names doubts",
+          "A full brief, and a result that says done",
+          "The whole context window of the planner",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "The full brief stops the guesses of the workers. But the doubt of a worker about a broken price still does not reach the planner.",
+          },
         ],
         question:
-          "Workers return wrong pages and do not report their doubts. A worker cannot see the context window of the planner. What do you change in the handoff?",
+          "Workers return wrong pages and do not report their doubts. A worker cannot see the context window of the planner. What do you put in the handoff?",
         right: 0,
+        wrong: [
+          {
+            at: 2,
+            why: "A full window hides the task between things that the worker does not need. It also brings nothing back from the worker.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -329,15 +371,25 @@ export default defineLesson({
       label: "A guess in shared notes reads as a fact",
       predict: {
         answer:
-          "Possibly nothing. The three workers read the same notes. If one of them wrote a guess there, the other two copied it. Agreement counts only when the sources are separate.",
+          "Only that one note reached three workers. If one worker wrote a guess there, the others copied it. Agreement counts only when the sources are separate.",
         options: [
-          "The rate is right",
-          "Three separate sources agree",
-          "Possibly nothing: it can be one copied guess",
+          "That the rate is probably right",
+          "That three workers found the same rate",
+          "That one note reached three workers",
         ],
         question:
           "Three workers use the same tax rate on their pages. All three read one shared notes file. What does their agreement prove?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "Three copies of one note are not more probable than the note. If the note is a guess, each page holds the same guess.",
+          },
+          {
+            at: 1,
+            why: "Possibly one worker found it, or guessed it. The others read it in the shared notes and did not look for it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -535,13 +587,23 @@ export default defineLesson({
         answer:
           "Each worker repairs the header itself. No worker knows that the others do the same, so three repairs go to the same lines.",
         options: [
-          "It waits for the planner",
+          "It waits for the planner to act",
           "It repairs the header itself",
           "It reports the error and continues",
         ],
         question:
           "The page header breaks, and each page uses it. The site check now fails for each worker, with the same error. Each worker wants its check to pass. What does a worker do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Nothing in its brief tells the worker to wait. Its goal is a check that passes, so it acts on the error that it sees.",
+          },
+          {
+            at: 2,
+            why: "That is the better behavior, but the worker cannot continue. Its own check fails until the header works, so it repairs the header.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

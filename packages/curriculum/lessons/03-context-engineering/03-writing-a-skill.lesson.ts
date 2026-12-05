@@ -19,26 +19,48 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The tests. Then you know what the skill must fix, and you see when it works. Keep them next to the skill.",
+        "A run of the tests with no skill shows what fails today. The same tests show later that the skill works.",
       options: [
-        "The full procedure, with each detail",
-        "A long description",
+        "The description that tells the model when to load it",
+        "The steps, in the words that you say to the agent",
         "The tests that show what the skill must fix",
       ],
       question:
         "You write a skill for a task that you explain each week. What do you write first?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The description matters, but without tests you cannot see if it loads the skill at the right moment.",
+        },
+        {
+          at: 1,
+          why: "Steps that you write first can repeat what the agent does right already. The tests show which steps the agent needs.",
+        },
+      ],
     },
     {
       answer:
-        "Only what the agent cannot know. Each extra line uses room when the skill loads.",
+        "The agent writes a clear sentence without help. It cannot know your sources, your order or your limits. Each extra line uses room when the skill loads.",
       options: [
-        "All that you know about the subject",
-        "Only the things that the agent cannot know",
-        "General advice on good work",
+        "Each step of the task, with no step left out",
+        "The things that the agent cannot know without you",
+        "The background that you give a new colleague",
       ],
-      question: "Which lines belong in a skill?",
+      partly: [
+        {
+          at: 0,
+          why: "The steps are the body, so this is near. But a step that the agent does right without help needs no line, and it uses room.",
+        },
+      ],
+      question: "Which lines belong in the body of a skill?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "A new colleague needs much that the agent knows already. Those lines use room and add nothing.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -86,15 +108,25 @@ export default defineLesson({
       label: "It lives in your head",
       predict: {
         answer:
-          "The agent does what seems likely. It keeps nothing from last Friday, and it cannot know that you did not give a step.",
+          "The agent has no rule for the notes, so it does what seems likely. That can put a note in the draft.",
         options: [
-          "It asks you about internal notes",
-          "It does what seems likely",
-          "It uses the steps of last Friday",
+          "It asks you if the notes can go in",
+          "It does what seems likely for an update",
+          "It leaves them out, as it did last Friday",
         ],
         question:
           "One Friday you are in a hurry. You do not say that internal notes stay out of the update. What does the agent do with those notes?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent cannot know that a step is absent. It sees nothing to ask about.",
+          },
+          {
+            at: 2,
+            why: "The agent keeps nothing from last Friday. This session holds only what you typed today.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "again" }),
@@ -253,15 +285,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Before the body. A run with no skill shows what fails today, so you write only what fixes it. The same tests show later that the skill works.",
+          "A run with no skill shows what fails today, so you write only what fixes it. The same tests show later that the skill works.",
         options: [
-          "After the skill works",
+          "After you write the body",
           "Before you write the body",
-          "When a colleague complains",
+          "When the skill fails on a real ask",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A real ask that fails does become a test. But if you wait for it, you write the body with no view of what it must fix.",
+          },
         ],
         question:
           "You want to write the Friday skill. When do you write the asks that test it?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Tests that come after the body only confirm what you wrote. They do not show which lines the agent needed.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -417,15 +461,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Do the task one time with the agent and keep the things that you had to say. A thing that the agent did right without help needs no line.",
+          "The things that you had to say are the things that the agent cannot know. A thing that the agent did right without help needs no line.",
         options: [
-          "Write all that you know about the task",
-          "Do the task once and keep what you said",
-          "Let the agent write its own steps",
+          "Write the full task as for a new colleague",
+          "Do the task once and keep what you had to say",
+          "Ask the agent to write the steps of the task",
         ],
         question:
           "You want to write the procedure for the agent. How do you find what the procedure must contain?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A text for a new colleague holds much that the agent knows already. Those lines use room when the skill loads.",
+          },
+          {
+            at: 2,
+            why: "The agent writes the steps that seem likely. It cannot know your sheet or your limits before you say them.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -528,15 +582,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "What the skill does and when to use it, in the words that people use when they ask for that task.",
+          "The model compares the ask with the line. So the line names the task and the moment, in the words that people use when they ask.",
         options: [
-          "What the skill does, in general words",
+          "What the skill does and how it does it",
           "What the skill does and when to use it",
-          "The first steps of the body",
+          "What the skill covers, in broad words",
         ],
         question:
           "The model has only one line to decide from. What must that line say to make the skill load on Friday?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "How the skill does the task belongs in the body. The line must name the moment, or the model does not see when to ask for it.",
+          },
+          {
+            at: 2,
+            why: "Broad words fit every ask, also the wrong ones. Then the skill loads for tasks that its steps do not fit.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -665,15 +729,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The skill loads, because a contract mail is also a text for a client. Then the steps for the weekly update steer a task that they do not fit.",
+          "A contract mail is also writing for a client, so the skill loads. Then the steps for the weekly update steer a task that they do not fit.",
         options: [
-          "The skill loads and steers the wrong task",
-          "The skill stays quiet",
-          "The skill loads, and the agent ignores it",
+          "The skill loads, and its steps steer the contract mail",
+          "The skill loads, and the model sees that it does not fit",
+          "The skill stays quiet, because the body is about updates",
         ],
         question:
           "To be safe, you change the description to: use this for any writing for a client. Then you ask for a contract mail. What happens?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Loaded instructions are advice that the model usually follows. It does not put them aside because the task is different.",
+          },
+          {
+            at: 2,
+            why: "The model sees only the description when it decides. The body cannot keep the skill quiet.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

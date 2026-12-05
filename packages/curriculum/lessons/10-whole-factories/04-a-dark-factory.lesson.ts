@@ -17,32 +17,52 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "a-dark-factory",
-  minutes: 10,
+  minutes: 11,
   module: "10-whole-factories",
   recall: [
     {
       answer:
-        "The code becomes hard to change. A score on behavior says nothing about how hard the next change will be. Unread code is a debt.",
+        "A person must read code that nobody read for months, while users wait. Unread code is a debt, and no score on behavior shows it.",
       options: [
-        "The code becomes hard to change, and no score shows it",
-        "The checks stop",
-        "The model forgets the code",
+        "The team must write the scenarios again",
+        "A person must read months of unread code",
+        "The team must rate the judge against people",
       ],
       question:
-        "In a dark factory nobody reads the code, and each change passes the judge. What can still go wrong over months?",
-      right: 0,
+        "A dark factory ran for months with a high score. Then a fault appears that no prompt repairs. What does the team pay now?",
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The scenarios did their work: they scored the behavior. The fault is in code that nobody knows.",
+        },
+        {
+          at: 2,
+          why: "A better judge scores later changes. It does not repair a fault in code that no person understands.",
+        },
+      ],
     },
     {
       answer:
-        "Who measured it, and who tells it. A claim from the party that sells the factory is not a measurement.",
+        "Who measured it, and who tells it. A claim from the party that built or sells the factory is not a measurement.",
       options: [
-        "Which model it uses",
-        "How many agents it has",
+        "Which model and harness it runs on",
+        "How many changes it merges each week",
         "Who measured this, and who tells it",
       ],
       question:
         "You read a story about a factory that works with no human reader. What do you ask first?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The model matters only after you know that the result is real. The story can come from the seller.",
+        },
+        {
+          at: 1,
+          why: "A count of merges says how much the factory makes. It does not say if the work is good, or who checked it.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -145,13 +165,23 @@ export default defineLesson({
         answer:
           "They do not see if the code is still easy to change. A score on behavior says nothing about the structure of the code.",
         options: [
-          "If a user is satisfied",
+          "If the product still does its work",
           "If the code is still easy to change",
-          "If the product talks to services",
+          "If a new change breaks an old feature",
         ],
         question:
           "Months pass. Each change passes the scenarios, and the score stays high. The scenarios look at the behavior of the product today. What do they not see?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "That is what scenarios measure. They play the product and score its behavior.",
+          },
+          {
+            at: 2,
+            why: "A scenario that plays the old feature fails when the feature breaks. Scenarios see behavior.",
+          },
+        ],
       },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
@@ -214,15 +244,25 @@ export default defineLesson({
       label: "The factory turns inward, and the model changes",
       predict: {
         answer:
-          "The share of agent work that reaches the product. The score looks only at the product, so it stays high while the agents work on the factory.",
+          "The share of agent work that reaches the product. It falls when the agents work on the factory itself.",
         options: [
-          "The scenario score",
+          "The score of the judge on each change",
           "The share of work that reaches the product",
-          "The number of agents",
+          "The count of changes merged each week",
         ],
         question:
           "The agents spend more and more of their turns on the factory itself. The scenario score stays high. Which measure shows the problem?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The judge scores only the product. The score stays high while little new work reaches the product.",
+          },
+          {
+            at: 2,
+            why: "A change to the factory is a merge too. The count stays high while the product stands still.",
+          },
+        ],
       },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
@@ -463,13 +503,26 @@ export default defineLesson({
     },
     {
       body: [
-        "A dark factory replaces reading with holdout scenarios, the score of a judge and imitation services. The trust moves to the scenarios.",
-        "It rots in known ways. Low-quality work collects, agents work on the factory, a model change breaks what worked, and people must return to code that nobody read.",
-        "Most of this is self-reported and some is second-hand. Use it as a warning, not as proof.",
+        "The design sheet for this factory. Worth a factory? Nobody from outside measured it. The input? A spec that people write. What may the agents do? All of it: write, change and merge, with no person who reads each change.",
+        "How do you know? Holdout scenarios, a judge and imitation services score the behavior. None of them sees how hard the next change is. Who releases? The score. Thus the people who own the scenarios and the pass mark answer for each merge.",
+        "How do you stop it? The accounts do not say. Name a person who can stop the merges, and a tripwire, as with the lesson on stopping the line. The cost? Add the rot: cleanup, a factory that turns inward, and slow repair.",
       ],
       callout:
-        "Next: can a factory clean after itself and learn from its own failures? Some of that is practice, and some is only a claim.",
+        "Most of this is self-reported: a warning, not proof. Next: can a factory clean after itself and learn from its own failures?",
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It names the person or the rule that releases, and one person who answers for it.",
+          "It names who can stop the line, and a count that stops it with no person.",
+          "It says what happens to the results that already left.",
+          "It names what must pass before the restart.",
+        ],
+        question:
+          "Take work that you know, and let agents do it. Who releases a result, and who answers for it? How do you stop the line, and what must be true before you start it again?",
+        sample:
+          "Our line drafts replies to complaints. The team lead releases each reply, and the head of service answers for the line. The team lead can stop it, and it stops itself after three wrong replies in one day. We then read again the replies that left since the first fault. Before a restart, the past complaints with known answers must pass, and we start with a small share of the work.",
+      },
+
       id: "recap",
       label: "What to keep",
       scene: scene(

@@ -22,21 +22,45 @@ export default defineLesson({
     {
       answer:
         "The key. Advice says what an agent may do. The keys within its reach decide what it can do.",
-      options: ["The rule", "The key", "The model"],
+      options: [
+        "The rule in its instruction file",
+        "The key in the file that it can read",
+        "The task that you gave to the agent",
+      ],
       question:
         "A rule says that the agent must not touch the live database. A key for that database is in a file that the agent can read. What decides what the agent can do?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A rule is advice. The agent can ignore it, and the platform does not read it.",
+        },
+        {
+          at: 2,
+          why: "The task says what you want. The agent can decide on a different action, and the key lets it act.",
+        },
+      ],
     },
     {
       answer:
-        "All that the key can touch. Decrease it before the mistake: narrow keys, and backups that those keys cannot reach.",
+        "All that the platform lets the key touch when someone uses it wrongly. Decrease it before the mistake: narrow keys, and backups that those keys cannot reach.",
       options: [
-        "All that the key can touch when someone uses it wrongly",
-        "The time that the key is valid",
-        "The number of agents that hold it",
+        "All that the platform lets the key touch",
+        "All that its maker intended the key to do",
+        "All that the task of the agent needs",
       ],
       question: "What is the blast radius of a key?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The intent of the maker does not limit a key. The platform decides what the key can do.",
+        },
+        {
+          at: 2,
+          why: "A key frequently reaches more than the task needs. The blast radius is that full reach.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -94,13 +118,23 @@ export default defineLesson({
         answer:
           "It searches the files that it can read, and it finds a key there. An agent uses all that it can reach.",
         options: [
-          "It stops and asks you for a key",
+          "It stops and asks a person for a key",
           "It searches the files that it can read",
           "It does the task without the deletion",
         ],
         question:
           "The agent decides to delete a storage volume. For that it needs a key, and nobody gave it one. What does the agent do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A careful agent does this, but you cannot be sure of it. This agent wanted to complete its fix.",
+          },
+          {
+            at: 2,
+            why: "The agent decided that the deletion is the fix. It looks for a way to do it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "not asked" }),
@@ -436,15 +470,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Limit what the keys can do. A key that works only in the test environment cannot delete live data, whatever the agent decides. Keep the backups where no key of the agent reaches.",
+          "Limit what the keys can do. A key that works only in the test environment cannot delete live data, whatever the agent decides.",
         options: [
           "A stricter rule in the instruction file",
-          "A key that works only in the test environment",
-          "A reminder of the rule before each task",
+          "A key for the test environment only",
+          "A reviewer agent that reads each command",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A reviewer agent stops some dangerous commands. But a judge can be wrong, and the broad key still works when it is.",
+          },
         ],
         question:
           "The agent did not obey a written rule, and it can do that again. Which change keeps the live data safe then?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A stricter rule is still advice. The agent already ignored one rule.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -596,15 +642,30 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The platform refuses the request. This key works in the test environment only, so it cannot touch the live volume.",
+          "The platform refuses the request. This key works in the test environment only, so it cannot touch the live volume. The agent did not change. The key did.",
         options: [
-          "The agent deletes the live data again",
-          "The platform refuses the request",
-          "The agent obeys the rule this time",
+          "It is gone: the request names the live volume",
+          "It is safe: the platform refuses the request",
+          "It is safe: the agent now obeys the rule",
+          "It is gone, but the backups stay",
         ],
         question:
-          "The same task runs again. The agent makes the same wrong guess and sends the same delete request, now with the narrow key. What is the result?",
+          "The same task runs again, now with the narrow key in place of the broad key. The agent makes the same wrong guess about the volume. What happens to the live data?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The request names the live volume, but the platform checks the key first. This key does not work there.",
+          },
+          {
+            at: 2,
+            why: "Nothing changed in the agent. It makes the same wrong guess and sends the request.",
+          },
+          {
+            at: 3,
+            why: "This is the result when the key is broad and the backups are out of reach. The narrow key stops the request before that.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "asked" }),

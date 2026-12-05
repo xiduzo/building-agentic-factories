@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The task length at which it succeeds half the time. At the horizon, the agent fails as often as it succeeds.",
+        "Half. The horizon is the task length, in the time of a skilled person, at which the model succeeds half the time.",
       options: [
-        "The model can work for that long without a stop",
-        "The model always completes tasks of that length",
-        "The task length, in the time of a person, at which the model succeeds half the time",
+        "The model can work for that long before its results get worse",
+        "The model completes nearly all tasks that take a person that long",
+        "The model completes half of the tasks that take a person that long",
       ],
       question:
         "A report gives a time horizon of several hours for a model. What does that figure mean?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The figure is not the time that the model runs. It is the time that a person needs for the task.",
+        },
+        {
+          at: 1,
+          why: "The figure is not a promise. At that task length, the model fails as frequently as it succeeds.",
+        },
+      ],
     },
     {
       answer:
-        "Less. Use the published figure for direction, and your own count for decisions.",
+        "Fewer than half. The figure is for clean test tasks that a program can score. Your tasks hold unwritten goals and need judgment.",
       options: [
-        "More, because your tasks are real",
-        "Less, because your work is less clean than the test tasks",
-        "The same",
+        "About half succeed, because that is what the figure measures",
+        "Fewer than half succeed, because your work is less clean",
+        "More than half succeed, because you know your own tasks well",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "This is the correct reading of the figure for the test tasks. Your own tasks are messier than the test tasks, so expect less.",
+        },
       ],
       question:
-        "You plan your own work from a published time horizon. What do you expect on your own tasks?",
+        "A new report gives a time horizon for the model that you use. You give the model your own tasks of that length. What do you expect?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "What you know is not in the task. Part of the goal stays in your head, and the agent does not see it.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -148,11 +170,25 @@ export default defineLesson({
       label: "Half means half",
       predict: {
         answer:
-          "At most about five. At the horizon, the agent succeeds on half of the test tasks. Your own jobs can do worse.",
-        options: ["About ten", "At most about five", "None"],
+          "About five or fewer. At the horizon, the agent succeeds on half of the test tasks, and your own jobs can do worse.",
+        options: [
+          "Nearly all ten, because no job is longer than the horizon",
+          "About five or fewer, because half fail at the horizon",
+          "About eight, because the agent can try a job more than once",
+        ],
         question:
           "Each of your ten jobs has about the length of the horizon. How many jobs do you expect to be right?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The horizon is not a safe limit. It is the length at which half of the tasks fail.",
+          },
+          {
+            at: 2,
+            why: "The figure already comes from several tries for each task. And nothing here tells you which try is right.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "five wrong" }),
@@ -205,14 +241,26 @@ export default defineLesson({
       label: "The hours are the hours of a person",
       predict: {
         answer:
-          "The time that a skilled person needs for the task. The group records that time for each test task.",
+          "A skilled person who is new to the task. The group records how long that person needs for each test task.",
         options: [
-          "The time that the agent runs",
-          "The time that a skilled person needs",
-          "The time that you wait for the result",
+          "The time that the agent runs on the task",
+          "The time that a skilled person needs for the task",
+          "The time that your colleague needs for the job",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "It is the time of a person, not of the agent. But the timed person is new to the task, and your colleague knows the work.",
+          },
         ],
         question: "The figure is a length of time. Whose time is it?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent has its own pace. It frequently needs much less time than the figure says.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -481,11 +529,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Shorter. Success falls as tasks get longer, so a higher success rate needs shorter tasks. Then count your own results, because your work is different from the test tasks.",
-        options: ["Longer", "Shorter", "The same length"],
+          "Shorter pieces with a check. Success falls as tasks get longer, so a higher success rate needs shorter tasks.",
+        options: [
+          "Run each job two times and keep the better result",
+          "Cut each job into shorter pieces, each with a check",
+          "Write a longer prompt with the full goal of each job",
+        ],
         question:
-          "You need most jobs to succeed, not half of them. Must the jobs that you give the agent be longer or shorter than the headline figure?",
+          "You need most jobs to succeed, not half of them. Each job is about as long as the horizon. What helps most?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Each run still fails about half the time. Without a check, you do not know which result is the better one.",
+          },
+          {
+            at: 2,
+            why: "A full goal helps, but the job stays as long as it was. The length is what makes it fail.",
+          },
+        ],
       },
       scene: scene(
         human("you", { note: "cut small", at: [0, 1] }),
@@ -540,7 +602,7 @@ export default defineLesson({
       body: [
         {
           at: "figure",
-          text: `The report finds that the horizon doubles ${fact("m06.horizon-doubling")}. A figure from last spring is far behind now, and the figures in this lesson will be too.`,
+          text: `The report finds that the horizon doubles ${fact("m06.horizon-doubling")}. A figure from last spring can be far behind now, and the figures in this lesson will be too.`,
         },
         {
           at: "suite",
@@ -559,12 +621,12 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "After four doublings, the true value is sixteen times the old figure. A figure that doubles in months is out of date quickly.",
+            "If the trend holds for four doublings, the value is sixteen times the old figure. Nobody knows that the trend holds. But an old figure can be far out of date, so check its date.",
           reading: 16,
         },
         kind: "dial",
         min: 0,
-        outcome: "True value against the old figure",
+        outcome: "Value against the old figure, if the trend holds",
         prompt: "Doublings after the date of the figure: {{value}}.",
         readings: [1, 2, 4, 8, 16],
         scenes: [
@@ -615,7 +677,7 @@ export default defineLesson({
           },
         ],
         start: 0,
-        task: "Add doublings. Find how many doublings make the true value sixteen times the old figure.",
+        task: "Assume that the trend in the report holds. Add doublings. Find how many doublings put the value at sixteen times the old figure.",
         unit: "×",
       },
       scene: scene(
@@ -664,7 +726,7 @@ export default defineLesson({
       body: [
         "A time horizon is the task length, in the time of a skilled person, at which an agent succeeds half the time. Half of such tasks fail.",
         "The range around the figure is very wide, much of the human time is an estimate, and the test tasks are cleaner than real work.",
-        "The figure doubles in months. Use it for direction, give shorter jobs with checks to the agent, and count your own results.",
+        "In the report, the figure doubles in months. Use it for direction, give shorter jobs with checks to the agent, and count your own results.",
       ],
       callout:
         "Next: a task too long for one context window, done as a chain of fresh windows.",

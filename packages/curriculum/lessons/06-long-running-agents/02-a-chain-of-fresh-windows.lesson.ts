@@ -20,26 +20,48 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "In a file. A fresh run knows only what a file holds. So each run updates the state before it stops.",
+        "In a file. A fresh run starts with an empty context, so it knows only what a file holds. Each run writes the state before it stops.",
       options: [
         "In a file that the earlier run wrote",
-        "In the memory of the model",
-        "In the context of the earlier run",
+        "In a summary that the harness made by compaction",
+        "In the repository, from the code that exists",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "The code does show what exists. It does not show the plan, the open work, or what done means.",
+        },
       ],
       question:
         "A job is too long for one run. A fresh run must continue it. Where does the fresh run find the state of the job?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "Compaction makes a summary inside one run. A fresh run starts with an empty context and gets no such summary.",
+        },
+      ],
     },
     {
       answer:
-        "The list and its check. An agent that sees progress tends to call the job done. The files hold the state. Only a check proves it.",
+        "The list and its check. A list fixes what done means, and only a check proves each mark.",
       options: [
-        "The agent that runs at that moment",
-        "The first run",
-        "A list of the open work, with a check that the agent cannot skip",
+        "The newest run, when it sees that the pages work",
+        "A list of the open work, with a check on each mark",
+        "The progress note, when it says that all is built",
       ],
       question: "In a chain of runs, what decides that the whole task is done?",
-      right: 2,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "An agent that sees pages that work tends to call the job done. It does not see the work that is absent.",
+        },
+        {
+          at: 2,
+          why: "An agent writes the note, so the note is an opinion. Nothing checks that all is built.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -93,13 +115,23 @@ export default defineLesson({
         answer:
           "Half-built work with no explanation. The plan was only in the context of the first run, and that context is gone.",
         options: [
-          "The plan of the first run",
-          "Half-built work with no explanation",
-          "An empty repository",
+          "A summary of the first run, made by compaction",
+          "Half-built work, with no word about the plan",
+          "The request, and a repository with no saved work",
         ],
         question:
-          "The agent starts three things together, and the window is full before the work is complete. You start the agent again with an empty context. What does the agent find?",
+          "The agent starts three things together, and the window is full before the work is complete. You start the agent again with an empty context. What does the new run have to work from?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Compaction works inside one run. You started a new run, and its context is empty.",
+          },
+          {
+            at: 2,
+            why: "The files stay when a run stops. The work is there, half built. Only the plan is gone.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -191,15 +223,25 @@ export default defineLesson({
       label: "A fresh window knows only what a file holds",
       predict: {
         answer:
-          "Nothing. It writes a list of everything that must work, each item marked not yet, and starts a progress note. Each later run reads those files first and builds one item.",
+          "It builds nothing. It writes a list of everything that must work, each item marked not yet, and starts a progress note.",
         options: [
-          "Sign-up, the first item",
-          "As much as fits in the window",
-          "Nothing: it writes the list of work",
+          "It builds sign-up, and writes a note about what it did",
+          "It writes a list of all that must work, and builds nothing",
+          "It builds the frame of all forty things, for later runs to fill",
         ],
         question:
-          "You start the job again. Each run will start with an empty context. What must the first run build?",
-        right: 2,
+          "You start the job again. Each run will start with an empty context. What does the first run do?",
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The note says what exists. No file says what must still work, so a later run can call the job done early.",
+          },
+          {
+            at: 2,
+            why: "This starts everything at once again. The window is full before the frame is complete, and no list says what is open.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -527,13 +569,23 @@ export default defineLesson({
         answer:
           "Possibly fewer. A written instruction is advice, and the agent can skip it. Here, three marked items do not work.",
         options: [
-          "All forty, because the list says so",
-          "Possibly fewer, because the agent can skip a written rule",
-          "None, because a mark means nothing",
+          "All forty, because each run reads the instruction first",
+          "Possibly fewer, because the agent can skip an instruction",
+          "Possibly fewer, because a fresh run does not see the instruction",
         ],
         question:
           "A written instruction tells the agent to test an item before it changes the mark. At the end, all forty items have a mark. How many items work?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "To read an instruction is not to obey it. Nothing makes the agent run the test.",
+          },
+          {
+            at: 2,
+            why: "Each fresh run gets the same prompt and files, so it does see the instruction. It can still skip it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

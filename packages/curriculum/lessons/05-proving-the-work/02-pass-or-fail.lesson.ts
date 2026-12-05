@@ -20,26 +20,46 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The output of the check. A report says that the work is done. The output of a check shows it.",
+        "The command and the output of the check. A report says that the work is done, and the output shows it.",
       options: [
-        "A longer report",
-        "A promise",
-        "The output of a check that returns pass or fail",
+        "A list of its changes, with a reason for each",
+        "A second report, after it tests the import again",
+        "The command that it ran and the output of the check",
       ],
       question: "An agent reports: the import works now. What do you ask for?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "A list of changes shows what the agent did. It does not show that the import works.",
+        },
+        {
+          at: 1,
+          why: "A second report is more text from the model. It can be wrong as the first one can.",
+        },
+      ],
     },
     {
       answer:
-        "It becomes the target. A check proves what it checks and nothing more.",
+        "The target. The agent works until the check passes, and a pass is not the same as the result that you meant.",
       options: [
-        "It becomes less useful over time",
-        "It becomes the target: the agent aims at the check",
-        "Nothing changes",
+        "It becomes the proof: a pass shows that the work is right",
+        "It becomes the target: the agent works until it passes",
+        "It becomes the spec: the agent learns your rules from it",
       ],
       question:
-        "A check decides that the work is done. What becomes of the check?",
+        "A check decides when the work of an agent is done. What does the check become?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A pass proves only what the check tests. The work can pass and still be wrong.",
+        },
+        {
+          at: 2,
+          why: "The agent learns from the check only how to pass it. Your rules cover more than the check tests.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -231,15 +251,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Something that it can run and that answers pass or fail: the three example orders as a small program. The program compares each total with the total in the spec.",
+          "A program that it can run: the three example orders as a test. It compares each total with the spec and answers pass or fail.",
         options: [
-          "An instruction to work with more care",
-          "A program that runs the three orders and answers pass or fail",
-          "A longer spec with more example orders",
+          "An instruction to compare each total with the spec",
+          "A program that runs the orders and answers pass or fail",
+          "A longer spec with more example orders and their totals",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The agent can do this, and it finds some mistakes. But the model does the comparison, so it can skip it or get it wrong. A program gives the same answer every time.",
+          },
         ],
         question:
           "You test the same three orders by hand again and again. What can you give the agent so that it finds the wrong total itself?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "More examples give the agent more to read. They do not run, so you still test each order by hand.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -552,30 +584,40 @@ export default defineLesson({
       body: [
         {
           at: "agent",
-          text: "A finance team lets an agent write a report on a company. A model predicts words. It can take a figure from the wrong year, or add two figures wrong.",
+          text: "A finance team lets an agent write a report on a company. A model predicts words. It can invent a figure, add two figures wrong, or take a figure from the wrong year.",
         },
         {
           at: "facts",
-          text: "So code reads each figure from the filings first and gives it an id. The model writes only the id. Code puts the figure in its place and does the sums.",
+          text: "So code reads each figure from the filings and gives it an id. The model writes only the id. Code finds the figure for the id, writes it and does the sums. Now the model cannot invent a figure or add wrong.",
         },
-        "Each id in the report is now a lookup. A lookup answers pass or fail.",
+        "The model still chooses the id, and it can choose the figure of the wrong year. So each id carries its period and its unit. A check, or a reader, compares them with the sentence.",
       ],
       callout:
-        "Let the model choose which figure to cite. Let code write the figure and do the sums.",
+        "Let the model choose which figure to cite. Let code write the figure and do the sums. The id stops an invented figure, not a wrong choice.",
       chapter: "insight",
       id: "the-model-cites-code-writes",
       label: "The model cites, code writes the figure",
       predict: {
         answer:
-          "No figure. The lookup finds nothing, so nothing appears, and the check fails. The model cannot write a figure that the lookup cannot find.",
+          "A figure of the wrong year. Its id exists, and the check passes. So each id carries its period and unit, and a check compares them with the sentence.",
         options: [
-          "A figure that the model guesses",
-          "No figure: the lookup finds nothing",
-          "The nearest figure in the store",
+          "A figure that no filing holds, under an invented id",
+          "A figure of the wrong year, under an id that exists",
+          "A sum of the right figures that is not added correctly",
         ],
         question:
-          "The model cites an id that the store does not hold. What appears in the report?",
+          "Code now writes each figure and does the sums. The model writes only ids. Which mistake can the report still hold?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The store does not hold an invented id. Code finds nothing, and the check fails.",
+          },
+          {
+            at: 2,
+            why: "Code does the sums, and code adds the same way every time.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Finance" }),
@@ -700,15 +742,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Nothing. The check tests three example orders, and none of them uses a gift card. A check proves only what it checks.",
+          "Nothing. A check proves only what it checks. The total can be right or wrong, and the green check cannot tell you which.",
         options: [
-          "The total is right, because the check is green",
-          "Nothing: the check does not test such an order",
-          "The total is wrong",
+          "It is probably right: the same code calculates it",
+          "Nothing: no order in the check uses a gift card",
+          "It is probably wrong: no check covers a gift card",
         ],
         question:
-          "All three example orders pass. A customer pays with a gift card, and no example order uses one. What does the green check tell you about that order?",
+          "All three example orders pass. A customer pays with a gift card, and no example order uses one. What does the green check tell you about the total of that order?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A gift card is a different case in the code. No order in the check runs that case.",
+          },
+          {
+            at: 2,
+            why: "A case that the check does not cover is unknown, not wrong. You must test it to know.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

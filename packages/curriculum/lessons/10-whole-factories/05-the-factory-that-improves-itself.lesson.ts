@@ -22,25 +22,45 @@ export default defineLesson({
       answer:
         "A person or an outside tester. A factory cannot be the only judge of its own checks.",
       options: [
-        "The factory, if its checks pass",
+        "The factory, when its full test set passes",
         "A person, or a tester from outside the factory",
-        "Nobody",
+        "A fresh reviewer agent that the factory starts",
       ],
       question:
         "A factory proposes changes to its own checks. Who decides on those changes?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The test set is one of the checks that change. A factory that passes its own new bar proves nothing.",
+        },
+        {
+          at: 2,
+          why: "Fresh eyes help, but the factory made and instructed this reviewer. It has the blind spots of the factory.",
+        },
+      ],
     },
     {
       answer:
-        "Which of the three it is. Unproven means that nobody showed that it works. It does not mean that it never will.",
+        "Which of the three it is: documented practice, a claim of a vendor, or a guess. Unproven means that nobody showed that it works.",
       options: [
         "If it is practice, a claim or a guess",
-        "How new it is",
-        "How large the company is",
+        "If a large company stands behind it",
+        "If it works with the model that you use",
       ],
       question:
         "Before you copy a factory design from a published story, what do you ask?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The size of a company does not make its claim a measurement. Ask who tested the design.",
+        },
+        {
+          at: 2,
+          why: "The model matters later. First find if anybody showed that the design works at all.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -102,13 +122,23 @@ export default defineLesson({
         answer:
           "Agents. Scheduled agents look for departures from written principles and open small fixes. People check and merge the fixes.",
         options: [
-          "More people, on more days",
-          "Agents, on a schedule",
-          "Nobody: stop the builder",
+          "More people, who clean on more days",
+          "Agents that clean on a schedule",
+          "A builder that makes fewer changes",
         ],
         question:
-          "People clean one day each week, and the pile still grows. The agents produce at machine speed. Who can clean at that speed?",
+          "People clean one day each week, and the pile still grows. The agents produce at machine speed. What keeps the pile small?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "People clean at human speed, and the agents produce at machine speed. More days only slow the growth.",
+          },
+          {
+            at: 2,
+            why: "A slower builder gives away the gain of the factory, and the old pile stays.",
+          },
+        ],
       },
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
@@ -348,15 +378,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Write each failure as a rule that each later agent reads. Let agents propose changes to the factory itself, and let only a person apply them.",
+          "Write each failure as a rule that each later agent reads, and make it a check where code can test it.",
         options: [
-          "Use a stronger model",
-          "Write each failure as a rule",
-          "Run each task two times",
+          "Use a stronger model for the builder",
+          "Write each failure as a rule to read",
+          "Run each task again until it passes",
+          "Add each failed task to the evals",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "An eval shows when the failure returns. It does not tell the next agent how to prevent it.",
+          },
         ],
         question:
           "The same kind of failure occurs again in new tasks. How can the factory stop the repeat, when no person explains it each time?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A stronger model does not know what failed in your factory. Nothing tells it.",
+          },
+          {
+            at: 2,
+            why: "A retry repairs one task. The next new task fails in the same way.",
+          },
+        ],
       },
       scene: scene(
         human("person", {
@@ -503,15 +550,25 @@ export default defineLesson({
       id: "its-own-checks-miss",
       label: "The checks of the factory miss their own faults",
       predict: {
-        answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}. A tester from inside has the blind spots of the factory.`,
+        answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}.`,
         options: [
-          "The harness of the factory",
-          "The independent agent",
-          "Both find the same faults",
+          "The own harness: it knows each part of the factory",
+          "The independent agent: it starts from outside",
+          "The own harness, when it runs many more cases",
         ],
         question:
-          "The checks of the factory have faults. The factory has its own test harness. A second, independent agent also tests the factory. Which one finds more of the faults?",
+          "The checks of the factory have faults. The factory tests them with its own harness. A second, independent agent also tests them. Which finds more of the faults?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A harness built inside the factory has the blind spots of the factory. It tests what its builders thought of.",
+          },
+          {
+            at: 2,
+            why: "More cases of the same kind look in the same places. The blind spots stay.",
+          },
+        ],
       },
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
@@ -571,13 +628,25 @@ export default defineLesson({
         answer:
           "What the judge rewards. Where the judge is wrong, the loop tunes the agent toward the mistake of the judge.",
         options: [
-          "What people want",
-          "What the judge rewards",
-          "Nothing at all",
+          "Work that people rate as good",
+          "Work that the judge rewards",
+          "Work that the rubric describes",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The rubric guides the judge. But the judge is a model and does not follow it exactly, so the agent learns what the judge rewards in fact.",
+          },
         ],
         question:
-          "A loop tunes an agent to the scores of a model judge. Nobody checked the judge against people. What does the agent learn?",
+          "A loop tunes an agent to the scores of a model judge. Nobody compared the judge with people. What does the agent learn to make?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The loop never sees what people think. It sees only the scores of the judge.",
+          },
+        ],
       },
       scene: scene(
         human("person", {

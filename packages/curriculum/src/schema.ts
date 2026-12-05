@@ -73,6 +73,9 @@ const reading = z.union([z.number(), z.string().min(1)]);
 /** A place in a list, counted from 0. */
 const place = z.number().int().min(0);
 
+/** An option of a question, by its place, and a sentence about it. */
+const reasons = z.array(z.object({ at: place, why: z.string().min(1) }));
+
 export const predictionSchema = z.object({
   /** What the learner should have thought of. Shown after they answer. */
   answer: z.string().min(1),
@@ -81,8 +84,16 @@ export const predictionSchema = z.object({
    * the answer shows. `right` is the place of the correct option.
    */
   options: z.array(z.string().min(1)).min(2).max(MAX_OPTIONS).optional(),
+  /**
+   * The options that are right in part, with a better option next to them.
+   * `why` says what is right in the option and what it misses. They count
+   * as not right.
+   */
+  partly: reasons.optional(),
   question: z.string().min(1),
   right: place.optional(),
+  /** The options that are wrong. `why` says what the mistake in the option is. */
+  wrong: reasons.optional(),
 });
 
 /**
@@ -94,8 +105,16 @@ export const recallSchema = z.object({
   /** Why the right option is right. Shown after the learner picks. */
   answer: z.string().min(1),
   options: z.array(z.string().min(1)).min(2).max(MAX_OPTIONS),
+  /**
+   * The options that are right in part, with a better option next to them.
+   * `why` says what is right in the option and what it misses. They count
+   * as not right.
+   */
+  partly: reasons.optional(),
   question: z.string().min(1),
   right: place,
+  /** The options that are wrong. `why` says what the mistake in the option is. */
+  wrong: reasons.optional(),
 });
 
 /**
@@ -316,6 +335,28 @@ export type Explanation = z.infer<typeof explanationSchema>;
 export type Diagnosis = z.infer<typeof diagnosisSchema>;
 export type Step = z.infer<typeof stepSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
+
+/** A sentence about one option of a question. */
+export interface Reason {
+  readonly at: number;
+  readonly why: string;
+}
+
+/** The options and the answers of a question, for a prediction or a recall. */
+export interface Question {
+  readonly options?: readonly string[] | undefined;
+  readonly partly?: readonly Reason[] | undefined;
+  readonly right?: number | undefined;
+  readonly wrong?: readonly Reason[] | undefined;
+}
+
+/** Why an option is right only in part, or nothing when it is not such an option. */
+export const partlyWhy = (question: Question, at: number): string | undefined =>
+  question.partly?.find((item) => item.at === at)?.why;
+
+/** Why an option is wrong, or nothing when the lesson does not say. */
+export const wrongWhy = (question: Question, at: number): string | undefined =>
+  question.wrong?.find((item) => item.at === at)?.why;
 
 /** The words of a paragraph, whether it is a note or not. */
 export const wordsOf = (paragraph: Paragraph): string =>

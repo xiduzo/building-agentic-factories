@@ -22,22 +22,54 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A guardrail acts on the request, before the action. A sandbox limits what can happen after the program starts.",
+        "A guardrail acts on the request, before the action. It does not see what a program does after it starts.",
       options: [
-        "The guardrail was off",
-        "A guardrail sees the request, and not what a program does after it starts",
-        "The model hid the command",
+        "It had no rule that names a delete of those files",
+        "It saw the request, and not what the script did later",
+        "It trusted the script, because the agent wrote it",
       ],
       question:
         "A guardrail approves the command: run the test script. The script then deletes files outside the project. Why did the guardrail not stop that?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "One more rule does not help. The request named only the script, and no rule sees inside a program.",
+        },
+        {
+          at: 2,
+          why: "A guardrail does not trust or distrust. It compares the request with its rules, and the request passed.",
+        },
+      ],
     },
     {
       answer:
         "Files and network. Open reads leak when the network is open. A closed network fails when a command can write outside the project.",
-      options: ["Files and network", "Time and cost", "Model and tools"],
-      question: "Which two boundaries does a sandbox need?",
+      options: [
+        "Files and network",
+        "Files and commands",
+        "Network and keys",
+        "Reads and writes",
+      ],
+      partly: [
+        {
+          at: 3,
+          why: "Reads and writes are the two halves of the file side, and you must close them. But with an open network, a command still sends what it can read.",
+        },
+      ],
+      question:
+        "Which two boundaries does a sandbox need, so that no command leaks your data?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A sandbox holds each command that runs, so commands are not a boundary. With an open network, the data still leaves.",
+        },
+        {
+          at: 2,
+          why: "Keys are one kind of file. The file boundary covers them, and it covers your other data too.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -96,15 +128,25 @@ export default defineLesson({
         "A guardrail matches the request. It does not see what a program does after it starts.",
       predict: {
         answer:
-          "The guardrail lets the request pass. It matches the request against its rules, and the request names only the script.",
+          "The guardrail lets the request pass. The request names only the script, and no rule refuses that.",
         options: [
-          "It refuses the request",
-          "It lets the request pass",
-          "It reads the script first",
+          "It refuses: the script reads the keys file",
+          "It allows it: the request names only the script",
+          "It opens the script, and searches it for the keys file",
         ],
         question:
           "A guardrail refuses every request to read the keys file. The model writes a script that reads that file, and asks to run the script. What does the guardrail do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The guardrail does not know what the script reads. The request names only the script.",
+          },
+          {
+            at: 2,
+            why: "This guardrail matches the request against its rules. It does not read the program that the request names.",
+          },
+        ],
       },
       chapter: "problem",
       id: "the-rule-saw-the-request",
@@ -162,13 +204,25 @@ export default defineLesson({
         answer:
           "A boundary around each program, which the operating system holds. The boundary does not need to understand the program. It only refuses what is outside.",
         options: [
-          "More guardrail rules",
-          "A boundary around each program",
-          "A stronger line in the instruction file",
+          "A longer list of commands that the guardrail refuses",
+          "A boundary that the operating system holds around each",
+          "A judge that reads each program before the harness runs it",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A judge can catch a script that reads the keys, and it needs no list. But a judge can be wrong, and a hidden order can fool it too.",
+          },
         ],
         question:
-          "You cannot foresee every program that the agent writes. What can limit all of them together, and reads none of them?",
+          "You cannot foresee every program that the agent writes. What limits all of them?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A list is never complete. The agent can write a program that no line of the list names.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -218,15 +272,25 @@ export default defineLesson({
         "A sandbox protects only the sides that you closed. Check what a command can read before you trust the sandbox.",
       predict: {
         answer:
-          "The script reads the keys and sends them. You closed only the write side. Reads and the network are still open.",
+          "The script reads the keys and sends them. A sandbox protects only the sides that you closed.",
         options: [
-          "The sandbox keeps them inside",
-          "The script reads and sends them",
-          "The script reads them but cannot send",
+          "The script cannot open them, so they stay",
+          "The script reads them and sends them",
+          "The script reads them, and cannot send them",
         ],
         question:
-          "Commands can now write only in the project folder. The hidden order arrives again, and the script runs inside the sandbox. What happens to your keys?",
+          "Commands can now write only in the project folder. That is the only side that you closed. The hidden order arrives again, and the script runs inside the sandbox. What happens to your keys?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "You closed writes, not reads. A command can still read most of the computer.",
+          },
+          {
+            at: 2,
+            why: "You did not close the network. A command can send what it reads.",
+          },
+        ],
       },
       chapter: "problem",
       id: "it-could-still-read-and-send",
@@ -447,14 +511,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Yes. A command can still send everything that it can read, and it can read the project folder.",
+          "Yes. A command can send everything that it can read, and it can read the project folder.",
         options: [
-          "No, the file side is closed",
-          "Yes, through the open network",
+          "No: the file side keeps each file in its folder",
+          "Yes: a command can send what it can read",
+          "No: a command needs your keys to send a file",
         ],
         question:
           "Assume that you close only the file side. Commands read and write only the project folder, and the network is open. Your customer list is in the project folder. Can it leave?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The file side limits what a command reads and writes. It does not limit where the data goes after a read.",
+          },
+          {
+            at: 2,
+            why: "An open network needs no key of yours. A command can send data to any address.",
+          },
+        ],
       },
       chapter: "insight",
       id: "either-one-alone-leaks",
@@ -593,15 +668,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The doorkeeper refuses the address. The sandbox does not judge a command, so it stops honest work too.",
+          "The doorkeeper refuses the address. It holds a list and does not judge a command, so it stops honest work too.",
         options: [
-          "The doorkeeper refuses it",
-          "The doorkeeper allows it",
-          "The sandbox asks you",
+          "The doorkeeper refuses it, honest or not",
+          "The doorkeeper allows it, because the work is honest",
+          "The doorkeeper asks you, because the address is new",
         ],
         question:
           "You closed the two sides. For honest work, the agent needs a library from an address that is not on the list. What happens?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "The doorkeeper cannot see that work is honest. It only compares the address with its list.",
+          },
+          {
+            at: 2,
+            why: "This doorkeeper has no step that asks. An address that is not on the list gets a refusal.",
+          },
+        ],
       },
       chapter: "trade-off",
       id: "what-stops-working",
@@ -675,13 +760,23 @@ export default defineLesson({
         answer:
           "The agent can change the guard. A guard inside the box is one more file that the agent can write. Keep the guard outside the box.",
         options: [
-          "The guard stops every bad command",
-          "The agent can change the guard",
-          "The sandbox protects the guard",
+          "The checks stop a command that tries to change them",
+          "The agent can replace the checks with empty ones",
+          "The sandbox protects the file, because it is a guard",
         ],
         question:
           "The file with the safety checks is inside the sandbox. The agent can write files there. What follows?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The checks are a file. A write to that file replaces them before they can stop anything.",
+          },
+          {
+            at: 2,
+            why: "The sandbox does not know which file is a guard. Inside the box, the agent can write each file.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

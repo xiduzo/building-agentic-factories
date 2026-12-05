@@ -15,31 +15,58 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "an-issue-to-pr-factory",
-  minutes: 9,
+  minutes: 12,
   module: "10-whole-factories",
   recall: [
     {
       answer:
-        "The team does not read it. A factory that the team did not ask for makes work that the team will not read. Ownership comes before tooling.",
+        "The team does not read them. Nobody asked for the work, and each change carries the name of one person. Ownership comes before tooling.",
       options: [
-        "The checks become too slow",
-        "The team does not read the output",
-        "The agents stop",
+        "The pull requests fail on larger issues",
+        "The cost of the runs exceeds the budget",
+        "The team does not read the pull requests",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "Large issues do make weak changes, and that breaks next. But first the team must want to read the output.",
+        },
       ],
       question:
-        "A person builds a small factory alone and points it at the backlog of the team. The checks pass. What breaks first?",
-      right: 1,
+        "A person builds a small factory alone and points it at the backlog of the team. The agents work and the checks pass. What breaks first?",
+      right: 2,
+      wrong: [
+        {
+          at: 1,
+          why: "A few small issues cost little to run. The changes stay unread long before the cost matters.",
+        },
+      ],
     },
     {
       answer:
         "Small, well-scoped input. The size of the input decides how much rework the factory makes.",
       options: [
-        "Small, well-scoped input",
-        "A stronger model",
         "A second reviewer agent",
+        "Small, well-scoped input",
+        "A stricter set of checks",
+        "A stronger builder model",
       ],
       question: "What is the cheapest quality control of a factory?",
-      right: 0,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A reviewer agent costs a run for each change, and it reads work that is already too large.",
+        },
+        {
+          at: 2,
+          why: "Checks catch faults after the build. They do not make a large, unclear issue small.",
+        },
+        {
+          at: 3,
+          why: "A stronger model costs more for each run. A large issue with an unclear scope still gives a change that is hard to accept.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -78,12 +105,37 @@ export default defineLesson({
     },
     {
       body: [
+        "A design sheet holds seven questions, in a fixed order. One: is the work worth a factory? Count how much work there is, how alike the pieces are, what the old way costs for one result, and what a mistake costs.",
+        "Two: what is the input, and who chooses it? Three: what may the agents do: read, draft, change or release? Four: how do you know that the work is right? Five: who releases, and who answers for it?",
+        "Six: how do you stop the line, and how do you start it again? Seven: what does an accepted result cost, against the old way? The three designs of this module answer the sheet in this order. Then you answer it for your work.",
+      ],
+      callout:
+        "The design sheet: worth it, input, abilities, proof, release, stop, cost. Each design in this module answers the seven questions in that order.",
+      chapter: "technique",
+      id: "the-design-sheet",
+      label: "The design sheet: seven questions",
+      scene: scene(
+        queue("issues", { at: [0, 1], label: "Issues", level: 0.7 }),
+        check("checks", { at: [4, 1], label: "Checks" }),
+        queue("open", { at: [5, 1], label: "Pull requests", level: 0 }),
+        human("team", { at: [5, 0], block: "team", label: "Team" }),
+        link("gap", "issues", "checks", {
+          dashed: true,
+          highlight: true,
+          label: "seven questions",
+        }),
+        link("pr", "checks", "open"),
+        link("merge", "open", "team", { label: "merge" })
+      ),
+    },
+    {
+      body: [
         "Write the numbers before you draw. The team gets a few small issues each day. It has no platform team. One person can build the factory in spare hours.",
         {
           at: "checks",
           text: "The team already has automatic checks that run on each change, and a person merges each change today. Keep both.",
         },
-        "At this size a light factory costs little. A person can still read a few changes each day.",
+        "At this size a light factory is possible: a person can still read a few changes each day.",
       ],
       callout:
         "Small numbers allow a simple design. Do not build for a volume that you do not have.",
@@ -102,6 +154,148 @@ export default defineLesson({
           note: "merges",
         }),
         link("gap", "issues", "checks", { dashed: true, label: "?" }),
+        link("pr", "checks", "open"),
+        link("merge", "open", "team", { label: "merge" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "factory",
+          text: "Answer the first question of the sheet before you draw. A factory has a fixed cost: the hours to build it and to keep it in operation. Each accepted result also costs the runs, the failed runs and the reading of a person.",
+        },
+        {
+          at: "hand",
+          text: "The old way has a cost too. A person takes a known time for one small issue. Compare with that number. A factory pays only when one accepted change costs less than the old way.",
+        },
+        "We found no independent published account that compares the full cost of a factory with the old way. The accounts that exist come from the builders of the factories. So count the numbers of your own team.",
+      ],
+      callout:
+        "A factory pays above a certain volume of accepted results. Below that volume the old way is cheaper. Count your own numbers.",
+      chapter: "trade-off",
+      id: "does-it-pay",
+      label: "Does it pay, against the old way?",
+      lever: {
+        follow: { note: "merges {{value}} each week", part: "team" },
+        goal: {
+          found:
+            "At twelve merged changes each week the two costs are the same. Below that volume the old way is cheaper, and above it the factory pays. Your numbers give a different point.",
+          reading: 90,
+        },
+        kind: "dial",
+        min: 1,
+        outcome: "One accepted change from the factory costs about",
+        prompt: "The team merges {{value}} changes from the factory each week.",
+        readings: [
+          750, 390, 270, 210, 174, 150, 133, 120, 110, 102, 95, 90, 85, 81, 78,
+          75, 72, 70, 68, 66,
+        ],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              station("factory", {
+                at: [2, 0],
+                highlight: true,
+                label: "Factory",
+                note: "costs more",
+                tone: "red",
+              }),
+              human("hand", {
+                at: [2, 2],
+                label: "A person, by hand",
+                note: "cheaper",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 12,
+            put: [
+              station("factory", {
+                at: [2, 0],
+                highlight: true,
+                label: "Factory",
+                note: "the same cost",
+                tone: "amber",
+              }),
+              human("hand", {
+                at: [2, 2],
+                highlight: true,
+                label: "A person, by hand",
+                note: "the same cost",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 13,
+            put: [
+              station("factory", {
+                at: [2, 0],
+                highlight: true,
+                label: "Factory",
+                note: "cheaper",
+                tone: "green",
+              }),
+              human("hand", {
+                at: [2, 2],
+                label: "A person, by hand",
+                note: "costs more",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
+        start: 3,
+        task: "The numbers are an example. A person takes ninety minutes for one small issue. The factory costs twelve hours each week: the build hours, spread over a year, and the upkeep. Each accepted change costs thirty minutes more. Find the volume at which the two costs are the same.",
+        unit: " minutes",
+      },
+      predict: {
+        answer:
+          "The full cost of one accepted change: build hours and upkeep spread over the results, plus the runs and the reading. Compare it with the old way.",
+        options: [
+          "The price of the runs, against the wage of the person",
+          "The full cost of one accepted change, at the real volume",
+          "The share of the issues that the agents can complete",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The runs are one part of the cost. The build hours, the upkeep and the reading of a person are frequently larger.",
+          },
+        ],
+        question:
+          "An agent makes a small change in minutes, and a person takes much longer. What decides if a factory pays for this team?",
+        right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A factory that completes each issue can still cost more than a person, when the volume is small.",
+          },
+        ],
+      },
+      scene: scene(
+        queue("issues", { at: [0, 1], label: "Issues", level: 0.7 }),
+        station("factory", {
+          at: [2, 0],
+          highlight: true,
+          label: "Factory",
+          note: "build, upkeep, runs",
+        }),
+        human("hand", {
+          at: [2, 2],
+          highlight: true,
+          label: "A person, by hand",
+          note: "the old way",
+        }),
+        check("checks", { at: [4, 1], label: "Checks" }),
+        queue("open", { at: [5, 1], label: "Pull requests", level: 0 }),
+        human("team", { at: [5, 0], block: "team", label: "Team" }),
+        link("newway", "issues", "factory", { dashed: true, label: "?" }),
+        link("fromfactory", "factory", "checks", { dashed: true }),
+        link("oldway", "issues", "hand", { label: "today" }),
+        link("fromhand", "hand", "checks"),
         link("pr", "checks", "open"),
         link("merge", "open", "team", { label: "merge" })
       ),
@@ -167,15 +361,25 @@ export default defineLesson({
       label: "What breaks first is social",
       predict: {
         answer:
-          "The team does not read the pull requests. Nobody asked for them, and each one carries your name. Nothing technical fails.",
+          "The team does not read the pull requests. Nobody asked for them, and each one carries your name.",
         options: [
-          "The checks become too slow",
-          "The team does not read the output",
-          "The agents stop",
+          "The reviewer agent misses faults in the changes",
+          "The team does not read the pull requests",
+          "The checks are too slow for so many changes",
         ],
         question:
           "You point the first draft at the whole backlog. The agents work, and the checks pass. What breaks first?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The reviewer agent does miss some faults, but nobody finds that. The team does not open the changes.",
+          },
+          {
+            at: 2,
+            why: "The checks run by machine and keep pace with the agents. The people do not.",
+          },
+        ],
       },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.4 }),
@@ -384,15 +588,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The owner. Move the factory from one person to the team. Give the agents their own account, show the setup to all, and let the team choose the issues.",
+          "The owner. Give the agents their own account, show the instructions to all, and let the team choose the issues.",
         options: [
-          "A stronger model for the agents",
-          "The owner: the team, not one person",
-          "Stricter automatic checks",
+          "The volume: a few pull requests each day",
+          "The owner: the team, and not one person",
+          "The quality: stricter checks on each change",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A smaller flow helps the team to read. But the work is still unasked, and it still carries the name of one person.",
+          },
         ],
         question:
           "The agents work, but the team ignores their output. What must change before the team reads these changes?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "The checks already pass. Better changes that nobody asked for stay unread.",
+          },
+        ],
       },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.6 }),
@@ -571,13 +787,25 @@ export default defineLesson({
     },
     {
       body: [
-        "Who merges? A person. A person can still read a few changes each day, and the team must trust the output first.",
-        "Who owns the factory? The team. The team does not read work that arrives unasked under the name of one person.",
-        "What is the input? Small, scoped issues that the team chose. The size of the input decides how much rework the factory makes.",
+        "The design sheet for this factory. Worth a factory? Only above a certain volume of merged changes. The issues are many, small and alike, and a person reverts a bad change. The input? Small, scoped issues that the team chose.",
+        "What may the agents do? Draft a pull request under their own account, and not merge. How do you know? The existing checks, a few evals, and a person who reads each change. Who releases? A person merges, and the team answers for it.",
+        "How do you stop it? The team gives it no more issues, and the open pull requests wait unmerged. The cost? The build hours, the upkeep, the runs and the reading, divided by the merged changes. Compare that with the old way.",
       ],
       callout:
-        "Next: design an invoice-to-payment line for a finance team. The same questions hold, and a person always releases the money.",
+        "Next: design an invoice-to-payment line for a finance team. The same seven questions hold, and a person always releases the money.",
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It gives the volume of the work, and says how alike the pieces are.",
+          "It names who chooses the input.",
+          "It gives the cost of one result the old way, and the cost of a mistake.",
+          "It compares the full cost of one accepted result with the old way.",
+        ],
+        question:
+          "Take work that you know. Is it worth a factory? Say how much of it there is, how alike the pieces are, who chooses the input, and what one accepted result costs today.",
+        sample:
+          "My team writes about forty product descriptions each month, all in one form. The product manager chooses the products. A writer takes one hour for each, and a mistake costs a correction, not money. A factory pays only if the build hours, the upkeep and the review together stay below that hour for each accepted description.",
+      },
       id: "recap",
       label: "What to keep",
       scene: scene(

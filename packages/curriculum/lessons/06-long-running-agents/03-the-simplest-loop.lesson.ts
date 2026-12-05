@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A check that bad work cannot pass. That is backpressure. Without it, the loop saves bad work as easily as good work, and builds on it.",
+        "A check that bad work cannot pass. That is backpressure. With it, a bad round cannot save, so no later round builds on it.",
       options: [
-        "A longer prompt",
-        "A check that bad work cannot pass",
-        "A second model",
+        "A rule in the prompt to test the work before the save",
+        "A check that bad work cannot pass before the save",
+        "A limit on how many rounds the loop can run",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "The aim is right: test before the save. But a rule in a prompt is advice, and the agent can skip it.",
+        },
       ],
       question:
-        "A loop gives the same prompt to a fresh agent, again and again, through the night. What must each round hold?",
+        "A loop gives the same prompt to a fresh agent, again and again, through the night. What must each round hold, so that the morning does not bring broken work?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "A limit makes the damage smaller, but does not prevent it. Each round before the limit can still save bad work.",
+        },
+      ],
     },
     {
       answer:
-        "The loop does not protect it. A loop moves toward what its checks measure, and nothing more.",
+        "It can grow. A loop moves toward what its checks measure, and nothing more.",
       options: [
-        "The loop does not protect it",
-        "The loop keeps it low",
-        "Cost cannot change",
+        "It can grow, because nothing in the loop measures it",
+        "It stays low, because correct work needs few rounds",
+        "It grows only in the rounds that fail a check",
       ],
       question:
         "A loop runs with strong checks on correct results and no check on cost. What happens to cost?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "Correct work can cost many rounds. A round that passes can also add nothing, and you pay for it.",
+        },
+        {
+          at: 2,
+          why: "Each round costs, also a round that passes. Each round reads the state again from the start.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -152,15 +174,27 @@ export default defineLesson({
       label: "A loop around the agent",
       predict: {
         answer:
-          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh run that reads the list, does one item and stops.",
+          "A script of a few lines. It starts the agent with a fresh context, and does that again when the agent stops. It needs no knowledge of the work.",
         options: [
-          "A longer prompt that lists all items",
-          "A script that starts the agent again and again",
-          "A second agent that plans the work",
+          "A longer prompt that tells the agent to take the next item",
+          "A script that starts the agent again when it stops",
+          "A second agent that reads the list and starts each run",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A second agent can start the runs. But it costs a model call for a job that needs no judgment, and it can make mistakes of its own.",
+          },
         ],
         question:
           "You give each run the same prompt. What is the smallest thing that can start the runs for you?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Then one run does item after item, and its window fills. Nothing starts a fresh run.",
+          },
+        ],
       },
       scene: scene(
         human("you", { note: "start once", at: [0, 1] }),
@@ -313,13 +347,23 @@ export default defineLesson({
         answer:
           "It continues. The script knows nothing about the work, so it cannot see a fault. Each later round builds on the fault.",
         options: [
-          "It stops at the fault",
-          "It repairs the fault in the next round",
-          "It continues and builds on the fault",
+          "It stops, because the next round cannot start the site",
+          "It continues, and the next round repairs the fault first",
+          "It continues, and each later round builds on the fault",
         ],
         question:
           "The loop runs all night with nobody awake. One round saves work with a fault in it. What does the loop do next?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The script only starts the agent again. It does not look at the site, so a broken site does not stop it.",
+          },
+          {
+            at: 1,
+            why: "Nothing makes a round look for the fault first. A round takes its item and builds on what is there.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
@@ -432,15 +476,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure returns to the agent, and the agent repairs the work.",
+          "Checks in each round, such as the tests. A round can save only when the checks pass, and a failure returns to the agent.",
         options: [
-          "A stricter prompt",
-          "Checks in each round before the save",
-          "Fewer rounds each night",
+          "A line in the prompt: test the work before you save",
+          "Checks in each round that must pass before the save",
+          "A summary of each round, for you to read in the morning",
         ],
         question:
           "The loop saved a fault and built on it. What can stop bad work before the save, with nobody awake?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A line in the prompt is advice. The agent can skip the test and save.",
+          },
+          {
+            at: 2,
+            why: "A summary comes after the save. By morning, later rounds built on the fault.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

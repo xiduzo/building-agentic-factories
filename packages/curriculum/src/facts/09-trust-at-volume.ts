@@ -310,4 +310,37 @@ export const FACTS_09 = {
     value: "above 90 percent",
     volatility: "evergreen",
   },
+  "m09.ai-act-stop": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://artificialintelligenceact.eu/article/14/",
+    },
+    value: "Article 14(4)(e) of the EU AI Act",
+    volatility: "fast",
+  },
+  "m09.retire-notice-long": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://developers.openai.com/api/docs/deprecations",
+    },
+    value: "at least 6 months",
+    volatility: "fast",
+  },
+  "m09.retire-notice-short": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    },
+    value: "at least 60 days",
+    volatility: "fast",
+  },
 } as const satisfies FactRegistry;

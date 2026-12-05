@@ -20,25 +20,47 @@ export default defineLesson({
       answer:
         "A small number of tools shaped like the tasks. Each tool is a choice that the model must make, and tools that sound alike invite the wrong choice.",
       options: [
-        "A small number of tools, each shaped like a task of the agent",
-        "More tools, each for a smaller action",
-        "A stronger model",
+        "Fewer tools, each shaped like a task of the agent",
+        "Longer descriptions that say when to use each tool",
+        "More tools, so that each does one small action",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "A description that says when to use a tool helps. But the model still chooses from the same long list, and longer descriptions fill the context.",
+        },
       ],
       question:
         "An agent often picks the wrong tool from a long list of tools that sound alike. What is the best first repair?",
       right: 0,
+      wrong: [
+        {
+          at: 2,
+          why: "More tools make the list longer, so the model has more ways to choose wrongly. It must also join the small steps.",
+        },
+      ],
     },
     {
       answer:
-        "What was wrong and how to do it right. The agent reads the message as a tool result, and can correct its next request.",
+        "What was wrong and how to do it right. The agent reads the message as a tool result and can correct its next request.",
       options: [
-        "Only a code for the error",
-        "An apology",
-        "What was wrong, and how to do it right",
+        "The error code and the name of the tool",
+        "What was wrong, and what to send next",
+        "The full log of the call that failed",
       ],
       question:
         "A tool refuses a request from the agent. What must the error message hold?",
-      right: 2,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A code and a name say that something failed. They do not tell the agent what to change.",
+        },
+        {
+          at: 2,
+          why: "A full log fills the context and hides the line that matters. The agent needs a short instruction.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -102,15 +124,25 @@ export default defineLesson({
       label: "It picks the wrong tool",
       predict: {
         answer:
-          "Two team meetings. Create event adds a meeting on Thursday and does not remove the old one. Nothing fails, so nobody sees the mistake.",
+          "Two team meetings. Create event adds a meeting on Thursday, and the old meeting stays.",
         options: [
-          "One meeting, on Thursday",
-          "Two team meetings",
-          "An error message",
+          "One team meeting, now on Thursday",
+          "Two team meetings, on two days",
+          "The old meeting, and an error message",
         ],
         question:
           "You ask the agent to move the team meeting to Thursday. The model picks the tool create event, and the harness runs it. What do you find in the calendar?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Create event only adds a meeting. It does not remove the meeting on the old day.",
+          },
+          {
+            at: 2,
+            why: "The request was valid, so the calendar accepts it. Nothing fails, and nobody sees the mistake.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -301,15 +333,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Offer fewer tools, each shaped like a full task such as the move of a meeting. The small steps happen in the tool.",
+          "Offer fewer tools, each shaped like a full task such as the move of a meeting. The small steps then happen in the tool, in code, and the model makes one choice.",
         options: [
           "Offer fewer tools, each for a full task",
-          "Add more small tools",
-          "Add a tool that picks the right tool",
+          "Give each small tool a longer description",
+          "Split each tool until it does one thing",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "A description that says when to use a tool helps. But the model still chooses among two dozen tools and joins the small steps itself.",
+          },
         ],
         question:
           "The model chooses wrongly among two dozen small tools. What can you change in the tools, and not in the model?",
         right: 0,
+        wrong: [
+          {
+            at: 2,
+            why: "Smaller tools make the list longer. The model then has more choices and more steps to join.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -391,13 +435,23 @@ export default defineLesson({
         answer:
           "What was wrong and what to send. The model reads the error in the context, so the error can be an instruction for the next turn.",
         options: [
-          "Only that the call failed",
-          "What was wrong and what to send",
-          "The internal code of the error",
+          "Which tool failed, and the code of the error",
+          "What was wrong, and what to send next",
+          "That the model must not try the same again",
         ],
         question:
           "The tool answered: error, invalid input. The model tried the same thing again. What must an error say so that the model can correct itself?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A code tells the model that the call failed. It does not say what to change.",
+          },
+          {
+            at: 2,
+            why: "A refusal stops the repeat, but the model still does not know what to send.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

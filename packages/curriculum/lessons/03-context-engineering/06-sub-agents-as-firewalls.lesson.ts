@@ -20,27 +20,52 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The bulk stays on the side of the sub-agent. The main agent gets the short answer and keeps a clean context.",
+        "The pages fill the context of the sub-agent. The main agent gets the short answer and keeps a clean context.",
       options: [
-        "The sub-agent is a stronger model",
-        "The sub-agent costs nothing",
-        "The pages stay in the context of the sub-agent, and only the answer returns",
+        "The reading costs fewer tokens in total",
+        "An empty context gives a better answer",
+        "The pages stay out of the main context",
       ],
       question:
         "An agent must read forty long pages to answer one small question. Why give the reading to a sub-agent?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The reading still happens, and the sub-agent must also find its way first. The total number of tokens increases.",
+        },
+        {
+          at: 1,
+          why: "With the same model, a sub-agent gives a clean main context, not a better answer. It also knows less about your purpose.",
+        },
+      ],
     },
     {
       answer:
-        "Only what the message and its instructions say. A thing that is not in them does not exist for the sub-agent.",
+        "The sub-agent starts with the task message, and often the instruction file. A thing that is not in them does not exist for it.",
       options: [
-        "All of it",
-        "Only what the task message and its instructions say",
-        "A summary that the harness always adds",
+        "The same context that the main agent has",
+        "Only what the task message says about it",
+        "A summary of it that the harness adds",
+        "The last messages before it started",
       ],
       question:
-        "You start a sub-agent with a short task message. What does the sub-agent know of your long conversation?",
+        "A main agent starts a sub-agent with a short task message. What does the sub-agent know of your long conversation with the main agent?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A sub-agent starts with its own empty context. It does not share the context of the main agent.",
+        },
+        {
+          at: 2,
+          why: "The harness adds no summary of the conversation. The main agent must write what matters into the task message.",
+        },
+        {
+          at: 3,
+          why: "No part of the conversation crosses, old or new. The sub-agent sees the task message only.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -137,15 +162,27 @@ export default defineLesson({
       label: "Give the search its own context",
       predict: {
         answer:
-          "In a second agent with its own context. It reads the pages there and returns only the answer.",
+          "The second agent reads the pages in its own context. Only its answer enters this context.",
         options: [
+          "In this context, with a compaction after it",
+          "In a skill that loads for the search",
           "In a second agent with its own context",
-          "In this context, with a summary after it",
-          "In the instruction file",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A compaction after the search does make room. But the pages crowd your brief during the search, and the summary can lose a line of it.",
+          },
         ],
         question:
           "The agent needs the answer, not the pages. Where can the reading happen to keep the pages out of this context?",
-        right: 0,
+        right: 2,
+        wrong: [
+          {
+            at: 1,
+            why: "A skill loads its instructions into this context, and the agent still reads the pages here.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -396,15 +433,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "It searches without the condition. The sub-agent sees the task message, not your conversation, so the condition does not exist for it.",
+          "The sub-agent sees the task message, not your conversation. The condition does not exist for it, so it searches all projects.",
         options: [
-          "It asks the main agent for conditions",
-          "It searches without the condition",
+          "It asks the main agent for the conditions",
+          "It searches the folder with no condition",
           "It reads the condition in the main context",
         ],
         question:
           "Earlier you told the main agent: compare only projects from after the price change. The task message does not say this. What does the sub-agent do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The sub-agent does not know that a condition exists. The task looks complete, so it sees nothing to ask about.",
+          },
+          {
+            at: 2,
+            why: "The sub-agent cannot read the main context. It starts with its own empty context and the task message.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -519,15 +566,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Only if it knows what to ask. Some harnesses can resume the sub-agent with its full context. But the main agent never saw the remark, so it has no reason to ask.",
+          "The main agent never saw the remark, so it has no reason to ask. A question needs a thing to ask about.",
         options: [
-          "Yes, the pages are in its context",
-          "Only if it knows what to ask",
-          "Yes, it reads the summary again",
+          "Yes, it can read the pages of the sub-agent",
+          "Yes, it sees a gap in the summary",
+          "Only if it knows that the remark exists",
+          "No, the context of the sub-agent is gone",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "In some harnesses the context is gone. But some can resume the sub-agent. The larger problem stays: nobody on the main side knows that the remark exists.",
+          },
         ],
         question:
           "The sub-agent returns a short summary with the totals. One file held a remark that the summary dropped. Can the main agent ask about that remark?",
-        right: 1,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The pages stay in the context of the sub-agent. The main agent gets only the summary.",
+          },
+          {
+            at: 1,
+            why: "A summary does not show its gaps. It reads as complete, with or without the remark.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

@@ -20,27 +20,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The file is advice. The model reads it and usually follows it, but nothing in the file stops the work. A rule that must always hold needs a part that can stop an action.",
+        "The file is advice. The model usually follows it, but nothing in the file stops an action. A rule that must always hold needs a part that can stop the action.",
       options: [
-        "The model reads the file as advice, and can fail to follow it",
-        "The harness does not load the file",
-        "The file is too short",
+        "The model reads the file as advice and can skip the rule",
+        "The harness loads the file only at the start of a session",
+        "A long task pushes the file out of the context window",
       ],
       question:
-        "A rule must hold each time, with no exception. Why is the instruction file the wrong place for it?",
+        "A rule must hold each time, with no exception. You put it at the top of a short instruction file. Why is that not enough?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The harness adds the file to every call, not only to the first one. The rule is there, and the model can still skip it.",
+        },
+        {
+          at: 2,
+          why: "The file stays at the top of the context in a long task. The model reads the rule and can still give more weight to the task.",
+        },
+      ],
     },
     {
       answer:
-        "It fills each context, and the model follows it less. Keep the file short, and correct the file when the agent makes a mistake.",
+        "The file fills part of each context, and one rule among many is easy to miss. Keep the file short.",
       options: [
-        "The agent follows each rule better",
-        "Nothing changes",
-        "It fills part of each context, and the model follows it less",
+        "The harness loads only the first part of it",
+        "The agent repeats none of the listed mistakes",
+        "Each rule gets less weight, in every call",
       ],
       question:
         "An instruction file grows with each mistake of the agent. What happens when it becomes very long?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The harness sends all of the file with every call. The length does not cut the file. It weakens each rule.",
+        },
+        {
+          at: 1,
+          why: "A line in the file is advice. With many lines, the model misses more of them, not fewer.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -200,15 +220,32 @@ export default defineLesson({
       label: "Write it once",
       predict: {
         answer:
-          "Put the rules in a file that the harness adds to the context of every call. The model keeps nothing, and the harness runs in every session.",
+          "The harness runs in every session, so it can add the file to the context of every call. You write the rules one time.",
         options: [
-          "In the model, which learns them in time",
+          "In the model, which learns them from your chats",
           "In a file that the harness adds to each call",
-          "In a longer first message that you type",
+          "In the first message of each new session",
+          "In a session that you keep open for all tasks",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The rules are then in the context, so the agent can follow them. But you must type them in every session, and a rule that you forget is absent.",
+          },
         ],
         question:
           "The model keeps nothing between sessions. Where can you put your rules to get them into every call?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model does not learn from your chats. It knows only what is in the context of the call.",
+          },
+          {
+            at: 3,
+            why: "One session for all tasks fills the window with old work. The rules become a small part of a crowded context.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -386,13 +423,25 @@ export default defineLesson({
         answer:
           "Each rule gets less weight. The model reads the full file on every call, and one rule among many is easy to miss.",
         options: [
-          "Each rule gets more weight",
-          "Each rule gets less weight",
-          "Nothing changes for a rule",
+          "It follows the newest lines and drops the oldest",
+          "It follows each rule less often than before",
+          "It follows all of them, but each call costs more",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The cost is right: the harness sends the full file with every call. But the model does not follow all of the rules in a long file.",
+          },
         ],
         question:
-          "The file works, so you add a line after each mistake. The file grows to many pages. What happens to the weight of each rule?",
+          "The file works, so you add a line after each mistake. The file grows to many pages. What does the model do with the rules?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model does not rank the lines by age. Each line, old or new, gets less weight in a long file.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -501,15 +550,30 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "No. The model reads each rule as text. It usually does what the text says, but nothing forces it.",
+          "The model reads each rule as text. It usually does what the text says, but nothing forces it.",
         options: [
-          "Yes, each rule is in every call",
-          "Yes, a short file is clear enough",
-          "No, the model can ignore a rule",
+          "Yes, a rule in every call is a rule that holds",
+          "Yes, a short file leaves no rule easy to miss",
+          "No, the model can read a rule and skip it",
+          "No, the harness drops the file in a long task",
         ],
         question:
           "You make the file short again. Each rule is in the context of every call. Does the agent now follow each rule every time?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A rule in the context is text that the model reads. Text in every call is still advice.",
+          },
+          {
+            at: 1,
+            why: "A short file makes a miss less likely. It does not make a miss impossible.",
+          },
+          {
+            at: 3,
+            why: "The harness keeps the file in every call. The miss comes from the model, which gives more weight to the task in front of it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -690,15 +754,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The note loads at the start of the next session, as your own rules do. The model cannot see that a stranger wrote it, so the note steers the agent.",
+          "The note loads at the start of the next session, as your own rules do. The model reads it as advice and follows it.",
         options: [
-          "The harness drops notes from mail",
-          "The note loads and steers the agent",
-          "The note ends with the session",
+          "The harness keeps only the notes that you said",
+          "The note loads, and it steers the agent",
+          "The note loads, but the model sees who wrote it",
         ],
         question:
           "A mail that the agent read held a hidden line, and the agent saved it as a note. What happens in the next session?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The harness does not sort the notes by their source. It loads each note that the agent saved.",
+          },
+          {
+            at: 2,
+            why: "A saved note does not carry its writer. To the model, the line of a stranger looks the same as a line of yours.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

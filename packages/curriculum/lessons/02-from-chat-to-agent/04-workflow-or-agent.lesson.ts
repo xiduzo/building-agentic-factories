@@ -22,27 +22,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A workflow. The job is the same each day, so code can own the route. Pick the least flexible design that still does the job.",
+        "A workflow. The job is the same each day, so code can own the route, and a model does only the steps that need it.",
       options: [
-        "An agent that chooses its steps",
-        "Several agents that work together",
-        "A workflow: code fixes the steps, and a model does some of them",
+        "An agent that chooses its steps for each export",
+        "A workflow in which code fixes the three steps",
+        "An agent with the three steps in its instructions",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "The agent follows the steps most of the time. But an instruction is advice: the model still chooses the route, so a run can skip a step or cost more.",
+        },
       ],
       question:
         "Each morning the same three steps turn a sales export into a report. Which design fits best?",
-      right: 2,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "An agent is worth its price when nobody can know the steps before the work. Here the steps are known.",
+        },
+      ],
     },
     {
       answer:
-        "The ability to predict. The more of the route the model decides, the more the system can adapt and the less you can predict it.",
+        "The ability to predict. The route can differ on every run, so you cannot say before a run what it does or costs.",
       options: [
-        "The ability to adapt to a new case",
-        "The ability to say before a run what it will do and cost",
-        "The use of tools",
+        "The ability to adapt to a case that is new",
+        "The ability to say the cost before a run",
+        "The ability to stop a run that costs too much",
       ],
       question:
         "What do you lose when the model chooses the route and not your code?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "It is the opposite. A model that chooses the route adapts better to a new case.",
+        },
+        {
+          at: 2,
+          why: "A hard limit in the harness still stops a run. The limit does not depend on who chooses the route.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -190,15 +212,25 @@ export default defineLesson({
       label: "Same job, different route",
       predict: {
         answer:
-          "No. The model chooses the steps again on every run, and nothing fixes their order. The route can differ.",
+          "No. The model chooses the steps again on every run, and nothing fixes their order.",
         options: [
-          "Yes, the same job gets the same steps",
-          "No, the route can differ on every run",
-          "Yes, the harness keeps the order",
+          "Yes: similar mails lead the model to the same steps",
+          "No: the model chooses the steps again on each run",
+          "Yes: the harness repeats the steps of the first run",
         ],
         question:
           "The model chooses each next step. Two similar mails arrive on two days. Do they get the same steps?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Similar input does not give the same choices. The model can read the order two times, or skip it.",
+          },
+          {
+            at: 2,
+            why: "The harness keeps no route. It only runs what the model asks for in each reply.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -258,15 +290,27 @@ export default defineLesson({
       label: "Write the steps in code or in an automation tool",
       predict: {
         answer:
-          "Write the order in a program or an automation tool. It calls the model for one step at a time, and the model does not choose the next step.",
+          "Write the order in a program or an automation tool. It calls the model for one step at a time, so the model cannot choose the next step.",
         options: [
           "Write the order in code or an automation tool",
-          "Tell the model to follow the three steps",
-          "Use a stronger model",
+          "Write the three steps in the instructions",
+          "Use a stronger model, which skips fewer steps",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "The model then follows the steps most of the time. But an instruction is advice: the model still chooses the route and can skip a step.",
+          },
         ],
         question:
           "You know the three steps that every mail needs. How can you make sure that every mail gets those steps, in that order?",
         right: 0,
+        wrong: [
+          {
+            at: 2,
+            why: "A stronger model skips a step less often, but it still chooses the route. Less often is not never.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -617,15 +661,25 @@ export default defineLesson({
       label: "A mail that no step fits",
       predict: {
         answer:
-          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes on a wrong path. A path named other can send such a mail to a person.",
+          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes on a wrong path.",
         options: [
-          "It stops and asks you",
-          "It still picks one of its paths",
-          "It makes a new path for the mail",
+          "It stops and sends the mail to a person",
+          "It puts the mail on one of its paths",
+          "It adapts and does the two jobs in turn",
         ],
         question:
           "A mail arrives that fits no path: join two orders and change the address. What does the router do with it?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A router stops only if you wrote a path for that. This router has no such path.",
+          },
+          {
+            at: 2,
+            why: "A workflow does not adapt. It handles only the cases that somebody wrote a path for.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

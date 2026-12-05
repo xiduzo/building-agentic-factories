@@ -20,27 +20,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Little. Use the reviewer as a filter. Do not let its silence decide.",
+        "Little. A reviewer catches some problems and misses others. Use it as a filter, and do not let its silence decide.",
       options: [
-        "Little: a reviewer catches some problems and misses others",
-        "The change is correct",
-        "The reviewer did not run",
+        "The reviewer found no problem, and it can miss some",
+        "The change is correct, if the reviewer had the spec",
+        "The request to the reviewer was too narrow",
       ],
       question:
         "A reviewer agent reads a change and reports nothing. What does that silence tell you?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A reviewer with the spec can still miss a gap. It is a model.",
+        },
+        {
+          at: 2,
+          why: "Silence does not show that. A good request and a correct change also give an empty report.",
+        },
+      ],
     },
     {
       answer:
         "Tell it what a finding is: a gap between the work and the spec. A reviewer that you ask for problems gives problems.",
       options: [
-        "Find more problems",
-        "Be more strict",
-        "A finding is a gap between the work and its spec",
+        "Report only the problems that you are sure of",
+        "Report at most three problems for each change",
+        "Report only where the work does not meet the spec",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "This removes some weak findings. But the reviewer still decides what a problem is, and it can be sure of a point of style. Tell it what a finding is.",
+        },
       ],
       question:
         "You ask a reviewer agent to find problems. It always finds some, and a number of them are not real. Which instruction helps most?",
       right: 2,
+      wrong: [
+        {
+          at: 1,
+          why: "A limit on the number does not tell a real problem from a false one. It can remove a real problem.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -163,13 +185,23 @@ export default defineLesson({
         answer:
           "It reports things that are not problems. A reviewer that must find problems finds some.",
         options: [
-          "It reports the one problem and stops",
-          "It reports things that are not problems",
-          "It reports that the work is right",
+          "It reports the one real problem and stops",
+          "It reports more things, and they are not problems",
+          "It reports that the rest of the change is correct",
         ],
         question:
           "The reviewer found the double use. Its instruction was: find the problems in this change. What does it do when the real problems are all in its report?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Its instruction is to find problems. So it does not stop at one.",
+          },
+          {
+            at: 2,
+            why: "Its instruction does not ask it to confirm good work. It looks for more to report.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "which are real?" }),
@@ -357,15 +389,27 @@ export default defineLesson({
       label: "The same reviewer for an HR policy",
       predict: {
         answer:
-          "The law and the company rules. A finding is a gap between the work and its spec. The chat carries the reasons of the writer. The policy alone gives nothing to compare with.",
+          "The law and the company rules. A finding is a gap between the work and its spec, so the reviewer needs the rules that the policy must meet.",
         options: [
-          "The law and the company rules",
+          "The law and the rules of the company",
           "The chat in which HR wrote the policy",
-          "Only the policy",
+          "The policy of last year, which legal approved",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A past policy is a known-good case, and each difference is a question for a person. But the law can change after it, and the old policy does not show that.",
+          },
         ],
         question:
           "A reviewer agent checks a new HR leave policy before staff get it. What do you give it, beside the policy, as the spec?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "The chat carries the reasons of the writer. With them the reviewer is no longer fresh.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "HR" }),
@@ -596,15 +640,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Less than it seems. The reviewer is a model too, and it can miss problems. No findings is not proof that the work is right.",
+          "Only that this reviewer found no gap. The reviewer is a filter, not the last word. The checks and a person still decide.",
         options: [
-          "The work is right",
-          "Less than it seems: the reviewer can miss problems",
-          "The reviewer did not read the change",
+          "That the change meets each requirement of the spec",
+          "That this reviewer found no gap, and no more",
+          "That the new request made the reviewer too quiet",
         ],
         question:
           "The reviewer reads the change again, with the new request. Now it reports no findings. What does that tell you about the change?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The reviewer is a model, and it can miss a gap. Its silence is not proof.",
+          },
+          {
+            at: 2,
+            why: "The new request asks for each gap between the work and the spec. A real gap is still a finding.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "still decides" }),

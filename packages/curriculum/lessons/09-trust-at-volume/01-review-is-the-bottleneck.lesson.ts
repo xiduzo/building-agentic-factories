@@ -20,22 +20,48 @@ export default defineLesson({
     {
       answer:
         "The reviewers. A factory produces only as much trusted work as someone can check.",
-      options: ["The two reviewers", "The agents", "The model"],
+      options: [
+        "The hours of the two reviewers",
+        "The number of agents on the line",
+        "The speed of the model that writes",
+      ],
       question:
         "A line now makes five times more changes each week, and the same two people review them. What sets the pace of trusted work?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "More agents open more changes. The same two people still read them, so the trusted work does not grow.",
+        },
+        {
+          at: 2,
+          why: "A faster model writes each change sooner. The change then waits longer in the review queue.",
+        },
+      ],
     },
     {
       answer:
         "They look the same. That is why a full review queue gives approvals that mean little.",
       options: [
-        "The careful one has a longer comment",
-        "The record marks the quick one",
-        "It does not: they look the same",
+        "It has no comment from a person",
+        "It has a shorter review time",
+        "It looks the same in the record",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "A quick approval frequently has no comment. But a careful approval can also be silent, so a missing comment does not tell them apart.",
+        },
       ],
       question:
         "In the record, how does an approval after a quick look differ from an approval after a careful read?",
       right: 2,
+      wrong: [
+        {
+          at: 1,
+          why: "The record of an approval does not hold how long the reviewer read. It shows the same approval for each.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -195,15 +221,25 @@ export default defineLesson({
       label: "Approve at a glance",
       predict: {
         answer:
-          "They read faster and approve after a glance. The wait drops, but few changes get a careful read.",
+          "They read faster and approve after a glance. The wait drops, but few changes get a careful read. Nobody decides this. The full queue causes it.",
         options: [
-          "They read each change with the same care",
+          "They keep the same care, and the queue grows",
           "They read faster and approve after a glance",
-          "They tell the line to open fewer changes",
+          "They read the large changes and skip the rest",
         ],
         question:
           "The queue is almost full, and each change waits nine hours. No new reviewer comes, and the line does not slow down. What do busy reviewers frequently do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Few reviewers keep the same care when the queue is full. The pressure to shorten the wait changes how they read.",
+          },
+          {
+            at: 2,
+            why: "Reviewers under pressure seldom sort the queue. They give each change a shorter look.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -376,15 +412,27 @@ export default defineLesson({
       label: "An agent reads first",
       predict: {
         answer:
-          "A different agent with a fresh context window. It did not write the change. It can read each pull request in minutes and write its findings.",
+          "A different agent with a fresh context window. It did not write the change, so it does not share the view of the writer. It reads each pull request in minutes and writes its findings.",
         options: [
-          "A third reviewer",
-          "The agent that wrote the change",
+          "A third reviewer from a different team",
+          "The agent that wrote the change, in a second pass",
           "A different agent with a fresh context window",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "A second pass finds some plain mistakes. But this agent keeps the context in which it made them, so it tends to agree with its own work.",
+          },
         ],
         question:
           "Two people cannot read ninety changes each week with care. What can read each change first, in minutes?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A third person adds the reading of one person. The line opens three times as many changes, and a person does not read each change in minutes.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -484,15 +532,25 @@ export default defineLesson({
       label: "Checks can lie",
       predict: {
         answer:
-          "Little. A test that only repeats what the code does passes for wrong code too. It shows that the code does what the code does.",
+          "Only that the code does what the code does. A test that repeats the code passes for wrong code too. It tells you nothing about the ticket.",
         options: [
-          "The change does what the ticket asks",
-          "The change has no mistakes",
-          "Little: they pass for wrong code too",
+          "That the change does what the ticket asks",
+          "That the change has no plain mistakes",
+          "That the code does what the code now does",
         ],
         question:
           "Each test of a change passes. But the tests only repeat what the code does. What do the green tests prove?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "These tests compare the code with itself, not with the ticket. Wrong code passes them too.",
+          },
+          {
+            at: 1,
+            why: "A test that repeats the code repeats its mistakes too. A plain mistake still passes.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
@@ -544,15 +602,25 @@ export default defineLesson({
       label: "The same queue for campaign mails",
       predict: {
         answer:
-          "Reading. The agent drafts a mail in minutes. Two brand reviewers cannot read ninety mails each week with care, so the mails wait for them.",
+          "The two brand reviewers. The agents draft and check a mail in minutes. Two people cannot read ninety mails each week with care, so the mails wait for them.",
         options: [
-          "Drafting the mails",
-          "Reading the mails",
-          "Sending the mails",
+          "The mail agent that drafts each mail",
+          "The two brand reviewers who release",
+          "The brand-check agent that reads first",
         ],
         question:
-          "An agent drafts ninety campaign mails each week. Two brand reviewers must read each mail before it goes to the list. Which part is slow?",
+          "An agent drafts ninety campaign mails each week. A brand-check agent reads each mail first. Two brand reviewers must then release each mail. Who sets the pace of the line?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The mail agent drafts a mail in minutes. Drafting is the cheap part of this line.",
+          },
+          {
+            at: 2,
+            why: "The brand-check agent reads each mail in minutes. It does not release a mail, so the mails still wait for people.",
+          },
+        ],
       },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Briefs", level: 0.3 }),

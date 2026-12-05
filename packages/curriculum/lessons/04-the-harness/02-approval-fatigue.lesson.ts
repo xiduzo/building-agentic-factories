@@ -22,27 +22,54 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "You approve it, and you do not read it. People no longer read a question when the answer is always yes. The dangerous request looks like the harmless ones.",
+        "You approve it unread. People no longer read a question when the answer is always yes.",
       options: [
-        "You read it with extra care",
-        "You approve it unread",
-        "The harness blocks it",
+        "You stop it, because it differs from the others",
+        "You approve it, because it looks like the others",
+        "You read it with care, because you know the risk",
       ],
       question:
         "A harness asks you to approve each action of the agent. After a hundred harmless requests, a dangerous one arrives. What is likely?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The request does not look different. It has the same form as the hundred before it.",
+        },
+        {
+          at: 2,
+          why: "To know the risk is not to read. After a hundred yes answers, people click before they read.",
+        },
+      ],
     },
     {
       answer:
         "Few questions. A question to a person is only as strong as the attention behind it. Keep that attention for the requests that matter.",
       options: [
+        "A question for each action, so that the person misses none",
         "Few questions, so that the person reads each one",
-        "A question for each action, so that you miss nothing",
-        "No questions at all",
+        "A question for each change, and none for a read",
+        "No questions, with an automatic approver in their place",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "No question for a read is a good start. But an agent that changes many things still asks too often, and the person stops reading.",
+        },
       ],
       question:
         "What is the aim when you design the questions that a harness asks a person?",
-      right: 0,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A question for each action is too many to read. The person then approves by habit and misses the one that matters.",
+        },
+        {
+          at: 3,
+          why: "An automatic approver can be wrong. Some requests must still reach a person.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -102,13 +129,23 @@ export default defineLesson({
         answer:
           "You read less with each prompt. When every answer is yes, the next prompt looks like one more yes.",
         options: [
-          "You read each prompt with care",
-          "You read less with each prompt",
-          "You start to refuse prompts",
+          "You read the same, because one mistake costs much",
+          "You read less, because each answer so far was yes",
+          "You read only the prompts that look unusual",
         ],
         question:
           "The task continues, and the guardrail asks before every change. Each prompt so far was harmless. What happens to your reading after forty prompts?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The cost of one mistake does not hold your attention. Forty yes answers teach you to click.",
+          },
+          {
+            at: 2,
+            why: "You cannot see that a prompt is unusual when you do not read it.",
+          },
+        ],
       },
       chapter: "problem",
       id: "you-stop-reading",
@@ -155,15 +192,25 @@ export default defineLesson({
         "The dangerous request looks like the harmless ones. It arrives when you read least.",
       predict: {
         answer:
-          "You approve it unread. The prompt looks like the forty before it, and you did not read most of those.",
+          "You approve it unread. The prompt looks like the forty before it.",
         options: [
-          "You see the danger and refuse",
-          "You approve it unread",
-          "The guardrail refuses it",
+          "You refuse it, because you see the word delete",
+          "You approve it, as you did the forty before it",
+          "The guardrail refuses it, because a delete is risky",
         ],
         question:
           "The model misreads the word tidy. It asks to delete every customer without an order this year. The guardrail shows you the prompt. What happens?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "You see the word only if you read the prompt, and you no longer read.",
+          },
+          {
+            at: 2,
+            why: "This guardrail is set to ask, not to refuse. It did its work when it showed you the prompt.",
+          },
+        ],
       },
       chapter: "problem",
       id: "the-one-that-mattered",
@@ -305,15 +352,32 @@ export default defineLesson({
       label: "A second model reads every request",
       predict: {
         answer:
-          "A second model can read every request and allow the routine ones. Only the requests that it cannot decide, or that you always want to see, reach you.",
+          "A second model can read every request and allow the routine ones. It does not tire, so the last request gets the same care as the first.",
         options: [
-          "You, with more time for each",
-          "A second model",
-          "No one: allow every request",
+          "A second person who shares the prompts with you",
+          "A second model that judges each request",
+          "A guardrail that asks only before a change",
+          "The same model, told to mark its risky requests",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A second person takes half of the prompts. But that person tires in the same way, and the work now waits for two people.",
+          },
         ],
         question:
           "You cannot read forty prompts with care. Who or what can read every request, so that only a few reach you?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "In this task, almost every action is a change. So the guardrail still asks almost every time.",
+          },
+          {
+            at: 3,
+            why: "The model does not know that it misread the task. It cannot mark a mistake that it does not see.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -551,15 +615,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The approver allows the request. A model judges each request, so it is not a rule that always holds.",
+          "The approver allows the request. A judge decides each request anew, so it can be wrong.",
         options: [
-          "It blocks the request",
-          "It allows the request",
-          "It asks you",
+          "It blocks the request, because it reads each one fully",
+          "It allows the request, because it looks routine",
+          "It sends the request to you, because it is not sure",
         ],
         question:
           "The approver is a model, and it judges each request. Weeks later, a risky request looks routine. What does the approver do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "To read each request fully is not to judge it correctly. A request that looks routine passes.",
+          },
+          {
+            at: 2,
+            why: "The approver sends you a request only when it sees a doubt. Here it sees none.",
+          },
+        ],
       },
       chapter: "trade-off",
       id: "it-judges-so-it-misses",
@@ -616,11 +690,21 @@ export default defineLesson({
       label: "Approve the job, not the step",
       predict: {
         answer:
-          "It decreased. The reviewers no longer took the alarm as a decision, and they searched for evidence. The fix was in the question, not in the model or the people.",
+          "It decreased. The reviewers no longer took the alarm as a decision, and they searched for evidence. The fix was in the question.",
         options: ["It decreased", "It stayed the same", "It increased"],
         question:
           "Skilled reviewers upheld many false alarms from a model. The team changed only the guidance text: the alarm is a hint, find your own evidence. What happened to the share of false alarms that they upheld?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Skill was not the problem. The screen showed the alarm as a decision, and the new text changed that.",
+          },
+          {
+            at: 2,
+            why: "The text told the reviewers to doubt the alarm. More doubt gives fewer false alarms that they uphold.",
+          },
+        ],
       },
       scene: scene(
         human("you", {

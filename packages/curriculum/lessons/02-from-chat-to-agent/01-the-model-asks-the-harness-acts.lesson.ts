@@ -18,27 +18,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The harness. The model wrote a request for the action. The harness ran it and returned the result.",
+        "The harness. The model wrote a request, and a request is text. The harness read it, ran the tool and returned the result.",
       options: [
-        "The model",
-        "The booking system by itself",
-        "The harness, after the model asked for it",
+        "The model, in the reply that names the room",
+        "The harness, when it ran a request of the model",
+        "The room tool, which the model started directly",
       ],
       question:
-        "An agent books a meeting room for you. Which part made the booking?",
-      right: 2,
+        "An agent books a meeting room for you. Which part sent the booking to the room system?",
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The reply of the model is only text. Text that names a room books nothing.",
+        },
+        {
+          at: 2,
+          why: "The model cannot start a tool. It writes a request, and a different part runs it.",
+        },
+      ],
     },
     {
       answer:
-        "A confident answer that can be a guess. A model writes text. It cannot open the report, and it does not always say so.",
+        "A confident answer that can be a guess. The model writes likely text, and it does not always say that it guesses.",
       options: [
-        "An error message",
+        "A statement that it cannot see the report",
         "A confident answer that can be a guess",
-        "An empty reply",
+        "A true summary from what the model learned",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "Many models say this, and it is the honest reply. But a model does not say it every time, so you cannot rely on it.",
+        },
       ],
       question:
         "You ask a model with no tools what a named report said last week. What can you expect?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "A report of last week is not in the text that the model learned from. The model cannot open it either.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -82,15 +104,27 @@ export default defineLesson({
       label: "A confident guess",
       predict: {
         answer:
-          "It can write a reply that sounds right. Many models say that they cannot see your calendar, but you cannot trust that. A model writes likely text, and a guess is likely text too.",
+          "It can write a reply that sounds right. A model writes likely text, and a guess is likely text too.",
         options: [
-          "It always says that it cannot see",
-          "It can write a reply that sounds right",
-          "It opens the calendar and reads it",
+          "A refusal each time: it cannot see the calendar",
+          "A list of meetings that sounds right but is invented",
+          "Your real meetings, which the chat app adds for it",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "Many models say this, and it is the honest reply. But a model does not say it every time, so you cannot rely on it.",
+          },
         ],
         question:
           "The model cannot see your calendar, and it can only write text. What can it reply to your question?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "This chat app has no tool for the calendar. No part of the system reads it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -152,15 +186,25 @@ export default defineLesson({
       label: "The harness acts",
       predict: {
         answer:
-          "The app around the model. The app reads the request, and then the app reads the calendar.",
+          "The app around the model. The app reads the reply and sees a request, and then the app reads the calendar.",
         options: [
-          "The model, in a second reply",
-          "The app around the model",
-          "The calendar",
+          "The model, now that the call describes the tool",
+          "The app, which reads the reply and sees a request",
+          "The calendar, which gets the reply from the model",
         ],
         question:
           "The model can only write a request. Which part can read the calendar for the model?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The description tells the model only how to ask. The model still only writes text.",
+          },
+          {
+            at: 2,
+            why: "The reply of the model goes to the app and to no other part. The calendar never sees it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -395,10 +439,24 @@ export default defineLesson({
       predict: {
         answer:
           "The harness. A request is only text until the harness runs it, so the harness can also refuse.",
-        options: ["The model", "The harness", "The mail tool"],
+        options: [
+          "The model: it wrote the request to send",
+          "The harness: it runs the request or refuses",
+          "The mail tool: it sends what it receives",
+        ],
         question:
           "The model writes a request to send a mail. Which part decides if the mail leaves?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model wrote the request, but a request is only text. It sends nothing.",
+          },
+          {
+            at: 2,
+            why: "The mail tool gets only the requests that the harness runs. It does not choose.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

@@ -13,32 +13,54 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "worktrees-and-the-session-ceiling",
-  minutes: 8,
+  minutes: 9,
   module: "07-many-agents",
   recall: [
     {
       answer:
-        "They overwrite each other. A separate working copy for each agent prevents that while they work. The clash moves to the merge.",
+        "A folder holds one copy of each file, and nothing makes the agents take turns. So one save replaces the other. A separate working copy for each agent prevents that.",
       options: [
-        "Nothing, if both are careful",
-        "They overwrite the work of each other, and fail on work that is half done",
-        "Each becomes slower",
+        "Each agent waits for the other to finish",
+        "Each save can replace the work of the other",
+        "The folder keeps two versions of each file",
       ],
       question:
-        "Two agents work at the same time in one folder. What goes wrong?",
+        "Two agents work at the same time in one folder. Each agent is careful with its own task. What goes wrong when both change one file?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "Nothing in a folder makes an agent wait. Each agent saves when it is ready.",
+        },
+        {
+          at: 2,
+          why: "A folder holds one copy of each file. The later save replaces the earlier one.",
+        },
+      ],
     },
     {
       answer:
-        "Your attention. Agents are fast. Your attention is the part that does not multiply.",
+        "Your attention. Each agent brings questions and results that someone must read. Agents are fast, and attention does not multiply.",
       options: [
-        "Your attention: someone must read each result",
-        "The number of folders",
-        "The speed of the model",
+        "The attention of the person who reads",
+        "The clashes when the copies join",
+        "The speed of the model behind each agent",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "More agents do bring more clashes. But you can divide the work so that the changes do not cross. You cannot divide your attention.",
+        },
       ],
       question:
-        "You can start as many agents as you want. What limits how many are useful?",
+        "You can start as many agents as you want, each in its own working copy. What limits how many are useful?",
       right: 0,
+      wrong: [
+        {
+          at: 2,
+          why: "A faster model gives results sooner. Then more results wait for the one person who must read them.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -74,7 +96,7 @@ export default defineLesson({
           at: "repo",
           text: "Two of the changes touch the same file, the checkout page. The first agent saves its version. A moment later the second agent saves its own version, and the work of the first agent is gone.",
         },
-        "Each agent also runs the tests on files that the other agents changed in part. Thus it tries to correct errors that are not its own.",
+        "Each agent also tests its work. The test runs on files that the other agents changed in part. Thus the agent tries to correct errors that are not its own.",
       ],
       callout:
         "Agents that share one folder overwrite the work of each other. They also fail on work that another agent did not finish.",
@@ -83,15 +105,25 @@ export default defineLesson({
       label: "Three agents, one folder",
       predict: {
         answer:
-          "One edit can replace the other, or the two edits mix into a broken file. The folder keeps one copy of each file, and nothing makes the agents take turns.",
+          "One edit can replace the other, or the two edits mix into a broken file. The folder keeps one copy of each file. It joins nothing, and nothing makes the agents take turns.",
         options: [
-          "The folder joins both versions",
-          "An edit is lost or broken",
+          "The folder joins the two versions",
+          "One edit is lost, or the file breaks",
           "The second agent waits for the first",
         ],
         question:
           "You start two more agents on the same project folder. Two of the agents change the same file. What happens to that file?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A folder joins nothing. It holds one copy of each file, and a save replaces that copy.",
+          },
+          {
+            at: 2,
+            why: "Nothing tells an agent that another agent works on the file. So no agent waits.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -128,7 +160,7 @@ export default defineLesson({
           at: "copy-1",
           text: "A worktree is one more working folder of the same repository. It has its own copy of the files and its own branch: a separate line of changes that can join the main line later. All worktrees share one history.",
         },
-        "Give each agent its own worktree. An agent reads and writes only there.",
+        "Give each agent its own worktree. An agent reads and writes only there. The idea is the same as a copy of a document for each writer.",
       ],
       callout:
         "A worktree is a separate working copy on its own branch. It belongs to the same repository.",
@@ -137,15 +169,25 @@ export default defineLesson({
       label: "A working copy for each agent",
       predict: {
         answer:
-          "Its own copy of the files. When each agent writes in a separate folder, no save can replace the work of another agent.",
+          "Its own copy of the files. Each agent writes in a separate folder, so no save can replace the work of another agent.",
         options: [
           "A turn to write, one agent at a time",
-          "Its own copy of the files",
+          "Its own copy of all the files",
           "A list of files it must not touch",
         ],
         question:
           "Two agents overwrite the work of each other in one folder. You want all agents to work at the same time, on any file. What can you give each agent?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A turn prevents the overwrite. But then one agent writes and the others wait, and you want all agents to work at the same time.",
+          },
+          {
+            at: 2,
+            why: "A list keeps the agents apart. But here two changes need the same file, so one agent cannot do its work.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -338,15 +380,25 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Someone must read both versions and decide. The repository cannot choose between two changes to the same lines. The clash did not disappear. It moved.",
+          "A person must decide. The repository joins changes to different lines, but it cannot choose between two changes to the same lines. The clash did not disappear. It moved.",
         options: [
           "The later change replaces the earlier one",
-          "The repository joins both versions",
-          "Someone must read both and decide",
+          "The repository joins the two versions",
+          "A person reads the versions and decides",
         ],
         question:
           "Two agents changed the same lines of the checkout page, each in its own worktree. Now the changes must join in one version. What happens?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "That is what a shared folder does. A repository does not drop a change in silence. It stops and reports the clash.",
+          },
+          {
+            at: 1,
+            why: "The repository joins changes to different lines. It cannot join two different versions of the same lines.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -391,6 +443,173 @@ export default defineLesson({
         link("m-3", "copy-3", "repo", { label: "merge" }),
         packet("lines-1", "m-1", { at: 0.7, label: "same lines", tone: "red" }),
         packet("lines-2", "m-2", { at: 0.7, label: "same lines", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "The same clash occurs outside software. A shop keeps its prices in one workbook. One agent updates the prices for new supplier costs. A second agent sets the prices for a spring sale. Each agent works in its own copy.",
+        {
+          at: "repo",
+          text: "You own the price list, so you join the copies into the master workbook. You compare each copy with the old master. Most prices have one change. The price of the tea set has two: one agent raised it, and one lowered it.",
+        },
+        {
+          at: "you",
+          text: "No tool can choose here. You know that the sale matters more this month, so you set the price. A repository makes the same comparison for code, and it also stops where two copies changed the same thing.",
+        },
+      ],
+      callout:
+        "A copy for each agent protects the work while the agents write. Where two copies changed the same thing, the join still needs a person.",
+      chapter: "insight",
+      id: "the-same-clash-in-a-workbook",
+      label: "The same clash in a price workbook",
+      lever: {
+        goal: {
+          found:
+            "Each agent now owns its own products, so no price has two changes. The agents work at the same time, and you decide nothing at the join.",
+          reading: "a clean join: no price has two changes",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "By reason for the change",
+            reading: "a clash: one price has two changes",
+            scene: {
+              put: [
+                link("m-1", "copy-1", "repo", {
+                  highlight: true,
+                  label: "joins",
+                }),
+                link("m-2", "copy-2", "repo", {
+                  highlight: true,
+                  label: "joins",
+                }),
+              ],
+            },
+            spot: ["copy-1", "copy-2"],
+          },
+          {
+            label: "By product group",
+            reading: "a clean join: no price has two changes",
+            scene: {
+              put: [
+                agent("first", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "tea sets",
+                }),
+                agent("second", {
+                  at: [2, 0],
+                  label: "Agent",
+                  note: "kitchen tools",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Master workbook",
+                  note: "clean join",
+                  tone: "green",
+                }),
+                packet("lines-1", "m-1", {
+                  at: 0.7,
+                  label: "own products",
+                  tone: "green",
+                }),
+                packet("lines-2", "m-2", {
+                  at: 0.7,
+                  label: "own products",
+                  tone: "green",
+                }),
+              ],
+            },
+            spot: ["repo"],
+          },
+          {
+            label: "By turn, one at a time",
+            reading: "no clash, but one agent waits",
+            scene: {
+              put: [
+                agent("second", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Agent",
+                  note: "waits",
+                  tone: "amber",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  block: "ledger",
+                  label: "Master workbook",
+                  note: "one copy at a time",
+                }),
+              ],
+              take: ["copy-2", "own-2", "m-2", "lines-1", "lines-2"],
+            },
+            spot: ["second"],
+          },
+        ],
+        outcome: "The join gives",
+        prompt: "Divide the work",
+        task: "Pick each way to divide the work. Find the way that lets the agents work at the same time and leaves you nothing to decide.",
+      },
+      predict: {
+        answer:
+          "Compare each copy with the old master. That shows which agent changed which price, and where the two changed the same one. The two copies alone show a difference, but not who made it.",
+        options: [
+          "Compare the two copies with each other",
+          "Compare each copy with the old master",
+          "Read the report that each agent wrote",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "This shows each price where the copies differ. But it does not show which copy changed, or if the two changed. You need the old master for that.",
+          },
+        ],
+        question:
+          "Two agents each changed prices in a copy of one workbook. You must join the copies into the master workbook. How do you find the prices that need your decision?",
+        right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A report says what the agent recalls, not each price that it changed. A comparison shows each change.",
+          },
+        ],
+      },
+      scene: scene(
+        human("you", { at: [0, 1], highlight: true, note: "the owner" }),
+        queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.6 }),
+        agent("first", { at: [2, 1], label: "Agent", note: "supplier costs" }),
+        agent("second", { at: [2, 0], label: "Agent", note: "spring sale" }),
+        repository("copy-1", {
+          at: [3, 1],
+          block: "ledger",
+          label: "Copy",
+          tone: "green",
+        }),
+        repository("copy-2", {
+          at: [3, 0],
+          block: "ledger",
+          label: "Copy",
+          tone: "green",
+        }),
+        repository("repo", {
+          at: [4, 1],
+          block: "ledger",
+          highlight: true,
+          label: "Master workbook",
+          note: "two prices",
+          tone: "red",
+        }),
+        link("q-1", "first", "inbox", { dashed: true, label: "asks" }),
+        link("q-2", "second", "inbox", { dashed: true }),
+        link("read", "inbox", "you", { label: "to you" }),
+        link("own-1", "first", "copy-1", { label: "writes" }),
+        link("own-2", "second", "copy-2", { label: "writes" }),
+        link("m-1", "copy-1", "repo", { label: "joins" }),
+        link("m-2", "copy-2", "repo", { label: "joins" }),
+        packet("lines-1", "m-1", { at: 0.7, label: "price up", tone: "red" }),
+        packet("lines-2", "m-2", { at: 0.7, label: "price down", tone: "red" })
       ),
     },
     {
@@ -463,10 +682,10 @@ export default defineLesson({
     },
     {
       body: [
-        "Worktrees solve a problem with files. Two limits stay. The same is true outside software. Two agents update one pricing workbook, each in its own copy. Neither agent overwrites the other.",
+        "A separate copy solves one problem: no agent overwrites another agent while the two work. That is true for a worktree and for a copy of a workbook. Two limits stay.",
         {
           at: "repo",
-          text: "Then one owner merges the two copies into the master workbook. Where both agents changed the same price, the owner must decide. Changes to the same code also meet at the merge. So split the work along lines that do not cross.",
+          text: "Changes to the same lines of code, or to the same price, meet at the join. Someone must decide there. So divide the work along lines that do not cross.",
         },
         {
           at: "you",

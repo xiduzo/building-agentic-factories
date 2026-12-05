@@ -17,32 +17,52 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "an-invoice-to-payment-line",
-  minutes: 10,
+  minutes: 11,
   module: "10-whole-factories",
   recall: [
     {
       answer:
-        "The agent prepares, and a person releases. A fooled reader can then only write a wrong draft. Keep the old control outside the agent.",
+        "The agent drafts, and a person releases. A fooled reader can then only write a wrong draft.",
       options: [
-        "A warning in the instructions",
-        "A stronger model",
-        "The agent only prepares, and a named person releases",
+        "The instructions tell the agent to ignore such text",
+        "A second agent reviews each change of bank details",
+        "The agent only drafts, and a named person releases",
       ],
       question:
         "An agent reads invoices and prepares payments. One invoice holds a false change of bank details. Which design limits the damage?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "An instruction is advice. The agent can still obey the text of the invoice, and nothing stops the edit.",
+        },
+        {
+          at: 1,
+          why: "The second agent reads the same false text, and the same text can fool it.",
+        },
+      ],
     },
     {
       answer:
-        "A tie-out. A match is a claim of the agent. A tie-out that computes the totals again is a check.",
+        "A tie-out. Plain code computes order price times received quantity again, the same way for each invoice.",
       options: [
-        "A second report from the agent",
-        "A tie-out that computes the totals again",
-        "A longer explanation",
+        "A second agent that matches it again",
+        "Plain code that computes the totals again",
+        "A confidence score from the match agent",
       ],
       question:
         "The agent reports that an invoice matches its order. What turns that claim into a check?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A second agent gives a second claim. It is a model too, and it can make the same mistake.",
+        },
+        {
+          at: 2,
+          why: "A score is the opinion of the agent about its own work. It is one more claim.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -196,13 +216,23 @@ export default defineLesson({
         answer:
           "An invoice changes where the money goes. The agent reads text from strangers, and its account can edit supplier records. One hidden line is enough.",
         options: [
-          "A price that differs a little",
-          "An invoice changes where money goes",
-          "The agent becomes too slow",
+          "The agent pays one invoice two times",
+          "The agent accepts a price that is too high",
+          "An invoice changes where the money goes",
         ],
         question:
-          "The first draft runs for a week. Most of its matches are right. Then something goes badly wrong. What breaks first?",
-        right: 1,
+          "The first draft runs for a week under the shared account of the team. Most of its matches are right. What goes badly wrong first?",
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "A double payment needs a crash and a restart. It goes to a known supplier, who can return it.",
+          },
+          {
+            at: 1,
+            why: "A wrong price loses a small sum on one invoice. A changed bank account sends the full payment to a stranger.",
+          },
+        ],
       },
       scene: scene(
         queue("invoices", {
@@ -502,15 +532,27 @@ export default defineLesson({
       label: "What breaks next: a match is only a claim",
       predict: {
         answer:
-          "Recompute the totals outside the agent. A match has no pass or fail of its own. A check recomputes each invoice, and invoices with known answers measure the line.",
+          "Recompute outside the agent. Plain code recomputes each invoice, and invoices with known answers measure the line.",
         options: [
-          "Ask the agent to check again",
-          "Recompute the totals outside the agent",
-          "Use a stronger model",
+          "Ask the match agent to check its work again",
+          "Let a second agent match each invoice again",
+          "Recompute the totals in code, outside the agent",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "A second agent finds some errors. But it is a model too, and it can make the same mistake. Code recomputes a sum the same way each time.",
+          },
         ],
         question:
           "The match agent reports each invoice as matched. Nobody reads each line. How do you know that a match is right?",
-        right: 1,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The same agent with the same view tends to confirm its first answer. A second claim is not a check.",
+          },
+        ],
       },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.6 }),
@@ -583,33 +625,37 @@ export default defineLesson({
           at: "exceptions",
           text: "The tie-out works, and the exceptions queue fills. Each small difference in freight or rounding waits for a clerk. The clerks are now the bottleneck.",
         },
-        "Write a tolerance into the policy. A small difference passes, and a clerk samples those later. Then the work waits at the next place: one controller with a long run to release.",
+        {
+          at: "tieout",
+          text: "A tolerance is policy. Finance sets one for each type of difference: price, quantity, freight and other charges. Each is a share with a fixed cap, set from the loss that finance accepts unread. A bank change has no tolerance.",
+        },
         {
           at: "approver",
-          text: "Give the controller a short release pack: the tie-out totals, new suppliers, bank changes and payments above a limit. The bottleneck moves each time you fix one. Look for it again.",
+          text: "The queue is a cost of the policy, not its source, and a named person decides each change to a tolerance. Next the work waits at the controller. Give the controller a short release pack: tie-out totals, new suppliers, bank changes, large payments.",
         },
       ],
       callout:
-        "The bottleneck moves each time you fix one. After each fix, look where the work waits now.",
+        "Policy sets the tolerance, and the queue is its cost. The bottleneck moves each time you fix one, so look where the work waits now.",
       chapter: "insight",
       id: "the-bottleneck-moves",
       label: "The bottleneck moves",
       lever: {
         goal: {
           found:
-            "A small tolerance passes rounding and freight, and the clerks finish in time. A large one also passes overcharges. The policy sets the line, and a clerk samples what passes.",
-          reading: "the clerks finish in time",
+            "This is the setting of the policy, and a clerk samples what passes. Exceptions still wait: that queue is the cost of the policy. A larger tolerance passes overcharges that finance did not accept. Where does the work wait now?",
+          reading: "twenty exceptions wait, and small differences pass unread",
         },
         kind: "dial",
         min: 0,
-        outcome: "Result",
+        outcome: "Each week",
         prompt:
-          "The tie-out accepts a difference of {{value}} in each hundred.",
+          "The tie-out accepts a price difference of {{value}} in each hundred.",
         readings: [
-          "most invoices wait for a clerk",
-          "the clerks finish in time",
-          "overcharges pass unseen",
-          "overcharges pass unseen",
+          "sixty exceptions wait, and nothing passes unread",
+          "thirty-five exceptions wait, and rounding passes unread",
+          "twenty exceptions wait, and small differences pass unread",
+          "eight exceptions wait, and overcharges pass unread",
+          "two exceptions wait, and large overcharges pass unread",
         ],
         scenes: [
           {
@@ -617,15 +663,23 @@ export default defineLesson({
             put: [
               queue("exceptions", {
                 at: [3, 2],
+                highlight: true,
                 label: "Exceptions",
-                level: 0.2,
+                level: 0.6,
+                tone: "red",
+              }),
+              check("tieout", {
+                at: [3, 1],
+                label: "Tie-out",
+                note: "below the policy",
+                tone: "green",
               }),
               human("clerks", {
                 at: [4, 2],
                 block: "team",
                 label: "Clerks",
-                note: "in time",
-                tone: "green",
+                note: "still behind",
+                tone: "red",
               }),
               packet("rounding", "ties", { label: "rounding", tone: "green" }),
             ],
@@ -635,40 +689,105 @@ export default defineLesson({
             put: [
               queue("exceptions", {
                 at: [3, 2],
+                highlight: true,
                 label: "Exceptions",
-                level: 0.05,
+                level: 0.35,
               }),
               check("tieout", {
                 at: [3, 1],
                 highlight: true,
                 label: "Tie-out",
-                note: "lets it pass",
+                note: "the policy",
+                tone: "green",
+              }),
+              human("clerks", {
+                at: [4, 2],
+                block: "team",
+                label: "Clerks",
+                note: "sample what passes",
+              }),
+              packet("rounding", "ties", {
+                label: "small difference",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              queue("exceptions", {
+                at: [3, 2],
+                label: "Exceptions",
+                level: 0.15,
+              }),
+              check("tieout", {
+                at: [3, 1],
+                highlight: true,
+                label: "Tie-out",
+                note: "above the policy",
                 tone: "red",
               }),
               human("clerks", {
                 at: [4, 2],
                 block: "team",
                 label: "Clerks",
-                note: "see nothing",
+                note: "see less",
               }),
               packet("rounding", "ties", { label: "overcharge", tone: "red" }),
             ],
           },
+          {
+            from: 4,
+            put: [
+              queue("exceptions", {
+                at: [3, 2],
+                label: "Exceptions",
+                level: 0.03,
+              }),
+              check("tieout", {
+                at: [3, 1],
+                highlight: true,
+                label: "Tie-out",
+                note: "far above the policy",
+                tone: "red",
+              }),
+              human("clerks", {
+                at: [4, 2],
+                block: "team",
+                label: "Clerks",
+                note: "see almost nothing",
+              }),
+              packet("rounding", "ties", {
+                label: "large overcharge",
+                tone: "red",
+              }),
+            ],
+          },
         ],
         start: 0,
-        task: "The numbers are an example. Find the smallest tolerance at which the clerks finish in time.",
+        task: "The numbers are an example. For price, the finance policy accepts an unread difference of two in each hundred, up to a fixed cap. Set the tolerance that the policy allows. Read what waits for the clerks and what passes unread.",
       },
       predict: {
         answer:
-          "The work waits at the clerks. Each small difference becomes an exception. When you fix one bottleneck, the work waits at the next place where people decide.",
+          "At the clerks. Each small difference becomes an exception for a person. The work waits at the next place where people decide.",
         options: [
-          "The line runs faster",
-          "The work waits at the clerks",
-          "Wrong payments leave",
+          "At the controller, who releases the run",
+          "At the clerks, who clear each exception",
+          "At the tie-out, which recomputes each one",
         ],
         question:
-          "The tie-out sends each difference to the clerks, however small. What happens to the line?",
+          "The tie-out sends each difference to the clerks, however small. Where does the work wait now?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The controller gets the run only after the clerks clear the exceptions. The work stops before it reaches the controller.",
+          },
+          {
+            at: 2,
+            why: "Plain code recomputes an invoice in a moment. The slow step is a person who decides.",
+          },
+        ],
       },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.5 }),
@@ -749,16 +868,16 @@ export default defineLesson({
       body: [
         {
           at: "run",
-          text: "A run crashes halfway. The restart must not pay an invoice twice. As with state that survives a crash, the supplier and the invoice number are the fixed name. The line records each payment before the next.",
+          text: "The controller can hold the payment run, and a tripwire holds it when too many invoices fail the tie-out. After a crash, the restart must not pay an invoice twice. The supplier and the invoice number are the fixed name of each payment.",
         },
         {
           at: "trail",
-          text: "Count the cost per approved match, as with cost per accepted result. Add the model, the failed runs and the minutes of the clerks and the controller. The audit trail names who or what did each step.",
+          text: "Count the cost per approved match, as with cost per accepted result: the model, the failed runs, and the minutes of the clerks and the controller. Compare it with the cost of a match by hand today. The audit trail names who did each step.",
         },
         `A new model is a change, as is a new instruction. Run the known answers before you use it. One audit firm warns that when agents share one model, ${fact("m10.shared-model-flaw")}.`,
       ],
       callout:
-        "A finance line is a product. Count the cost per approved match, and test each change against the known answers.",
+        "A finance line is a product. Name who can stop it, count the cost per approved match, and test each change against the known answers.",
       chapter: "trade-off",
       id: "operating-it",
       label: "Operating it",
@@ -828,13 +947,25 @@ export default defineLesson({
     },
     {
       body: [
-        "Who releases? A named person, always. For payments the audit rules close the dark end, whatever the evidence.",
-        "What may the agents do? Read and draft. The reader of text from strangers cannot change where money goes, and a person confirms each bank change.",
-        "How do you know a match is right? A tie-out recomputes it, and known answers measure the line. The bottleneck moves each time you fix one.",
+        "The design sheet for this line. Worth a factory? A few hundred invoices arrive each week and most are alike, but a wrong payment is hard to recover. The input? Invoices from strangers, so the reader agent passes only fields.",
+        "What may the agents do? Read and draft. They never edit supplier records or pay. How do you know? A tie-out recomputes each match, and known answers measure the line. Who releases? The controller, by name. Finance answers for each tolerance.",
+        "How do you stop it? The controller holds the run, or a tripwire does. The clerks match by hand until the known answers pass again. The cost? One approved match, with the minutes of the people, against a match by hand today.",
       ],
       callout:
-        "Next: design a dark factory for software, where nobody reads the work, and watch it rot over months.",
+        "The bottleneck moves each time you fix one. Next: design a dark factory for software, where no person reads each change, and watch it rot over months.",
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It names the highest step that the agents may take: read, draft, change or release.",
+          "It keeps the agents away from the action that a mistake makes costly.",
+          "It names a check or a judge that the builder agent cannot change.",
+          "It says how you measure the line again after a change.",
+        ],
+        question:
+          "Take work that you know, where a mistake costs money or trust. What may the agents do: read, draft, change or release? And what proves, outside the agent, that a result is right?",
+        sample:
+          "My team answers questions of customers about their contract. The agents may read the contract file and draft an answer. They may not send it or change the file. A script compares each amount and date in the draft with the file. Past questions with known answers measure the line after each change. A person sends the answer.",
+      },
       id: "recap",
       label: "What to keep",
       scene: scene(

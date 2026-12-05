@@ -18,23 +18,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "It grows with each agent. Each extra agent costs a full window. Ask what a usable result costs.",
+        "It grows with each agent. Each agent has its own context window and reads its own copy of the instructions and the work. So each agent adds about one agent of cost.",
       options: [
-        "It stays about the same",
-        "It decreases, because the job ends sooner",
-        "It grows with each agent, because each reads its own copy of the context",
+        "It stays the same, because the job is the same",
+        "It grows a little, as agents share their reading",
+        "It grows with each agent, to about five times",
       ],
       question:
         "You go from one agent to five on the same job. What happens to the token cost?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The job is the same, but five agents each read the instructions and the work. You pay for each of those windows.",
+        },
+        {
+          at: 1,
+          why: "Agents share nothing that they read. Each agent has its own context window, and each window is paid for in full.",
+        },
+      ],
     },
     {
       answer:
-        "Only when something catches its mistakes. Match the model to the task, and pay for the strongest where the hard thinking happens.",
-      options: ["Always", "Only when something catches its mistakes", "Never"],
+        "When a check catches its mistakes. A weaker model makes more mistakes, and a mistake that passes costs more than the model saved.",
+      options: [
+        "When the lead reads each report",
+        "When a check catches its mistakes",
+        "When the lead runs on that model too",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "The lead does catch a mistake that the report shows. But a report tells what the helper believes, and a wrong result can look right there.",
+        },
+      ],
       question:
-        "A cheap model does the simple steps. When is that really cheap?",
+        "A cheaper model does the narrow tasks of a team of agents. When does that really save money?",
       right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "The lead plans and judges, so it sets how good the result can be. A weaker lead makes the whole result worse.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -225,15 +251,25 @@ export default defineLesson({
       label: "The limit is shared",
       predict: {
         answer:
-          "All agents share one allowance. The limit counts for the account and the model, not for each agent.",
+          "All agents use one allowance. The limit counts for the account and the model, not for each agent, and nothing keeps a part for one agent.",
         options: [
-          "Each agent gets an allowance of its own",
-          "All agents share one allowance",
-          "The lead gets the largest share",
+          "A full allowance of its own",
+          "What the other agents leave of it",
+          "A fixed quarter of the allowance",
         ],
         question:
-          "The provider limits how much your account may send to a model each minute. You now run four agents on that account and that model. How much allowance does each agent get?",
+          "The provider limits how much your account may send to a model each minute. You now run four agents on that account and that model. What allowance does each agent have?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The provider counts the account, not the agent. Four agents do not bring four allowances.",
+          },
+          {
+            at: 2,
+            why: "Nothing divides the allowance among the agents. One busy agent can use most of it, and then the others wait.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -343,13 +379,25 @@ export default defineLesson({
         answer:
           "Run the helpers on a cheaper model. A narrow task with a clear answer seldom needs the strongest one.",
         options: [
-          "Give the helpers shorter tasks",
+          "Give each helper a shorter task",
           "Run the helpers on a cheaper model",
-          "Let the lead do the narrow tasks too",
+          "Run fewer helpers, with more tasks each",
         ],
-        right: 1,
+        partly: [
+          {
+            at: 2,
+            why: "Fewer helpers means fewer windows to pay for. But each helper that stays still pays the highest price for a simple task.",
+          },
+        ],
         question:
-          "Every helper runs on the strongest model. Their tasks are narrow: find this, check that. Where could you save without touching the lead?",
+          "Each helper runs on the strongest model. The tasks of the helpers are narrow: find this, check that. The lead stays as it is. What do you change to pay less for the same tasks?",
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The tasks are narrow already. Most of the cost is the context that a helper reads, at the price of the strongest model.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -450,13 +498,23 @@ export default defineLesson({
         answer:
           "The strong lead with cheap workers. The lead plans and judges, so it sets how good the result can be. The workers do narrow tasks that the lead can check.",
         options: [
-          "A strong lead with cheap workers",
-          "A cheap lead with strong workers",
-          "They do equally well",
+          "The strong lead with cheap workers",
+          "The cheap lead with strong workers",
+          "Neither: equal cost, equal result",
         ],
         question:
           "Two teams cost about the same. One has a strong lead and cheap workers. The other has a cheap lead and strong workers. Which team gets the better result?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "Strong workers follow the plan that they get. They cannot repair a weak plan or a weak judgment of their results.",
+          },
+          {
+            at: 2,
+            why: "The same budget can buy different results. It matters which part of the team gets the strong model.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

@@ -23,27 +23,52 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The machine limits the damage, and a person still decides what enters the shared work. An unattended run trades supervision for evidence.",
+        "The fresh, closed machine limits what a mistake can reach, and a person still decides what enters the shared work. An unattended run trades supervision for evidence.",
       options: [
-        "It runs in a fresh, closed machine, and its result is a proposal with evidence",
-        "It uses a stronger model",
-        "It makes no mistakes",
+        "The machine limits the damage, and a person judges the result",
+        "The checks pass before a person sees the proposed change",
+        "The agent asks for approval before each risky step",
+        "The judge sends only clear requests to the agent",
       ],
       question:
         "Why is it acceptable that nobody watches a background agent while it works?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "Checks say something about the result. They do not limit what the agent can reach while it works.",
+        },
+        {
+          at: 2,
+          why: "Nobody is there to approve. An agent that asks at each risky step waits, and the run stops.",
+        },
+        {
+          at: 3,
+          why: "A clear request helps the result. An agent with a clear request can still make a mistake that causes damage.",
+        },
+      ],
     },
     {
       answer:
-        "Move the slow work that is the same for each run to the time before the run. A warm machine trades money for waiting time.",
+        "The setup is the same for each run, so do it before the request. A warm machine trades money for waiting time.",
       options: [
-        "A faster model",
-        "Fewer runs",
-        "Do the setup that is the same for each run before the run",
+        "Do the setup before the request, on machines that wait",
+        "Start the agent at once, and install a tool when it asks",
+        "Give each run a larger machine that does the setup faster",
       ],
       question:
         "Each run starts on an empty machine and spends a long time on setup. What is the repair?",
-      right: 2,
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The setup still happens, now in pieces during the run. The agent waits at each tool, and it cannot work without the code.",
+        },
+        {
+          at: 2,
+          why: "A larger machine still starts empty. The setup becomes a little faster, but each run still waits for it.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -354,15 +379,27 @@ export default defineLesson({
       label: "A proposed change returns",
       predict: {
         answer:
-          "The change with evidence. The engineer did not see the run, so the test results and a picture of the button show her what the agent did.",
+          "The change with evidence. The engineer did not see the run, so test results and a picture show her what the change does.",
         options: [
-          "Only the changed code",
-          "The change with test results and a picture",
-          "A message that says the work is complete",
+          "The change, and a summary by the agent of its work",
+          "The change, with test results and a picture of it",
+          "The change, and the full log of each turn of the run",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The log holds the evidence. But a person must read an hour of turns to find it, and the line exists so that nobody follows the run.",
+          },
         ],
         question:
           "Nobody watched the run, and a person must still decide about the change. What must the run return?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A summary is the word of the agent about its own work. It is a claim, not evidence.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -417,15 +454,25 @@ export default defineLesson({
       label: "Not every request is ready for an agent",
       predict: {
         answer:
-          "A change to something. An agent with a vague request does not stop. It picks a cause that it can change, and that is often not the real cause.",
+          "A change to something. The agent picks a cause that it can change, and that is often not the real cause.",
         options: [
-          "A question back to the sender",
-          "A change to something, maybe not the cause",
-          "No change at all",
+          "A question to the sender about which step is slow",
+          "A change to something that is possibly not the cause",
+          "A report that the agent found no cause to repair",
         ],
         question:
           "A message says: the invoice screen feels slow. It names no step and no error, and it starts an agent run. What do you most likely receive?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "An agent with a vague request rarely stops to ask. It starts work with what it has.",
+          },
+          {
+            at: 2,
+            why: "An agent rarely reports that it found nothing. It finds something that it can change, and it changes that.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -517,15 +564,27 @@ export default defineLesson({
       label: "A warm pool",
       predict: {
         answer:
-          "Prepare machines before a request arrives. The machine copies and installs the same things for each run, so this work can come first.",
+          "Prepare machines before a request arrives. The preparation is the same for each run, so it can come first.",
         options: [
-          "Let the agent start before the tools are there",
-          "Prepare machines before a request arrives",
-          "Return to the laptop of the engineer",
+          "Keep one machine, and use it again for each run",
+          "Prepare fresh machines before a request arrives",
+          "Let the agent start while the tools still install",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The second run starts with no wait. But the machine is no longer fresh: what one run leaves on it reaches the next run.",
+          },
         ],
         question:
           "Each run waits for minutes while an empty machine fills. The preparation is the same each time. How can a run start with no wait?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "The agent needs the tools and the build in its first turns. It waits for them or fails without them, so the wait stays.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

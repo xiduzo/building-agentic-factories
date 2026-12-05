@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The data went to a provider. Everything in the context leaves your hands. Choose the content before you send it.",
+        "The data went to a provider, and nobody can recall it. A paste of personal data into a tool that the organization did not approve can be a data breach that it must report.",
       options: [
-        "The model gives a worse answer",
-        "The context window becomes full",
-        "The data went to a provider, and this can be a data breach that the organization must report",
+        "The provider holds the data, and this can be a breach",
+        "The data is safe when the colleague deletes the chat",
+        "The data is at risk only if the provider trains on it",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "Training is one risk, and the plan decides it. But the data left the organization at the paste, with or without training.",
+        },
       ],
       question:
-        "A colleague pastes a list of customers with their addresses into a chat tool that the organization did not approve. What is the risk?",
-      right: 2,
+        "A colleague pastes a list of customers with their addresses into a chat tool that the organization did not approve. What is true after the paste?",
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The delete removes the chat from the app of the colleague. The provider can still keep the text.",
+        },
+      ],
     },
     {
       answer:
-        "Your rights are wider than the task. The connector can fetch data that the job does not need. Enable only what the job needs, with the narrowest rights.",
+        "Your rights. The connector can fetch each file that you can open, and each file that the agent reads goes to the provider.",
       options: [
-        "The connector is slow",
-        "Your rights are often much wider than the task needs",
-        "The agent cannot read files",
+        "Your rights: each file that you can open",
+        "The task: the files of that one client",
+        "The prompt: the files that you name in it",
       ],
       question:
-        "A connector reads files for the agent with your rights. Why is that a risk for a small task?",
-      right: 1,
+        "An agent reaches a shared drive with your rights. You give it a small task about one client. What limits the data that can reach the provider?",
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The task says what you want. It does not limit what the connector can fetch on the way.",
+        },
+        {
+          at: 2,
+          why: "The prompt is advice. The agent can read other files while it searches for the correct one.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -106,13 +128,23 @@ export default defineLesson({
         answer:
           "The provider. The model keeps nothing, but each call sends the full context to the servers of the provider. What happens to the text there is the choice of the provider, not hers.",
         options: [
-          "Nobody: the model forgot it",
-          "The provider of the model",
-          "Only her own computer",
+          "Nobody: the model keeps nothing after the call",
+          "The provider: the call sent it to its servers",
+          "Only the chat app, in the history on her device",
         ],
         question:
           "As the first lesson showed, the model keeps nothing after a call. Who can still have a copy of the note from the doctor after this call?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model keeps nothing, but the model is not the only part. The call sent the text to servers.",
+          },
+          {
+            at: 2,
+            why: "The chat app sends each call to the provider. The text does not stay on her device.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
@@ -541,15 +573,25 @@ export default defineLesson({
       label: "A connector fetches more than the task needs",
       predict: {
         answer:
-          "Any ledger that she can open. The connector acts with her rights, not with the needs of the task. The agent reads what it finds on the way.",
+          "Any ledger that she can open. The connector acts with her rights, not with the needs of the task.",
         options: [
-          "Only the ledger of that client",
-          "Any ledger that she can open",
-          "Only the ledgers that she names",
+          "Only the ledger of the client in her request",
+          "Each ledger that the bookkeeper can open",
+          "Each ledger on the drive, open to her or not",
         ],
         question:
           "The agent reaches the shared drive with the rights of the bookkeeper. The bookkeeper asks about one client. Which ledgers can reach the context?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The request names one client, but it does not limit the connector. The agent reads other ledgers while it searches.",
+          },
+          {
+            at: 2,
+            why: "The connector acts with her rights. A ledger that is closed to her stays out of reach.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Bookkeeper" }),

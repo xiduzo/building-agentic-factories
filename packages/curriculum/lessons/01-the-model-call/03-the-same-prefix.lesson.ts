@@ -20,27 +20,47 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A change at the top makes all the text after it new. Keep the start the same, and add new things at the end.",
+        "The match starts at the first word. A change at the top makes all the text after it new, so no request matches.",
       options: [
-        "A change at the top makes all the text after it new",
-        "The time uses many tokens",
-        "The cache works only for short requests",
+        "A change at the top makes all later text new",
+        "The cache expires before the next request comes",
+        "A cache can hold instructions, but not a time",
       ],
       question:
-        "A team puts the current time in the first line of each request. The long instructions come after it. Their cost for cached text increases. Why?",
+        "A team puts the current time in the first line of each request. The long instructions come after it. The cache saves the team no money. Why?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A cache does expire when nobody asks for some time. But here no request matches, soon or late, because the first line changes.",
+        },
+        {
+          at: 2,
+          why: "A cache does not look at the kind of text. It holds any start that is exactly the same on the next request.",
+        },
+      ],
     },
     {
       answer:
-        "The room and the attention that the start uses. Cached text still fills the window, and the model still reads it.",
+        "Cached text still fills the window, and the model still gives attention to it.",
       options: [
-        "The price of the start",
-        "The time that the provider needs",
-        "The room and the attention that the start uses",
+        "The price of the call that fills the cache",
+        "The time that you wait for the reply to start",
+        "The room that the start uses in the window",
       ],
       question:
         "The cache makes the shared start of your calls cheap. What does the cache not change?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The cache changes this price. Some providers charge more for the call that fills the cache.",
+        },
+        {
+          at: 1,
+          why: "The cache changes the wait. A reply starts sooner when the start of the call matches.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -126,13 +146,30 @@ export default defineLesson({
         answer:
           "The provider keeps the result of its work on the start. It uses that result again when the next call starts with exactly the same text.",
         options: [
-          "Let the model remember the handbook",
-          "Keep the work on the start and use it again",
-          "Send the handbook only in the first call",
+          "The model remembers the handbook after the first call",
+          "The provider keeps its work on the same start",
+          "The app sends the handbook in the first call only",
+          "The app sends only the pages that a question needs",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "This lowers the cost, and the last lesson used it. But someone must choose the pages, and a wrong choice changes the answer.",
+          },
         ],
         question:
-          "Each call starts with the same long text. What can the provider do so that it does not do the same work again?",
+          "Each call starts with the same long text, and you pay for it each time. What lowers that cost and does not change the answers?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A model keeps nothing between calls. It cannot remember the handbook.",
+          },
+          {
+            at: 2,
+            why: "A later call then has no handbook in its context, and the model sees only the context.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -254,11 +291,25 @@ export default defineLesson({
       label: "One line at the top breaks the match",
       predict: {
         answer:
-          "None of it. The match starts at the first word and runs only to the last stored point before the first difference. No stored point comes before the first line, so nothing matches.",
-        options: ["All of it except the first line", "None of it", "All of it"],
+          "The match starts at the first word and runs only to the last stored point before the first difference. No stored point comes before the first line.",
+        options: [
+          "The handbook, but not the first line",
+          "No part, not even the handbook",
+          "The full start, with the first line",
+        ],
         question:
-          "You put the date and time in the first line of the start. The handbook after that line stays the same. How much of the start still matches the cache?",
+          "You put the date and time in the first line of the start. The handbook after that line stays the same. Which part of the start still matches the cache?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The match cannot skip a line and continue after it. It stops at the first difference.",
+          },
+          {
+            at: 2,
+            why: "The first line is different on each call, so that line cannot match the stored text.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -302,15 +353,27 @@ export default defineLesson({
       label: "Stable first, changing last",
       predict: {
         answer:
-          "Move the date and time to the end of the call. Then all the text before them is the same as last time, and it matches.",
+          "At the end of the call, all the text before the date and time is the same as last time. All of it matches.",
         options: [
-          "On the second line of the start",
-          "In the middle of the handbook",
-          "At the end of the call",
+          "On the last line of the start, after the handbook",
+          "In a separate call before each question",
+          "At the end of the call, with the new question",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The handbook then matches. But the chat so far comes after that line, so the model reads the chat at full price on each call.",
+          },
         ],
         question:
           "The date and time must be in the call, but at the top they break the match. Where can they go?",
         right: 2,
+        wrong: [
+          {
+            at: 1,
+            why: "The model keeps nothing between calls. A date in a separate call is not in the context of the call that answers.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -497,15 +560,25 @@ export default defineLesson({
       label: "Old lines in the start",
       predict: {
         answer:
-          "They cost tokens on every call, and they can make the answers worse. A newer model chooses when to think. A line that asks for more thinking makes it write more. Two rules that contradict each other can confuse it.",
+          "A newer model chooses when to think. A line that asks for more thinking makes it write more, and rules that contradict each other can confuse it.",
         options: [
-          "They make each answer better",
-          "They cost tokens, and can cost quality",
-          "They cost nothing, because the cache holds them",
+          "They make each answer more careful and more brief",
+          "They cost tokens on each call, and can cost quality",
+          "They cost almost nothing, because the cache holds them",
         ],
         question:
           "The start holds old lines: think step by step, check your work again, be very thorough. It also says: be brief. A newer model now answers. What do these lines do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The lines helped older models. A newer model already thinks when a task needs it, and careful and brief contradict each other.",
+          },
+          {
+            at: 2,
+            why: "The cache lowers only the price to read the lines. The extra text that the model writes is output at full price.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

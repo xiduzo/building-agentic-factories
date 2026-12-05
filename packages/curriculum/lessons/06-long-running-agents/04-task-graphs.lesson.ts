@@ -18,27 +18,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A claim. A file cannot tell an agent that another agent took a task. A claim in one step prevents two agents on one task.",
+        "A claim in one step. The tracker sets the owner and the status together, so a second agent cannot take the same task.",
       options: [
-        "A longer plan",
-        "A faster model",
-        "A claim in one step that takes the task before the work starts",
+        "A rule to tick a line before the work starts",
+        "A claim that takes the task in one step",
+        "A separate copy of the plan file for each agent",
+      ],
+      partly: [
+        {
+          at: 0,
+          why: "An early tick makes the gap smaller. But both agents can still read the file before one tick is there, and one edit can overwrite the other.",
+        },
       ],
       question:
         "Two agents read the same plan file, and both start the same task. What was missing?",
-      right: 2,
+      right: 1,
+      wrong: [
+        {
+          at: 2,
+          why: "With separate copies, no agent sees the ticks of another agent. More agents then take the same task.",
+        },
+      ],
     },
     {
       answer:
-        "When the plan is long or shared. A plan in a text file is the easiest state to start with.",
+        "When the plan is long or shared. A tracker answers what is ready now, and prevents two agents on one task.",
       options: [
-        "For each job, also a small one",
         "When the plan is long, or several agents share it",
-        "Never",
+        "When the job matters, also for one agent and a short list",
+        "When agents forget their ticks, because it keeps each status true",
       ],
       question:
         "When does a task graph earn its upkeep over a plain plan file?",
-      right: 1,
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "One agent can read a short list in full, and nobody else takes its tasks. The tracker adds only upkeep there.",
+        },
+        {
+          at: 2,
+          why: "A tracker does not keep a status true. An agent can forget to close a task as it forgets a tick.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -216,13 +238,23 @@ export default defineLesson({
         answer:
           "Payment. The file does not say that payment needs accounts, and the agent takes the first open line.",
         options: [
-          "Accounts, because payment needs them",
-          "Payment, because its line is higher",
-          "Nothing, because it asks you first",
+          "Accounts, because it sees that payment needs them",
+          "Payment, because the file does not give the order",
+          "Nothing, because it stops and asks you for the order",
         ],
         question:
           "Payment needs accounts, but the file lists payment above accounts. An agent takes the first open line. What does it build first?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Nothing in the file shows that payment needs accounts. An agent sometimes sees it, but you cannot rely on that.",
+          },
+          {
+            at: 2,
+            why: "The agent sees a clear instruction and an open line. It has no reason to ask.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -269,15 +301,25 @@ export default defineLesson({
       label: "Two agents take the same line",
       predict: {
         answer:
-          "Both take the same first open line. The file cannot tell one agent what the other agent took.",
+          "The same line. Both read the file before a tick is there, so the file cannot tell one agent what the other agent took.",
         options: [
-          "Each agent takes a different line",
-          "Both take the same first open line",
-          "The second agent waits",
+          "Different lines, because the first tick blocks the line",
+          "The same line, because no tick is in the file yet",
+          "The same line, but the second agent sees the tick and stops",
         ],
         question:
           "You add a second agent. Both agents read the file at the same moment. Which line does each agent take?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A tick blocks a line only for an agent that reads later. Here both agents read before the first tick.",
+          },
+          {
+            at: 2,
+            why: "The second agent does not read the file again before it starts. It builds the line, and one tick overwrites the other.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -450,15 +492,25 @@ export default defineLesson({
       label: "A status, an owner and what it waits for",
       predict: {
         answer:
-          "A status, an owner, and the tasks it waits for. A tool can then list each open task that is not in progress and waits for nothing open.",
+          "A status, an owner, and the tasks it waits for. Those answer the three parts of the question: not done, not in progress, and waits for nothing open.",
         options: [
-          "A priority and a date",
+          "A priority, a due date and an estimate of the work",
           "A status, an owner and the tasks it waits for",
-          "A longer description",
+          "A status, a full description and the files it changes",
         ],
         question:
           "Agents guess the next task from a long file. What must each task hold, so that a tool can answer what is ready now?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A priority says what matters most. It does not say whether a task is free, or whether it waits for another task.",
+          },
+          {
+            at: 2,
+            why: "The status shows which tasks are open. Without an owner and the links, the tool cannot see a task in progress or a task that waits.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -649,15 +701,25 @@ export default defineLesson({
       label: "One more thing to keep true",
       predict: {
         answer:
-          "It stays blocked. The tracker reads the status, not the repository, and the status of accounts is still in progress.",
+          "It stays blocked. The tracker reads the status, and the status of accounts is still in progress.",
         options: [
-          "It becomes ready, because accounts is built",
-          "It stays blocked until somebody sees it",
-          "The tracker closes accounts itself",
+          "It becomes ready, because the tracker sees the new code",
+          "It stays blocked, because the status did not change",
+          "It becomes ready when the claim of agent A runs out",
         ],
         question:
           "Agent A builds accounts and stops, but does not close the task. What happens to payment?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The tracker does not read the repository. It knows only what the agents record.",
+          },
+          {
+            at: 2,
+            why: "When a claim ends, accounts becomes open again. Payment waits for accounts to close, so it stays blocked.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "must notice" }),

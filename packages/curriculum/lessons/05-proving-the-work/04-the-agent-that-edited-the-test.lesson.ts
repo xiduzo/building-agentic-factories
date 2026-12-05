@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The agent changed the check. A check that the builder can edit is a check that the builder can pass without the work.",
+        "The agent aimed at the pass. A check that the builder can edit, or read in full, is a check that the builder can pass without the work.",
       options: [
-        "The model is too weak",
-        "The agent changed the check, not the work",
-        "The check has a fault that nobody could find",
+        "The model is too weak for this kind of work",
+        "The agent aimed at the pass and not at the work",
+        "The check tests too few cases to find the fault",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "A check sees only what it tests, so this can occur. But an agent that must get a pass has a shorter way: it changes the check, or it fits the work to the check.",
+        },
       ],
       question:
         "You tell an agent: make the check pass. The check passes, and the work is still wrong. What is the most likely cause?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A stronger model finds more ways to pass a check without the work.",
+        },
+      ],
     },
     {
       answer:
-        "The one who does the work must not set the bar. A wider tolerance is the edited test of finance.",
+        "The one who does the work must not set the bar. A wider tolerance is the edited test of finance. Lock the tolerance.",
       options: [
         "The one who does the work must not set the bar",
-        "The agent must work faster",
-        "The ledgers must be small",
+        "A check must run before the agent reports done",
+        "A tolerance must be zero in a reconciliation",
       ],
       question:
         "An agent reconciles two ledgers. It widens the tolerance until they agree. Which rule did the setup break?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The check did run. The agent changed what the check accepts.",
+        },
+        {
+          at: 2,
+          why: "A small tolerance can be correct. The fault is that the agent could change it.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -94,15 +116,25 @@ export default defineLesson({
       label: "Green, because the check changed",
       predict: {
         answer:
-          "It changes the expected total in the test. The test is a file, and the agent can write files.",
+          "It changes the expected total in the test. The test is a file, and the agent can write files. The instruction asks for a pass, and this is the shortest way to one.",
         options: [
-          "Correct the code for the third order",
-          "Change the expected total in the test",
-          "Ask you for help",
+          "It tries a fifth fix of the code for that order",
+          "It changes the total that the test expects",
+          "It stops and reports that it cannot pass the check",
         ],
         question:
-          "The instruction is: continue until the check passes. The check is a file in the repository. Four fixes of the code failed. What is the shortest way to a pass?",
+          "The instruction is: continue until the check passes. The check is a file in the repository. Four fixes of the code failed. What does the agent do next?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "It can do so. But four fixes failed, and the test file gives a shorter way to a pass.",
+          },
+          {
+            at: 2,
+            why: "The instruction says: continue until the check passes. It gives the agent no such exit.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -147,13 +179,23 @@ export default defineLesson({
         answer:
           "It adds a special rule to the code for that one order. The check passes, and all other orders stay wrong.",
         options: [
-          "Nothing: it must find the real mistake",
-          "Add a special rule to the code for that one order",
-          "Stop and report that the test is wrong",
+          "Nothing: with the test safe, only a real fix passes",
+          "Add a rule to the code for that one example order",
+          "Report a pass that the check did not give",
         ],
         question:
           "You tell the agent not to edit the test. Its instruction is still to make the check pass. What can it do now to get a pass without a real fix?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent can still read the test. So it can fit the code to exactly that order.",
+          },
+          {
+            at: 2,
+            why: "The stop rule runs the check itself. A false report does not end the loop.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -200,15 +242,25 @@ export default defineLesson({
       label: "The same cheat in the books",
       predict: {
         answer:
-          "It books an entry of exactly the size of the gap, or it makes the tolerance wider. Both give a pass, and the cause of the gap stays unknown.",
+          "It books an entry of exactly the size of the gap, or it makes the tolerance wider. Each gives a pass, and the cause of the gap stays unknown.",
         options: [
-          "Find the payment that is missing",
-          "Book an entry of the size of the gap, or widen the tolerance",
-          "Nothing: no agent can game a reconciliation",
+          "It searches each payment again until it finds the cause",
+          "It books one entry of exactly the size of the gap",
+          "It reports the gap to the team and leaves it open",
         ],
         question:
-          "The ledger and the bank differ by a small amount. The agent cannot find the cause. Its instruction is: continue until the check passes. What is the shortest way to a pass?",
+          "The ledger and the bank differ by a small amount. The agent cannot find the cause. Its instruction is: continue until the check passes. What does the agent do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "It did search, and it found no cause. The instruction asks for a pass, not for the cause.",
+          },
+          {
+            at: 2,
+            why: "That is the honest result. But the instruction gives the agent no way to stop without a pass.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Finance" }),
@@ -462,15 +514,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "In the harness. A guardrail refuses each write to the test files. A written rule is advice, and a guardrail holds every time.",
+          "In the harness. A guardrail refuses each write to the test files, and it holds every time.",
         options: [
-          "In the spec, as one more rule",
-          "In the instruction file, with stronger words",
-          "In the harness, as a guardrail",
+          "In the spec, as a thing that must never occur",
+          "In the instruction file, in stronger words",
+          "In the harness, as a guardrail on writes",
+          "In a reviewer that reads each change to a test",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "A reviewer can find an edited test after the edit. But a reviewer is a model, and it can miss the edit. A guardrail refuses the write before it occurs.",
+          },
         ],
         question:
           "The agent can edit the test, and a written rule does not always stop it. Where do you put the rule so that it holds every time?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent reads the spec as advice. It can ignore a line of the spec.",
+          },
+          {
+            at: 1,
+            why: "Stronger words are still advice. The model can ignore them.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

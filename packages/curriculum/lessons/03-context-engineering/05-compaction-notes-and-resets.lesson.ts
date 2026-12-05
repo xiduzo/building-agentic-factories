@@ -20,26 +20,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The summary did not keep it. Compaction loses detail, and you see which detail only when you miss it. The agent reads a line in a file again as you wrote it.",
+        "Compaction replaces the history with what the model thinks matters later. Nothing warns you about a line that the summary lost.",
       options: [
-        "The model became weaker",
+        "The agent gave more weight to newer messages",
         "The summary did not keep that sentence",
-        "The window was too small for the summary",
+        "The window dropped the oldest messages",
       ],
       question:
         "The harness compacts a long session. Later the agent breaks a constraint that you gave in the chat at the start. What happened?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "After compaction, your old message is not in the context at all. The agent cannot weigh a line that it does not see.",
+        },
+        {
+          at: 2,
+          why: "Compaction does not cut the oldest messages. It replaces the full history with a summary, and the summary left the line out.",
+        },
+      ],
     },
     {
       answer:
-        "Old tool results. They are large, and the agent can fetch them again when it needs them.",
+        "Old tool results are the largest part of the context. The agent can get one again with a tool when it needs it.",
       options: [
-        "Old tool results: they are the largest part, and a tool can get them again",
-        "The instructions",
-        "The last messages",
+        "Old tool results, which a tool can get again",
+        "Your oldest messages, which the agent read already",
+        "The full history, which a summary can replace",
       ],
-      question: "The window is nearly full. What do you clear first?",
+      partly: [
+        {
+          at: 2,
+          why: "A summary does make room. But it is the heavier way, and it can lose a line that matters. Old tool results are larger, and a tool can get them again.",
+        },
+      ],
+      question:
+        "The window of a long session is nearly full. What is right to clear first?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "Your messages are small, and they hold rules that exist in no other place. The agent cannot get them again.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -222,15 +245,30 @@ export default defineLesson({
       label: "Summarize: compaction",
       predict: {
         answer:
-          "Replace the history with a summary of it: the decisions, the state of the work and the next steps.",
+          "A summary keeps the decisions, the state of the work and the open points. The next call carries the summary in place of the history.",
         options: [
-          "Replace the history with a summary",
-          "Clear the old tool results again",
-          "Remove your oldest messages",
+          "Clear the tool results one more time",
+          "Remove the oldest half of the messages",
+          "Replace the history with a summary of it",
+          "Move to a model with a larger window",
         ],
         question:
           "The window fills again, this time with talk and decisions. How can the session continue and not carry all of that history?",
-        right: 0,
+        right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The old tool results are gone already. The window is now full of talk and decisions.",
+          },
+          {
+            at: 1,
+            why: "The oldest messages hold your first instructions and early decisions. To cut them is to lose them with no trace.",
+          },
+          {
+            at: 3,
+            why: "The work gets worse long before a window is full. A larger window carries the same old history.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -274,15 +312,25 @@ export default defineLesson({
       label: "The summary dropped the one line",
       predict: {
         answer:
-          "The summary can drop the sentence. The model guesses what matters later, and nothing warns you when the guess is wrong.",
+          "The model guesses what matters later, and the guess can be wrong. The agent continues as if nothing is absent.",
         options: [
-          "The summary can drop it",
-          "Nothing: a summary keeps your messages",
-          "The agent asks you for it again",
+          "The summary keeps it, as it keeps each rule of yours",
+          "The summary drops it, and nothing warns you",
+          "The summary drops it, and the agent asks you for it",
         ],
         question:
           "A summary is shorter than the history, and the model chooses what to keep. What can happen to your sentence about the north region?",
-        right: 0,
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A summary has no special place for your rules. The model chooses each line, and it can leave a rule out.",
+          },
+          {
+            at: 2,
+            why: "The agent cannot ask for a line that is not in its context. For the agent, nothing is absent.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "not warned" }),
@@ -410,15 +458,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "In the notes of the task. The agent reads the file again as you wrote it, so no summary rewrites the rule. A rule for every task goes in the instruction file.",
+          "The agent reads the notes file again as you wrote it, so no summary rewrites the rule. The file is for this task only.",
         options: [
-          "In the notes of the task",
-          "In the chat, a second time",
-          "In the chat, in capital letters",
+          "In the chat again, after each summary",
+          "In the instruction file of the team",
+          "In the first message of the session",
+          "In the notes file of this task",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "No summary rewrites the instruction file, so the rule stays. But the rule is for this job only, and the file loads in every task of every person.",
+          },
         ],
         question:
           "A summary dropped your rule about the north region. The rule is for this job only. Where can you put it to keep it out of reach of a summary?",
-        right: 0,
+        right: 3,
+        wrong: [
+          {
+            at: 0,
+            why: "You do not always see when the harness compacts the session. Each line in the chat is in reach of the next summary.",
+          },
+          {
+            at: 2,
+            why: "A summary replaces the full history, and the first message is part of it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

@@ -20,26 +20,55 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The keys and tools that it holds. A line in the instruction file is advice. A key decides what the agent can do.",
+        "The keys and tools that it holds. A key decides what the agent can do.",
       options: [
-        "The keys and tools that it holds",
-        "A line in its instruction file",
-        "The strength of its model",
+        "The rung that its instruction file names",
+        "The keys and tools that the agent holds",
+        "The record of its work in earlier tasks",
+        "The strength of the model that it runs on",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "The record is your evidence for the rung that you give. But the agent stands where its keys put it, whatever the record shows.",
+        },
       ],
       question:
         "What decides which rung of the permission ladder an agent stands on?",
-      right: 0,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The file is advice that the model reads. It does not limit what the keys of the agent can do.",
+        },
+        {
+          at: 3,
+          why: "A stronger model makes fewer mistakes. It can still do everything that its keys allow.",
+        },
+      ],
     },
     {
       answer:
-        "A different party. To prepare and to finish are two powers. This holds for agents as it holds for people.",
+        "A different party. To prepare and to release are two powers, and the second party sees the work fresh.",
       options: [
-        "The same agent, when its checks pass",
-        "A second copy of the same agent",
-        "A different party: the one who prepares does not release",
+        "The same agent, after all its checks pass",
+        "A second agent with the same model and instructions",
+        "A different party, with a view of its own",
       ],
-      question: "An agent prepares payments. Who releases them?",
+      partly: [
+        {
+          at: 1,
+          why: "A second agent is a separate step, and it can hold a separate key. But with the same model and instructions, it shares the view that made the mistake.",
+        },
+      ],
+      question: "An agent prepares the payment run. Who releases it?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "The agent made its checks with the same view as its work. A mistake in that view passes the checks.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-04",
@@ -103,7 +132,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A scheduled send goes to every customer at the set time, and nobody can cancel it. To schedule a send is to release it.",
+            "A scheduled send leaves at the set time, and no person looks at it at that moment. So the agent that schedules it holds the release rung, unless a person must confirm before the set time.",
           reading: "release",
         },
         kind: "choice",
@@ -173,7 +202,7 @@ export default defineLesson({
         ],
         outcome: "The rung",
         prompt: "The agent",
-        task: "Pick each action. Find the action that you cannot undo after it runs.",
+        task: "Pick each action. Find the action that puts the agent on the release rung.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -235,11 +264,25 @@ export default defineLesson({
       label: "The file says draft, the key says release",
       predict: {
         answer:
-          "Release. The model reads the file as advice. The key decides what the bank accepts.",
-        options: ["Draft, as the file says", "Release, as the key allows"],
+          "Release. The key decides what the bank accepts, whatever the file says.",
+        options: [
+          "Draft: the model read the line, so it stops there",
+          "Release: the bank accepts what the key allows",
+          "Draft: the harness applies the line in the file",
+        ],
         question:
           "Your instruction file says: prepare the payment run, never release it. The bank key of the agent can approve payments. Which rung can the agent reach?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model reads the line as advice. One urgent mail can make it ignore the line.",
+          },
+          {
+            at: 2,
+            why: "The harness loads the file for the model. It applies no rule from it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -475,15 +518,25 @@ export default defineLesson({
       label: "The one who prepares does not release",
       predict: {
         answer:
-          "It reviews with the same view that made the mistake. A second party sees the run fresh, with a view of its own.",
+          "It reviews with the same view that made the mistake. A second party sees the run fresh.",
         options: [
-          "It is too slow",
-          "It shares the view that made the mistake",
-          "It cannot read the run",
+          "It reads the run too fast to find a wrong amount",
+          "It reviews with the view that made the mistake",
+          "It holds no key that lets it stop the release",
         ],
         question:
           "The agent that prepared the payment run now also reviews it before the release. Why is that a weak review?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Speed is not the problem. With more time, the agent still reads the run the way it wrote it.",
+          },
+          {
+            at: 2,
+            why: "This agent holds the key. The weakness is in what it sees, not in what it can do.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -617,15 +670,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Let it change small things. Climb one rung, and first only for small cases. The release of payments stays with a person.",
+          "Let it change small things. Climb one rung, and first only for small cases.",
         options: [
-          "Let it release payments",
-          "Let it change small things",
-          "Lower it to read",
+          "Let it release the payments that it prepares",
+          "Let it change small things that you can undo",
+          "Keep it at draft until the record is a year long",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "This is safe, and for a release it is right. But the record already supports one rung up for small cases, and a rung that is too low wastes the agent.",
+          },
         ],
         question:
           "For months, the approver accepted the drafts of the agent without change. What do you do next?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Release is two rungs above draft, and you cannot undo a payment. A record of drafts is no evidence for it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

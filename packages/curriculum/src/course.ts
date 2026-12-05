@@ -51,6 +51,7 @@ import holdoutScenarios from "../lessons/09-trust-at-volume/03-holdout-scenarios
 import evalsForYourFactory from "../lessons/09-trust-at-volume/04-evals-for-your-factory.lesson.ts";
 import credentialsAndBlastRadius from "../lessons/09-trust-at-volume/05-credentials-and-blast-radius.lesson.ts";
 import theAuditTrail from "../lessons/09-trust-at-volume/06-the-audit-trail.lesson.ts";
+import stopContainRestart from "../lessons/09-trust-at-volume/07-stop-contain-restart.lesson.ts";
 import lightOrDark from "../lessons/10-whole-factories/01-light-or-dark.lesson.ts";
 import anIssueToPrFactory from "../lessons/10-whole-factories/02-an-issue-to-pr-factory.lesson.ts";
 import anInvoiceToPaymentLine from "../lessons/10-whole-factories/03-an-invoice-to-payment-line.lesson.ts";
@@ -313,12 +314,17 @@ export const MODULES: readonly Module[] = [
       entry("evals-for-your-factory", "Evals for your own factory"),
       entry("credentials-and-blast-radius", "Credentials and blast radius"),
       entry("the-audit-trail", "The audit trail and the people"),
+      entry(
+        "stop-contain-restart",
+        "Stop, contain, restart: when the factory fails"
+      ),
     ],
     level: 5,
     outcomes: [
       "Decide which results a person must read, from the cost of an error.",
       "Say which evidence can replace reading, and which cannot.",
       "Limit what a misused key can reach.",
+      "Stop a line that does wrong work, contain what left, and restart it in stages.",
     ],
     title: "Trust at volume",
   },
@@ -406,6 +412,7 @@ const PUBLISHED: readonly Lesson[] = [
   evalsForYourFactory,
   credentialsAndBlastRadius,
   theAuditTrail,
+  stopContainRestart,
   lightOrDark,
   anIssueToPrFactory,
   anInvoiceToPaymentLine,

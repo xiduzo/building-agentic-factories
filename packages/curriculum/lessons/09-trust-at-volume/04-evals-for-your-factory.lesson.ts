@@ -24,25 +24,47 @@ export default defineLesson({
       answer:
         "Run your own set. You never run a model alone: the harness, the settings and the tasks are part of each score. The public score is a hint.",
       options: [
-        "Run your own set of tasks, against your own baseline",
-        "Change at once",
-        "Wait for a second public score",
+        "Run your own tasks against your own baseline",
+        "Run the new model on a few tasks by hand",
+        "Check that a second public benchmark agrees",
+      ],
+      partly: [
+        {
+          at: 1,
+          why: "A few tasks by hand show the plain problems. But without a fixed set and a baseline, you cannot compare the two models.",
+        },
       ],
       question:
         "A new model has a higher public score than your current model. What do you do before you change?",
       right: 0,
+      wrong: [
+        {
+          at: 2,
+          why: "A second public score also measures a setup and tasks that are not yours. It is a second hint.",
+        },
+      ],
     },
     {
       answer:
-        "Yes. Quality can drift. Run your set after each change under the factory, also a change that you did not make.",
+        "Something under the factory changed, such as the model version or a default setting. Run your set after each change under the factory, also a change that you did not make.",
       options: [
-        "No",
-        "Only if the volume grows",
-        "Yes: something under the factory can change, such as the model",
+        "Random variation between runs of the model",
+        "A context window that fills in long sessions",
+        "A change under the factory, such as a new model",
       ],
       question:
-        "Nobody changed your prompts or your code. Can the quality of your factory still change?",
+        "Nobody changed your prompts or your code, and the work is of the same type. Quality drops and stays low for weeks. What is the probable cause?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "Random variation moves a score up and down between runs. It does not keep quality low for weeks.",
+        },
+        {
+          at: 1,
+          why: "Long sessions filled the context window before the drop too. This does not explain a change in time.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -94,15 +116,25 @@ export default defineLesson({
       label: "The public scores did not hold",
       predict: {
         answer:
-          "The tests of the tasks can be wrong. The maker found many tests that reject correct work.",
+          "Flaws in the tests or the descriptions. Many tests rejected correct work. A failure that repeats can point at the benchmark, not at the model.",
         options: [
-          "Nothing: a failed task shows a weak model",
-          "The tests of the tasks can be wrong",
-          "The model can be too new for the tasks",
+          "A harness that stops the model too early",
+          "Tests and descriptions with flaws",
+          "Tasks that are too hard for each model",
         ],
         question:
-          "A model fails the same problems of a known coding benchmark again and again. Its maker examines those problems. What can be wrong, other than the model?",
+          "A model fails the same problems of a known coding benchmark again and again. Its maker examines those problems. What does it find in many of them?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A harness can lower a score. But here the maker found the flaws in the benchmark itself.",
+          },
+          {
+            at: 2,
+            why: "The maker found correct work that the tests rejected. So the failures did not show that the tasks were too hard.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -201,13 +233,23 @@ export default defineLesson({
       predict: {
         answer: `It moved ${fact("m04.infra-gap")}. That is more than many leads on a public table. Tasks failed because a machine had no memory left. The model did not fail.`,
         options: [
-          "It stayed the same",
-          "It moved less than a typical lead",
-          "It moved more than many leads on a table",
+          "It stays the same: the model did not change",
+          "It moves, but less than a lead on a public table",
+          "It moves more than many leads on a public table",
         ],
         question:
           "A lab runs one model in one harness on one set of tasks. It changes only the memory and processing power of the machines. What does the score do?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "The score belongs to the whole setup. A task fails when its machine has no memory left, and the model did not change.",
+          },
+          {
+            at: 1,
+            why: "The score moved more than that. Thus a small lead on a public table can come from the machines.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -300,10 +342,24 @@ export default defineLesson({
       predict: {
         answer:
           "It drops. The set becomes harder and more like real work. A lower score from a truer test is the useful result.",
-        options: ["It rises", "It stays the same", "It drops"],
+        options: [
+          "It rises: short messages are easier to answer",
+          "It stays the same: the agent did not change",
+          "It drops: the set is now harder and truer",
+        ],
         question:
           "A model plays a polite customer in your set. You make it more like real customers: short and impatient. What does the score of your agent do?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "An impatient customer gives less detail and less time. That makes the task harder for the agent.",
+          },
+          {
+            at: 1,
+            why: "The agent did not change, but the test did. A score belongs to the agent and the test together.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -482,13 +538,23 @@ export default defineLesson({
         answer:
           "Users who reported weaker work. The evals of the maker did not show the problem at first. So the reports from real use count as data.",
         options: [
-          "The evals of the maker",
-          "Users who reported weaker work",
-          "The public scores",
+          "The evals that the maker ran on each change",
+          "Reports from users of weaker work",
+          "A drop in the public benchmark scores",
         ],
         question:
           "A model maker made several small changes to its harness and its prompt. Quality dropped. In that case, what showed the problem first?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "In this case, the evals of the maker did not show the problem at first. Each change made only a small drop.",
+          },
+          {
+            at: 2,
+            why: "A public benchmark score does not follow each small change to a harness. Here the users saw the drop first.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

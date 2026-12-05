@@ -13,10 +13,12 @@ import type {
   LeverReading,
   Paragraph,
   Prediction,
+  Question,
   Recall,
   Step,
   Switches,
 } from "./schema.ts";
+import { partlyWhy } from "./schema.ts";
 
 /**
  * The whole course as one Markdown text, in course order: for a reader or a
@@ -47,23 +49,35 @@ const said = (text: string, used: Set<string>): string =>
 const quoted = (lines: readonly string[]): string =>
   lines.map((line) => (line === "" ? ">" : `> ${line}`)).join("\n");
 
-const options = (
-  choices: readonly string[],
-  right: number,
-  used: Set<string>
-): string[] =>
-  choices.map(
+/** The mark of an option: right, right in part, or none. */
+const mark = (question: Question, index: number): string => {
+  if (index === question.right) {
+    return " ✓";
+  }
+  return partlyWhy(question, index) === undefined ? "" : " ◐";
+};
+
+/** The options of a question. An option that is right in part gets a line that says why. */
+const options = (question: Question, used: Set<string>): string[] => [
+  ...(question.options ?? []).map(
     (choice, index) =>
-      `${index + 1}. ${said(choice, used)}${index === right ? " ✓" : ""}`
-  );
+      `${index + 1}. ${said(choice, used)}${mark(question, index)}`
+  ),
+  ...(question.partly ?? []).flatMap((item) => [
+    "",
+    `**Right in part (option ${item.at + 1}):** ${said(item.why, used)}`,
+  ]),
+  ...(question.wrong ?? []).flatMap((item) => [
+    "",
+    `**Wrong (option ${item.at + 1}):** ${said(item.why, used)}`,
+  ]),
+];
 
 const prediction = (predict: Prediction, used: Set<string>): string =>
   quoted([
     `**Predict:** ${said(predict.question, used)}`,
     "",
-    ...(predict.options === undefined
-      ? []
-      : [...options(predict.options, predict.right ?? -1, used), ""]),
+    ...(predict.options === undefined ? [] : [...options(predict, used), ""]),
     `**Answer:** ${said(predict.answer, used)}`,
   ]);
 
@@ -218,7 +232,7 @@ const recallBlock = (
   quoted([
     `**${title}** ${said(question.question, used)}`,
     "",
-    ...options(question.options, question.right, used),
+    ...options(question, used),
     "",
     `**Answer:** ${said(question.answer, used)}`,
   ]);

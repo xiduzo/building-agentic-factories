@@ -21,26 +21,46 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "What the agent could not know, and a definition of done. A request is clear to its writer. The agent guessed, and did not say which parts were guesses.",
+        "The agent could not know who reads the summary, and it had no definition of done. So it guessed what to keep.",
       options: [
-        "A longer text",
-        "What the agent could not know, and how it will know that the work is done",
-        "A stronger model",
+        "A stronger instruction to include each rule of the policy",
+        "Who reads the summary, and what it must answer for them",
+        "A longer request that describes the policy in more detail",
       ],
       question:
         "You ask an agent for a summary of the leave policy. It is neat, but it omits the rule for part-time staff. What was missing in the request?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A summary cannot hold each rule. The agent must still guess which rules are important to the reader.",
+        },
+        {
+          at: 2,
+          why: "The agent can read the policy itself. It cannot read who the summary is for.",
+        },
+      ],
     },
     {
       answer:
-        "What the agent can find. Write what it cannot know, when you accept the work and what must never occur. Size the spec to the task.",
+        "What the agent can find. Write what it cannot know, when you accept the work and what must never occur.",
       options: [
         "What the agent can find in the files",
-        "The acceptance criteria",
-        "What must never occur",
+        "The rules that are obvious to you",
+        "The example cases with their results",
       ],
-      question: "What do you leave out of a spec?",
+      question: "You want to keep a spec short. What do you leave out of it?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The rules that are obvious to you are in no file. The agent can only guess them.",
+        },
+        {
+          at: 2,
+          why: "The example cases say when the work is done. Without them the agent cannot tell.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -86,15 +106,25 @@ export default defineLesson({
       label: "Confident and wrong",
       predict: {
         answer:
-          "It guesses and reports that the work is done. The report does not say which parts are guesses.",
+          "It guesses and reports that the work is done. The agent did not know your rules, and a guess looks the same as a rule in its report.",
         options: [
-          "It asks you for the rules",
-          "It guesses and reports that the work is done",
-          "It stops and reports that it cannot build the feature",
+          "It asks you for each rule before it builds",
+          "It guesses the rules and reports the work as done",
+          "It builds the feature and lists its guesses for you",
         ],
         question:
           "The agent has one line: add discount codes. The request does not give your rules for discounts. What does the agent do about the rules it does not know?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Nothing in the request tells the agent to ask. It continues with the most probable rule.",
+          },
+          {
+            at: 2,
+            why: "The report sounds sure in each line. The agent does not mark a guess unless you ask for that.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -362,15 +392,32 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The rules that it cannot see, some example orders with the totals that they must give, and the things that must never occur.",
+          "The rules stop the guesses. The example orders with their totals say when the work is done. The limit names what must never occur.",
         options: [
-          "Instructions for each line of the code",
-          "The rules, example orders with their totals, and what must never occur",
-          "Only the four rules",
+          "The four rules, each with the reason for the rule",
+          "The rules, example orders with totals, and what must never occur",
+          "Many example orders with the totals that they must give",
+          "Each change that the agent must make, file by file",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The example orders say when the work is done. But the agent must still guess the rules behind the totals, and nothing names what must never occur.",
+          },
         ],
         question:
           "The agent guessed four rules. What do you write so that it has nothing to guess and knows when the work is done?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The rules stop the guesses. But nothing says when the work is done, or what must never occur.",
+          },
+          {
+            at: 3,
+            why: "The agent can find the changes in the files itself. Write what it cannot find.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -520,15 +567,27 @@ export default defineLesson({
       label: "Let the agent interview you, then start fresh",
       predict: {
         answer:
-          "Only the spec file. It holds what the agent must build and when the work is done. The long talk only fills the window.",
+          "Only the spec file. It holds what the agent must build and when the work is done.",
         options: [
-          "The full talk and the spec file",
-          "Only the spec file",
-          "Only the request in one line",
+          "The full interview and the spec file",
+          "Only the spec file that the agent wrote",
+          "The first request: the agent knows the rules now",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The spec is there, so the agent can build. But the long talk fills the window with text that the spec already holds.",
+          },
         ],
         question:
           "The agent interviewed you for a long time and wrote the spec to a file. You start a new run to build the feature. What do you put in its context?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A new run starts with a clean context. It remembers nothing of the interview.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -574,15 +633,27 @@ export default defineLesson({
       label: "Each rule reads well, and the spec is wrong",
       predict: {
         answer:
-          "Between the rules. Each rule is correct alone. For this invoice the two rules disagree, and the agent picks one without a word. Read the rules together, and look for the cases where they meet.",
+          "Between the rules. Each rule is correct alone. For this invoice they disagree, and the agent picks one without a word. Read the rules together, and look for the cases where they meet.",
         options: [
-          "In rule one",
-          "In rule two",
-          "Between the rules: no rule says which wins",
+          "In the agent: it broke rule one and did not say so",
+          "In rule two: it gives trusted suppliers too much",
+          "Between the rules: no rule says which one wins",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The agent did choose without a word, and that hides the problem. But it followed rule two as written. The spec permits the two answers.",
+          },
         ],
         question:
-          "A trusted supplier sends an invoice over the limit. Where is the fault of the spec?",
+          "A trusted supplier sends an invoice over the limit. The agent pays it at once and reports no problem. Where is the fault?",
         right: 2,
+        wrong: [
+          {
+            at: 1,
+            why: "Rule two is correct alone. It fails only where it meets rule one.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Finance" }),
@@ -747,13 +818,23 @@ export default defineLesson({
         answer:
           "It skips some lines. The agent reads a spec as advice, and a longer spec gives it more lines to skip.",
         options: [
-          "It follows each line, because each line is written",
-          "It skips some lines",
-          "It asks you which lines are important",
+          "It follows each line, because you wrote each line",
+          "It reads all of it and skips some of the lines",
+          "It asks you which of the lines are important",
         ],
         question:
           "The short spec helped. Now you write a spec of many pages, with each detail in it. What does the agent do with the long spec?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The agent reads a spec as advice. It does not follow a line only because the line is there.",
+          },
+          {
+            at: 2,
+            why: "The agent does not ask. It skips a line and does not tell you.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "still reading" }),

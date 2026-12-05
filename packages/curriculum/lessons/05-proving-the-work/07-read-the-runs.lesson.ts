@@ -23,24 +23,45 @@ export default defineLesson({
       answer:
         "Read the runs and count. A count changes a feeling into kinds of failure with a size. A change with no measure from before is a guess.",
       options: [
-        "Change to a stronger model",
-        "Read the transcripts, note the first fault of each run, and count the kinds",
-        "Add three rules to the instruction file",
+        "Ask the agent why its refund replies go wrong",
+        "Read the failed runs and count the kinds of fault",
+        "Write an eval set of refund cases that you invent",
       ],
       question:
-        "Your agent is bad at refunds. Before you change the prompt, what do you do?",
+        "A team says that its agent is bad at refunds. What do you do before you change the prompt?",
       right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The answer of the agent is more text from the model. The transcript shows what it did.",
+        },
+        {
+          at: 2,
+          why: "Cases that you invent test what you think goes wrong. The real failures are in the runs.",
+        },
+      ],
     },
     {
       answer:
-        "Little. Run each task several times, and ask how often it passes each time.",
+        "Little. One pass is a sample of one. Run each task several times, and ask how often it passes every time.",
       options: [
-        "Little: one pass is a sample of one",
-        "The task will pass each time",
-        "The grader is correct",
+        "That the agent can do it, but not how often",
+        "That the agent does this task correctly now",
+        "That the grader of the task works correctly",
       ],
-      question: "A task passes one time. What does that tell you?",
+      question:
+        "A task in an eval set passes on its one run. What does that tell you?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "The same task can fail on the next run with no change.",
+        },
+        {
+          at: 2,
+          why: "One pass does not test the grader. A grader can also pass a wrong answer.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -89,15 +110,25 @@ export default defineLesson({
       label: "Change the instructions, and hope",
       predict: {
         answer:
-          "Little. You did not know what went wrong before the change, and you have no measure from before. Some good replies can come from luck.",
+          "Only that these replies are fine. You did not know what went wrong, so the change was a guess.",
         options: [
-          "Refunds now work",
-          "Little: you did not know what went wrong, and you have nothing to compare with",
-          "Every reply is now better",
+          "That the sentence repaired the refund replies",
+          "That these replies are fine, and not why",
+          "That the fault was in the instructions",
         ],
         question:
           "You add a sentence about refunds to the instructions. The next replies look fine. What do you know now?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "You have no measure from before the change. Good replies can also come from luck.",
+          },
+          {
+            at: 2,
+            why: "You did not read a failed run. The fault can be in a tool, in the data or in the instructions.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
@@ -177,15 +208,32 @@ export default defineLesson({
       label: "Find the first thing that went wrong",
       predict: {
         answer:
-          "The wrong order. The amount and the date came from the wrong order, so they follow from it. Fix the first fault, and the faults after it often disappear.",
+          "The wrong order. Note the first fault of each run. Fix it, and the faults after it often disappear.",
         options: [
-          "All three faults in the reply",
-          "The wrong order: the first thing that went wrong",
-          "Only the cold tone",
+          "All three faults of the reply, one on each line",
+          "Only the wrong order: the first fault of the run",
+          "The wrong amount: the fault that costs money",
+          "The wrong order and the cold tone, as two faults",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "The tone does not come from the wrong order, so this is fair. But you note one line for each run: the first fault. If the tone stays after the fix, later runs show it.",
+          },
         ],
         question:
           "A reply has a wrong amount, a wrong date and a cold tone. The transcript shows that the agent first fetched the wrong order. What do you note for this run?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The amount and the date follow from the wrong order. If you note them, you count one fault three times.",
+          },
+          {
+            at: 2,
+            why: "The wrong amount is a result. The wrong order caused it.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
@@ -439,15 +487,22 @@ export default defineLesson({
       label: "Keep the failed tasks as a small eval set",
       predict: {
         answer:
-          "A fix can raise one score and lower another. In one example, safety increased and finished tasks decreased by about the same amount. Score each dimension separately, and read the runs.",
+          "What the change did to the other tasks. A fix can raise one score and lower another: fewer wrong refunds, and fewer tasks that finish.",
         options: [
-          "Nothing more",
-          "Fewer tasks finish: one score rose, and one fell",
-          "That the model is now stronger",
+          "Why the wrong refunds decreased",
+          "What the change did to the other tasks",
+          "How customers feel about the new question",
         ],
         question:
           "A change tells the agent to ask the customer before each refund. Wrong refunds decrease. What can the eval set show you that the changed line cannot?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The set gives scores. The transcripts show why a score changed.",
+          },
+          { at: 2, why: "The eval set runs tasks. It does not ask customers." },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
@@ -621,15 +676,27 @@ export default defineLesson({
       label: "The runs that disagree",
       predict: {
         answer:
-          "Find the missing rule. Cases that flip often sit where no policy decides, and people disagree there too. Write the policy. Temperature zero does not fix this: a server can still vary, and a wrong plan repeats each time.",
+          "Find the missing rule. Cases that flip often sit where no policy decides, and people disagree there too. Write the policy.",
         options: [
-          "Set the temperature to zero",
+          "Set the temperature to zero for refund mails",
           "Find the rule that the case needs, and write it",
-          "Remove the mail from the eval set",
+          "Run the mail ten more times and take the majority",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "A majority gives one answer, so the reply no longer flips. But no policy decides the case, so the majority can be wrong each time.",
+          },
         ],
         question:
           "A refund mail gets a yes on one run and a no on the next. What do you do first?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Temperature zero does not make the answers stable. And a stable answer can be the wrong answer.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
@@ -686,15 +753,25 @@ export default defineLesson({
       label: "The grader can be wrong",
       predict: {
         answer:
-          "Read the transcript. The grader can be wrong: a check can test the wrong thing, and a judge can misread. The transcript shows if the agent failed or if the grader refused a good reply.",
+          "Read the transcript. It shows if the agent failed or if the grader refused a good reply.",
         options: [
-          "Change the instructions of the agent",
-          "Read the transcript: the agent or the grader can be wrong",
-          "Remove the task from the set",
+          "Change the instructions of the agent for that case",
+          "Read the transcript of the run behind the failure",
+          "Run the task again to see if it fails a second time",
         ],
         question:
           "The eval set says that a reply failed. What do you do first?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "You do not know yet that the agent failed. The grader can be wrong.",
+          },
+          {
+            at: 2,
+            why: "A second failure does not tell you which is wrong: the agent or the grader.",
+          },
+        ],
       },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),

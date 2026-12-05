@@ -23,26 +23,53 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "One part at a time, with a test after each. Each part holds a guess about what the model cannot do alone, and a guess can go stale.",
+        "One part at a time, with a test after each. Then worse results name their cause.",
       options: [
+        "Keep all parts until one of them causes a failure",
         "Remove one part at a time, and test after each removal",
-        "Keep all parts, because they worked",
-        "Remove all parts, because the model is stronger",
+        "Remove the parts that repaired a weakness, then test",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "These are the right parts to examine. But after you remove many parts at one time, worse results do not name their cause.",
+        },
       ],
       question:
         "A new model arrives. Your harness has ten parts, built for the old model. What is the right approach?",
-      right: 0,
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "A stale part causes no failure. It only costs time and tokens on each task, so you never see a reason to remove it.",
+        },
+      ],
     },
     {
       answer:
-        "A part that holds a boundary. Remove what repaired a weakness that is gone. A boundary does not depend on how good the model is.",
+        "A part that holds a boundary. A boundary does not depend on how good the model is.",
       options: [
         "A part that repaired a weakness of the old model",
-        "The oldest part",
-        "A part that holds a boundary",
+        "A part that your team used for the longest time",
+        "A part that holds a boundary around the agent",
+        "A part that costs little time on each task",
       ],
       question: "Which part of a harness do you keep when models get stronger?",
       right: 2,
+      wrong: [
+        {
+          at: 0,
+          why: "A stronger model can lose that weakness. Then the part repairs nothing and still costs.",
+        },
+        {
+          at: 1,
+          why: "The age of a part does not show that it helps. An old part can hold an old guess.",
+        },
+        {
+          at: 3,
+          why: "A low cost is no reason to keep a part. A cheap part that repairs nothing is still extra weight.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -110,13 +137,23 @@ export default defineLesson({
         answer:
           "It assumes that the model cannot stay on course alone when its context fills. That is a guess about the model of today.",
         options: [
-          "Nothing about the model",
-          "The model cannot stay on course",
-          "The model is always wrong",
+          "It cannot write a good handoff for the next agent",
+          "It cannot stay on course when its context fills",
+          "It cannot judge the quality of its own reports",
         ],
         question:
           "The reset part exists because the model finished too early. What does the part assume about the model?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The reset part relies on a handoff from the model. So it assumes that the model can write one.",
+          },
+          {
+            at: 2,
+            why: "That is the guess of the judge. The reset part came from a different failure.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -176,13 +213,25 @@ export default defineLesson({
         answer:
           "The part now only costs. Each reset takes time and loses some detail, and the weakness that the part repaired is gone.",
         options: [
-          "It still helps the model",
-          "It only costs time and detail",
-          "It stops by itself",
+          "It still helps, because a fresh context is cleaner",
+          "It costs time and detail, and repairs nothing",
+          "It stays off, because the model no longer needs it",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A fresh context was a real help for the old model. For this model, compaction keeps the context small enough, and each handoff loses detail.",
+          },
         ],
         question:
           "A new model arrives. It stays on course when its context fills. The reset part still runs on every long report. What does the part do now?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "No part stops by itself. It runs until someone removes it.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -604,10 +653,26 @@ export default defineLesson({
       predict: {
         answer:
           "The sandbox. It holds a boundary, so that nothing depends on what the model decides. A better model is no reason to remove it.",
-        options: ["The reset part", "The sandbox", "No part"],
+        options: [
+          "The reset part, which keeps the context small",
+          "The sandbox, which holds a boundary around commands",
+          "The judge, which finds faults in hard reports",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The judge earns its cost on hard reports today. But that is a guess about this model, and a later model can make it stale.",
+          },
+        ],
         question:
           "Each part that repairs a weakness is a guess. Which part of your harness do you keep, whatever a new model can do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The reset part holds a guess about a weakness. A new model can make that guess stale.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -664,15 +729,25 @@ export default defineLesson({
       label: "Parts age at different speeds",
       predict: {
         answer:
-          "Remove it, and run your tasks again. The log shows that the weakness is gone. A part that never acts only adds weight.",
+          "Remove it, and run your tasks again. The log shows that the weakness is gone.",
         options: [
-          "Keep it, to be safe",
-          "Remove it, then run your tasks",
-          "Add a second patch",
+          "Keep it: a patch that never fires costs nothing",
+          "Remove it, and run your tasks again as a test",
+          "Keep it: a later model can have the weakness again",
         ],
         question:
           "A patch nudges the model when it waits too long to answer. Since the new model arrived, the log shows that the patch never fires. What do you do?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "A part that never acts still costs. Someone must keep it and understand it.",
+          },
+          {
+            at: 2,
+            why: "You cannot keep a patch for each weakness that can return. Your set of tasks shows you if this one returns.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),

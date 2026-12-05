@@ -21,27 +21,49 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The invoice can be paid twice. To restart is not to resume. Record the result of each step that touches the outside world before the next step.",
+        "The invoice can be paid twice. To restart is not to resume: a run with no record does each step again.",
       options: [
-        "The invoice is paid a second time",
-        "Nothing: the run knows what it did",
-        "The run cannot start again",
+        "The run pays the invoice a second time",
+        "The run sees the payment and continues after it",
+        "The bank refuses the payment as a repeat",
+      ],
+      partly: [
+        {
+          at: 2,
+          why: "This is right when each payment carries a fixed name that the bank knows. Without that name, the bank sees a new payment.",
+        },
       ],
       question:
-        "A run pays an invoice, and the machine dies before the run ends. The run starts again from the first step. What can happen?",
+        "A run pays an invoice, and the machine dies before the run ends. The run kept no record, and it starts again from the first step. What can happen?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A run with no record knows nothing of the first payment. It cannot see what an earlier run did.",
+        },
+      ],
     },
     {
       answer:
-        "A fixed name. The invoice number is to a payment what the branch name is to a proposed change.",
+        "A fixed name, such as the invoice number of a payment. It is the same in each try, so the receiver finds it.",
       options: [
-        "The time of the action",
-        "The name of the agent",
-        "A fixed name for the action, such as the invoice number",
+        "The time at which the step sent the action",
+        "A fixed name that is the same in each try",
+        "A new number that the run makes for each try",
       ],
       question:
-        "What lets the receiver of an action see that the action is a repeat?",
-      right: 2,
+        "A step runs a second time after a crash. What lets the receiver of its action see that the action is a repeat?",
+      right: 1,
+      wrong: [
+        {
+          at: 0,
+          why: "The second try has a different time. To the receiver, it looks like a new action.",
+        },
+        {
+          at: 2,
+          why: "A number that is new for each try makes each try look new. The receiver finds no match.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -213,15 +235,25 @@ export default defineLesson({
       label: "A restart repeats everything",
       predict: {
         answer:
-          "At the first step. The state was in memory, so the new run knows nothing. It does each step again, and it leaves each mark again.",
+          "At the first step. The state was in memory, so nothing says where the run was. The new run does each step again.",
         options: [
-          "At the step where the machine died",
-          "At the first step",
-          "At review, because the pull request is open",
+          "At the step where the machine died, with the next action",
+          "At the first step, with no knowledge of the old run",
+          "At review, because it finds the open pull request",
         ],
         question:
           "The orchestrator sees a stalled run and starts it again. The state of the run was in memory. Where does the new run start?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "To continue there, the run must know which steps are complete. That knowledge was in memory, and it is gone.",
+          },
+          {
+            at: 2,
+            why: "The new run does not look for an open pull request. It knows of no earlier run.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", {
@@ -278,15 +310,27 @@ export default defineLesson({
       label: "Record every step that touches the outside",
       predict: {
         answer:
-          "A record outside the machine. After each step that touches the outside world, write its result there. Then a new run can see the completed steps.",
+          "A record outside the machine. After each step that touches the outside world, the harness writes the result there.",
         options: [
-          "A record in the memory of the harness",
-          "A record outside the machine",
-          "A second machine that does the same steps",
+          "A record of each step, on the disk of the machine",
+          "A record of each step, in a place outside the machine",
+          "A summary of the run, written by the agent at its end",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "A disk survives when only the process dies. But here the machine is gone, and its disk went with it.",
+          },
         ],
         question:
           "The new run did not know about the push and the pull request. What did it need, and where must that be?",
         right: 1,
+        wrong: [
+          {
+            at: 2,
+            why: "A summary at the end never comes when the machine dies at the middle. The record must exist after each step.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -500,13 +544,23 @@ export default defineLesson({
         answer:
           "It runs the step again. The replay looks only in the log, and the log has no result for this step.",
         options: [
-          "It does not run the step: the pull request exists",
-          "It runs the step again: the log has no result",
-          "It stops and asks a person",
+          "It skips the step, because the pull request exists",
+          "It runs the step again, because the log has no result",
+          "It stops the run, because the log and the world differ",
         ],
         question:
           "The machine dies after the pull request opens and before the harness writes the entry. What does the replay do with this step?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The replay does not look at the world. It reads the log, and the log does not say that the pull request exists.",
+          },
+          {
+            at: 2,
+            why: "The replay compares nothing with the world. It cannot see that the log and the world differ.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -716,15 +770,25 @@ export default defineLesson({
       label: "A timeout means no answer, not failed",
       predict: {
         answer:
-          "Nothing yet. The bank can be slow. Or it refused, or it paid and the answer did not arrive. Only the bank knows. Ask it with the invoice number before you pay again.",
+          "Nothing yet. The bank can be slow, or it refused, or it paid and the answer did not arrive. Ask it with the invoice number before you pay again.",
         options: [
-          "The payment failed",
-          "The bank paid",
-          "Nothing yet: maybe the bank paid",
+          "The payment failed, so the step can send it again",
+          "The bank got it, so the payment will arrive later",
+          "Nothing yet, so the step must ask the bank first",
         ],
         question:
           "The payment step sends an invoice to the bank. No answer comes in time. What do you know about the payment?",
         right: 2,
+        wrong: [
+          {
+            at: 0,
+            why: "No answer is not a refusal. If the bank paid and the answer did not arrive, a second try pays twice.",
+          },
+          {
+            at: 1,
+            why: "No answer is also not a yes. If the bank never got the payment, the supplier waits for money that does not come.",
+          },
+        ],
       },
       scene: scene(
         queue("tracker", {

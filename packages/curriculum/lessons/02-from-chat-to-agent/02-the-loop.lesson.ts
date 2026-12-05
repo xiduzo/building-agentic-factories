@@ -19,21 +19,46 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The loop. The harness calls the model, runs the tool, adds the result and calls again, until the model says that it is done.",
+        "The loop. The harness runs the tool, adds the result and calls the model again, so the model chooses each next step from the last result.",
       options: [
-        "It calls its tools in a loop, and chooses each next step from the last result",
-        "It has more than one tool",
-        "It runs on the strongest model",
+        "A loop that calls it again after each tool result",
+        "A tool for each step that the task can need",
+        "A prompt that tells it to plan the full task",
       ],
       question: "What makes a model with tools an agent?",
       right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "With more tools the model can ask for more, but the work still stops after one tool result.",
+        },
+        {
+          at: 2,
+          why: "A plan in the prompt is text. Nothing calls the model again after a tool result.",
+        },
+      ],
     },
     {
       answer:
-        "The model. It ends the loop when the work looks done. That is the weak point of each agent.",
-      options: ["The harness", "The person who asked", "The model"],
-      question: "In a plain agent loop, who decides that the loop ends?",
-      right: 2,
+        "Only that the model says that it is done. The model chooses when to write plain text, and plain text ends the loop.",
+      options: [
+        "That the model says that it is done",
+        "That a check found the work complete",
+        "That the harness saw no steps left",
+      ],
+      question:
+        "The loop of a plain agent ends, and you see a reply in plain text. What does the end of the loop tell you?",
+      right: 0,
+      wrong: [
+        {
+          at: 1,
+          why: "A plain loop has no check. Plain text from the model ends it, and that proves nothing about the work.",
+        },
+        {
+          at: 2,
+          why: "The harness knows no list of steps. Without a limit, it ends the loop only when a reply asks for no tool.",
+        },
+      ],
     },
   ],
   reviewedAt: "2026-12-05",
@@ -80,15 +105,25 @@ export default defineLesson({
       label: "It stops after one step",
       predict: {
         answer:
-          "The work stops. That harness runs one tool and calls the model one more time. The model answers you, and you must tell it to continue.",
+          "The work stops with an answer to you. Nothing calls the model again, so you must tell it to continue.",
         options: [
-          "The harness does the other steps too",
-          "The work stops with an answer to you",
-          "The model books a room without the calendar",
+          "The harness runs the other tools in order",
+          "The model answers you, and the work stops",
+          "The model guesses a room and calls it booked",
         ],
         question:
           "The harness from the last lesson runs one tool and then calls the model one more time. What happens to this task after the first tool?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "That harness knows no list of steps. It runs one tool and calls the model one more time.",
+          },
+          {
+            at: 2,
+            why: "A guess is possible, but here the model reads a real result. It answers you and asks if it must continue.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "continue" }),
@@ -120,15 +155,27 @@ export default defineLesson({
       label: "Call again",
       predict: {
         answer:
-          "The harness can do it. After each tool result it calls the model again, until the reply is not a request.",
+          "The harness. After each tool result it calls the model again, until a reply asks for no tool.",
         options: [
-          "The harness, until a reply is not a request",
-          "The model, which calls itself again",
-          "The harness, with one more call each time",
+          "The harness, until a reply asks for no tool",
+          "The model, until it sees a booked room",
+          "The harness, for a fixed number of calls",
+        ],
+        partly: [
+          {
+            at: 2,
+            why: "The harness is the right part, and a limit on calls is useful later. But a fixed number fits no task: it stops too early or it calls too often.",
+          },
         ],
         question:
           "You say continue after each step. Which part can do that for you, and when does it stop?",
         right: 0,
+        wrong: [
+          {
+            at: 1,
+            why: "The model cannot call itself. It only writes text, and a different part must make each call.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -437,13 +484,23 @@ export default defineLesson({
         answer:
           "Each turn costs more than the turn before. Every turn sends everything again, plus the new result.",
         options: [
-          "Each turn costs the same",
-          "Each turn costs more than the turn before",
-          "Later turns cost less",
+          "The same: each turn is one call and one result",
+          "More: each turn sends all earlier results again",
+          "Less: the model already read the earlier turns",
         ],
         question:
-          "Each call sends the full context again, and each tool result adds to the context. What happens to the cost of a turn in a long loop?",
+          "A long loop adds one tool result to the context on each turn. How does the cost of a late turn compare with the cost of an early turn?",
         right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "Each turn is one call, but the calls are not the same size. The context of each call is larger than the last.",
+          },
+          {
+            at: 2,
+            why: "The model keeps nothing between calls. Each call must send the earlier turns again.",
+          },
+        ],
       },
       scene: scene(
         human("you", { at: [0, 1], note: "waits" }),
