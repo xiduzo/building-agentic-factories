@@ -240,46 +240,84 @@ const agentOf = (site: Site): Solid[] => [
   }),
 ];
 
-/** How high the column of a check stands, and of a judge under its model. */
+/** How high the column of a check stands. */
 const PRESS_COLUMN = 50;
-const JUDGE_COLUMN = 34;
-const JUDGE_MODEL = 0.34;
 const PRESS_AT: Place = { x: -20, y: -24 };
+/** Where the verdict card lies: front and right of the plate. */
+const CARD_AT: Place = { x: 18, y: 18, z: 6 };
+/** How large the model of a judge is, and how high it hangs over the card. */
+const JUDGE_MODEL = 0.42;
+const JUDGE_HANG = 38;
 
 /**
  * A press that stamps a verdict: a column at the back, an arm over a
  * stamp, and a card at the front with a tick, or a cross when it failed.
- * A check is the press alone: code, the same every time. A judge carries
- * a model on its column: a model makes the call.
+ * A check is the press: code, the same every time.
  */
-const pressOf = (site: Site, column: number): Solid[] => {
+const pressOf = (site: Site): Solid[] => {
   const x = PRESS_AT.x ?? 0;
   return [
     box(site, 82, 82, 6),
-    box(site, 16, 16, column, { ...PRESS_AT, z: 6 }),
-    box(site, 16, 42, 8, { x, y: -11, z: column - 2 }),
-    box(site, 6, 6, 12, { x, y: 3, z: column - 14 }, {}, motion("fig-nod")),
-    box(site, 24, 24, 8, { x, y: 3, z: column - 22 }, {}, motion("fig-nod")),
+    box(site, 16, 16, PRESS_COLUMN, { ...PRESS_AT, z: 6 }),
+    box(site, 16, 42, 8, { x, y: -11, z: PRESS_COLUMN - 2 }),
     box(
       site,
-      34,
-      34,
-      2,
-      { x: 18, y: 18, z: 6 },
-      {
-        top: [
-          area(3, 3, 28, 28, "fig-plate"),
-          moving(
-            "fig-draw",
-            "verdict",
-            site.alarm ? cross(9, 9, 16) : tick(8, 7, 18)
-          ),
-        ],
-      },
-      site.alarm ? "fig-shake" : "fig-slide"
+      6,
+      6,
+      12,
+      { x, y: 3, z: PRESS_COLUMN - 14 },
+      {},
+      motion("fig-nod")
     ),
+    box(
+      site,
+      24,
+      24,
+      8,
+      { x, y: 3, z: PRESS_COLUMN - 22 },
+      {},
+      motion("fig-nod")
+    ),
+    verdict(site),
   ];
 };
+
+/** The card a check or a judge stamps: a tick, or a cross when it failed. */
+const verdict = (site: Site, at: Place = CARD_AT): Solid =>
+  box(
+    site,
+    34,
+    34,
+    2,
+    at,
+    {
+      top: [
+        area(3, 3, 28, 28, "fig-plate"),
+        moving(
+          "fig-draw",
+          "verdict",
+          site.alarm ? cross(9, 9, 16) : tick(8, 7, 18)
+        ),
+      ],
+    },
+    site.alarm ? "fig-shake" : "fig-slide"
+  );
+
+/**
+ * A judge: no press, a model makes the call. The model hangs over the
+ * card and stamps it itself.
+ */
+const judgeOf = (site: Site): Solid[] => [
+  box(site, 82, 82, 6),
+  verdict(site),
+  small(
+    site,
+    "model",
+    JUDGE_MODEL,
+    { ...CARD_AT, z: (CARD_AT.z ?? 0) + JUDGE_HANG },
+    motion("fig-nod")
+  ),
+];
 
 /** How many posts a guardrail has along each side. */
 const RAIL_POSTS = [-38, -13, 12, 37];
@@ -468,14 +506,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     ]),
   ],
 
-  // A judge: the press of a check, with a model on its column.
-  judge: (site) => [
-    ...pressOf(site, JUDGE_COLUMN),
-    small(site, "model", JUDGE_MODEL, {
-      ...PRESS_AT,
-      z: 6 + JUDGE_COLUMN,
-    }),
-  ],
+  // A judge: a model that stamps a verdict on the work.
+  judge: judgeOf,
 
   // A secret: a card with a key on it.
   keycard: (site) => [
@@ -609,7 +641,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
   ],
 
   // A hard check: a press that stamps a verdict on the work.
-  press: (site) => pressOf(site, PRESS_COLUMN),
+  press: pressOf,
 
   // A person.
   person: (site) => figure(site, 1.35),

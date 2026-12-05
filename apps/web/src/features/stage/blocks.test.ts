@@ -61,8 +61,11 @@ describe("the blocks of the kit", () => {
   });
 
   it("puts a model on a judge and none on a check", () => {
-    expect(boundsOf("judge", site(0, false)).length).toBeGreaterThan(
-      boundsOf("press", site(0, false)).length
-    );
+    const smalls = (block: Block) =>
+      solidsOfBlock(block, site(0, false)).filter(
+        (solid) => solid.type === "small"
+      ).length;
+    expect(smalls("judge")).toBe(1);
+    expect(smalls("press")).toBe(0);
   });
 });
