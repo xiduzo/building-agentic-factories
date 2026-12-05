@@ -1,13 +1,7 @@
 import type { Entry, Module } from "@factories/curriculum/course";
 import { findLesson, LEVELS, MODULES } from "@factories/curriculum/course";
 import type { Lesson } from "@factories/curriculum/schema";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemGroup,
-  ItemTitle,
-} from "@factories/ui/components/item";
+import { Item, ItemGroup } from "@factories/ui/components/item";
 import { cn } from "@factories/ui/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
@@ -23,11 +17,21 @@ import { useProgress } from "@/features/progress/store";
 export const Route = createFileRoute("/map")({
   component: CourseMap,
   head: () => ({
-    meta: [{ title: "Course map · Building Agentic Factories" }],
+    meta: [{ title: "The course · Building Agentic Factories" }],
   }),
 });
 
 const LABEL = "font-mono text-muted-foreground text-xs";
+
+/* The dashed rule that leads the eye from a title to its state. */
+function Leader() {
+  return (
+    <span
+      aria-hidden="true"
+      className="border-border min-w-6 flex-1 border-b border-dashed"
+    />
+  );
+}
 
 function PublishedRow({
   lesson,
@@ -41,15 +45,19 @@ function PublishedRow({
   const complete = isComplete(progress, lesson);
   const going = done > 0 && !complete;
   let status = (
-    <span className="flex items-center gap-1 font-mono text-xs">
+    <span className="text-muted-foreground flex items-center gap-1">
       {lesson.minutes} min <ArrowRight className="size-3" />
     </span>
   );
   if (complete) {
-    status = <Check aria-label="Done" className="size-4" />;
+    status = (
+      <span className="flex items-center gap-1">
+        <Check className="size-3" /> done
+      </span>
+    );
   } else if (going) {
     status = (
-      <span className="text-signal flex items-center gap-1.5 font-mono text-xs">
+      <span className="text-signal flex items-center gap-1.5">
         <span className="bg-signal size-1.5 rounded-full" />
         step {done} of {lesson.steps.length}
       </span>
@@ -57,24 +65,27 @@ function PublishedRow({
   }
   return (
     <Item
-      className={cn("border-0 border-b px-2 py-2", going && "bg-signal-tint")}
+      className="-mx-2 flex-nowrap items-baseline gap-2.5 px-2 py-1.5"
       render={
         <Link
           params={{ lesson: lesson.id, step: "1" }}
           to="/learn/$lesson/$step"
         />
       }
+      role="listitem"
       size="xs"
     >
-      <ItemContent>
-        <ItemTitle>
-          <span className="mr-3 font-mono text-xs tabular-nums">
-            {twoDigits(number)}
-          </span>
-          {lesson.title}
-        </ItemTitle>
-      </ItemContent>
-      <ItemActions>{status}</ItemActions>
+      <span
+        className={cn(
+          "font-mono text-xs font-semibold tabular-nums",
+          going && "text-signal"
+        )}
+      >
+        {twoDigits(number)}
+      </span>
+      <span className="text-[15px] font-medium">{lesson.title}</span>
+      <Leader />
+      <span className="shrink-0 font-mono text-[10px]">{status}</span>
     </Item>
   );
 }
@@ -88,51 +99,45 @@ function PlannedRow({
 }) {
   return (
     <Item
-      className="text-muted-foreground border-0 border-b px-2 py-2"
+      className="text-muted-foreground -mx-2 flex-nowrap items-baseline gap-2.5 px-2 py-1.5"
+      role="listitem"
       size="xs"
     >
-      <ItemContent>
-        <ItemTitle className="font-normal">
-          <span className="text-muted-foreground/60 mr-3 font-mono text-xs tabular-nums">
-            {twoDigits(number)}
-          </span>
-          {entry.title}
-        </ItemTitle>
-      </ItemContent>
-      <ItemActions>
-        <span className="text-muted-foreground/60 font-mono text-xs">
-          planned
-        </span>
-      </ItemActions>
+      <span className="text-muted-foreground/60 font-mono text-xs tabular-nums">
+        {twoDigits(number)}
+      </span>
+      <span className="text-[15px]">{entry.title}</span>
+      <Leader />
+      <span className="text-muted-foreground/60 shrink-0 font-mono text-[10px]">
+        planned
+      </span>
     </Item>
   );
 }
 
+const FINAL_STOP = /\.$/u;
+
+/* "After this module you can" + the outcomes as one sentence. */
+const canDo = (outcomes: readonly string[]): string =>
+  `After this module you can ${outcomes
+    .map(
+      (outcome) =>
+        outcome.charAt(0).toLowerCase() +
+        outcome.slice(1).replace(FINAL_STOP, "")
+    )
+    .join("; ")}.`;
+
 function ModuleList({ module }: { readonly module: Module }) {
   return (
-    <section className="grid content-start">
-      <h3 className="border-foreground flex items-baseline gap-3 border-b-2 pb-2">
+    <section className="grid gap-1.5 sm:pl-11">
+      <h3 className="flex items-baseline gap-3">
         <span className={LABEL}>{moduleNumber(module.id)}</span>
-        <span className="font-display text-xl font-semibold tracking-tight">
-          {module.title}
-        </span>
+        <span className="font-display text-xl font-bold">{module.title}</span>
       </h3>
-      <div className="grid gap-1.5 border-b py-3">
-        <p className={cn(LABEL, "tracking-wider uppercase")}>
-          After this module you can
-        </p>
-        <ul className="grid gap-1 text-sm text-pretty">
-          {module.outcomes.map((outcome) => (
-            <li className="flex gap-2" key={outcome}>
-              <span aria-hidden="true" className="text-muted-foreground">
-                –
-              </span>
-              {outcome}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <ItemGroup className="gap-0">
+      <p className="text-muted-foreground text-[15px] leading-relaxed text-pretty">
+        {canDo(module.outcomes)}
+      </p>
+      <ItemGroup className="gap-0 pt-2.5">
         {module.lessons.map((entry) => {
           const lesson = findLesson(entry.id);
           const number = lessonNumber(entry.id);
@@ -160,7 +165,7 @@ function YourProgress({ modules }: { readonly modules: readonly Module[] }) {
   const total = modules.reduce((sum, module) => sum + module.lessons.length, 0);
   const done = doneCount(progress, modules);
   return (
-    <div className="grid gap-2 justify-self-end">
+    <div className="grid gap-2">
       <p className="font-mono text-xs">
         <span className="font-medium tracking-wider uppercase">
           Your progress
@@ -202,55 +207,46 @@ function Legend() {
 }
 
 function CourseMap() {
-  const total = MODULES.reduce((sum, module) => sum + module.lessons.length, 0);
   return (
-    <main className="max-w-page mx-auto w-full px-6 pb-24 sm:px-12 2xl:px-24">
-      <header className="border-foreground grid gap-8 border-b py-12 md:grid-cols-[1fr_auto]">
-        <div className="grid gap-2">
-          <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
-            Course map
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            Seven levels, {MODULES.length} modules, {total} lessons. Start at
-            level zero and climb.
-          </p>
-        </div>
-        <YourProgress modules={MODULES} />
-        <div className="md:col-start-2 md:justify-self-end">
+    <main className="w-full pb-24">
+      <header className="border-foreground border-b">
+        <div className="mx-auto flex max-w-[820px] flex-wrap items-end justify-between gap-6 px-6 pt-12 pb-8">
+          <h1 className="sr-only">The course</h1>
+          <YourProgress modules={MODULES} />
           <Legend />
         </div>
       </header>
-      {LEVELS.map((level) => {
-        const onLevel = MODULES.filter(
-          (module) => module.level === level.number
-        );
-        return onLevel.length > 0 ? (
-          <section
-            className="grid gap-8 border-b py-10 md:grid-cols-[14rem_minmax(0,1fr)]"
-            key={level.number}
-          >
-            <div className="grid content-start gap-3">
-              <h2 className="grid gap-1">
-                <span className="font-display text-6xl leading-none font-bold">
+      <div className="mx-auto max-w-[820px] px-6">
+        {LEVELS.map((level) => {
+          const onLevel = MODULES.filter(
+            (module) => module.level === level.number
+          );
+          return onLevel.length > 0 ? (
+            <section
+              className="grid gap-9 border-b pt-14 pb-12"
+              key={level.number}
+            >
+              <h2 className="flex items-end gap-5">
+                <span className="font-display text-6xl leading-[0.85] font-bold">
                   <span className="sr-only">Level </span>
                   {level.number}
                 </span>
-                <span className="font-display text-xl font-semibold">
-                  {level.rung}
+                <span className="grid gap-1">
+                  <span className="font-display text-[22px] font-bold">
+                    {level.rung}
+                  </span>
+                  <span className="text-muted-foreground text-sm font-normal text-pretty">
+                    {level.summary}
+                  </span>
                 </span>
               </h2>
-              <p className="text-muted-foreground text-sm text-pretty">
-                {level.summary}
-              </p>
-            </div>
-            <div className="grid gap-10 lg:grid-cols-2">
               {onLevel.map((module) => (
                 <ModuleList key={module.id} module={module} />
               ))}
-            </div>
-          </section>
-        ) : null;
-      })}
+            </section>
+          ) : null;
+        })}
+      </div>
     </main>
   );
 }

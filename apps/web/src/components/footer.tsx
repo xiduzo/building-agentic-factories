@@ -13,7 +13,7 @@ export default function Footer() {
             size="xs"
             variant="link"
           >
-            Course map
+            Course
           </Button>
           <Button
             nativeButton={false}
