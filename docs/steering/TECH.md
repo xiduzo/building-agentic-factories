@@ -95,11 +95,16 @@ generators and OpenSpec.
 - The build also writes the search index, the sitemap, `llms.txt` and one
   preview image per lesson (the first frame, through `toSvg`).
 - A build needs no database and no server.
+- GitHub Pages publishes the build. `.github/workflows/pages.yml` runs CI
+  (`ci.yml`, which also runs on every pull request), builds with `BASE_PATH`
+  set to the repository path, and deploys `apps/web/dist/client` on every
+  push to `main`.
 
 ## Configuration
 
 - Each app has a typed environment schema. A new variable goes into the
   schema first.
+- `BASE_PATH` is the path the course is served under: `/` by default.
 - The web app needs the server's address only for sign-in and sync. With no
   address, it hides sign-in and the course still works.
 - The server needs the database address and the identity provider's keys.

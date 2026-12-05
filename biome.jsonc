@@ -9,8 +9,9 @@
     "ultracite/biome/drizzle"
   ],
   "files": {
-    // The research is a record of what was read. Tools do not rewrite it.
-    "includes": ["!reports", "!research_notes"]
+    // The research is a record of what was read, and design-assets are
+    // drawings exported from a design tool. Tools do not rewrite either.
+    "includes": ["!reports", "!research_notes", "!design-assets"]
   },
   "overrides": [
     {

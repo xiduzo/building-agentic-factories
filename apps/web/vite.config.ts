@@ -6,6 +6,9 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // GitHub Pages serves the course under the repository name. CI sets
+  // BASE_PATH; locally the course stays at the root.
+  base: process.env.BASE_PATH ?? "/",
   server: {
     port: 3001,
   },
