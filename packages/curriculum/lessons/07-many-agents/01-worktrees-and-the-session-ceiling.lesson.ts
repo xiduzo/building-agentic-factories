@@ -21,12 +21,38 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "07-many-agents",
+  recall: [
+    {
+      answer:
+        "They overwrite each other. A separate working copy for each agent prevents that while they work. The clash moves to the merge.",
+      options: [
+        "Nothing, if both are careful",
+        "They overwrite the work of each other, and fail on work that is half done",
+        "Each becomes slower",
+      ],
+      question:
+        "Two agents work at the same time in one folder. What goes wrong?",
+      right: 1,
+    },
+    {
+      answer:
+        "Your attention. Agents are fast. Your attention is the part that does not multiply.",
+      options: [
+        "Your attention: someone must read each result",
+        "The number of folders",
+        "The speed of the model",
+      ],
+      question:
+        "You can start as many agents as you want. What limits how many are useful?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
         "Your web shop needs six changes: a new checkout page, a gift option, a faster search and more. One agent does them one at a time. Each change takes most of an hour.",
-        "The agent edits the files in your project folder. At times it stops and asks you a question. Most of the day you wait.",
+        "The agent edits the files in your project folder. As in the lesson where the agent asks a person, it stops at times with a question for you. Most of the day you wait.",
       ],
       callout:
         "One agent works on one thing at a time. The other changes on the list wait.",
@@ -71,10 +97,10 @@ export default defineLesson({
       metrics: { agents: 3, conflicts: 0, lost: 1, waiting: 1 },
       predict: {
         answer:
-          "The later save replaces the earlier one. The folder keeps one version of a file, so the work of the first agent is gone.",
+          "An edit can be lost, or the two edits mix into a broken file. The folder keeps one copy of each file, and nothing makes the agents take turns.",
         options: [
           "The folder joins both versions",
-          "The later save replaces the earlier one",
+          "An edit is lost or broken",
           "The second agent waits for the first",
         ],
         question:
@@ -110,11 +136,11 @@ export default defineLesson({
       body: [
         {
           at: "repo",
-          text: "Your code is in a repository: the stored files and the history of each change.",
+          text: "Your project is kept in a repository: one store for all its files, with a record of each change to them.",
         },
         {
           at: "copy-1",
-          text: "A worktree is one more folder of working files that belongs to the same repository. It has its own copy of the files and its own branch, a separate line of changes. All worktrees share the one history.",
+          text: "A worktree is one more working folder of the same repository. It has its own copy of the files and its own branch: a separate line of changes that can join the main line later. All worktrees share one history.",
         },
         "Give each agent its own worktree. An agent reads and writes only there.",
       ],
@@ -423,10 +449,10 @@ export default defineLesson({
     },
     {
       body: [
-        "Worktrees solve a problem with files. Two limits stay. The same is true outside software: three writers can each take a copy of one report, and no writer overwrites another.",
+        "Worktrees solve a problem with files. Two limits stay. The same is true outside software. Two agents update one pricing workbook, each in its own copy. Neither agent overwrites the other.",
         {
           at: "repo",
-          text: "Changes that touch the same code still meet at the merge. Someone must join the three versions of the report too. So split the work along lines that do not cross.",
+          text: "Then one owner merges the two copies into the master workbook. Where both agents changed the same price, the owner must decide. Changes to the same code also meet at the merge. So split the work along lines that do not cross.",
         },
         {
           at: "you",
@@ -511,7 +537,7 @@ export default defineLesson({
     {
       body: [
         "A worktree gives each agent its own working copy on its own branch. The agents do not overwrite each other's work.",
-        "The clash moves to the merge. Someone must still decide between changes to the same lines.",
+        "The clash moves to the merge. Someone must still decide between changes to the same lines, or to the same price in a workbook.",
         "The ceiling is the person. The accounts that exist name a few sessions at most. None of them is a controlled study.",
       ],
       callout:

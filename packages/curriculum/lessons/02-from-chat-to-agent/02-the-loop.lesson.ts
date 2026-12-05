@@ -20,6 +20,26 @@ export default defineLesson({
   ],
   minutes: 7,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "The loop. The harness calls the model, runs the tool, adds the result and calls again, until the model says that it is done.",
+      options: [
+        "It calls its tools in a loop, and chooses each next step from the last result",
+        "It has more than one tool",
+        "It runs on the strongest model",
+      ],
+      question: "What makes a model with tools an agent?",
+      right: 0,
+    },
+    {
+      answer:
+        "The model. It ends the loop when the work looks done. That is the weak point of each agent.",
+      options: ["The harness", "The person who asked", "The model"],
+      question: "In a plain agent loop, who decides that the loop ends?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -42,6 +62,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -85,6 +106,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -131,6 +153,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -148,6 +171,7 @@ export default defineLesson({
           at: "model",
           text: "The last reply is plain text: the room is booked for ten. The loop ends and you see the answer.",
         },
+        "A model can also ask for more than one tool in one reply, when no tool needs the result of another. Here each step needs the step before, so each tool needs its own call.",
       ],
       callout:
         "You asked once. The model chose each next step from the last result.",
@@ -161,7 +185,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each tool needs one model call that asks for it. One more call writes the plain answer that ends the loop.",
+            "Here each tool needs the result of the tool before, so each tool needs its own model call. One more call writes the plain answer that ends the loop.",
           reading: 7,
         },
         kind: "dial",
@@ -186,12 +210,13 @@ export default defineLesson({
           label: "Rooms",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { highlight: true, label: "runs" }),
-        packet("answer", "ask", { label: "booked", tone: "green" })
+        packet("answer", "reply", { label: "booked", tone: "green" })
       ),
     },
     {
@@ -259,6 +284,7 @@ export default defineLesson({
           label: "Rooms",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -329,6 +355,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -357,6 +384,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),

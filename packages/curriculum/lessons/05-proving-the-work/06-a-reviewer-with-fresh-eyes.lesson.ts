@@ -9,6 +9,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -21,157 +22,50 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "05-proving-the-work",
+  recall: [
+    {
+      answer:
+        "Little. Use the reviewer as a filter. Do not let its silence decide.",
+      options: [
+        "Little: a reviewer catches some problems and misses others",
+        "The change is correct",
+        "The reviewer did not run",
+      ],
+      question:
+        "A reviewer agent reads a change and reports nothing. What does that silence tell you?",
+      right: 0,
+    },
+    {
+      answer:
+        "Tell it what a finding is: a gap between the work and the spec. A reviewer that you ask for problems gives problems.",
+      options: [
+        "Find more problems",
+        "Be more strict",
+        "A finding is a gap between the work and its spec",
+      ],
+      question:
+        "You ask a reviewer agent to find problems. It always finds some, and a number of them are not real. Which instruction helps most?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "You approved the plan and the checks pass. Before the change goes into your shop, you want a review. The quickest reviewer is already there, so you ask the agent to review its own work.",
-        {
-          at: "binput",
-          text: "Its context window holds the full job: the plan, each step, and the reason for each choice.",
-        },
-      ],
-      callout:
-        "The reviewer and the builder are the same agent, with the same context window.",
-      changed: [],
-      chapter: "setup",
-      id: "ask-the-builder-to-review",
-      label: "Ask the builder to review",
-      metrics: { left: 2, noise: 0, real: 0, runs: 1 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        agent("builder", { at: [2, 1], label: "Builder" }),
-        contextWindow("binput", {
-          at: [2, 0],
-          label: "Builder context",
-          level: 0.8,
-        }),
-        repository("change", { at: [4, 1], label: "Change" }),
-        link("ask", "you", "builder", { label: "review it" }),
-        link("breads", "binput", "builder", { label: "reads" }),
-        link("bwrites", "builder", "binput", { label: "writes" }),
-        link("builds", "builder", "change", { label: "built" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "change",
-          text: "The answer comes quickly: the work looks good. But a customer can use one code on two orders that arrive at the same moment. The agent missed that during the work, and it misses it again now.",
-        },
-        {
-          at: "binput",
-          text: "The agent reads the work through the reasoning that made it. One team that builds agents reports the same: an agent that grades its own work grades it too kindly.",
-        },
-      ],
-      callout:
-        "The one that did the work reads it with the same blind spots that shaped the work.",
-      changed: [
-        "The builder approves its own work",
-        "A real problem stays in the change",
-      ],
-      chapter: "problem",
-      id: "it-likes-what-it-made",
-      label: "It likes what it made",
-      metrics: { left: 2, noise: 0, real: 0, runs: 1 },
-      predict: {
-        answer:
-          "The work looks good. The builder reads the work through the reasoning that made it, so it misses the same things again.",
-        options: [
-          "A list of its own mistakes",
-          "The work looks good",
-          "It refuses to review its own work",
-        ],
-        question:
-          "The context window of the builder holds the plan, each step and the reason for each choice. You ask the builder to review its own work. What does it report?",
-        right: 1,
-      },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        agent("builder", {
-          at: [2, 1],
-          highlight: true,
-          label: "Builder",
-          note: "looks good",
-        }),
-        contextWindow("binput", {
-          at: [2, 0],
-          highlight: true,
-          label: "Builder context",
-          level: 0.8,
-          note: "its own reasons",
-          tone: "red",
-        }),
-        repository("change", {
-          at: [4, 1],
-          label: "Change",
-          note: "problem inside",
-          tone: "red",
-        }),
-        link("ask", "you", "builder", { label: "review it" }),
-        link("breads", "binput", "builder", {
-          highlight: true,
-          label: "reads",
-        }),
-        link("bwrites", "builder", "binput", { label: "writes" }),
-        link("builds", "builder", "change", { label: "built" })
-      ),
-    },
-    {
-      body: [
+        "In the lesson on who says done, rung four was a reviewer that did not do the work. The builder reads its work through its own reasons, and grades it too kindly.",
         {
           at: "rinput",
-          text: "Start a second agent as the reviewer. It has its own context window. You decide what goes into it.",
+          text: "So you start a second agent as the reviewer. Its context holds the change and the spec, and nothing of the talk that made the work. It can read the change, but it cannot edit it.",
         },
-        {
-          at: "reviewer",
-          text: "The reviewer can read the code, but it cannot change the code. You know both ideas: a sub-agent with a window of its own, and a guardrail on what an agent can touch.",
-        },
+        "This lesson is about what rung four did not show. A reviewer also reports problems that are not there, and its silence proves little.",
       ],
       callout:
-        "Fresh eyes means a fresh context window: the work and the spec, without the story of how the work came to be.",
-      changed: ["A second agent appears", "It has a context of its own"],
-      chapter: "technique",
+        "A reviewer with a fresh context sees more. New here: the findings that are not real, and what its silence means.",
+      changed: [],
+      chapter: "setup",
       id: "a-reviewer-that-was-not-there",
-      label: "A reviewer that was not there",
-      lever: {
-        goal: {
-          found:
-            "Your conversation carries the reasons of the builder. Without it, nothing tells the reviewer that the work is right. The change and the spec are sufficient.",
-          reading: "compares the work with the spec, with fresh eyes",
-        },
-        kind: "switches",
-        otherwise: "compares the work with the spec, with fresh eyes",
-        outcome: "The reviewer",
-        prompt: "The reviewer context holds",
-        rules: [
-          { off: [0], reading: "has no work to review" },
-          {
-            on: [2],
-            reading: "reads the work through the reasons of the builder",
-          },
-          { off: [1], reading: "has nothing to compare the work with" },
-        ],
-        switches: [
-          { label: "The change", on: true },
-          { label: "The spec", on: true },
-          { label: "Your conversation", on: true },
-        ],
-        task: "The reviewer context here holds all three. Take one out at a time. Find the one that the reviewer works better without.",
-      },
+      label: "Rung four, in practice",
       metrics: { left: 2, noise: 0, real: 0, runs: 2 },
-      predict: {
-        answer:
-          "A second agent with a fresh context window. It gets the change and the spec, and nothing of the conversation that made the work.",
-        options: [
-          "The builder again, with an instruction to be strict",
-          "A second agent with a fresh context window",
-          "The builder, after it explains its reasons to you",
-        ],
-        question:
-          "The builder cannot see past its own reasoning. Who can review the work without that reasoning?",
-        right: 1,
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),
@@ -205,7 +99,7 @@ export default defineLesson({
         }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", { label: "the spec" })
+        link("against", "spec", "rinput", { label: "the spec" })
       ),
     },
     {
@@ -252,7 +146,7 @@ export default defineLesson({
         link("given", "change", "rinput", { label: "the change" }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", { label: "the spec" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
         link("findings", "reviewer", "you", {
           highlight: true,
           label: "findings",
@@ -323,7 +217,7 @@ export default defineLesson({
         link("given", "change", "rinput", { label: "the change" }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", { label: "the spec" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
         link("findings", "reviewer", "you", {
           highlight: true,
           label: "findings",
@@ -393,7 +287,7 @@ export default defineLesson({
         link("given", "change", "rinput", { label: "the change" }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", {
+        link("against", "spec", "rinput", {
           highlight: true,
           label: "the spec",
         }),
@@ -404,13 +298,105 @@ export default defineLesson({
     {
       body: [
         {
+          at: "change",
+          text: "HR writes a new leave policy with an agent. A second agent reviews it with a fresh context. A design team can do the same: a reviewer checks the screens against the design brief.",
+        },
+        {
+          at: "spec",
+          text: "For the policy, the spec is the text of the law and the rules of the company. The reviewer reports only where the policy breaks a rule, and ignores style.",
+        },
+        {
           at: "reviewer",
-          text: "The report is now short and useful. It is still no proof. The reviewer is a model too. One team reports that its reviewer was too kind to work from a model, and tested the surface more than the depth.",
+          text: "It finds one real gap: the policy gives fewer days of leave than the law. Without the request for gaps only, it would also suggest warmer words and a new section.",
+        },
+      ],
+      callout:
+        "A finding is a gap between the work and its spec. The spec can be a test, a law or a brief.",
+      changed: [
+        "The work is now an HR policy",
+        "The spec is the law",
+        "The reviewer finds one real gap",
+      ],
+      chapter: "technique",
+      id: "a-policy-against-the-law",
+      label: "The same reviewer for an HR policy",
+      metrics: { left: 1, noise: 1, real: 1, runs: 3 },
+      predict: {
+        answer:
+          "The law and the company rules. A finding is a gap between the work and its spec. The chat would carry the reasons of the writer, and only the policy gives nothing to compare with.",
+        options: [
+          "The law and the company rules",
+          "The chat in which HR wrote the policy",
+          "Only the policy",
+        ],
+        question:
+          "A reviewer agent checks a new HR leave policy before staff get it. What do you give it, beside the policy, as the spec?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], label: "HR" }),
+        agent("builder", { at: [2, 1], label: "Writer" }),
+        contextWindow("binput", {
+          at: [2, 0],
+          label: "Writer context",
+          level: 0.8,
+        }),
+        repository("change", {
+          at: [4, 1],
+          block: "page",
+          label: "Policy",
+          note: "one gap",
+          tone: "amber",
+        }),
+        instructions("spec", {
+          at: [0, 3],
+          highlight: true,
+          label: "Law",
+          note: "and company rules",
+        }),
+        agent("reviewer", {
+          at: [2, 3],
+          highlight: true,
+          label: "Reviewer",
+          tone: "green",
+        }),
+        contextWindow("rinput", {
+          at: [3, 3],
+          label: "Reviewer context",
+          level: 0.3,
+        }),
+        link("ask", "you", "builder", { label: "ask" }),
+        link("breads", "binput", "builder", { label: "reads" }),
+        link("bwrites", "builder", "binput", { label: "writes" }),
+        link("builds", "builder", "change", { label: "wrote" }),
+        link("given", "change", "rinput", { label: "the policy" }),
+        link("rreads", "rinput", "reviewer", { label: "reads" }),
+        link("rwrites", "reviewer", "rinput", { label: "writes" }),
+        link("against", "spec", "rinput", {
+          highlight: true,
+          label: "the law",
+        }),
+        link("findings", "reviewer", "you", {
+          highlight: true,
+          label: "findings",
+        }),
+        packet("found", "findings", {
+          label: "too little leave",
+          tone: "green",
+        })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "reviewer",
+          text: `The report is now short and useful. It is still no proof. The reviewer is a model too. In ${fact("m05.reviewer-too-kind")}, one team reported that its reviewer was too kind to work from a model, and tested the surface more than the depth.`,
         },
         {
           at: "change",
           text: "So a report with no findings does not mean that the work is right. And each review is one more agent run that you pay for.",
         },
+        "So rung four is a filter on the ladder, not its end. The checks and a person still decide.",
       ],
       callout:
         "A reviewer catches some problems and misses others. Use it as a filter. Do not let its silence decide.",
@@ -449,7 +435,7 @@ export default defineLesson({
         ],
         task: "The reviewer found nothing, and one problem is still in the change. Find the setup in which the reviewer helps and its silence does not decide.",
       },
-      metrics: { left: 1, noise: 0, real: 1, runs: 3 },
+      metrics: { left: 1, noise: 0, real: 1, runs: 4 },
       predict: {
         answer:
           "Less than it seems. The reviewer is a model too, and it can miss problems. No findings is not proof that the work is right.",
@@ -495,23 +481,33 @@ export default defineLesson({
         link("given", "change", "rinput", { label: "the change" }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", { label: "the spec" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
         link("findings", "reviewer", "you", { dashed: true, label: "findings" })
       ),
     },
     {
       body: [
-        "An agent that reviews its own work reads it through its own reasoning and is too kind.",
-        "A second agent with a fresh context window, the work and the spec finds real problems. It also invents some, unless you ask only for gaps between the work and the spec.",
-        "It also misses problems. It is a filter. The checks and a person still decide.",
+        "A second agent with a fresh context, the work and the spec finds real problems, in code and in a policy. It also invents some, unless you ask only for gaps between the work and the spec.",
+        "It also misses problems. It is a filter, not a gate. The checks and a person still decide.",
       ],
       callout:
-        "Next: a task too long for one context window, done as a chain of fresh windows.",
+        "Next: read the runs of your agent, then count the kinds of failure before you change anything.",
       changed: [],
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It says that silence is not proof.",
+          "It gives the reason: a reviewer misses some problems.",
+          "The next step depends on the cost of a mistake.",
+        ],
+        question:
+          "A reviewer agent reads a change and reports no findings. What do you know about the change now, and what do you do next?",
+        sample:
+          "I know that the reviewer saw no gap between the work and the spec. I do not know that the work has no gap, because a reviewer misses some problems. For a small change that I can undo, I accept that. For a change with a high cost, I read it or I run a check.",
+      },
       id: "recap",
       label: "What to keep",
-      metrics: { left: 1, noise: 0, real: 1, runs: 3 },
+      metrics: { left: 1, noise: 0, real: 1, runs: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),
@@ -535,7 +531,7 @@ export default defineLesson({
         link("given", "change", "rinput", { label: "the change" }),
         link("rreads", "rinput", "reviewer", { label: "reads" }),
         link("rwrites", "reviewer", "rinput", { label: "writes" }),
-        link("against", "spec", "reviewer", { label: "the spec" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
         link("findings", "reviewer", "you", { label: "findings" })
       ),
     },

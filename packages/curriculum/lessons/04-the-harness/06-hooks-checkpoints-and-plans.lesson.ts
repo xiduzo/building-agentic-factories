@@ -23,6 +23,32 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "04-the-harness",
+  recall: [
+    {
+      answer:
+        "A hook. The harness runs it at a fixed moment and does not ask the model. A rule that the model must remember is a rule that it can forget.",
+      options: [
+        "Tell it a fourth time",
+        "A stronger model",
+        "A hook: the harness runs the formatter after each edit",
+      ],
+      question:
+        "The agent sometimes forgets to run the formatter after an edit. You told it three times. What is the right repair?",
+      right: 2,
+    },
+    {
+      answer:
+        "The files only. A checkpoint restores file changes. An action outside, such as a sent mail, stays done.",
+      options: [
+        "The files and the mail",
+        "The files only: you cannot rewind the world",
+        "Nothing",
+      ],
+      question:
+        "An agent sent a mail and changed five files. You rewind to a checkpoint. What comes back?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -114,6 +140,7 @@ export default defineLesson({
           text: "A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent wants to stop.",
         },
         "A hook before a tool can refuse the request and tell the model why. A hook after an edit can run the tests. A hook at the end can send the agent back to work until the tests pass.",
+        "Hooks work for documents too. A hook can refuse every edit in the folder Signed contracts. A hook after each edit of a campaign text can check the brand words.",
       ],
       callout:
         "A hook always runs, because the harness runs it. The harness does not ask the model.",
@@ -329,7 +356,7 @@ export default defineLesson({
           at: "saved",
           text: "Many harnesses keep checkpoints. Before the agent edits a file, the harness saves a copy. Each request that you type marks a point to which you can return. You rewind, and the twenty files are as they were.",
         },
-        "A checkpoint does not cover every change to a file. The tool that made the change matters.",
+        "A checkpoint covers only the edit tool of the agent. A command can also delete files, and then the files often skip the bin. So before you give an agent a folder, turn on version history or make a backup.",
         {
           at: "mail",
           text: "And nothing that left the computer comes back: a sent mail, a changed row in a database, a version that went live.",
@@ -482,8 +509,17 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("propose", "model", "plan", { highlight: true, label: "writes" }),
         link("review", "plan", "you", { highlight: true, label: "you read" }),
+        gate("approval", {
+          at: [2, 3],
+          highlight: true,
+          label: "Plan approval",
+        }),
         link("request", "harness", "hook", { label: "request" }),
-        link("pass", "hook", "edit", { dashed: true, label: "after approval" }),
+        link("hold", "hook", "approval", { label: "if allowed" }),
+        link("unblock", "approval", "edit", {
+          dashed: true,
+          label: "after you approve",
+        }),
         link("change", "edit", "project", { dashed: true, label: "changes" }),
         packet("page", "review", { label: "the plan" })
       ),
@@ -496,7 +532,7 @@ export default defineLesson({
         },
         {
           at: "saved",
-          text: "Checkpoints tempt you to let the agent try anything. They hold only for files.",
+          text: `Checkpoints tempt you to let the agent try anything. They hold only for the edit tool. In ${fact("m04.files-deleted")}, a user reported that a desktop agent deleted folders with a command. Only a backup on a second computer brought the files back.`,
         },
         {
           at: "plan",
@@ -581,11 +617,11 @@ export default defineLesson({
     {
       body: [
         "A hook is your own code, which the harness runs at a fixed moment. It can refuse a request, and it never forgets.",
-        "A checkpoint lets you rewind the files that the agent edited. It does not bring back anything that left the computer.",
+        "A checkpoint lets you rewind the files that the edit tool changed. For the rest, keep version history or a backup before the agent starts. Nothing brings back what left the computer.",
         "Plan mode makes the agent propose before it acts. A plan is short, so you read it with care. There you catch a wrong idea.",
       ],
       callout:
-        "Next: the same model in two harnesses gives two results, and what a score really measures.",
+        "Next: every harness part is a guess about the model, and the guess goes stale.",
       changed: [],
       chapter: "recap",
       id: "recap",

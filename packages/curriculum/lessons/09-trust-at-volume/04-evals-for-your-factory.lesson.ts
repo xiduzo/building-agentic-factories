@@ -3,6 +3,7 @@ import {
   agent,
   gate,
   human,
+  instructions,
   link,
   packet,
   queue,
@@ -17,12 +18,38 @@ export default defineLesson({
   id: "evals-for-your-factory",
   metrics: [
     { id: "published", label: "Public score of the new model" },
-    { id: "own", label: "Your tasks passed in one try" },
-    { id: "chain", label: "Three steps in a row succeed" },
-    { id: "trust", label: "You can trust the number" },
+    { id: "own", label: "Your own set passes" },
+    { id: "chain", label: "The whole chain succeeds" },
+    { id: "live", label: "Live work on a new change" },
   ],
-  minutes: 9,
+  minutes: 10,
   module: "09-trust-at-volume",
+  recall: [
+    {
+      answer:
+        "Run your own set. You never run a model alone: the harness, the settings and the tasks are part of each score. The public score is a hint.",
+      options: [
+        "Run your own set of tasks, against your own baseline",
+        "Change at once",
+        "Wait for a second public score",
+      ],
+      question:
+        "A new model has a higher public score than your current model. What do you do before you change?",
+      right: 0,
+    },
+    {
+      answer:
+        "Yes. Quality can drift. Run your set after each change under the factory, also a change that you did not make.",
+      options: [
+        "No",
+        "Only if the volume grows",
+        "Yes: something under the factory can change, such as the model",
+      ],
+      question:
+        "Nobody changed your prompts or your code. Can the quality of your factory still change?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -39,12 +66,7 @@ export default defineLesson({
       chapter: "setup",
       id: "a-higher-public-score",
       label: "A higher public score",
-      metrics: {
-        chain: "—",
-        own: "—",
-        published: "high",
-        trust: "you assume so",
-      },
+      metrics: { chain: "—", live: "—", own: "—", published: "high" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", {
@@ -68,7 +90,7 @@ export default defineLesson({
       body: [
         {
           at: "board",
-          text: `Public scores were not reliable. A model maker examined the problems of a known coding benchmark that its model failed again and again. In ${fact("m09.flawed-benchmark-tests")} of them, the tests reject correct work. Models could also repeat the reference answers from memory.`,
+          text: `A model maker examined the problems of a known coding benchmark that its model failed again and again. In ${fact("m09.flawed-benchmark-tests")} of them, the tests or the descriptions had flaws. Many tests rejected correct work. Models could also repeat the reference answers from memory.`,
         },
         `The maker stopped reporting that score and recommended a newer benchmark. Months later it judged ${fact("m09.broken-benchmark-tasks")} of the newer tasks broken, and it withdrew its recommendation.`,
       ],
@@ -78,7 +100,7 @@ export default defineLesson({
       chapter: "problem",
       id: "public-scores-did-not-hold",
       label: "The public scores did not hold",
-      metrics: { chain: "—", own: "—", published: "in doubt", trust: "no" },
+      metrics: { chain: "—", live: "—", own: "—", published: "in doubt" },
       predict: {
         answer:
           "The tests of the tasks can be wrong. The maker found many tests that reject correct work.",
@@ -119,50 +141,70 @@ export default defineLesson({
       body: [
         {
           at: "board",
-          text: "A sound benchmark still answers a different question from yours. It measures some model, in the harness of a different team, on the tasks of a different team.",
+          text: "A sound benchmark still measures a whole setup: the model, the harness, the settings and the machines. The score belongs to all of them together, and to the tasks.",
         },
+        `One lab ran one model in one harness on one set of tasks. It changed only the memory and processing power for each task. The score moved ${fact("m04.infra-gap")}. The lab says: doubt a lead smaller than ${fact("m04.leaderboard-doubt")} unless the setups are equal.`,
         {
           at: "factory",
-          text: "Your factory is a model together with your harness, your instruction files, your skills and your tickets. You saw before that the same model behaves differently in a different harness.",
+          text: "Your factory is your model, your harness, your instruction files, your skills and your work. No public score measured that setup.",
         },
       ],
       callout:
-        "You never run a model alone. The harness and the tasks are part of each score.",
-      changed: ["Nothing new in the drawing: the scores are about other work"],
+        "You never run a model alone. The harness, the settings, the machines and the tasks are part of each score.",
+      changed: [
+        "Nothing new in the drawing: the scores are about other setups",
+      ],
       chapter: "insight",
       id: "their-tasks-not-yours",
-      label: "Their tasks, not yours",
+      label: "A score belongs to a whole setup",
       lever: {
         goal: {
           found:
-            "A score is about your factory only when the model, the harness and the tasks are yours. So measure the full factory, on your own work.",
+            "A score is about your factory only when the model, the harness, the machines and the tasks are yours. So measure the full factory, on your own work.",
           reading: "your factory",
         },
         kind: "switches",
-        otherwise: "other work",
+        otherwise: "a different setup",
         outcome: "The score is about",
         prompt: "The same as in your factory",
-        rules: [{ on: [0, 1, 2], reading: "your factory" }],
+        rules: [{ on: [0, 1, 2, 3], reading: "your factory" }],
         switches: [
           { label: "The model", on: true },
           { label: "The harness", on: false },
+          { label: "The machines", on: false },
           { label: "The tasks", on: false },
         ],
-        task: "A score comes from a model, a harness and tasks. Set which of them are yours. Find when the score is about your factory.",
+        task: "A score comes from a model, a harness, machines and tasks. Set which of them are yours. Find when the score is about your factory.",
       },
-      metrics: { chain: "—", own: "—", published: "in doubt", trust: "no" },
+      metrics: {
+        chain: "—",
+        live: "—",
+        own: "—",
+        published: "about a different setup",
+      },
+      predict: {
+        answer: `It moved ${fact("m04.infra-gap")}. That is more than many leads on a public table. Tasks failed because a machine had no memory left. The model did not fail.`,
+        options: [
+          "It stayed the same",
+          "It moved less than a typical lead",
+          "It moved more than many leads on a table",
+        ],
+        question:
+          "A lab runs one model in one harness on one set of tasks. It changes only the memory and processing power of the machines. What does the score do?",
+        right: 2,
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", {
           at: [1, 0],
           label: "Public scores",
-          note: "other work",
+          note: "other setups",
         }),
         agent("factory", {
           at: [2, 1],
           highlight: true,
           label: "Your factory",
-          note: "model and harness",
+          note: "your whole setup",
         }),
         repository("record", {
           at: [3, 2],
@@ -178,40 +220,28 @@ export default defineLesson({
       body: [
         {
           at: "tasks",
-          text: `Build your own eval: a set of tasks with a check for each task. One published guide says that ${fact("m09.eval-starting-size")} simple tasks are sufficient to start. Take the tasks from your real failures: bugs that customers found and tickets that the line did wrong.`,
+          text: "You know the basics from the lesson on reading runs: a small set of your own tasks, a baseline before each change, and transcripts that you read before you count.",
         },
         {
           at: "grader",
-          text: "Each task gets a grader. The grader checks the outcome and ignores the path. Example: does the moved booking exist in the database? Each try starts in a clean environment, and each task runs several times.",
+          text: "Your factory needs that set too. Run it on the old model to get the baseline. Then run it on the new model, in your own harness, on your own machines.",
         },
       ],
       callout:
-        "An eval is a small set of your own tasks with a check for each task. You run it the same way each time.",
+        "Measure the switch with your own set, against your own baseline. The public score is a hint.",
       changed: [
-        "A set of your own tasks",
+        "Your own set of tasks",
         "A grader checks each outcome",
-        "The score comes from your factory",
+        "The baseline comes from your factory",
       ],
       chapter: "technique",
       id: "tasks-from-your-failures",
-      label: "Tasks from your own failures",
+      label: "Your own set, your own baseline",
       metrics: {
         chain: "—",
-        own: "four in ten",
-        published: "in doubt",
-        trust: "not yet",
-      },
-      predict: {
-        answer:
-          "From your own failures: bugs that customers found, tickets that the line did wrong, and the checks that you do by hand before a release. They are your type of work, and no model saw them.",
-        options: [
-          "From a newer public benchmark",
-          "From your own failures",
-          "From tasks that the model writes",
-        ],
-        question:
-          "You need tasks that show if your factory became better. Where do you find tasks that fit your work and that no model saw before?",
-        right: 1,
+        live: "—",
+        own: "seven in ten",
+        published: "a hint",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -221,7 +251,7 @@ export default defineLesson({
           highlight: true,
           label: "Your tasks",
           level: 0.4,
-          note: "from failures",
+          note: "baseline",
           tone: "green",
         }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
@@ -235,6 +265,7 @@ export default defineLesson({
         link("give", "tasks", "factory", { label: "task" }),
         link("result", "factory", "grader", { label: "outcome" }),
         link("log", "factory", "record", { label: "writes" }),
+        link("read", "record", "you", { label: "read" }),
         link("score", "grader", "you", { label: "score" }),
         packet("task", "give", { label: "task" })
       ),
@@ -242,80 +273,20 @@ export default defineLesson({
     {
       body: [
         {
-          at: "record",
-          text: "The first run scores low. Before you believe the score, read the transcripts. A transcript is the full record of one try: each model call, each tool call and each result.",
+          at: "factory",
+          text: "A ticket goes through three agent steps in a row: plan, build and review. A month-end close line is the same: match the invoices, draft the accruals, write the report. Each step must succeed.",
         },
         {
           at: "grader",
-          text: "You find that half of the failures are correct work. The grader wanted a price in one exact format, and the factory wrote the same price with one more decimal. You correct the grader, and the score rises.",
+          text: "Suppose that each step passes its own eval three times in four, and that the steps fail independently. Then the shares multiply.",
         },
-      ],
-      callout:
-        "Do not trust a score until someone reads the transcripts behind it.",
-      changed: [
-        "You read the transcripts",
-        "The grader was wrong, and you correct it",
-      ],
-      chapter: "solution",
-      id: "read-the-transcripts",
-      label: "Read the transcripts",
-      metrics: {
-        chain: "—",
-        own: "three in four",
-        published: "in doubt",
-        trust: "more",
-      },
-      predict: {
-        answer:
-          "The grader can be wrong. The tests of the public benchmark rejected correct work, and your grader can do the same. So read the record of each try.",
-        options: [
-          "Nothing: the factory is weak",
-          "The grader can be wrong",
-          "The tasks are too few",
-        ],
-        question:
-          "The first run of your eval passes four tasks in ten. You wrote the graders this week. What do you examine before you believe the score?",
-        right: 1,
-      },
-      scene: scene(
-        human("you", { at: [0, 1], highlight: true, note: "reads" }),
-        station("board", { at: [1, 0], label: "Public scores" }),
-        queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.4 }),
-        agent("factory", { at: [2, 1], label: "Your factory" }),
-        gate("grader", {
-          at: [3, 1],
-          highlight: true,
-          label: "Grader",
-          note: "fixed",
-          tone: "green",
-        }),
-        repository("record", {
-          at: [3, 2],
-          block: "ledger",
-          highlight: true,
-          label: "Transcripts",
-        }),
-        link("published", "board", "you", { dashed: true, label: "scores" }),
-        link("give", "tasks", "factory", { label: "task" }),
-        link("result", "factory", "grader", { label: "outcome" }),
-        link("log", "factory", "record", { label: "writes" }),
-        link("read", "record", "you", { highlight: true, label: "read" }),
-        link("score", "grader", "you", { label: "score" })
-      ),
-    },
-    {
-      body: [
-        "Your factory now passes a task three times in four. That sounds good.",
-        {
-          at: "factory",
-          text: "But a ticket goes through three agent steps in a row: plan, build and review. Each step must succeed.",
-        },
+        "So measure the whole chain against each step. The chain score tells you if the factory works. The step scores tell you where it fails.",
       ],
       callout:
         "Success in several steps in a row multiplies down. Measure the full chain and also each step.",
       changed: [
         "The factory runs three steps in a row",
-        "The share of tasks that pass each step drops",
+        "The share of work that passes all steps drops",
       ],
       chapter: "insight",
       id: "in-a-row-multiplies-down",
@@ -323,23 +294,23 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Three in four, three times in a row, gives about four in ten. More than half of the tickets fail somewhere in the line when nobody helps.",
+            "Three in four, three times in a row, gives about four in ten. More than half of the work fails somewhere in the line when nobody helps.",
           reading: 42,
         },
         kind: "dial",
         min: 1,
-        outcome: "Tickets that pass each step",
-        prompt: "A ticket goes through {{value}} agent steps in a row.",
+        outcome: "Work that passes each step",
+        prompt: "The work goes through {{value}} agent steps in a row.",
         readings: [75, 56, 42, 32, 24],
         start: 1,
-        task: "The numbers are an example: each step succeeds three times in four. Find how many tickets pass your line of three steps. Then try a longer line.",
+        task: "The numbers are an example: each step passes its own eval three times in four, independently. Find how much work passes your line of three steps. Then try a longer line.",
         unit: "of a hundred",
       },
       metrics: {
         chain: "four in ten",
-        own: "three in four",
-        published: "in doubt",
-        trust: "more",
+        live: "—",
+        own: "seven in ten",
+        published: "a hint",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -373,67 +344,57 @@ export default defineLesson({
     {
       body: [
         {
-          at: "tasks",
-          text: "An eval needs upkeep. Each run costs tokens and time. A small set gives a noisy score. Tasks that pass each time tell you nothing new.",
+          at: "update",
+          text: "You switched, and your factory runs well for months. Then something under it changes: a new model version, a changed default setting or a shorter system prompt. Nobody changed your tasks.",
         },
-        "If you tune the factory to these tasks only, you repeat the mistake of the public benchmarks in your own factory.",
-        "This method comes from the published practice of a model maker. Nobody compared it with a different method.",
+        `One model maker made ${fact("m09.drift-changes")} to its harness and its system prompt. Users reported weaker work for ${fact("m09.drift-span")} before the maker found and repaired all the causes.`,
+        `At first, its own evals did not show the problem. Later tests found a drop of ${fact("m09.drift-eval-drop")} on one eval. That is small for one change, and the changes added up.`,
       ],
       callout:
-        "An eval ages as a benchmark does. Add new failures to it, and continue to read transcripts.",
+        "Quality can drift when nobody touched your work. Run your set after each change under the factory, also a change that you did not make.",
       changed: [
-        "Each task passes, so the set tells nothing new",
-        "You add new failures to it",
+        "A change arrives under the factory",
+        "Your score drops a little",
       ],
-      chapter: "trade-off",
-      id: "an-eval-needs-upkeep",
-      label: "An eval needs upkeep",
-      lever: {
-        goal: {
-          found:
-            "A model that grades can be wrong, as a grader with a wrong format was. Compare its verdicts with the verdicts of a person.",
-          reading: "compare its verdicts with those of a person",
-        },
-        kind: "choice",
-        options: [
-          {
-            label: "All tasks pass each time",
-            reading: "keep them as a regression check, and add harder tasks",
-            spot: ["tasks"],
-          },
-          {
-            label: "One run of a small set",
-            reading: "one run proves little, so run the set again",
-            spot: ["tasks"],
-          },
-          {
-            label: "A model does the grading",
-            reading: "compare its verdicts with those of a person",
-            spot: ["grader"],
-          },
-        ],
-        outcome: "What to do",
-        prompt: "The problem with the eval",
-        task: "Pick each problem. Find the problem for which you need the verdict of a person.",
-      },
+      chapter: "problem",
+      id: "drift-after-a-change",
+      label: "Drift after a change",
       metrics: {
-        chain: "four in ten",
-        own: "all, always",
-        published: "in doubt",
-        trust: "less again",
+        chain: "lower",
+        live: "all",
+        own: "a little lower",
+        published: "a hint",
+      },
+      predict: {
+        answer:
+          "Users who reported weaker work. The evals of the maker did not show the problem at first. So the reports from real use count as data.",
+        options: [
+          "The evals of the maker",
+          "Users who reported weaker work",
+          "The public scores",
+        ],
+        question:
+          "A model maker made several small changes to its harness and its prompt. Quality dropped. In that case, what showed the problem first?",
+        right: 1,
       },
       scene: scene(
-        human("you", { at: [0, 1], note: "adds failures" }),
+        human("you", { at: [0, 1] }),
         station("board", { at: [1, 0], label: "Public scores" }),
-        queue("tasks", {
-          at: [1, 1],
+        instructions("update", {
+          at: [2, 0],
           highlight: true,
-          label: "Your tasks",
-          level: 0.4,
-          note: "too easy now",
-          tone: "amber",
+          label: "A change",
+          note: "model, setting, prompt",
+          tone: "red",
         }),
-        agent("factory", { at: [2, 1], label: "Your factory" }),
+        queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.4 }),
+        agent("factory", {
+          at: [2, 1],
+          highlight: true,
+          label: "Your factory",
+          note: "drifts",
+          tone: "red",
+        }),
         gate("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
@@ -441,7 +402,10 @@ export default defineLesson({
           label: "Transcripts",
         }),
         link("published", "board", "you", { dashed: true, label: "scores" }),
-        link("add", "you", "tasks", { highlight: true, label: "new failures" }),
+        link("under", "update", "factory", {
+          highlight: true,
+          label: "changes",
+        }),
         link("give", "tasks", "factory", { label: "task" }),
         link("result", "factory", "grader", { label: "outcome" }),
         link("log", "factory", "record", { label: "writes" }),
@@ -451,9 +415,204 @@ export default defineLesson({
     },
     {
       body: [
-        "A public benchmark measures the tasks of other people, and several benchmarks were faulty. Use a public score as a hint.",
-        "Build a small eval from your own failures. Check outcomes, start each try clean, run each task several times, and read the transcripts before you trust the score.",
-        "Measure the chain. Good steps in a row still multiply down to a weak line.",
+        {
+          at: "users",
+          text: "Collect the failures from real use: complaints, work that a person sent back, corrections that a reviewer made. Each one becomes a new task in your set, with its right outcome.",
+        },
+        {
+          at: "tasks",
+          text: "In a finance line, each accrual that the controller corrects becomes a task. In a campaign line, each mail that a brand reviewer rejects becomes a task. Tasks that always pass stay as a regression check.",
+        },
+        "Do not tune the factory to the set only. Then you repeat the mistake of the public benchmarks in your own factory.",
+      ],
+      callout:
+        "Real use finds what your set missed. Feed each failure back into the set.",
+      changed: [
+        "Real use sends its failures back",
+        "Each failure becomes a task",
+      ],
+      chapter: "technique",
+      id: "failures-feed-the-set",
+      label: "Failures from real use feed the set",
+      lever: {
+        goal: {
+          found:
+            "Failures from real use are your type of work, and the factory got them wrong. No public set and no agent-made task gives you that.",
+          reading: "tasks that the factory got wrong",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "A public benchmark",
+            reading: "tasks of other people",
+            spot: ["board"],
+          },
+          {
+            label: "Tasks the agent writes",
+            reading: "tasks that the agent can already do",
+            spot: ["factory"],
+          },
+          {
+            label: "Failures from real use",
+            reading: "tasks that the factory got wrong",
+            spot: ["users"],
+          },
+        ],
+        outcome: "The new tasks are",
+        prompt: "Your set grows from",
+        task: "Pick each source. Find the source that adds the tasks your factory gets wrong.",
+      },
+      metrics: {
+        chain: "rising",
+        live: "all",
+        own: "harder set",
+        published: "a hint",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        station("board", { at: [1, 0], label: "Public scores" }),
+        queue("tasks", {
+          at: [1, 1],
+          highlight: true,
+          label: "Your tasks",
+          level: 0.6,
+          note: "grows",
+          tone: "green",
+        }),
+        agent("factory", { at: [2, 1], label: "Your factory" }),
+        human("users", {
+          at: [2, 2],
+          block: "team",
+          highlight: true,
+          label: "Real use",
+          note: "sends back",
+        }),
+        gate("grader", { at: [3, 1], label: "Grader" }),
+        repository("record", {
+          at: [3, 2],
+          block: "ledger",
+          label: "Transcripts",
+        }),
+        link("published", "board", "you", { dashed: true, label: "scores" }),
+        link("give", "tasks", "factory", { label: "task" }),
+        link("serve", "factory", "users", { label: "work" }),
+        link("back", "users", "tasks", {
+          highlight: true,
+          label: "failures",
+        }),
+        link("result", "factory", "grader", { label: "outcome" }),
+        link("log", "factory", "record", { label: "writes" }),
+        link("read", "record", "you", { label: "read" }),
+        link("score", "grader", "you", { label: "score" }),
+        packet("fail", "back", { label: "new task", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "rollout",
+          text: "Before a change to a prompt, a skill or a model goes live, run your set against the baseline. Then give the change a small share of the live work first, such as a tenth of the campaign mails.",
+        },
+        {
+          at: "users",
+          text: "Watch the failures from real use for some days. Widen the share only when the numbers hold. Keep the old version ready, so that you can switch back.",
+        },
+        `After its case, that model maker announced ${fact("m09.rollout-practice")}.`,
+      ],
+      callout:
+        "A change reaches all the work only after it passed your set and a small share of real work.",
+      changed: [
+        "A rollout gate stands before the factory",
+        "A small share of the work gets the change",
+      ],
+      chapter: "solution",
+      id: "a-gradual-rollout",
+      label: "A gradual rollout",
+      lever: {
+        goal: {
+          found:
+            "Your set catches what it knows. The small share catches what it does not know. The old version limits the harm of what both missed.",
+          reading: "a fault reaches little work, and you switch back",
+        },
+        kind: "switches",
+        otherwise: "a fault reaches all the work, with no way back",
+        outcome: "A change with a hidden fault",
+        prompt: "Before a change goes live",
+        rules: [
+          {
+            on: [1, 2],
+            reading: "a fault reaches little work, and you switch back",
+          },
+          {
+            on: [1],
+            reading: "a fault reaches little work, but stays a while",
+          },
+          {
+            on: [2],
+            reading: "a fault reaches all the work, but you switch back",
+          },
+        ],
+        switches: [
+          { label: "Run your set", on: true },
+          { label: "A small share first", on: false },
+          { label: "Old version ready", on: false },
+        ],
+        task: "The change has a fault that your set does not test. Set the three habits on and off. Find the setting that limits the harm most.",
+      },
+      metrics: {
+        chain: "four in ten",
+        live: "a tenth first",
+        own: "seven in ten",
+        published: "a hint",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("update", {
+          at: [1, 0],
+          label: "A change",
+          note: "prompt or model",
+        }),
+        gate("rollout", {
+          at: [2, 0],
+          highlight: true,
+          label: "Rollout",
+          note: "a tenth first",
+          tone: "green",
+        }),
+        queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.6 }),
+        agent("factory", { at: [2, 1], label: "Your factory" }),
+        human("users", {
+          at: [2, 2],
+          block: "team",
+          label: "Real use",
+          note: "watched",
+        }),
+        gate("grader", { at: [3, 1], label: "Grader" }),
+        repository("record", {
+          at: [3, 2],
+          block: "ledger",
+          label: "Transcripts",
+        }),
+        link("propose", "update", "rollout", { label: "change" }),
+        link("under", "rollout", "factory", {
+          highlight: true,
+          label: "a share",
+        }),
+        link("give", "tasks", "factory", { label: "task" }),
+        link("serve", "factory", "users", { label: "work" }),
+        link("back", "users", "tasks", { label: "failures" }),
+        link("result", "factory", "grader", { label: "outcome" }),
+        link("log", "factory", "record", { label: "writes" }),
+        link("read", "record", "you", { label: "read" }),
+        link("score", "grader", "you", { label: "score" }),
+        packet("share", "under", { label: "a tenth", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "A score belongs to a whole setup: the model, the harness, the settings, the machines and the tasks. Use a public score as a hint, and measure your factory with your own set.",
+        "Measure the whole chain and each step. Run the set after each change under the factory, also a change that you did not make.",
+        "Feed failures from real use back into the set. Give each change a small share of live work first, and keep a way back.",
       ],
       callout:
         "Next: credentials and blast radius. An agent finds a key that nobody intended to give it.",
@@ -463,24 +622,28 @@ export default defineLesson({
       label: "What to keep",
       metrics: {
         chain: "four in ten",
-        own: "three in four",
+        live: "a tenth first",
+        own: "seven in ten",
         published: "a hint",
-        trust: "after reading",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
-        queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.4 }),
+        instructions("update", { at: [1, 0], label: "A change" }),
+        gate("rollout", { at: [2, 0], label: "Rollout" }),
+        queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.6 }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
+        human("users", { at: [2, 2], block: "team", label: "Real use" }),
         gate("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
           label: "Transcripts",
         }),
-        link("published", "board", "you", { dashed: true, label: "scores" }),
-        link("add", "you", "tasks", { label: "new failures" }),
+        link("propose", "update", "rollout", { label: "change" }),
+        link("under", "rollout", "factory", { label: "a share" }),
         link("give", "tasks", "factory", { label: "task" }),
+        link("serve", "factory", "users", { label: "work" }),
+        link("back", "users", "tasks", { label: "failures" }),
         link("result", "factory", "grader", { label: "outcome" }),
         link("log", "factory", "record", { label: "writes" }),
         link("read", "record", "you", { label: "read" }),
@@ -489,7 +652,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why public scores mislead, and how a small set of your own failures tells you more",
+    "A score belongs to a whole setup, and a factory needs its own set, drift checks and a gradual rollout",
   title: "Evals for your own factory",
   volatility: "fast",
 });

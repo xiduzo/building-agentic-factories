@@ -10,6 +10,7 @@ import {
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -22,6 +23,31 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "The summary left it out. Compaction loses detail, and you see which detail only when you miss it. A line in a file is read again as you wrote it.",
+      options: [
+        "The model became weaker",
+        "The summary left that sentence out",
+        "The window was too small for the summary",
+      ],
+      question:
+        "A long session is compacted. Later the agent breaks a constraint that you gave in the chat at the start. What happened?",
+      right: 1,
+    },
+    {
+      answer:
+        "Old tool results. They are large, and the agent can fetch them again when it needs them.",
+      options: [
+        "Old tool results: they are the largest part, and a tool can get them again",
+        "The instructions",
+        "The last messages",
+      ],
+      question: "The window is nearly full. What do you clear first?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -65,7 +91,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "The work gets worse. The agent repeats a comparison that it made before and confuses two regions. Tests on many models show the same: a longer context gives a less reliable answer.",
+          text: "As the window lesson showed, the work gets worse long before the window is full. The agent repeats a comparison that it made before and confuses two regions.",
         },
       ],
       callout:
@@ -99,18 +125,6 @@ export default defineLesson({
         used: 90,
         work: "sloppy",
       },
-      predict: {
-        answer:
-          "The work gets worse. A longer context gives a less reliable answer, and this starts before the window is full.",
-        options: [
-          "It gets worse before the window is full",
-          "It stays good until the window is full",
-          "It gets better: the agent knows more",
-        ],
-        question:
-          "The session continues for hours. Each call carries every spreadsheet that the agent read. What happens to the work of the agent?",
-        right: 0,
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
@@ -142,7 +156,7 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "Tool results are most of the bulk, so this frees much room.",
+          text: "Tool results are most of the bulk, so this frees much room. But the earlier text changes, so the next call loses the cache from that point.",
         },
         {
           at: "sheets",
@@ -198,7 +212,7 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "The next call carries the summary in place of the history. This is compaction. Many harnesses do it automatically when the window is almost full.",
+          text: "The next call carries the summary in place of the history. This is compaction. Many harnesses do it automatically when the window is almost full. The cache of the old history is lost too.",
         },
       ],
       callout:
@@ -317,20 +331,20 @@ export default defineLesson({
     {
       body: [
         {
-          at: "file",
-          text: "Put the things that must stay where a summary cannot change them. A rule for the full job goes in the instruction file. The harness reads the rule from the file itself, so no summary rewrites it.",
+          at: "notes",
+          text: "Put what must stay where a summary cannot change it. The north rule is for this job only, so it goes in the notes file of the task. The agent also writes its decisions and next steps there.",
         },
         {
-          at: "notes",
-          text: "The agent can also keep notes: a file where it writes decisions, finished work and the next steps. After a compaction it reads the notes again.",
+          at: "file",
+          text: "A rule for every task goes in the instruction file. The harness reads that file again after a compaction, so no summary rewrites it. A line there can tell the agent to read the notes again.",
         },
         "Notes have a price too. The agent must remember to write them, and a note that is not true any more misleads the agent.",
       ],
       callout:
         "A summary can remove a sentence in the chat. The agent reads a line in a file again as you wrote it.",
       changed: [
-        "The rule is in the instruction file",
-        "The agent keeps a notes file",
+        "The north rule is in the notes of the task",
+        "The instruction file says: read the notes",
       ],
       chapter: "solution",
       id: "what-must-survive-goes-in-a-file",
@@ -344,9 +358,14 @@ export default defineLesson({
         kind: "choice",
         options: [
           {
-            label: "A rule for the full job",
+            label: "A rule for every task",
             reading: "the instruction file",
             spot: ["file"],
+          },
+          {
+            label: "A rule for this job only",
+            reading: "the notes of the task",
+            spot: ["notes"],
           },
           {
             label: "A full spreadsheet",
@@ -371,14 +390,14 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "In the instruction file. The harness reads the file itself in every session, so no summary rewrites the rule.",
+          "In the notes of the task. The agent reads the file again as you wrote it, so no summary rewrites the rule. A rule for every task goes in the instruction file.",
         options: [
-          "In the instruction file",
+          "In the notes of the task",
           "In the chat, a second time",
           "In the chat, in capital letters",
         ],
         question:
-          "A summary dropped your rule about the north region. Where can you put a rule for the full job to keep it out of reach of a summary?",
+          "A summary dropped your rule about the north region. The rule is for this job only. Where can you put it to keep it out of reach of a summary?",
         right: 0,
       },
       scene: scene(
@@ -388,13 +407,14 @@ export default defineLesson({
           at: [1, 0],
           highlight: true,
           label: "Instruction file",
-          note: "north: out",
+          note: "read the notes",
           tone: "green",
         }),
         instructions("notes", {
           at: [2, 0],
           highlight: true,
           label: "Notes",
+          note: "north: out",
           tone: "green",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
@@ -406,7 +426,10 @@ export default defineLesson({
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "sheets", { label: "runs" }),
-        link("note", "harness", "notes", { highlight: true, label: "writes" })
+        link("note", "harness", "notes", {
+          highlight: true,
+          label: "writes and reads",
+        })
       ),
     },
     {
@@ -496,8 +519,7 @@ export default defineLesson({
     {
       body: [
         "To clear results loses the raw data. Compaction loses all that the summary left out. A reset loses all that is not in the handoff, and a good handoff costs time and tokens.",
-        "How much you need each way depends on the model. One team built resets into its harness. Later it removed them, because a newer model stayed on course with compaction only.",
-        "So do not treat these ways as fixed. After a change of model, check which of them you still need.",
+        `How much you need each way depends on the model. In ${fact("m03.resets-removed")}, one team removed the resets from its harness, because a newer model stayed on course with compaction only. The harness module comes back to this.`,
       ],
       callout:
         "Each way to make room discards something. Decide what to discard before the harness decides for you.",

@@ -12,6 +12,7 @@ import {
   station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "advanced",
@@ -24,6 +25,32 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "At the workspace. When most runs fail the same way, look at what they share. A new colleague can ask a person. An unattended agent cannot.",
+      options: [
+        "At the model",
+        "At the workspace that all the runs share",
+        "At each task",
+      ],
+      question:
+        "Most runs of an agent fail the same way, on different tasks. Where do you look first?",
+      right: 1,
+    },
+    {
+      answer:
+        "The agent sees it in seconds. A rule in a head shows at review. A rule as a check shows at once.",
+      options: [
+        "The agent sees the fault in seconds, and the message can say the repair",
+        "The rule becomes less strict",
+        "Nothing",
+      ],
+      question:
+        "A team rule lives only in the heads of the reviewers. What changes when the rule becomes an automatic check?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -31,11 +58,11 @@ export default defineLesson({
         "The line runs, and its runs resume. Now count how the runs end. Of ten runs, three end in success. Four end blocked, and three end flawed.",
         {
           at: "repo",
-          text: "The invoice ticket is one of the blocked runs. Other teams use the same model and get better results. Thus look at the place where the agent works: the repository. It holds the code, the history of the code and its documents.",
+          text: "The invoice ticket is one of the blocked runs. Other teams use the same model and get better results. Thus look at the workspace of the agent. For code, it is the repository: the code, its history and its documents.",
         },
       ],
       callout:
-        "When most runs fail the same way, look at what they share. They share the repository.",
+        "When most runs fail the same way, look at what they share. They share the workspace. For a finance team, that is often a shared drive.",
       changed: [],
       chapter: "setup",
       id: "count-how-runs-end",
@@ -133,12 +160,13 @@ export default defineLesson({
       body: [
         {
           at: "setup",
-          text: "Put the setup in the repository as one command. The command installs the tools and starts the shop with test data. It needs no secret that only a person knows.",
+          text: "Put the setup in the repository as one command. The command installs the tools and starts the shop with test data. Secrets come from a store that the machine reads, not from a colleague.",
         },
         {
           at: "machine",
-          text: "The same command works on a fresh machine, in the checks and on the laptop of a new colleague. The warm pool runs it before a request arrives. The invoice run starts the shop and starts work.",
+          text: "The same command works on a fresh machine, in the checks and on the laptop of a new colleague. The warm pool runs it before a request arrives. Which secrets a run may get comes back in the lesson on credentials.",
         },
+        "A shared drive has the same need. A template folder holds the folders, forms and price list that each new job starts with. An agent, or a new colleague, copies it and starts work.",
       ],
       callout:
         "One command, kept in the repository, must change an empty machine into a machine that works.",
@@ -166,14 +194,14 @@ export default defineLesson({
         ],
         switches: [
           { label: "Is one command", on: false },
-          { label: "Needs a password", on: true },
+          { label: "Password from a person", on: true },
         ],
         task: "The switches start as in the blocked run. Change one switch at a time. Find if one change is sufficient.",
       },
       metrics: { blocked: 1, round: 40, setup: 3, success: 5 },
       predict: {
         answer:
-          "Write the setup as a program in the repository: one command that installs everything and starts the shop with test data. No step needs a person.",
+          "Write the setup as a program in the repository: one command that installs everything and starts the shop with test data. Secrets come from a store, so no step needs a person.",
         options: [
           "Write a better prompt for the agent",
           "Put the setup in the repository as a program",
@@ -223,7 +251,7 @@ export default defineLesson({
           at: "machine",
           text: "Make the first answer fast and fixed. The format step and simple rules run on the machine in seconds. Then only the tests that the change touches run. The full suite runs one time, at the end.",
         },
-        "Each check gives the same answer for the same code.",
+        "Each check gives the same answer for the same work. A shared drive has fast checks too: a form that says at once which field is wrong and how to fix it.",
       ],
       callout:
         "An agent improves when it tries and reads the result. A faster and steadier result lets more tries fit in a run.",
@@ -302,7 +330,7 @@ export default defineLesson({
         },
         {
           at: "agent",
-          text: "The agent reads the message and repairs the page in its next turn.",
+          text: "The agent reads the message and repairs the page in its next turn. A shared drive has such rules too, such as how to name a file. A check that refuses a bad name and shows the pattern teaches the rule.",
         },
       ],
       callout:
@@ -389,11 +417,11 @@ export default defineLesson({
         },
         {
           at: "docs",
-          text: "Make it a short map: where things are, the commands, and pointers to deeper documents in the repository. The agent opens a deeper document when its task needs it, as a skill loads.",
+          text: `Make it a short map: where things are, the commands, and pointers to deeper documents in the repository. One team keeps its map at ${fact("m08.map-file-length")}. The agent opens a deeper document when its task needs it, as a skill loads.`,
         },
         {
           at: "checks",
-          text: "A check confirms that each pointer still leads to a document.",
+          text: "A check confirms that each pointer still leads to a document. On a shared drive, the map is an index page or a short README at the top: what each folder holds, and where the templates are.",
         },
       ],
       callout:
@@ -442,7 +470,7 @@ export default defineLesson({
           at: "newcomer",
           text: "Look at the list again: one command for setup, fast checks, rules that explain themselves and a short map. A new colleague needs each of them on the first day.",
         },
-        "Teams that describe such lines say the same. One team built these things for its engineers long before agents came, and the agents could use them directly. Another team says that each change it made for agents was also right for its people.",
+        `Teams that describe such lines say the same. One team built these things for its engineers ${fact("m08.built-for-people")}, and the agents could use them directly. That team says that what is good for people is good for agents.`,
       ],
       callout:
         "The things that help an agent find its way also help a person. The agent only shows the gap sooner.",
@@ -482,12 +510,12 @@ export default defineLesson({
       body: [
         {
           at: "checks",
-          text: "This is real work, and it does not end. Teams that did it describe a long, painful effort and slow progress at first. Each new rule needs a check, and each check must stay fast.",
+          text: `This is real work, and it does not end. One team reports that its early progress was ${fact("m08.early-progress")}. Each new rule needs a check, and each check must stay fast.`,
         },
-        "The proof is thin. The reports come from the companies themselves. One company warns that its results possibly do not apply to a repository without the same investment.",
+        `The proof is thin. The reports come from the companies themselves. One company warns that its results do not apply to a different repository ${fact("m08.generalize-warning")}.`,
         {
           at: "repo",
-          text: "A ready repository still drifts. An agent copies the patterns that it finds, and this includes the poor patterns. Thus a person must clean the repository regularly.",
+          text: `A ready repository still drifts. An agent copies the patterns that it finds, and this includes the poor patterns. One team first cleaned by hand, ${fact("m08.cleanup-day")}. Now cleanup agents run on a schedule, find drift and propose repairs.`,
         },
       ],
       callout:
@@ -533,12 +561,12 @@ export default defineLesson({
     },
     {
       body: [
-        "When runs end blocked or flawed, look at the repository before you blame the model.",
-        "Four things make a repository ready for agents. The first two are one setup command and fast, fixed checks. The other two are rules as checks with a message that says the repair, and a short instruction file that points to deeper documents.",
+        "When runs end blocked or flawed, look at the workspace before you blame the model. For code, the workspace is the repository.",
+        "Four things make a workspace ready for agents: one setup step, fast checks with clear messages, rules as checks, and a short map. On a shared drive, these are a template folder, form checks, naming rules and an index page.",
         "The same things help people. They cost regular work, and the evidence for them comes from the companies themselves.",
       ],
       callout:
-        "Next: the line runs, and the repository is ready. Then the invoice for the model arrives.",
+        "Next: the line runs, and the workspace is ready. Then the invoice for the model arrives. What does one accepted result cost?",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -565,7 +593,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why runs fail for reasons that are in the repository, and four things that repair it",
-  title: "An agent-ready repository",
+    "Why runs fail for reasons that are in the workspace, and four things that repair it",
+  title: "An agent-ready workspace",
   volatility: "evergreen",
 });

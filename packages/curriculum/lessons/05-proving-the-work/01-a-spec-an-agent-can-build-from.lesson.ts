@@ -22,10 +22,36 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "05-proving-the-work",
+  recall: [
+    {
+      answer:
+        "What the agent could not know, and a definition of done. A request is clear to its writer. The agent guessed, and did not say which parts were guesses.",
+      options: [
+        "A longer text",
+        "What the agent could not know, and how it will know that the work is done",
+        "A stronger model",
+      ],
+      question:
+        "You ask an agent for a summary of the leave policy. It is neat, and it leaves out the rule for part-time staff. What was missing in the request?",
+      right: 1,
+    },
+    {
+      answer:
+        "What the agent can find. Write what it cannot know, when you accept the work and what must never occur. Size the spec to the task.",
+      options: [
+        "What the agent can find in the files",
+        "The acceptance criteria",
+        "What must never occur",
+      ],
+      question: "What do you leave out of a spec?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
+        "The harness around the agent is in place, and you test each part of it. Now look at the work that you give the agent.",
         "You run a small web shop. You ask your agent: add discount codes to the checkout.",
         "To you the request is complete. You know how discounts work in your shop. You used them for years.",
       ],
@@ -235,59 +261,101 @@ export default defineLesson({
     },
     {
       body: [
-        "Often you do not know all the answers yet. Then change the roles. Tell the agent to interview you until it can write the spec.",
         {
-          at: "agent",
-          text: "The agent asks about the points that you left open, often with choices. Can a customer combine two codes? What does an expired code do? What is out of scope?",
+          at: "spec",
+          text: "The middle answer has a name: acceptance criteria. These are the tests that the result must pass before you accept it. Your three example orders with their totals are the acceptance criteria for the discount codes.",
         },
-        { at: "spec", text: "Then the agent writes the spec to a file." },
+        "Now a different task. HR asks an agent for a summary of the expense policy for new staff. The same three questions find the gaps.",
+        {
+          at: "shop",
+          text: "The HR spec has three lines. The readers are new staff, not managers. For each question that new staff asked last year, the summary gives the answer of the policy. The summary states no limit that the policy does not state.",
+        },
       ],
       callout:
-        "You do not need a complete spec to start. You must answer the questions that the agent otherwise guesses.",
+        "Acceptance criteria say when you accept the work. Write them for a summary as you write them for code.",
       changed: [
-        "The agent asks, you answer",
-        "The agent writes the spec to a file",
+        "The task is now an HR summary",
+        "The spec has the same three answers",
       ],
-      chapter: "technique",
-      id: "let-the-agent-interview-you",
-      label: "Let the agent interview you",
+      chapter: "insight",
+      id: "acceptance-criteria-for-a-summary",
+      label: "Acceptance criteria, for code and for HR",
+      lever: {
+        goal: {
+          found:
+            "This line is the acceptance criterion. It is a test that the summary must pass before HR accepts it, as the example orders were for the shop.",
+          reading: "when the work is done",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Readers are new staff",
+            reading: "what the agent does not know",
+            spot: ["you"],
+          },
+          {
+            label: "Answers staff questions",
+            reading: "when the work is done",
+            spot: ["spec"],
+          },
+          {
+            label: "No limit not in policy",
+            reading: "what must never occur",
+            spot: ["shop"],
+          },
+        ],
+        outcome: "This line tells the agent",
+        prompt: "The line of the HR spec",
+        task: "Pick each line of the HR spec. Find the line that is an acceptance criterion.",
+      },
       metrics: { corrections: 3, guesses: 0, lines: 12, missed: 0 },
       scene: scene(
-        human("you", { at: [0, 1] }),
-        instructions("spec", { at: [1, 0], label: "Spec" }),
-        agent("agent", { at: [2, 1], highlight: true, note: "which rule?" }),
-        contextWindow("input", { at: [3, 0], label: "Context", level: 0.5 }),
-        repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        link("ask", "you", "agent", { highlight: true, label: "answers" }),
-        link("drafts", "agent", "spec", { highlight: true, label: "writes" }),
+        human("you", { at: [0, 1], label: "HR" }),
+        instructions("spec", {
+          at: [1, 0],
+          highlight: true,
+          label: "Spec",
+          note: "for the summary",
+        }),
+        agent("agent", { at: [2, 1] }),
+        contextWindow("input", { at: [3, 0], label: "Context", level: 0.3 }),
+        repository("shop", {
+          at: [4, 1],
+          block: "page",
+          highlight: true,
+          label: "Summary",
+          note: "expense policy",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("write", "you", "spec", { label: "writes" }),
         link("loads", "spec", "input", { dashed: true, label: "loads" }),
         link("holds", "input", "agent", { label: "reads" }),
         link("writes", "agent", "input", { label: "writes" }),
-        link("builds", "agent", "shop", { dashed: true, label: "builds" }),
-        packet("answers", "ask", { label: "your answers" })
+        link("builds", "agent", "shop", { dashed: true, label: "drafts" })
       ),
     },
     {
       body: [
+        "Often you do not know all the answers yet. Then change the roles. Tell the agent to interview you until it can write the spec.",
         {
-          at: "input",
-          text: "Start a new run and give it the spec file. The context is clean. It holds the written spec, without the long talk before it.",
+          at: "agent",
+          text: "The agent asks about the points that you left open. Can a customer combine two codes? What does an expired code do? Then it writes the spec to a file.",
         },
         {
-          at: "shop",
-          text: "The agent builds. The three example orders give the totals in the spec. You find nothing to correct.",
+          at: "input",
+          text: "Start a new run with only that file. The context is clean. The agent knows what done means: the three example orders and their totals. It cannot check that itself yet.",
         },
       ],
       callout:
         "The spec is the handover: what the agent must build, and a written definition of done.",
       changed: [
-        "A new run starts with a clean context",
-        "The new run loads the spec",
-        "The totals are right",
+        "The agent asks, you answer",
+        "The agent writes the spec to a file",
+        "A new run starts from the spec",
       ],
-      chapter: "solution",
-      id: "a-fresh-start-from-the-spec",
-      label: "A fresh start from the spec",
+      chapter: "technique",
+      id: "let-the-agent-interview-you",
+      label: "Let the agent interview you, then start fresh",
       metrics: { corrections: 0, guesses: 0, lines: 12, missed: 0 },
       predict: {
         answer:
@@ -298,7 +366,7 @@ export default defineLesson({
           "Only the request in one line",
         ],
         question:
-          "The interview was long, and the spec is now in a file. You start a new run to build the feature. What do you put in its context?",
+          "The agent interviewed you for a long time and wrote the spec to a file. You start a new run to build the feature. What do you put in its context?",
         right: 1,
       },
       scene: scene(
@@ -311,10 +379,10 @@ export default defineLesson({
           block: "page",
           highlight: true,
           label: "Shop",
-          note: "right totals",
-          tone: "green",
+          note: "built from the spec",
         }),
-        link("ask", "you", "agent", { label: "ask" }),
+        link("ask", "you", "agent", { label: "answers" }),
+        link("drafts", "agent", "spec", { label: "writes" }),
         link("loads", "spec", "input", { highlight: true, label: "loads" }),
         link("holds", "input", "agent", { label: "reads" }),
         link("writes", "agent", "input", { label: "writes" }),
@@ -326,7 +394,7 @@ export default defineLesson({
       body: [
         {
           at: "spec",
-          text: `The short spec worked, so you write more. Some tools change each request into a set of long documents. One practitioner gave such a tool a small bug. The tool gave back ${fact("m05.spec.criteria-for-one-small-bug")} to read first.`,
+          text: `The short spec helped, so you write more. Some tools change each request into a set of long documents. One practitioner gave such a tool a small bug. The tool gave back ${fact("m05.spec.criteria-for-one-small-bug")} to read first.`,
         },
         {
           at: "you",
@@ -371,7 +439,7 @@ export default defineLesson({
           "It asks you which lines are important",
         ],
         question:
-          "The short spec worked. Now you write a spec of many pages, with each detail in it. What does the agent do with the long spec?",
+          "The short spec helped. Now you write a spec of many pages, with each detail in it. What does the agent do with the long spec?",
         right: 1,
       },
       scene: scene(
@@ -410,7 +478,7 @@ export default defineLesson({
           at: "spec",
           text: "Some people go further. People edit only the spec, and agents make all other work from it. Practitioners disagree about this.",
         },
-        "Doubters say that the same spec can give different work on each run, and that a detailed spec becomes old quickly. No measurement shows yet that such tools give fewer defects.",
+        "Doubters say that the same spec can give different work on each run. One practitioner saw this when she built from one spec several times.",
       ],
       callout:
         "A spec before the work is safe practice. The spec as the only source is an open bet.",
@@ -446,13 +514,24 @@ export default defineLesson({
     {
       body: [
         "A vague request gives a confident wrong result. The agent fills every gap with a guess.",
-        "A spec closes the gaps: what the agent does not know, how it will know that the work is done, what must never occur. Let the agent interview you to find the gaps.",
-        "Keep the spec short. The agent does not follow a long spec better.",
+        "A spec closes the gaps: what the agent does not know, how it will know that the work is done, what must never occur. The tests for done are the acceptance criteria, for code and for an HR summary.",
+        "Let the agent interview you to find the gaps. Keep the spec short. The agent does not follow a long spec better.",
       ],
       callout:
         "Next: the spec says when the work is done. Give the agent a way to check that itself.",
       changed: [],
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It names something that the agent cannot find in the files.",
+          "It says when the work is done, as something that a person or a check can decide.",
+          "A different person can read it and accept or refuse the work.",
+        ],
+        question:
+          "Think of a task that you can give to an agent this week. What does the agent not know, and how will it know that the work is done?",
+        sample:
+          "I want a summary of the complaints of last month. The agent does not know that we count a complaint one time for each customer, and that refunds are a group of their own. The work is done when each complaint is in one group and the groups add up to the total of the export.",
+      },
       id: "recap",
       label: "What to keep",
       metrics: { corrections: 0, guesses: 0, lines: 12, missed: 0 },

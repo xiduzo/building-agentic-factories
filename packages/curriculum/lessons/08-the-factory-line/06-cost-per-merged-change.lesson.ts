@@ -19,10 +19,36 @@ export default defineLesson({
     { id: "bill", label: "Model invoice, first month is 100" },
     { id: "turns", label: "Turns per run" },
     { id: "perrun", label: "Cost per run" },
-    { id: "permerged", label: "Cost per merged change" },
+    { id: "permerged", label: "Cost per accepted result" },
   ],
   minutes: 10,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "The cost of an accepted result. A run is an attempt. A lever that makes runs cheaper can make results more expensive.",
+      options: [
+        "The cost of a run",
+        "The number of runs",
+        "The cost of an accepted result",
+      ],
+      question:
+        "A change makes each run cheaper. More runs now fail review. Which figure tells you if the change helped?",
+      right: 2,
+    },
+    {
+      answer:
+        "The time of the person. A cheap run that takes a long review is not a cheap result.",
+      options: [
+        "Nothing",
+        "The time of the person who accepts it",
+        "The price of the laptop",
+      ],
+      question:
+        "What does the cost of an accepted result include, apart from tokens?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -35,7 +61,7 @@ export default defineLesson({
         "The team asks two questions. Is this too much? And where does the money go?",
       ],
       callout:
-        "A factory line changes tokens into changes. At some time, a person asks what one change costs.",
+        "A factory line changes tokens into results. At some time, a person asks what one accepted result costs.",
       changed: [],
       chapter: "setup",
       id: "the-invoice-arrives",
@@ -116,14 +142,14 @@ export default defineLesson({
     },
     {
       body: [
-        "Divide the total into six factors. The first three are people who use the line, runs per person and turns per run. The last three are model calls per turn, tokens per call and the price of a token. The total is their product.",
+        "Divide the total into six factors. The first three are requests, runs per request and turns per run. The last three are model calls per turn, tokens per call and the price of a token. The total is their product.",
         {
           at: "bill",
-          text: "Multiply the factors, and you get the invoice. Make one factor half as large, and the invoice becomes half as large. You can measure each factor alone, and each factor has its own cause.",
+          text: "Multiply the factors, and you get the invoice. But the factors are not fully separate. Each turn sends the whole context again, so more turns also make each call larger. Measure each factor, and find its cause.",
         },
       ],
       callout:
-        "Spend is people times runs times turns times calls times tokens times price. Measure each factor before you decrease one.",
+        "Spend is requests times runs times turns times calls times tokens times price. Measure each factor before you decrease one.",
       changed: [
         "Each part of the chain is one factor",
         "The invoice is their product",
@@ -134,7 +160,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Factors multiply. Two factors at half give a quarter of the invoice. It does not matter which two factors you take.",
+            "Tokens and price multiply: half and half give a quarter. Fewer turns save more than half, because each turn also sends the whole context again.",
           reading: "a quarter of the invoice",
         },
         kind: "switches",
@@ -142,11 +168,11 @@ export default defineLesson({
         outcome: "You pay",
         prompt: "Make these factors half as large",
         rules: [
-          { on: [0, 1, 2], reading: "an eighth of the invoice" },
-          { on: [0, 1], reading: "a quarter of the invoice" },
-          { on: [0, 2], reading: "a quarter of the invoice" },
+          { on: [0, 1, 2], reading: "less than an eighth of the invoice" },
+          { on: [0, 1], reading: "less than a quarter of the invoice" },
+          { on: [0, 2], reading: "less than a quarter of the invoice" },
           { on: [1, 2], reading: "a quarter of the invoice" },
-          { on: [0], reading: "half of the invoice" },
+          { on: [0], reading: "less than half: each call is smaller too" },
           { on: [1], reading: "half of the invoice" },
           { on: [2], reading: "half of the invoice" },
         ],
@@ -155,15 +181,15 @@ export default defineLesson({
           { label: "Half the tokens per call", on: false },
           { label: "Half the price", on: false },
         ],
-        task: "Each switch makes one factor half as large. Guess what you pay with two switches on. Then set two switches to on.",
+        task: "Each switch makes one factor half as large. Guess what you pay with two switches on. Then try each pair, and find the pair that gives exactly a quarter.",
       },
       metrics: { bill: 150, permerged: "?", perrun: 10, turns: 40 },
       predict: {
         answer:
-          "Divide it into things that you can count apart. These are the people, the runs of each person, the turns per run, the calls and tokens per turn, and the price. The invoice is the product of all of them.",
+          "Divide it into things that you can count apart. These are the requests, the runs for each request, the turns per run, the calls and tokens per turn, and the price. The invoice is the product of all of them.",
         options: [
           "The spend of each day of the month",
-          "People, runs, turns, calls, tokens and price",
+          "Requests, runs, turns, calls, tokens, price",
           "The spend of each team",
         ],
         question:
@@ -175,12 +201,12 @@ export default defineLesson({
           at: [0, 1],
           block: "team",
           highlight: true,
-          label: "People",
+          label: "Requests",
         }),
         queue("runs", {
           at: [1, 1],
           highlight: true,
-          label: "Runs per person",
+          label: "Runs per request",
           level: 0.8,
         }),
         app("harness", {
@@ -211,15 +237,15 @@ export default defineLesson({
       body: [
         {
           at: "people",
-          text: "The first two factors are use. More people and more runs show that people want the line. Do not change them.",
+          text: "The first factor is use: requests, that is people times the requests of each person. More requests show that people want the line. Do not decrease it. Runs per request are attempts, and each failed run adds one.",
         },
         {
           at: "harness",
-          text: "The middle factors are the work that the agent adds to each request. Turns: fixed steps, a ready repository and the right facts at the start keep a run on its path. Calls: start sub-agents only where they pay.",
+          text: "The other factors are the work that the line adds to each request. Runs and turns: fixed steps, a ready repository and the right facts at the start keep a run on its path. Calls: start sub-agents only where they pay.",
         },
         {
           at: "input",
-          text: "Tokens: compact, load tools when necessary, keep the prefix cached. Price: give narrow jobs a cheaper model.",
+          text: "Tokens: compact, and load tools when necessary. Price: keep the prefix cached, because a cached token costs less, and give narrow jobs a cheaper model.",
         },
       ],
       callout:
@@ -268,28 +294,28 @@ export default defineLesson({
       metrics: { bill: 80, permerged: "?", perrun: 5, turns: 18 },
       predict: {
         answer:
-          "People and runs per person. They are use: more of them shows that people want the line. The other factors are work that the agent adds.",
+          "Requests. They are use: more of them show that people want the line. Runs per request and the other factors are work that the line adds.",
         options: [
-          "People and runs per person",
+          "Requests",
+          "Runs per request",
           "Turns per run and calls per turn",
-          "Tokens per call and the price",
         ],
         question:
-          "You want a smaller invoice, and you can work on each of the six factors. Which two factors must you not decrease?",
+          "You want a smaller invoice, and you can work on each of the six factors. Which factor must you not decrease?",
         right: 0,
       },
       scene: scene(
         human("people", {
           at: [0, 1],
           block: "team",
-          label: "People",
+          label: "Requests",
           note: "leave",
         }),
         queue("runs", {
           at: [1, 1],
-          label: "Runs per person",
+          label: "Runs per request",
           level: 0.8,
-          note: "leave",
+          note: "attempts",
         }),
         app("harness", {
           at: [2, 1],
@@ -344,8 +370,8 @@ export default defineLesson({
       label: "Other companies' figures do not compare",
       metrics: { bill: 80, permerged: "?", perrun: 5, turns: 18 },
       scene: scene(
-        human("people", { at: [0, 1], block: "team", label: "People" }),
-        queue("runs", { at: [1, 1], label: "Runs per person", level: 0.8 }),
+        human("people", { at: [0, 1], block: "team", label: "Requests" }),
+        queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
         app("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", { at: [3, 1], label: "Calls per turn" }),
         contextWindow("input", {
@@ -380,21 +406,21 @@ export default defineLesson({
           at: "runs",
           text: "Your own cost per run also misleads. The invoice button took three runs: one ended blocked, one ended flawed, and the third was merged. Each run was cheap. The change cost all three.",
         },
-        `One small team reports that ${fact("m08.follow-up-share")} of the pull requests of its line needed more work after the line opened them.`,
+        `One team reports that ${fact("m08.follow-up-share")} needed more commits after its line opened them.`,
         {
           at: "lost",
           text: "Thus divide the spend of the month by the number of merged changes. The runs that gave no result stay in the sum.",
         },
       ],
       callout:
-        "Count the cost per merged change. A run is an attempt. Only a merged change is a result.",
+        "Count the cost per accepted result. A run is an attempt. In software, the accepted result is a merged change.",
       changed: [
         "Runs divide into merged and not merged",
         "The merged changes carry the cost of failed runs",
       ],
       chapter: "solution",
       id: "count-per-merged-change",
-      label: "Count per merged change",
+      label: "Count per accepted result",
       lever: {
         goal: {
           found:
@@ -423,11 +449,11 @@ export default defineLesson({
         right: 1,
       },
       scene: scene(
-        human("people", { at: [0, 1], block: "team", label: "People" }),
+        human("people", { at: [0, 1], block: "team", label: "Requests" }),
         queue("runs", {
           at: [1, 1],
           highlight: true,
-          label: "Runs per person",
+          label: "Runs per request",
           level: 0.8,
         }),
         app("harness", { at: [2, 1], label: "Turns per run" }),
@@ -475,7 +501,7 @@ export default defineLesson({
         "And a team can make the number look good: it merges faster and reads less.",
       ],
       callout:
-        "A lever that makes runs cheaper can make changes more expensive. Judge each saving by the cost of a merged change.",
+        "A lever that makes runs cheaper can make results more expensive. Judge each saving by the cost of an accepted result.",
       changed: [
         "A cheaper model decreases the cost per run",
         "More runs end not merged",
@@ -504,10 +530,10 @@ export default defineLesson({
         human("people", {
           at: [0, 1],
           block: "team",
-          label: "People",
+          label: "Requests",
           note: "review hours",
         }),
-        queue("runs", { at: [1, 1], label: "Runs per person", level: 0.9 }),
+        queue("runs", { at: [1, 1], label: "Runs per request", level: 0.9 }),
         app("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", {
           at: [3, 1],
@@ -550,20 +576,120 @@ export default defineLesson({
     },
     {
       body: [
-        "Spend is a product: people, runs, turns, calls, tokens and price. Measure each factor. Do not decrease use, and work on the middle factors.",
-        "Cost figures from other companies count different things, and the companies report them themselves. Compare with your own past.",
-        "Count the cost per merged change, because you pay for failed runs too. The figure still leaves out the hours that people use to read the changes.",
+        {
+          at: "runs",
+          text: "Now the second example. A finance line matches supplier invoices to orders, and a clerk approves each match. Count the cost per approved match: the runs of the month, the rejected ones too, divided by the approved matches.",
+        },
+        {
+          at: "clerk",
+          text: "Then add the time of the clerk. She reads each match, and she reads the rejected ones too. Her time is on no model invoice, but the line cannot work without it.",
+        },
+        "Many people pay a fixed fee for each seat. They meet the model cost only as a usage limit. But the time of the reviewer can cost more than the model.",
       ],
       callout:
-        "Next: the line now makes changes faster than people can read them. Review is the bottleneck.",
+        "Cost per accepted result includes the person who accepts it. A cheap run that takes a long review is not a cheap result.",
+      changed: [
+        "A finance line replaces the code",
+        "The clerk reads each match",
+        "Her time joins the cost",
+      ],
+      chapter: "insight",
+      id: "the-reviewer-is-a-cost",
+      label: "Cost per approved invoice match",
+      lever: {
+        goal: {
+          found:
+            "All three belong in the count. The rejected matches cost model runs, and each match costs minutes of the clerk, approved or not.",
+          reading: "the full cost of one approved match",
+        },
+        kind: "switches",
+        otherwise: "too low: a part of the cost is missing",
+        outcome: "Cost per approved match",
+        prompt: "Count in",
+        rules: [
+          { on: [0, 1, 2], reading: "the full cost of one approved match" },
+          {
+            off: [2],
+            on: [0, 1],
+            reading: "too low: the time of the clerk is missing",
+          },
+        ],
+        switches: [
+          { label: "Runs that were approved", on: true },
+          { label: "Runs that were rejected", on: false },
+          { label: "Time of the clerk", on: false },
+        ],
+        task: "Switch on each cost that belongs to one approved match. Find the setting that gives the full cost.",
+      },
+      metrics: { bill: 80, permerged: 15, perrun: 5, turns: 18 },
+      predict: {
+        answer:
+          "The time of the clerk. The fee per seat stays the same with more use, so a few more runs cost nothing extra until the usage limit. Each minute of review still costs.",
+        options: [
+          "The model tokens",
+          "The time of the clerk who reviews",
+          "Nothing: the fee is fixed",
+        ],
+        question:
+          "A finance team pays a fixed fee for each seat. Which cost of an approved match can it still make smaller?",
+        right: 1,
+      },
+      scene: scene(
+        queue("inbox", { at: [0, 1], label: "Invoices", level: 0.6 }),
+        queue("runs", {
+          at: [1, 1],
+          highlight: true,
+          label: "Match runs",
+          level: 0.8,
+        }),
+        queue("bill", {
+          at: [1, 0],
+          label: "Model cost",
+          level: 0.3,
+          note: "or a usage limit",
+        }),
+        human("clerk", {
+          at: [2, 1],
+          highlight: true,
+          label: "Clerk",
+          note: "minutes for each",
+          tone: "amber",
+        }),
+        repository("merged", {
+          at: [1, 2],
+          label: "Approved",
+          tone: "green",
+        }),
+        queue("lost", {
+          at: [2, 2],
+          label: "Rejected",
+          level: 0.4,
+          tone: "red",
+        }),
+        link("match", "inbox", "runs", { label: "matched by agent" }),
+        link("cost", "runs", "bill", { label: "uses" }),
+        link("read", "runs", "clerk", { highlight: true, label: "each match" }),
+        link("landed", "clerk", "merged", { label: "approves" }),
+        link("dropped", "clerk", "lost", { label: "rejects" }),
+        packet("one", "read", { label: "invoice match" })
+      ),
+    },
+    {
+      body: [
+        "Spend is a product: requests, runs per request, turns, calls, tokens and price. Measure each factor. Do not decrease requests, and work on the other factors.",
+        "Cost figures from other companies count different things, and the companies report them themselves. Compare with your own past.",
+        "Count the cost per accepted result, such as a merged change or an approved invoice match. You pay for failed runs too. Add the time of the reviewer, which can be the largest cost.",
+      ],
+      callout:
+        "Next: the line now makes results faster than people can read them. Review is the bottleneck.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
       metrics: { bill: 80, permerged: 15, perrun: 5, turns: 18 },
       scene: scene(
-        human("people", { at: [0, 1], block: "team", label: "People" }),
-        queue("runs", { at: [1, 1], label: "Runs per person", level: 0.8 }),
+        human("people", { at: [0, 1], block: "team", label: "Requests" }),
+        queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
         app("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", { at: [3, 1], label: "Calls per turn" }),
         contextWindow("input", {
@@ -585,7 +711,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "How to divide the model invoice into its parts, and which number tells you what a result costs",
-  title: "Cost per merged change",
+    "How to divide the cost of a line into its parts, and which number tells you what an accepted result costs",
+  title: "Cost per accepted result",
   volatility: "fast",
 });

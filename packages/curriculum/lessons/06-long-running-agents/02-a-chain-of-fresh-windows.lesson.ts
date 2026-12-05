@@ -11,6 +11,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -23,18 +24,48 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "06-long-running-agents",
+  recall: [
+    {
+      answer:
+        "In a file. A fresh session knows only what is written. So each session updates the state before it stops.",
+      options: [
+        "In a file that the earlier session wrote",
+        "In the memory of the model",
+        "In the context of the earlier session",
+      ],
+      question:
+        "A job is too long for one session. A fresh session must continue it. Where does the fresh session find the state of the job?",
+      right: 0,
+    },
+    {
+      answer:
+        "The list and its check. A session that sees progress tends to call the job done. The files hold the state. Only a check proves it.",
+      options: [
+        "The session that runs at that moment",
+        "The first session",
+        "A list of the open work, with a check that the agent cannot skip",
+      ],
+      question:
+        "In a chain of sessions, what decides that the whole task is done?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "A dance school wants a booking site. You give the full job to an agent. Forty things must work, from sign-up to payment and cancellation.",
+        "The last lesson cut long jobs into short pieces. Some jobs are long in another way. A dance school wants a booking site, and forty things must work, from sign-up to payment. You give the job to an agent.",
         {
           at: "input",
           text: "The agent reads files, runs checks and reads the results. All of that goes into the context. The window is full long before forty things work.",
         },
+        {
+          at: "harness",
+          text: `Widely used harnesses ${fact("m06.auto-compaction")}. For one sitting, that is enough. This job takes days, and the agent must run at night, with nobody present to start it again.`,
+        },
       ],
       callout:
-        "A task that is large enough does not fit in one context window.",
+        "A task that is large enough does not fit in one context window, or in one session.",
       changed: [],
       chapter: "setup",
       id: "bigger-than-one-window",
@@ -62,7 +93,7 @@ export default defineLesson({
         },
         {
           at: "repo",
-          text: "The harness starts a new session with an empty context. The new session finds a payment page that half works, and no word about the plan. It must guess, and it uses its time for repairs.",
+          text: "You start a new session, with an empty context. The new session finds a payment page that half works, and no word about the plan. It must guess, and it uses its time for repairs.",
         },
       ],
       callout:
@@ -85,7 +116,7 @@ export default defineLesson({
           "An empty repository",
         ],
         question:
-          "The agent starts three things together, and the window is full before the work is complete. The harness starts the agent again with an empty context. What does the agent find?",
+          "The agent starts three things together, and the window is full before the work is complete. You start the agent again with an empty context. What does the agent find?",
         right: 1,
       },
       scene: scene(
@@ -107,7 +138,7 @@ export default defineLesson({
           note: "half built",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
+        link("ask", "you", "harness", { label: "start again" }),
         link("start", "harness", "session", { label: "starts again" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
@@ -150,74 +181,35 @@ export default defineLesson({
           note: "gaps",
           tone: "red",
         }),
-        link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("ask", "you", "harness", {
+          highlight: true,
+          label: "start again",
+        }),
         link("start", "harness", "session", { label: "starts again" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("write", "session", "repo", { label: "builds" }),
-        packet("claim", "ask", { at: 0.3, label: "done", tone: "red" })
+        link("report", "harness", "you", { label: "reports" }),
+        packet("claim", "report", { at: 0.5, label: "done", tone: "red" })
       ),
     },
     {
       body: [
         {
           at: "input",
-          text: "The two failures have one cause. A new session starts with an empty context.",
+          text: "The two failures have one cause: each new session starts with an empty context. As after a reset in the lesson on compaction, it knows only what a file holds. A night nurse knows the day only from the chart.",
         },
-        {
-          at: "repo",
-          text: "The new session knows the content of the repository, the place that stores the work. It knows nothing more.",
-        },
-        "Hospitals know this problem. The night nurse was not there in the day. She reads the chart. The chart must say what the day nurse did and what is still open.",
-      ],
-      callout:
-        "A session passes nothing to the next session, except what it writes in a file.",
-      changed: ["Nothing new in the drawing: look at the empty context"],
-      chapter: "insight",
-      id: "only-what-is-written",
-      label: "A fresh window knows only what is written",
-      metrics: { halfbuilt: 5, marked: 40, sessions: 6, working: 28 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
-        contextWindow("input", {
-          at: [2, 0],
-          highlight: true,
-          label: "Context",
-          level: 0.02,
-          note: "empty",
-        }),
-        agent("session", { at: [2, 1], label: "Session", note: "new" }),
-        repository("repo", {
-          at: [4, 1],
-          highlight: true,
-          label: "Repository",
-          note: "all it knows",
-        }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("start", "harness", "session", { label: "starts again" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
-        link("write", "session", "repo", { label: "builds" })
-      ),
-    },
-    {
-      body: [
         {
           at: "list",
-          text: "You start again. The first session builds nothing. It changes your request into a list of the forty things that must work, each marked not yet.",
+          text: "So you start again, and the first session builds nothing. It changes your request into a must-work list: the forty things, each marked not yet.",
         },
         {
           at: "note",
-          text: "The session also starts a progress note.",
-        },
-        {
-          at: "repo",
-          text: "Then it makes a first save point of the repository. Later sessions can go back to that save point.",
+          text: "It also starts a progress note and makes a first save point. Later sessions can go back to that save point.",
         },
       ],
       callout:
-        "Keep the state of a long task in files: what must work, and what is done.",
+        "A fresh session knows only what is in a file. So the first session writes the state of the job: what must work, and what is done.",
       changed: [
         "A must-work list appears",
         "A progress note appears",
@@ -225,24 +217,30 @@ export default defineLesson({
       ],
       chapter: "technique",
       id: "state-in-files",
-      label: "Put the state of the job in files",
+      label: "A fresh window knows only what is written",
       metrics: { halfbuilt: 0, marked: 0, sessions: 1, working: 0 },
       predict: {
         answer:
-          "In files in the repository: a list of everything that must work, each item marked not yet, and a short progress note. Each session reads the files before it does other work.",
+          "Nothing. It writes a list of everything that must work, each item marked not yet, and starts a progress note. Each later session reads those files first and builds one item.",
         options: [
-          "In the context of the session",
-          "In files in the repository",
-          "In a longer first request",
+          "Sign-up, the first item",
+          "As much as fits in the window",
+          "Nothing: it writes the list of work",
         ],
         question:
-          "Each session starts with an empty context. Where can you keep the state of the job, so that the next session finds it?",
-        right: 1,
+          "You start the job again. Each session will start with an empty context. What must the first session build?",
+        right: 2,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        contextWindow("input", {
+          at: [2, 0],
+          highlight: true,
+          label: "Context",
+          level: 0.1,
+          note: "empty",
+        }),
         agent("session", { at: [2, 1], label: "Session", note: "prepares" }),
         instructions("list", {
           at: [2, 2],
@@ -338,7 +336,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        link("ask", "you", "harness", { label: "ask" }),
+        link("ask", "you", "harness", { label: "start" }),
         link("start", "harness", "session", { label: "starts fresh" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
@@ -434,7 +432,7 @@ export default defineLesson({
           note: "thirty work",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
+        link("ask", "you", "harness", { label: "start" }),
         link("start", "harness", "session", { label: "starts fresh" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
@@ -455,7 +453,7 @@ export default defineLesson({
           text: "At the end, forty items have a mark. Three do not work. The last sessions read the code and changed those marks, but did not use the site. The rule against that is a written instruction, so it is advice.",
         },
         "The round also has a cost. Each session reads the state again and tests old work again. The job used many more sessions.",
-        "The need also changes. The vendor that published this recipe later reported that a newer model stayed on task without the fresh starts. Test each part of the recipe again when the model changes.",
+        "The need also changes. The vendor that published this recipe later ran a model as one long session, with compaction in place of the fresh starts. Test each part of the recipe again when the model changes.",
       ],
       callout:
         "The files hold the state. They do not prove it. Only a check that the agent cannot skip proves it.",
@@ -506,7 +504,7 @@ export default defineLesson({
           note: "three broken",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
+        link("ask", "you", "harness", { label: "start" }),
         link("start", "harness", "session", { label: "starts fresh" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
@@ -523,12 +521,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A long task is a chain of sessions, and each session starts with an empty context. What is not in a file is lost.",
+        "For one sitting, automatic compaction is enough. Work that outlives a session is a chain of sessions, and each session starts with an empty context. What is not in a file is lost.",
         "Thus keep a must-work list and a progress note. Each session reads them, does one item, checks it, saves, updates the files and stops.",
         "The list decides when the job is done. A mark still needs a real check.",
       ],
       callout:
-        "Next: you still start each session by hand. A small loop can do that for you, all night.",
+        "Next: you still start each session by hand. A small loop, or a schedule, can do that for you.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -547,7 +545,7 @@ export default defineLesson({
         instructions("note", { at: [3, 2], label: "Progress note" }),
         gate("check", { at: [3, 1], label: "Check" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        link("ask", "you", "harness", { label: "ask" }),
+        link("ask", "you", "harness", { label: "start" }),
         link("start", "harness", "session", { label: "starts fresh" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),

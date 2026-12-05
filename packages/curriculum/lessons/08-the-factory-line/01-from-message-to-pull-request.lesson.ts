@@ -24,11 +24,37 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "The machine limits the damage, and a person still decides what enters the shared work. An unattended run trades supervision for evidence.",
+      options: [
+        "It runs in a fresh, closed machine, and its result is a proposal with evidence",
+        "It uses a stronger model",
+        "It makes no mistakes",
+      ],
+      question:
+        "Why is it acceptable that nobody watches a background agent while it works?",
+      right: 0,
+    },
+    {
+      answer:
+        "Move the slow work that is the same for each run to the time before the run. A warm machine trades money for waiting time.",
+      options: [
+        "A faster model",
+        "Fewer runs",
+        "Do the setup that is the same for each run before the run",
+      ],
+      question:
+        "Each run starts on an empty machine and spends a long time on setup. What is the repair?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "You own a web shop. You write in the team chat that customers want a button to download their invoice. This module follows this one request to the end.",
+        "In the module on many agents, you ran agents at once and paid for them. This module builds a line that runs them for you. You own a web shop. You write in the team chat that customers want a button to download their invoice.",
         {
           at: "engineer",
           text: "An engineer reads the request. She starts an agent on her laptop and gives it the request. Then she watches while the agent changes the code.",
@@ -146,11 +172,11 @@ export default defineLesson({
         },
         {
           at: "machine",
-          text: "The machine is closed. It cannot reach customer data or the live shop, and it exists for one run only. A mistake stays inside. Thus the agent needs no approval at each step.",
+          text: "This is the sandbox from the lesson on sandboxes: a boundary that the system holds. Here the boundary is the whole machine, and it exists for one run only. Thus the agent needs no approval at each step.",
         },
       ],
       callout:
-        "A background agent runs on a fresh, closed machine. Nobody watches, because the machine limits the possible damage.",
+        "A background agent runs in a sandbox that is a fresh machine for each run. Nobody watches, because the machine limits the possible damage.",
       changed: [
         "The laptop is gone",
         "A fresh machine hosts the agent",
@@ -175,21 +201,9 @@ export default defineLesson({
           { label: "Reaches the live shop", on: true },
           { label: "Uses her logins", on: true },
         ],
-        task: "The switches start as on the laptop. Find how many switches you must set to off before the agent can work alone.",
+        task: "Recall the sandbox lesson. The switches start as on the laptop. Find how many switches you must set to off before the agent can work alone.",
       },
       metrics: { idle: 0, start: 6, waiting: 0, watched: 0 },
-      predict: {
-        answer:
-          "On a machine made for this one run. It has the code and the tools, it cannot reach anything important, and it exists for one run only.",
-        options: [
-          "On a second laptop of the engineer",
-          "On a new machine that reaches nothing important",
-          "On the server of the live shop",
-        ],
-        question:
-          "The run must not depend on a laptop or on the logins of its owner. Where can the agent work, so that nobody must watch it?",
-        right: 1,
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("chat", { at: [1, 1], label: "Team chat" }),
@@ -219,23 +233,23 @@ export default defineLesson({
       body: [
         {
           at: "agent",
-          text: "The agent loops alone: it writes, runs the tests, corrects the code and runs the tests again. When it finishes, the harness sends the change back as a pull request.",
+          text: "The agent loops alone: it writes, runs the tests, corrects the code and runs the tests again. When it finishes, the harness sends back a proposed change: a change that waits for a person to accept it.",
         },
-        "A pull request is a proposed change to the shared code. It shows what will change, and it waits for a person. To accept a pull request is to merge it.",
+        "Other work has the same thing. A draft journal entry waits for sign-off before it goes into the ledger. A contract with tracked changes waits until a person accepts each edit.",
         {
           at: "engineer",
-          text: "The pull request carries evidence: the test results and a picture of the new button. The engineer reads the pull request and merges it.",
+          text: "In software, the proposed change is a pull request. To accept it is to merge it. It carries evidence: the test results and a picture of the new button. The engineer reads it and merges it.",
         },
       ],
       callout:
-        "A message goes in. A pull request with evidence comes out. A person still decides what enters the shared code.",
+        "A request goes in. A proposed change with evidence comes out. A person still decides what enters the shared work.",
       changed: [
         "The agent ran, and nobody watched",
-        "A pull request with evidence reaches the engineer",
+        "A proposed change with evidence reaches the engineer",
       ],
       chapter: "solution",
       id: "a-pull-request-comes-back",
-      label: "A pull request comes back",
+      label: "A proposed change comes back",
       metrics: { idle: 0, start: 6, waiting: 0, watched: 0 },
       predict: {
         answer:
@@ -338,7 +352,7 @@ export default defineLesson({
         },
         {
           at: "machine",
-          text: `A run takes a machine from the pool, and the pool makes a new one. One company reports that its warm machines are ready in ${fact("m08.warm-machine-ready")}.`,
+          text: `A run takes a machine from the pool, and the pool makes a new one. One company ${fact("m08.warm-machine-ready")} until a warm machine is ready.`,
         },
       ],
       callout:
@@ -482,11 +496,11 @@ export default defineLesson({
     {
       body: [
         "A background agent takes a task from a chat message, a ticket or a schedule. It works unattended on a fresh, closed machine that holds the code.",
-        "It returns a pull request: a proposed change with evidence. A person reads the pull request and merges it.",
+        "It returns a proposed change with evidence, which waits for a person to accept it. In software, this is a pull request, and to accept it is to merge it.",
         "Fresh machines start slowly. A warm pool does the preparation before the request, for the price of idle machines.",
       ],
       callout:
-        "Next: it is now easy to start a run, so the number of runs grows. A person can follow only a few.",
+        "Next: it is now easy to start a run, so the number of runs grows. Tickets, not sessions, become the queue.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -518,7 +532,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "How a request becomes a proposed change while nobody watches the agent",
-  title: "From chat message to pull request",
+    "How a request becomes a proposed change that waits for a person, while nobody watches the agent",
+  title: "From request to proposed change",
   volatility: "fast",
 });

@@ -2,6 +2,105 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 09-trust-at-volume. Every id starts with "m09.". */
 export const FACTS_09 = {
+  "m09.agent-approved-reverts": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe",
+    },
+    value: "no revert in a pilot of more than a hundred",
+    volatility: "fast",
+  },
+  "m09.ai-act-hiring": {
+    asOf: "2026-07",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "secondary",
+      url: "https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published",
+    },
+    value: "2 December 2027",
+    volatility: "fast",
+  },
+  "m09.ai-act-oversight": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://artificialintelligenceact.eu/article/14/",
+    },
+    value: "effective oversight by people while it is in use",
+    volatility: "fast",
+  },
+  "m09.ai-act-public-text": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://artificialintelligenceact.eu/article/50/",
+    },
+    value: "Article 50(4) of the EU AI Act, from 2 August 2026",
+    volatility: "fast",
+  },
+  "m09.drift-eval-drop": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://www.anthropic.com/research/april-23-postmortem",
+    },
+    value: "3 percent",
+    volatility: "evergreen",
+  },
+  "m09.drift-span": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://www.anthropic.com/research/april-23-postmortem",
+    },
+    value: "about seven weeks",
+    volatility: "evergreen",
+  },
+  "m09.drift-changes": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://www.anthropic.com/research/april-23-postmortem",
+    },
+    value: "three separate changes",
+    volatility: "evergreen",
+  },
+  "m09.rollout-practice": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://www.anthropic.com/research/april-23-postmortem",
+    },
+    value: "soak periods, a broader eval suite and gradual rollouts",
+    volatility: "fast",
+  },
+  "m09.sod-collapse": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/agentic-ai-workflows-in-financial-reporting.pdf",
+    },
+    value: "can collapse roles that the control keeps apart into one process",
+    volatility: "fast",
+  },
   "m09.backup-age": {
     asOf: "2026-04",
     reviewedAt: "2026-12-04",
@@ -23,6 +122,17 @@ export const FACTS_09 = {
     },
     value: "about three in ten",
     volatility: "evergreen",
+  },
+  "m09.delete-delay": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "secondary",
+      url: "https://devops-daily.com/posts/ai-agent-deleted-database-and-backups-what-survives",
+    },
+    value: "forty-eight hours",
+    volatility: "fast",
   },
   "m09.deletion-time": {
     asOf: "2026-04",
@@ -88,6 +198,17 @@ export const FACTS_09 = {
       url: "https://www.faros.ai/blog/ai-speed-trap-takeaways",
     },
     value: "about 15 percent",
+    volatility: "fast",
+  },
+  "m09.incidents-total-second-report": {
+    asOf: "2026-09",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://www.faros.ai/blog/ai-speed-trap-takeaways",
+    },
+    value: "more than doubled",
     volatility: "fast",
   },
   "m09.judge-generosity": {

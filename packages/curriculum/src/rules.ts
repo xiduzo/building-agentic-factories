@@ -14,6 +14,13 @@ const MAX_CALLOUT_WORDS = 30;
 const DIGIT = /\d/u;
 const SPACE = /\s+/u;
 
+/**
+ * A sentence that reports what someone found ("one team reports", "researchers
+ * measured") is a claim that ages, so its text must hold a fact.
+ */
+const ATTRIBUTION =
+  /\b(?:one|a|another|some|several|many)\s+(?:large\s+|small\s+)?(?:company|companies|team|teams|study|studies|survey|surveys|maker|makers|vendor|vendors|lab|labs|trial|paper|benchmark|builder|builders|audit firm|firm|engineers?|group|regulator)\b[^.]*?\b(?:reports?|reported|measured|found|finds|showed|shows|says|said|counted|claims?|saw|warns?|warned|wrote|tested|ran)\b|\bresearchers?\b[^.]*?\b(?:found|showed|measured|reported|broke|say|said|report|saw)\b/iu;
+
 const words = (text: string): number =>
   text.trim().split(SPACE).filter(Boolean).length;
 
@@ -227,6 +234,48 @@ const predictionProblems = (step: Step): string[] => {
   return [];
 };
 
+/** A recall question calls an option right that it has. */
+const recallProblems = (lesson: Lesson): string[] =>
+  lesson.recall
+    .filter((item) => item.right >= item.options.length)
+    .map(
+      (item) =>
+        `the recall question "${item.question}" calls an option right that it does not have`
+    );
+
+/** A fault and its clues are parts of the scene; no clue is at the fault. */
+const diagnosisProblems = (step: Step): string[] => {
+  const { diagnose } = step;
+  if (diagnose === undefined) {
+    return [];
+  }
+  const parts = new Set(step.scene.nodes.map((node) => node.id));
+  const clues = Object.keys(diagnose.clues ?? {});
+  return [
+    ...(parts.has(diagnose.fault)
+      ? []
+      : [
+          `step "${step.id}" has its fault at "${diagnose.fault}", which is not in its scene`,
+        ]),
+    ...clues
+      .filter((part) => !parts.has(part))
+      .map(
+        (part) =>
+          `step "${step.id}" has a clue at "${part}", which is not in its scene`
+      ),
+    ...(clues.includes(diagnose.fault)
+      ? [`step "${step.id}" has a clue at its own fault`]
+      : []),
+    ...(step.scene.nodes.some(
+      (node) => node.id === diagnose.fault && node.highlight
+    )
+      ? [
+          `step "${step.id}" highlights the part that is its fault, so there is nothing to find`,
+        ]
+      : []),
+  ];
+};
+
 /** A note points at a part of its own scene, and no part has two notes. */
 const noteProblems = (step: Step): string[] => {
   const parts = new Set(step.scene.nodes.map((node) => node.id));
@@ -262,7 +311,35 @@ const textsOf = (step: Step): string[] => [
       ]
     : []),
   ...(step.lever ? leverTexts(step.lever).map(withoutLeverTokens) : []),
+  ...(step.explain
+    ? [step.explain.question, step.explain.sample, ...step.explain.criteria]
+    : []),
+  ...(step.diagnose
+    ? [
+        step.diagnose.task,
+        step.diagnose.found,
+        step.diagnose.otherwise,
+        ...Object.values(step.diagnose.clues ?? {}),
+      ]
+    : []),
 ];
+
+/** The words of a recall question hold no number that is not a fact. */
+const recallTextProblems = (lesson: Lesson, facts: FactRegistry): string[] =>
+  lesson.recall
+    .flatMap((item) => [item.question, item.answer, ...item.options])
+    .flatMap((text) => [
+      ...factIdsIn(text)
+        .filter((factId) => !(factId in facts))
+        .map(
+          (factId) => `a recall question refers to unknown fact "${factId}"`
+        ),
+      ...(DIGIT.test(withoutFacts(text))
+        ? [
+            `a recall question states a number in its text ("${text}"); make it a fact`,
+          ]
+        : []),
+    ]);
 
 const textProblems = (step: Step, facts: FactRegistry): string[] => {
   const problems: string[] = [];
@@ -275,6 +352,18 @@ const textProblems = (step: Step, facts: FactRegistry): string[] => {
     if (DIGIT.test(withoutFacts(text))) {
       problems.push(
         `step "${step.id}" states a number in its text ("${text}"); make it a fact`
+      );
+    }
+  }
+  const claims = [
+    ...step.body.map(wordsOf),
+    step.callout,
+    ...(step.predict ? [step.predict.question, step.predict.answer] : []),
+  ];
+  for (const text of claims) {
+    if (ATTRIBUTION.test(text) && factIdsIn(text).length === 0) {
+      problems.push(
+        `step "${step.id}" reports a finding with no source ("${text}"); make it a fact`
       );
     }
   }
@@ -347,7 +436,12 @@ export const lessonProblems = (
     );
   }
   const lesson = parsed.data;
-  const problems = [...duplicateStepIds(lesson), ...partProblems(lesson)];
+  const problems = [
+    ...duplicateStepIds(lesson),
+    ...partProblems(lesson),
+    ...recallProblems(lesson),
+    ...recallTextProblems(lesson, facts),
+  ];
   if (lesson.steps.at(-1)?.chapter !== "recap") {
     problems.push("the last step is not a recap");
   }
@@ -357,6 +451,7 @@ export const lessonProblems = (
       ...metricProblems(step, lesson),
       ...leverProblems(step),
       ...predictionProblems(step),
+      ...diagnosisProblems(step),
       ...noteProblems(step),
       ...check(step.scene).map((problem) => `step "${step.id}": ${problem}`)
     );

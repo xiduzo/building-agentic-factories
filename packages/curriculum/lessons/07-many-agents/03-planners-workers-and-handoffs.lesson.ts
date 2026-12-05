@@ -21,12 +21,39 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "07-many-agents",
+  recall: [
+    {
+      answer:
+        "The handoff carries only what was written. A good handoff says what was done, what was not done, and what is not sure.",
+      options: [
+        "The handoff carried only what the planner wrote, not what the planner knew",
+        "The worker ignored the message",
+        "The worker used a weaker model",
+      ],
+      question:
+        "A planner gives a task to a worker in a short message. Later the worker makes a choice that the planner knew was wrong. Why?",
+      right: 0,
+    },
+    {
+      answer:
+        "For wide jobs with separate pieces and a strong check. For other jobs, one writer is cheaper and safer.",
+      options: [
+        "For each job",
+        "When the job is urgent",
+        "For a wide job of separate pieces, with a strong check",
+      ],
+      question:
+        "When is a planner with several writing workers worth its cost?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
         "A shop moves to a new design. Dozens of pages need a rebuild: product pages, the cart, the help pages. One writer needs days for this.",
         "This job is different from the booking page. The pages are separate pieces. A choice on a help page does not change the cart.",
+        "Other work has this shape too. A spring campaign needs copy for the mail, the social posts and the web page. Each channel is a separate piece that one worker can write.",
       ],
       callout:
         "One writer is the safe default. A job of truly separate pieces is the case for more writers.",
@@ -82,24 +109,28 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
         link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("work-a", "wa", "check", { dashed: true }),
         link("work-b", "wb", "check", { dashed: true }),
         link("work-c", "wc", "check", { dashed: true }),
         link("pass", "check", "repo", { label: "merge" }),
         packet("task-a", "brief-a", { label: "one page" }),
-        packet("task-b", "brief-b", { label: "one page" })
+        packet("task-b", "brief-b", { label: "one page" }),
+        packet("task-c", "brief-c", { label: "one page" })
       ),
     },
     {
       body: [
         {
           at: "planner",
-          text: "The brief of the planner is one line: rebuild this page in the new design. The planner knows more, for example that prices must show tax. That knowledge stays in its context window.",
+          text: "As with a sub-agent, a worker knows only its task message: here, the brief. The brief of the planner is one line: rebuild this page in the new design. The planner also knows that prices must show tax. That stays in its context.",
         },
         {
           at: "wa",
-          text: "So each worker fills the gaps in its own way. The same weak brief goes to each worker, and the same mistake comes back many times.",
+          text: "So each worker guesses in its own way. The campaign planner fails in the same way. It knows that the offer ends this week. Its briefs for the mail, the social posts and the web page do not say so.",
         },
         {
           at: "wc",
@@ -145,13 +176,17 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
         link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("brief-c", "planner", "wc", { highlight: true, label: "brief" }),
         link("hand-c", "wc", "planner", { highlight: true, label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("work-a", "wa", "check", { dashed: true }),
         link("work-b", "wb", "check", { dashed: true }),
         link("work-c", "wc", "check", { dashed: true }),
         link("pass", "check", "repo", { label: "merge" }),
         packet("task-a", "brief-a", { label: "one line", tone: "red" }),
         packet("task-b", "brief-b", { label: "one line", tone: "red" }),
+        packet("task-c", "brief-c", { label: "one line", tone: "red" }),
         packet("result-c", "hand-c", { label: "done", tone: "red" })
       ),
     },
@@ -232,13 +267,17 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
         link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("brief-c", "planner", "wc", { highlight: true, label: "brief" }),
         link("hand-c", "wc", "planner", { highlight: true, label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("work-a", "wa", "check", { dashed: true }),
         link("work-b", "wb", "check", { dashed: true }),
         link("work-c", "wc", "check", { dashed: true }),
         link("pass", "check", "repo", { label: "merge" }),
         packet("task-a", "brief-a", { label: "goal, limits", tone: "green" }),
         packet("task-b", "brief-b", { label: "goal, limits", tone: "green" }),
+        packet("task-c", "brief-c", { label: "goal, limits", tone: "green" }),
         packet("result-c", "hand-c", {
           label: "done, one doubt",
           tone: "green",
@@ -269,16 +308,16 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "One worker makes one repair. Each extra worker adds one more repair to the same lines, because each worker sees the same error.",
-          reading: 1,
+            "The header needs one repair. Each worker sees the same error and makes its own repair, so each extra worker adds one more repair that goes to waste.",
+          reading: 5,
         },
         kind: "dial",
         min: 1,
-        outcome: "Repairs to the same lines of the header",
+        outcome: "Repairs of the header that go to waste",
         prompt: "Run the job with {{value}} workers.",
-        readings: [1, 2, 3, 4, 5, 6],
+        readings: [0, 1, 2, 3, 4, 5],
         start: 3,
-        task: "The numbers are an example. Each worker sees the same error. Find the team in which no repair cancels another repair.",
+        task: "The numbers are an example. Each worker sees the same error. Make the team as large as you can, and find what more workers do to the header.",
       },
       metrics: { piled: 3, right: 3, workers: 3, wrong: 0 },
       predict: {
@@ -310,7 +349,10 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
         link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("work-a", "wa", "check", { highlight: true }),
         link("work-b", "wb", "check", { highlight: true }),
         link("work-c", "wc", "check", { highlight: true }),
@@ -324,7 +366,7 @@ export default defineLesson({
       body: [
         {
           at: "ref",
-          text: "One published project found a solution: a known-good version. Its check built most of the whole from that trusted version, picked at random, and the rest from the new work. Workers then met different faults.",
+          text: "One published project found a solution: a known-good version. Its check built most of the whole with the trusted version, and only a part, picked at random, with the new work. Then the workers met different faults.",
         },
         {
           at: "check",
@@ -362,7 +404,10 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
         link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
         link("work-c", "wc", "check"),
@@ -411,7 +456,10 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
         link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("propose", "wc", "contract", {
           highlight: true,
           label: "proposes",
@@ -419,6 +467,10 @@ export default defineLesson({
         link("agree", "contract", "check", {
           highlight: true,
           label: "agreed",
+        }),
+        link("review", "check", "contract", {
+          highlight: true,
+          label: "reviews",
         }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
@@ -432,7 +484,7 @@ export default defineLesson({
         "You pay for each layer. The plan, the briefs, the results, the contracts and the checks all use tokens and time before one page is better.",
         {
           at: "planner",
-          text: "The workers still cannot see each other. If the pieces are not truly separate, the decisions clash as in the last lesson, many times. A wrong plan also goes to each worker, and each worker follows it.",
+          text: "The workers still cannot see each other. If the pieces are not truly separate, the decisions clash as with the two writers of the booking page, many times. A wrong plan also goes to each worker, and each worker follows it.",
         },
         "All of this comes from builders who describe their own projects. One of them says that its result was never for use outside the company.",
       ],
@@ -493,16 +545,21 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
         link("brief-b", "planner", "wb", { highlight: true, label: "brief" }),
+        link("brief-c", "planner", "wc", { highlight: true, label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("propose", "wc", "contract", { label: "proposes" }),
         link("agree", "contract", "check", { label: "agreed" }),
+        link("review", "check", "contract", { label: "reviews" }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
         link("work-c", "wc", "check"),
         link("compare", "ref", "check", { label: "the rest" }),
         link("pass", "check", "repo", { label: "merge" }),
         packet("task-a", "brief-a", { label: "wrong", tone: "red" }),
-        packet("task-b", "brief-b", { label: "wrong", tone: "red" })
+        packet("task-b", "brief-b", { label: "wrong", tone: "red" }),
+        packet("task-c", "brief-c", { label: "wrong", tone: "red" })
       ),
     },
     {
@@ -531,9 +588,13 @@ export default defineLesson({
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
         link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
         link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
         link("propose", "wc", "contract", { label: "proposes" }),
         link("agree", "contract", "check", { label: "agreed" }),
+        link("review", "check", "contract", { label: "reviews" }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
         link("work-c", "wc", "check"),

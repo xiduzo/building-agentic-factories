@@ -2,17 +2,6 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 10-whole-factories. Every id starts with "m10.". */
 export const FACTS_10 = {
-  "m10.check-rounds-cap": {
-    asOf: "2026-02",
-    reviewedAt: "2026-12-04",
-    source: {
-      read: "2026-12-04",
-      standing: "primary",
-      url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
-    },
-    value: "two",
-    volatility: "fast",
-  },
   "m10.human-read-changes-weekly": {
     asOf: "2026-02",
     reviewedAt: "2026-12-04",
@@ -35,6 +24,17 @@ export const FACTS_10 = {
     value: "eight",
     volatility: "evergreen",
   },
+  "m10.known-good-baselines": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/agentic-ai-workflows-in-financial-reporting.pdf",
+    },
+    value: "test the output against known-good results",
+    volatility: "fast",
+  },
   "m10.own-harness-found": {
     asOf: "2026-11",
     reviewedAt: "2026-12-04",
@@ -43,7 +43,7 @@ export const FACTS_10 = {
       standing: "primary",
       url: "https://arxiv.org/abs/2611.38501",
     },
-    value: "none of ten known faults",
+    value: "none of the ten faults that the study recorded",
     volatility: "evergreen",
   },
   "m10.proposals-per-task": {
@@ -57,26 +57,48 @@ export const FACTS_10 = {
     value: "from 0.40 to 1.50",
     volatility: "evergreen",
   },
-  "m10.sandbox-ready": {
-    asOf: "2026-02",
+  "m10.read-not-pay": {
+    asOf: "2026-12",
     reviewedAt: "2026-12-04",
     source: {
       read: "2026-12-04",
-      standing: "primary",
-      url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+      standing: "secondary",
+      url: "https://www.cfo.com/news/your-forecast-is-now-an-attack-surface/875230/",
     },
-    value: "ten seconds",
+    value: "should not also approve, post or pay",
     volatility: "fast",
   },
-  "m10.small-team-rework": {
-    asOf: "2026-10",
+  "m10.shared-account-trail": {
+    asOf: "2026-12",
     reviewedAt: "2026-12-04",
     source: {
       read: "2026-12-04",
       standing: "primary",
-      url: "https://madewithlove.com/blog/owning-the-software-factory/",
+      url: "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/agentic-ai-workflows-in-financial-reporting.pdf",
     },
-    value: "about half",
+    value: "makes the audit trail weaker",
+    volatility: "fast",
+  },
+  "m10.shared-model-flaw": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/agentic-ai-workflows-in-financial-reporting.pdf",
+    },
+    value: "one flaw can affect all of them",
+    volatility: "fast",
+  },
+  "m10.three-way-match-example": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/agentic-ai-workflows-in-financial-reporting.pdf",
+    },
+    value: "uses this job as its example of an agent",
     volatility: "fast",
   },
 } as const satisfies FactRegistry;

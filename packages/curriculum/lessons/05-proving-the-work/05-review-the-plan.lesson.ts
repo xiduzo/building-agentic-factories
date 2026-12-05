@@ -22,6 +22,31 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "05-proving-the-work",
+  recall: [
+    {
+      answer:
+        "The decisions, the assumptions and the checks. Actions are quick to read. Decisions steer the work.",
+      options: [
+        "Each action, from top to bottom",
+        "Only the last step",
+        "The decisions, the assumptions and the check of each step",
+      ],
+      question:
+        "You have ten minutes to review the plan of an agent before it starts. What do you read?",
+      right: 2,
+    },
+    {
+      answer:
+        "For a small task. Plan first when a wrong start is expensive. A plan can cost more than the mistake.",
+      options: [
+        "When the task is large",
+        "When the task is small, and a mistake is cheap to repair",
+        "When the agent is new",
+      ],
+      question: "When is a plan before the work not worth its cost?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -60,7 +85,7 @@ export default defineLesson({
         },
         {
           at: "shop",
-          text: "Weeks later a customer changes her own discount. The agent chose to calculate the discount in the browser of the customer. Hundreds of lines rest on that one choice.",
+          text: "Weeks later a customer complains about a price. The agent took the prices from last year's price list. Hundreds of lines rest on that one choice.",
         },
       ],
       callout:
@@ -114,78 +139,17 @@ export default defineLesson({
     },
     {
       body: [
-        "A mistake can start in three places: in a line of the work, in a line of a plan, or in the idea of how the system works.",
-        {
-          at: "agent",
-          text: "The agent made its choice early, before it wrote most of the work.",
-        },
-        "The early texts are also the shortest texts. A plan is a page. The work is a pile.",
-      ],
-      callout: "Put your reading where one sentence decides hundreds of lines.",
-      changed: ["Nothing new in the drawing: the choice was made early"],
-      chapter: "insight",
-      id: "where-a-mistake-is-cheapest",
-      label: "Where a mistake is cheapest",
-      lever: {
-        goal: {
-          found:
-            "A wrong idea of the system gives a wrong plan, and a wrong line in a plan becomes hundreds of wrong lines of work. The early mistakes cost the most.",
-          reading: "more still than a wrong plan",
-        },
-        kind: "choice",
-        options: [
-          {
-            label: "A line of the work",
-            reading: "one wrong line",
-            spot: ["diff"],
-          },
-          {
-            label: "A line of the plan",
-            reading: "hundreds of wrong lines of work",
-            spot: ["agent"],
-          },
-          {
-            label: "The idea of the system",
-            reading: "more still than a wrong plan",
-            spot: ["agent"],
-          },
-        ],
-        outcome: "What goes wrong",
-        prompt: "The mistake starts in",
-        task: "Pick each place. Find the place where one mistake spreads the most.",
-      },
-      metrics: { caught: "after weeks", first: 2000, wait: 0, wrong: 600 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        agent("agent", { at: [2, 1], highlight: true, note: "chose early" }),
-        queue("diff", { at: [2, 2], label: "Diff", level: 0.9, tone: "red" }),
-        repository("shop", {
-          at: [4, 1],
-          block: "page",
-          label: "Shop",
-          tone: "red",
-        }),
-        gate("checks", { at: [4, 2], label: "Checks", tone: "green" }),
-        link("ask", "you", "agent", { label: "ask" }),
-        link("writes", "agent", "diff", { highlight: true, label: "writes" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
-        link("review", "diff", "you", { label: "you read" }),
-        link("merge", "diff", "shop", { label: "goes in" })
-      ),
-    },
-    {
-      body: [
         {
           at: "plan",
-          text: "Ask the agent for a plan first: a short text with the steps that it will take, the parts that it will change and how it will check each step.",
+          text: "You know plan mode from the lesson on hooks. The harness blocks edits, and the agent first writes a plan of one page. A wrong line in a plan becomes hundreds of wrong lines of work.",
         },
         {
-          at: "agent",
-          text: "The harness can enforce the order. In plan mode the agent can read and think. It can change nothing until you approve the plan.",
+          at: "you",
+          text: "So the plan is where your reading counts most. But a plan is a page of confident text, and every line sounds right. This lesson is about how to read it.",
         },
       ],
       callout:
-        "Review the short text that steers the work, before the work exists.",
+        "Read the plan before the work exists. The question is what to look for in it.",
       changed: [
         "The agent writes a plan first",
         "You read the plan",
@@ -193,20 +157,8 @@ export default defineLesson({
       ],
       chapter: "technique",
       id: "ask-for-the-plan-before-the-work",
-      label: "Ask for the plan before the work",
-      metrics: { caught: "—", first: 200, wait: 10, wrong: 0 },
-      predict: {
-        answer:
-          "A short plan, before the work starts: the steps, the parts that will change and the check for each step.",
-        options: [
-          "The first part of the diff, after the work",
-          "A short plan, before the work starts",
-          "A summary of the diff by the agent, after the work",
-        ],
-        question:
-          "You cannot read the full change, and the costly mistake was one early choice. What can you read as an alternative, and when?",
-        right: 1,
-      },
+      label: "A plan first, as in plan mode",
+      metrics: { caught: "—", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         agent("agent", { at: [2, 1] }),
@@ -221,7 +173,7 @@ export default defineLesson({
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
         gate("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("plans", "agent", "plan", { highlight: true, label: "plans" }),
+        link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", {
           highlight: true,
           label: "you read",
@@ -235,39 +187,45 @@ export default defineLesson({
       body: [
         {
           at: "plan",
-          text: "You read the plan in ten minutes. Step three says: calculate the discount in the browser. You change it to the server and approve.",
+          text: "Most lines of the plan are actions: open the checkout page, add a field for the code. Some lines are decisions: the plan had a choice between options, and it names only one.",
         },
-        {
-          at: "diff",
-          text: "The agent builds from the plan. The diff is as long as before. Now you know what must be in it, and you compare the risky parts with the plan.",
-        },
+        "For each decision, ask: what did the agent choose, and what else could it choose? A decision that you would make differently is the line to change.",
       ],
       callout:
-        "A mistake caught in the plan costs one sentence. The same mistake caught in the work costs a rebuild.",
-      changed: [
-        "You change one line of the plan",
-        "The agent builds from the approved plan",
-        "The shop gets the right choice",
-      ],
-      chapter: "solution",
-      id: "one-line-changed-before-it-cost-anything",
-      label: "One line, changed before it cost anything",
+        "Actions are quick to read. Decisions steer the work. Find the lines where the plan made a choice.",
+      changed: ["You read the plan line by line"],
+      chapter: "technique",
+      id: "read-the-decisions",
+      label: "Read the decisions",
       lever: {
         goal: {
           found:
-            "Each line that the agent writes on a wrong choice is a line to build again. Before the work starts, the count is zero.",
-          reading: 0,
+            "This line chooses a source for all prices. The plan does not say which list, or from which year. A wrong choice here spreads into every total.",
+          reading: "a decision: which list?",
         },
-        kind: "dial",
-        min: 0,
-        outcome: "Lines built on a wrong choice",
-        prompt:
-          "You catch the wrong choice after {{value}} hundred lines of work.",
-        readings: [0, 100, 200, 300, 400, 500, 600],
-        start: 6,
-        task: "The numbers are an example. Move the moment at which you catch the wrong choice. Find the moment at which no line rests on it.",
+        kind: "choice",
+        options: [
+          {
+            label: "Add a field for codes",
+            reading: "an action: little to check",
+            spot: ["plan"],
+          },
+          {
+            label: "Use the price list",
+            reading: "a decision: which list?",
+            spot: ["plan"],
+          },
+          {
+            label: "Show the new total",
+            reading: "an action: little to check",
+            spot: ["plan"],
+          },
+        ],
+        outcome: "What kind of line it is",
+        prompt: "The line of the plan",
+        task: "Pick each line of the plan. Find the line where one choice steers the rest of the work.",
       },
-      metrics: { caught: "before the work", first: 200, wait: 10, wrong: 0 },
+      metrics: { caught: "—", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
@@ -276,28 +234,156 @@ export default defineLesson({
           block: "checklist",
           highlight: true,
           label: "Plan",
-          note: "approved",
-          tone: "green",
+          note: "which choices?",
         }),
-        queue("diff", { at: [2, 2], label: "Diff", level: 0.9 }),
-        repository("shop", {
-          at: [4, 1],
-          block: "page",
-          label: "Shop",
-          tone: "green",
-        }),
-        gate("checks", { at: [4, 2], label: "Checks", tone: "green" }),
+        queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
+        repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
+        gate("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
-        link("planreview", "plan", "you", { label: "you read" }),
-        link("writes", "agent", "diff", { label: "writes" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
-        link("review", "diff", "you", { label: "risky parts" }),
-        link("merge", "diff", "shop", { label: "goes in" }),
+        link("planreview", "plan", "you", {
+          highlight: true,
+          label: "you read",
+        }),
+        link("writes", "agent", "diff", { dashed: true, label: "waits" }),
+        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("merge", "diff", "shop", { dashed: true, label: "goes in" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "plan",
+          text: "An assumption is a thing that the plan treats as true and does not say. The line about the price list assumes that the list in the shared folder is current.",
+        },
+        {
+          at: "agent",
+          text: "Ask the agent to write its assumptions in the plan as a list, one on each line. Then you read a list, not a story. Here the list shows it: the folder holds last year's price list.",
+        },
+        "You change one line: use this year's list. The mistake costs one sentence, not a rebuild.",
+      ],
+      callout:
+        "Ask for the assumptions as a list. A wrong assumption caught in the plan is the cheapest fix that you will make.",
+      changed: [
+        "The plan lists its assumptions",
+        "You change one line",
+        "The agent uses this year's list",
+      ],
+      chapter: "technique",
+      id: "read-the-assumptions",
+      label: "Read the assumptions",
+      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
+      predict: {
+        answer:
+          "That the list in the folder is this year's list. Nothing in the plan says which year the list is from, and last year's list is in the same folder.",
+        options: [
+          "That the list in the folder is this year's list",
+          "That the agent can read the folder",
+          "That the shop sells products",
+        ],
+        question:
+          "One line of the plan says: take the prices from the price list in the shared folder. What does that line treat as true without saying it?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", { at: [2, 1] }),
+        instructions("plan", {
+          at: [2, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Plan",
+          note: "assumes this year",
+          tone: "green",
+        }),
+        queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
+        repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
+        gate("checks", { at: [4, 2], label: "Checks" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("plans", "agent", "plan", { label: "plans" }),
+        link("planreview", "plan", "you", {
+          highlight: true,
+          label: "you read",
+        }),
+        link("writes", "agent", "diff", { dashed: true, label: "waits" }),
+        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("merge", "diff", "shop", { dashed: true, label: "goes in" }),
         packet("fix", "planreview", {
           label: "one line changed",
           tone: "green",
         })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "plan",
+          text: "Each step of a good plan says how the agent will know that the step worked. For example: compare three prices in the shop with this year's price list.",
+        },
+        {
+          at: "checks",
+          text: "A step with no check is a step that you must check yourself, after the work. The plan shows where the checks are, and where they are not.",
+        },
+        "The same holds outside software. A plan for offer letters to new hires: take each salary from this year's pay scale. The check: each salary is inside the band of the role.",
+      ],
+      callout:
+        "Read three things in a plan: the decisions, the assumptions and the check of each step. Skim the rest.",
+      changed: ["Each step of the plan names its check"],
+      chapter: "technique",
+      id: "read-what-each-step-checks",
+      label: "Read what each step will check",
+      lever: {
+        goal: {
+          found:
+            "Each part gives you one more chance to see the old list: as a choice, as an assumption, and as a check that fails before the work goes in.",
+          reading: "shows in three places",
+        },
+        kind: "switches",
+        otherwise: "hides in a page of actions",
+        outcome: "Last year's price list",
+        prompt: "The plan lists",
+        rules: [
+          { on: [0, 1, 2], reading: "shows in three places" },
+          { on: [2], reading: "fails a check before it goes in" },
+          { on: [1], reading: "shows as an assumption to test" },
+          { on: [0], reading: "shows as a choice, if you ask" },
+        ],
+        switches: [
+          { label: "Its decisions", on: false },
+          { label: "Its assumptions", on: false },
+          { label: "A check for each step", on: false },
+        ],
+        task: "Switch on what the plan lists. Find the plan in which the old price list has the most places to show.",
+      },
+      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", { at: [2, 1] }),
+        instructions("plan", {
+          at: [2, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Plan",
+          note: "a check per step",
+          tone: "green",
+        }),
+        queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
+        repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
+        gate("checks", {
+          at: [4, 2],
+          highlight: true,
+          label: "Checks",
+          note: "named in the plan",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("plans", "agent", "plan", { label: "plans" }),
+        link("planreview", "plan", "you", {
+          highlight: true,
+          label: "you read",
+        }),
+        link("writes", "agent", "diff", { dashed: true, label: "waits" }),
+        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
     },
     {
@@ -349,7 +435,7 @@ export default defineLesson({
         prompt: "The mistake is",
         task: "Pick each mistake. Find a mistake that your review of the plan cannot catch.",
       },
-      metrics: { caught: "before the work", first: 200, wait: 10, wrong: 0 },
+      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       predict: {
         answer:
           "Nothing yet. The plan is advice to the agent, and the work comes after your review.",
@@ -413,7 +499,7 @@ export default defineLesson({
       chapter: "trade-off",
       id: "what-nobody-has-measured-yet",
       label: "What nobody measured yet",
-      metrics: { caught: "before the work", first: 200, wait: 10, wrong: 0 },
+      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "waits" }),
         agent("agent", { at: [2, 1] }),
@@ -443,7 +529,7 @@ export default defineLesson({
     {
       body: [
         "You cannot read each changed line of each change. A review that you cannot complete becomes approval by habit.",
-        "A wrong line in a plan becomes hundreds of wrong lines of work. So review the short plan before the work, and compare the result with it.",
+        "Review the short plan before the work. Read its decisions, its assumptions and the check of each step. Ask for the assumptions as a list.",
         "A plan review misses what occurs after it. The evidence for it comes from practice. No measurement exists yet.",
       ],
       callout:
@@ -452,7 +538,7 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { caught: "before the work", first: 200, wait: 10, wrong: 0 },
+      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),

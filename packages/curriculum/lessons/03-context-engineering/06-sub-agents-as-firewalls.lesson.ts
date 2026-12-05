@@ -10,6 +10,7 @@ import {
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -22,6 +23,32 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "The bulk stays on the side of the sub-agent. The main agent gets the short answer and keeps a clean context.",
+      options: [
+        "The sub-agent is a stronger model",
+        "The sub-agent costs nothing",
+        "The pages stay in the context of the sub-agent, and only the answer comes back",
+      ],
+      question:
+        "An agent must read forty long pages to answer one small question. Why give the reading to a sub-agent?",
+      right: 2,
+    },
+    {
+      answer:
+        "Only what the message and its instructions say. A thing that is not in them does not exist for the sub-agent.",
+      options: [
+        "All of it",
+        "Only what the task message and its instructions say",
+        "A summary that the harness always adds",
+      ],
+      question:
+        "You start a sub-agent with a short task message. What does the sub-agent know of your long conversation?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -184,7 +211,7 @@ export default defineLesson({
         },
         {
           at: "sub",
-          text: "After the search, the sub-agent writes a short summary: three projects and the cost of each. Only the summary goes into the main context. The harness discards the context of the sub-agent.",
+          text: "After the search, the sub-agent writes a short summary: three projects and the cost of each. Only the summary goes into the main context. The context of the sub-agent stays on its side.",
         },
         {
           at: "input",
@@ -243,7 +270,7 @@ export default defineLesson({
       body: [
         {
           at: "sub",
-          text: "The sub-agent starts empty. It did not see your conversation, or the things that the main agent read. It has the task message and almost nothing else.",
+          text: "The sub-agent starts empty. It did not see your conversation, or the things that the main agent read. It has the task message and, in many harnesses, the instruction file. It has nothing else.",
         },
         {
           at: "subinput",
@@ -251,7 +278,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The task message is all that the sub-agent knows. A thing that is not in the message does not exist for the sub-agent.",
+        "The sub-agent knows the task message, and often the instruction file. A thing that is not in them does not exist for the sub-agent.",
       changed: [
         "The task message left out a condition",
         "The answer is tidy and wrong",
@@ -284,7 +311,7 @@ export default defineLesson({
       metrics: { fits: "no", lands: 1500, main: 23, total: 235_000 },
       predict: {
         answer:
-          "It searches without the condition. The sub-agent sees only the task message, so the condition does not exist for it.",
+          "It searches without the condition. The sub-agent sees the task message, not your conversation, so the condition does not exist for it.",
         options: [
           "It asks the main agent for conditions",
           "It searches without the condition",
@@ -351,7 +378,7 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "The main agent cannot ask about a remark that it never saw, and you cannot ask about it either.",
+          text: "Some harnesses can resume the sub-agent, which keeps its full context. But nobody on the main side knows that the remark exists, so nobody asks about it.",
         },
       ],
       callout:
@@ -381,15 +408,15 @@ export default defineLesson({
       metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
       predict: {
         answer:
-          "No. The main agent never saw the remark, and the harness discarded the context of the sub-agent. Nobody on the main side knows that the remark exists.",
+          "Only if it knows what to ask. Some harnesses can resume the sub-agent with its full context. But the main agent never saw the remark, so it has no reason to ask.",
         options: [
-          "No, it never saw the remark",
           "Yes, the pages are in its context",
-          "Yes, the sub-agent keeps its context",
+          "Only if it knows what to ask",
+          "Yes, it reads the summary again",
         ],
         question:
           "The sub-agent returns a short summary with the totals. One file held a remark that the summary left out. Can the main agent ask about that remark?",
-        right: 0,
+        right: 1,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -434,8 +461,8 @@ export default defineLesson({
           at: "subinput",
           text: "The main context stayed small, but the reading still happened and you paid for it. The sub-agent also had to find its way first, and the main agent knew part of that way already.",
         },
-        "So the total goes up, and sometimes the wait too. The makers of these harnesses say so in their own guides. The sub-agent uses the same model on the same question: you get a clean context, not a better answer.",
-        "A sub-agent pays when the reading is large and the answer is small: a search, a pile of logs. It does not pay when the job needs the full conversation.",
+        `So the total goes up, and sometimes the wait too. One maker reports ${fact("m03.multi-agent-tokens")} the tokens of a chat for its system with sub-agents. A smaller model for the sub-agent can cut the cost.`,
+        "With the same model, a sub-agent gives a clean context, not a better answer. It pays when the reading is large and the answer is small: a search, a pile of logs. It does not pay when the job needs the full conversation.",
       ],
       callout:
         "Use a sub-agent to keep bulk out, when a short answer is all that you need back.",
@@ -511,7 +538,7 @@ export default defineLesson({
     {
       body: [
         "A large search fills the context with material that you need one time. A sub-agent does that work in its own context and returns a short summary.",
-        "The price: the sub-agent knows only its task message, its summary can drop important things, and the total number of tokens goes up.",
+        "The price: the sub-agent knows little more than its task message, its summary can drop important things, and the total number of tokens goes up.",
         "Write the task message as for a stranger: the goal, the conditions and what to send back.",
       ],
       callout:

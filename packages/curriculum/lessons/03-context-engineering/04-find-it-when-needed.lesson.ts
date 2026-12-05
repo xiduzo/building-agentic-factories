@@ -1,0 +1,696 @@
+import { scene } from "@factories/scene/build";
+import {
+  app,
+  contextWindow,
+  human,
+  instructions,
+  link,
+  model,
+  packet,
+  repository,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
+
+export default defineLesson({
+  difficulty: "beginner",
+  id: "find-it-when-needed",
+  metrics: [
+    { id: "loaded", label: "Library text in the context" },
+    { id: "calls", label: "Model calls for one question" },
+    { id: "right", label: "Finds the right text" },
+  ],
+  minutes: 10,
+  module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "It goes stale, and it can miss an exact name or number. Retrieval is quick, but it shows the store as it was when the index was made.",
+      options: [
+        "It goes stale, and a search by meaning can miss an exact name",
+        "It fills the context with the full archive",
+        "It needs a stronger model",
+      ],
+      question:
+        "An agent must answer questions from a large archive that seldom changes. What is the weak point of an index made in advance?",
+      right: 0,
+    },
+    {
+      answer:
+        "The few lines that each task needs. Loading at the start is wrong for a library. Find the rest at the moment the task needs it.",
+      options: [
+        "The full library, to be safe",
+        "Nothing at all",
+        "The few lines that each task needs",
+      ],
+      question: "Which text is right to load at the start of each call?",
+      right: 2,
+    },
+  ],
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "Your agent answers staff questions for HR. The answers are in a policy library: hundreds of documents about leave, travel, pay and moves.",
+        {
+          at: "library",
+          text: "A colleague asks: how many days of leave do I get for a move? One paragraph on one page holds the answer.",
+        },
+        "A finance team with years of contracts and invoices has the same problem. So has a developer with a large codebase. The answer is small, and the store is large.",
+      ],
+      callout:
+        "The work is to get the right page into the context, and not the rest of the library.",
+      changed: [],
+      chapter: "setup",
+      id: "one-answer-in-a-library",
+      label: "One answer in a large library",
+      metrics: { calls: 1, loaded: "none", right: "—" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.05 }),
+        model("model", { at: [3, 1] }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Library",
+          note: "hundreds of policies",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        packet("question", "ask", { label: "leave for a move?" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "file",
+          text: "The simplest way is to load everything at the start. This is eager loading. The instruction file is eager, and that works for one short page.",
+        },
+        {
+          at: "library",
+          text: "For a library, eager fails. Hundreds of documents do not fit in the window. A part that fits hides the right paragraph among thousands of others.",
+        },
+        "As the window lesson showed, the work gets worse long before the window is full. The opposite of eager is lazy: load a thing only when the task needs it.",
+      ],
+      callout:
+        "Eager is right for the few lines that every task needs. It is wrong for a library.",
+      changed: ["All of the library goes into the context"],
+      chapter: "problem",
+      id: "load-it-all",
+      label: "Load it all: eager",
+      metrics: { calls: 1, loaded: "all of it", right: "lost in the bulk" },
+      predict: {
+        answer:
+          "A library of hundreds of documents does not fit. A part that fits still crowds the window, and the one right paragraph is easy to miss.",
+        options: [
+          "It does not fit in the window",
+          "Nothing: more text gives better answers",
+          "The model reads it faster",
+        ],
+        question:
+          "You put the full policy library into every call. What goes wrong first?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.98,
+          note: "too full",
+          tone: "red",
+        }),
+        model("model", { at: [3, 1], note: "misses it" }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Library",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("all", "library", "input", {
+          highlight: true,
+          label: "all of it",
+        }),
+        packet("bulk", "all", { label: "every page", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "index",
+          text: "Before any question, a program cuts each document into short passages. It stores them in an index that finds passages by meaning, not only by exact words.",
+        },
+        {
+          at: "input",
+          text: "With each question, the harness looks up the passages closest to the question. It puts only those few passages into the context, and then calls the model.",
+        },
+        "This is retrieval. The search happens before the model reads, and the model answers in one call.",
+      ],
+      callout:
+        "Retrieval: an index made in advance gives the context a few close passages, not the whole library.",
+      changed: [
+        "An index of passages, made in advance",
+        "A few passages go into the context",
+      ],
+      chapter: "technique",
+      id: "retrieval",
+      label: "Retrieval: an index made in advance",
+      metrics: { calls: 1, loaded: "a few passages", right: "usually" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
+        model("model", { at: [3, 1] }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+        }),
+        repository("index", {
+          at: [3, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Index",
+          note: "made in advance",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", {
+          highlight: true,
+          label: "passages",
+        }),
+        packet("few", "passages", { label: "leave policy", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "index",
+          text: "An index is a copy, made at one moment. The leave policy changed on Monday, and the index is from last month. The agent finds the old rule and gives it with confidence.",
+        },
+        {
+          at: "library",
+          text: "A search by meaning can also miss exact words. Finance asks for one invoice number. Many passages are about invoices, and the passage with that number is not among the closest.",
+        },
+        "The harness also chooses the passages one time. If they are wrong, the model gets no second look.",
+      ],
+      callout:
+        "An index goes stale, and a search by meaning can miss an exact name or number.",
+      changed: [
+        "The policy changed after the index was made",
+        "The index returns the old rule",
+      ],
+      chapter: "trade-off",
+      id: "what-an-index-misses",
+      label: "What an index misses",
+      lever: {
+        goal: {
+          found:
+            "The question and the passage use near words, and the policy did not change. That is the case for which an index is good.",
+          reading: "a close passage: right",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Leave after a move",
+            reading: "a close passage: right",
+            spot: ["index"],
+          },
+          {
+            label: "One invoice number",
+            reading: "many near passages: missed",
+            spot: ["index"],
+          },
+          {
+            label: "The rule from Monday",
+            reading: "the old passage: stale",
+            spot: ["index", "library"],
+          },
+        ],
+        outcome: "The index returns",
+        prompt: "The question asks for",
+        task: "Pick each question. Find the question that the index handles well.",
+      },
+      metrics: { calls: 1, loaded: "a few passages", right: "not when stale" },
+      predict: {
+        answer:
+          "The old rule. The index holds the passage as it was last month, and nothing tells the model that the policy changed.",
+        options: [
+          "The new rule",
+          "The old rule, with confidence",
+          "That it does not know",
+        ],
+        question:
+          "The leave policy changed on Monday. The index was made last month. What does the agent answer?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.12,
+          tone: "red",
+        }),
+        model("model", { at: [3, 1], note: "old rule" }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+          note: "changed Monday",
+        }),
+        repository("index", {
+          at: [3, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Index",
+          note: "last month",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", {
+          highlight: true,
+          label: "passages",
+        }),
+        packet("few", "passages", { label: "old rule", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "tools",
+          text: "Or give the agent tools to look for itself: list the folders, search for words, open a file, read a part of it. The agent keeps names of files, not their text, until it needs the text.",
+        },
+        {
+          at: "library",
+          text: "Finance asks for one invoice number. The agent searches for the exact number, opens the one invoice and reads it. In a codebase it searches for a name, opens the file and reads the lines near it.",
+        },
+        "This is agentic search. It is lazy: each piece comes into the context just in time, and the agent reads the files as they are now.",
+      ],
+      callout:
+        "Agentic search lets the model choose what to read, one look at a time. Nothing goes stale, because it reads the store as it is now.",
+      changed: [
+        "The agent has search tools",
+        "It opens only the files that it needs",
+      ],
+      chapter: "technique",
+      id: "agentic-search",
+      label: "Agentic search: look when needed",
+      metrics: { calls: 4, loaded: "the files it opened", right: "yes" },
+      predict: {
+        answer:
+          "A search for the exact words. The number is a fixed string of characters, and a search for words finds that string. A search by meaning finds passages that are about invoices.",
+        options: [
+          "An index that searches by meaning",
+          "A search for the exact words",
+          "All invoices in the context",
+        ],
+        question:
+          "Finance asks for the invoice with one exact number. Which way finds it most surely?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
+        model("model", { at: [3, 1], note: "picks the files" }),
+        tool("tools", {
+          at: [1, 2],
+          highlight: true,
+          label: "Search tools",
+          tone: "green",
+        }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Library",
+        }),
+        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("run", "harness", "tools", { highlight: true, label: "runs" }),
+        link("look", "tools", "library", {
+          highlight: true,
+          label: "searches",
+        }),
+        link("opened", "library", "input", {
+          dashed: true,
+          highlight: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" }),
+        packet("one", "opened", { label: "one invoice", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "model",
+          text: "Each look is one more call to the model. A question that retrieval answers in one call can take many. The answer comes more slowly, and each call costs money.",
+        },
+        {
+          at: "tools",
+          text: "The agent can search with the wrong words. It looks for refunds, the policy says credit notes, and the search returns nothing. Or it opens many files to be safe, and fills the context.",
+        },
+        "Guidance helps: a short map of the store in the instruction file, and file names that say what a file holds.",
+      ],
+      callout:
+        "Search when needed is slower than a look in an index, and it finds only what the words of the agent match.",
+      changed: ["The agent makes many calls", "One search finds nothing"],
+      chapter: "trade-off",
+      id: "what-looking-costs",
+      label: "What looking costs",
+      metrics: {
+        calls: 9,
+        loaded: "the files it opened",
+        right: "if the words match",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.35 }),
+        model("model", {
+          at: [3, 1],
+          highlight: true,
+          note: "many calls",
+          tone: "red",
+        }),
+        tool("tools", {
+          at: [1, 2],
+          highlight: true,
+          label: "Search tools",
+          tone: "red",
+        }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+        }),
+        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("run", "harness", "tools", { label: "runs" }),
+        link("look", "tools", "library", {
+          highlight: true,
+          label: "searches",
+        }),
+        link("opened", "library", "input", {
+          dashed: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" }),
+        packet("miss", "look", { label: "refunds?", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "As with connectors, each tool description fills every call and makes the choice harder. Tools can load lazily too: keep the descriptions out until the model looks for them.",
+        {
+          at: "shelf",
+          text: `The harness keeps the descriptions on a shelf, and the model gets one tool to search it. One maker of models reports, from its own tests, that its model picked the right tool in ${fact("m03.tool-search-before")} with every description loaded, and in ${fact("m03.tool-search-after")} with search.`,
+        },
+        "A command-line program works the same way: the agent asks for its help text only when it needs the program.",
+      ],
+      callout:
+        "Tool search is search when needed, for tools. Keep in the context only the few tools that every task needs.",
+      changed: [
+        "Tool descriptions are on a shelf",
+        "The model searches the shelf",
+      ],
+      chapter: "technique",
+      id: "tools-load-late",
+      label: "Tools can load late too",
+      lever: {
+        goal: {
+          found:
+            "Every task of this agent looks up a policy. A search before each use adds a call and gives nothing, so that tool stays in the context.",
+          reading: "load it at the start",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Book a meeting room",
+            reading: "load it when needed",
+            spot: ["shelf"],
+          },
+          {
+            label: "Search the library",
+            reading: "load it at the start",
+            spot: ["tools"],
+          },
+          {
+            label: "Share a file",
+            reading: "load it when needed",
+            spot: ["shelf"],
+          },
+        ],
+        outcome: "For this agent",
+        prompt: "The tool is",
+        task: "This agent answers policy questions. Pick each tool. Find the tool that must stay in the context.",
+      },
+      metrics: { calls: 5, loaded: "the files it opened", right: "yes" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        repository("shelf", {
+          at: [2, 0],
+          block: "filebox",
+          highlight: true,
+          label: "Tool shelf",
+          note: "descriptions",
+          tone: "green",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
+        model("model", { at: [3, 1] }),
+        tool("tools", { at: [1, 2], label: "Search tools" }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+        }),
+        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("find", "harness", "shelf", {
+          highlight: true,
+          label: "searches",
+        }),
+        link("lazy", "shelf", "input", {
+          dashed: true,
+          highlight: true,
+          label: "on demand",
+        }),
+        link("run", "harness", "tools", { label: "runs" }),
+        link("look", "tools", "library", { label: "searches" }),
+        link("opened", "library", "input", {
+          dashed: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" }),
+        packet("tool", "lazy", { label: "one tool", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "file",
+          text: "Load at the start what every task needs: the rules, and a short map of where things are. The map tells the agent where to look.",
+        },
+        {
+          at: "index",
+          text: "Use an index for a large store that changes seldom, such as the policy library. Use search when needed for what changes every day or needs exact words, such as the codebase or the invoices of this month.",
+        },
+        `One model maker suggests this mix for work in which the documents change little, such as ${fact("m03.hybrid-fit")}.`,
+      ],
+      callout:
+        "Most agents mix the ways: a small eager start, an index for the large store that seldom changes, and search for the rest.",
+      changed: ["Each store gets the way that fits it"],
+      chapter: "solution",
+      id: "mix-them",
+      label: "Mix the three ways",
+      lever: {
+        goal: {
+          found:
+            "The code changes many times each day, so an index of it is soon out of date. The agent searches the files as they are now.",
+          reading: "search when needed",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Rules for every task",
+            reading: "load it at the start",
+            spot: ["file"],
+          },
+          {
+            label: "A large policy library",
+            reading: "an index, made in advance",
+            spot: ["index"],
+          },
+          {
+            label: "A codebase that changes",
+            reading: "search when needed",
+            spot: ["tools"],
+          },
+        ],
+        outcome: "The way that fits",
+        prompt: "The store is",
+        task: "Pick each store. Find the store for which an index goes stale too fast.",
+      },
+      metrics: { calls: 3, loaded: "a map, passages, files", right: "yes" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", {
+          at: [1, 0],
+          highlight: true,
+          label: "Instruction file",
+          note: "rules and a map",
+          tone: "green",
+        }),
+        repository("shelf", {
+          at: [2, 0],
+          block: "filebox",
+          label: "Tool shelf",
+        }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.18,
+          tone: "green",
+        }),
+        model("model", { at: [3, 1] }),
+        tool("tools", {
+          at: [1, 2],
+          highlight: true,
+          label: "Search tools",
+          tone: "green",
+        }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+        }),
+        repository("index", {
+          at: [3, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Index",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { highlight: true, label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("find", "harness", "shelf", { label: "searches" }),
+        link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
+        link("run", "harness", "tools", { label: "runs" }),
+        link("look", "tools", "library", { label: "searches" }),
+        link("opened", "library", "input", {
+          dashed: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" })
+      ),
+    },
+    {
+      body: [
+        "There are three ways to get the right text into the context. Load it at the start, look it up in an index made in advance, or let the agent search when it needs something.",
+        "Eager loading fills the window. An index goes stale and misses exact words. Search costs calls, and it depends on the words that the agent tries.",
+        "Mix them: the rules and a map at the start, an index for a large store that seldom changes, search for the rest. Tools can load late too.",
+      ],
+      callout:
+        "Next: a long session fills the window anyway. What to clear, what to summarise and when to start again.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { calls: 3, loaded: "a map, passages, files", right: "yes" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        repository("shelf", {
+          at: [2, 0],
+          block: "filebox",
+          label: "Tool shelf",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.18 }),
+        model("model", { at: [3, 1] }),
+        tool("tools", { at: [1, 2], label: "Search tools" }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          label: "Library",
+        }),
+        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("find", "harness", "shelf", { label: "searches" }),
+        link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
+        link("run", "harness", "tools", { label: "runs" }),
+        link("look", "tools", "library", { label: "searches" }),
+        link("opened", "library", "input", {
+          dashed: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" })
+      ),
+    },
+  ],
+  subtitle:
+    "Three ways to get the right text into the context, and what each one costs",
+  title: "Find it when needed: search, retrieval and lazy tools",
+  volatility: "evergreen",
+});

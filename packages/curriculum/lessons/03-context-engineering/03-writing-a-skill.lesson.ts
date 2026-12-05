@@ -9,6 +9,7 @@ import {
   packet,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -18,9 +19,35 @@ export default defineLesson({
     { id: "always", label: "Sent with every call", unit: "tokens" },
     { id: "loaded", label: "Loaded for this task", unit: "tokens" },
     { id: "fires", label: "Loads when it should" },
+    { id: "tests", label: "Tests that pass" },
   ],
   minutes: 9,
   module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "The tests. Then you know what the skill must fix, and you see when it works. Keep them next to the skill.",
+      options: [
+        "The full procedure, with each detail",
+        "A long description",
+        "The tests that show what the skill must fix",
+      ],
+      question:
+        "You write a skill for a task that you explain each week. What do you write first?",
+      right: 2,
+    },
+    {
+      answer:
+        "Only what the agent cannot know. Each extra line uses room when the skill loads.",
+      options: [
+        "All that you know about the subject",
+        "Only the things that the agent cannot know",
+        "General advice on good work",
+      ],
+      question: "Which lines belong in a skill?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -34,7 +61,7 @@ export default defineLesson({
       chapter: "setup",
       id: "the-task-you-keep-explaining",
       label: "The task you keep explaining",
-      metrics: { always: 300, explained: 6, fires: "—", loaded: 0 },
+      metrics: { always: 300, explained: 6, fires: "—", loaded: 0, tests: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
@@ -67,7 +94,7 @@ export default defineLesson({
       chapter: "problem",
       id: "it-lives-in-your-head",
       label: "It lives in your head",
-      metrics: { always: 300, explained: 7, fires: "—", loaded: 0 },
+      metrics: { always: 300, explained: 7, fires: "—", loaded: 0, tests: "—" },
       predict: {
         answer:
           "The agent does what seems likely. It keeps nothing from last Friday, and it cannot know that you left a step out.",
@@ -102,6 +129,94 @@ export default defineLesson({
     {
       body: [
         {
+          at: "tests",
+          text: "Before you write the body, write the tests. Write a few asks that must load the skill: a client update, a status note, the Friday mail. Write a few near misses that must not: a contract mail, an offer.",
+        },
+        {
+          at: "model",
+          text: "Add one check of the result: the update holds no internal notes. Run all the tests now, with no skill. The failures show what the skill must fix.",
+        },
+        `One model maker gives the same advice in its guide for skills: write at least ${fact("m03.skill-evals-first")} tests before the long text. Then the skill solves real problems.`,
+      ],
+      callout:
+        "Write the tests before the skill. Then you know what the skill must fix, and you see when it works.",
+      changed: [
+        "A set of tests: asks, near misses, one check",
+        "The tests run with no skill",
+      ],
+      chapter: "technique",
+      id: "write-the-tests-first",
+      label: "Write the tests first",
+      lever: {
+        goal: {
+          found:
+            "Asks that must load catch a skill that never loads. Near misses catch a skill that loads too often. The check catches a bad update.",
+          reading: "tests both sides and the result",
+        },
+        kind: "switches",
+        otherwise: "tests very little",
+        outcome: "The set of tests",
+        prompt: "In your tests",
+        rules: [
+          { on: [0, 1, 2], reading: "tests both sides and the result" },
+          { off: [1], reading: "misses a skill that loads too often" },
+          { off: [0], reading: "misses a skill that never loads" },
+          { off: [2], reading: "misses a bad update" },
+        ],
+        switches: [
+          { label: "Asks that must load", on: true },
+          { label: "Near misses", on: false },
+          { label: "A check of the result", on: true },
+        ],
+        task: "Each switch is one kind of test. Find the set that catches each way in which the skill can fail.",
+      },
+      metrics: {
+        always: 300,
+        explained: 7,
+        fires: "—",
+        loaded: 0,
+        tests: "2 of 6",
+      },
+      predict: {
+        answer:
+          "Before the body. A run with no skill shows what fails today, so you write only what fixes it. The same tests show later that the skill works.",
+        options: [
+          "After the skill works",
+          "Before you write the body",
+          "When a colleague complains",
+        ],
+        question:
+          "You want to write the Friday skill. When do you write the asks that test it?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Tests",
+          note: "asks and near misses",
+          tone: "green",
+        }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [3, 1], note: "no skill yet" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", {
+          highlight: true,
+          label: "test asks",
+        }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "you",
           text: "Do the task one more time and listen to what you must say. Those sentences are the body of the skill: the steps, in order, in plain words.",
         },
@@ -123,7 +238,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The agent cannot know these two steps, so the body needs them. It writes full sentences without help, so that line only uses room.",
+            "The agent cannot know which sheet holds the figures, or that internal notes stay inside, so the body needs these lines. It writes full sentences without help, so that line only uses room.",
           reading: "short, and the agent guesses no step",
         },
         kind: "switches",
@@ -142,13 +257,19 @@ export default defineLesson({
           },
         ],
         switches: [
-          { label: "Start with the changes", on: false },
-          { label: "Use one page only", on: false },
+          { label: "Figures: project sheet", on: false },
+          { label: "Leave out internal notes", on: false },
           { label: "Write full sentences", on: true },
         ],
         task: "Each switch is one line in the body. Find the shortest body that leaves the agent no step to guess.",
       },
-      metrics: { always: 300, explained: 7, fires: "—", loaded: 0 },
+      metrics: {
+        always: 300,
+        explained: 7,
+        fires: "—",
+        loaded: 0,
+        tests: "2 of 6",
+      },
       predict: {
         answer:
           "Do the task one time with the agent and keep the things that you had to say. A thing that the agent did right without help needs no line.",
@@ -164,6 +285,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          label: "Tests",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
           at: [2, 0],
@@ -175,6 +301,7 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", { label: "test asks" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -185,75 +312,19 @@ export default defineLesson({
       body: [
         {
           at: "skill",
-          text: "A skill needs one more thing: a description. As you saw, the harness puts only that line in every call. From that line, the model decides whether to ask for the rest.",
+          text: "As the skills lesson showed, the model sees only the description until it asks for the skill. A vague line, such as helps with documents, never loads.",
         },
+        "Say what the skill does and when to use it, in the words of the person who asks. So: writes the weekly update for a client from the project sheet. Use it for a client update, a status note or the Friday mail.",
         {
           at: "model",
-          text: "You write: helps with updates. On Friday you ask for the status note for the client. The model sees no match. It writes the note its own way, and you explain everything again.",
-        },
-      ],
-      callout:
-        "The body can be perfect. If the description does not match the ask, nobody reads the body.",
-      changed: [
-        "The skill has a short description",
-        "The model finds no match",
-        "The body stays in its folder",
-      ],
-      chapter: "problem",
-      id: "too-vague-to-load",
-      label: "Too vague to load",
-      metrics: { always: 320, explained: 8, fires: "no", loaded: 0 },
-      predict: {
-        answer:
-          "No. The model has only the line, and the line does not name a status note or a client. The model sees no match.",
-        options: [
-          "Yes, a status note is an update",
-          "No, the line does not match the ask",
-          "Yes, the model reads the body to check",
-        ],
-        question:
-          "The description of the skill says: helps with updates. On Friday you ask for the status note for the client. Does the skill load?",
-        right: 1,
-      },
-      scene: scene(
-        human("you", { at: [0, 1], note: "again" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
-        instructions("file", { at: [1, 0], label: "Instruction file" }),
-        instructions("skill", {
-          at: [2, 0],
-          highlight: true,
-          label: "Update skill",
-          note: "vague line",
-          tone: "red",
-        }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1], highlight: true, note: "no match" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("line", "skill", "input", { dashed: true, label: "description" }),
-        packet("task", "ask", { label: "status note" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "skill",
-          text: "A good description says two things: what the skill does, and when to use it. Write the second part in the words that people use when they ask.",
-        },
-        "So: writes the weekly update for a client from the project sheet. Use it when someone asks for a client update, a status note or the Friday mail.",
-        {
-          at: "model",
-          text: "Now the ask matches. The model asks for the skill, and the harness loads the body.",
+          text: "Run the tests again. The three asks load the skill, the near misses stay quiet, and the update holds no internal notes.",
         },
       ],
       callout:
         "Describe the task and the moment, in the words of the person who asks. Put the main use first: a harness with many skills can cut the line short.",
       changed: [
         "The description names the task and the moment",
-        "The body loads",
+        "All the tests pass",
       ],
       chapter: "solution",
       id: "say-what-and-when",
@@ -291,7 +362,13 @@ export default defineLesson({
         prompt: "You ask for",
         task: "The skill has the description from the text. Pick each ask. Find the ask that does not load the skill.",
       },
-      metrics: { always: 360, explained: 8, fires: "yes", loaded: 900 },
+      metrics: {
+        always: 360,
+        explained: 8,
+        fires: "yes",
+        loaded: 900,
+        tests: "6 of 6",
+      },
       predict: {
         answer:
           "What the skill does and when to use it, in the words that people use when they ask for that task.",
@@ -307,6 +384,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          label: "Tests",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
           at: [2, 0],
@@ -318,6 +400,7 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.16 }),
         model("model", { at: [3, 1], note: "update skill" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", { label: "test asks" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -336,7 +419,10 @@ export default defineLesson({
           at: "model",
           text: "The agent starts from the project sheet and forces a contract into one page. A broad description costs twice: the body uses room in the wrong tasks, and its steps steer the wrong work.",
         },
-        "Test a description with asks that must load the skill and with near misses that must not. Try each ask a few times. The model does not always choose the same way.",
+        {
+          at: "tests",
+          text: "Your tests catch this: the near misses now load the skill. Run each ask a few times. The model does not always choose the same way.",
+        },
       ],
       callout:
         "Test a description from both sides: the skill must load at the right moment, and stay quiet at the wrong moment.",
@@ -357,7 +443,7 @@ export default defineLesson({
         kind: "choice",
         options: [
           {
-            label: "Helps with updates",
+            label: "Helps with documents",
             reading: "loads for neither",
             spot: ["skill"],
           },
@@ -376,7 +462,13 @@ export default defineLesson({
         prompt: "The description says",
         task: "You test two asks: the Friday update and a contract mail. Pick each description. Find the description that passes both tests.",
       },
-      metrics: { always: 360, explained: 8, fires: "too often", loaded: 900 },
+      metrics: {
+        always: 360,
+        explained: 8,
+        fires: "too often",
+        loaded: 900,
+        tests: "4 of 6",
+      },
       predict: {
         answer:
           "The skill loads, because a contract mail is writing for a client. Then the steps for the weekly update steer a task that they do not fit.",
@@ -392,6 +484,14 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Tests",
+          note: "near misses fail",
+          tone: "red",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
           at: [2, 0],
@@ -409,6 +509,7 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1], note: "wrong steps" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", { label: "test asks" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -421,117 +522,70 @@ export default defineLesson({
     {
       body: [
         {
-          at: "skill",
-          text: "The skill works, so you add to it: the price list for every client, the layout for the yearly review, the steps for an empty sheet.",
-        },
-        {
-          at: "input",
-          text: "The full body loads each time the agent uses the skill. On a usual Friday the agent now reads pages that it does not need. The important steps are somewhere in the middle.",
-        },
-      ],
-      callout:
-        "A skill body is a small instruction file: each line counts less as the body grows.",
-      changed: [
-        "The body is many pages long",
-        "All of the body loads every Friday",
-      ],
-      chapter: "problem",
-      id: "the-body-grows",
-      label: "The body grows",
-      metrics: { always: 360, explained: 8, fires: "yes", loaded: 5200 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
-        instructions("file", { at: [1, 0], label: "Instruction file" }),
-        instructions("skill", {
-          at: [2, 0],
-          highlight: true,
-          label: "Update skill",
-          note: "many pages",
-          tone: "red",
-        }),
-        contextWindow("input", {
-          at: [2, 1],
-          highlight: true,
-          label: "Context",
-          level: 0.4,
-          tone: "red",
-        }),
-        model("model", { at: [3, 1], note: "skims" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("line", "skill", "input", { highlight: true, label: "loads" }),
-        packet("body", "line", { label: "all of it", tone: "red" })
-      ),
-    },
-    {
-      body: [
-        {
           at: "extra",
-          text: "Keep in the body only the steps of a usual Friday. Move the rest into separate files next to the body: the price list, the layout for the yearly review.",
+          text: "The skill works, so it grows: a price list, the layout for the yearly review. As with the layers in the skills lesson, keep the usual steps in the body. Put the rare parts in files next to it.",
         },
         {
-          at: "skill",
-          text: "In the body, say when to open each file: for a yearly review, read the review layout first. The agent opens a file only when the task is that case.",
+          at: "tests",
+          text: "Run the tests after each change, to the description or to the body. A fix for one ask can break a different one.",
         },
-        "Keep the structure flat. The body points to each file directly. A file that only a different file names is easy to miss.",
+        "When a real ask fails, add it to the tests. A colleague asks for the weekly client summary, and the skill stays quiet. That ask goes into the tests, and then you fix the description.",
       ],
       callout:
-        "The body holds what every use needs. Files next to it hold what only some uses need.",
+        "The tests are part of the skill. Keep them next to it, and run them after every change.",
       changed: [
-        "The body is short again",
-        "The rare parts are in a file next to it",
+        "The rare parts are in a file next to the body",
+        "A real ask that failed is now a test",
       ],
-      chapter: "solution",
-      id: "move-the-rare-parts-out",
-      label: "Move the rare parts out",
+      chapter: "insight",
+      id: "change-then-test-again",
+      label: "Change it, then run the tests again",
       lever: {
         goal: {
           found:
-            "On a usual Friday the agent reads only the short body. The rare parts fill the context only on the Fridays that need them.",
-          reading: "the body only",
+            "A fix in the chat helps one time. A test keeps the fix: each later change must pass that ask too.",
+          reading: "each later change must pass it",
         },
         kind: "choice",
         options: [
           {
-            label: "A yearly review",
-            reading: "the body and the review layout",
-            spot: ["skill"],
+            label: "Fix it in the chat",
+            reading: "fixed today, lost next Friday",
+            spot: ["model"],
           },
           {
-            label: "A usual update",
-            reading: "the body only",
-            spot: ["skill"],
+            label: "Add the ask to the tests",
+            reading: "each later change must pass it",
+            spot: ["tests"],
           },
           {
-            label: "An update with prices",
-            reading: "the body and the price list",
-            spot: ["skill", "extra"],
+            label: "Write the skill again",
+            reading: "new failures in other asks",
+            spot: ["skill"],
           },
         ],
-        outcome: "The agent reads",
-        prompt: "This Friday you ask for",
-        task: "Pick each Friday. Find the Friday on which the agent reads the least.",
+        outcome: "What happens",
+        prompt: "A real ask did not load the skill. You",
+        task: "Pick each way. Find the way that keeps the fix.",
       },
-      metrics: { always: 360, explained: 8, fires: "yes", loaded: 1100 },
-      predict: {
-        answer:
-          "Move them into separate files next to the body. The body says when to open each file, so the agent reads a file only in that case.",
-        options: [
-          "In the instruction file",
-          "In files next to the body",
-          "In a longer description",
-        ],
-        question:
-          "The full body loads every Friday. It holds the Friday steps, the price list and the layout for the yearly review. Where do you put the rare parts?",
-        right: 1,
+      metrics: {
+        always: 360,
+        explained: 8,
+        fires: "yes",
+        loaded: 1100,
+        tests: "7 of 7",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Tests",
+          note: "one more ask",
+          tone: "green",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", { at: [2, 0], label: "Update skill" }),
         instructions("extra", {
@@ -544,40 +598,52 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.17 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", {
+          highlight: true,
+          label: "test asks",
+        }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("line", "skill", "input", { label: "loads" }),
-        link("points", "skill", "extra", {
-          dashed: true,
-          highlight: true,
-          label: "points to",
-        })
+        link("points", "skill", "extra", { dashed: true, label: "points to" })
       ),
     },
     {
       body: [
-        "A skill starts from a task that you explain again and again. Its body holds what you had to say, and nothing that the agent knew already.",
-        "The description decides when the skill loads. Say what the skill does, when to use it and where it stops. A vague description never loads. A broad description loads everywhere.",
-        "Keep the body short. Put the parts that only some uses need in files next to it. Test with real asks and with near misses.",
+        "A skill starts from a task that you explain again and again. Write the tests first: asks that must load it, near misses that must not, and a check of the result.",
+        "The body holds what you had to say, and nothing that the agent knew already. The description says what the skill does, when to use it and where it stops.",
+        "Run the tests after every change. When a real ask fails, add it to the tests.",
       ],
       callout:
-        "Next: tools use room in the context too. Load every description at the start, or only when the task needs one?",
+        "Next: finding the right text at the moment the task needs it, with search, retrieval and tools that load late.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { always: 360, explained: 8, fires: "yes", loaded: 0 },
+      metrics: {
+        always: 360,
+        explained: 8,
+        fires: "yes",
+        loaded: 0,
+        tests: "7 of 7",
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("tests", {
+          at: [0, 0],
+          block: "checklist",
+          label: "Tests",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", { at: [2, 0], label: "Update skill" }),
         instructions("extra", { at: [3, 0], label: "Price list" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("try", "tests", "harness", { label: "test asks" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),

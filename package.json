@@ -36,6 +36,7 @@
     "check": "ultracite check",
     "check-types": "turbo run check-types",
     "ci": "bun run check && bun run lint:arch && bun run typecheck && bun run test",
+    "course:md": "bun scripts/course-md.ts",
     "db:down": "turbo run db:down -F @factories/db --",
     "db:generate": "turbo run db:generate -F @factories/db --",
     "db:migrate": "turbo run db:migrate -F @factories/db --",

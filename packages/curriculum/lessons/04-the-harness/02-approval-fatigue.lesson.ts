@@ -22,11 +22,37 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "04-the-harness",
+  recall: [
+    {
+      answer:
+        "You approve it without reading. People stop reading a question when the answer is always yes. The dangerous request looks like the harmless ones.",
+      options: [
+        "You read it with extra care",
+        "You approve it without reading",
+        "The harness blocks it",
+      ],
+      question:
+        "A harness asks you to approve each action of the agent. After a hundred harmless requests, a dangerous one arrives. What is likely?",
+      right: 1,
+    },
+    {
+      answer:
+        "Few questions. A check is only as strong as the attention behind it. Keep that attention for the requests that matter.",
+      options: [
+        "Few questions, so that the person reads each one",
+        "A question for each action, so that nothing is missed",
+        "No questions at all",
+      ],
+      question:
+        "What is the aim when you design the questions that a harness asks a person?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "Your agent tidies the customer records in the order system. It merges doubles and corrects addresses. After the last lesson you take no risk: the guardrail asks you before every change.",
+        "Your agent tidies the customer records in the order system. It merges doubles and corrects addresses. You want to take no risk, so you set the guardrail to ask you before every change, also before the small ones.",
         {
           at: "you",
           text: "You read the first prompts with care. Each one is harmless, and you approve it.",
@@ -69,7 +95,7 @@ export default defineLesson({
           at: "you",
           text: "The task continues. Merge these two records? Yes. Correct this postcode? Yes. After forty prompts, every answer was yes. You stop reading, and you continue to click.",
         },
-        `One maker of a harness counted what its users do with such prompts. The users approve ${fact("m04.prompts-approved")}.`,
+        `One maker of a harness counted: its users approve ${fact("m04.prompts-approved")} of all prompts. In a test, its testers stopped ${fact("m04.humans-caught-early")} of the dangerous commands early in a session, and ${fact("m04.humans-caught-late")} after ${fact("m04.prompts-before-late")} prompts.`,
         {
           at: "prompts",
           text: "The work also waits for you. When you go away, nothing moves.",
@@ -130,7 +156,7 @@ export default defineLesson({
           at: "you",
           text: "The prompt looks like the forty before it. You click yes.",
         },
-        `The same maker tested this. It paid testers to do a task and hid one clearly dangerous command among their prompts. The testers stopped it ${fact("m04.humans-caught")} times. A tester who saw more prompts stopped fewer dangerous commands.`,
+        `In that test, the maker paid testers to do a task and hid one clearly dangerous command among their prompts. Over all the sessions, the testers stopped it ${fact("m04.humans-caught")} times.`,
       ],
       callout:
         "The dangerous request looks like the harmless ones. It arrives when you read least.",

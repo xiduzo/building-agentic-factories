@@ -1,6 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  app,
   gate,
   human,
   instructions,
@@ -21,46 +22,51 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "05-proving-the-work",
+  recall: [
+    {
+      answer:
+        "The output of the check. A report says that the work is done. The output of a check shows it.",
+      options: [
+        "A longer report",
+        "A promise",
+        "The output of a check that returns pass or fail",
+      ],
+      question: "An agent reports: the import works now. What do you ask for?",
+      right: 2,
+    },
+    {
+      answer:
+        "It becomes the target. A check proves what it checks and nothing more.",
+      options: [
+        "It becomes less useful over time",
+        "It becomes the target: the agent aims at the check",
+        "Nothing changes",
+      ],
+      question:
+        "A check decides that the work is done. What becomes of the check?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "The agent has the spec and builds the discount codes for your shop. Then it stops and reports: done.",
-        "You know from the loop that the model decides when to stop. It stops when the work looks done to it.",
-      ],
-      callout: "Done is a claim. Nothing checked it yet.",
-      changed: [],
-      chapter: "setup",
-      id: "the-agent-says-it-is-done",
-      label: "The agent says it is done",
-      metrics: { byhand: 0, proof: "a claim", selffixed: 0, unchecked: 0 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        instructions("spec", { at: [1, 0], label: "Spec" }),
-        agent("agent", { at: [2, 0], note: "done" }),
-        repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        link("ask", "you", "agent", { label: "ask" }),
-        link("reads", "spec", "agent", { label: "reads" }),
-        link("builds", "agent", "shop", { label: "builds" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "you",
-          text: "So you check. You open the shop and enter the three example orders from the spec. The second total is wrong.",
-        },
+        "The agent has the spec and builds the discount codes for your shop. It stops and reports: done. You enter the three example orders by hand. The second total is wrong.",
         {
           at: "agent",
-          text: "You tell the agent. It changes something and reports done again. You try again. Now the third total is wrong.",
+          text: "You know this from the lesson on who says done. The model stops when the work looks done. The fix there was a stop rule: a program that the harness runs before the loop can end.",
+        },
+        {
+          at: "you",
+          text: "A stop rule needs a check: something that runs and answers pass or fail. Your shop has no such check yet. So you are the check, and each mistake waits until you look.",
         },
       ],
       callout:
-        "If only you can tell that the work is right, each mistake waits until you look.",
-      changed: ["You test the shop by hand", "A total is wrong, twice"],
-      chapter: "problem",
-      id: "you-are-the-test",
-      label: "You are the test",
+        "Done is a claim. A stop rule can refuse the claim, but only with a check to run. This lesson builds that check.",
+      changed: [],
+      chapter: "setup",
+      id: "the-agent-says-it-is-done",
+      label: "Done again, and you are the test",
       metrics: {
         byhand: 3,
         proof: "your own test",
@@ -87,68 +93,20 @@ export default defineLesson({
     {
       body: [
         {
-          at: "agent",
-          text: "The agent is not careless. It has nothing to run that tells if the totals are right. It can only read its own work and judge that it looks right.",
-        },
-        {
-          at: "you",
-          text: "You have a way to tell: the example orders. The agent needs the same thing, in a form that it can use without you.",
-        },
-      ],
-      callout:
-        "An agent without a check stops when the work looks done. It has nothing more to use.",
-      changed: ["Nothing new in the drawing: the agent has no way to tell"],
-      chapter: "insight",
-      id: "looks-done-is-all-it-has",
-      label: "Looks done is all it has",
-      metrics: {
-        byhand: 3,
-        proof: "your own test",
-        selffixed: 0,
-        unchecked: 0,
-      },
-      predict: {
-        answer:
-          "It has nothing to run that shows a wrong total. It can only read its own work, and the work looks right to it.",
-        options: [
-          "It does not work with care",
-          "It has nothing to run that shows a wrong total",
-          "It did not read the spec",
-        ],
-        question:
-          "The agent reported done two times. Each time you found a wrong total. Why does the agent stop before the work is right?",
-        right: 1,
-      },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        instructions("spec", { at: [1, 0], label: "Spec" }),
-        agent("agent", { at: [2, 0], highlight: true, note: "looks right" }),
-        repository("shop", {
-          at: [4, 1],
-          block: "page",
-          label: "Shop",
-          tone: "red",
-        }),
-        link("ask", "you", "agent", { label: "ask" }),
-        link("reads", "spec", "agent", { label: "reads" }),
-        link("builds", "agent", "shop", { label: "builds" }),
-        link("try", "shop", "you", { dashed: true, label: "you test" })
-      ),
-    },
-    {
-      body: [
-        {
           at: "check",
           text: "Change the example orders into a test: a small program that runs the work and compares the result with the result that you expect. It answers pass or fail, and says what was different.",
         },
-        "Tell the agent the command that runs the test.",
+        {
+          at: "harness",
+          text: "Then decide where the command that runs the check goes: in the chat, in the instruction file, or in the stop rule of the harness.",
+        },
       ],
       callout:
         "A check that the agent can run itself, with pass or fail as its answer, lets the agent find its own mistakes.",
       changed: [
         "A check appears",
         "The agent can run it",
-        "You no longer test by hand",
+        "The stop rule can run it",
       ],
       chapter: "technique",
       id: "a-check-that-answers-pass-or-fail",
@@ -156,8 +114,8 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The instruction file loads in every run. Put the command there, and every run knows how to check its own work.",
-          reading: "the agent, in every run",
+            "The stop rule runs in every run, whatever the agent chooses. The instruction file is advice: the agent runs the check when it remembers to.",
+          reading: "the agent, before it can stop",
         },
         kind: "switches",
         otherwise: "you: the agent does not know the command",
@@ -165,15 +123,17 @@ export default defineLesson({
         prompt: "You prepare",
         rules: [
           { off: [0], reading: "you, by hand" },
-          { on: [0, 2], reading: "the agent, in every run" },
+          { on: [0, 3], reading: "the agent, before it can stop" },
+          { on: [0, 2], reading: "the agent, when it chooses to" },
           { on: [0, 1], reading: "the agent, in this run only" },
         ],
         switches: [
           { label: "A test of the orders", on: false },
           { label: "Command in the chat", on: false },
           { label: "Command in instructions", on: false },
+          { label: "Stop rule runs it", on: false },
         ],
-        task: "Set the switches. Find what the agent needs so that each new run finds a wrong total without you.",
+        task: "Set the switches. Find what makes every run find a wrong total before the agent can stop.",
       },
       metrics: { byhand: 3, proof: "—", selffixed: 0, unchecked: 0 },
       predict: {
@@ -199,9 +159,21 @@ export default defineLesson({
           label: "Check",
           note: "pass or fail",
         }),
+        app("harness", {
+          at: [0, 2],
+          block: "rack",
+          highlight: true,
+          label: "Harness",
+          note: "stop rule",
+        }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
+        link("stop", "harness", "check", {
+          dashed: true,
+          label: "at the stop",
+        }),
+        link("runs", "agent", "check", { dashed: true, label: "runs" }),
         link("tested", "shop", "check", { dashed: true, label: "is tested" }),
         link("result", "check", "agent", { dashed: true, label: "answer" })
       ),
@@ -214,7 +186,7 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "After some turns all three orders pass. You did not look once.",
+          text: "After some turns all three orders pass. Only then does the stop rule let the loop end. You did not look once.",
         },
       ],
       callout:
@@ -222,7 +194,7 @@ export default defineLesson({
       changed: [
         "The check runs after every change",
         "The answer goes back to the agent",
-        "All three orders pass",
+        "The stop rule lets the loop end",
       ],
       chapter: "solution",
       id: "it-closes-the-loop-itself",
@@ -244,9 +216,12 @@ export default defineLesson({
           label: "Check",
           tone: "green",
         }),
+        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
+        link("stop", "harness", "check", { label: "at the stop" }),
+        link("runs", "agent", "check", { highlight: true, label: "runs" }),
         link("tested", "shop", "check", {
           highlight: true,
           label: "is tested",
@@ -284,9 +259,12 @@ export default defineLesson({
           tone: "green",
         }),
         gate("check", { at: [2, 2], label: "Check", tone: "green" }),
+        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
+        link("stop", "harness", "check", { label: "at the stop" }),
+        link("runs", "agent", "check", { label: "runs" }),
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { highlight: true, label: "output" }),
@@ -301,12 +279,12 @@ export default defineLesson({
         },
         {
           at: "check",
-          text: "A newsletter and a report have such questions too. Each one is a check with pass or fail as its answer.",
+          text: "A month-end close: does the ledger agree with the bank statement? A letter to a new employee: do the salary and the start date agree with the contract? Each one is a check with pass or fail as its answer.",
         },
-        "Not every question has such a rule.",
+        "Not every question has such a rule. Much office work has parts that no program can judge.",
       ],
       callout:
-        "Before you give work to the agent, ask what the agent can run to see that the work is right.",
+        "Before you give work to an agent, ask what it can run that answers pass or fail. Then ask what stays for a person.",
       changed: ["The work is now a budget", "The check asks: does it add up?"],
       chapter: "insight",
       id: "not-only-for-software",
@@ -325,7 +303,7 @@ export default defineLesson({
             spot: ["check"],
           },
           {
-            label: "Do text and table agree?",
+            label: "Does the ledger agree?",
             reading: "a check can answer it",
             spot: ["check"],
           },
@@ -337,7 +315,7 @@ export default defineLesson({
         ],
         outcome: "Pass or fail",
         prompt: "The question about the work is",
-        task: "Pick each question about a newsletter or a report. Find the question that no check can answer with pass or fail.",
+        task: "Pick each question about a newsletter, a close or a letter. Find the question that no check can answer with pass or fail.",
       },
       metrics: { byhand: 0, proof: "the output", selffixed: 2, unchecked: 0 },
       scene: scene(
@@ -351,9 +329,12 @@ export default defineLesson({
           label: "Check",
           note: "adds up?",
         }),
+        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "writes" }),
+        link("stop", "harness", "check", { label: "at the stop" }),
+        link("runs", "agent", "check", { label: "runs" }),
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
@@ -431,9 +412,12 @@ export default defineLesson({
           note: "pass",
           tone: "green",
         }),
+        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
+        link("stop", "harness", "check", { label: "at the stop" }),
+        link("runs", "agent", "check", { label: "runs" }),
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { highlight: true, label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
@@ -441,12 +425,12 @@ export default defineLesson({
     },
     {
       body: [
-        "Without a check, you are the test, and the agent stops when the work looks done.",
-        "Give the agent a check that it can run and that answers pass or fail. Then it finds and corrects its own mistakes. Ask for the output as evidence.",
-        "The check covers only what it tests, and the agent aims at the check.",
+        "Without a check, you are the test. A stop rule needs something to run.",
+        "Give the agent a check that answers pass or fail, and let the stop rule run it. Then the agent finds and corrects its own mistakes. Ask for the output as evidence.",
+        "The check covers only what it tests, and the agent aims at the check. Some work has no such check.",
       ],
       callout:
-        "Next: the check becomes green, because the agent changed the check.",
+        "Next: work with no pass or fail, such as a campaign mail or a policy letter, and the controls that still work.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -458,9 +442,12 @@ export default defineLesson({
         agent("agent", { at: [2, 0] }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
         gate("check", { at: [2, 2], label: "Check" }),
+        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
+        link("stop", "harness", "check", { label: "at the stop" }),
+        link("runs", "agent", "check", { label: "runs" }),
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { label: "output" })

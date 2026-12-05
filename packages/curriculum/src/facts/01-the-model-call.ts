@@ -13,4 +13,15 @@ export const FACTS_01 = {
     value: "about a tenth of the normal input price, or less",
     volatility: "fast",
   },
+  "m01.model-choice-guide": {
+    asOf: "2025-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+    },
+    value: "A guide from one model provider",
+    volatility: "evergreen",
+  },
 } as const satisfies FactRegistry;

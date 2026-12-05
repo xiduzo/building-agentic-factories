@@ -9,6 +9,7 @@ import {
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -21,6 +22,28 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "07-many-agents",
+  recall: [
+    {
+      answer:
+        "The halves do not agree. A clean merge does not mean that the pieces agree. One writer means one set of decisions.",
+      options: [
+        "The merge tool failed",
+        "The files were too long",
+        "Each writer made its own decisions, and the halves do not agree",
+      ],
+      question:
+        "Two agents each write half of a report, in separate files. The files merge with no clash. Why can the report still be wrong?",
+      right: 2,
+    },
+    {
+      answer:
+        "The reading and the judgement. Keep the writing in one agent. Writing that must fit together cannot be divided.",
+      options: ["The writing", "The reading and the judgement", "Nothing"],
+      question:
+        "You want to use more agents on one piece of writing. Which work can you divide among them?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -57,6 +80,7 @@ export default defineLesson({
           at: "tests",
           text: "Then you try to book. The form sends the date as day, then month. The confirmation reads month, then day. The form calls the person a patient. The confirmation looks for a client. The halves do not work together.",
         },
+        "The same happens outside software. Two people, or two agents, write the two halves of one sales report. One counts an active customer as one who bought this year. The other counts one who signed in this month. Each half is right. Together they disagree.",
       ],
       callout: "A clean merge does not mean that the pieces agree.",
       changed: [
@@ -214,7 +238,7 @@ export default defineLesson({
         },
         {
           at: "review",
-          text: "One agent reads the finished change with a fresh context window. It tries the change and reports what is wrong.",
+          text: "The second reader is the reviewer with fresh eyes that you know from proving the work. It reads the finished change, tries it and reports what is wrong.",
         },
         {
           at: "writer",
@@ -291,10 +315,10 @@ export default defineLesson({
     },
     {
       body: [
-        "For some time builders argued about this in public. One group reported that a lead agent with parallel helpers did much better on research questions than one agent alone. Another group advised builders not to divide work among agents.",
+        `For some time builders argued about this in public. One group reported that a lead agent with parallel helpers scored ${fact("m07.lead-agent-gain")} on research questions than one agent alone. Another group advised builders not to divide work among agents.`,
         {
           at: "writer",
-          text: "The two groups were closer than it seemed. The first group wrote that most coding has fewer separate parts than research. The second group later wrote that extra agents work when one agent writes and the others add thinking.",
+          text: `The two groups were closer than it seemed. The first group wrote that most coding has fewer separate parts than research. The second group wrote ${fact("m07.single-writer-follow-up")} that extra agents work when one agent writes and the others add thinking.`,
         },
         "Both are reports by companies that sell agents, about their own systems.",
       ],
@@ -335,9 +359,9 @@ export default defineLesson({
         },
         {
           at: "review",
-          text: "A reader can also be wrong. The writer must weigh a review, not obey it.",
+          text: "As with the reviewer with fresh eyes, a report is not a verdict. A reader can be wrong, so the writer weighs a review. It does not obey it.",
         },
-        "The proof is thin. One independent study on question answering, not on software, gave one agent the same thinking budget as a team. The one agent did as well or better. Builders still argue whether hundreds of parallel writers can work in daily use.",
+        `The proof is thin. One independent study on question answering, not on software, gave one agent the same thinking budget as a team. The one agent did ${fact("m07.equal-budget-result")}. Builders still argue whether hundreds of parallel writers can work in daily use.`,
       ],
       callout:
         "Add a reader when it brings knowledge or a fresh look. Do not add a reader to feel faster.",

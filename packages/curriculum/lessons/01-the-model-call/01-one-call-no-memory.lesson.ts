@@ -20,6 +20,32 @@ export default defineLesson({
   ],
   minutes: 6,
   module: "01-the-model-call",
+  recall: [
+    {
+      answer:
+        "The new call does not hold that text. A model sees only what is in the context of the call. Yesterday left nothing in the model.",
+      options: [
+        "The model forgot it during the night",
+        "The new call does not hold that text",
+        "The model keeps only short facts",
+      ],
+      question:
+        "You tell an assistant the name of your project. The next day you open a new chat and ask about the project. The assistant does not know it. Why?",
+      right: 1,
+    },
+    {
+      answer:
+        "The app sends the earlier messages again with each call. The model reads the same text again. It does not remember.",
+      options: [
+        "The app sends the earlier messages again with each call",
+        "The model stores each conversation",
+        "The model learns from you while you type",
+      ],
+      question:
+        "A chat app seems to remember what you said ten minutes ago. What makes that possible?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -52,7 +78,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "Then the model writes its reply into the same context, one token at a time. It reads each new token before it writes the next token. Then the call ends.",
+          text: "Then the model writes its reply into the same context, one token at a time. A token is a short piece of text, often a part of a word. The model reads each new token before it writes the next one. Then the call ends.",
         },
         "All that the model knows about your conversation is in that context.",
       ],
@@ -72,7 +98,7 @@ export default defineLesson({
           at: [2, 1],
           highlight: true,
           label: "Context",
-          level: 0.08,
+          level: 0.02,
         }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
@@ -117,7 +143,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.02 }),
         model("model", { at: [3, 1], highlight: true, note: "no idea" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "input", { label: "call" }),
@@ -131,9 +157,13 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "A model call is a function: text goes in, and text comes out. When the call ends, the context is gone. The model keeps nothing from it.",
+          text: "A model call is like a form that you hand in: text goes in, and text comes out. The same context can give a different reply, because the model picks each token from likely choices. When the call ends, the model keeps nothing from it.",
         },
         "One call greeted you. The next call could not give your name. The two calls share nothing. Each call starts from zero.",
+        {
+          at: "app",
+          text: "An app or a provider can store text from a call. A memory feature in a chat app saves notes and puts them into the context of a later call. The model still sees only that context.",
+        },
       ],
       callout: "This is the meaning of stateless: each call stands alone.",
       changed: ["The call ended and its context is gone"],
@@ -200,7 +230,7 @@ export default defineLesson({
           highlight: true,
           label: "History",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { highlight: true, label: "save" }),
@@ -253,7 +283,7 @@ export default defineLesson({
           block: "ledger",
           label: "History",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
         model("model", { at: [3, 1], highlight: true, note: "knows" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
@@ -276,7 +306,7 @@ export default defineLesson({
       changed: [
         "Many turns later",
         "The context holds the full conversation",
-        "The window is almost full",
+        "The context is many times larger",
       ],
       chapter: "trade-off",
       id: "everything-again",
@@ -320,9 +350,8 @@ export default defineLesson({
           at: [2, 1],
           highlight: true,
           label: "Context",
-          level: 0.86,
-          note: "nearly full",
-          tone: "red",
+          level: 0.12,
+          note: "growing",
         }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
@@ -358,7 +387,7 @@ export default defineLesson({
           block: "ledger",
           label: "History",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.86 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),

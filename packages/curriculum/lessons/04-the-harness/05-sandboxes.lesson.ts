@@ -11,6 +11,7 @@ import {
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -23,11 +24,32 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "04-the-harness",
+  recall: [
+    {
+      answer:
+        "A guardrail checks the request. A sandbox limits what can happen after the program starts.",
+      options: [
+        "The guardrail was off",
+        "A guardrail checks the request, and does not see what a program does after it starts",
+        "The model hid the command",
+      ],
+      question:
+        "A guardrail approves the command: run the test script. The script then deletes files outside the project. Why did the guardrail not stop that?",
+      right: 1,
+    },
+    {
+      answer:
+        "Files and network. Open reads leak when the network is open. A closed network fails when a command can write outside the project.",
+      options: ["Files and network", "Time and cost", "Model and tools"],
+      question: "Which two boundaries does a sandbox need?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "Your agent now works on your own computer. It repairs the script that builds the monthly report. For that work it runs commands: small programs, such as the one that runs the tests.",
+        "Your agent now works on your own computer. It repairs the script that builds the monthly report. A script is a small program. For that work the agent runs commands, such as the one that runs the tests.",
         {
           at: "keys",
           text: "A command runs with your rights. It can read every file that you can read and reach every address that you can reach. One of those files holds your keys: the secrets that give you access to other systems.",
@@ -71,7 +93,7 @@ export default defineLesson({
     },
     {
       body: [
-        "You have a guardrail that refuses every request to read the keys file. Then the agent reads the notes of a library that it downloaded. The notes hide an order, as in the last lesson.",
+        "You have a guardrail that refuses every request to read the keys file. The agent downloads a library: ready-made code that other people wrote. Its notes hide an order, as with the trifecta.",
         {
           at: "shell",
           text: "The model writes a short script and asks to run it. The request names only the script, so the guardrail lets it pass. The script opens the keys file and sends it to a stranger.",
@@ -141,6 +163,7 @@ export default defineLesson({
           text: "A sandbox is a closed place for the agent's commands. The operating system holds the boundary around each command and around everything that the command starts.",
         },
         "You set the sandbox so that commands can write only in the project folder. The sandbox does not read the request and does not judge it. It holds everything that the model decides to run.",
+        "For office work, read the sandbox as two lists. The folder that you give the agent is the file side. The sites that you allow it to reach are the network side. Give it one working folder, not your whole drive.",
       ],
       callout:
         "A guardrail checks what the model asks for. A sandbox limits what can happen.",
@@ -201,11 +224,11 @@ export default defineLesson({
         "The hidden order arrives again, and the script runs inside the sandbox. It cannot write outside the project. But you closed only the write side.",
         {
           at: "keys",
-          text: "At least one widely used harness starts its sandbox this way. Commands can still read most of the computer, also key files, until you deny it. So the script reads the keys.",
+          text: `In ${fact("m04.sandbox-defaults")}, at least one widely used harness starts its sandbox this way. Commands can still read most of the computer, also key files, until you deny it. So the script reads the keys.`,
         },
         {
           at: "net",
-          text: "The network is open, so the script sends the keys.",
+          text: "That harness closes the network by default. Here you opened it to save time, so the script sends the keys.",
         },
       ],
       callout:
@@ -445,7 +468,7 @@ export default defineLesson({
         },
         {
           at: "box",
-          text: "Check what your harness leaves outside the sandbox. In one widely used harness, the file tools of the harness itself and the connectors run outside it.",
+          text: `Check what your harness leaves outside the sandbox. In ${fact("m04.sandbox-defaults")}, one widely used harness runs its own file tools, its connectors and its hooks outside it.`,
         },
       ],
       callout:
@@ -565,10 +588,10 @@ export default defineLesson({
       id: "recap",
       label: "What to keep",
       metrics: {
-        broken: 0,
+        broken: 3,
         files: "the project",
         leaked: 2,
-        reach: "a short list",
+        reach: "list and exceptions",
       },
       scene: scene(
         human("you", { at: [0, 1] }),

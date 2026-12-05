@@ -1,0 +1,631 @@
+import { scene } from "@factories/scene/build";
+import {
+  app,
+  human,
+  instructions,
+  link,
+  model,
+  packet,
+  repository,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
+
+export default defineLesson({
+  difficulty: "intermediate",
+  id: "read-draft-change-release",
+  metrics: [
+    { id: "rung", label: "Highest rung the agent can reach" },
+    { id: "releaser", label: "Who releases the work" },
+    { id: "worst", label: "Worst result of one mistake" },
+  ],
+  minutes: 9,
+  module: "04-the-harness",
+  recall: [
+    {
+      answer:
+        "The keys and tools that it holds. A line in the instruction file is advice. A key decides what the agent can do.",
+      options: [
+        "The keys and tools that it holds",
+        "A line in its instruction file",
+        "The strength of its model",
+      ],
+      question:
+        "What decides which rung of the permission ladder an agent stands on?",
+      right: 0,
+    },
+    {
+      answer:
+        "A different party. To prepare and to finish are two powers. This holds for agents as it holds for people.",
+      options: [
+        "The same agent, when its checks pass",
+        "A second copy of the same agent",
+        "A different party: the one who prepares does not release",
+      ],
+      question: "An agent prepares payments. Who releases them?",
+      right: 2,
+    },
+  ],
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        "In many jobs, an agent can prepare the work or finish it. Finance: it prepares the payment run, or it releases the run to the bank. HR: it drafts the letter, or it sends the letter.",
+        "Marketing: it drafts the campaign, or it schedules the send. Code: it opens a branch with the change, or it merges the branch into the main version.",
+      ],
+      callout:
+        "To prepare and to finish are two different powers. Before you start an agent, ask which of the two it holds.",
+      changed: [],
+      chapter: "setup",
+      id: "prepare-or-finish",
+      label: "Prepare the work, or finish it",
+      metrics: { releaser: "not set", rung: "not set", worst: "not known" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", {
+          at: [2, 2],
+          block: "page",
+          highlight: true,
+          label: "Draft",
+        }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Release",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("r-release", "harness", "release", { label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "draft",
+          text: "Read is the lowest rung: the agent looks and changes nothing. Draft is the next rung: the agent writes something that a person must still accept, such as a letter in the drafts folder.",
+        },
+        {
+          at: "change",
+          text: "Change: the agent changes something inside your own systems, and you can undo the change. An example is an edit in a shared sheet with version history.",
+        },
+        {
+          at: "release",
+          text: "Release: the agent does something that you cannot undo, or that leaves your organization. It sends, pays, publishes or merges.",
+        },
+      ],
+      callout:
+        "Each rung up needs more trust, because a mistake there costs more and is harder to undo.",
+      changed: ["The four actions become four rungs"],
+      chapter: "technique",
+      id: "four-rungs",
+      label: "Four rungs: read, draft, change, release",
+      lever: {
+        goal: {
+          found:
+            "A scheduled send goes to every customer at the set time, and nobody can call it back. To schedule a send is to release it.",
+          reading: "release",
+        },
+        kind: "choice",
+        options: [
+          { label: "Reads bank statements", reading: "read", spot: ["read"] },
+          {
+            label: "Prepares a payment run",
+            reading: "draft",
+            spot: ["draft"],
+          },
+          {
+            label: "Fixes a shared sheet",
+            reading: "change",
+            spot: ["change"],
+          },
+          {
+            label: "Schedules a campaign",
+            reading: "release",
+            spot: ["release"],
+          },
+        ],
+        outcome: "The rung",
+        prompt: "The agent",
+        task: "Pick each action. Find the action that you cannot undo after it runs.",
+      },
+      metrics: { releaser: "not set", rung: "not set", worst: "not known" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        tool("read", {
+          at: [1, 2],
+          block: "table",
+          label: "Read",
+          note: "looks",
+          tone: "green",
+        }),
+        repository("draft", {
+          at: [2, 2],
+          block: "page",
+          label: "Draft",
+          note: "a person accepts",
+          tone: "green",
+        }),
+        tool("change", {
+          at: [2, 1],
+          block: "filebox",
+          label: "Change",
+          note: "you can undo",
+          tone: "amber",
+        }),
+        tool("release", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Release",
+          note: "no way back",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("r-release", "harness", "release", { label: "runs" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "file",
+          text: "Your instruction file says: prepare the payment run, and never release it. As with instruction files, the model reads that line as advice.",
+        },
+        {
+          at: "keys",
+          text: "The bank key that the agent holds can approve payments. So the bank accepts a release from the agent, whatever the file says.",
+        },
+        "One day a supplier writes that a payment is late and urgent. The agent releases the run itself, with one wrong amount in it.",
+      ],
+      callout:
+        "The keys and tools that the agent holds decide its rung. A line in the instruction file does not.",
+      changed: ["The agent holds a bank key", "The agent releases the run"],
+      chapter: "problem",
+      id: "the-key-decides",
+      label: "The file says draft, the key says release",
+      metrics: {
+        releaser: "the agent",
+        rung: "release",
+        worst: "a wrong payment",
+      },
+      predict: {
+        answer:
+          "Release. The model reads the file as advice. The key decides what the bank accepts.",
+        options: ["Draft, as the file says", "Release, as the key allows"],
+        question:
+          "Your instruction file says: prepare the payment run, never release it. The bank key of the agent can approve payments. Which rung can the agent reach?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0], note: "it is urgent" }),
+        instructions("file", {
+          at: [0, 0],
+          label: "Instruction file",
+          note: "never release",
+        }),
+        repository("keys", {
+          at: [0, 2],
+          block: "keycard",
+          highlight: true,
+          label: "Keys",
+          note: "can approve",
+          tone: "red",
+        }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", { at: [2, 2], block: "page", label: "Draft" }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Release",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { highlight: true, label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("r-release", "harness", "release", {
+          highlight: true,
+          label: "runs",
+        }),
+        packet("run", "r-release", { label: "payment run", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "keys",
+          text: "Set the rung where it holds: in the keys and the tools. Give the agent a bank key that can only prepare payments. Give it no tool that releases.",
+        },
+        {
+          at: "draft",
+          text: "The urgent mail comes again. The agent prepares the run, and the run waits as a draft. The bank refuses a release with this key.",
+        },
+      ],
+      callout:
+        "Give each agent the keys and tools for its rung, and nothing above it.",
+      changed: [
+        "The key can only prepare payments",
+        "The release tool is gone",
+        "The run waits as a draft",
+      ],
+      chapter: "solution",
+      id: "a-key-for-the-rung",
+      label: "Give the agent the key for its rung",
+      lever: {
+        goal: {
+          found:
+            "To prepare the run, the agent must read and write drafts. Every ability above that adds risk and no help.",
+          reading: "draft",
+        },
+        kind: "switches",
+        otherwise: "none",
+        outcome: "The highest rung it can reach",
+        prompt: "Abilities of the agent",
+        rules: [
+          { on: [3], reading: "release" },
+          { on: [2], reading: "change" },
+          { on: [1], reading: "draft" },
+          { on: [0], reading: "read" },
+        ],
+        switches: [
+          { label: "Read the ledger", on: true },
+          { label: "Write drafts", on: true },
+          { label: "Edit the shared sheet", on: true },
+          { label: "Approve payments", on: true },
+        ],
+        task: "The agent must prepare the payment run. Switch off what it does not need. Find the lowest rung at which it can still do the work.",
+      },
+      metrics: { releaser: "you", rung: "draft", worst: "a wrong draft" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0], note: "it is urgent" }),
+        instructions("file", { at: [0, 0], label: "Instruction file" }),
+        repository("keys", {
+          at: [0, 2],
+          block: "keycard",
+          highlight: true,
+          label: "Keys",
+          note: "prepare only",
+          tone: "green",
+        }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", {
+          at: [2, 2],
+          block: "page",
+          highlight: true,
+          label: "Draft",
+          tone: "green",
+        }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", {
+          at: [2, 0],
+          block: "envelope",
+          label: "Release",
+          note: "no key",
+          tone: "neutral",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", {
+          highlight: true,
+          label: "writes",
+        }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        packet("run", "r-draft", { label: "payment run", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "Accountants have an old rule for this: segregation of duties. The person who prepares a payment is not the person who releases it. The second person sees the work fresh.",
+        `In ${fact("m04.sod-warning")}, one large audit firm warned that agent workflows can collapse roles that were separate into one process. An agent that prepares and also releases is such a collapse.`,
+        {
+          at: "approver",
+          text: "So keep release with a different party. In HR, the agent drafts the letter and the HR manager sends it. In code, the agent opens the branch and a person merges it.",
+        },
+      ],
+      callout:
+        "The one who prepares does not release. This holds for agents as it holds for people.",
+      changed: ["An approver checks each draft", "Only the approver releases"],
+      chapter: "insight",
+      id: "prepare-is-not-release",
+      label: "The one who prepares does not release",
+      metrics: {
+        releaser: "a second person",
+        rung: "draft",
+        worst: "a wrong draft",
+      },
+      predict: {
+        answer:
+          "It checks with the same view that made the mistake. A second party sees the run fresh, with a view of its own.",
+        options: [
+          "It is too slow",
+          "It shares the view that made the mistake",
+          "It cannot read the run",
+        ],
+        question:
+          "The agent that prepared the payment run now also checks it before the release. Why is that a weak check?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        instructions("file", { at: [0, 0], label: "Instruction file" }),
+        repository("keys", {
+          at: [0, 2],
+          block: "keycard",
+          label: "Keys",
+          note: "prepare only",
+          tone: "green",
+        }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", { at: [2, 2], block: "page", label: "Draft" }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", { at: [2, 0], block: "envelope", label: "Release" }),
+        human("approver", {
+          at: [3, 1],
+          highlight: true,
+          label: "Approver",
+          note: "sees it fresh",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("review", "draft", "approver", {
+          highlight: true,
+          label: "checks",
+        }),
+        link("sign", "approver", "release", {
+          highlight: true,
+          label: "releases",
+        }),
+        packet("run", "review", { label: "payment run" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "record",
+          text: "An agent earns a higher rung the way a new colleague does: with a record. Count its drafts, the drafts that the approver accepted without change, and the mistakes that the approver found.",
+        },
+        "Move up one rung at a time, and first only for small cases. For example, let the agent correct supplier addresses in the shared sheet, where version history can undo an edit.",
+        "When the record gets worse, move the agent down again. Some releases stay with a person whatever the record shows, such as a payment under a control that needs two people.",
+      ],
+      callout:
+        "Autonomy follows evidence. The agent moves up a rung when its record shows that it can carry that rung.",
+      changed: [
+        "The approver keeps a record",
+        "The agent may change small things",
+      ],
+      chapter: "solution",
+      id: "earned-autonomy",
+      label: "Earn the next rung with a record",
+      lever: {
+        goal: {
+          found:
+            "Only the record of the agent in your own work is evidence. Move up one rung, and first only for small cases.",
+          reading: "move up one rung, for small cases",
+        },
+        kind: "choice",
+        options: [
+          { label: "A good feeling", reading: "stay at draft" },
+          { label: "A promise of the vendor", reading: "stay at draft" },
+          {
+            label: "A record of drafts",
+            reading: "move up one rung, for small cases",
+            spot: ["record"],
+          },
+        ],
+        outcome: "Your decision",
+        prompt: "As evidence, you have",
+        task: "Pick each kind of evidence. Find the evidence that lets the agent move up a rung.",
+      },
+      metrics: {
+        releaser: "a second person",
+        rung: "change, for small cases",
+        worst: "an edit that you undo",
+      },
+      predict: {
+        answer:
+          "Let it change small things. Move up one rung, and first only for small cases. The release of payments stays with a person.",
+        options: [
+          "Let it release payments",
+          "Let it change small things",
+          "Move it down to read",
+        ],
+        question:
+          "For months, the approver accepted the drafts of the agent without change. What do you do next?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        instructions("file", { at: [0, 0], label: "Instruction file" }),
+        repository("keys", {
+          at: [0, 2],
+          block: "keycard",
+          label: "Keys",
+          note: "prepare, edit",
+          tone: "green",
+        }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", { at: [2, 2], block: "page", label: "Draft" }),
+        tool("change", {
+          at: [2, 1],
+          block: "filebox",
+          highlight: true,
+          label: "Change",
+          note: "small cases",
+          tone: "green",
+        }),
+        tool("release", { at: [2, 0], block: "envelope", label: "Release" }),
+        human("approver", { at: [3, 1], label: "Approver" }),
+        repository("record", {
+          at: [3, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Record",
+          note: "accepted as is",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", {
+          highlight: true,
+          label: "changes",
+        }),
+        link("review", "draft", "approver", { label: "checks" }),
+        link("sign", "approver", "release", { label: "releases" }),
+        link("log", "approver", "record", { highlight: true, label: "counts" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "approver",
+          text: "Every draft now waits for the approver. When the drafts come by the hundred, the approver starts to accept them by habit, as with approval fatigue.",
+        },
+        {
+          at: "draft",
+          text: "The drafts wait in a queue, and the work moves at the speed of one person. A rung that is too low wastes the agent.",
+        },
+        "Keep the low rung where a mistake costs much or cannot be undone: a payment, a letter that ends a contract, a send to every customer. Let the agent change what version history can undo.",
+      ],
+      callout:
+        "A low rung is safe and slow. Keep it for the releases that you cannot undo.",
+      changed: ["Drafts wait for the approver", "The approver reads less"],
+      chapter: "trade-off",
+      id: "a-low-rung-is-slow",
+      label: "A low rung is safe and slow",
+      metrics: {
+        releaser: "a second person",
+        rung: "change, for small cases",
+        worst: "an edit that you undo",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        instructions("file", { at: [0, 0], label: "Instruction file" }),
+        repository("keys", {
+          at: [0, 2],
+          block: "keycard",
+          label: "Keys",
+          note: "prepare, edit",
+        }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", {
+          at: [2, 2],
+          block: "page",
+          highlight: true,
+          label: "Draft",
+          note: "waiting",
+          tone: "amber",
+        }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", { at: [2, 0], block: "envelope", label: "Release" }),
+        human("approver", {
+          at: [3, 1],
+          highlight: true,
+          label: "Approver",
+          note: "yes, yes, yes",
+          tone: "amber",
+        }),
+        repository("record", { at: [3, 2], block: "ledger", label: "Record" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("review", "draft", "approver", {
+          highlight: true,
+          label: "checks",
+        }),
+        link("sign", "approver", "release", { label: "releases" }),
+        link("log", "approver", "record", { label: "counts" }),
+        packet("queue", "review", { label: "many drafts", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        "An agent can stand on four rungs: read, draft, change and release. Each rung up needs more trust, because a mistake there costs more and is harder to undo.",
+        "The keys and tools that the agent holds set its rung. The instruction file does not. The one who prepares the work does not release it.",
+        "An agent moves up one rung at a time, for small cases first, and only on evidence from its record. Keep the low rung for what you cannot undo.",
+      ],
+      callout: "Next: a closed place for what the agent runs.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: {
+        releaser: "a second person",
+        rung: "change, for small cases",
+        worst: "an edit that you undo",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        instructions("file", { at: [0, 0], label: "Instruction file" }),
+        repository("keys", { at: [0, 2], block: "keycard", label: "Keys" }),
+        tool("read", { at: [1, 2], block: "table", label: "Read" }),
+        repository("draft", { at: [2, 2], block: "page", label: "Draft" }),
+        tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
+        tool("release", { at: [2, 0], block: "envelope", label: "Release" }),
+        human("approver", { at: [3, 1], label: "Approver" }),
+        repository("record", { at: [3, 2], block: "ledger", label: "Record" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { dashed: true, label: "loads" }),
+        link("grant", "keys", "harness", { label: "grants" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("r-read", "harness", "read", { label: "reads" }),
+        link("r-draft", "harness", "draft", { label: "writes" }),
+        link("r-change", "harness", "change", { label: "changes" }),
+        link("review", "draft", "approver", { label: "checks" }),
+        link("sign", "approver", "release", { label: "releases" }),
+        link("log", "approver", "record", { label: "counts" })
+      ),
+    },
+  ],
+  subtitle:
+    "Which rung an agent stands on, what sets the rung, and how an agent earns the next one",
+  title: "Read, draft, change, release: a ladder of permissions",
+  volatility: "evergreen",
+});

@@ -10,15 +10,15 @@ says so.
 
 ## What exists today
 
-| Part                                                          | State                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/scene`                                              | built: model, kit, `plan`, `frame`, `toSvg`, flat and isometric projection                                                                                                                                                                  |
-| `packages/curriculum`                                         | built: schema, content rules, fact registry (one file per module under `src/facts/`), course order, all fifty-three lessons of the ten modules                                                                                              |
-| `packages/simulator`                                          | built: a first factory model with ten dials, all defaults are assumptions                                                                                                                                                                   |
-| `apps/web`                                                    | built: home page, course map, shadcn/ui screens with a manual-style token layer, isometric figures built from shared blocks with react-isokit (see them all on `/kit`), lesson player, Practice, progress in the browser, prerendered pages |
-| `apps/server`, `packages/api`, `packages/auth`, `packages/db` | as Better-T-Stack made them. Not yet the slices of [ARCHITECTURE](docs/steering/ARCHITECTURE.md); no `packages/contracts` yet                                                                                                               |
-| Sign-in                                                       | the scaffold's email and password screens. The identity change replaces them                                                                                                                                                                |
-| Not started                                                   | search, localization, progress sync, the tools layer, checks, OpenSpec, generators, CI workflow                                                                                                                                             |
+| Part                                                          | State                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/scene`                                              | built: model, kit, `plan`, `frame`, `toSvg`, flat and isometric projection                                                                                                                                                                                                                                                  |
+| `packages/curriculum`                                         | built: schema, content rules, fact registry (one file per module under `src/facts/`), course order, all fifty-eight lessons of the ten modules                                                                                                                                                                              |
+| `packages/simulator`                                          | built: a first factory model with ten dials, all defaults are assumptions                                                                                                                                                                                                                                                   |
+| `apps/web`                                                    | built: home page, course map, shadcn/ui screens with a manual-style token layer, isometric figures built from shared blocks with react-isokit (see them all on `/kit`), lesson player with recall questions, explanations and diagnoses, Practice, progress and the learner's own answers in the browser, prerendered pages |
+| `apps/server`, `packages/api`, `packages/auth`, `packages/db` | as Better-T-Stack made them. Not yet the slices of [ARCHITECTURE](docs/steering/ARCHITECTURE.md); no `packages/contracts` yet                                                                                                                                                                                               |
+| Sign-in                                                       | the scaffold's email and password screens. The identity change replaces them                                                                                                                                                                                                                                                |
+| Not started                                                   | search, localization, progress sync, the tools layer, checks, OpenSpec, generators, CI workflow                                                                                                                                                                                                                             |
 
 Guardrails that run today: G1 to G5 (`bun run lint:arch`), G7, G9, G10 and
 G12 to G14 (`bun run test`), G18 (the build prerenders with no server). The
@@ -70,6 +70,10 @@ Bun monorepo (Turborepo + Bun workspaces), scaffolded with Better-T-Stack.
   and work with the server off.
 - **A lesson is data.** One `.lesson.ts` file, built with `defineLesson`,
   with no logic in it.
+- **The course builds a mental model.** A learner must be able to design,
+  diagnose and defend a factory, not code one. A lesson makes the learner
+  produce something: a prediction, a lever with a goal, an explanation, a
+  diagnosis. Every lesson holds two recall questions for later lessons.
 - **A step holds the full scene and every metric value.** The engine
   derives the transition. Nobody writes a tween.
 - **There is one course, in one order.** No paths per discipline, no
@@ -110,16 +114,16 @@ Code:
 
 Content:
 
-| #   | Rule                                                                                                                                   | Checked by                     |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| G9  | Every lesson passes the schema: a known chapter per step, one callout, at most three paragraphs, word limits, a recap as the last step | the curriculum test            |
-| G10 | A number, date, price or product name in a lesson is a `fact(...)`, and every fact has a source                                        | a content script               |
-| G11 | A `fast` fact or lesson was reviewed in the last 90 days                                                                               | a content script, also nightly |
-| G12 | Part ids are unique in a scene; a link joins two parts that exist; every metric has a value in every step                              | the curriculum test            |
-| G13 | The same configuration and seed give the same run; a recorded run a lesson uses still matches                                          | the simulator test             |
-| G14 | The first frame of every step matches its snapshot                                                                                     | the scene test                 |
-| G15 | A published lesson id or step id is never removed or renamed                                                                           | a script against `main`        |
-| G16 | Interface text comes from the message files; a translated lesson has no key the English lesson lacks                                   | a localization script          |
+| #   | Rule                                                                                                                                                                                                                                     | Checked by                     |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| G9  | Every lesson passes the schema: a known chapter per step, one callout, at most three paragraphs, word limits, a recap as the last step                                                                                                   | the curriculum test            |
+| G10 | A number, date, price or product name in a lesson is a `fact(...)`, and every fact has a source                                                                                                                                          | a content script               |
+| G11 | A `fast` fact or lesson was reviewed in the last 90 days                                                                                                                                                                                 | a content script, also nightly |
+| G12 | Part ids are unique in a scene; a link joins two parts that exist; every metric has a value in every step; a diagnosis has its fault and clues at parts of the scene and does not highlight the fault; a lesson has two recall questions | the curriculum test            |
+| G13 | The same configuration and seed give the same run; a recorded run a lesson uses still matches                                                                                                                                            | the simulator test             |
+| G14 | The first frame of every step matches its snapshot                                                                                                                                                                                       | the scene test                 |
+| G15 | A published lesson id or step id is never removed or renamed                                                                                                                                                                             | a script against `main`        |
+| G16 | Interface text comes from the message files; a translated lesson has no key the English lesson lacks                                                                                                                                     | a localization script          |
 
 Process:
 
@@ -134,16 +138,17 @@ Never weaken a gate to get green.
 
 Use Node 26 (`.nvmrc`) and Bun.
 
-| Command             | What                                                                |
-| ------------------- | ------------------------------------------------------------------- |
-| `bun run dev:web`   | the course on :3001. It needs no server and no database             |
-| `bun run dev`       | web and server (the server needs `bun run db:start`)                |
-| `bun run fix`       | format and lint-fix                                                 |
-| `bun run check`     | format and lint, without fixing                                     |
-| `bun run lint:arch` | the import boundaries (G1-G5)                                       |
-| `bun run typecheck` | type check every package; it also builds and prerenders the web app |
-| `bun run test`      | every test: scene, curriculum, simulator, player, progress          |
-| `bun run ci`        | all of the above                                                    |
+| Command             | What                                                                        |
+| ------------------- | --------------------------------------------------------------------------- |
+| `bun run dev:web`   | the course on :3001. It needs no server and no database                     |
+| `bun run dev`       | web and server (the server needs `bun run db:start`)                        |
+| `bun run fix`       | format and lint-fix                                                         |
+| `bun run check`     | format and lint, without fixing                                             |
+| `bun run lint:arch` | the import boundaries (G1-G5)                                               |
+| `bun run typecheck` | type check every package; it also builds and prerenders the web app         |
+| `bun run test`      | every test: scene, curriculum, simulator, player, progress                  |
+| `bun run ci`        | all of the above                                                            |
+| `bun run course:md` | write the whole course to `COURSE.md` (not in git), for a reader or a model |
 
 After a deliberate change to a drawing, update the snapshots with
 `bunx vitest run -u` and look at the difference before you commit it.

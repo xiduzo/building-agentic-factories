@@ -23,6 +23,32 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "01-the-model-call",
+  recall: [
+    {
+      answer:
+        "A change at the top makes all the text after it new. Keep the start the same, and add new things at the end.",
+      options: [
+        "A change at the top makes all the text after it new",
+        "The time uses many tokens",
+        "The cache works only for short requests",
+      ],
+      question:
+        "A team puts the current time in the first line of each request. The long instructions come after it. Their cost for cached text goes up. Why?",
+      right: 0,
+    },
+    {
+      answer:
+        "The room and the attention that the start uses. Cached text still fills the window, and the model still reads it.",
+      options: [
+        "The price of the start",
+        "The time that the provider needs",
+        "The room and the attention that the start uses",
+      ],
+      question:
+        "The cache makes the shared start of your calls cheap. What does the cache not change?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -65,6 +91,7 @@ export default defineLesson({
           text: "A model keeps nothing between calls. Thus, for each question it reads the handbook again from the first word, and you pay for all of it as input.",
         },
         "Ten questions cause ten reads of the handbook. Almost all of the bill is for the same pages, again and again.",
+        "Perhaps your team pays per seat and sees no bill for each call. Then the cost that you meet is a usage limit. The same pages use up that limit too.",
       ],
       callout:
         "In a long chat, you pay mostly for text that the model read before.",
@@ -101,7 +128,7 @@ export default defineLesson({
           text: "The provider of the model can keep the work that it did on the start of a call. This store is a cache.",
         },
         "When the next call starts with exactly the same text, the provider uses that work again and reads only the new text. The model gets the same text as before, so the cache does not change its answer.",
-        "The first call fills the cache. Some providers charge a small extra amount for that call.",
+        "The first call fills the cache. Some providers charge more for that call, and more again for a cache that lasts longer.",
       ],
       callout:
         "A cache keeps the work on a start that repeats. Then the next call does not do that work again.",
@@ -157,7 +184,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "The model reads only the new question at full price. The reply also starts sooner.",
+          text: "The model reads only the text after the start at full price: the chat up to now and the new question. The reply also starts sooner.",
         },
         "The cache does not last. If nobody asks for some time, the cache goes away and the next call fills it again.",
       ],
@@ -212,7 +239,7 @@ export default defineLesson({
         },
         {
           at: "cache",
-          text: "The match starts at the first word and stops at the first difference. Now the first line is different on each call. No text after it matches, and the model reads the handbook at full price again.",
+          text: "The provider stores the start at set points. A call matches up to the last stored point before the first difference. Now the first line is different on each call, so nothing matches. The model reads the handbook at full price again.",
         },
       ],
       callout:
@@ -228,7 +255,7 @@ export default defineLesson({
       metrics: { cached: 0, cost: 13, full: 10_400, hit: "no" },
       predict: {
         answer:
-          "None of it. The match starts at the first word and stops at the first difference, so no text after the first line matches.",
+          "None of it. The match starts at the first word and runs only to the last stored point before the first difference. No stored point comes before the first line, so nothing matches.",
         options: ["All of it except the first line", "None of it", "All of it"],
         question:
           "You put the date and time in the first line of the start. The handbook after that line stays the same. How much of the start still matches the cache?",
@@ -329,7 +356,7 @@ export default defineLesson({
           at: "app",
           text: "The last lesson said: leave out what a call does not need. But when you remove old messages, the text before the newest messages changes. That breaks the match too.",
         },
-        "Thus a more focused context and a cheaper context work against each other. Each clean-up costs one full read.",
+        "Thus a more focused context and a cheaper context work against each other. Each clean-up costs one full read. A change to the settings of a call or to its list of tools also breaks the match. Later lessons show both.",
       ],
       callout:
         "A change to earlier text loses the cache from that point on. Change earlier text seldom, and only for a reason.",
@@ -406,11 +433,11 @@ export default defineLesson({
     {
       body: [
         "Each call reads its start again. A cache keeps the work on a start that is exactly the same, and the provider bills it at a fraction of the price.",
-        "The match starts at the top and stops at the first difference. Put stable text first and add only at the end.",
+        "The match starts at the top and runs to the last stored point before the first difference. Put stable text first and add only at the end.",
         "A cached start is cheaper. It is not shorter: it still fills the window.",
       ],
       callout:
-        "Next: two settings on a call. How hard the model thinks, and what shape its answer has.",
+        "Next: three settings on a call. Which model answers, how hard it thinks, and what shape its answer has.",
       changed: [],
       chapter: "recap",
       id: "recap",

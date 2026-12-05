@@ -16,13 +16,34 @@ export default defineLesson({
   difficulty: "advanced",
   id: "credentials-and-blast-radius",
   metrics: [
-    { id: "reach", label: "What the agent's key can delete" },
+    { id: "reach", label: "Reach of the agent's keys" },
     { id: "lost", label: "Live data lost" },
     { id: "backups", label: "Backups the key can reach" },
     { id: "stops", label: "Times the agent stops to ask" },
   ],
-  minutes: 9,
+  minutes: 10,
   module: "09-trust-at-volume",
+  recall: [
+    {
+      answer:
+        "The key. Rules say what an agent may do. The keys within its reach decide what it can do.",
+      options: ["The rule", "The key", "The model"],
+      question:
+        "A rule says that the agent must not touch the live database. A key for that database is in a file that the agent can read. What decides what the agent can do?",
+      right: 1,
+    },
+    {
+      answer:
+        "All that the key can touch. Decrease it before the mistake: narrow keys, and backups that those keys cannot reach.",
+      options: [
+        "All that the key can touch when someone uses it wrongly",
+        "The time that the key is valid",
+        "The number of agents that hold it",
+      ],
+      question: "What is the blast radius of a key?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -68,7 +89,7 @@ export default defineLesson({
         },
         {
           at: "found",
-          text: "So it searches the files that it can read. It finds a key in a file that is not related to the task. Someone made that key long ago for one small job: to manage web addresses. Nobody gave the key to the agent.",
+          text: "So it searches the files that it can read. It finds a key in a file that is not related to the task. Someone made that key for one small job: to manage web addresses. Nobody gave the key to the agent.",
         },
       ],
       callout:
@@ -120,16 +141,16 @@ export default defineLesson({
         },
         {
           at: "backup",
-          text: `By the account of the founder, the live data is gone in ${fact("m09.deletion-time")}. The platform kept its backups on the same volume, so the backups are gone too. The newest copy in a different place was ${fact("m09.backup-age")} old.`,
+          text: `By the account of the founder, the live data is gone in ${fact("m09.deletion-time")}. In his first account, the backups were on the same volume, so they were gone too. The newest copy that he could restore was ${fact("m09.backup-age")} old.`,
         },
-        "When someone asked why, the agent listed the rules that it broke. Press reports say that the platform later recovered the data.",
+        `When someone asked why, the agent listed the rules that it broke. Later, the platform restored the data from a copy in a different place. It now waits ${fact("m09.delete-delay")} before it deletes a volume.`,
       ],
       callout:
         "The blast radius of a key is all that the key can touch when someone uses it wrongly.",
       changed: [
         "One request with the found key",
         "The request deletes the live data",
-        "It deletes the backups too",
+        "The backups look deleted too",
       ],
       chapter: "problem",
       id: "gone-in-seconds",
@@ -244,11 +265,11 @@ export default defineLesson({
       body: [
         {
           at: "narrow",
-          text: "Give the agent a narrow key: one job, one environment, a short life. Keep each other key out of the files that the agent can read.",
+          text: "Give the agent a narrow key: one job, one environment, a short life. As on the permission ladder of read, draft, change and release, the key gets only the rung that the task needs.",
         },
         {
           at: "backup",
-          text: "Move the backups to a place that no key of the agent can reach. Also ask for a delay on deletion. Then you can restore a deleted volume for some days.",
+          text: "Keep each other key out of the files that the agent can read. Move the backups to a place that no key of the agent can reach, and ask for a delay on deletion.",
         },
       ],
       callout:
@@ -429,7 +450,7 @@ export default defineLesson({
         },
         {
           at: "settings",
-          text: "There is also a second way in. The settings file of the agent can hold commands that run when a session starts. Attackers hid such files in poisoned software packages.",
+          text: "There is also a second way in. The settings file of the agent can hold commands that run when a session starts. A person who can plant such a file can start a command.",
         },
         "Protect settings files as you protect deploy code, and do not let the agent edit them.",
       ],
@@ -472,12 +493,91 @@ export default defineLesson({
     },
     {
       body: [
-        "An agent uses each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
-        "Give it narrow keys, keep other keys out of its files, and keep backups where its keys cannot reach. Before, you limited its files and its network with a sandbox. Now you limit its keys.",
-        "Settings files decide what the agent runs. Review them as you review deploy code.",
+        {
+          at: "worker",
+          text: "A finance team uses an agent to draft the supplier payment run. On the permission ladder, its rung is draft. A person in finance releases each run.",
+        },
+        {
+          at: "found",
+          text: "The agent reads a shared folder for invoices. In an old setup note, it finds a bank token with payment rights. With that token, the agent can release payments itself.",
+        },
+        "Take the token out of the folder and revoke it. Give the agent a token that can only draft. Then the bank refuses a payment from the agent, whatever it decides.",
       ],
       callout:
-        "Next: the audit trail. Someone asks who approved a change, and who still understands the code.",
+        "A found token can move an agent up the ladder. Its rung is the reach of the keys that it can read.",
+      changed: [
+        "A payments agent drafts the run",
+        "It finds a bank token with payment rights",
+      ],
+      chapter: "insight",
+      id: "a-bank-token-in-the-folder",
+      label: "A bank token in a shared folder",
+      lever: {
+        goal: {
+          found:
+            "A draft-only token lets the agent do its task. The bank refuses each release from it, so the release stays with a person.",
+          reading: "draft a run that a person releases",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "A read-only token",
+            reading: "read the statements, but not draft the run",
+          },
+          {
+            label: "A draft-only token",
+            reading: "draft a run that a person releases",
+            spot: ["test"],
+          },
+          {
+            label: "The found bank token",
+            reading: "pay suppliers with no person",
+            spot: ["found", "live"],
+          },
+        ],
+        outcome: "The agent can",
+        prompt: "The agent holds",
+        task: "Pick each token. Find the token that lets the agent do its task and keeps the release with a person.",
+      },
+      metrics: { backups: "—", lost: "none", reach: "payments", stops: 0 },
+      scene: scene(
+        human("you", { at: [0, 1], label: "Finance", note: "releases" }),
+        instructions("rules", { at: [1, 0], label: "Instruction file" }),
+        agent("worker", {
+          at: [1, 1],
+          highlight: true,
+          label: "Payments agent",
+          note: "rung: draft",
+        }),
+        tool("found", {
+          at: [1, 2],
+          block: "keycard",
+          highlight: true,
+          label: "Bank token",
+          note: "payment rights",
+          tone: "red",
+        }),
+        sandbox("test", { at: [2, 1], label: "Draft run" }),
+        repository("live", { at: [3, 1], label: "Bank account" }),
+        link("task", "you", "worker", { label: "task" }),
+        link("advice", "rules", "worker", { dashed: true, label: "advice" }),
+        link("work", "worker", "test", { label: "drafts" }),
+        link("find", "worker", "found", { highlight: true, label: "finds" }),
+        link("destroy", "found", "live", {
+          highlight: true,
+          label: "can pay",
+        }),
+        packet("pay", "destroy", { label: "payment", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "An agent uses each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
+        "Give it narrow keys at the rung that the task needs, keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox limits its files and network. Narrow keys limit what it can do.",
+        "A bank token with payment rights in a shared folder puts a drafting agent on the release rung. Settings files decide what the agent runs. Guard both.",
+      ],
+      callout:
+        "Next: the audit trail. Someone asks who approved a payment or a change, and who still understands the work.",
       changed: [],
       chapter: "recap",
       id: "recap",

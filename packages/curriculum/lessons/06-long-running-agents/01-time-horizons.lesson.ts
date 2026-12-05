@@ -24,20 +24,47 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "06-long-running-agents",
+  recall: [
+    {
+      answer:
+        "The task length at which it succeeds half the time. At the horizon, the agent fails as often as it succeeds.",
+      options: [
+        "The model can work for that long without a stop",
+        "The model always completes tasks of that length",
+        "The task length, in the time of a person, at which the model succeeds half the time",
+      ],
+      question:
+        "A report gives a time horizon of several hours for a model. What does that figure mean?",
+      right: 2,
+    },
+    {
+      answer:
+        "Less. Use the published figure for direction, and your own count for decisions.",
+      options: [
+        "More, because your tasks are real",
+        "Less, because your work is less clean than the test tasks",
+        "The same",
+      ],
+      question:
+        "You plan your own work from a published time horizon. What do you expect on your own tasks?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
+        "This module is about agents that work with nobody watching, for a night or a week. The first question is how long a task an agent can complete.",
         {
           at: "figure",
-          text: `A research group measures the length of the tasks that agents can complete. Its latest report puts the best model at ${fact("m06.horizon-best")}.`,
+          text: `A research group measures the length of the tasks that agents can complete. Its latest report puts the best models between ${fact("m06.horizon-verifiable")} and ${fact("m06.horizon-best")}. The figure changes with the set of test tasks.`,
         },
         {
           at: "jobs",
           text: "You have ten jobs that wait. A colleague needs about one work week for each job. That looks possible, so you hand over all ten to your agent.",
         },
       ],
-      callout: "One number invites you to read it as a promise.",
+      callout: "A figure invites you to read it as a promise.",
       changed: [],
       chapter: "setup",
       id: "a-number-in-a-headline",
@@ -68,7 +95,7 @@ export default defineLesson({
         },
         {
           at: "expert",
-          text: "For each task, it records how long a skilled person needs.",
+          text: "For each task, it records how long a skilled person needs. That person is new to the task, as a new hire or a contractor is.",
         },
         {
           at: "figure",
@@ -111,6 +138,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("out", "agent", "done", { label: "returns" })
@@ -120,13 +148,13 @@ export default defineLesson({
       body: [
         {
           at: "done",
-          text: "Your ten jobs come back. Five are right. Five are wrong, and some of the wrong jobs look complete.",
+          text: "Your ten jobs come back. Only five are right. Five are wrong, and some of the wrong jobs look complete.",
         },
         {
           at: "figure",
           text: "Nothing is wrong with the figure. A fifty-percent horizon says that tasks of this length fail about half the time. You read it as: the agent completes tasks of this length.",
         },
-        "The people who measure it say the same. The figure is not a line below which you can safely hand over work.",
+        "So the figure is not a line below which you can safely hand over work. And your jobs are not test tasks, so they can do worse.",
       ],
       callout: "At the horizon, the agent fails as frequently as it succeeds.",
       changed: ["Ten jobs came back", "Five of them are wrong"],
@@ -141,8 +169,8 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "About five. At the horizon, the agent succeeds half the time, so about half of the jobs fail.",
-        options: ["About ten", "About five", "None"],
+          "At most about five. At the horizon, the agent succeeds on half of the test tasks. Your own jobs can do worse.",
+        options: ["About ten", "At most about five", "None"],
         question:
           "Each of your ten jobs has about the length of the horizon. How many jobs do you expect to come back right?",
         right: 1,
@@ -171,6 +199,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("out", "agent", "done", { highlight: true, label: "returns" }),
@@ -188,6 +217,7 @@ export default defineLesson({
           at: "expert",
           text: `Most of those human times are estimates. In the latest report, only ${fact("m06.horizon-baselined")} of them come directly from people that the group timed on the task.`,
         },
+        "Your colleague knows your work, and the timed person does not. So a job of one week for your colleague is a longer task in the terms of the figure.",
       ],
       callout:
         "The figure gives the task length in human time, and much of that time is an estimate.",
@@ -237,6 +267,7 @@ export default defineLesson({
         }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("out", "agent", "done", { label: "returns" })
@@ -246,11 +277,11 @@ export default defineLesson({
       body: [
         {
           at: "figure",
-          text: `The report gives a range with the figure. For the best model, the range is ${fact("m06.horizon-interval")}.`,
+          text: `The report gives a range with each figure. For the model at ${fact("m06.horizon-best")}, the range is ${fact("m06.horizon-interval")}.`,
         },
         {
           at: "suite",
-          text: "Thus the true value can be a third of the headline, or many times more. For the longest tasks, there are few results to draw the curve through. That end of the curve is uncertain.",
+          text: "Thus the true value can be a third of that figure, or many times more. For the longest tasks, there are few results to draw the curve through. That end of the curve is uncertain.",
         },
       ],
       callout:
@@ -289,6 +320,7 @@ export default defineLesson({
           highlight: true,
           label: "task length",
         }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("out", "agent", "done", { label: "returns" })
@@ -304,7 +336,7 @@ export default defineLesson({
           at: "jobs",
           text: "Your jobs are different. Part of the goal is in your head, the result needs the judgement of a person, and the job touches the work of other people.",
         },
-        "The group reports that agents score lower when a person, not a program, judges the full result.",
+        `The group reports that the scores of agents ${fact("m06.horizon-holistic-drop")} when a person, not a program, judges the full result.`,
       ],
       callout:
         "Expect less on your own messy work than a figure for clean tasks suggests.",
@@ -373,6 +405,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("out", "agent", "done", { label: "returns" })
@@ -382,15 +415,15 @@ export default defineLesson({
       body: [
         {
           at: "jobs",
-          text: "You need most jobs to come back right, not half. Thus you cut each job into pieces of about half a day for a person. Each piece gets a check, as in the last three lessons.",
+          text: `You need most jobs to come back right, not half. The group also publishes an ${fact("m06.horizon-eighty")} horizon. In its first paper, that horizon was ${fact("m06.horizon-eighty-shorter")}. So you cut each job into pieces of half a day.`,
+        },
+        {
+          at: "check",
+          text: "Each piece gets a check, as in the module on proving the work. A month-end close cuts the same way: one reconciliation for each bank account, each with a total that must agree.",
         },
         {
           at: "count",
-          text: "You also keep your own count: of the pieces you hand over, how many come back right? That count is about your work, your agent and your checks.",
-        },
-        {
-          at: "done",
-          text: "Assume that nine in ten now come back right.",
+          text: "You also keep your own count: of the pieces you hand over, how many come back right? Assume nine in ten now do. That count is about your work, your agent and your checks.",
         },
       ],
       callout:
@@ -406,21 +439,21 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Ten jobs of eight pieces each give eighty pieces. You hand over and check each piece. Shorter pieces succeed more frequently, but they cost you more work.",
-          reading: 80,
+            "A job of five days gives ten pieces of half a day. Ten jobs give a hundred pieces. Shorter pieces succeed more frequently, but you hand over and check each piece.",
+          reading: 100,
         },
         kind: "dial",
         min: 1,
         outcome: "Pieces to hand over and check",
         prompt: "Pieces for each job: {{value}}.",
-        readings: [10, 20, 30, 40, 50, 60, 70, 80],
+        readings: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         start: 1,
-        task: "You have ten jobs. Cut each job into more pieces. Find the cut that gives eighty pieces.",
+        task: "You have ten jobs of one work week each. Cut each job into more pieces. Find the cut that gives pieces of half a day.",
       },
       metrics: {
-        handed: 80,
+        handed: 100,
         reading: "a direction",
-        right: 72,
+        right: 90,
         size: "half a day",
       },
       predict: {
@@ -471,6 +504,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("try", "agent", "check", { label: "returns" }),
@@ -519,9 +553,9 @@ export default defineLesson({
         unit: "×",
       },
       metrics: {
-        handed: 80,
+        handed: 100,
         reading: "out of date",
-        right: 72,
+        right: 90,
         size: "half a day",
       },
       scene: scene(
@@ -558,6 +592,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { highlight: true, label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("try", "agent", "check", { label: "returns" }),
@@ -572,15 +607,15 @@ export default defineLesson({
         "The figure doubles in months. Use it for direction, hand over shorter jobs with checks, and count your own results.",
       ],
       callout:
-        "Next: one agent at a time is slow, so you run several. Worktrees, and the limit of your own attention.",
+        "Next: a task too long for one context window, done as a chain of fresh windows.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
       metrics: {
-        handed: 80,
+        handed: 100,
         reading: "a direction",
-        right: 72,
+        right: 90,
         size: "half a day",
       },
       scene: scene(
@@ -596,6 +631,7 @@ export default defineLesson({
         link("timed", "suite", "expert", { label: "how long?" }),
         link("tried", "suite", "agent", { label: "tries each" }),
         link("curve", "expert", "figure", { label: "task length" }),
+        link("score", "agent", "figure", { label: "success or fail" }),
         link("give", "you", "jobs", { label: "hands over" }),
         link("run", "jobs", "agent", { label: "takes" }),
         link("try", "agent", "check", { label: "returns" }),

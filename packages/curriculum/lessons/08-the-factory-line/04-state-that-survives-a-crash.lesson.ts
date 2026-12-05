@@ -22,6 +22,32 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "The invoice can be paid twice. To restart is not to resume. Record the result of each step that touches the outside world before the next step.",
+      options: [
+        "The invoice is paid a second time",
+        "Nothing: the run knows what it did",
+        "The run cannot start again",
+      ],
+      question:
+        "A run pays an invoice, and the machine dies before the run ends. The run starts again from the first step. What can happen?",
+      right: 0,
+    },
+    {
+      answer:
+        "A fixed name. The invoice number is to a payment what the branch name is to a proposed change.",
+      options: [
+        "The time of the action",
+        "The name of the agent",
+        "A fixed name for the action, such as the invoice number",
+      ],
+      question:
+        "What lets the receiver of an action see that the action is a repeat?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -271,7 +297,7 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "The machine dies again at the same point. A new harness starts the run at the first step, but now each step looks in the log first.",
+          text: "The machine dies again at the same point. A new harness starts the run at the first step, but now each step looks in the log first. Each outside action also has a fixed name, such as the branch of the ticket.",
         },
         {
           at: "log",
@@ -279,7 +305,7 @@ export default defineLesson({
         },
         {
           at: "machine",
-          text: "The files come back in a different way: the new machine gets the pushed branch. A run that waits days for review holds no machine at all.",
+          text: "The files of the machine are state too. The replay skips the recorded edits, so the new machine has only what the line pushed. Thus push the branch, or save a snapshot, after each step that edits files.",
         },
       ],
       callout:
@@ -288,6 +314,7 @@ export default defineLesson({
         "A new harness and a new machine continue the run",
         "The log answers for each recorded step",
         "One pull request stays one",
+        "The new machine gets the pushed branch",
       ],
       chapter: "solution",
       id: "replay-skips-what-is-recorded",
@@ -337,7 +364,7 @@ export default defineLesson({
           at: "log",
           text: "Durable is not the same as correct. Suppose that the machine dies after the pull request opens and before the harness writes the entry. The log has no result, so the step runs again.",
         },
-        "The receiver must see the repeat. Give the action a fixed name, such as the branch of the ticket. If a pull request for that branch exists, the step uses it.",
+        "The receiver must see the repeat. Here the fixed name of the action helps. If a pull request for the branch of the ticket exists, the step uses it.",
         {
           at: "code",
           text: "The log also holds what the run saw, not what is true now. While the ticket waited for review, the shared code changed.",
@@ -429,10 +456,105 @@ export default defineLesson({
     {
       body: [
         {
+          at: "tracker",
+          text: "Now the second example. A finance line pays the approved supplier invoices. The payment step sends one invoice to the bank. Then the machine dies, before the harness writes the entry.",
+        },
+        {
+          at: "log",
+          text: "The replay finds no entry, so it sends the payment again. The supplier receives the money twice. Here the repeat costs money, not a second pull request.",
+        },
+        {
+          at: "bank",
+          text: "The repair is the same fixed name. Send the invoice number with each payment. Before it pays, the payment step looks for that number. It refuses a second payment for a number that it already paid.",
+        },
+      ],
+      callout:
+        "The invoice number is to a payment what the branch name is to a pull request: a fixed name that lets the receiver see a repeat.",
+      changed: [
+        "A payment run replaces the code",
+        "The crash comes between the payment and its entry",
+        "The invoice number is the fixed name",
+      ],
+      chapter: "insight",
+      id: "an-invoice-paid-twice",
+      label: "An invoice paid twice",
+      lever: {
+        goal: {
+          found:
+            "The invoice number is the same in each try, so the payment step sees that it already paid. A new time or a new run number is different in each try, so it shows nothing.",
+          reading: "paid once: the second try finds the number",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The time of the payment",
+            reading: "paid twice: each try has a new time",
+          },
+          {
+            label: "The number of the run",
+            reading: "paid twice: the restart is a new run",
+            spot: ["harness"],
+          },
+          {
+            label: "The invoice number",
+            reading: "paid once: the second try finds the number",
+            spot: ["bank"],
+          },
+        ],
+        outcome: "After the crash, the supplier is",
+        prompt: "Each payment carries",
+        task: "Pick each name. Find the name that stays the same when the step runs again.",
+      },
+      metrics: { after: "resumes", prs: 1, recorded: 15, repaid: 0 },
+      scene: scene(
+        queue("tracker", {
+          at: [0, 1],
+          label: "Approved invoices",
+          level: 0.5,
+        }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        sandbox("machine", {
+          at: [2, 1],
+          block: "server",
+          label: "Machine",
+          note: "died",
+          tone: "red",
+        }),
+        repository("log", {
+          at: [1, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Event log",
+          note: "entry missing",
+          tone: "amber",
+        }),
+        app("bank", {
+          at: [4, 1],
+          block: "filebox",
+          highlight: true,
+          label: "Payment step",
+          note: "knows the number",
+          tone: "green",
+        }),
+        human("supplier", { at: [5, 1], label: "Supplier" }),
+        link("ticket", "tracker", "harness", { label: "invoice" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("act", "harness", "machine", { label: "runs tools" }),
+        link("record", "harness", "log", { dashed: true, label: "records" }),
+        link("pay", "machine", "bank", { highlight: true, label: "pays" }),
+        link("money", "bank", "supplier", { label: "money" }),
+        packet("first", "pay", { at: 0.7, label: "invoice number" }),
+        packet("second", "pay", { at: 0.3, label: "same number", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "log",
           text: "With the log outside, the parts separate. The record of the run stays. You can replace the harness and the machine, on a different host if necessary.",
         },
-        "The record can be light. One published orchestrator keeps no database of its own. After a restart, it reads the tracker and the workspaces that it left on disk. Choose the smallest record that lets your runs resume.",
+        "The record can be light. One published orchestrator keeps no database. After a restart, it reads the tracker and the workspaces that it kept on disk, so that disk must survive. Choose the smallest record that lets your runs resume.",
       ],
       callout:
         "Keep the record of a run apart from the things that can die. Then you can discard each machine.",
@@ -479,12 +601,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A run that dies and starts again repeats its marks on the outside world. It pushes again, opens a second pull request and pays again for each model call.",
+        "A run that dies and starts again repeats its marks on the outside world. It opens a second pull request, pays a supplier twice and pays again for each model call.",
         "Record the result of each such step in an event log outside the machine. After a crash, the run replays from the first step and does not repeat a recorded step.",
-        "Durable is not correct. A repeated action needs a fixed name that the receiver knows, and the world changes while a run waits.",
+        "Durable is not correct. A repeated action needs a fixed name that the receiver knows: the branch of the ticket, or the invoice number of a payment. And the world changes while a run waits.",
       ],
       callout:
-        "Next: runs resume now, and many still end blocked. The cause is in the repository.",
+        "Next: runs resume now, and many still end blocked. The cause is in the workspace where the agent works.",
       changed: [],
       chapter: "recap",
       id: "recap",

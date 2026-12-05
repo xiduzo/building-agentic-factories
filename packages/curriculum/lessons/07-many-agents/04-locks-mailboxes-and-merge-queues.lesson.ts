@@ -16,18 +16,45 @@ export default defineLesson({
   id: "locks-mailboxes-and-merge-queues",
   metrics: [
     { id: "pace", label: "Pace, in agents' worth of work" },
-    { id: "twice", label: "Tasks done twice" },
+    { id: "waiting", label: "Agents that wait" },
     { id: "broken", label: "Times the main line broke" },
     { id: "queued", label: "Changes waiting to merge" },
   ],
   minutes: 10,
   module: "07-many-agents",
+  recall: [
+    {
+      answer:
+        "A merge queue. Tests on a branch prove the change alone. They say nothing about the change next to it.",
+      options: [
+        "A lock on the full repository",
+        "A merge queue that tests each change together with the changes before it",
+        "A second test run on each branch",
+      ],
+      question:
+        "Each of two changes passes its tests on its own branch. Together they break the product. Which part catches this before it reaches the main line?",
+      right: 1,
+    },
+    {
+      answer:
+        "They become a line. Lock the smallest thing for the shortest time.",
+      options: [
+        "They become a line: one works, and nine wait",
+        "They work at full speed",
+        "They clash more often",
+      ],
+      question:
+        "One lock protects the full shared workspace. What happens to ten agents?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "Three agents work on the shop in one repository. This time no planner divides the work. One shared file lists the open tasks.",
-        "Each agent reads the file, picks a task, writes its name next to the task and starts. Each finished change merges into the main line, the version of the code that counts.",
+        "Three agents work on the shop in one repository. One shared file lists the open tasks. Each agent picks a task, writes its name next to it and starts.",
+        "Each finished change merges into the main line: the version of the code that counts.",
+        "You know the first risk from task graphs: two agents read the list in the same second, and both take the same task. The oldest answer to that is a lock.",
       ],
       callout:
         "Agents that share work must agree on two things: who does what, and what goes into the main line.",
@@ -35,7 +62,7 @@ export default defineLesson({
       chapter: "setup",
       id: "one-shared-plan",
       label: "One shared plan, equal agents",
-      metrics: { broken: 0, pace: 3, queued: 0, twice: 0 },
+      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
@@ -57,59 +84,6 @@ export default defineLesson({
     {
       body: [
         {
-          at: "plan",
-          text: "Two agents read the file in the same second. Both see that the search task is free. Both write their name. The second save removes the first name.",
-        },
-        {
-          at: "a1",
-          text: "Both agents build the search. One of the two results is of no use.",
-        },
-      ],
-      callout:
-        "An agent first reads a shared list and then writes to it. Those are two steps, and another agent can act between them.",
-      changed: ["Two agents pick the same task", "They do the work twice"],
-      chapter: "problem",
-      id: "the-same-task-twice",
-      label: "Two agents take the same task",
-      metrics: { broken: 0, pace: 2, queued: 0, twice: 1 },
-      predict: {
-        answer:
-          "Both agents take the same task. Each agent sees a free task before the other agent writes its name.",
-        options: [
-          "Both agents take the same task",
-          "The file refuses the second reader",
-          "The second agent sees the first name",
-        ],
-        question:
-          "Each agent reads the shared file, picks a free task and writes its name next to it. Two agents read the file in the same second. What happens?",
-        right: 0,
-      },
-      scene: scene(
-        instructions("plan", {
-          at: [0, 1],
-          block: "checklist",
-          highlight: true,
-          label: "Shared plan",
-          note: "two names",
-          tone: "red",
-        }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "search" }),
-        agent("a2", { at: [2, 1], label: "Agent", note: "search" }),
-        agent("a3", { at: [2, 2], label: "Agent", note: "the cart" }),
-        repository("main", { at: [5, 1], label: "Main line" }),
-        link("pick-1", "a1", "plan", { highlight: true, label: "picks" }),
-        link("pick-2", "a2", "plan", { highlight: true, label: "picks" }),
-        link("pick-3", "a3", "plan", { label: "picks" }),
-        link("land-1", "a1", "main", { label: "merges" }),
-        link("land-2", "a2", "main", { label: "merges" }),
-        link("land-3", "a3", "main", { label: "merges" }),
-        packet("name-1", "pick-1", { label: "mine", tone: "red" }),
-        packet("name-2", "pick-2", { label: "mine", tone: "red" })
-      ),
-    },
-    {
-      body: [
-        {
           at: "lock",
           text: "A lock is like the one key to a meeting room. The agent that holds it can change the plan file. All other agents wait until the key is back.",
         },
@@ -124,7 +98,7 @@ export default defineLesson({
       chapter: "technique",
       id: "a-lock-on-the-plan",
       label: "A lock on the plan",
-      metrics: { broken: 0, pace: 3, queued: 0, twice: 0 },
+      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
@@ -181,7 +155,7 @@ export default defineLesson({
         start: 3,
         task: "The numbers are an example. One agent holds the lock while it thinks. Make the team as large as you can. Find how many agents work and how many wait.",
       },
-      metrics: { broken: 0, pace: 1, queued: 0, twice: 0 },
+      metrics: { broken: 0, pace: 1, queued: 0, waiting: 2 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
@@ -214,27 +188,23 @@ export default defineLesson({
       body: [
         {
           at: "tasks",
-          text: "Divide the one plan into separate tasks. Each task has a state: waiting, in progress or done. A task can also wait for another task.",
-        },
-        {
-          at: "a1",
-          text: "An agent claims one task. The harness makes that one step safe, so two agents cannot get the same task. No agent holds a lock while it thinks.",
+          text: "Task graphs already have the answer to the claim. The tracker sets the owner and the status in one safe step. So lock only that one step, not the plan while an agent thinks.",
         },
         {
           at: "mail",
-          text: "For all other things, agents write to each other. Each agent has a mailbox, and a note goes to the agent that it concerns.",
+          text: "Agents also need to tell each other things: a question, a finding, a warning. For these, each agent has a mailbox. A note goes to the agent that it concerns, not into a shared file.",
         },
       ],
       callout:
         "Lock the smallest thing for the shortest time. Send a message, do not share a file.",
       changed: [
-        "The plan becomes a list of separate tasks",
-        "Each agent claims one task",
+        "The plan becomes a task list with safe claims",
+        "Each agent gets a mailbox",
         "A note goes from one agent to another",
       ],
       chapter: "technique",
       id: "a-task-list-and-mailboxes",
-      label: "A task list with small claims",
+      label: "Small claims, and a mailbox for the rest",
       lever: {
         goal: {
           found:
@@ -263,10 +233,10 @@ export default defineLesson({
         prompt: "An agent wants to",
         task: "Pick each need of an agent. Find the need that does not go to the task list.",
       },
-      metrics: { broken: 0, pace: 3, queued: 0, twice: 0 },
+      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       predict: {
         answer:
-          "Only the claim of one task, and only for the moment of the claim. Each task is its own item, so agents on different tasks never wait for each other.",
+          "Only the claim of one task, and only for the moment of the claim. This is the safe claim of a task graph. Agents on different tasks never wait for each other.",
         options: [
           "Only the claim of one task",
           "The whole plan, with a time limit",
@@ -284,7 +254,12 @@ export default defineLesson({
           level: 0.6,
           tone: "green",
         }),
-        queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
+        queue("mail", {
+          at: [1, 2],
+          highlight: true,
+          label: "Mailboxes",
+          level: 0.2,
+        }),
         agent("a1", { at: [2, 0], label: "Agent", note: "search" }),
         agent("a2", { at: [2, 1], label: "Agent", note: "the cart" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "gift option" }),
@@ -303,13 +278,117 @@ export default defineLesson({
     {
       body: [
         {
+          at: "a2",
+          text: "The cart agent finds a fault in the gift option: the cart counts the gift price two times. The gift option is the task of another agent.",
+        },
+        {
+          at: "mail",
+          text: "The cart agent writes a short note to the gift agent: what it saw, where, and how to see it again. Then it goes back to the cart.",
+        },
+        {
+          at: "a3",
+          text: "The gift agent reads the note at its next step and repairs its own work. Each task still has one writer.",
+        },
+      ],
+      callout:
+        "A finding goes to the owner of the work. The agent that finds a fault does not repair work that is not its own.",
+      changed: [
+        "The cart agent finds a fault",
+        "A note goes to the gift agent",
+        "The owner repairs its own work",
+      ],
+      chapter: "technique",
+      id: "a-note-to-the-owner",
+      label: "A note to the owner of the work",
+      lever: {
+        goal: {
+          found:
+            "Each note goes into the context of each agent that reads it. A note to the owner reaches the one agent that needs it and costs no other agent anything.",
+          reading: "the one agent that needs it reads it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Every other agent",
+            reading: "two agents read it, and one needs it",
+            spot: ["a1", "a3"],
+          },
+          {
+            label: "The shared plan",
+            reading: "it waits until an agent reads the plan",
+            spot: ["tasks"],
+          },
+          {
+            label: "The gift agent",
+            reading: "the one agent that needs it reads it",
+            spot: ["a3"],
+          },
+        ],
+        outcome: "The result",
+        prompt: "The cart agent sends its note to",
+        task: "Pick each address for the note. Find the one that reaches the owner and fills no other context.",
+      },
+      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
+      predict: {
+        answer:
+          "It sends a note to the gift agent. If it repairs the gift option itself, that work has two writers, and their decisions can clash, as with the single writer.",
+        options: [
+          "It repairs the gift option",
+          "It sends a note to the gift agent",
+          "It does nothing: not its task",
+        ],
+        question:
+          "The cart agent sees that the cart counts the gift price two times. The gift option is the task of another agent. What does the cart agent do?",
+        right: 1,
+      },
+      scene: scene(
+        queue("tasks", { at: [0, 1], label: "Task list", level: 0.6 }),
+        queue("mail", {
+          at: [1, 2],
+          highlight: true,
+          label: "Mailboxes",
+          level: 0.4,
+        }),
+        agent("a1", { at: [2, 0], label: "Agent", note: "search" }),
+        agent("a2", {
+          at: [2, 1],
+          highlight: true,
+          label: "Agent",
+          note: "finds a fault",
+        }),
+        agent("a3", {
+          at: [2, 2],
+          highlight: true,
+          label: "Agent",
+          note: "the owner",
+          tone: "green",
+        }),
+        repository("main", { at: [5, 1], label: "Main line" }),
+        link("claim-1", "a1", "tasks", { label: "claims" }),
+        link("claim-2", "a2", "tasks", { label: "claims" }),
+        link("claim-3", "a3", "tasks", { label: "claims" }),
+        link("send", "a2", "mail", { highlight: true, label: "writes" }),
+        link("deliver", "mail", "a3", {
+          highlight: true,
+          label: "to one agent",
+        }),
+        link("land-1", "a1", "main", { label: "merges" }),
+        link("land-2", "a2", "main", { label: "merges" }),
+        link("land-3", "a3", "main", { label: "merges" }),
+        packet("note", "deliver", { label: "gift price", tone: "blue" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "a1",
-          text: "Now the work really runs in parallel. One agent renames the price field. Another agent adds a gift option that reads the old name. Each change passes its tests on its own branch.",
+          text: "Now the work really runs in parallel. One agent renames the price field. It sends no note, because it does not know that the gift option reads the old name. Each change passes its tests on its own branch.",
         },
         {
           at: "main",
           text: "Both changes merge. No lines clash, so there is no conflict. But together the changes do not work, and the main line is broken for all agents.",
         },
+        "The same happens in a shared budget. One person renames a column. The formula of another person still reads the old name. Each sheet is right alone and wrong together.",
       ],
       callout:
         "Tests on a branch prove the change alone. They say nothing about the change next to it.",
@@ -320,7 +399,7 @@ export default defineLesson({
       chapter: "problem",
       id: "two-good-changes-break-main",
       label: "Two good changes break the main line",
-      metrics: { broken: 1, pace: 3, queued: 0, twice: 0 },
+      metrics: { broken: 1, pace: 3, queued: 0, waiting: 0 },
       predict: {
         answer:
           "The main line breaks. Each test run saw one change alone. No test saw the two changes together.",
@@ -366,12 +445,9 @@ export default defineLesson({
         },
         {
           at: "tests",
-          text: "The queue tests each change on top of the main line and the changes ahead of it. If the tests pass, the change merges. If they fail, the change leaves the queue and returns to its agent.",
+          text: "The queue tests each change on top of the main line and the changes ahead of it. A change that passes merges in its turn. A change that fails, here the gift option, returns to its agent.",
         },
-        {
-          at: "a3",
-          text: "The gift option now fails in the queue, before it can break the main line.",
-        },
+        "In the budget, the same idea is one change at a time into the master version. Each change is checked against the version that is there now, not against an old copy.",
       ],
       callout:
         "A merge queue tests each change the way it will arrive: together with all changes before it.",
@@ -381,7 +457,7 @@ export default defineLesson({
       ],
       chapter: "solution",
       id: "a-queue-that-merges-one-at-a-time",
-      label: "A queue that merges one at a time",
+      label: "A queue that merges in order",
       lever: {
         goal: {
           found:
@@ -405,7 +481,7 @@ export default defineLesson({
         prompt: "The order in the queue is",
         task: "Change the order of the two changes in the queue. Find which change the queue sends back each time.",
       },
-      metrics: { broken: 0, pace: 3, queued: 2, twice: 0 },
+      metrics: { broken: 0, pace: 3, queued: 2, waiting: 0 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -434,7 +510,7 @@ export default defineLesson({
         link("in-1", "a1", "mq", { label: "joins" }),
         link("in-2", "a2", "mq", { label: "joins" }),
         link("in-3", "a3", "mq", { label: "joins" }),
-        link("test", "mq", "tests", { label: "one at a time" }),
+        link("test", "mq", "tests", { label: "in order" }),
         link("pass", "tests", "main", { label: "if green" }),
         packet("change-1", "pass", { label: "new name", tone: "green" }),
         packet("change-3", "in-3", { at: 0.2, label: "failed", tone: "red" })
@@ -444,38 +520,42 @@ export default defineLesson({
       body: [
         {
           at: "tests",
-          text: "Each change now waits for a full test run. If the tests are slow, or fail often, the queue grows faster than it empties.",
+          text: "The queue tests several changes at the same time, each on top of the changes ahead of it. But when one change fails, each change behind it must run its tests again, without the failed change.",
         },
         {
           at: "mq",
-          text: "One team with hundreds of agents removed its one merge agent for this reason. They accept that the code is broken for short moments, and later work repairs it. They describe it as research, not a product.",
+          text: "One team with hundreds of agents removed its one merge agent, because all work had to pass through it. They accept that the code is broken for short moments, and later work repairs it. They describe it as research.",
         },
         {
           at: "tasks",
-          text: "The task list has a weak point too. The makers of one such tool warn that an agent sometimes forgets to mark a task done. Then the tasks that wait for it stay blocked.",
+          text: `The task list keeps its weak point from task graphs. The makers of one such tool warn that an agent ${fact("m07.task-status-lag")} forgets to mark a task done, and the tasks behind it stay blocked.`,
         },
       ],
       callout:
         "Each way to coordinate is a place where work can wait. Watch the wait, not only the rule.",
-      changed: ["The merge queue fills", "Agents wait for their turn"],
+      changed: [
+        "A change in the queue fails",
+        "The changes behind it test again",
+        "Agents wait for their turn",
+      ],
       chapter: "trade-off",
       id: "the-queue-is-one-lane",
-      label: "The queue is one lane",
+      label: "A failure sends the rest back",
       lever: {
         goal: {
           found:
-            "The queue merges one change for each test run. It stays level only when changes arrive no faster than the tests finish.",
+            "A failure sends each change behind it back to test again. A failure at the end of the queue costs nothing more. Slow tests, or tests that fail often, cost the most in a long queue.",
           reading: 0,
         },
         kind: "dial",
-        min: 1,
-        outcome: "Changes added to the wait in each test run",
-        prompt: "During one test run, {{value}} changes join the queue.",
-        readings: [0, 1, 2, 3, 4],
+        min: 0,
+        outcome: "Changes that must test again",
+        prompt: "The change that fails has {{value}} changes behind it.",
+        readings: [0, 1, 2, 3, 4, 5, 6],
         start: 3,
-        task: "The numbers are an example. One change leaves the queue for each test run. Find the rate at which the queue stops its growth.",
+        task: "The numbers are an example. Move the change that fails along the queue. Find the place where its failure costs the least.",
       },
-      metrics: { broken: 0, pace: 2, queued: 9, twice: 0 },
+      metrics: { broken: 0, pace: 2, queued: 9, waiting: 3 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -502,7 +582,7 @@ export default defineLesson({
         link("in-3", "a3", "mq", { label: "joins" }),
         link("test", "mq", "tests", {
           highlight: true,
-          label: "one at a time",
+          label: "in order",
         }),
         link("pass", "tests", "main", { label: "if green" }),
         packet("slow", "test", { label: "waiting", tone: "red" })
@@ -510,9 +590,9 @@ export default defineLesson({
     },
     {
       body: [
-        "One lock on a shared plan makes many agents as slow as a few.",
-        "A task list with small claims says who does what. Messages carry the other things.",
-        "A merge queue tests each change together with the changes ahead of it and merges one at a time. It keeps the main line whole, and it makes changes wait.",
+        "One lock on a shared plan makes many agents as slow as a few. Lock only the claim of one task.",
+        "A mailbox carries the rest. A note goes to the agent that owns the work, and the owner repairs it.",
+        "A merge queue tests each change together with the changes ahead of it. It keeps the main line, or the master budget, whole. A failure sends the changes behind it back to test again.",
       ],
       callout:
         "Next: all these agents use tokens. What does the team cost against one agent alone?",
@@ -520,7 +600,7 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { broken: 0, pace: 2, queued: 9, twice: 0 },
+      metrics: { broken: 0, pace: 2, queued: 9, waiting: 3 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -538,7 +618,7 @@ export default defineLesson({
         link("in-1", "a1", "mq", { label: "joins" }),
         link("in-2", "a2", "mq", { label: "joins" }),
         link("in-3", "a3", "mq", { label: "joins" }),
-        link("test", "mq", "tests", { label: "one at a time" }),
+        link("test", "mq", "tests", { label: "in order" }),
         link("pass", "tests", "main", { label: "if green" })
       ),
     },

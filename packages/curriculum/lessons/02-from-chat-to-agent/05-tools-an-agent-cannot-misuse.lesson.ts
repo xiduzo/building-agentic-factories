@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "A small number of tools shaped like the tasks. Each tool is a choice that the model must make, and tools that sound alike invite the wrong choice.",
+      options: [
+        "A small number of tools, each shaped like a task of the agent",
+        "More tools, each for a smaller action",
+        "A stronger model",
+      ],
+      question:
+        "An agent often picks the wrong tool from a long list of tools that sound alike. What is the best first repair?",
+      right: 0,
+    },
+    {
+      answer:
+        "What was wrong and how to do it right. The agent reads the message as a tool result, and can correct its next request.",
+      options: [
+        "Only a code for the error",
+        "An apology",
+        "What was wrong, and how to do it right",
+      ],
+      question:
+        "A tool refuses a request from the agent. What must the error message hold?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -61,6 +87,7 @@ export default defineLesson({
           label: "Delete event",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" })
@@ -124,6 +151,7 @@ export default defineLesson({
           label: "Delete event",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -187,6 +215,7 @@ export default defineLesson({
           label: "Delete event",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -207,6 +236,7 @@ export default defineLesson({
           at: "input",
           text: "The work to join small steps now happens in the tool, in code. The model makes one choice among a small number of clear tools, and fewer descriptions fill the context.",
         },
+        "Give each tool a clear name and a description that says when to use it and when not to. Tools that sound alike invite the wrong choice.",
       ],
       callout:
         "Give the agent a small number of tools shaped like its tasks. Do not give it the full system one function at a time.",
@@ -246,7 +276,7 @@ export default defineLesson({
           "Offer fewer tools, each shaped like a full task such as the move of a meeting. The small steps happen in the tool.",
         options: [
           "Offer fewer tools, each for a full task",
-          "Write a longer description for each tool",
+          "Add more small tools",
           "Add a tool that picks the right tool",
         ],
         question:
@@ -271,6 +301,7 @@ export default defineLesson({
           label: "Move meeting",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -309,6 +340,7 @@ export default defineLesson({
         }),
         tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -362,6 +394,7 @@ export default defineLesson({
           tone: "amber",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -374,7 +407,7 @@ export default defineLesson({
         "A mistake that the model cannot make is better than a good error. Look at each value that the model fills in, and ask how it can go wrong.",
         {
           at: "schedule",
-          text: "The room was free text, so the model invented rooms. Make the room a pick from the list of real rooms. The person who books was a field, so the model could book in another name. Let your code fill in that field.",
+          text: "The room was free text, so the model invented rooms. Make the room a pick from the list of real rooms. The person who books was a field, so the model could book in another name. Let your code or automation tool fill it in.",
         },
       ],
       callout:
@@ -433,11 +466,12 @@ export default defineLesson({
           note: "fixed choices",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("runmove", "harness", "move", { highlight: true, label: "runs" }),
-        packet("answer", "ask", { label: "moved", tone: "green" })
+        packet("answer", "reply", { label: "moved", tone: "green" })
       ),
     },
     {
@@ -495,6 +529,7 @@ export default defineLesson({
         }),
         tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -526,6 +561,7 @@ export default defineLesson({
         }),
         tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),

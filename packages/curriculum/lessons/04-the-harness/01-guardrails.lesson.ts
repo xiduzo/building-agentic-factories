@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "04-the-harness",
+  recall: [
+    {
+      answer:
+        "A check in the harness. The model decides what to ask for. The harness decides what happens.",
+      options: [
+        "A check in the harness that each tool request must pass",
+        "The rule in capital letters",
+        "The rule at the top of the file",
+      ],
+      question:
+        "The instruction file says: never send mail to customers. The agent sends one anyway. Which change makes the rule hold each time?",
+      right: 0,
+    },
+    {
+      answer:
+        "It must stand before each route. A guardrail covers only the routes that you thought of.",
+      options: [
+        "Guardrails do not work",
+        "The model became smarter",
+        "A guardrail must stand before each route to the thing that you protect",
+      ],
+      question:
+        "A guardrail blocks the mail tool. The agent still sends a message through a different tool. What does this show?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -165,6 +191,7 @@ export default defineLesson({
           text: "Put the rule where it can hold: in the harness, between the request and the tool. This check is a guardrail.",
         },
         "A guardrail examines each request before a tool runs. It has three answers: allow the request, ask a person, or refuse the request.",
+        "Elsewhere, guardrail also means a check on what goes in and what comes out, such as a check that a reply holds no personal data and breaks no brand rule. This course uses the word for the check before a tool.",
       ],
       callout:
         "A guardrail is a check in the harness that every tool request must pass.",
@@ -295,75 +322,73 @@ export default defineLesson({
     {
       body: [
         {
-          at: "you",
-          text: "A guardrail has a price. If it asks too often, you stop reading. You approve by habit, and the check has no value. If it refuses too much, the agent cannot do its work.",
+          at: "guardrail",
+          text: "A guardrail has a price. If it refuses too much, it stops honest work too. Refuse every mail, and the agent cannot answer one customer.",
         },
         {
-          at: "guardrail",
-          text: "A guardrail also covers only the routes that you thought of. If the agent can reach a customer by a different route, this guardrail does not see it.",
+          at: "form",
+          text: "A guardrail also covers only the routes that you thought of. If the agent can reach a customer by a different route, such as the contact form of a web shop, this guardrail does not see it.",
         },
+        "A guardrail that asks you has a price of its own. The next lesson shows it.",
       ],
       callout:
-        "Ask rarely, and only for what matters. A person who approves everything is not a check.",
-      changed: ["The guardrail asks about everything", "You approve by habit"],
+        "Put a guardrail before every route to the thing that you protect, and refuse only what must never happen.",
+      changed: [
+        "A second route to the customer appears",
+        "The guardrail does not stand before it",
+      ],
       lever: {
         goal: {
           found:
-            "A question that comes rarely still gets your attention. Ask only before the requests that matter.",
-          reading: "you read the draft",
+            "A guardrail sees only the tool that it stands before. Every other route to a customer needs its own rule, or the agent must not have that route.",
+          reading: "the guardrail checks it",
         },
         kind: "choice",
         options: [
           {
-            label: "Every tool request",
-            reading: "you approve by habit",
-            spot: ["you"],
+            label: "A web form",
+            reading: "no check sees it",
+            spot: ["form"],
           },
           {
-            label: "No request",
-            reading: "the mail goes out unread",
-            spot: ["mail"],
+            label: "A reply in a chat",
+            reading: "no check sees it",
           },
           {
-            label: "Only the mail tool",
-            reading: "you read the draft",
-            spot: ["guardrail"],
+            label: "The mail tool",
+            reading: "the guardrail checks it",
+            spot: ["guardrail", "mail"],
           },
         ],
-        outcome: "The result",
-        prompt: "The guardrail asks before",
-        task: "Pick each setting. Find the setting where the check still has value.",
+        outcome: "This route",
+        prompt: "The agent reaches a customer through",
+        task: "Pick each route. Find the route that the guardrail checks.",
       },
       predict: {
         answer:
-          "You approve by habit. Each answer so far was yes, so you stop reading the questions.",
+          "Nobody answers them. A guardrail that refuses too much stops honest work too.",
         options: [
-          "You read each question",
-          "You approve by habit",
-          "You refuse each request",
+          "The agent answers them",
+          "Nobody answers them",
+          "The agent asks you",
         ],
         question:
-          "You now set the guardrail to ask before every tool request, also before each read. In one task it asks forty times. What do you do with the questions?",
+          "To be safe, you set the guardrail to refuse every mail. What happens to the questions of your customers?",
         right: 1,
       },
       chapter: "trade-off",
       id: "the-price-of-asking",
-      label: "The price of asking",
-      metrics: { asked: 40, holds: "on paper", sent: 1 },
+      label: "The price of a guardrail",
+      metrics: { asked: 1, holds: "on one route", sent: 1 },
       scene: scene(
-        human("you", {
-          at: [0, 1],
-          highlight: true,
-          note: "yes, yes, yes",
-          tone: "red",
-        }),
+        human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1] }),
         gate("guardrail", {
           at: [1, 2],
+          highlight: true,
           label: "Guardrail",
-          tone: "red",
         }),
         tool("mail", {
           at: [2, 2],
@@ -371,19 +396,31 @@ export default defineLesson({
           label: "Mail",
           tone: "red",
         }),
-        link("ask", "you", "harness", { highlight: true, label: "approve" }),
+        tool("form", {
+          at: [0, 2],
+          block: "page",
+          highlight: true,
+          label: "Web form",
+          note: "not checked",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "guardrail", { label: "request" }),
-        link("pass", "guardrail", "mail", { label: "allowed" }),
-        packet("draft", "pass", { label: "unread", tone: "red" })
+        link("pass", "guardrail", "mail", {
+          dashed: true,
+          label: "if allowed",
+        }),
+        link("other", "harness", "form", { highlight: true, label: "runs" }),
+        packet("around", "other", { label: "reply", tone: "red" })
       ),
     },
     {
       body: [
         "An instruction that the model reads is advice. The harness enforces an instruction that it applies itself.",
         "A guardrail checks a tool request before the tool runs. It allows the request, asks a person, or refuses. Put there the few rules that must never break.",
-        "Keep advice for style and judgement. Ask rarely, so that you still read each question.",
+        "Keep advice for style and judgement. A guardrail that refuses too much stops honest work, and it sees only the routes that you thought of.",
       ],
       callout:
         "Next: a guardrail that asks about everything, and why you stop reading the questions.",

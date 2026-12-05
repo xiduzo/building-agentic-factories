@@ -22,6 +22,10 @@ const MIN_STEPS = 3;
 const MAX_BARS = 40;
 const MAX_OPTIONS = 4;
 const MAX_OPTION_LABEL = 24;
+const MIN_CRITERIA = 2;
+const MAX_CRITERIA = 4;
+/** Every lesson gives this many recall questions, so later lessons can ask them. */
+export const RECALL_QUESTIONS = 2;
 
 /** Lower-case words joined by hyphens. Ids are part of links and of progress. */
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u);
@@ -57,6 +61,49 @@ export const predictionSchema = z.object({
   options: z.array(z.string().min(1)).min(2).max(MAX_OPTIONS).optional(),
   question: z.string().min(1),
   right: place.optional(),
+});
+
+/**
+ * A question about a lesson that the player asks at the start of a later
+ * lesson. It stands alone: the learner reads it with no figure and no text
+ * of the lesson in view, so it must not point at either.
+ */
+export const recallSchema = z.object({
+  /** Why the right option is right. Shown after the learner picks. */
+  answer: z.string().min(1),
+  options: z.array(z.string().min(1)).min(2).max(MAX_OPTIONS),
+  question: z.string().min(1),
+  right: place,
+});
+
+/**
+ * A question the learner answers in words of their own. The player then
+ * shows a sample answer and the criteria, and the learner ticks the criteria
+ * that their answer meets. Nothing grades the text.
+ */
+export const explanationSchema = z.object({
+  /** What a good answer holds, each as one short sentence to tick. */
+  criteria: z.array(z.string().min(1)).min(MIN_CRITERIA).max(MAX_CRITERIA),
+  question: z.string().min(1),
+  /** One good answer, to compare with. */
+  sample: z.string().min(1),
+});
+
+/**
+ * A fault to find in the figure. The learner picks the part where the work
+ * first went wrong; any part of the scene can be picked.
+ */
+export const diagnosisSchema = z.object({
+  /** What to say about a wrong part that needs words of its own. */
+  clues: z.record(id, z.string().min(1)).optional(),
+  /** The id of the part where the work first went wrong. */
+  fault: id,
+  /** Why that part is the fault. Shown when the learner finds it. */
+  found: z.string().min(1),
+  /** What to say about any other wrong part. */
+  otherwise: z.string().min(1),
+  /** What went wrong, and what to look for. */
+  task: z.string().min(1),
 });
 
 /** The words the sentences of a cut may hold in double braces. */
@@ -195,6 +242,10 @@ export const stepSchema = z.object({
   /** What is different from the step before, as short phrases. */
   changed: z.array(z.string().min(1)).max(MAX_CHANGES),
   chapter: z.enum(CHAPTERS),
+  /** A fault for the learner to find in the figure of this step. */
+  diagnose: diagnosisSchema.optional(),
+  /** A question the learner answers in words of their own. */
+  explain: explanationSchema.optional(),
   id,
   label: z.string().min(1).max(MAX_LABEL),
   /** The control of this step that the learner works. */
@@ -214,6 +265,8 @@ export const lessonSchema = z.object({
   minutes: z.number().int().positive(),
   /** The id of the module in the course, such as "01-the-model-call". */
   module: z.string().min(1),
+  /** The questions about this lesson that later lessons ask. */
+  recall: z.array(recallSchema).length(RECALL_QUESTIONS),
   /** The day a person last confirmed the lesson, as YYYY-MM-DD. */
   reviewedAt: day,
   steps: z.array(stepSchema).min(MIN_STEPS),
@@ -233,6 +286,9 @@ export type Paragraph = z.infer<typeof paragraphSchema>;
 export type LeverToken = (typeof LEVER_TOKENS)[number];
 export type Metric = z.infer<typeof metricSchema>;
 export type Prediction = z.infer<typeof predictionSchema>;
+export type Recall = z.infer<typeof recallSchema>;
+export type Explanation = z.infer<typeof explanationSchema>;
+export type Diagnosis = z.infer<typeof diagnosisSchema>;
 export type Step = z.infer<typeof stepSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
 

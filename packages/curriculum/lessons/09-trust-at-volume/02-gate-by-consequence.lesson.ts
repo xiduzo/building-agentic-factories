@@ -22,8 +22,33 @@ export default defineLesson({
     { id: "risky", label: "How risky changes are read" },
     { id: "incidents", label: "Incidents this month" },
   ],
-  minutes: 9,
+  minutes: 11,
   module: "09-trust-at-volume",
+  recall: [
+    {
+      answer:
+        "By consequence. Size tells you little. An action that you cannot undo goes to a person before it occurs.",
+      options: [
+        "By their size",
+        "By what can go wrong, and how hard it is to undo",
+        "By the agent that made them",
+      ],
+      question:
+        "How do you sort changes into those that a person must read and those that can pass on evidence?",
+      right: 1,
+    },
+    {
+      answer:
+        "A wrong label of low risk. Keep the fast lane narrow, and check it.",
+      options: [
+        "A dangerous change with a label of low risk",
+        "A harmless change with a label of high risk",
+        "A change with no label",
+      ],
+      question: "Which mistake in the routing of changes costs the most?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -115,7 +140,7 @@ export default defineLesson({
         "For each change, ask two questions. What is the worst possible result? Can you undo it?",
         {
           at: "changes",
-          text: "The changes in the queue are not alike. A mistake in one place does more harm than a mistake in a different place.",
+          text: "The work in the queue is not alike. A mistake in one place does more harm than a mistake in a different place. This is true for code, for payments and for letters.",
         },
       ],
       callout:
@@ -127,18 +152,27 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "You correct a wrong word in a help text in a minute. A wrong rule in sign-in, payments or deletion can do harm that you cannot undo.",
+            "You correct a wrong word in a help text in a minute. Changed bank details, a sent letter or a send to the whole list can do harm that you cannot undo.",
           reading: "an annoyed reader, and a correction in a minute",
         },
         kind: "choice",
         options: [
-          { label: "Sign-in", reading: "strangers get in" },
-          { label: "Payments", reading: "lost money" },
+          {
+            label: "Supplier bank details",
+            reading: "money goes to the account of a stranger",
+          },
           {
             label: "A help text",
             reading: "an annoyed reader, and a correction in a minute",
           },
-          { label: "Deletion", reading: "destroyed data" },
+          {
+            label: "A contract-ending letter",
+            reading: "a lost customer, and you cannot unsend it",
+          },
+          {
+            label: "A send to the whole list",
+            reading: "each reader sees the mistake at the same time",
+          },
         ],
         outcome: "Worst result",
         prompt: "The mistake is in",
@@ -159,6 +193,110 @@ export default defineLesson({
         link("open", "line", "changes", { label: "opens" }),
         link("review", "changes", "owner", { label: "review" }),
         link("approve", "owner", "main", { label: "approve" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "history",
+          text: "Ask the second question before the agent acts: can you undo it? Version history keeps each old state of a file, a workbook or the code. A wrong edit is then one restore away.",
+        },
+        {
+          at: "bin",
+          text: "A delete can wait some days before it is final. In that time, you can restore what the agent deleted.",
+        },
+        {
+          at: "hold",
+          text: "A payment run can wait in a hold before the bank sends it. A person can stop a wrong payment during the hold. After the release, the money is gone.",
+        },
+      ],
+      callout:
+        "Make an action undoable where you can. An action that you cannot undo goes to a person before it occurs.",
+      changed: [
+        "Version history keeps the old states",
+        "A delete waits before it is final",
+        "A payment waits in a hold",
+      ],
+      chapter: "technique",
+      id: "make-it-undoable",
+      label: "Make the work undoable",
+      lever: {
+        goal: {
+          found:
+            "A sent mail has no way back. No history, bin or hold can recall it. So a person reads it before it goes, or it does not go to the whole list.",
+          reading: "none: a person reads it first",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Edits a shared file",
+            reading: "restore an old version",
+            spot: ["history"],
+          },
+          {
+            label: "Deletes a folder",
+            reading: "restore it while the delete waits",
+            spot: ["bin"],
+          },
+          {
+            label: "Pays a supplier",
+            reading: "stop it during the hold",
+            spot: ["hold"],
+          },
+          {
+            label: "Mails the whole list",
+            reading: "none: a person reads it first",
+            spot: ["owner"],
+          },
+        ],
+        outcome: "The way back",
+        prompt: "The agent",
+        task: "Pick each action. Find the action that you cannot make undoable.",
+      },
+      metrics: { incidents: 4, risky: "skimmed", share: "all", wait: 9 },
+      predict: {
+        answer:
+          "Hold the run before the bank sends it. A person can stop a wrong payment during the hold. After the bank sends it, a return depends on the other bank.",
+        options: [
+          "Ask the bank to return it later",
+          "Hold the run before the bank sends it",
+          "Read each payment after it leaves",
+        ],
+        question:
+          "An agent prepares the supplier payment run each night. How do you make a wrong payment undoable?",
+        right: 1,
+      },
+      scene: scene(
+        agent("line", { at: [0, 0], label: "The line" }),
+        queue("changes", { at: [0, 1], label: "Changes", level: 0.8 }),
+        human("owner", { at: [2, 2], block: "team", label: "Reviewers" }),
+        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("history", {
+          at: [4, 0],
+          block: "ledger",
+          highlight: true,
+          label: "Version history",
+          tone: "green",
+        }),
+        queue("bin", {
+          at: [4, 1],
+          highlight: true,
+          label: "Delete waits",
+          level: 0.3,
+          tone: "green",
+        }),
+        gate("hold", {
+          at: [4, 2],
+          highlight: true,
+          label: "Payment hold",
+          tone: "green",
+        }),
+        link("open", "line", "changes", { label: "opens" }),
+        link("review", "changes", "owner", { label: "review" }),
+        link("approve", "owner", "main", { label: "approve" }),
+        link("keep", "main", "history", { label: "old states" }),
+        link("wait", "main", "bin", { label: "deletes" }),
+        link("pay", "main", "hold", { label: "payments" })
       ),
     },
     {
@@ -185,7 +323,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A change to sign-in, payments, deletion, deploy settings or the routing rules themselves goes to a person, always. The routing rules are in the list because they decide where each later change goes.",
+            "A change to payments, bank details, sign-in, deletion, deploy settings or the routing rules themselves goes to a person, always. The routing rules are in the list because they decide where each later change goes.",
           reading: "a person, always",
         },
         kind: "choice",
@@ -195,8 +333,16 @@ export default defineLesson({
             reading: "merges on evidence",
             spot: ["evidence"],
           },
-          { label: "Payments", reading: "a person, always", spot: ["owner"] },
-          { label: "Sign-in", reading: "a person, always", spot: ["owner"] },
+          {
+            label: "Payment above a limit",
+            reading: "a person, always",
+            spot: ["owner"],
+          },
+          {
+            label: "Supplier bank details",
+            reading: "a person, always",
+            spot: ["owner"],
+          },
           {
             label: "The routing rules",
             reading: "a person, always",
@@ -255,6 +401,7 @@ export default defineLesson({
           at: "owner",
           text: "The refund change goes to a named owner of payments. She has few changes to read now. Thus she reads this change fully and finds the wrong rule.",
         },
+        "The silence of a reviewer agent is no approval. You accept it here only because the change is small and easy to undo. A monthly sample of the fast lane measures what the agent misses.",
       ],
       callout:
         "Low risk merges on evidence. High risk waits for a named person who has time to read.",
@@ -330,6 +477,108 @@ export default defineLesson({
     {
       body: [
         {
+          at: "law",
+          text: `For some work, the fast lane is closed, whatever the evidence. Payments and postings fall under segregation of duties: one party cannot prepare and approve. One audit firm warns that agents ${fact("m09.sod-collapse")}.`,
+        },
+        `Text that informs the public on matters of public interest must say that it is AI text under ${fact("m09.ai-act-public-text")}. Review by a human editor removes that duty.`,
+        `Under the amended Act, hiring tools are high-risk from ${fact("m09.ai-act-hiring")}. Each such tool needs ${fact("m09.ai-act-oversight")}. As on the permission ladder of read, draft, change and release, a person keeps the release here. This is not legal advice.`,
+      ],
+      callout:
+        "Some work always goes to a person: controls or the law decide it, not your evidence.",
+      changed: [
+        "Law and controls point at the owner",
+        "Payments, public texts and hiring stay with a person",
+      ],
+      chapter: "insight",
+      id: "where-the-fast-lane-is-closed",
+      label: "Where the fast lane is closed",
+      lever: {
+        goal: {
+          found:
+            "Only the spelling fix may go through with no person. The payment, the public text and the shortlist stay with a person, however good the evidence is.",
+          reading: "may merge on evidence",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "A supplier payment",
+            reading: "a second person approves it",
+            spot: ["owner", "law"],
+          },
+          {
+            label: "A public news text",
+            reading: "an editor reviews it, or it says it is AI text",
+            spot: ["owner", "law"],
+          },
+          {
+            label: "A candidate shortlist",
+            reading: "a person oversees it",
+            spot: ["owner", "law"],
+          },
+          {
+            label: "A spelling fix",
+            reading: "may merge on evidence",
+            spot: ["evidence"],
+          },
+        ],
+        outcome: "Where it goes",
+        prompt: "The work is",
+        task: "Pick each kind of work. Find the work that may go through with no person.",
+      },
+      metrics: {
+        incidents: 1,
+        risky: "fully",
+        share: "one in three",
+        wait: 0.5,
+      },
+      predict: {
+        answer:
+          "No. Under segregation of duties, the party that prepares a payment cannot approve it. Strong evidence does not change that. A person approves.",
+        options: [
+          "Yes: the evidence is strong",
+          "Yes, if the reviewer agent agrees",
+          "No: a person must approve it",
+        ],
+        question:
+          "A supplier payment passes each check, and the reviewer agent finds nothing. May it go out with no person?",
+        right: 2,
+      },
+      scene: scene(
+        agent("line", { at: [0, 0], label: "The line" }),
+        queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
+        instructions("rules", { at: [1, 0], label: "Routing rules" }),
+        gate("router", { at: [1, 1], label: "Router" }),
+        instructions("law", {
+          at: [1, 2],
+          highlight: true,
+          label: "Law and controls",
+          note: "a person, always",
+        }),
+        station("evidence", { at: [2, 0], label: "Evidence" }),
+        human("owner", {
+          at: [2, 2],
+          highlight: true,
+          label: "Named owner",
+          note: "releases",
+        }),
+        repository("main", { at: [3, 1], label: "Main code" }),
+        link("open", "line", "changes", { label: "opens" }),
+        link("sort", "changes", "router", { label: "each" }),
+        link("guide", "rules", "router", { label: "decide" }),
+        link("bind", "law", "owner", { highlight: true, label: "requires" }),
+        link("low", "router", "evidence", { label: "low risk" }),
+        link("high", "router", "owner", { label: "high risk" }),
+        link("doubt", "evidence", "owner", {
+          dashed: true,
+          label: "if in doubt",
+        }),
+        link("merge", "evidence", "main", { label: "merge" }),
+        link("approve", "owner", "main", { label: "approve" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "rules",
           text: "The low-risk way is the fast lane. People like the fast lane, so it widens. Someone adds one more type of change to it.",
         },
@@ -337,7 +586,7 @@ export default defineLesson({
           at: "line",
           text: "The agent that writes a change can also label the change as low risk.",
         },
-        "A change wrongly sent to a person costs one more review. A change wrongly sent to the fast lane ships a defect that nobody saw. So read a sample of the fast lane each month, and count its reverts and incidents.",
+        "A wrong route to a person costs one more review. A wrong route to the fast lane ships a defect that nobody saw. So each month, read a sample of the fast lane. Count its incidents and reverts: changes that undo a merged change.",
       ],
       callout:
         "A wrong label of low risk is the costly mistake. Keep the fast lane narrow and check it.",
@@ -407,12 +656,13 @@ export default defineLesson({
           at: "count",
           text: `Two numbers warn you: more merges that nobody reviewed, together with more incidents for each merged change. One seller of measurement tools reported both. In its report, incidents for each change ${fact("m09.incidents-first-report")}. Its next report gave that rise as ${fact("m09.incidents-second-report")}.`,
         },
-        "The two reports compare different things, and neither report proves a cause. One large company reports fewer reverts for changes that its router approved. But it did not assign changes at random.",
-        "So count these numbers in your own factory.",
+        `But in that next report, all incidents each month ${fact("m09.incidents-total-second-report")}. Neither report proves a cause. One company reports ${fact("m09.agent-approved-reverts")} changes that an agent approved. The pilot was small and not random.`,
+        "So narrow the fast lane again, and count these numbers in your own factory.",
       ],
       callout:
         "Published figures on merges without review differ much. Count your own, lane by lane.",
       changed: [
+        "You narrow the fast lane again",
         "A station counts merges without a person",
         "It counts incidents for each merged change",
       ],
@@ -455,8 +705,8 @@ export default defineLesson({
     },
     {
       body: [
-        "Route each change by what can go wrong. Low-risk changes merge on evidence. A named person reads the changes that touch sign-in, payments or deletion.",
-        "People own the routing rules, and a fixed step applies them. When in doubt, the change goes to a person.",
+        "Route work by what can go wrong and whether you can undo it. Make actions undoable with history, a delay on deletes and a hold on payments. Low-risk work goes through on evidence.",
+        "People own the routing rules, and a fixed step applies them. Payments, public texts and hiring stay with a person, whatever the evidence.",
         "Keep the fast lane narrow. Count the merges without review and the incidents for each change, and read a sample.",
       ],
       callout:
@@ -496,7 +746,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Low-risk changes merge on evidence, and a named person reads what touches sign-in, payments or deletion",
+    "Low-risk work goes through on evidence, a named person reads what you cannot undo, and some work always needs a person",
   title: "Gate by consequence",
   volatility: "fast",
 });

@@ -12,6 +12,32 @@ export default defineLesson({
   ],
   minutes: 7,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "The harness. The model wrote a request for the action. The harness ran it and gave the result back.",
+      options: [
+        "The model",
+        "The booking system by itself",
+        "The harness, after the model asked for it",
+      ],
+      question:
+        "An agent books a meeting room for you. Which part made the booking?",
+      right: 2,
+    },
+    {
+      answer:
+        "A confident answer that can be a guess. A model writes text. It cannot open the report, and it does not always say so.",
+      options: [
+        "An error message",
+        "A confident answer that can be a guess",
+        "An empty reply",
+      ],
+      question:
+        "You ask a model with no tools what a named report said last week. What can you expect?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -21,6 +47,7 @@ export default defineLesson({
           at: "model",
           text: "The model learned from text from the past. It never saw your calendar. It can do one thing: write text.",
         },
+        "Some models also read images or sound, and some make them. This course uses text. The rule is the same for all of them: the model produces output, and it does not act.",
       ],
       callout: "A model writes text. It does not open, look up or send.",
       changed: [],
@@ -35,6 +62,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         packet("message", "call", { label: "tomorrow?" })
       ),
     },
@@ -42,9 +70,9 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "The model does what it can. It writes a reply that sounds right: a meeting in the morning, lunch with a colleague.",
+          text: "The model does what it can. Here it writes a reply that sounds right: a meeting in the morning, lunch with a colleague.",
         },
-        "No part of the reply is true. The model did not lie on purpose. It wrote likely text, because it can only write.",
+        "No part of the reply is true. Many models say that they cannot see your calendar, but not every time. The model did not lie on purpose. A guess is likely text too.",
       ],
       callout:
         "Ask a model for something it cannot see, and you can get a confident guess.",
@@ -55,14 +83,14 @@ export default defineLesson({
       metrics: { calls: 1, ran: 0, true: "no" },
       predict: {
         answer:
-          "It writes a reply that sounds right. A model can only write likely text, and it does that here too.",
+          "It can write a reply that sounds right. Many models say that they cannot see your calendar, but you cannot count on that. A model writes likely text, and a guess is likely text too.",
         options: [
-          "It says that it cannot see the calendar",
-          "It writes a reply that sounds right",
+          "It always says it cannot see",
+          "It can write a reply that sounds right",
           "It opens the calendar and reads it",
         ],
         question:
-          "The model cannot see your calendar, and it can only write text. What does it reply to your question?",
+          "The model cannot see your calendar, and it can only write text. What can it reply to your question?",
         right: 1,
       },
       scene: scene(
@@ -72,7 +100,8 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
-        packet("message", "call", { at: 0.3, label: "made up", tone: "red" })
+        link("reply", "model", "app", { label: "reply" }),
+        packet("message", "reply", { at: 0.3, label: "made up", tone: "red" })
       ),
     },
     {
@@ -103,7 +132,8 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { highlight: true, label: "call" }),
-        packet("message", "call", { at: 0.3, label: "look up" })
+        link("reply", "model", "app", { label: "reply" }),
+        packet("message", "reply", { at: 0.3, label: "look up" })
       ),
     },
     {
@@ -155,6 +185,7 @@ export default defineLesson({
         }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { highlight: true, label: "runs" })
       ),
     },
@@ -212,6 +243,7 @@ export default defineLesson({
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
         packet("message", "call", { label: "result", tone: "green" })
       ),
@@ -225,7 +257,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Tools that read return facts. Tools that act change the world. Use different rules for them.",
+        "Tools that read return data. Tools that act change the world. Use different rules for them.",
       changed: [
         "A second tool sends mail",
         "The harness decides whether to run it",
@@ -236,7 +268,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A tool that reads returns facts and changes nothing, so it is safe to try. A tool that acts changes something outside.",
+            "A tool that reads returns data and changes nothing outside. A tool that acts changes something outside, so the harness needs a rule for it.",
           reading: "nothing outside changes",
         },
         kind: "choice",
@@ -258,7 +290,7 @@ export default defineLesson({
         ],
         outcome: "If the harness runs it",
         prompt: "The model asks to",
-        task: "Pick each request. Find the request that is safe to try.",
+        task: "Pick each request. Find the request that changes nothing outside.",
       },
       metrics: { calls: 2, ran: 1, true: "yes" },
       predict: {
@@ -283,6 +315,7 @@ export default defineLesson({
         }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
         link("send", "app", "mail", { dashed: true, label: "runs?" })
       ),
@@ -312,6 +345,7 @@ export default defineLesson({
         }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
         link("send", "app", "mail", { dashed: true, label: "runs?" })
       ),

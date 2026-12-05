@@ -4,7 +4,8 @@ import { app, human, link, model } from "@factories/scene/kit";
 import { extentOf, toSvg } from "@factories/scene/svg";
 import { lightTheme } from "@factories/scene/theme";
 import { describe, expect, it } from "vitest";
-import { LESSONS, LEVELS, MODULES } from "./course.ts";
+import { LESSONS, LEVELS, MODULES, recallFor } from "./course.ts";
+import { courseMarkdown } from "./export.ts";
 import type { FactRegistry } from "./facts.ts";
 import { FACTS, factIdsIn, staleFacts, withoutFacts } from "./facts.ts";
 import { lessonProblems } from "./rules.ts";
@@ -22,6 +23,20 @@ const sound: Lesson = {
   metrics: [{ id: "turns", label: "Turns" }],
   minutes: 5,
   module: "01-the-model-call",
+  recall: [
+    {
+      answer: "The model answers.",
+      options: ["You", "The model"],
+      question: "Who answers?",
+      right: 1,
+    },
+    {
+      answer: "You ask.",
+      options: ["You", "The model"],
+      question: "Who asks?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -142,6 +157,20 @@ describe("the content rules", () => {
     expect(lessonProblems(withStep(0, { body }), {})).toEqual([
       'step "first" refers to unknown fact "old.fast"',
     ]);
+  });
+
+  it("refuse a reported finding with no fact", () => {
+    const body = ["One team reports that its runs got cheaper."];
+    const problems = lessonProblems(withStep(0, { body }), {});
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("reports a finding with no source");
+  });
+
+  it("accept a reported finding that holds a fact", () => {
+    const body = ["One team reports {{fact:old.fast}} cheaper runs."];
+    expect(lessonProblems(withStep(0, { body }), someFacts)).toEqual([]);
+    const report = ["A report says the work is done."];
+    expect(lessonProblems(withStep(0, { body: report }), {})).toEqual([]);
   });
 
   it("limit the length of a paragraph and of a callout", () => {
@@ -321,6 +350,73 @@ describe("the content rules", () => {
     ).toEqual([]);
   });
 
+  it("want two recall questions, each with a right option that it has", () => {
+    const [first] = sound.recall;
+    expect(lessonProblems({ ...sound, recall: [first] }, {})).not.toEqual([]);
+    expect(
+      lessonProblems({ ...sound, recall: [first, { ...first, right: 2 }] }, {})
+    ).toHaveLength(1);
+    const numbered = { ...first, answer: "The model answers 3 times." };
+    expect(
+      lessonProblems({ ...sound, recall: [first, numbered] }, {})
+    ).toHaveLength(1);
+  });
+
+  it("want an explanation with a sample and at least two criteria", () => {
+    const explain = {
+      criteria: ["It names the model.", "It gives a reason."],
+      question: "Why does the model answer?",
+      sample: "The model answers because the app calls it.",
+    };
+    expect(lessonProblems(withStep(1, { explain }), {})).toEqual([]);
+    expect(
+      lessonProblems(
+        withStep(1, { explain: { ...explain, criteria: ["One only."] } }),
+        {}
+      )
+    ).not.toEqual([]);
+    expect(
+      lessonProblems(
+        withStep(1, { explain: { ...explain, sample: "It takes 2 calls." } }),
+        {}
+      )
+    ).toHaveLength(1);
+  });
+
+  it("want a fault at a part of the scene that the step does not give away", () => {
+    const diagnose = {
+      clues: { you: "You only asked." },
+      fault: "model",
+      found: "The model made up the answer.",
+      otherwise: "This part did its work.",
+      task: "The answer is wrong. Find the part that failed first.",
+    };
+    expect(lessonProblems(withStep(1, { diagnose }), {})).toEqual([]);
+    expect(
+      lessonProblems(withStep(1, { diagnose: { ...diagnose, fault: "x" } }), {})
+    ).toHaveLength(1);
+    expect(
+      lessonProblems(
+        withStep(1, { diagnose: { ...diagnose, clues: { x: "No." } } }),
+        {}
+      )
+    ).toHaveLength(1);
+    expect(
+      lessonProblems(
+        withStep(1, { diagnose: { ...diagnose, clues: { model: "No." } } }),
+        {}
+      )
+    ).toHaveLength(1);
+    const lit = scene(
+      human("you", { at: [0, 0] }),
+      model("model", { at: [1, 0], highlight: true }),
+      link("ask", "you", "model")
+    );
+    expect(
+      lessonProblems(withStep(1, { diagnose, scene: lit }), {})
+    ).toHaveLength(1);
+  });
+
   it("report a broken scene with its step", () => {
     const broken = scene(human("you", { at: [0, 0] }), link("ask", "you", "x"));
     expect(lessonProblems(withStep(1, { scene: broken }), {})).toEqual([
@@ -385,6 +481,33 @@ describe("the course", () => {
     expect(places).toEqual(places.toSorted((first, second) => first - second));
   });
 
+  it("gives every module at least one outcome", () => {
+    expect(MODULES.every((module) => module.outcomes.length > 0)).toBe(true);
+  });
+
+  it("opens the first lesson with no recall question", () => {
+    expect(recallFor(LESSONS[0]?.id ?? "")).toEqual([]);
+    expect(recallFor("no-such-lesson")).toEqual([]);
+  });
+
+  it("opens every later lesson with questions about earlier lessons only", () => {
+    for (const [index, lesson] of LESSONS.entries()) {
+      const asked = recallFor(lesson.id);
+      const places = asked.map((item) => LESSONS.indexOf(item.lesson));
+      expect(places.every((place) => place >= 0 && place < index)).toBe(true);
+      expect(new Set(places).size).toBe(places.length);
+      expect(asked.length).toBe(
+        [1, 5, 13].filter((back) => back <= index).length
+      );
+    }
+  });
+
+  it("asks about every lesson but the last three times at most, the nearest first", () => {
+    const [second] = recallFor(LESSONS[1]?.id ?? "");
+    expect(second?.lesson).toBe(LESSONS[0]);
+    expect(second?.at).toBe(0);
+  });
+
   describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))(
     "lesson %s",
     (_id, lesson) => {
@@ -411,4 +534,35 @@ describe("the course", () => {
       });
     }
   );
+});
+
+describe("the course as one file", () => {
+  const text = courseMarkdown();
+
+  it("holds every lesson under its number, and every step", () => {
+    for (const [index, lesson] of LESSONS.entries()) {
+      expect(text).toContain(`### ${index + 1}. ${lesson.title}\n`);
+      for (const step of lesson.steps) {
+        expect(text).toContain(`. ${step.label}\n`);
+      }
+    }
+  });
+
+  it("shows each fact as its value, with one source line for each fact used", () => {
+    expect(text).not.toContain("{{fact:");
+    const notes = new Set(
+      [...text.matchAll(/(?<!^)\[\^(?<id>[a-z0-9.-]+)\]/gmu)].map(
+        (match) => match.groups?.id
+      )
+    );
+    const lines = [...text.matchAll(/^\[\^(?<id>[a-z0-9.-]+)\]: /gmu)].map(
+      (match) => match.groups?.id
+    );
+    expect(new Set(lines)).toEqual(notes);
+    expect(lines.length).toBe(notes.size);
+  });
+
+  it("gives the same text each time", () => {
+    expect(courseMarkdown()).toBe(text);
+  });
 });

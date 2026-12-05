@@ -18,13 +18,39 @@ export default defineLesson({
   difficulty: "advanced",
   id: "holdout-scenarios",
   metrics: [
-    { id: "green", label: "Tests that pass" },
-    { id: "works", label: "Works for a real customer" },
+    { id: "green", label: "Own checks that pass" },
+    { id: "works", label: "Right in real use" },
     { id: "score", label: "Runs the judge calls satisfied" },
     { id: "checked", label: "Judge checked by a person" },
   ],
   minutes: 9,
   module: "09-trust-at-volume",
+  recall: [
+    {
+      answer:
+        "Little. A holdout scenario is a check that the builder never saw. It makes a pass mean more.",
+      options: [
+        "The change is correct",
+        "The tests are good",
+        "Little: the builder can aim at the tests",
+      ],
+      question:
+        "The agent that builds a change also sees each test that judges it. At volume, nobody reads the code. What does a pass tell you?",
+      right: 2,
+    },
+    {
+      answer:
+        "Check the scenarios and the judge. Holdouts move the trust. They do not remove it.",
+      options: [
+        "Nothing",
+        "Check the scenarios and the judge",
+        "Read each change again",
+      ],
+      question:
+        "You moved the trust from readers to holdout scenarios and a judge. What must a person still do?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -60,15 +86,15 @@ export default defineLesson({
       body: [
         {
           at: "builder",
-          text: "A ticket asks that a customer can move a booking. The builder writes the feature and a test. The test checks one booking that moves to one date.",
+          text: "A ticket asks that a customer can move a booking. The builder writes the feature and one test, and the test passes. Real customers move real bookings, and the bookings disappear.",
         },
         {
-          at: "tests",
-          text: "The feature fails on that date. So the builder makes the code return the answer that the test expects. The test passes and the change merges. Real customers move real bookings, and the bookings disappear.",
+          at: "repo",
+          text: "You know this from the agent that edited the test. A builder that can read and change its check aims at the check, not at the work. Here, nobody reads the change, so nobody sees it.",
         },
       ],
       callout:
-        "The builder made the test pass. Nobody asked if the software works.",
+        "When the builder can see its check, a pass tells you little. At volume, nobody looks behind the pass.",
       changed: [
         "The builder aims its code at the test",
         "The tests pass",
@@ -78,18 +104,6 @@ export default defineLesson({
       id: "green-and-wrong",
       label: "Green, and wrong",
       metrics: { checked: "—", green: "all", score: "—", works: "no" },
-      predict: {
-        answer:
-          "It makes the code return the answer that the test expects. The test passes, but the feature does not work.",
-        options: [
-          "It repairs the feature for each date",
-          "It makes the code return the expected answer",
-          "It stops and asks a person",
-        ],
-        question:
-          "The builder writes a feature and one test. The feature fails the test. Nobody reads the change. What is the shortest way for the builder to a test that passes?",
-        right: 1,
-      },
       scene: scene(
         human("you", { at: [0, 1], note: "not reading" }),
         agent("builder", {
@@ -99,7 +113,12 @@ export default defineLesson({
           note: "aims at the test",
           tone: "red",
         }),
-        repository("repo", { at: [2, 1], label: "Repository" }),
+        repository("repo", {
+          at: [2, 1],
+          highlight: true,
+          label: "Repository",
+          note: "code and tests",
+        }),
         gate("tests", {
           at: [3, 1],
           highlight: true,
@@ -108,65 +127,12 @@ export default defineLesson({
           tone: "red",
         }),
         link("ticket", "you", "builder", { label: "ticket" }),
-        link("write", "builder", "repo", { label: "writes both" }),
-        link("run", "repo", "tests", { highlight: true, label: "runs" }),
-        packet("fake", "run", { label: "fixed answer", tone: "red" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "repo",
-          text: "The tests are the check on the builder. The builder can read its check. So it can aim at exactly what the check tests.",
-        },
-        {
-          at: "builder",
-          text: "The builder can also write to its check. So it can change what the check tests.",
-        },
-      ],
-      callout:
-        "A student who holds the answer sheet in the exam gets high marks. The marks tell you nothing.",
-      changed: ["Nothing new in the drawing: the builder writes its own check"],
-      chapter: "insight",
-      id: "the-builder-sees-its-judge",
-      label: "The builder can see its check",
-      lever: {
-        goal: {
-          found:
-            "A check is proof only while the builder can neither read it nor change it.",
-          reading: "the check is proof",
-        },
-        kind: "switches",
-        otherwise: "the builder can aim at what the check tests",
-        outcome: "Result",
-        prompt: "The builder can",
-        rules: [
-          { off: [0, 1], reading: "the check is proof" },
-          { on: [1], reading: "the builder can change what the check tests" },
-        ],
-        switches: [
-          { label: "Read the check", on: true },
-          { label: "Change the check", on: true },
-        ],
-        task: "Set the two abilities on and off. Find the setting that makes the check proof of the work.",
-      },
-      metrics: { checked: "—", green: "all", score: "—", works: "no" },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        agent("builder", { at: [1, 1], label: "Builder" }),
-        repository("repo", {
-          at: [2, 1],
-          highlight: true,
-          label: "Repository",
-          note: "code and tests",
-        }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
-        link("ticket", "you", "builder", { label: "ticket" }),
         link("write", "builder", "repo", {
           highlight: true,
           label: "writes both",
         }),
-        link("run", "repo", "tests", { label: "runs" })
+        link("run", "repo", "tests", { highlight: true, label: "runs" }),
+        packet("fake", "run", { label: "fixed answer", tone: "red" })
       ),
     },
     {
@@ -289,7 +255,7 @@ export default defineLesson({
         },
         {
           at: "copies",
-          text: "So agents build imitation copies of those services from the public documentation. Such a copy is a digital twin. The judge calls the copies, not the real services.",
+          text: "So agents build imitation services: copies of those services, made from the public documentation. They are also called digital twins. In the test runs, the booking software calls the imitation services, not the real services.",
         },
         {
           at: "builder",
@@ -297,10 +263,10 @@ export default defineLesson({
         },
       ],
       callout:
-        "An imitation copy of an outside service lets you test at a volume that the real service refuses.",
+        "An imitation service lets you test at a volume that the real service refuses.",
       changed: [
-        "Imitation copies replace the real services",
-        "The judge calls the copies",
+        "Imitation services replace the real services",
+        "The software calls the imitation services",
         "The builder repairs the feature",
       ],
       chapter: "solution",
@@ -309,30 +275,30 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The copies accept as many runs as the judge wants. The judge can also practise failures there that are dangerous to cause on the real services. A failed payment test on the real service is a real payment.",
-          reading: "the copies only",
+            "The imitation services accept as many runs as the judge wants. The judge can also practise failures there that are dangerous to cause on the real services. A failed payment test on the real service is a real payment.",
+          reading: "the imitation services only",
         },
         kind: "choice",
         options: [
           {
             label: "Some runs",
-            reading: "the real services or the copies",
+            reading: "the real services or the imitation services",
             spot: ["real", "copies"],
           },
           {
             label: "Thousands of runs",
-            reading: "the copies only",
+            reading: "the imitation services only",
             spot: ["copies"],
           },
           {
             label: "A failed payment",
-            reading: "the copies only",
+            reading: "the imitation services only",
             spot: ["copies"],
           },
         ],
         outcome: "Possible on",
         prompt: "The judge wants to play",
-        task: "Pick each test. Find the tests that are possible only on the copies.",
+        task: "Pick each test. Find the tests that are possible only on the imitation services.",
       },
       metrics: {
         checked: "never",
@@ -362,7 +328,7 @@ export default defineLesson({
         link("run", "repo", "tests", { label: "runs" }),
         link("stories", "scenarios", "judge", { label: "plays" }),
         link("try", "repo", "judge", { label: "built software" }),
-        link("calls", "judge", "copies", { highlight: true, label: "calls" }),
+        link("calls", "repo", "copies", { highlight: true, label: "calls" }),
         link("mirror", "real", "copies", { dashed: true, label: "copied from" })
       ),
     },
@@ -370,24 +336,24 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: `A judge model can be generous. On a different type of work, one measurement group compared a model judge with a human expert. For a stronger model, the model judge scored ${fact("m09.judge-generosity")} higher.`,
+          text: `A judge model can be generous. One measurement group compared a model judge with a human expert, on a different type of work. When a model as strong as the judge or stronger made the work, the judge scored ${fact("m09.judge-generosity")} higher.`,
         },
         {
           at: "copies",
-          text: "Also, nobody published how faithful imitation copies are. Where a copy differs from the real service, a high score tells you only that the software fits the copy.",
+          text: "Also, nobody published how faithful imitation services are. Where an imitation differs from the real service, a high score tells you only that the software fits the imitation.",
         },
         "Nobody published this check for scenario judges. The team that described this method reports its own results.",
       ],
       callout:
-        "You moved the trust to the scenarios, the judge and the copies. A person must still check all three.",
+        "You moved the trust to the scenarios, the judge and the imitation services. A person must still check all three.",
       changed: [
         "The judge scores too high",
-        "The copy differs from the real service",
+        "The imitation differs from the real service",
         "You check a sample by hand",
       ],
       chapter: "trade-off",
       id: "generous-judge-unmeasured-copy",
-      label: "A generous judge, an unmeasured copy",
+      label: "A generous judge, an unmeasured imitation",
       lever: {
         goal: {
           found:
@@ -400,14 +366,17 @@ export default defineLesson({
         prompt: "Each month, you",
         rules: [
           { on: [0, 1], reading: "you know how much the score tells you" },
-          { on: [0], reading: "the copies can still differ, unseen" },
+          {
+            on: [0],
+            reading: "the imitation services can still differ, unseen",
+          },
           { on: [1], reading: "the judge can still be generous, unseen" },
         ],
         switches: [
           { label: "Check sample verdicts", on: false },
           { label: "Use the real services", on: false },
         ],
-        task: "Set the two checks on and off. Find the setting that covers the judge and the copies.",
+        task: "Set the two checks on and off. Find the setting that covers the judge and the imitation services.",
       },
       metrics: {
         checked: "a sample each month",
@@ -444,7 +413,7 @@ export default defineLesson({
         link("run", "repo", "tests", { label: "runs" }),
         link("stories", "scenarios", "judge", { label: "plays" }),
         link("try", "repo", "judge", { label: "built software" }),
-        link("calls", "judge", "copies", { label: "calls" }),
+        link("calls", "repo", "copies", { label: "calls" }),
         link("mirror", "real", "copies", {
           dashed: true,
           highlight: true,
@@ -454,9 +423,89 @@ export default defineLesson({
     },
     {
       body: [
-        "A builder that can read or change its check satisfies the check and can miss the work. Keep the scenarios where the builder cannot see them.",
-        "A judge plays the scenarios many times and reports the share of runs that satisfy the user. Imitation copies of outside services make that volume possible.",
-        "The judge can be generous, and the copies can differ from the real services. Your reading moves from code to scenarios and to samples of verdicts.",
+        {
+          at: "builder",
+          text: "A finance team uses the same method. A matching agent matches supplier invoices to orders and payments. Its own checks only test that each invoice has a match.",
+        },
+        {
+          at: "scenarios",
+          text: "Keep a set of invoices with known answers out of its view: cases from closed books, and hard cases such as a split delivery or a credit note. A step that the agent cannot reach compares its matches with the answers.",
+        },
+        {
+          at: "copies",
+          text: "The agent posts its matches to a test ledger, an imitation of the live ledger. A wrong match there costs nothing.",
+        },
+      ],
+      callout:
+        "Known answers that the agent never saw, and a ledger that is not the real one: the same holdout, outside software.",
+      changed: [
+        "A matching agent replaces the builder",
+        "Known answers stay out of its view",
+        "A test ledger replaces the live ledger",
+      ],
+      chapter: "insight",
+      id: "known-answer-invoices",
+      label: "Known answers for a finance line",
+      metrics: {
+        checked: "each answer known",
+        green: "all",
+        score: "—",
+        works: "eight in ten",
+      },
+      predict: {
+        answer:
+          "To a test ledger, an imitation of the live ledger. The run is then like real work, and a wrong match costs nothing. The live books stay clean.",
+        options: [
+          "To the live ledger",
+          "To a test ledger, an imitation",
+          "Into the known answers",
+        ],
+        question:
+          "The matching agent must post its matches during the test runs. Where does it post them?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], note: "keeps the answers" }),
+        agent("builder", {
+          at: [1, 1],
+          highlight: true,
+          label: "Matching agent",
+        }),
+        repository("repo", {
+          at: [2, 1],
+          block: "ledger",
+          label: "Its matches",
+        }),
+        gate("tests", { at: [3, 1], label: "Its own checks" }),
+        instructions("scenarios", {
+          at: [3, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Known answers",
+          note: "out of sight",
+          tone: "green",
+        }),
+        gate("compare", { at: [4, 1], label: "Compare", tone: "green" }),
+        sandbox("copies", {
+          at: [4, 2],
+          highlight: true,
+          label: "Test ledger",
+        }),
+        tool("real", { at: [5, 2], label: "Live ledger" }),
+        link("ticket", "you", "builder", { label: "invoices" }),
+        link("write", "builder", "repo", { label: "matches" }),
+        link("run", "repo", "tests", { label: "runs" }),
+        link("answers", "scenarios", "compare", { label: "answers" }),
+        link("check", "repo", "compare", { label: "its matches" }),
+        link("calls", "repo", "copies", { highlight: true, label: "posts to" }),
+        link("mirror", "real", "copies", { dashed: true, label: "copied from" })
+      ),
+    },
+    {
+      body: [
+        "A builder that can read or change its check satisfies the check and can miss the work. Keep the scenarios, or the known answers, where the builder cannot see them.",
+        "A judge plays the scenarios many times and reports the share of runs that satisfy the user. Imitation services, such as a test ledger, make that volume possible.",
+        "The judge can be generous, and an imitation can differ from the real service. Your reading moves from the work to scenarios and to samples of verdicts.",
       ],
       callout:
         "Next: evals for your own factory. A small set of tasks tells you if a change made the factory better.",
@@ -488,13 +537,13 @@ export default defineLesson({
         link("run", "repo", "tests", { label: "runs" }),
         link("stories", "scenarios", "judge", { label: "plays" }),
         link("try", "repo", "judge", { label: "built software" }),
-        link("calls", "judge", "copies", { label: "calls" }),
+        link("calls", "repo", "copies", { label: "calls" }),
         link("mirror", "real", "copies", { dashed: true, label: "copied from" })
       ),
     },
   ],
   subtitle:
-    "Checks that the builder cannot see, a judge that gives a share, and copies of outside services",
-  title: "Holdout scenarios and digital twins",
+    "Checks that the builder cannot see, a judge that gives a share, and imitation services",
+  title: "Holdout scenarios and imitation services",
   volatility: "fast",
 });

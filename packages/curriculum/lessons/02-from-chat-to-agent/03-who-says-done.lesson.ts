@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "A stop rule in the harness. It runs each time, and the agent cannot finish while the check fails. Advice to the model can be skipped.",
+      options: [
+        "Tell the model to check its work with more care",
+        "A stop rule in the harness that runs a check before the agent can finish",
+        "Ask the agent if it is sure",
+      ],
+      question:
+        "An agent reports that all orders are corrected. Three orders are still wrong. Which change makes this failure impossible to repeat?",
+      right: 1,
+    },
+    {
+      answer:
+        "A hard limit on the rounds. Without it, the loop that stopped too early becomes the loop that never stops.",
+      options: [
+        "A hard limit on the number of rounds",
+        "A second model",
+        "A longer instruction",
+      ],
+      question:
+        "You add a strict stop rule: the agent cannot finish while the check fails. What must you add beside it?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -40,6 +66,7 @@ export default defineLesson({
         model("model", { at: [3, 1] }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         packet("task", "ask", { label: "the report" })
@@ -51,7 +78,7 @@ export default defineLesson({
           at: "model",
           text: "The agent reads three regions, writes the report and replies: the report is ready. The loop ends.",
         },
-        "One region is missing and the total is wrong. The model did not hide this. It stopped when the work looked done. It had nothing to run that could show the error.",
+        "One region is missing and the total is wrong. The model did not hide this. It stopped when the work looked done. Nothing made it check.",
       ],
       callout:
         "The model ends the loop when the work looks done. Work that looks done is not always done.",
@@ -74,9 +101,10 @@ export default defineLesson({
         model("model", { at: [3, 1], highlight: true, note: "looks done" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
-        packet("answer", "ask", { at: 0.3, label: "ready", tone: "red" })
+        packet("answer", "reply", { at: 0.3, label: "ready", tone: "red" })
       ),
     },
     {
@@ -111,6 +139,7 @@ export default defineLesson({
           label: "Order system",
         }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { highlight: true, label: "runs" })
       ),
@@ -146,6 +175,7 @@ export default defineLesson({
         }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         link("goal", "harness", "second", { highlight: true, label: "asks" })
@@ -216,6 +246,7 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         link("stop", "harness", "rule", { highlight: true, label: "done?" }),
@@ -287,6 +318,7 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         link("stop", "harness", "rule", { label: "done?" }),
@@ -388,6 +420,7 @@ export default defineLesson({
         }),
         agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         link("stop", "harness", "rule", { highlight: true, label: "done?" }),
@@ -420,6 +453,7 @@ export default defineLesson({
         gate("rule", { at: [2, 2], label: "Stop rule", tone: "green" }),
         agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         link("stop", "harness", "rule", { label: "done?" }),

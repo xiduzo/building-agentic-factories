@@ -244,6 +244,25 @@ The real example is
   option of a choice can put parts of the figure in the spot.
 - A prediction can hold `options` and the place of the `right` one. Then
   the learner picks an option to see the answer.
+- A step may hold an `explain`: a `question` that the learner answers in
+  words of their own, a `sample` answer and two to four `criteria`. The
+  player shows the sample only after the learner wrote something. The
+  learner ticks the criteria; nothing grades the text, and it stays in the
+  browser (`features/learn/work.ts`, apart from progress).
+- A step may hold a `diagnose`: a `task`, the id of the part that is the
+  `fault`, what to say when the learner finds it (`found`), `clues` for
+  wrong parts that need words of their own, and `otherwise` for the rest.
+  Every part of the scene is a suspect. The player holds back the text of
+  the step until the learner finds the fault or goes on. The scene must not
+  highlight the fault.
+- A lesson holds two `recall` questions about itself, each with `options`,
+  the `right` one and an `answer`. A recall question stands alone: it does
+  not point at a figure or at the text of the lesson. `recallFor` in
+  `course.ts` says which questions a lesson opens with: from one, five and
+  thirteen lessons back. The questions stand before the first step, on the
+  main path, and the learner can go past them.
+- A module holds its `outcomes` in `course.ts`: what a learner can do after
+  it. The course map shows them.
 - A paragraph of `body` is a text, or a note: `{ at, text }`, where `at` is
   the id of a part of the scene. The player gives the note and the part the
   same number. When a step has notes, the numbers in the figure belong to

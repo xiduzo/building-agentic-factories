@@ -23,6 +23,32 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "10-whole-factories",
+  recall: [
+    {
+      answer:
+        "A person or an outside checker. A factory cannot be the only judge of its own checks.",
+      options: [
+        "The factory, if its checks pass",
+        "A person, or a checker from outside the factory",
+        "Nobody",
+      ],
+      question:
+        "A factory proposes changes to its own checks. Who decides on those changes?",
+      right: 1,
+    },
+    {
+      answer:
+        "Which of the three it is. Unproven means that nobody showed that it works. It does not mean that it never will.",
+      options: [
+        "If it is practice, a claim or a guess",
+        "How new it is",
+        "How large the company is",
+      ],
+      question:
+        "Before you copy a factory design from a published story, what do you ask?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -72,8 +98,8 @@ export default defineLesson({
           at: "cleaner",
           text: "Write the few principles that the code must follow. Schedule agents that scan for departures from them and open small, focused fixes. Most fixes are quick to check and merge.",
         },
-        "This is documented practice: one team describes it for its own repository.",
-        "The same team gives a warning. The practice rests on heavy work on that repository, and it may not transfer to yours.",
+        "This is documented practice: one team describes it for its own repository. The team warns that it rests on heavy work on that repository, and may not transfer to yours.",
+        "The idea is not only for code. A cleanup agent can flag skills that nobody uses, templates that drifted from the brand, and duplicate files on a shared drive. A person merges or deletes.",
       ],
       callout:
         "Pay the debt in small amounts all the time, with agents that follow written principles.",
@@ -126,7 +152,7 @@ export default defineLesson({
           at: "factory",
           text: "An agent can also propose a change to the factory itself. It cannot make that change. Only a person applies it.",
         },
-        "One study describes this loop in use. Its author also built and operated the factory.",
+        "One study describes this loop in use. Its author designed the factory, and one operator ran it.",
       ],
       callout:
         "Let the factory learn through written rules. Keep changes to the factory itself behind a person.",
@@ -184,13 +210,13 @@ export default defineLesson({
           note: "applies",
         }),
         instructions("rules", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Rules",
           tone: "green",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [2, 0], block: "rack", label: "Factory scripts" }),
+        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
         gate("checks", { at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
@@ -253,13 +279,13 @@ export default defineLesson({
           tone: "red",
         }),
         instructions("rules", {
-          at: [1, 0],
+          at: [2, 0],
           label: "Rules",
           note: "piling up",
           tone: "amber",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [2, 0], block: "rack", label: "Factory scripts" }),
+        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
         gate("checks", { at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
@@ -316,9 +342,9 @@ export default defineLesson({
       },
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
-        instructions("rules", { at: [1, 0], label: "Rules", tone: "green" }),
+        instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [2, 0], block: "rack", label: "Factory scripts" }),
+        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
         gate("checks", {
           at: [2, 1],
           highlight: true,
@@ -355,11 +381,11 @@ export default defineLesson({
       body: [
         {
           at: "cleaner",
-          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, and rules with a person at the gate. Each rests on the own report of one team or one author.",
+          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, rules, and changes to the factory with a person at the gate. Each rests on the own report of one team or one author.",
         },
         {
-          at: "factory",
-          text: "Amber is the claim of a vendor: a factory that watches each stage of the work and improves when it observes itself. The same vendor also writes that almost nobody built that loop yet.",
+          at: "watcher",
+          text: "Amber is a claim of vendors: a factory that watches each stage of the work and improves when it observes itself. This course found no public test of such a loop.",
         },
         {
           at: "chooser",
@@ -370,7 +396,7 @@ export default defineLesson({
         "Before you copy a design, ask which of the three it is: practice, claim or guess.",
       changed: [
         "Green: documented practice",
-        "Amber: the claim of a vendor",
+        "Amber: a claim of vendors",
         "Red: speculation",
       ],
       chapter: "insight",
@@ -383,7 +409,12 @@ export default defineLesson({
         rules: 100,
       },
       scene: scene(
-        human("person", { at: [0, 1], block: "team", label: "People" }),
+        human("person", {
+          at: [0, 1],
+          block: "team",
+          label: "People",
+          tone: "neutral",
+        }),
         agent("chooser", {
           at: [0, 2],
           highlight: true,
@@ -392,20 +423,20 @@ export default defineLesson({
           tone: "red",
         }),
         instructions("rules", {
-          at: [1, 0],
+          at: [2, 0],
           label: "Rules",
           note: "documented",
           tone: "green",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         app("factory", {
-          at: [2, 0],
+          at: [1, 0],
           block: "rack",
           label: "Factory scripts",
-          note: "vendor claim",
-          tone: "amber",
+          note: "documented",
+          tone: "green",
         }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        gate("checks", { at: [2, 1], label: "Checks", tone: "neutral" }),
         agent("outside", {
           at: [2, 2],
           label: "Outside checker",
@@ -418,6 +449,12 @@ export default defineLesson({
           note: "documented",
           tone: "green",
         }),
+        app("watcher", {
+          at: [3, 0],
+          label: "Watches itself",
+          note: "vendor claim",
+          tone: "amber",
+        }),
         link("work", "person", "builder", { label: "work" }),
         link("pick", "chooser", "builder", { dashed: true, label: "?" }),
         link("read", "rules", "builder", { label: "reads" }),
@@ -427,7 +464,7 @@ export default defineLesson({
           dashed: true,
           label: "proposes",
         }),
-        link("observe", "product", "factory", {
+        link("observe", "product", "watcher", {
           dashed: true,
           label: "improves itself?",
         }),
@@ -440,9 +477,9 @@ export default defineLesson({
       body: [
         {
           at: "chooser",
-          text: "Researchers proposed it as the top level of autonomy. The system reads signals from use and decides what to build, inside a mission that people set. They do not say that it exists.",
+          text: "Some ladders of autonomy put it at the top. The system reads signals from use and decides what to build, inside a mission that people set.",
         },
-        "They say that nobody can support a claim of that level yet, because the means to test it almost do not exist.",
+        "Nobody showed that such a system exists. Tests that could show this level are almost absent.",
         {
           at: "person",
           text: "This course found no audited example. In the study of the rule loop, people still wrote what to build.",
@@ -475,13 +512,12 @@ export default defineLesson({
           note: "unproven",
           tone: "red",
         }),
-        instructions("rules", { at: [1, 0], label: "Rules", tone: "green" }),
+        instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         app("factory", {
-          at: [2, 0],
+          at: [1, 0],
           block: "rack",
           label: "Factory scripts",
-          tone: "amber",
         }),
         gate("checks", { at: [2, 1], label: "Checks" }),
         agent("outside", {
@@ -491,6 +527,7 @@ export default defineLesson({
         }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
+        app("watcher", { at: [3, 0], label: "Watches itself", tone: "amber" }),
         link("work", "person", "builder", { highlight: true, label: "work" }),
         link("pick", "chooser", "builder", { dashed: true, label: "?" }),
         link("read", "rules", "builder", { label: "reads" }),
@@ -500,7 +537,7 @@ export default defineLesson({
           dashed: true,
           label: "proposes",
         }),
-        link("observe", "product", "factory", {
+        link("observe", "product", "watcher", {
           dashed: true,
           label: "improves itself?",
         }),
@@ -529,9 +566,9 @@ export default defineLesson({
       },
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
-        instructions("rules", { at: [1, 0], label: "Rules", tone: "green" }),
+        instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [2, 0], block: "rack", label: "Factory scripts" }),
+        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
         gate("checks", { at: [2, 1], label: "Checks" }),
         agent("outside", {
           at: [2, 2],

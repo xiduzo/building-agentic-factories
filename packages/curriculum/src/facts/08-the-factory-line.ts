@@ -2,6 +2,39 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 08-the-factory-line. Every id starts with "m08.". */
 export const FACTS_08 = {
+  "m08.built-for-people": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+    },
+    value: "before agents existed",
+    volatility: "evergreen",
+  },
+  "m08.cleanup-day": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://openai.com/index/harness-engineering/",
+    },
+    value: "one day each week",
+    volatility: "fast",
+  },
+  "m08.early-progress": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://openai.com/index/harness-engineering/",
+    },
+    value: "slower than it expected",
+    volatility: "evergreen",
+  },
   "m08.follow-up-share": {
     asOf: "2026-10",
     reviewedAt: "2026-12-04",
@@ -10,18 +43,29 @@ export const FACTS_08 = {
       standing: "primary",
       url: "https://madewithlove.com/blog/owning-the-software-factory/",
     },
-    value: "about half",
+    value: "about half of its first fifty-nine pull requests",
     volatility: "fast",
   },
-  "m08.sessions-a-person-follows": {
-    asOf: "2026-04",
+  "m08.generalize-warning": {
+    asOf: "2026-02",
     reviewedAt: "2026-12-04",
     source: {
       read: "2026-12-04",
       standing: "primary",
-      url: "https://openai.com/index/open-source-codex-orchestration-symphony/",
+      url: "https://openai.com/index/harness-engineering/",
     },
-    value: "three to five",
+    value: "without similar investment",
+    volatility: "evergreen",
+  },
+  "m08.map-file-length": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://openai.com/index/harness-engineering/",
+    },
+    value: "about a hundred lines",
     volatility: "fast",
   },
   "m08.warm-machine-ready": {
@@ -32,7 +76,30 @@ export const FACTS_08 = {
       standing: "primary",
       url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
     },
-    value: "about ten seconds",
+    value: "aims for about ten seconds",
     volatility: "fast",
+  },
+  "m08.rigid-steps": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://openai.com/index/open-source-codex-orchestration-symphony/",
+    },
+    value: "rigid steps do not work well for agents",
+    volatility: "evergreen",
+  },
+  "m08.fixed-steps-gain": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-04",
+    source: {
+      read: "2026-12-04",
+      standing: "primary",
+      url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+    },
+    value:
+      "save tokens and give the agent less opportunity to get things wrong",
+    volatility: "evergreen",
   },
 } as const satisfies FactRegistry;

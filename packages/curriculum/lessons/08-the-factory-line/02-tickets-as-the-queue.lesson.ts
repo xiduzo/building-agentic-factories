@@ -22,73 +22,52 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "Write, answer and judge. Between those points the work moves without them. The wait moves to the points where people still act.",
+      options: [
+        "Follow each session",
+        "Write the ticket, answer its questions and judge the result",
+        "Nothing",
+      ],
+      question:
+        "The work moves from sessions that a person follows to tickets in a tracker. What does a person still do?",
+      right: 1,
+    },
+    {
+      answer:
+        "Into the tracker. A question is a status. The run waits, and the tracker shows who must answer.",
+      options: [
+        "Into the tracker, as a status that shows who must answer",
+        "Into the log of the run",
+        "Into the next run",
+      ],
+      question:
+        "A run has a question for a person, and nobody watches the run. Where must the question go?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
-        "It now costs one chat message to start a run, so the team starts many. Each run is a session: a live conversation with one agent that a person can read and steer.",
+        "It now costs one chat message to start a run, so the team starts many. Each run is a session: a live conversation with one agent that a person reads and steers.",
         {
           at: "engineer",
-          text: "The engineer follows three sessions. One of them is your invoice button. She reads them and answers a question, and all three continue.",
-        },
-      ],
-      callout:
-        "A session is cheap to start. To follow it still takes the attention of a person.",
-      changed: [],
-      chapter: "setup",
-      id: "three-sessions",
-      label: "Three sessions, one engineer",
-      metrics: { inwork: 3, review: 0, sessions: 3, stalled: 0 },
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
-        human("engineer", { at: [2, 1], label: "Engineer" }),
-        agent("a1", { at: [3, 0], label: "Agent", note: "invoice button" }),
-        agent("a2", { at: [3, 1], label: "Agent" }),
-        agent("a3", { at: [3, 2], label: "Agent" }),
-        repository("code", { at: [5, 1], label: "Shared code" }),
-        link("ask", "you", "chat", { label: "ask" }),
-        link("reads", "chat", "engineer", { label: "reads" }),
-        link("s1", "engineer", "a1", { label: "follows" }),
-        link("s2", "engineer", "a2", { label: "follows" }),
-        link("s3", "engineer", "a3", { label: "follows" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "engineer",
-          text: "More requests arrive, and she opens more sessions. Soon she has eight. She forgets what each session does, and she jumps from one session to the next.",
+          text: `You know the limit from the lesson on worktrees: the attention of the person. One team reports that most engineers could follow ${fact("m07.session-ceiling")} sessions. The engineer now has eight.`,
         },
         {
           at: "a1",
           text: "The invoice session asks if old orders need the button too. Nobody sees the question. It waits for hours.",
         },
-        `One team reports that most of its engineers could follow ${fact("m08.sessions-a-person-follows")} sessions. With more sessions, the changes between them became a problem.`,
       ],
       callout:
-        "The agents are fast. The limit is the attention of the person who follows them.",
-      changed: [
-        "More sessions than one person can follow",
-        "The invoice session waits for an answer",
-      ],
-      chapter: "problem",
+        "The limit is the same as with worktrees. Here it has a new cost: a question that nobody sees stops a run.",
+      changed: [],
+      chapter: "setup",
       id: "attention-runs-out",
-      label: "Attention runs out",
-      lever: {
-        goal: {
-          found:
-            "A person follows a small number of sessions well. Above that number, she changes between sessions too often, and a stalled run stays hidden.",
-          reading: 0,
-        },
-        kind: "dial",
-        min: 1,
-        outcome: "Stalled runs nobody noticed",
-        prompt: "The engineer follows {{value}} sessions.",
-        readings: [0, 0, 0, 0, 0, 1, 1, 2],
-        start: 8,
-        task: "The numbers are an example. Decrease the number of sessions. Find the largest number at which no stalled run stays hidden.",
-      },
+      label: "Too many sessions to follow",
       metrics: { inwork: 8, review: 0, sessions: 8, stalled: 2 },
       scene: scene(
         human("you", { at: [0, 1], note: "any news?" }),
@@ -207,7 +186,7 @@ export default defineLesson({
         goal: {
           found:
             "The status says who must act. The orchestrator and each person read the same status, so nobody must ask.",
-          reading: "the work waits for a person",
+          reading: "a person judges the result",
         },
         kind: "choice",
         options: [
@@ -223,14 +202,14 @@ export default defineLesson({
           },
           {
             label: "Human review",
-            reading: "the work waits for a person",
+            reading: "a person judges the result",
             spot: ["engineer"],
           },
           { label: "Done", reading: "nobody acts: the work is complete" },
         ],
         outcome: "What happens next",
         prompt: "The status of the ticket is",
-        task: "Pick each status. Find the status at which the work waits for a person.",
+        task: "Pick each status. Find the status at which a person must act.",
       },
       metrics: { inwork: 8, review: 0, sessions: 0, stalled: 0 },
       scene: scene(
@@ -269,7 +248,84 @@ export default defineLesson({
     },
     {
       body: [
-        "People now act at fixed points only. You write the ticket.",
+        {
+          at: "a1",
+          text: "Go back to the question about old orders. In a session, it waited on a screen that nobody read. A ticket run has no person who reads its screen.",
+        },
+        {
+          at: "tracker",
+          text: "As in the lesson where the agent asks a person, the run saves its state and stops. The question goes onto the ticket, and the status becomes waiting for a person.",
+        },
+        {
+          at: "you",
+          text: "The tracker shows that status to everyone. You answer on the ticket. The orchestrator sees the new status and continues the run from its saved state.",
+        },
+      ],
+      callout:
+        "A question is a status. The tracker shows who must answer, and the run waits without a person who watches it.",
+      changed: [
+        "The agent writes its question on the ticket",
+        "The ticket waits for a person",
+        "Your answer restarts the run",
+      ],
+      chapter: "solution",
+      id: "a-question-is-a-status",
+      label: "A question becomes a status",
+      metrics: { inwork: 8, review: 1, sessions: 0, stalled: 0 },
+      predict: {
+        answer:
+          "Onto the ticket. The agent writes the question there and sets the status to waiting for a person. Everyone who opens the tracker sees who must answer.",
+        options: [
+          "Into the session, where it waits",
+          "Onto the ticket, with a new status",
+          "Nowhere: the agent guesses and continues",
+        ],
+        question:
+          "Nobody follows the sessions now. The invoice agent has a question that only you can answer. Where must the question go?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], highlight: true, note: "answers" }),
+        queue("tracker", {
+          at: [1, 1],
+          highlight: true,
+          label: "Tracker",
+          level: 0.6,
+          note: "waiting for a person",
+          tone: "amber",
+        }),
+        app("orchestrator", {
+          at: [2, 1],
+          block: "rack",
+          label: "Orchestrator",
+        }),
+        agent("a1", {
+          at: [3, 0],
+          highlight: true,
+          label: "Agent",
+          note: "old orders too?",
+          tone: "amber",
+        }),
+        agent("a2", { at: [3, 1], label: "Agent" }),
+        agent("a3", { at: [3, 2], label: "Agent" }),
+        human("engineer", { at: [4, 1], label: "Engineer" }),
+        repository("code", { at: [5, 1], label: "Shared code" }),
+        link("file", "you", "tracker", { label: "ticket" }),
+        link("poll", "tracker", "orchestrator", { label: "status" }),
+        link("d1", "orchestrator", "a1", { dashed: true, label: "starts" }),
+        link("d2", "orchestrator", "a2", { label: "starts" }),
+        link("d3", "orchestrator", "a3", { label: "starts" }),
+        link("question", "a1", "tracker", {
+          highlight: true,
+          label: "question",
+        }),
+        packet("asks", "question", { label: "old orders?", tone: "amber" }),
+        packet("answer", "file", { label: "yes, all orders" })
+      ),
+    },
+    {
+      body: [
+        "People now act at fixed points only. You write the ticket, and you answer a question on it.",
         {
           at: "a1",
           text: "The agent works. Then it moves the ticket to human review, with a pull request and its evidence.",
@@ -280,7 +336,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "People write the ticket and judge the result. Between those two points, the work moves without them.",
+        "People write the ticket, answer its questions and judge the result. Between those points, the work moves without them.",
       changed: [
         "The invoice ticket waits in human review",
         "The engineer acts one time, on the result",
@@ -291,10 +347,10 @@ export default defineLesson({
       metrics: { inwork: 8, review: 1, sessions: 0, stalled: 0 },
       predict: {
         answer:
-          "A person writes the ticket, and a person reviews the result. Between those two points, the orchestrator and the agents move the work.",
+          "A person writes the ticket, answers a question on it, and reviews the result. Between those points, the orchestrator and the agents move the work.",
         options: [
           "At each risky step of the agent",
-          "At the ticket and at the result",
+          "At the ticket, a question and the result",
           "Only when a run stalls",
         ],
         question:
@@ -334,7 +390,7 @@ export default defineLesson({
           highlight: true,
           label: "pull request",
         }),
-        link("merge", "engineer", "code", { label: "merging" }),
+        link("merge", "a1", "code", { label: "merges" }),
         packet("pr", "handoff", { label: "with evidence", tone: "green" })
       ),
     },
@@ -422,15 +478,111 @@ export default defineLesson({
           label: "pull request",
         }),
         link("h3", "a3", "engineer", { label: "pull request" }),
-        link("merge", "engineer", "code", { dashed: true, label: "merging" }),
+        link("merge", "a1", "code", { dashed: true, label: "merges" }),
         packet("wrong", "h2", { label: "wrong result", tone: "red" })
       ),
     },
     {
       body: [
+        {
+          at: "inbox",
+          text: "The queue is not only for code. A finance team has a shared inbox for supplier invoices. Each clerk opens the mails one by one. An invoice with a problem stays unread between the others.",
+        },
+        {
+          at: "tracker",
+          text: "Make each invoice a ticket. An agent matches the invoice to its order. A match goes to human review: a clerk approves the payment. A difference goes to waiting for a person, with the question on the ticket.",
+        },
+        {
+          at: "clerk",
+          text: "The clerk reads only the tickets that need her. She follows no run. A recruiting tracker works the same way: one card for each candidate, with a status.",
+        },
+      ],
+      callout:
+        "Any work that arrives as separate items can be a queue of tickets: invoices, candidates, requests for a change.",
+      changed: [
+        "A shared inbox of supplier invoices",
+        "Each invoice becomes a ticket",
+        "The clerk reads only the tickets that need her",
+      ],
+      chapter: "insight",
+      id: "a-queue-of-invoices",
+      label: "The same queue for supplier invoices",
+      lever: {
+        goal: {
+          found:
+            "The agent does not guess about money. A difference becomes a question on the ticket, and the status shows the clerk that she must answer.",
+          reading: "waiting for a person: the question is on the ticket",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Invoice matches order",
+            reading: "human review: a clerk approves the payment",
+            spot: ["clerk"],
+          },
+          {
+            label: "Price differs from order",
+            reading: "waiting for a person: the question is on the ticket",
+            spot: ["tracker"],
+          },
+          {
+            label: "Clerk approves",
+            reading: "done: the invoice goes to the payment run",
+            spot: ["ledger"],
+          },
+        ],
+        outcome: "The ticket moves to",
+        prompt: "The agent finds that the",
+        task: "Pick each case. Find the case in which the agent stops and asks a person.",
+      },
+      metrics: { inwork: 8, review: 2, sessions: 0, stalled: 0 },
+      scene: scene(
+        human("supplier", { at: [0, 1], label: "Suppliers" }),
+        app("inbox", {
+          at: [0, 2],
+          block: "envelope",
+          label: "Shared inbox",
+          note: "unread",
+          tone: "amber",
+        }),
+        queue("tracker", {
+          at: [1, 1],
+          highlight: true,
+          label: "Invoice tickets",
+          level: 0.6,
+        }),
+        app("orchestrator", {
+          at: [2, 1],
+          block: "rack",
+          label: "Orchestrator",
+        }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "price differs" }),
+        agent("a2", { at: [3, 1], label: "Agent", note: "match" }),
+        agent("a3", { at: [3, 2], label: "Agent", note: "match" }),
+        human("clerk", {
+          at: [4, 1],
+          highlight: true,
+          label: "Clerk",
+          note: "approves",
+          tone: "green",
+        }),
+        repository("ledger", { at: [5, 1], block: "ledger", label: "Ledger" }),
+        link("send", "supplier", "tracker", { label: "invoice" }),
+        link("old", "supplier", "inbox", { dashed: true, label: "before" }),
+        link("poll", "tracker", "orchestrator", { label: "status" }),
+        link("d1", "orchestrator", "a1", { label: "starts" }),
+        link("d2", "orchestrator", "a2", { label: "starts" }),
+        link("d3", "orchestrator", "a3", { label: "starts" }),
+        link("handoff", "a2", "clerk", { label: "match" }),
+        link("post", "clerk", "ledger", { label: "approves" }),
+        packet("invoice", "send", { label: "supplier invoice" })
+      ),
+    },
+    {
+      body: [
         "A person can follow only a few sessions. Thus the unit of work moves from the session to the ticket.",
-        "An orchestrator gives each open ticket an agent and starts a stalled run again. The status in the tracker is the state machine.",
-        "People act at fixed points: they write the ticket and they review the result. You cannot steer during the run, so the ticket must say enough.",
+        "An orchestrator gives each open ticket an agent and starts a stalled run again. The status in the tracker is the state machine. Supplier invoices and candidates fit the same queue.",
+        "People act at fixed points: they write the ticket, answer a question that the agent puts on it, and review the result. You cannot steer during the run, so the ticket must say enough.",
       ],
       callout:
         "Next: in one run, the agent uses turns to format and to push. Fixed steps take this work from the agent.",
@@ -458,7 +610,7 @@ export default defineLesson({
         link("d2", "orchestrator", "a2", { label: "starts" }),
         link("d3", "orchestrator", "a3", { label: "starts" }),
         link("handoff", "a1", "engineer", { label: "pull request" }),
-        link("merge", "engineer", "code", { dashed: true, label: "merging" })
+        link("merge", "a1", "code", { dashed: true, label: "merges" })
       ),
     },
   ],

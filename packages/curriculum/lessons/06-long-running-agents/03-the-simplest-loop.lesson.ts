@@ -11,6 +11,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -23,17 +24,43 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "06-long-running-agents",
+  recall: [
+    {
+      answer:
+        "A check that bad work cannot pass. That is backpressure. Without it, the loop saves bad work as easily as good work, and builds on it.",
+      options: [
+        "A longer prompt",
+        "A check that bad work cannot pass",
+        "A second model",
+      ],
+      question:
+        "A loop gives the same prompt to a fresh session, again and again, through the night. What must each round hold?",
+      right: 1,
+    },
+    {
+      answer:
+        "The loop does not protect it. A loop moves toward what its checks measure, and nothing more.",
+      options: [
+        "The loop does not protect it",
+        "The loop keeps it low",
+        "Cost cannot change",
+      ],
+      question:
+        "A loop runs with strong checks on correct results and no check on cost. What happens to cost?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
         {
           at: "plan",
-          text: "The booking site from the last lesson is partly built. Its state is in files: a plan with the open items, and notes.",
+          text: "The booking site from the last lesson is partly built. Its state is in files: a must-work list with the open items, and a progress note.",
         },
         {
           at: "prompt",
-          text: "Each session does one item and stops. Then you start the next session. The prompt is always the same: read the plan, take the most important open item, build it, save, stop.",
+          text: "Each session does one item and stops. Then you start the next session. The prompt is always the same: read the list and the note, take the most important open item, build it, save, stop.",
         },
       ],
       callout:
@@ -55,7 +82,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("byhand", "you", "session", { label: "starts" }),
@@ -98,7 +125,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("byhand", "you", "session", {
@@ -121,7 +148,7 @@ export default defineLesson({
         },
         {
           at: "plan",
-          text: "The script knows nothing about the work. All the knowledge is in the prompt, the plan and the notes.",
+          text: "The script knows nothing about the work. All the knowledge is in the prompt, the list and the note.",
         },
         {
           at: "session",
@@ -141,7 +168,7 @@ export default defineLesson({
       metrics: { broken: 0, byhand: 9, rounds: 1, working: 19 },
       predict: {
         answer:
-          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh session that reads the plan, does one item and stops.",
+          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh session that reads the list, does one item and stops.",
         options: [
           "A longer prompt that lists all items",
           "A script that starts the agent again and again",
@@ -170,7 +197,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("once", "you", "loop", { label: "once" }),
@@ -267,7 +294,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         repository("repo", {
           at: [4, 1],
@@ -318,7 +345,7 @@ export default defineLesson({
         start: 1,
         task: "The numbers are an example. A night has sixty rounds, and each round runs the checks. Find the check time that uses eight hours.",
       },
-      metrics: { broken: 0, byhand: 10, rounds: 0, working: 18 },
+      metrics: { broken: 0, byhand: 10, rounds: 0, working: 29 },
       predict: {
         answer:
           "Checks in each round, such as the tests. A round can save only when the checks pass. A failure goes back to the session, and the session repairs the work.",
@@ -340,7 +367,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         gate("checks", {
           at: [3, 1],
@@ -357,6 +384,7 @@ export default defineLesson({
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { highlight: true, label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
         link("save", "checks", "repo", { dashed: true, label: "if all pass" })
       ),
     },
@@ -391,7 +419,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         gate("checks", {
           at: [3, 1],
@@ -413,8 +441,9 @@ export default defineLesson({
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
         link("save", "checks", "repo", { label: "if all pass" }),
-        packet("stopped", "try", { at: 0.8, label: "sent back", tone: "red" }),
+        packet("stopped", "fail", { label: "sent back", tone: "red" }),
         packet("good", "save", { label: "passes", tone: "green" })
       ),
     },
@@ -430,7 +459,7 @@ export default defineLesson({
         },
         {
           at: "plan",
-          text: "Each round also reads the plan and the notes again from the start. You pay for that each time.",
+          text: "Each round also reads the list and the note again from the start. You pay for that each time.",
         },
       ],
       callout:
@@ -490,7 +519,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
           note: "read again",
         }),
         gate("checks", {
@@ -513,6 +542,7 @@ export default defineLesson({
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
         link("save", "checks", "repo", { highlight: true, label: "passes" }),
         packet("shell", "save", { label: "empty shell", tone: "red" })
       ),
@@ -554,7 +584,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         gate("checks", { at: [3, 1], label: "Checks" }),
         repository("repo", {
@@ -570,17 +600,122 @@ export default defineLesson({
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
         link("save", "checks", "repo", { label: "if all pass" })
       ),
     },
     {
       body: [
-        "A small outer loop gives the same prompt to a fresh session again and again. Each round does one item from the plan.",
-        "Without checks in the round, you wake up to broken work. Checks that reject bad work before the save are backpressure.",
-        "The loop follows its checks and nothing else. Its author uses it only for new projects, with a skilled person who watches.",
+        {
+          at: "loop",
+          text: `Most people meet this loop in an everyday form: a scheduled job. A report every Monday, or a month-end checklist, is the same loop with a clock in place of the script. One widely used assistant runs each scheduled task ${fact("m06.schedule-own-session")}.`,
+        },
+        {
+          at: "plan",
+          text: "So each run starts with an empty context. It knows the last run only from files: the checklist, the note of the last run, and the reports that exist.",
+        },
+        {
+          at: "inputs",
+          text: "Nobody watches the run, and the checks of a report are weaker than tests. A run can start twice. It can stop halfway. It can read an export that nobody updated.",
+        },
       ],
       callout:
-        "Next: the plan file. A long written plan goes stale, and a task graph can answer what is ready now.",
+        "A schedule is the same loop with a clock. Each run needs a fixed name, a mark that it finished, and a check on the date of its inputs.",
+      changed: [
+        "A clock starts each run",
+        "A report takes the place of the site",
+        "An export feeds each run",
+      ],
+      chapter: "insight",
+      id: "a-loop-with-a-clock",
+      label: "The everyday loop: a schedule",
+      lever: {
+        goal: {
+          found:
+            "A run that stops halfway leaves a report that looks complete. Thus the run writes a mark that it finished as its last action, and the next step reads that mark first.",
+          reading: "a half report that looks complete",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Finishes, checks pass",
+            reading: "a report that you can send",
+            spot: ["repo"],
+          },
+          {
+            label: "Runs twice",
+            reading: "two reports, and the mail goes out twice",
+            spot: ["loop"],
+          },
+          {
+            label: "Stops halfway",
+            reading: "a half report that looks complete",
+            spot: ["session"],
+          },
+          {
+            label: "Reads an old export",
+            reading: "a full report with last week's numbers",
+            spot: ["inputs"],
+          },
+        ],
+        outcome: "On Monday morning you find",
+        prompt: "The Monday run",
+        start: 0,
+        task: "Pick each thing that can happen to a run. Find the run whose result looks complete, but is not.",
+      },
+      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        instructions("prompt", {
+          at: [1, 0],
+          label: "Prompt",
+          note: "same each week",
+        }),
+        app("loop", {
+          at: [1, 1],
+          block: "rack",
+          highlight: true,
+          label: "Schedule",
+          note: "every Monday",
+          tone: "green",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
+        agent("session", { at: [2, 1], label: "Fresh session" }),
+        instructions("plan", {
+          at: [2, 2],
+          block: "checklist",
+          label: "Checklist, run note",
+        }),
+        repository("inputs", {
+          at: [3, 0],
+          highlight: true,
+          label: "Sales export",
+          note: "how old?",
+          tone: "amber",
+        }),
+        gate("checks", { at: [3, 1], label: "Checks" }),
+        repository("repo", { at: [4, 1], label: "Reports" }),
+        link("once", "you", "loop", { label: "once" }),
+        link("feed", "prompt", "loop", { label: "prompt" }),
+        link("round", "loop", "session", { highlight: true, label: "new run" }),
+        link("read", "input", "session", { label: "reads" }),
+        link("writes", "session", "input", { label: "writes" }),
+        link("state", "plan", "session", { label: "reads first" }),
+        link("data", "inputs", "session", { label: "reads" }),
+        link("try", "session", "checks", { label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
+        link("save", "checks", "repo", { label: "if all pass" }),
+        packet("monday", "round", { label: "Monday", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "A small outer loop gives the same prompt to a fresh session again and again. Each round does one item from the list.",
+        "Without checks in the round, you wake up to broken work. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
+        "A scheduled job is the same loop with a clock, and each run is a fresh session. Guard against a run that starts twice, a run that stops halfway, and old inputs.",
+      ],
+      callout:
+        "Next: the list itself. A long list in a text file goes stale, and a task graph can answer what is ready now.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -595,7 +730,7 @@ export default defineLesson({
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
-          label: "Plan and notes",
+          label: "Must-work list, progress note",
         }),
         gate("checks", { at: [3, 1], label: "Checks" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
@@ -606,6 +741,7 @@ export default defineLesson({
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
+        link("fail", "checks", "session", { label: "fails" }),
         link("save", "checks", "repo", { label: "if all pass" })
       ),
     },

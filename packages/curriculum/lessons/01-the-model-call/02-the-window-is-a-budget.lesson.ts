@@ -22,6 +22,31 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "01-the-model-call",
+  recall: [
+    {
+      answer:
+        "The extra text takes attention from the part that matters. Attention is a smaller budget than the window, and each part of the context uses some of it.",
+      options: [
+        "The window is full",
+        "The model became slower",
+        "The extra text takes attention from the part that matters",
+      ],
+      question:
+        "You add six long background documents to a request, to be safe. The window still has room. The answer becomes worse. What is the most likely cause?",
+      right: 2,
+    },
+    {
+      answer:
+        "Text that looks like the answer but is not the answer. It pulls the model away from the correct part.",
+      options: [
+        "Text that is clearly about a different subject",
+        "Text that looks like the answer but is not the answer",
+        "Text that the model read in an earlier call",
+      ],
+      question: "Which text in the context does the most harm to an answer?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -90,14 +115,14 @@ export default defineLesson({
       metrics: { lookalikes: 3, missing: 0, rule: "no", used: 34 },
       predict: {
         answer:
-          "The answer breaks your rule, and no warning shows. The rule is in the context, but the model gives it too little weight.",
+          "The answer can break your rule, and no warning shows. The rule is in the context, but the model can give it too little weight.",
         options: [
-          "The answer follows your rule",
-          "The answer breaks your rule",
+          "It always follows your rule",
+          "It can break your rule",
           "The app warns that the context is long",
         ],
         question:
-          "You paste three long brochures into the chat. Your rule stays in the context, and the window is only a third full. You ask which place to book. What do you get?",
+          "You paste three long brochures into the chat. Your rule stays in the context, and the window is only a third full. You ask which place to book. What can you get?",
         right: 1,
       },
       scene: scene(
@@ -132,7 +157,11 @@ export default defineLesson({
         link("fills", "brochures", "input", { label: "are in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        packet("answer", "read", { at: 0.8, label: "wrong place", tone: "red" })
+        packet("answer", "write", {
+          at: 0.8,
+          label: "wrong place",
+          tone: "red",
+        })
       ),
     },
     {
@@ -141,7 +170,7 @@ export default defineLesson({
           at: "model",
           text: "A model does not read like a person who underlines the important line. It weighs each part of the context against the question. More text gives more parts to weigh.",
         },
-        "Tests on many models show the same result: the task stays the same, the context grows, and the answers become less reliable.",
+        "Tests on many models show the same result: the task stays the same, the context grows, and the answers become less reliable. The budget is a picture of that result. It is not one known mechanism.",
         {
           at: "input",
           text: "No error and no warning shows. The decrease is gradual, and it starts while the window still has room.",
@@ -207,21 +236,26 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "In the tests, one distractor is sufficient to make the answers worse. Each added distractor makes them worse again.",
+            "In the tests, one distractor is sufficient to make the answers worse. Four distractors make them worse again.",
           reading: "worse than with none",
         },
-        kind: "dial",
-        min: 0,
-        outcome: "Answers",
-        prompt: "Put {{value}} brochures in the context.",
-        readings: [
-          "not harmed by distractors",
-          "worse than with none",
-          "worse than with one",
-          "worse than with two",
+        kind: "choice",
+        options: [
+          { label: "No distractor", reading: "not harmed by distractors" },
+          {
+            label: "One distractor",
+            reading: "worse than with none",
+            spot: ["brochures"],
+          },
+          {
+            label: "Four distractors",
+            reading: "worse than with one",
+            spot: ["brochures"],
+          },
         ],
-        start: 3,
-        task: "Each brochure is one distractor. Find the smallest number of distractors that makes the answers worse.",
+        outcome: "Answers",
+        prompt: "The context holds",
+        task: "Each brochure is one distractor. The tests compared none, one and four. Find the smallest number of distractors that makes the answers worse.",
       },
       metrics: { lookalikes: 3, missing: 0, rule: "no", used: 34 },
       scene: scene(
@@ -382,7 +416,7 @@ export default defineLesson({
         link("fills", "brochures", "input", { dashed: true, label: "not in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        packet("answer", "read", {
+        packet("answer", "write", {
           at: 0.8,
           label: "right place",
           tone: "green",

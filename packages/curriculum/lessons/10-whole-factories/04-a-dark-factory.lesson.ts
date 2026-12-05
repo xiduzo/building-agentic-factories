@@ -11,6 +11,7 @@ import {
   sandbox,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "advanced",
@@ -23,6 +24,32 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "10-whole-factories",
+  recall: [
+    {
+      answer:
+        "The code becomes hard to change. A check on behaviour says nothing about how hard the next change will be. Unread code is a debt.",
+      options: [
+        "The code becomes hard to change, and no check sees that",
+        "The checks stop",
+        "The model forgets the code",
+      ],
+      question:
+        "In a dark factory nobody reads the code, and each check on behaviour passes. What can still go wrong over months?",
+      right: 0,
+    },
+    {
+      answer:
+        "Who measured it, and who tells it. A claim from the party that sells the factory is not a measurement.",
+      options: [
+        "Which model it uses",
+        "How many agents it has",
+        "Who measured this, and who tells it",
+      ],
+      question:
+        "You read a story about a factory that works with no human reader. What do you ask first?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -31,7 +58,8 @@ export default defineLesson({
           at: "team",
           text: "This time the brief removes the reader. A small team sets two rules: no person writes the code, and no person reads it. People write the spec and judge the behaviour of the product.",
         },
-        "This design is public. The team that operates it described it, and a visitor saw a demonstration. Nobody from outside measured its quality. Remember that at each step.",
+        "This design is public. The team that operates it described it, and showed it to a small group of invited guests. Nobody from outside measured its quality. Remember that at each step.",
+        "This brief is software, where the rules allow it. As you saw with light or dark, the rules close the dark end for payments, hiring and public text.",
       ],
       callout:
         "If nobody reads, the other proof of the work must carry all the weight.",
@@ -57,118 +85,25 @@ export default defineLesson({
     {
       body: [
         {
-          at: "builder",
-          text: "The simplest draft: the spec goes to a builder agent, the agent writes the code and its own tests, and what passes merges.",
-        },
-        {
-          at: "tests",
-          text: "You saw this fail: the agent that edited the test. With no reader, nothing stands between the builder and its own grade.",
-        },
-        "Passing tests then show that the code and the tests agree. They do not show that the code or the tests are right.",
-      ],
-      callout:
-        "A builder that writes its own checks proves consistency, not correctness.",
-      changed: [
-        "The builder writes its own tests",
-        "What passes those tests merges",
-      ],
-      chapter: "problem",
-      id: "the-first-draft-grades-itself",
-      label: "The first draft grades itself",
-      metrics: { product: "all", read: "none", score: "all pass", unread: 0 },
-      predict: {
-        answer:
-          "They show that the code and the tests agree. The builder wrote both, so the tests do not show that the code is right.",
-        options: [
-          "That the code is right",
-          "That the code and the tests agree",
-          "That the spec is complete",
-        ],
-        question:
-          "In the simplest draft the builder writes the code and its own tests. Nobody reads the code. All tests pass. What do the tests show?",
-        right: 1,
-      },
-      scene: scene(
-        human("team", { at: [0, 1], block: "team", label: "People" }),
-        instructions("spec", { at: [1, 1], label: "Spec" }),
-        agent("builder", { at: [2, 1], label: "Builder" }),
-        gate("tests", {
-          at: [3, 1],
-          highlight: true,
-          label: "Own tests",
-          note: "written by the builder",
-          tone: "red",
-        }),
-        repository("main", { at: [5, 1], block: "page", label: "Product" }),
-        link("write", "team", "spec", { label: "write" }),
-        link("tobuild", "spec", "builder"),
-        link("totest", "builder", "tests", { highlight: true }),
-        link("merge", "tests", "main", { label: "merges" }),
-        packet("pass", "merge", { label: "passes", tone: "red" })
-      ),
-    },
-    {
-      body: [
-        {
           at: "scenarios",
-          text: "Write scenarios: stories of how a person uses the product from start to end. Keep them outside the repository, where the builder cannot see them. They are holdouts.",
+          text: "You know the parts from holdout scenarios. The team keeps scenarios where the builder cannot see them. A separate judge runs the product through them and gives a score, not a pass or fail.",
         },
         {
-          at: "judge",
-          text: "A separate judge runs the product through the scenarios. The judge gives no pass or fail. It gives a score: the share of the runs it watched that would likely satisfy a user.",
+          at: "imitations",
+          text: "Imitation services stand in for the outside services, so the scenarios can run by the thousand with no real damage.",
         },
-        {
-          at: "twins",
-          text: "The product talks to outside services. Thus build digital twins: imitations that behave like those services. Scenarios can then run by the thousand, with no limits and no real damage.",
-        },
+        "The trust moves from the code to the scenarios, and to a judge that is a model too. The rest of this lesson is about what happens over months.",
       ],
       callout:
-        "Keep the exam where the builder cannot read it, and run it against imitations that you control.",
+        "With no reader, the scenarios carry all the trust. Holdouts move the trust. They do not remove it.",
       changed: [
-        "Holdout scenarios are outside the reach of the builder",
-        "A judge scores runs against digital twins",
+        "Hidden scenarios and a judge replace the reader",
+        "Imitation services stand in for outside services",
       ],
-      chapter: "solution",
-      id: "holdouts-and-twins",
-      label: "Holdout scenarios and digital twins",
-      lever: {
-        goal: {
-          found:
-            "The design needs all three parts. Without one part, the builder can bend the exam, or the exam cannot run at this volume.",
-          reading: "an exam that the builder cannot bend",
-        },
-        kind: "switches",
-        otherwise: "an exam that the builder cannot bend",
-        outcome: "Result",
-        prompt: "The factory has",
-        rules: [
-          { off: [0], reading: "the builder can read the exam" },
-          { off: [1], reading: "the builder grades its own work" },
-          {
-            off: [2],
-            reading: "the runs touch real services, with limits and damage",
-          },
-        ],
-        switches: [
-          { label: "Hidden scenarios", on: false },
-          { label: "A separate judge", on: false },
-          { label: "Digital twins", on: false },
-        ],
-        task: "Set the three switches. Find what goes wrong when one switch is off. Then find the state with no problem left.",
-      },
+      chapter: "technique",
+      id: "what-replaces-reading",
+      label: "What replaces reading",
       metrics: { product: "all", read: "none", score: 0.93, unread: 1 },
-      predict: {
-        answer:
-          "Where the builder cannot see it. Keep stories of real use in a place that the builder cannot read. Let a separate judge run the product against them.",
-        options: [
-          "In the repository, with the code",
-          "Where the builder cannot see it",
-          "In the instructions of the builder",
-        ],
-        question:
-          "Nobody will read the code, and the builder can bend its own tests. Where do you put a check that the builder cannot bend?",
-        right: 1,
-      },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
@@ -188,75 +123,20 @@ export default defineLesson({
           label: "Judge",
           tone: "green",
         }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins" }),
-        repository("main", { at: [5, 1], block: "page", label: "Product" }),
-        link("write", "team", "spec", { label: "write" }),
-        link("tobuild", "spec", "builder"),
-        link("totest", "builder", "tests"),
-        link("tojudge", "tests", "judge"),
-        link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { label: "score" }),
-        packet("run", "scored", { label: "likely fine", tone: "green" })
-      ),
-    },
-    {
-      body: [
-        {
-          at: "scenarios",
-          text: "The trust moved. It now rests on the scenarios, which people must write and keep current, and on a judge that is a model too.",
-        },
-        {
-          at: "twins",
-          text: "Nobody published how closely a twin matches the real service. The model bill is high: the builders name a daily cost for each engineer that worried their visitor.",
-        },
-        "The same visitor asked how unread code can be sensible, when models make mistakes that no person makes.",
-      ],
-      callout:
-        "Holdouts move the trust from the code to the scenarios. They do not remove it.",
-      changed: ["The weight now rests on the scenarios and the judge"],
-      chapter: "trade-off",
-      id: "what-it-costs",
-      label: "What this costs, and what nobody measured",
-      metrics: { product: "all", read: "none", score: 0.93, unread: 2 },
-      scene: scene(
-        human("team", {
-          at: [0, 1],
-          block: "team",
-          label: "People",
-          note: "keep the scenarios",
-        }),
-        instructions("spec", { at: [1, 1], label: "Spec" }),
-        agent("builder", { at: [2, 1], label: "Builder" }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
-        instructions("scenarios", {
-          at: [4, 0],
-          block: "checklist",
-          highlight: true,
-          label: "Scenarios",
-          note: "all the trust",
-          tone: "amber",
-        }),
-        gate("judge", {
-          at: [4, 1],
-          label: "Judge",
-          note: "also a model",
-          tone: "amber",
-        }),
-        sandbox("twins", {
+        sandbox("imitations", {
           at: [4, 2],
-          label: "Digital twins",
-          note: "how faithful?",
-          tone: "amber",
+          highlight: true,
+          label: "Imitation services",
         }),
         repository("main", { at: [5, 1], block: "page", label: "Product" }),
         link("write", "team", "spec", { label: "write" }),
         link("tobuild", "spec", "builder"),
         link("totest", "builder", "tests"),
-        link("tojudge", "tests", "judge"),
-        link("exam", "scenarios", "judge", { highlight: true, label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { label: "score" })
+        link("tojudge", "tests", "judge", { label: "change" }),
+        link("exam", "scenarios", "judge", { label: "exam" }),
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", { label: "merges on score" }),
+        packet("run", "scored", { label: "likely fine", tone: "green" })
       ),
     },
     {
@@ -264,9 +144,9 @@ export default defineLesson({
         "Months pass. Each change passes the scenarios. But the scenarios see the behaviour of the product today. They do not see if you can still change the code tomorrow.",
         {
           at: "builder",
-          text: "Agents copy the patterns that they find, good or bad. Duplicates and odd structures collect.",
+          text: "Agents copy the patterns that they find, good or bad. Duplicates and odd structures collect. A line that writes reports does the same: each new report copies the layout and the errors of the last one.",
         },
-        "One team that wrote no code by hand reports on its cleanup. Its people used a fixed part of each week to clean, until that stopped scaling.",
+        `As with the agent-ready workspace: one team that wrote no code by hand cleaned for ${fact("m08.cleanup-day")}, until that stopped scaling.`,
       ],
       callout:
         "A check on behaviour says nothing about how hard the next change will be.",
@@ -303,7 +183,7 @@ export default defineLesson({
           tone: "green",
         }),
         gate("judge", { at: [4, 1], label: "Judge", note: "still high" }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins" }),
+        sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
           block: "page",
@@ -315,10 +195,13 @@ export default defineLesson({
         link("write", "team", "spec", { label: "write" }),
         link("tobuild", "spec", "builder"),
         link("totest", "builder", "tests"),
-        link("tojudge", "tests", "judge"),
+        link("tojudge", "tests", "judge", { label: "change" }),
         link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { highlight: true, label: "score" }),
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", {
+          highlight: true,
+          label: "merges on score",
+        }),
         packet("run", "scored", { label: "passes", tone: "red" })
       ),
     },
@@ -326,13 +209,13 @@ export default defineLesson({
       body: [
         {
           at: "factory",
-          text: "Agents can work on the factory and not on the product. One builder writes that his orchestrator, made for any project, only built itself.",
+          text: "Agents can work on the factory and not on the product. Builders tell of factories, made for any project, that only built themselves.",
         },
         {
           at: "builder",
-          text: "Then a new model replaced the old one. What worked with the old model stopped working. The new model adjusted the factory again and again and never started the real work. He abandoned the factory.",
+          text: "A new model can also break what worked with the old model. Then the agents adjust the factory again and again, and the real work does not start.",
         },
-        "This is the account of one person about his own system.",
+        "These are accounts of single builders about their own systems. Nobody measured how frequently this occurs.",
       ],
       callout:
         "Measure a factory by the product that it ships. Treat a new model as a change that needs its own evals.",
@@ -344,6 +227,18 @@ export default defineLesson({
       id: "the-factory-turns-inward",
       label: "The factory turns inward, and the model changes",
       metrics: { product: "little", read: "none", score: 0.94, unread: 5 },
+      predict: {
+        answer:
+          "The share of agent work that reaches the product. The score looks only at the product, so it stays high while the agents work on the factory.",
+        options: [
+          "The scenario score",
+          "The share of work that reaches the product",
+          "The number of agents",
+        ],
+        question:
+          "The agents spend more and more of their turns on the factory itself. The scenario score stays high. Which measure shows the problem?",
+        right: 1,
+      },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
@@ -369,7 +264,7 @@ export default defineLesson({
           tone: "green",
         }),
         gate("judge", { at: [4, 1], label: "Judge" }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins" }),
+        sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
           block: "page",
@@ -383,10 +278,13 @@ export default defineLesson({
           label: "improves itself",
         }),
         link("totest", "builder", "tests", { dashed: true }),
-        link("tojudge", "tests", "judge"),
+        link("tojudge", "tests", "judge", { label: "change" }),
         link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { dashed: true, label: "score" }),
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", {
+          dashed: true,
+          label: "merges on score",
+        }),
         packet("tinker", "inward", { label: "one more thing", tone: "red" })
       ),
     },
@@ -396,7 +294,7 @@ export default defineLesson({
           at: "team",
           text: "A fault appears that no prompt fixes. A person must open code that nobody read for months, while users wait. The time saved on reading returns as slow repair.",
         },
-        "One founder who stopped reading says in an interview that to build again from nothing became easier than to repair.",
+        "Reports say that one founder who stopped reading found it easier to build again from nothing than to repair. We could not check his own words.",
         "Other people who heard him speak tell that people had to debug the unread code by hand. It is a second-hand report.",
       ],
       callout:
@@ -454,7 +352,7 @@ export default defineLesson({
           tone: "green",
         }),
         gate("judge", { at: [4, 1], label: "Judge" }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins" }),
+        sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
           block: "page",
@@ -467,17 +365,20 @@ export default defineLesson({
         link("tobuild", "spec", "builder"),
         link("inward", "builder", "factory", { dashed: true }),
         link("totest", "builder", "tests", { dashed: true }),
-        link("tojudge", "tests", "judge"),
+        link("tojudge", "tests", "judge", { label: "change" }),
         link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { dashed: true, label: "score" })
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", {
+          dashed: true,
+          label: "merges on score",
+        })
       ),
     },
     {
       body: [
         {
           at: "scenarios",
-          text: "Sort what you read. The builders themselves told about the two rules, the holdout scenarios, the score and the twins. They also told about the weekly cleanup and the orchestrator that built itself and broke after a model change. That is first-hand.",
+          text: "Sort what you read. The builders themselves told about the two rules, the holdout scenarios, the score and the imitation services. Single builders told about cleanup and about factories that turned inward. That is first-hand.",
         },
         {
           at: "main",
@@ -490,6 +391,7 @@ export default defineLesson({
       changed: [
         "Green: told by the builders themselves",
         "Amber: second-hand or not measured",
+        "Grey: parts that this sort leaves out",
       ],
       chapter: "insight",
       id: "what-is-documented",
@@ -508,8 +410,8 @@ export default defineLesson({
           note: "second-hand",
           tone: "amber",
         }),
-        instructions("spec", { at: [1, 1], label: "Spec" }),
-        agent("builder", { at: [2, 1], label: "Builder" }),
+        instructions("spec", { at: [1, 1], label: "Spec", tone: "neutral" }),
+        agent("builder", { at: [2, 1], label: "Builder", tone: "neutral" }),
         app("factory", {
           at: [2, 2],
           block: "rack",
@@ -517,7 +419,7 @@ export default defineLesson({
           note: "first-hand",
           tone: "green",
         }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        gate("tests", { at: [3, 1], label: "Own tests", tone: "neutral" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
@@ -526,7 +428,11 @@ export default defineLesson({
           tone: "green",
         }),
         gate("judge", { at: [4, 1], label: "Judge", tone: "green" }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins", tone: "green" }),
+        sandbox("imitations", {
+          at: [4, 2],
+          label: "Imitation services",
+          tone: "green",
+        }),
         repository("main", {
           at: [5, 1],
           block: "page",
@@ -539,15 +445,15 @@ export default defineLesson({
         link("tobuild", "spec", "builder"),
         link("inward", "builder", "factory", { dashed: true }),
         link("totest", "builder", "tests"),
-        link("tojudge", "tests", "judge"),
+        link("tojudge", "tests", "judge", { label: "change" }),
         link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { label: "score" })
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", { label: "merges on score" })
       ),
     },
     {
       body: [
-        "A dark factory replaces reading with holdout scenarios, the score of a judge and digital twins. The trust moves to the scenarios.",
+        "A dark factory replaces reading with holdout scenarios, the score of a judge and imitation services. The trust moves to the scenarios.",
         "It rots in known ways. Low-quality work collects, agents work on the factory, a model change breaks what worked, and people must return to code that nobody read.",
         "Most of this is self-reported and some is second-hand. Use it as a warning, not as proof.",
       ],
@@ -576,16 +482,16 @@ export default defineLesson({
           tone: "green",
         }),
         gate("judge", { at: [4, 1], label: "Judge" }),
-        sandbox("twins", { at: [4, 2], label: "Digital twins" }),
+        sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", { at: [5, 1], block: "page", label: "Product" }),
         link("write", "team", "spec", { label: "write" }),
         link("tobuild", "spec", "builder"),
         link("inward", "builder", "factory", { dashed: true }),
         link("totest", "builder", "tests"),
-        link("tojudge", "tests", "judge"),
+        link("tojudge", "tests", "judge", { label: "change" }),
         link("exam", "scenarios", "judge", { label: "exam" }),
-        link("against", "judge", "twins", { label: "runs against" }),
-        link("scored", "judge", "main", { label: "score" })
+        link("against", "judge", "imitations", { label: "runs against" }),
+        link("scored", "judge", "main", { label: "merges on score" })
       ),
     },
   ],

@@ -1,0 +1,572 @@
+import { scene } from "@factories/scene/build";
+import {
+  agent,
+  contextWindow,
+  human,
+  instructions,
+  link,
+  packet,
+  queue,
+  repository,
+  tool,
+} from "@factories/scene/kit";
+import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
+
+export default defineLesson({
+  difficulty: "intermediate",
+  id: "the-agent-asks-a-person",
+  metrics: [
+    { id: "done", label: "Tasks done" },
+    { id: "guesses", label: "Wrong guesses that ship" },
+    { id: "waiting", label: "Tasks waiting for a person" },
+    { id: "asks", label: "Questions to a person" },
+  ],
+  minutes: 9,
+  module: "06-long-running-agents",
+  recall: [
+    {
+      answer:
+        "A designed pause. A guess looks as finished as the rest of the work, and you find it only when it causes harm.",
+      options: [
+        "A tool that asks a person: the run saves its state, waits, and resumes with the answer",
+        "The agent guesses and continues",
+        "The agent stops and discards the work",
+      ],
+      question:
+        "An unattended agent lacks one fact that only a person knows. Which design is best?",
+      right: 0,
+    },
+    {
+      answer:
+        "The person stops reading. Ask rarely, gather the questions and offer options. Otherwise decide, and write down why.",
+      options: [
+        "The answers become better",
+        "The agent becomes faster",
+        "The person stops reading the questions",
+      ],
+      question:
+        "An agent asks a person about each small doubt. What goes wrong?",
+      right: 2,
+    },
+  ],
+  reviewedAt: "2026-12-04",
+  steps: [
+    {
+      body: [
+        {
+          at: "tasks",
+          text: "As in the last lesson, an agent takes ready tasks from a task graph. It works all night, and nobody watches.",
+        },
+        {
+          at: "agent",
+          text: "Some tasks hold a question that the agent cannot answer. An expense claim has no receipt. A code change needs a product decision. A letter to a candidate has no clear salary.",
+        },
+        "Only a person can answer these questions, and nobody is awake.",
+      ],
+      callout:
+        "An unattended agent meets questions that only a person can answer.",
+      changed: [],
+      chapter: "setup",
+      id: "a-question-at-night",
+      label: "A question with nobody there",
+      metrics: { asks: 0, done: 0, guesses: 0, waiting: 0 },
+      scene: scene(
+        queue("tasks", {
+          at: [1, 1],
+          label: "Task graph",
+          level: 0.8,
+          note: "ready tasks",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", {
+          at: [2, 1],
+          highlight: true,
+          note: "nobody watches",
+        }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        packet("claim", "take", { label: "no receipt", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "out",
+          text: "In the morning, the claim is approved. The change uses one reading of the product rule. The letter states a salary. Each guess looks as finished as the work around it.",
+        },
+        {
+          at: "agent",
+          text: "The agent had two ways out: guess, or stop the run. A guess looks like progress, so it guesses.",
+        },
+        "When it stops instead, the run fails on the question. The other ready tasks of the night stop with it.",
+      ],
+      callout:
+        "A guess looks as finished as the rest of the work. You find it only when it causes harm.",
+      changed: ["Three results hold a guess", "Nothing marks them"],
+      chapter: "problem",
+      id: "it-guesses",
+      label: "It guesses, and the guess looks finished",
+      metrics: { asks: 0, done: 20, guesses: 3, waiting: 0 },
+      predict: {
+        answer:
+          "A decision with no sign of a guess. The agent can only complete the task or fail, so it picks the likely answer. Nothing in the result shows that it guessed.",
+        options: [
+          "A claim marked as unclear",
+          "A decision with no sign of a guess",
+          "No result at all",
+        ],
+        question:
+          "The expense claim has no receipt, nobody is awake, and the agent has no way to ask. What do you most likely find in the morning?",
+        right: 1,
+      },
+      scene: scene(
+        queue("tasks", {
+          at: [1, 1],
+          label: "Task graph",
+          level: 0.1,
+          note: "all closed",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1], note: "guesses" }),
+        repository("out", {
+          at: [4, 1],
+          block: "ledger",
+          highlight: true,
+          label: "Results",
+          note: "three guesses",
+          tone: "red",
+        }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { highlight: true, label: "returns" }),
+        packet("guess", "ret", { label: "looks done", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "ask",
+          text: "Give the agent one more tool: ask a person. The agent writes the question, what it found, and the options it sees. The tool sends the question to the person who owns the decision.",
+        },
+        {
+          at: "agent",
+          text: `An exit changes what an agent does. As in the lesson on the agent that edited the test: in one study, an option to flag a task for a person cut the cheating of one model ${fact("m05.gaming.with-flag-tool")}.`,
+        },
+        "A question is now a normal tool call, as a search or a save is. It is not a failure.",
+      ],
+      callout: "Give the agent a third way out: a tool that asks a person.",
+      changed: [
+        "A tool to ask a person appears",
+        "A person receives the question",
+      ],
+      chapter: "technique",
+      id: "a-tool-to-ask",
+      label: "A tool to ask a person",
+      metrics: { asks: 0, done: 20, guesses: 3, waiting: 0 },
+      scene: scene(
+        queue("tasks", { at: [1, 1], label: "Task graph", level: 0.8 }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1] }),
+        tool("ask", {
+          at: [2, 2],
+          highlight: true,
+          label: "Ask a person",
+          tone: "green",
+        }),
+        human("person", { at: [3, 2], label: "Person", note: "owns it" }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { highlight: true, label: "asks" }),
+        link("send", "ask", "person", { label: "question" }),
+        packet("question", "q", { label: "question, options", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "state",
+          text: "The answer can take hours. So the run does not hold a session open. It records its state: the task, the work so far, and the question. Then it stops.",
+        },
+        {
+          at: "tasks",
+          text: "The task gets the status waiting for a person. As with a status in the task graph, no session takes it now. The other ready tasks continue.",
+        },
+        {
+          at: "person",
+          text: "When the answer comes, a new run starts from the saved state, with the answer in its context. The work continues where it stopped.",
+        },
+      ],
+      callout:
+        "Save the state, mark the task as waiting for a person, and stop. The answer starts the run again where it stopped.",
+      changed: [
+        "The run saves its state",
+        "Three tasks wait for a person",
+        "The answer starts the run again",
+      ],
+      chapter: "technique",
+      id: "save-wait-resume",
+      label: "Save, wait, continue",
+      lever: {
+        goal: {
+          found:
+            "With all three, the run uses no window while it waits, no session takes the task, and the work so far is kept. The answer starts it again where it stopped.",
+          reading: "continues where it stopped, hours later",
+        },
+        kind: "switches",
+        otherwise: "continues where it stopped, hours later",
+        outcome: "When the answer comes, the task",
+        prompt: "When the agent asks, the run",
+        rules: [
+          {
+            off: [2],
+            reading: "kept a session open for hours, and it timed out",
+          },
+          {
+            off: [0],
+            reading: "starts again from nothing",
+          },
+          {
+            off: [1],
+            reading: "is done already: another session took it and guessed",
+          },
+        ],
+        switches: [
+          { label: "Saves its state", on: false },
+          { label: "Marks the task waiting", on: false },
+          { label: "Stops the session", on: true },
+        ],
+        task: "The run asks a question and the answer comes the next morning. Change what the run does when it asks. Find the setting that keeps the work and waits safely.",
+      },
+      metrics: { asks: 3, done: 17, guesses: 0, waiting: 3 },
+      scene: scene(
+        queue("tasks", {
+          at: [1, 1],
+          highlight: true,
+          label: "Task graph",
+          level: 0.4,
+          note: "three waiting",
+          tone: "amber",
+        }),
+        repository("state", {
+          at: [1, 2],
+          highlight: true,
+          label: "Saved state",
+          tone: "green",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1] }),
+        tool("ask", { at: [2, 2], label: "Ask a person" }),
+        human("person", { at: [3, 2], label: "Person", note: "answers later" }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { label: "asks" }),
+        link("send", "ask", "person", { label: "question" }),
+        link("save", "ask", "state", { highlight: true, label: "saves" }),
+        link("reply", "person", "ask", { label: "answer" }),
+        link("resume", "state", "agent", { label: "continues" }),
+        packet("answer", "reply", { label: "answer", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "rules",
+          text: "Write down when the agent must ask. Three rules cover most cases: before an action with high risk, when information is missing, and after a fixed number of failed tries.",
+        },
+        {
+          at: "agent",
+          text: "High risk is the top of the ladder of permissions: a payment, a send to the whole list, a change that you cannot undo. Outside the rules, the agent decides and writes down why.",
+        },
+        "A rule in a file is advice. So the harness also stops a tool with high risk until a person approves the call.",
+      ],
+      callout:
+        "Ask before high risk, when information is missing, and after a fixed number of failed tries. Otherwise decide, and write down why.",
+      changed: ["Rules for when to ask appear"],
+      chapter: "technique",
+      id: "when-to-ask",
+      label: "Three rules for when to ask",
+      lever: {
+        goal: {
+          found:
+            "A typo in a draft is not high risk, no information is missing, and nothing failed. The agent repairs it and continues. A question here only costs the attention of a person.",
+          reading: "continue, and note it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Payment over the limit",
+            reading: "ask first: the risk is high",
+            spot: ["rules"],
+          },
+          {
+            label: "A claim with no receipt",
+            reading: "ask: information is missing",
+            spot: ["tasks"],
+          },
+          {
+            label: "A third failed try",
+            reading: "ask: the tries are used up",
+            spot: ["agent"],
+          },
+          {
+            label: "A typo in a draft",
+            reading: "continue, and note it",
+            spot: ["out"],
+          },
+        ],
+        outcome: "The agent should",
+        prompt: "The agent meets",
+        task: "Pick each case. Find the case in which the agent must not ask.",
+      },
+      metrics: { asks: 3, done: 17, guesses: 0, waiting: 3 },
+      scene: scene(
+        instructions("rules", {
+          at: [1, 0],
+          highlight: true,
+          label: "When to ask",
+          note: "three rules",
+          tone: "green",
+        }),
+        queue("tasks", {
+          at: [1, 1],
+          label: "Task graph",
+          level: 0.4,
+          note: "three waiting",
+        }),
+        repository("state", { at: [1, 2], label: "Saved state" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1] }),
+        tool("ask", { at: [2, 2], label: "Ask a person" }),
+        human("person", { at: [3, 2], label: "Person" }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("rule", "rules", "agent", { highlight: true, label: "reads" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { label: "asks" }),
+        link("send", "ask", "person", { label: "question" }),
+        link("save", "ask", "state", { label: "saves" }),
+        link("reply", "person", "ask", { label: "answer" }),
+        link("resume", "state", "agent", { label: "continues" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "tasks",
+          text: "The next night, three tasks wait for a person. The agent completes all the other tasks.",
+        },
+        {
+          at: "person",
+          text: "In the morning, the person finds one message with three questions, each with options. The answers take a few minutes.",
+        },
+        {
+          at: "state",
+          text: "Each answer starts its run again from the saved state. By noon the three tasks are done, and no guess shipped.",
+        },
+      ],
+      callout:
+        "A designed pause costs a few hours of waiting. A guess that ships costs more, and you find it later.",
+      changed: [
+        "One message holds three questions",
+        "The three tasks continue and close",
+        "No guess shipped",
+      ],
+      chapter: "solution",
+      id: "the-next-night",
+      label: "The next night",
+      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
+      scene: scene(
+        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        queue("tasks", {
+          at: [1, 1],
+          label: "Task graph",
+          level: 0.1,
+          note: "all closed",
+          tone: "green",
+        }),
+        repository("state", {
+          at: [1, 2],
+          highlight: true,
+          label: "Saved state",
+        }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1] }),
+        tool("ask", { at: [2, 2], label: "Ask a person" }),
+        human("person", {
+          at: [3, 2],
+          highlight: true,
+          label: "Person",
+          note: "one message",
+        }),
+        repository("out", {
+          at: [4, 1],
+          block: "ledger",
+          label: "Results",
+          note: "no guesses",
+          tone: "green",
+        }),
+        link("rule", "rules", "agent", { label: "reads" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { label: "asks" }),
+        link("send", "ask", "person", { label: "question" }),
+        link("save", "ask", "state", { label: "saves" }),
+        link("reply", "person", "ask", { highlight: true, label: "answer" }),
+        link("resume", "state", "agent", {
+          highlight: true,
+          label: "continues",
+        }),
+        packet("go", "resume", { label: "answer in", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "person",
+          text: "Each question interrupts a person. As with approval fatigue, a person who gets many questions reads each one less. Then a poor answer ships, as a guess did.",
+        },
+        {
+          at: "agent",
+          text: "So the agent asks rarely, and about the cases with the most risk first. It gathers its questions into one message, and does other tasks while it waits.",
+        },
+        {
+          at: "ask",
+          text: "Each question offers options, with the choice of the agent marked: refuse the claim, or accept it with a note from the manager? A good question takes seconds to answer.",
+        },
+      ],
+      callout:
+        "Ask rarely, gather the questions, and offer options. A question that is quick to answer keeps the person reading.",
+      changed: ["The person gets questions all day"],
+      chapter: "trade-off",
+      id: "each-question-interrupts",
+      label: "Each question interrupts a person",
+      lever: {
+        goal: {
+          found:
+            "Four questions about the cases with the most risk stop most wrong guesses, and the person still reads each one. More questions than that, and the person skims, so wrong answers ship again.",
+          reading: "four questions, one wrong result ships",
+        },
+        kind: "dial",
+        min: 0,
+        outcome: "Each night",
+        prompt: "Of ten unclear cases, the agent asks about {{value}}.",
+        readings: [
+          "no questions, five wrong results ship",
+          "one question, four wrong results ship",
+          "two questions, three wrong results ship",
+          "three questions, two wrong results ship",
+          "four questions, one wrong result ships",
+          "five questions, you skim, two wrong results ship",
+          "six questions, you skim, two wrong results ship",
+          "seven questions, you skim, three wrong results ship",
+          "eight questions, you skim, three wrong results ship",
+          "nine questions, you skim, four wrong results ship",
+          "ten questions, you skim, four wrong results ship",
+        ],
+        start: 0,
+        task: "The numbers are an example. The agent asks about the cases with the most risk first. Change how often it asks. Find the setting with the fewest wrong results that ship.",
+      },
+      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
+      predict: {
+        answer:
+          "They get worse. As with approval fatigue, a person who gets a question for every small doubt reads each question less, and approves what the agent suggests.",
+        options: [
+          "They stay careful",
+          "They get worse: the person reads less",
+          "They get better with practice",
+        ],
+        question:
+          "To be safe, you make the agent ask about every unclear case. After a week, what happens to the answers of the person?",
+        right: 1,
+      },
+      scene: scene(
+        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
+        repository("state", { at: [1, 2], label: "Saved state" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1], note: "asks rarely" }),
+        tool("ask", {
+          at: [2, 2],
+          highlight: true,
+          label: "Ask a person",
+          note: "with options",
+        }),
+        human("person", {
+          at: [3, 2],
+          highlight: true,
+          label: "Person",
+          note: "interrupted",
+          tone: "red",
+        }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("rule", "rules", "agent", { label: "reads" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { label: "asks" }),
+        link("send", "ask", "person", { highlight: true, label: "question" }),
+        link("save", "ask", "state", { label: "saves" }),
+        link("reply", "person", "ask", { label: "answer" }),
+        link("resume", "state", "agent", { label: "continues" }),
+        packet("many", "send", {
+          label: "question after question",
+          tone: "red",
+        })
+      ),
+    },
+    {
+      body: [
+        "An unattended agent with no way to ask guesses, and the guess looks finished. Or the run fails.",
+        "Give it a tool to ask a person. The run saves its state, marks the task waiting for a person, and stops. The answer starts it again where it stopped.",
+        "Ask before high risk, when information is missing, and after a fixed number of failed tries. Ask rarely, gather the questions, and offer options.",
+      ],
+      callout:
+        "Next: several agents at once, and the limit of your own attention.",
+      changed: [],
+      chapter: "recap",
+      id: "recap",
+      label: "What to keep",
+      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
+      scene: scene(
+        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
+        repository("state", { at: [1, 2], label: "Saved state" }),
+        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
+        agent("agent", { at: [2, 1] }),
+        tool("ask", { at: [2, 2], label: "Ask a person" }),
+        human("person", { at: [3, 2], label: "Person" }),
+        repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
+        link("rule", "rules", "agent", { label: "reads" }),
+        link("take", "tasks", "agent", { label: "takes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("ret", "agent", "out", { label: "returns" }),
+        link("q", "agent", "ask", { label: "asks" }),
+        link("send", "ask", "person", { label: "question" }),
+        link("save", "ask", "state", { label: "saves" }),
+        link("reply", "person", "ask", { label: "answer" }),
+        link("resume", "state", "agent", { label: "continues" })
+      ),
+    },
+  ],
+  subtitle:
+    "A designed pause: when an unattended agent asks, how the run waits, and what each question costs",
+  title: "The agent asks a person",
+  volatility: "evergreen",
+});

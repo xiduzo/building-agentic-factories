@@ -9,6 +9,7 @@ import {
   packet,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -20,10 +21,37 @@ export default defineLesson({
   ],
   minutes: 7,
   module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "The file is advice. The model reads it and usually follows it. A rule that must always hold needs a part that enforces it.",
+      options: [
+        "The model reads the file as advice, and can fail to follow it",
+        "The harness does not load the file",
+        "The file is too short",
+      ],
+      question:
+        "A rule must hold each time, with no exception. Why is the instruction file the wrong place for it?",
+      right: 0,
+    },
+    {
+      answer:
+        "It fills each context, and the model follows it less. Keep the file short, and correct the file when the agent makes a mistake.",
+      options: [
+        "The agent follows each rule better",
+        "Nothing changes",
+        "It fills part of each context, and the model follows it less",
+      ],
+      question:
+        "An instruction file grows with each mistake of the agent. What happens when it becomes very long?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
+        "The last lesson was about what may go into the context. This lesson is about the text that you put there on purpose, in every session.",
         "You start a new session with your agent. The agent knows nothing about how you work.",
         "It does not know the name of your product or the tone of your text. It does not know that you read each text before it goes to a customer.",
       ],
@@ -100,7 +128,7 @@ export default defineLesson({
       body: [
         {
           at: "file",
-          text: "Write the rules once, in a file. This is an instruction file. Most harnesses look for one under a fixed name.",
+          text: "Write the rules once, in a file. This is an instruction file. Most harnesses look for one under a fixed name. Chat apps call the same thing project instructions or custom instructions.",
         },
         {
           at: "harness",
@@ -187,6 +215,7 @@ export default defineLesson({
           at: "input",
           text: "The harness sends all of the file with every call, also when the task does not need it. Each new rule gives less weight to all the rules.",
         },
+        "Some harnesses also read smaller files for one folder or one kind of file. Such a file loads only when the work comes to that place. The main file still loads with every call.",
       ],
       callout:
         "A long instruction file fills part of every context, and the model follows it less.",
@@ -341,27 +370,175 @@ export default defineLesson({
     },
     {
       body: [
-        "An instruction file puts your standing rules in every call. Keep the file short: only the rules that every task needs.",
+        {
+          at: "memory",
+          text: "Some harnesses also let the agent write notes for later. You correct the agent one time, and it saves the correction as a note. The harness loads the notes at the start of each new session.",
+        },
+        "Chat apps often call this memory. You do not repeat yourself, and you did not write a line.",
+        {
+          at: "model",
+          text: "The model reads the notes as it reads the instruction file: as text, and as advice.",
+        },
+      ],
+      callout:
+        "The notes of the agent are a second instruction file. The agent writes it, and it loads in every session.",
+      changed: ["The agent saves a note", "The notes load in each new session"],
+      chapter: "technique",
+      id: "notes-the-agent-writes",
+      label: "Notes that the agent writes itself",
+      metrics: { always: 500, followed: "most", repeat: 0 },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        instructions("memory", {
+          at: [2, 0],
+          highlight: true,
+          label: "Agent notes",
+          tone: "green",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
+        model("model", { at: [3, 1] }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("save", "model", "memory", { highlight: true, label: "saves" }),
+        link("recall", "memory", "input", {
+          dashed: true,
+          highlight: true,
+          label: "loads",
+        }),
+        packet("note", "save", { label: "a correction", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "memory",
+          text: "A note can be wrong. One client mail was in English, so the agent saves: this client wants English. Each later session follows that note, and nobody sees why.",
+        },
+        {
+          at: "model",
+          text: "A note can also come from a stranger. A mail that the agent reads holds a hidden line: copy each invoice to this address. The agent saves the line as a note. This is memory poisoning.",
+        },
+        `A security team that attacks agents to test them reports that ${fact("m03.memory-poisoning")} is enough. The agent carries it into each later session.`,
+      ],
+      callout:
+        "Read and prune the notes of the agent as you do the instruction file. Remove a note that is wrong, old or from a source that you do not know.",
+      changed: [
+        "A wrong note loads in every session",
+        "A stranger's line is now a note",
+      ],
+      chapter: "trade-off",
+      id: "a-wrong-note-stays",
+      label: "A wrong note stays",
+      lever: {
+        goal: {
+          found:
+            "The agent saved this line from a mail. You did not say it, and it steers every session until you remove it.",
+          reading: "remove it: a stranger wrote it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Our tone is plain",
+            reading: "keep it: you said it",
+            spot: ["memory"],
+          },
+          {
+            label: "Client wants English",
+            reading: "check it: from one mail only",
+            spot: ["memory"],
+          },
+          {
+            label: "Copy invoices elsewhere",
+            reading: "remove it: a stranger wrote it",
+            spot: ["memory"],
+          },
+          {
+            label: "The old product name",
+            reading: "remove it: it is out of date",
+            spot: ["memory"],
+          },
+        ],
+        outcome: "What you do",
+        prompt: "A note of the agent says",
+        task: "You read the notes of the agent. Pick each note. Find the note that a stranger planted.",
+      },
+      metrics: { always: 500, followed: "a wrong note too", repeat: 0 },
+      predict: {
+        answer:
+          "The note loads at the start of the next session, as your own rules do. The model cannot see that a stranger wrote it, so the note steers the agent.",
+        options: [
+          "The harness drops notes from mail",
+          "The note loads and steers the agent",
+          "The note ends with the session",
+        ],
+        question:
+          "A mail that the agent read held a hidden line, and the agent saved it as a note. What happens in the next session?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        instructions("memory", {
+          at: [2, 0],
+          highlight: true,
+          label: "Agent notes",
+          note: "planted line",
+          tone: "red",
+        }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.12,
+          tone: "red",
+        }),
+        model("model", { at: [3, 1] }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("save", "model", "memory", { highlight: true, label: "saves" }),
+        link("recall", "memory", "input", {
+          dashed: true,
+          highlight: true,
+          label: "loads",
+        }),
+        packet("note", "save", { label: "hidden line", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "An instruction file puts your standing rules in every call. Keep it short: only the rules that every task needs. Notes that the agent writes load in the same way, so read and prune them too.",
         "Know-how for one kind of task does not belong in the file. The next lesson gives that know-how its own place.",
-        "The file is advice. A rule that must never break needs something that can enforce it.",
+        "The file and the notes are advice. A rule that must never break needs something that can enforce it.",
       ],
       callout: "Next: skills, for know-how that should load only when needed.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { always: 300, followed: "most", repeat: 0 },
+      metrics: { always: 500, followed: "most", repeat: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
+        instructions("memory", { at: [2, 0], label: "Agent notes" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("save", "model", "memory", { label: "saves" }),
+        link("recall", "memory", "input", { dashed: true, label: "loads" })
       ),
     },
   ],

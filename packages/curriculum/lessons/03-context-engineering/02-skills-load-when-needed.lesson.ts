@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "03-context-engineering",
+  recall: [
+    {
+      answer:
+        "Only the description is always there. The model picks the skill from that line, and the harness then loads the rest.",
+      options: [
+        "It makes each procedure shorter",
+        "Only its one-line description is always in the context, and the rest loads when a task needs it",
+        "It stores the procedures in the model",
+      ],
+      question:
+        "You have twenty procedures, and each task needs one of them. How does a skill keep the context small?",
+      right: 1,
+    },
+    {
+      answer:
+        "At the description. The model sees only that line when it decides. A vague description means that the skill does not load.",
+      options: [
+        "At its description: the model picks a skill from that line",
+        "At the size of the context window",
+        "At the steps inside the skill",
+      ],
+      question:
+        "A skill exists, and the agent never uses it. Where do you look first?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -266,7 +292,7 @@ export default defineLesson({
       body: [
         {
           at: "template",
-          text: "A skill folder can hold more than instructions: a template, a checklist or a small program. The program does one step the same way every time.",
+          text: "A skill folder can hold more than instructions: a template, a checklist or a small program. The program does one step the same way every time. The agent runs it, and only its result goes into the context.",
         },
         {
           at: "skills",
@@ -278,12 +304,13 @@ export default defineLesson({
         "Each layer loads only when the layer before it says that the task needs it.",
       changed: [
         "The skill has its own files",
-        "The agent reads one file, late",
+        "The agent reads the template, late",
+        "A program runs, and only its result is in the context",
       ],
       chapter: "technique",
       id: "layers-inside-a-skill",
       label: "Layers inside a skill",
-      metrics: { always: 600, known: 3, loaded: 2800 },
+      metrics: { always: 600, known: 3, loaded: 2300 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
@@ -306,14 +333,15 @@ export default defineLesson({
         link("holds", "skills", "template", {
           highlight: true,
           label: "holds",
-        })
+        }),
+        link("late", "template", "input", { dashed: true, label: "read late" })
       ),
     },
     {
       body: [
         {
           at: "skills",
-          text: "The one-line description decides everything. With a vague line, the model never asks for the skill, or it asks for the wrong one.",
+          text: "The one-line description decides when the model asks for the skill. With a vague line, the model never asks for it, or it asks for the wrong one. A person can still call a skill by its name.",
         },
         {
           at: "model",
@@ -358,7 +386,7 @@ export default defineLesson({
         prompt: "The line of the report skill says",
         task: "You ask for the monthly report. Pick each line. Find the line that makes the skill load.",
       },
-      metrics: { always: 600, known: 2, loaded: 0 },
+      metrics: { always: 600, known: 3, loaded: 0 },
       predict: {
         answer:
           "The model sees no match, so it does not ask for the skill. The instructions stay on the shelf, and the agent works without them.",
@@ -393,7 +421,8 @@ export default defineLesson({
         link("list", "skills", "input", {
           dashed: true,
           label: "descriptions",
-        })
+        }),
+        link("byname", "you", "skills", { dashed: true, label: "by name" })
       ),
     },
     {

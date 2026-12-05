@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 8,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "The descriptions of all ten. In a harness that loads all tools at the start, a connector that you do not use still fills the context of each call.",
+      options: [
+        "Only the tools of the one connector that you use",
+        "The tool descriptions of all ten connectors",
+        "Nothing until a tool is used",
+      ],
+      question:
+        "You switch on ten connectors and use one of them. The harness loads all tools at the start. What does each call pay for?",
+      right: 1,
+    },
+    {
+      answer:
+        "Text and code of that party. Its tool descriptions and results go into the context, and its code acts for your agent.",
+      options: [
+        "Text and code of that party, which the agent reads and uses",
+        "A second model",
+        "A larger context window",
+      ],
+      question:
+        "What does a connector from another party bring into your agent, apart from useful tools?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -59,6 +85,7 @@ export default defineLesson({
           note: "your tools",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -71,7 +98,7 @@ export default defineLesson({
       body: [
         {
           at: "other",
-          text: "A colleague uses another harness. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
+          text: "A colleague uses another harness, for example a desktop chat app, an office assistant or a coding agent. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
         },
         "Three systems and two harnesses make six sets to write and maintain. The maker of the calendar system knows it best, but cannot write a set for every harness that exists.",
       ],
@@ -125,6 +152,7 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -220,6 +248,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -241,7 +270,7 @@ export default defineLesson({
           at: "calendar",
           text: "When a request for a tool arrives, the harness sends the request to the connector. The connector acts in its system and returns the result.",
         },
-        `Since the version of ${fact("m02.connector-standard-stateless")}, every request stands alone and carries all that the connector needs. Older versions opened a session first, so older drawings show a handshake.`,
+        `Since the version of ${fact("m02.connector-standard-stateless")}, a request needs no session. Each request carries its own protocol details. Older versions opened a session first, so older drawings show a handshake.`,
       ],
       callout:
         "A connector is a list of tools that the harness fetches, and a place where it sends the requests of the model.",
@@ -316,6 +345,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", {
           highlight: true,
           label: "list, then call",
@@ -334,8 +364,8 @@ export default defineLesson({
     },
     {
       body: [
-        "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests that its maker wrote for common jobs.",
-        "Your agent now reaches calendar, tracker and files, and you wrote no tool.",
+        "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests from its maker, which you pick like a menu item.",
+        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also work through the browser or the screen, with no connector. That is riskier, because no list of tools limits what they can do.`,
         {
           at: "other",
           text: "Your colleague adds the same three connectors to her harness.",
@@ -383,6 +413,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
         link("mytracker", "harness", "tracker", { label: "uses" }),
         link("myfiles", "harness", "files", { label: "uses" }),
@@ -392,7 +423,7 @@ export default defineLesson({
         link("othercalendar", "other", "calendar", { label: "uses" }),
         link("othertracker", "other", "tracker", { label: "uses" }),
         link("otherfiles", "other", "files", { label: "uses" }),
-        packet("answer", "ask", { label: "your week", tone: "green" })
+        packet("answer", "reply", { label: "your week", tone: "green" })
       ),
     },
     {
@@ -405,10 +436,10 @@ export default defineLesson({
           at: "model",
           text: "So the context is larger and each call costs more. The problem of the last lesson returns: among sixty tools that you did not shape, the model picks the wrong tool more often.",
         },
-        "The plain remedy is to switch off the connectors that a task does not need, and to allow only the tools that you use. A later lesson shows how a harness can load descriptions only when it needs them.",
+        `The plain remedy: switch off the connectors that a task does not need, before the session starts. A change to the tools during a session breaks the cache. ${fact("m02.lazy-tool-loading-default")} loads descriptions only when it needs them.`,
       ],
       callout:
-        "A connector that you do not use still fills the context of every call.",
+        "In a harness that loads all tools at the start, a connector that you do not use still fills the context of every call.",
       changed: [
         "Sixty descriptions fill the context",
         "The task does not use most of them",
@@ -479,6 +510,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
         link("mytracker", "harness", "tracker", { label: "uses" }),
         link("myfiles", "harness", "files", { label: "uses" }),
@@ -556,6 +588,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
         link("mytracker", "harness", "tracker", { label: "uses" }),
         link("myfiles", "harness", "files", { highlight: true, label: "uses" }),
@@ -574,8 +607,7 @@ export default defineLesson({
         "The harness fetches the list of tools of each connector, puts it in the context and sends the requests of the model on. A connector can offer tools, data and ready-made requests.",
         "A connector has two costs. Every description fills the context, used or not. And a connector is the text and code of another party in your agent.",
       ],
-      callout:
-        "Next: written instructions for your agent, and why it can ignore them.",
+      callout: "Next: what may go into the context.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -610,6 +642,7 @@ export default defineLesson({
         }),
         app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
         link("mytracker", "harness", "tracker", { label: "uses" }),
         link("myfiles", "harness", "files", { label: "uses" }),

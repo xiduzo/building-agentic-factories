@@ -21,6 +21,32 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "06-long-running-agents",
+  recall: [
+    {
+      answer:
+        "A claim. A file cannot tell a session that another session took a task. A claim in one step prevents two sessions on one task.",
+      options: [
+        "A longer plan",
+        "A faster model",
+        "A claim in one step that takes the task before the work starts",
+      ],
+      question:
+        "Two sessions read the same plan file, and both start the same task. What was missing?",
+      right: 2,
+    },
+    {
+      answer:
+        "When the plan is long or shared. A plan in a text file is the easiest state to start with.",
+      options: [
+        "For each job, also a small one",
+        "When the plan is long, or several sessions share it",
+        "Never",
+      ],
+      question:
+        "When does a task graph earn its upkeep over a plain plan file?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -135,6 +161,7 @@ export default defineLesson({
           at: "a",
           text: "A session takes payment first and builds it on accounts that do not exist. Later, a session must build all of it again.",
         },
+        "Other work has the same order. In a month-end close, the accruals wait for the bank reconciliation. In a campaign, the landing page waits for legal approval. A flat checklist shows neither.",
       ],
       callout: "A flat list hides which task waits for which.",
       changed: ["A session builds payment before accounts"],
@@ -263,7 +290,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A task is ready when it is not done, when no task that it waits for is open, and when no other session has it.",
+            "A task is ready when it is not done, when no task that it waits for is open, and when no session has it in progress.",
           reading: "ready",
         },
         kind: "switches",
@@ -285,7 +312,7 @@ export default defineLesson({
           },
           {
             on: [2],
-            reading: "not ready, because another session has it",
+            reading: "not ready, because a session works on it",
           },
         ],
         switches: [
@@ -298,7 +325,7 @@ export default defineLesson({
             on: true,
           },
           {
-            label: "Has an owner",
+            label: "Is in progress",
             on: true,
           },
         ],
@@ -333,7 +360,7 @@ export default defineLesson({
         },
         {
           at: "accounts",
-          text: "The tracker can now answer the question itself. It lists the open tasks that have no owner and wait for nothing open.",
+          text: "The tracker can now answer the question itself. It lists the open tasks that no session has in progress and that wait for nothing open.",
         },
       ],
       callout:
@@ -349,7 +376,7 @@ export default defineLesson({
       metrics: { double: 0, early: 0, stale: 0, upkeep: "some" },
       predict: {
         answer:
-          "A status, an owner, and the tasks it waits for. A tool can then list each open task that has no owner and waits for nothing open.",
+          "A status, an owner, and the tasks it waits for. A tool can then list each open task that is not in progress and waits for nothing open.",
         options: [
           "A priority and a date",
           "A status, an owner and the tasks it waits for",
@@ -395,7 +422,7 @@ export default defineLesson({
         },
         {
           at: "b",
-          text: "Session B asks a moment later. Accounts has an owner, and payment waits for accounts, so session B gets reminders.",
+          text: "Session B asks a moment later. Accounts is in progress, and payment waits for accounts, so session B gets reminders.",
         },
         "When session A completes accounts, it closes the task. Nobody edits a plan.",
       ],
@@ -551,8 +578,7 @@ export default defineLesson({
         "A task graph gives each task a status, an owner and the tasks it waits for. A tool can then answer what is ready now, and a claim takes a task in one step.",
         "A status is still a claim, and a tracker is one more thing to run. Use it when the plan is long or shared.",
       ],
-      callout:
-        "Next: how long a task can an agent complete? There is a published figure, and it is easy to read it wrongly.",
+      callout: "Next: the agent asks a person.",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -568,8 +594,7 @@ export default defineLesson({
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("add", "you", "pay", { label: "adds tasks" }),
         link("dep", "accounts", "pay", { label: "blocks" }),
-        link("givea", "accounts", "a", { label: "ready" }),
-        link("giveb", "remind", "b", { label: "ready" }),
+        link("givepay", "pay", "a", { label: "ready" }),
         link("builda", "a", "repo", { label: "builds" }),
         link("buildb", "b", "repo", { label: "builds" })
       ),
@@ -577,6 +602,6 @@ export default defineLesson({
   ],
   subtitle:
     "Why a long written plan goes stale, and what a tracker with dependencies costs",
-  title: "Task graphs beat markdown plans",
+  title: "Task graphs or a plan file",
   volatility: "evergreen",
 });

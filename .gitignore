@@ -10,6 +10,8 @@ build
 
 # Generated files
 apps/web/src/routeTree.gen.ts
+# The whole course in one file. Make it with `bun run course:md`.
+COURSE.md
 local.db
 local.db-*
 

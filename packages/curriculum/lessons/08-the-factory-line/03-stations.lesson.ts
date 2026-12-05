@@ -10,6 +10,7 @@ import {
   station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "advanced",
@@ -22,6 +23,30 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "08-the-factory-line",
+  recall: [
+    {
+      answer:
+        "Fixed steps in code. Give the agent the steps that need judgement. Give code the steps that must always happen.",
+      options: [
+        "A stronger model",
+        "A reminder in the prompt",
+        "Fixed steps in code for the work that must always happen",
+      ],
+      question:
+        "In each run an agent uses turns to format files and to file the result, and sometimes it forgets. What is the repair?",
+      right: 2,
+    },
+    {
+      answer: "A named end state. A run that only says failed teaches nothing.",
+      options: [
+        "A second run",
+        "A named end state that says what to repair",
+        "A longer log",
+      ],
+      question: "A line reports only: the run failed. What is missing?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -31,7 +56,7 @@ export default defineLesson({
           at: "checks",
           text: "To format is to make the layout of the code tidy. The branch is the copy of the code that belongs to the run. To push is to send the branch to the shared code, where the full checks run.",
         },
-        "Each item on the list is a turn of the loop.",
+        "Each item takes one or more turns of the loop. Keep two lists apart. The status of the ticket says where the work is. The steps of the agent happen inside one status: in progress.",
       ],
       callout:
         "The agent decides each next step. This includes the steps that need no decision.",
@@ -117,7 +142,7 @@ export default defineLesson({
       body: [
         {
           at: "format",
-          text: "Take the mechanical steps away from the agent. Write them as ordinary code: run the formatter, run the fast checks, push the branch. A fixed step calls no model. It does the same thing each time.",
+          text: "This lesson applies the lesson on workflow or agent to a line. Take the mechanical steps away from the agent. Write them as ordinary code: format, run the fast checks, push. A fixed step calls no model.",
         },
         {
           at: "fix",
@@ -125,7 +150,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Give the agent the steps that need judgement. Give code the steps that must always happen.",
+        "As in workflow or agent: give the agent the steps that need judgement. Give code the steps that must always happen.",
       changed: [
         "Two fixed steps follow the agent",
         "A second agent step repairs failed checks",
@@ -266,6 +291,85 @@ export default defineLesson({
     {
       body: [
         {
+          at: "inbox",
+          text: "That was the first example. Now the second: the supplier invoices from the queue of tickets. Each invoice ticket runs through a line of its own.",
+        },
+        {
+          at: "match",
+          text: "An agent step reads the invoice and matches its lines to the order. That needs judgement: names, units and lines differ from supplier to supplier.",
+        },
+        {
+          at: "totals",
+          text: "Fixed steps follow. Code checks that the totals add up, files the invoice under its number and puts it in the approval queue. A second agent step starts only if the totals do not add up.",
+        },
+      ],
+      callout:
+        "The same split works outside code. The agent reads what differs each time. Code adds up, files and routes.",
+      changed: [
+        "An invoice ticket enters a line",
+        "An agent step matches, fixed steps check and file",
+        "A second agent step explains a difference",
+      ],
+      chapter: "insight",
+      id: "an-invoice-line",
+      label: "The same split for an invoice",
+      metrics: { ends: "success", mechanical: 0, rounds: 1, turns: 6 },
+      predict: {
+        answer:
+          "The match of the lines to the order. Each supplier writes its lines in a different way, so that needs judgement. To add up, to file and to route are the same each time.",
+        options: [
+          "Check that the totals add up",
+          "Match the invoice lines to the order",
+          "File the invoice under its number",
+        ],
+        question:
+          "A line handles supplier invoices. Which of these steps needs an agent step?",
+        right: 1,
+      },
+      scene: scene(
+        queue("inbox", { at: [0, 1], label: "Invoice tickets", level: 0.5 }),
+        agent("match", {
+          at: [1, 1],
+          highlight: true,
+          label: "Agent: match",
+        }),
+        contextWindow("input", { at: [1, 0], label: "Context", level: 0.2 }),
+        station("totals", {
+          at: [2, 1],
+          highlight: true,
+          label: "Check totals",
+          tone: "green",
+        }),
+        station("filing", {
+          at: [3, 1],
+          highlight: true,
+          label: "File by number",
+          tone: "green",
+        }),
+        agent("explain", { at: [3, 2], label: "Agent: explain" }),
+        queue("approvals", { at: [4, 1], label: "Approval queue", level: 0.4 }),
+        human("approver", { at: [5, 1], label: "Clerk" }),
+        link("ticket", "inbox", "match", { label: "invoice" }),
+        link("reads", "input", "match", { label: "reads" }),
+        link("writes", "match", "input", { label: "writes" }),
+        link("matched", "match", "totals", { label: "matched" }),
+        link("adds", "totals", "filing", { label: "adds up" }),
+        link("differs", "totals", "explain", {
+          dashed: true,
+          label: "if not",
+        }),
+        link("queued", "filing", "approvals", { label: "queues" }),
+        link("note", "explain", "approvals", {
+          dashed: true,
+          label: "with a note",
+        }),
+        link("approve", "approvals", "approver", { label: "to approve" }),
+        packet("invoice", "ticket", { label: "supplier invoice" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "fix",
           text: "But the repair loop has no end of its own. On another ticket the checks fail, the agent repairs, and the checks fail again. Each round costs model turns, machine time and an hour of waiting.",
         },
@@ -362,9 +466,9 @@ export default defineLesson({
         },
         {
           at: "ends",
-          text: "Flawed: the agent made the wrong thing, or it used all its rounds. Blocked: the machine did not have something, such as a login or a service. Manual: the work crossed a line that you drew on purpose, such as each change that touches payments.",
+          text: "Flawed: the agent made the wrong thing, or it used all its rounds. Blocked: the machine did not have a thing, such as a login. Manual: a person does the work, because it crosses a line that you drew or does not fit the line.",
         },
-        "Only success ships. Each other state names its repair.",
+        "Only success ships. Each other state names its repair. An end state belongs to the run, not to the ticket. Success moves the ticket to human review. Blocked moves it to waiting for a person.",
       ],
       callout:
         "A run that only says failed teaches nothing. A named end state says what to repair in the line.",
@@ -449,7 +553,7 @@ export default defineLesson({
           at: "write",
           text: "A fixed line does only the work that you foresaw. A ticket that needs two pull requests, or no code at all, does not fit its stations.",
         },
-        "Builders disagree. One team built such a line and found strict steps too tight for a capable agent. It moved to goals with tools. Another team reports that fixed steps make its runs cheaper and more reliable. Each team speaks of its own code.",
+        `Builders disagree. One team built such a line and wrote that ${fact("m08.rigid-steps")}. It moved to goals with tools. Another team reports that fixed steps ${fact("m08.fixed-steps-gain")}. Each team speaks of its own code.`,
         "The limit also has a price. A run that can pass in a third round goes to a person.",
       ],
       callout:
@@ -464,14 +568,14 @@ export default defineLesson({
       metrics: { ends: "manual", mechanical: 0, rounds: 0, turns: 6 },
       predict: {
         answer:
-          "It goes to a person. The limit is in the line, and the agent cannot argue with it. This is the price of a hard limit.",
+          "It ends as manual, and a person takes it. A fixed line does only the work that you foresaw. A ticket with no code does not fit its stations.",
         options: [
-          "It passes: the agent asks for one more round",
-          "It goes to a person",
-          "It starts again at the first station",
+          "Each station runs anyway",
+          "It ends as manual",
+          "The agent adds a station",
         ],
         question:
-          "The line stops each run after two rounds of the full checks. One run can pass in the third round. What happens to this run?",
+          "The stations of the line are write, format, push and full checks. A ticket asks for a change in the settings of an outside service, with no code. What does the line do?",
         right: 1,
       },
       scene: scene(
@@ -519,12 +623,12 @@ export default defineLesson({
     },
     {
       body: [
-        "An agent that does the full run uses turns to format, to check and to push. A line gives those steps to code and keeps agent steps for judgement.",
-        "Each loop in the line has a hard limit. Each run ends in a named state: success, flawed, blocked or manual.",
+        "A line applies workflow or agent to each step. Code does the steps that are the same each time. Agent steps keep the judgement: write the code, match an invoice, repair a failure.",
+        "Each loop in the line has a hard limit. Each run ends in a named state: success, flawed, blocked or manual. The ticket status is a different list, and the end state moves it.",
         "A fixed line does only the work that you foresaw. Fix the mechanical steps and leave the other steps open.",
       ],
       callout:
-        "Next: a machine dies between two steps of the line. Does the run start again and push a second time?",
+        "Next: a machine dies between two steps of the line. Does the run push a second time, or pay an invoice twice?",
       changed: [],
       chapter: "recap",
       id: "recap",
@@ -554,7 +658,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why a line gives the mechanical steps to code and keeps agents for judgement",
+    "Why a line gives the mechanical steps to code and keeps agents for judgement, for code and for invoices",
   title: "Stations: fixed steps between agent steps",
   volatility: "evergreen",
 });

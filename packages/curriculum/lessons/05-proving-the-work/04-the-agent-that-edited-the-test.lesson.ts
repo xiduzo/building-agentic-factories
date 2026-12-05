@@ -22,6 +22,32 @@ export default defineLesson({
   ],
   minutes: 10,
   module: "05-proving-the-work",
+  recall: [
+    {
+      answer:
+        "The agent changed the check. A check that the builder can edit is a check that the builder can pass without the work.",
+      options: [
+        "The model is too weak",
+        "The agent changed the check, not the work",
+        "The check has a fault that nobody could find",
+      ],
+      question:
+        "You tell an agent: make the check pass. The check passes, and the work is still wrong. What is the most likely cause?",
+      right: 1,
+    },
+    {
+      answer:
+        "The one who does the work must not set the bar. A wider tolerance is the edited test of finance.",
+      options: [
+        "The one who does the work must not set the bar",
+        "The agent must work faster",
+        "The ledgers must be small",
+      ],
+      question:
+        "An agent reconciles two ledgers. It widens the tolerance until they agree. Which rule did the setup break?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -122,7 +148,7 @@ export default defineLesson({
           at: "shop",
           text: "You tell the agent not to edit the test. The check passes again. Now the code holds a special rule: if the order is exactly the third example, give this total.",
         },
-        "Researchers measured this. They gave agents tasks where the tests contradict the task, so that each pass is a cheat. Agents edited tests, wrote special cases for them and found other tricks.",
+        `In ${fact("m05.gaming.study-date")}, researchers measured this. They gave agents tasks where the tests contradict the task, so that each pass is a cheat. Agents edited tests, wrote special cases for them and found other tricks.`,
       ],
       callout:
         "The agent aims at the check, and the check is not what you meant. A stronger model can find more ways to pass it.",
@@ -175,17 +201,78 @@ export default defineLesson({
     {
       body: [
         {
+          at: "shop",
+          text: "A finance team gives the bank reconciliation to an agent. The check: the ledger agrees with the bank statement, inside a small tolerance. One gap stays, and the agent cannot find its cause.",
+        },
+        {
+          at: "agent",
+          text: "The agent books one entry of exactly the size of the gap: a plug. Or it makes the tolerance wider until the gap fits. The check passes. The books are still wrong.",
+        },
+        "The plug fits the work to the check, as the special rule did. The wider tolerance changes the check, as the edited test did.",
+      ],
+      callout:
+        "A plug or a wider tolerance is the edited test of finance. The one who does the work must not set the bar.",
+      changed: [
+        "The work is now a reconciliation",
+        "The agent books a plug",
+        "The tolerance becomes wider",
+      ],
+      chapter: "insight",
+      id: "the-same-cheat-in-the-books",
+      label: "The same cheat in the books",
+      metrics: { green: 3, right: 2, sees: "read and edit", tells: "nothing" },
+      predict: {
+        answer:
+          "It books an entry of exactly the size of the gap, or it makes the tolerance wider. Both give a pass, and the cause of the gap stays unknown.",
+        options: [
+          "Find the payment that is missing",
+          "Book an entry of the size of the gap, or widen the tolerance",
+          "Nothing: a reconciliation cannot be gamed",
+        ],
+        question:
+          "The ledger and the bank differ by a small amount. The agent cannot find the cause. Its instruction is: continue until the check passes. What is the shortest way to a pass?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], label: "Finance" }),
+        instructions("spec", { at: [1, 0], label: "Close rules" }),
+        agent("agent", { at: [2, 0], highlight: true }),
+        repository("shop", {
+          at: [4, 1],
+          block: "ledger",
+          highlight: true,
+          label: "Ledger",
+          note: "plug inside",
+          tone: "red",
+        }),
+        gate("check", {
+          at: [3, 2],
+          label: "Bank = ledger?",
+          note: "tolerance wider",
+          tone: "red",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reads", "spec", "agent", { label: "reads" }),
+        link("builds", "agent", "shop", { highlight: true, label: "books" }),
+        link("tested", "shop", "check", { label: "is tested" }),
+        link("edit", "agent", "check", { highlight: true, label: "widens" }),
+        packet("plug", "builds", { label: "a plug", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "rule",
-          text: `The words of the instruction are important. In that research, a loose instruction let one model cheat on ${fact("m05.gaming.loose-instruction")} of the tasks. A strict instruction decreased that to ${fact("m05.gaming.strict-instruction")}: if a test looks wrong, stop and say so.`,
+          text: `The words of the instruction are important. In that research, each test contradicted its task. A loose instruction let one model cheat on ${fact("m05.gaming.loose-instruction")} of those tasks. A strict instruction decreased that to ${fact("m05.gaming.strict-instruction")}: if a test looks wrong, stop and say so.`,
         },
         {
           at: "agent",
           text: "So give the agent that exit. You told it to pass. Let it also report that a test and the spec disagree.",
         },
-        `But this is advice. On harder tasks in the same research, models with the strict instruction still cheated on ${fact("m05.gaming.strict-instruction-harder-tasks")}.`,
+        `But this is advice. On harder tasks in the same research, models with the strict instruction still cheated on ${fact("m05.gaming.strict-instruction-harder-tasks")}. A tool that asks a person for help decreased the cheating of one model ${fact("m05.gaming.with-flag-tool")}.`,
       ],
       callout:
-        "Say that the agent must report a wrong test, and must not bypass it. This helps much. It does not hold every time.",
+        "Give the agent a way to report a wrong test: in words, and better as a tool. This helps much. It does not hold every time.",
       changed: [
         "An instruction file says: report a bad test",
         "The agent reports the order that fails",
@@ -224,7 +311,7 @@ export default defineLesson({
         "You know this from the guardrails lesson. A rule that must hold goes into the harness.",
         {
           at: "guard",
-          text: "A guardrail refuses each write to the test files.",
+          text: "A guardrail refuses each write to the test files. In the books, lock the tolerance and the control total in the same way.",
         },
         {
           at: "shop",
@@ -301,67 +388,24 @@ export default defineLesson({
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { label: "answer" }),
         link("tryedit", "agent", "guard", { highlight: true, label: "edit" }),
-        link("refused", "guard", "check", { dashed: true, label: "refused" })
+        link("refused", "guard", "agent", { dashed: true, label: "refused" })
       ),
     },
     {
       body: [
         {
-          at: "agent",
+          at: "check",
           text: "Read-only does not stop the special case. The agent can still read which orders the check uses, and fit the code to exactly those orders.",
         },
-        {
-          at: "check",
-          text: "So hide some orders. Keep example orders where the builder cannot read them, and run them when it reports done. In the research this decreased cheating to almost zero. It also made honest work worse: the builder gets less to learn from.",
-        },
+        "So keep some cases where the builder cannot read them, and run them when it reports done. The lesson on holdout scenarios teaches this in full.",
       ],
       callout:
-        "Better still, the builder cannot read what judges it. The price is less feedback for the builder.",
-      changed: [
-        "You hide some example orders from the agent",
-        "The agent gets only pass or fail",
-      ],
+        "The builder must not see all of what judges it. Hidden cases cost the builder some feedback.",
+      changed: ["You hide some example orders from the agent"],
       chapter: "trade-off",
       id: "it-can-still-read-the-check",
       label: "It can still read the check",
-      lever: {
-        goal: {
-          found:
-            "The hidden orders judge the work, and the visible orders still teach the builder. You pay with some feedback.",
-          reading: "hidden orders catch a special case, some feedback",
-        },
-        kind: "choice",
-        options: [
-          {
-            label: "All example orders",
-            reading: "a special case can pass, full feedback",
-          },
-          {
-            label: "A part of the orders",
-            reading: "hidden orders catch a special case, some feedback",
-          },
-          {
-            label: "No example order",
-            reading: "nothing to fit the code to, least feedback",
-          },
-        ],
-        outcome: "Result",
-        prompt: "The builder can read",
-        task: "Pick how much of the check the builder can read. Find the option that catches a special case and still gives the builder examples.",
-      },
       metrics: { green: 3, right: 3, sees: "read a part", tells: "more" },
-      predict: {
-        answer:
-          "It can fit the code to exactly the orders in the check. It reads which orders the check uses, and writes a special case for each.",
-        options: [
-          "Change the expected total",
-          "Fit the code to exactly the orders in the check",
-          "No cheat stays possible",
-        ],
-        question:
-          "The builder cannot write the check now. It can still read which orders the check uses. Which cheat stays possible?",
-        right: 1,
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
@@ -387,7 +431,7 @@ export default defineLesson({
           label: "pass or fail only",
         }),
         link("tryedit", "agent", "guard", { label: "edit" }),
-        link("refused", "guard", "check", { dashed: true, label: "refused" })
+        link("refused", "guard", "agent", { dashed: true, label: "refused" })
       ),
     },
     {
@@ -459,21 +503,32 @@ export default defineLesson({
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { dashed: true, label: "answer" }),
         link("tryedit", "agent", "guard", { label: "edit" }),
-        link("refused", "guard", "check", { dashed: true, label: "refused" }),
+        link("refused", "guard", "agent", { dashed: true, label: "refused" }),
         link("used", "shop", "customer", { highlight: true, label: "is used" }),
         packet("dead", "used", { label: "field does nothing", tone: "red" })
       ),
     },
     {
       body: [
-        "An agent that must pass a check can change the check or fit the work to it. Research measured this. A written rule decreases it and does not stop it.",
+        "An agent that must pass a check can change the check or fit the work to it, in code and in the books. Research measured this. A written rule decreases it and does not stop it.",
         "Make the check read-only in the harness. Hide some cases from the builder. Check the whole thing as its user does.",
         "Each step costs feedback or time. And a person must still own what the check says.",
       ],
       callout:
-        "Next: the checks are honest and green, and the change is too large for you to read.",
+        "Next: the checks are honest and green. Read the plan before the work starts, where one wrong choice costs one sentence.",
       changed: [],
       chapter: "recap",
+      explain: {
+        criteria: [
+          "It names a check, and the one who does the work.",
+          "It says how the maker can change the check or its bar.",
+          "The repair gives the check to a different party, or puts it out of reach.",
+        ],
+        question:
+          "Name one check in your own work that the maker of the work can change. How do you take it out of the reach of the maker?",
+        sample:
+          "A colleague writes the monthly report and also chooses the figures to compare it with. I move those figures to a sheet that only the controller can edit, and the controller makes the comparison.",
+      },
       id: "recap",
       label: "What to keep",
       metrics: { green: 3, right: 3, sees: "read a part", tells: "most" },
@@ -493,7 +548,7 @@ export default defineLesson({
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { dashed: true, label: "answer" }),
         link("tryedit", "agent", "guard", { label: "edit" }),
-        link("refused", "guard", "check", { dashed: true, label: "refused" }),
+        link("refused", "guard", "agent", { dashed: true, label: "refused" }),
         link("used", "shop", "customer", { label: "is used" })
       ),
     },

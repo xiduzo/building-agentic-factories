@@ -23,13 +23,38 @@ export default defineLesson({
   ],
   minutes: 9,
   module: "10-whole-factories",
+  recall: [
+    {
+      answer:
+        "The team does not read it. A factory that the team did not ask for makes work that the team will not read. Ownership comes before tooling.",
+      options: [
+        "The checks become too slow",
+        "The team does not read the output",
+        "The agents stop",
+      ],
+      question:
+        "A person builds a small factory alone and points it at the backlog of the team. The checks pass. What breaks first?",
+      right: 1,
+    },
+    {
+      answer:
+        "Small, well-scoped input. The size of the input decides how much rework comes out.",
+      options: [
+        "Small, well-scoped input",
+        "A stronger model",
+        "A second reviewer agent",
+      ],
+      question: "What is the cheapest quality control of a factory?",
+      right: 0,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
       body: [
         {
           at: "issues",
-          text: "You work in a team of five. The backlog is full of small issues. An issue is a written request in the place where the team tracks its work.",
+          text: "You work in a small team. The backlog is full of small issues. An issue is a written request in the place where the team tracks its work.",
         },
         {
           at: "open",
@@ -95,7 +120,7 @@ export default defineLesson({
       body: [
         {
           at: "implement",
-          text: "Use what exists. A mark on an issue starts the run. Three agent sessions follow in order. One implements, one reviews with fresh eyes, and one fixes what the review found.",
+          text: "Use what exists. An issue starts the run. Three agent sessions follow in order. One implements, one reviews with fresh eyes, and one fixes what the review found.",
         },
         {
           at: "checks",
@@ -125,7 +150,7 @@ export default defineLesson({
         gate("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.1 }),
         human("team", { at: [5, 0], block: "team", label: "Team" }),
-        link("start", "issues", "implement", { label: "marked" }),
+        link("start", "issues", "implement", { label: "starts" }),
         link("toreview", "implement", "review"),
         link("tofix", "review", "fix"),
         link("tocheck", "fix", "checks"),
@@ -209,11 +234,11 @@ export default defineLesson({
       body: [
         {
           at: "account",
-          text: "Move the factory from you to the team. The agents get their own account, so the name of no person is on their work. Each person can read and change the instructions.",
+          text: "Move the factory to the team. The agents get their own account, so the agent account is the author of each change. The person who merges and the team that owns the factory stay on the record. Each person can change the instructions.",
         },
         {
           at: "team",
-          text: "The team decides which issues get the mark. Each run reports its progress in a place that the team already reads. Now the output is something that the team asked for.",
+          text: "The team decides which issues go to the factory. Each run reports its progress in a place that the team already reads. Now the output is something that the team asked for.",
         },
       ],
       callout:
@@ -297,7 +322,7 @@ export default defineLesson({
     },
     {
       body: [
-        `Ownership makes the problem visible. It does not make the changes better. In the published account behind this design, ${fact("m10.small-team-rework")} of the pull requests still needed more commits.`,
+        `Ownership makes the problem visible. It does not make the changes better. In the published account behind this design, ${fact("m08.follow-up-share")} of the pull requests still needed more commits.`,
         "The pull requests did not all get the same answer from the team. Some got a clear yes. Others got no clear answer.",
         {
           at: "scope",
@@ -372,7 +397,7 @@ export default defineLesson({
           at: "team",
           text: "Thus keep a small set of evals for the factory. Count the hours too: time on the factory is time away from the product.",
         },
-        "The team in the account calls the result a dim factory. It operates mostly alone, and people intervene.",
+        "The author of the account calls the result a dim factory. It operates mostly alone, and people intervene.",
       ],
       callout:
         "A factory has a build cost and an operation cost. Count both before you start.",
@@ -425,7 +450,7 @@ export default defineLesson({
         "What goes in? Small, scoped issues that the team chose. The size of the input decides how much rework comes out.",
       ],
       callout:
-        "Next: the same questions for a whole company, where the queues break before the people do.",
+        "Next: design an invoice-to-payment line for a finance team. The same questions hold, and a person always releases the money.",
       changed: [],
       chapter: "recap",
       id: "recap",

@@ -20,6 +20,12 @@ are no paths per discipline. Some lessons matter more to one reader than
 to another, and that is fine: the course builds up, and each lesson
 leans on the ones before it. The working title is an open decision.
 
+**The promise.** After the course a learner can design, diagnose and
+defend a factory for work that they know. The course builds the mental
+model. It does not teach the learner to code a factory, and it has no
+coding labs. Each module names its outcomes: what the learner can do after
+it (`course.ts`, shown on the course map).
+
 The course differs from others in three ways:
 
 - It shows the factory as a system, with queues, costs and failure modes,
@@ -42,7 +48,7 @@ There is no admin screen. Content changes through pull requests.
 
 ## The course
 
-Seven levels and ten modules of fifty-three lessons.
+Seven levels and ten modules of fifty-eight lessons.
 `packages/curriculum/src/course.ts` is the source of truth. The structure
 comes from the research.
 
@@ -63,7 +69,7 @@ comes from the research.
 - A lesson that is planned shows on the course map as planned, without a
   link.
 
-First release: modules 01 to 03, one capstone lesson (50, an issue-to-PR
+First release: modules 01 to 03, one capstone lesson (55, an issue-to-PR
 factory for a small team) and the first version of the simulator.
 
 ## Capabilities
@@ -79,8 +85,33 @@ factory for a small team) and the first version of the simulator.
 | `identity`     | sign-in and the account                                                           |
 | `localization` | interface text and translated lessons                                             |
 
-Later, not designed yet: a cheatsheet per level, spaced review of earlier
-lessons, a challenge-first path for experienced learners.
+How a learner practises, decided on 2026-12-05 after two outside reviews
+(the reasons and the sources are in
+[`reports/Course improvement plan 2026-12-05.md`](../../reports/Course%20improvement%20plan%202026-12-05.md)):
+
+- **Recall on the main path.** Every lesson but the first opens with
+  questions about earlier lessons. An optional review tab would stay unused.
+- **Explanations.** The learner writes an answer, then compares it with a
+  sample answer and ticks criteria. Nothing grades the text.
+- **Diagnoses.** The learner finds the part of the figure where the work
+  first went wrong.
+
+Module 05 is the first slice with explanations and a diagnosis. The other
+modules follow after a test with learners.
+
+Later, not designed yet:
+
+- a cheatsheet per level, and a challenge-first path for experienced
+  learners;
+- a mixed checkpoint at the end of each module, from the recall questions;
+- less guidance in the higher levels (the learner supplies the missing
+  part, then decides alone);
+- missions in the simulator and capstones that the learner builds. The
+  simulator must become stronger first;
+- a validator in the browser that suggests which criteria an explanation
+  meets. It must need no key, send nothing out of the browser and stay a
+  suggestion that the learner can overrule;
+- a test with about five learners, with a diagnosis one week later.
 
 ## Settled scope limits
 

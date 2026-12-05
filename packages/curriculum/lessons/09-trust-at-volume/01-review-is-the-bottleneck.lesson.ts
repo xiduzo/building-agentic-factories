@@ -14,13 +14,35 @@ export default defineLesson({
   difficulty: "advanced",
   id: "review-is-the-bottleneck",
   metrics: [
-    { id: "opened", label: "Changes opened", unit: "per week" },
+    { id: "opened", label: "Items opened", unit: "per week" },
     { id: "wait", label: "Wait for a first review", unit: "hours" },
-    { id: "read", label: "Changes a person read closely" },
-    { id: "escaped", label: "Bugs that reached customers" },
+    { id: "read", label: "Items a person read closely" },
+    { id: "escaped", label: "Mistakes that reached customers" },
   ],
   minutes: 8,
   module: "09-trust-at-volume",
+  recall: [
+    {
+      answer:
+        "The reviewers. A factory produces only as much trusted work as someone can check.",
+      options: ["The two reviewers", "The agents", "The model"],
+      question:
+        "A line now makes five times more changes each week, and the same two people review them. What sets the pace of trusted work?",
+      right: 0,
+    },
+    {
+      answer:
+        "They look the same. That is why a full review queue gives approvals that mean little.",
+      options: [
+        "The careful one has a longer comment",
+        "The quick one is marked",
+        "It does not: they look the same",
+      ],
+      question:
+        "In the record, how does an approval after a quick look differ from an approval after a careful read?",
+      right: 2,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -64,9 +86,9 @@ export default defineLesson({
         },
         {
           at: "waiting",
-          text: "You still have two reviewers. Thus the queue grows, and each change waits longer for a first review.",
+          text: "You still have two reviewers. Thus the queue grows, and each change waits longer for a first review. The hours in this lesson are an example.",
         },
-        `One telemetry report compares organisations. Where agents write most of the code, a change waits ${fact("m09.first-review-wait")} for a first review as where agents write less. The publisher sells measurement tools, so read the figure as a direction.`,
+        `In one telemetry report, where AI tools write most of the code, a change waits ${fact("m09.first-review-wait")} for a first review as where they write less. That wait is in minutes. The publisher sells measurement tools, so read it as a direction.`,
       ],
       callout:
         "The line became faster. The people who read its output did not.",
@@ -122,7 +144,6 @@ export default defineLesson({
           at: "main",
           text: `One team counted its merged changes: ${fact("m09.no-human-comment")} had no comment from a person. A silent approval can still be a careful approval. The record cannot tell you which type it was.`,
         },
-        "A study of open-source projects also found fewer review comments for each line as output grew.",
       ],
       callout:
         "In the record, an approval after a glance looks the same as an approval after a careful read.",
@@ -144,7 +165,7 @@ export default defineLesson({
           "They tell the line to open fewer changes",
         ],
         question:
-          "The queue is almost full, and each change waits nine hours. No new reviewer comes. What do the two reviewers do to make the queue shorter?",
+          "The queue is almost full, and each change waits nine hours. No new reviewer comes, and the line does not slow down. What do busy reviewers frequently do?",
         right: 1,
       },
       scene: scene(
@@ -308,16 +329,16 @@ export default defineLesson({
       body: [
         {
           at: "checker",
-          text: "But the reviewer agent does not find everything. Some of its findings are wrong, and some real problems get no finding.",
+          text: "As with the reviewer with fresh eyes, this agent is a filter, not a gate. Its silence is no approval.",
         },
-        `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. A seller runs each test of this type. No neutral test exists.`,
+        `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. Most published tests of this type come from sellers.`,
         {
           at: "main",
-          text: "So do not let its silence count as approval. If you do, each problem that it did not find goes directly into the main code.",
+          text: "At volume, that gap costs more. If the agent approves alone, each problem that it did not find goes into the main code. Ninety changes each week give many such problems.",
         },
       ],
       callout:
-        "A reviewer agent is a filter. It removes some problems. It cannot promise that no problem stays.",
+        "A reviewer agent removes part of the problems. A person still reads what stays.",
       changed: [
         "The reviewer agent approves alone",
         "A problem that it did not find goes into the main code",
@@ -325,48 +346,7 @@ export default defineLesson({
       chapter: "trade-off",
       id: "a-filter-not-a-gate",
       label: "A filter, not a gate",
-      lever: {
-        goal: {
-          found:
-            "The reviewer agent removes part of the problems. A person then reads what stays. Each reader alone lets more problems through.",
-          reading: "only what both readers did not find",
-        },
-        kind: "switches",
-        otherwise: "each problem",
-        outcome: "The main code gets",
-        prompt: "Before a change merges",
-        rules: [
-          { on: [0, 1], reading: "only what both readers did not find" },
-          {
-            off: [1],
-            on: [0],
-            reading: "each problem the agent did not find",
-          },
-          {
-            off: [0],
-            on: [1],
-            reading: "each problem a glance did not find",
-          },
-        ],
-        switches: [
-          { label: "The reviewer agent reads", on: true },
-          { label: "A person reads", on: false },
-        ],
-        task: "Set each reader on and off. Find the setting that lets the fewest problems into the main code.",
-      },
       metrics: { escaped: 4, opened: 90, read: "none", wait: 0.2 },
-      predict: {
-        answer:
-          "It tells you only that this agent found nothing. The agent does not find each real problem, so the change can still hold one.",
-        options: [
-          "The change has no problem",
-          "This agent found no problem",
-          "A person can approve it without a read",
-        ],
-        question:
-          "The reviewer agent reads a change and reports no finding. What does that tell you about the change?",
-        right: 1,
-      },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line" }),
@@ -403,12 +383,83 @@ export default defineLesson({
     },
     {
       body: [
-        "When agents write the changes, review becomes the bottleneck. The queue grows, or the reviewers skim. In each case, people check less of the output.",
+        {
+          at: "line",
+          text: "A campaign team has the same line. An agent drafts ninety campaign mails each week from the briefs. Two brand reviewers must read each mail before it goes to the list.",
+        },
+        {
+          at: "checker",
+          text: "A brand-check agent reads each mail first. It finds a banned word, an old logo or an offer with no terms. The reviewers start from its findings.",
+        },
+        {
+          at: "reviewers",
+          text: "The reviewers still release each send. A mail with no finding can still be wrong for the brand.",
+        },
+      ],
+      callout:
+        "Code, mails or invoices: when agents make the work, the people who read it set the pace.",
+      changed: [
+        "The line drafts campaign mails",
+        "A brand-check agent reads each mail first",
+        "Two brand reviewers release the sends",
+      ],
+      chapter: "insight",
+      id: "the-same-queue-for-mails",
+      label: "The same queue for campaign mails",
+      metrics: { escaped: 1, opened: 90, read: "some", wait: 3 },
+      predict: {
+        answer:
+          "Reading. The agent drafts a mail in minutes. Two brand reviewers cannot read ninety mails each week with care, so the mails wait for them.",
+        options: [
+          "Drafting the mails",
+          "Reading the mails",
+          "Sending the mails",
+        ],
+        question:
+          "An agent drafts ninety campaign mails each week. Two brand reviewers must read each mail before it goes out. Which part is slow?",
+        right: 1,
+      },
+      scene: scene(
+        queue("tickets", { at: [0, 1], label: "Briefs", level: 0.3 }),
+        agent("line", { at: [1, 1], highlight: true, label: "Mail agent" }),
+        queue("waiting", { at: [2, 1], label: "Review queue", level: 0.6 }),
+        agent("checker", {
+          at: [2, 2],
+          label: "Brand-check agent",
+          note: "a filter",
+          tone: "green",
+        }),
+        human("reviewers", {
+          at: [3, 1],
+          block: "team",
+          highlight: true,
+          label: "Brand reviewers",
+          note: "release",
+        }),
+        repository("main", {
+          at: [4, 1],
+          block: "envelope",
+          label: "Mailing list",
+        }),
+        link("take", "tickets", "line", { label: "takes" }),
+        link("open", "line", "waiting", { label: "drafts" }),
+        link("first", "waiting", "checker", { label: "first read" }),
+        link("notes", "checker", "reviewers", { label: "findings" }),
+        link("review", "waiting", "reviewers", {
+          highlight: true,
+          label: "review",
+        }),
+        link("merge", "reviewers", "main", { label: "send" })
+      ),
+    },
+    {
+      body: [
+        "When agents make the work, review becomes the bottleneck. The queue grows, or the reviewers skim. In each case, people check less of the output. This is true for code and for campaign mails.",
         "A reviewer agent reads each change fast and finds part of the problems. Use it to clean changes and to prepare the work of the person who reads.",
         "It does not replace the person. You must still choose where the few hours of human attention go.",
       ],
       callout:
-        "Next: gate by consequence. Some changes need a person. Other changes can merge on evidence.",
+        "Next: gate by consequence. Some work needs a person. Other work can go through on evidence.",
       changed: [],
       chapter: "recap",
       id: "recap",

@@ -10,6 +10,7 @@ import {
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -19,8 +20,34 @@ export default defineLesson({
     { id: "same", label: "Same route every time" },
     { id: "fits", label: "Mails it can handle" },
   ],
-  minutes: 9,
+  minutes: 10,
   module: "02-from-chat-to-agent",
+  recall: [
+    {
+      answer:
+        "A workflow. The job is the same each day, so code can own the route. Pick the least flexible design that still does the job.",
+      options: [
+        "An agent that chooses its steps",
+        "Several agents that work together",
+        "A workflow: code fixes the steps, and a model fills in where needed",
+      ],
+      question:
+        "Each morning the same three steps turn a sales export into a report. Which design fits best?",
+      right: 2,
+    },
+    {
+      answer:
+        "The ability to predict. The more of the route the model decides, the more the system can adapt and the less you can predict it.",
+      options: [
+        "The ability to adapt to a new case",
+        "The ability to say before a run what it will do and cost",
+        "The use of tools",
+      ],
+      question:
+        "What do you give up when the model chooses the route and not your code?",
+      right: 1,
+    },
+  ],
   reviewedAt: "2026-12-04",
   steps: [
     {
@@ -43,6 +70,62 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "orders", { label: "runs" }),
         packet("mail", "ask", { label: "a mail" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "rule",
+          text: "Before you choose a design, ask a simpler question: does this job need a model at all? Many mails only ask where a parcel is. A fixed rule can find the order number, look up the status and send a set reply.",
+        },
+        "A rule or a plain program costs almost nothing, gives the same result each time and is easy to check. Keep the model for the work that needs a reader or a writer.",
+        `${fact("m02.lowest-complexity")} says it in one line: use the lowest level of complexity that reliably meets your requirements.`,
+      ],
+      callout:
+        "Some jobs need no model. A fixed rule does them cheaper, the same way each time.",
+      changed: [
+        "A fixed rule takes the parcel mails",
+        "The agent gets only the other mails",
+      ],
+      chapter: "insight",
+      id: "a-model-at-all",
+      label: "Do you need a model at all?",
+      lever: {
+        goal: {
+          found:
+            "Arithmetic on known numbers needs no reader. A plain program does it exactly, each time, at almost no cost. The other two jobs need a model, because they read or write free text.",
+          reading: "a plain program does it better",
+        },
+        kind: "choice",
+        options: [
+          { label: "Read the mood of a mail", reading: "this needs a model" },
+          {
+            label: "Add up an order total",
+            reading: "a plain program does it better",
+          },
+          { label: "Draft a polite reply", reading: "this needs a model" },
+        ],
+        outcome: "Who does it best",
+        prompt: "The job is",
+        task: "Pick each job. Find the job that needs no model.",
+      },
+      metrics: { calls: "0 or 3", fits: "any", same: "—" },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        model("model", { at: [2, 0] }),
+        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        gate("rule", {
+          at: [0, 2],
+          highlight: true,
+          label: "Fixed rule",
+          note: "parcel mails",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "mail" }),
+        link("simple", "you", "rule", { highlight: true, label: "parcel?" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" })
       ),
     },
     {
@@ -126,14 +209,14 @@ export default defineLesson({
     },
     {
       body: [
-        "Put the order of the steps in the program. Step one calls the model one time: what kind of mail is this? Step two is plain code that looks up the order. Step three calls the model one more time: draft the reply.",
+        "Put the order of the steps in a program or in an automation tool. Step one calls the model: what kind of mail is this? Step two looks up the order with no model. Step three calls the model one more time: draft the reply.",
         {
           at: "model",
-          text: "This is a workflow. The code decides what happens next. The model fills in the steps that need a reader or a writer, and it never chooses the route.",
+          text: "This is a workflow. The workflow decides what happens next. The model fills in the steps that need a reader or a writer, and it never chooses the route.",
         },
       ],
       callout:
-        "In a workflow, code fixes the steps and the model fills them in. In an agent the model chooses the steps.",
+        "In a workflow, the program or tool fixes the steps and the model fills them in. In an agent the model chooses the steps.",
       changed: [
         "The harness becomes three fixed steps",
         "Each step that needs the model calls it one time",
@@ -141,13 +224,13 @@ export default defineLesson({
       ],
       chapter: "technique",
       id: "write-the-steps-in-code",
-      label: "Write the steps in code",
+      label: "Write the steps in code or in an automation tool",
       metrics: { calls: 2, fits: "—", same: "yes" },
       predict: {
         answer:
-          "Write the order in the program. Code calls the model for one step at a time, and the model does not choose the next step.",
+          "Write the order in a program or an automation tool. It calls the model for one step at a time, and the model does not choose the next step.",
         options: [
-          "Write the order of the steps in code",
+          "Write the order in code or an automation tool",
           "Tell the model to follow the three steps",
           "Use a stronger model",
         ],
@@ -345,17 +428,17 @@ export default defineLesson({
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
         link("out", "draft", "check"),
-        link("judged", "check", "judge", { highlight: true, label: "judges" })
+        link("judged", "check", "judge", { highlight: true, label: "asks" })
       ),
     },
     {
       body: [
         {
           at: "sort",
-          text: "A customer asks to join two orders and change the address. Nobody wrote a path for that. The router must still pick one, so the mail goes down the question path and the reply misses the point.",
+          text: "A customer asks to join two orders and change the address. No path fits, but the router must pick one. The mail goes down the question path. A path named other, which sends such a mail to a person, prevents this.",
         },
         "A workflow handles only what you foresaw, and every new case is code that you write. An agent can adapt. The price is more calls, less certainty and mistakes that add to each other.",
-        "So start with the simplest design that works: one call, then a workflow. Choose an agent when you cannot know the steps before the work starts. This is a rule of thumb from people who build these systems.",
+        "So start with the simplest design that works: a fixed rule, then one call, then a workflow. Choose an agent when you cannot know the steps before the work starts. This is a rule of thumb from people who build these systems.",
       ],
       callout:
         "Predictable and cheap, or flexible and costly. Pick the least flexible design that still does the job.",
@@ -366,7 +449,7 @@ export default defineLesson({
       metrics: { calls: "3 or more", fits: "not this one", same: "yes" },
       predict: {
         answer:
-          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes down a wrong path.",
+          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes down a wrong path. A path named other can send such a mail to a person.",
         options: [
           "It stops and asks you",
           "It still picks one of its paths",
@@ -400,13 +483,13 @@ export default defineLesson({
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
         link("out", "draft", "check"),
-        link("judged", "check", "judge", { label: "judges" }),
+        link("judged", "check", "judge", { label: "asks" }),
         packet("odd", "first", { label: "odd mail", tone: "red" })
       ),
     },
     {
       body: [
-        "In a workflow your code owns the order of the steps and the model fills them in. In an agent the model owns the order.",
+        "First ask if the job needs a model at all. In a workflow your program owns the order of the steps and the model fills them in. In an agent the model owns the order.",
         "A workflow is cheaper and takes the same route each time, but it handles only what you foresaw. An agent adapts, costs more and is harder to predict.",
         "Real systems mix the two: a fixed chain can have an agent as one of its steps. Start simple and add freedom only where the job needs it.",
       ],
@@ -435,11 +518,12 @@ export default defineLesson({
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
         link("out", "draft", "check"),
-        link("judged", "check", "judge", { label: "judges" })
+        link("judged", "check", "judge", { label: "asks" })
       ),
     },
   ],
-  subtitle: "When fixed steps in code are better than a model that chooses",
+  subtitle:
+    "When fixed steps in code or an automation tool beat a model that chooses",
   title: "Workflow or agent: who owns control flow",
   volatility: "evergreen",
 });

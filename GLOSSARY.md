@@ -58,6 +58,30 @@ to drag), a choice (pick one option) and switches.
 _Avoid_: knob, slider (that is the control on screen), widget, quiz. A
 dial of a lever is not a dial of the simulator: say "simulator dial" there.
 
+**Recall question**:
+A question about a lesson that the player asks at the start of a later
+lesson. Every lesson holds two. The learner answers from memory, with no
+text of that lesson in view.
+_Avoid_: quiz, review question (a review is what a person does to work),
+flashcard
+
+**Explanation**:
+A question in a step that the learner answers in words of their own. The
+player then shows a sample answer and the criteria, and the learner ticks
+the criteria that their answer meets. Nothing grades the text.
+_Avoid_: essay, open question, self-test
+
+**Diagnosis**:
+A fault that the learner finds in the figure of a step. Each part of the
+figure is a suspect. The step holds back its text until the learner finds
+the fault or goes on.
+_Avoid_: bug hunt, puzzle, debug task
+
+**Outcome**:
+One thing a learner can do after a module, as a sentence that starts with a
+verb. The course map shows the outcomes of every module.
+_Avoid_: learning objective, goal (a goal belongs to a lever)
+
 **Check**:
 An ordering or free-recall question on what the learner just saw.
 _Avoid_: quiz, test (tests are code)
