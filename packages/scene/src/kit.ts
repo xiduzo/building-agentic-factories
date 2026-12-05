@@ -73,7 +73,10 @@ export const model = nodeKind({
   shape: "diamond",
   tone: "violet",
 });
-/** A program around the model: a chat app, a harness. */
+/**
+ * A program a person uses that calls a model: a chat app. It holds no loop
+ * and no tools; a program that does is a harness.
+ */
 export const app = nodeKind({
   block: "console",
   glyph: "M4 6h16v12H4zM4 10h16M7 8h.01M10 8h.01",
@@ -82,7 +85,47 @@ export const app = nodeKind({
   shape: "box",
   tone: "blue",
 });
-/** Something an agent can call. */
+/**
+ * The program that runs a model in a loop: it calls the model, runs the
+ * tools that the model asks for, keeps the context and applies the
+ * guardrails. A model and a harness together make an agent.
+ */
+export const harness = nodeKind({
+  block: "rack",
+  glyph: "M5 4h14v16H5zM5 9h14M5 14h14M15 6.5h.01M15 11.5h.01M15 16.5h.01",
+  label: "Harness",
+  name: "harness",
+  shape: "box",
+  tone: "blue",
+});
+/**
+ * Plain code that decides a step without a model: a schedule, an
+ * orchestrator, the scripts of a factory.
+ */
+export const script = nodeKind({
+  block: "terminal",
+  glyph: "M4 5h16v14H4zM7 10l3 2l-3 2M12 15h5",
+  label: "Script",
+  name: "script",
+  shape: "box",
+  tone: "neutral",
+});
+/**
+ * A system outside the factory that the work goes into or comes from: a
+ * ticket system, a bank, a team chat.
+ */
+export const system = nodeKind({
+  block: "console",
+  glyph: "M4 5h16v10H4zM9 19h6M12 15v4",
+  label: "System",
+  name: "system",
+  shape: "box",
+  tone: "neutral",
+});
+/**
+ * Something an agent can call: an action. It is drawn as a toolbox with
+ * the sign of what it acts on; `block` names that object.
+ */
 export const tool = nodeKind({
   block: "toolbox",
   glyph: "M13 3L6 13h5l-1 8l7-10h-5z",
@@ -91,7 +134,11 @@ export const tool = nodeKind({
   shape: "box",
   tone: "green",
 });
-/** A model in a loop with tools. */
+/**
+ * A model and a harness that runs it on a task: the model decides, the
+ * harness loops, runs the tools and applies the guardrails. The agent
+ * block is the harness with the model on its loop.
+ */
 export const agent = nodeKind({
   block: "agent",
   glyph: "M5 12a7 7 0 0 1 12-5M19 12a7 7 0 0 1-12 5M17 3v4h-4M7 21v-4h4",
@@ -117,15 +164,52 @@ export const station = nodeKind({
   shape: "box",
   tone: "neutral",
 });
-/** A check that lets work through or sends it back. */
-export const gate = nodeKind({
-  block: "gate",
-  glyph:
-    "M12 4l6 2.5V11c0 3.8-2.5 6.8-6 8.5C8.5 17.8 6 14.8 6 11V6.5zM9.5 11.5l2 2l3.5-3.5",
-  label: "Gate",
-  name: "gate",
+/**
+ * A hard check: code that passes or fails work, the same way every time,
+ * such as lint, a type check or a test. Nothing it checks for gets past,
+ * but it can check only what code can test.
+ */
+export const check = nodeKind({
+  block: "press",
+  glyph: "M5 5h14v14H5zM8.5 12l2.5 2.5l4.5-5",
+  label: "Check",
+  name: "check",
   shape: "diamond",
   tone: "amber",
+});
+/**
+ * A judge: a model that reads work and passes or fails it. It covers what
+ * code cannot test, and it can be wrong.
+ */
+export const judge = nodeKind({
+  block: "judge",
+  glyph:
+    "M12 3l1.6 4.9l4.9 1.6l-4.9 1.6L12 16l-1.6-4.9l-4.9-1.6l4.9-1.6zM6 20h12",
+  label: "Judge",
+  name: "judge",
+  shape: "diamond",
+  tone: "amber",
+});
+/**
+ * A guardrail: a rule the harness applies before an action, such as a
+ * permission, a limit or a lock. The action goes through or it stops.
+ */
+export const guardrail = nodeKind({
+  block: "rail",
+  glyph: "M3 9h18M3 14h18M6 6v13M12 6v13M18 6v13",
+  label: "Guardrail",
+  name: "guardrail",
+  shape: "diamond",
+  tone: "amber",
+});
+/** A computer that work runs on: a laptop, a build machine. */
+export const machine = nodeKind({
+  block: "server",
+  glyph: "M6 3h12v18H6zM9 7h6M9 10h6M12 17h.01",
+  label: "Machine",
+  name: "machine",
+  shape: "box",
+  tone: "neutral",
 });
 /** A closed place where an agent may act. */
 export const sandbox = nodeKind({
@@ -144,7 +228,10 @@ export const repository = nodeKind({
   shape: "cylinder",
   tone: "blue",
 });
-/** Written text the model reads: an instruction file, a skill. */
+/**
+ * Written text the model reads: an instruction file, a skill. It is
+ * advice: it changes what the model does, but it stops nothing.
+ */
 export const instructions = nodeKind({
   block: "sheets",
   glyph: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5",
