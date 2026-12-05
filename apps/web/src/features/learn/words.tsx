@@ -1,13 +1,15 @@
 import type { FactRegistry } from "@factories/curriculum/facts";
 import { FACTS } from "@factories/curriculum/facts";
+import { Badge } from "@factories/ui/components/badge";
 import { Button } from "@factories/ui/components/button";
+import { Kbd } from "@factories/ui/components/kbd";
 import { cn } from "@factories/ui/lib/utils";
-import { Check, X } from "lucide-react";
+import { Check, Minus, X } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useCallback, useEffect } from "react";
 
 const FACT = /\{\{fact:(?<id>[a-z0-9.-]+)\}\}/u;
 const registry: FactRegistry = FACTS;
-const LETTER_A = 65;
 const DIGIT = /^[1-9]$/u;
 
 /**
@@ -74,16 +76,13 @@ export function Option({
   const pick = useCallback(() => onPick(index), [index, onPick]);
   return (
     <Button
-      className="text-typeset h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-medium whitespace-normal"
+      className="text-typeset h-auto w-full items-start justify-start gap-3 px-3 py-2.5 text-left font-medium whitespace-normal"
       disabled={disabled}
       onClick={pick}
       variant="outline"
     >
-      <span
-        aria-hidden="true"
-        className="text-muted-foreground font-mono text-[11px] font-bold"
-      >
-        {String.fromCodePoint(LETTER_A + index)}
+      <span className="flex h-lh flex-none items-center">
+        <Kbd aria-hidden="true">{index + 1}</Kbd>
       </span>
       <span className="min-w-0 flex-1">
         <Words text={text} />
@@ -98,7 +97,7 @@ const isTyping = (target: EventTarget | null): boolean =>
   target.closest("input, textarea, select, [contenteditable='true']") !== null;
 
 /**
- * Pick an option from the keyboard: the letter on it, or its number.
+ * Pick an option from the keyboard: the number on it, 1 to 9.
  * Only while `count` options are on screen; 0 turns the keys off.
  */
 export function useOptionKeys(
@@ -118,10 +117,11 @@ export function useOptionKeys(
       ) {
         return;
       }
-      const key = event.key.toUpperCase();
-      const letter = key.length === 1 ? (key.codePointAt(0) ?? 0) : 0;
-      const index = DIGIT.test(key) ? Number(key) - 1 : letter - LETTER_A;
-      if (index >= 0 && index < count) {
+      if (!DIGIT.test(event.key)) {
+        return;
+      }
+      const index = Number(event.key) - 1;
+      if (index < count) {
         event.preventDefault();
         onPick(index);
       }
@@ -131,59 +131,109 @@ export function useOptionKeys(
   }, [count, onPick]);
 }
 
+/** The words next to an option after the pick, or none for an option with no reason. */
+const noteOf = (option: {
+  readonly close: boolean;
+  readonly picked: boolean;
+  readonly right: boolean;
+  readonly wrong: boolean;
+}): string | undefined => {
+  if (option.right) {
+    return option.picked ? "Right" : "The right answer";
+  }
+  if (option.close) {
+    return "Right in part";
+  }
+  return option.wrong || option.picked ? "Wrong" : undefined;
+};
+
+/** The sign next to an option after the pick: right, right in part, or wrong. */
+function Mark({
+  close,
+  right,
+}: {
+  readonly close: boolean;
+  readonly right: boolean;
+}) {
+  if (right) {
+    return <Check className="size-3.5" />;
+  }
+  return close ? <Minus className="size-3.5" /> : <X className="size-3.5" />;
+}
+
 /**
  * An option after the learner picked: it stays where it was, so the
- * learner sees their pick next to the right answer. The pick is marked
- * right or wrong; a wrong pick also marks the right option.
+ * learner sees their pick next to the right answer. The colour says only
+ * the verdict, the same for each option: blue for right, amber for right
+ * in part, red text for wrong. The stamp alone says which one is the pick.
  */
 export function OptionShown({
   index,
+  partly = false,
   picked,
   right,
   text,
+  why,
 }: {
   readonly index: number;
+  /** True for an option that is right in part, with a better one next to it. */
+  readonly partly?: boolean;
   /** True for the option the learner picked. */
   readonly picked: boolean;
   /** True for the right option. */
   readonly right: boolean;
   readonly text: string;
+  /** Why the option is right, wrong, or right only in part. Shown under it. */
+  readonly why?: string | undefined;
 }) {
-  let note: string | undefined;
-  if (picked) {
-    note = right ? "Your answer · right" : "Your answer";
-  } else if (right) {
-    note = "The right answer";
-  }
+  const close = partly && !right;
+  const note = noteOf({ close, picked, right, wrong: why !== undefined });
   return (
     <div
       className={cn(
         "text-typeset flex w-full items-start gap-3 rounded-none border px-3 py-2.5 text-sm font-medium",
         right && "border-signal bg-signal/10",
-        picked && !right && "border-destructive bg-destructive/10",
-        !(picked || right) && "text-muted-foreground opacity-60"
+        close && "border-busy/70",
+        !(right || close || picked || why !== undefined) &&
+          "text-muted-foreground opacity-60"
       )}
+      style={{ "--at": index } as CSSProperties}
     >
-      <span
-        aria-hidden="true"
-        className="text-muted-foreground pt-0.5 font-mono text-[11px] font-bold"
-      >
-        {String.fromCodePoint(LETTER_A + index)}
+      <span className="flex h-lh flex-none items-center">
+        <Kbd aria-hidden="true">{index + 1}</Kbd>
       </span>
-      <span className="min-w-0 flex-1">
-        <Words text={text} />
-      </span>
-      {note === undefined ? null : (
-        <span
-          className={cn(
-            "flex flex-none items-center gap-1 pt-0.5 font-mono text-[11px] font-bold tracking-wider uppercase",
-            right ? "text-signal" : "text-destructive"
-          )}
-        >
-          {right ? <Check className="size-3.5" /> : <X className="size-3.5" />}
-          {note}
+      <span className="grid min-w-0 flex-1">
+        <span className="flex items-start justify-between gap-3">
+          <span>
+            <Words text={text} />
+          </span>
+          {picked ? (
+            <Badge className="answer-stamp rounded-none font-mono text-[10px] font-bold tracking-wider uppercase">
+              Your answer
+            </Badge>
+          ) : null}
         </span>
-      )}
+        {note === undefined ? null : (
+          <span
+            className={cn(
+              "answer-note flex items-center gap-1 pt-1 font-mono text-[11px] font-bold tracking-wider uppercase",
+              right && "text-signal",
+              close && "text-busy",
+              !(right || close) && "text-destructive"
+            )}
+          >
+            <Mark close={close} right={right} />
+            {note}
+          </span>
+        )}
+        {why === undefined ? null : (
+          <span className="answer-why grid">
+            <span className="text-muted-foreground min-h-0 overflow-hidden pt-1 font-normal text-pretty">
+              <Words text={why} />
+            </span>
+          </span>
+        )}
+      </span>
     </div>
   );
 }

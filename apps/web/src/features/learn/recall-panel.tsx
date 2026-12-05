@@ -1,34 +1,59 @@
 import type { Asked } from "@factories/curriculum/course";
+import { partlyWhy, wrongWhy } from "@factories/curriculum/schema";
 import { Button } from "@factories/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { lessonNumber, twoDigits } from "@/features/course/numbering";
-import { LABEL, LARGE, Option, useOptionKeys, Words } from "./words";
+import { orderOf } from "./order";
+import {
+  LABEL,
+  LARGE,
+  Option,
+  OptionShown,
+  useOptionKeys,
+  Words,
+} from "./words";
 import { recallKey } from "./work";
 
-/** What the learner picked, the verdict, and why the right option is right. */
+/**
+ * The options after the pick, each with why it is wrong or right only in
+ * part, or why it is right. After a wrong pick, a link back to the lesson.
+ */
 function Outcome({
   item,
+  order,
   picked,
 }: {
   readonly item: Asked;
+  /** The places of the options in the order on screen. */
+  readonly order: readonly number[];
   readonly picked: number;
 }) {
-  const right = picked === item.question.right;
+  const { question } = item;
+  const right = picked === question.right;
+  const close = partlyWhy(question, picked) !== undefined;
   return (
-    <div aria-live="polite" className="grid gap-2">
-      <p className="text-pretty">
-        <span className="text-muted-foreground">You picked: </span>
-        <Words text={item.question.options[picked] ?? ""} />{" "}
-        <strong className={right ? "text-signal" : undefined}>
-          {right ? "That is right." : "Not this one."}
-        </strong>
-      </p>
-      <p className="font-medium text-pretty">
-        <Words text={item.question.answer} />
-      </p>
-      {right ? null : (
+    <div aria-live="polite" className="grid w-full gap-4">
+      <ol className="not-typeset grid w-full gap-2">
+        {order.map((place, shown) => (
+          <li key={question.options[place]}>
+            <OptionShown
+              index={shown}
+              partly={partlyWhy(question, place) !== undefined}
+              picked={place === picked}
+              right={place === question.right}
+              text={question.options[place] ?? ""}
+              why={
+                place === question.right
+                  ? question.answer
+                  : (partlyWhy(question, place) ?? wrongWhy(question, place))
+              }
+            />
+          </li>
+        ))}
+      </ol>
+      {right || close ? null : (
         <p className="text-muted-foreground text-sm">
           <Link
             className="hover:text-signal underline decoration-dotted"
@@ -62,18 +87,29 @@ export function RecallPanel({
   const [picked, setPicked] = useState<number | undefined>(undefined);
   const item = asked[at];
   const last = at >= asked.length - 1;
+  // The options show in an order of their own. A pick is the place of the
+  // option in the lesson, not on the screen.
+  const order = useMemo(
+    () =>
+      orderOf(
+        item?.question.question ?? "",
+        item?.question.options.length ?? 0
+      ),
+    [item]
+  );
   const pick = useCallback(
-    (index: number) => {
+    (shown: number) => {
       if (item === undefined) {
         return;
       }
+      const index = order[shown] ?? shown;
       setPicked(index);
       onAnswer(
         recallKey(item.lesson.id, item.at),
         index === item.question.right
       );
     },
-    [item, onAnswer]
+    [item, onAnswer, order]
   );
   const next = useCallback(() => {
     if (last) {
@@ -107,15 +143,19 @@ export function RecallPanel({
       </p>
       {picked === undefined ? (
         <ol className="not-typeset grid w-full gap-2">
-          {item.question.options.map((option, index) => (
-            <li key={option}>
-              <Option index={index} onPick={pick} text={option} />
+          {order.map((place, shown) => (
+            <li key={item.question.options[place]}>
+              <Option
+                index={shown}
+                onPick={pick}
+                text={item.question.options[place] ?? ""}
+              />
             </li>
           ))}
         </ol>
       ) : (
         <>
-          <Outcome item={item} picked={picked} />
+          <Outcome item={item} order={order} picked={picked} />
           <Button onClick={next} size="lg">
             {last ? "Start the lesson" : "Next question"} <ArrowRight />
           </Button>

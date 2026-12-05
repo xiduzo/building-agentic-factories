@@ -1,7 +1,7 @@
 import type { Asked } from "@factories/curriculum/course";
 import { nextLesson, recallFor } from "@factories/curriculum/course";
 import type { Lesson, Step } from "@factories/curriculum/schema";
-import { wordsOf } from "@factories/curriculum/schema";
+import { partlyWhy, wordsOf, wrongWhy } from "@factories/curriculum/schema";
 import type { Scene } from "@factories/scene/model";
 import { Button } from "@factories/ui/components/button";
 import { Kbd } from "@factories/ui/components/kbd";
@@ -22,6 +22,7 @@ import { ExplainPanel } from "./explain-panel";
 import type { LeverState } from "./lever";
 import { leverScene, openState, reachOf } from "./lever";
 import { LeverPanel } from "./lever-panel";
+import { orderOf } from "./order";
 import type { Part, PlayerEvent, PlayerState } from "./player";
 import { partsOf, reduce, start, viewOf } from "./player";
 import { RecallPanel } from "./recall-panel";
@@ -195,9 +196,15 @@ function Continue({ onContinue }: { readonly onContinue: () => void }) {
     way.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <Button onClick={onContinue} ref={way} size="lg">
+    <Button
+      className="answer-continue justify-self-end"
+      onClick={onContinue}
+      ref={way}
+      size="lg"
+      variant="ghost"
+    >
       Continue
-      <Kbd className="bg-background/20 text-current">→</Kbd>
+      <Kbd>→</Kbd>
     </Button>
   );
 }
@@ -205,7 +212,7 @@ function Continue({ onContinue }: { readonly onContinue: () => void }) {
 /**
  * The question of a step, asked before the step shows what it holds. Once
  * answered it stays: the options stay in place with the pick marked, and
- * the answer shows below them. The figure still shows the step before;
+ * each shows why it is right or wrong. The figure still shows the step before;
  * "Continue" plays the change and shows the rest of the step.
  */
 function Question({
@@ -224,12 +231,21 @@ function Question({
   readonly step: Step;
 }) {
   const options = step.predict?.options;
-  useOptionKeys(answered ? 0 : (options?.length ?? 0), onPick);
+  // The options show in an order of their own. A pick is the place of the
+  // option in the lesson, not on the screen.
+  const order = useMemo(
+    () => orderOf(step.predict?.question ?? "", options?.length ?? 0),
+    [step.predict?.question, options?.length]
+  );
+  const pickShown = useCallback(
+    (shown: number) => onPick(order[shown] ?? shown),
+    [onPick, order]
+  );
+  useOptionKeys(answered ? 0 : (options?.length ?? 0), pickShown);
   if (step.predict === undefined) {
     return null;
   }
   const { right } = step.predict;
-  const verdict = picked === right ? "That is right." : "Not this one.";
   // Only a question with no options needs a word on what to do. The line
   // stays when the answer shows, so the page does not jump.
   const lead =
@@ -250,37 +266,43 @@ function Question({
       ) : null}
       {options === undefined ? null : (
         <ol className="not-typeset grid w-full gap-2">
-          {options.map((option, index) => (
-            <li key={option}>
+          {order.map((at, shown) => (
+            <li key={options[at]}>
               {answered ? (
                 <OptionShown
-                  index={index}
-                  picked={index === picked}
-                  right={index === right}
-                  text={option}
+                  index={shown}
+                  partly={partlyWhy(step.predict ?? {}, at) !== undefined}
+                  picked={at === picked}
+                  right={at === right}
+                  text={options[at] ?? ""}
+                  why={
+                    at === right
+                      ? step.predict?.answer
+                      : (partlyWhy(step.predict ?? {}, at) ??
+                        wrongWhy(step.predict ?? {}, at))
+                  }
                 />
               ) : (
-                <Option index={index} onPick={onPick} text={option} />
+                <Option
+                  index={shown}
+                  onPick={pickShown}
+                  text={options[at] ?? ""}
+                />
               )}
             </li>
           ))}
         </ol>
       )}
       {answered ? (
-        <div aria-live="polite" className="grid justify-items-start gap-4 pt-2">
-          {options === undefined || picked === undefined ? null : (
-            <p
-              className={cn(
-                "font-mono text-[11px] font-bold tracking-wider uppercase",
-                picked === right ? "text-signal" : "text-destructive"
-              )}
-            >
-              {verdict}
+        <div
+          aria-live="polite"
+          className="grid w-full justify-items-start gap-4 pt-2"
+        >
+          {options === undefined ? (
+            <p className="font-medium text-pretty">
+              <Words text={step.predict.answer} />
             </p>
-          )}
-          <p className="font-medium text-pretty">
-            <Words text={step.predict.answer} />
-          </p>
+          ) : null}
           <Continue onContinue={onContinue} />
         </div>
       ) : null}
