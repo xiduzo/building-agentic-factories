@@ -18,7 +18,7 @@ about the code.
 2. **A lesson is data.** One typed TypeScript file per lesson, in the
    repository, checked by a schema and by content rules in CI.
 3. **Authors write scenes; the engine derives the animation.** Each step
-   holds the full state of the diagram. Nobody writes a tween.
+   holds the full state of the figure. Nobody writes a tween.
 4. **One stage for lessons and for practice.** A lesson is a scripted list of
    scenes. A simulator run is a computed list of scenes. Both play on the same
    stage.
@@ -78,16 +78,16 @@ about the code.
 
 ## Where each capability lives
 
-| Capability     | What it covers                                                                   | Code                                                      |
-| -------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `curriculum`   | levels, modules, lessons, steps, facts and sources                               | `packages/curriculum`                                     |
-| `stage`        | drawing a scene and moving from one scene to the next                            | `packages/scene`, `apps/web/src/features/stage`           |
-| `player`       | walking through one lesson: steps, keys, links to a step, predictions and checks | `apps/web/src/features/learn`                             |
-| `practice`     | the factory simulator and its dials                                              | `packages/simulator`, `apps/web/src/features/practice`    |
-| `progress`     | what a learner has completed, in the browser and synced                          | `apps/web/src/features/progress`, server slice `progress` |
-| `search`       | the command palette over lessons, steps and terms                                | `apps/web/src/features/search`                            |
-| `identity`     | sign-in and the account                                                          | server slice `identity`, `apps/web/src/features/identity` |
-| `localization` | interface text and translated lessons                                            | `apps/web/messages`, `packages/curriculum/locales`        |
+| Capability     | What it covers                                                                      | Code                                                      |
+| -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `curriculum`   | levels, modules, lessons, steps, facts and sources                                  | `packages/curriculum`                                     |
+| `stage`        | drawing a scene and moving from one scene to the next                               | `packages/scene`, `apps/web/src/features/stage`           |
+| `player`       | walking through one lesson: steps, keys, links to a step, predictions and exercises | `apps/web/src/features/learn`                             |
+| `practice`     | the factory simulator and its dials                                                 | `packages/simulator`, `apps/web/src/features/practice`    |
+| `progress`     | what a learner has completed, in the browser and synced                             | `apps/web/src/features/progress`, server slice `progress` |
+| `search`       | the command palette over lessons, steps and terms                                   | `apps/web/src/features/search`                            |
+| `identity`     | sign-in and the account                                                             | server slice `identity`, `apps/web/src/features/identity` |
+| `localization` | interface text and translated lessons                                               | `apps/web/messages`, `packages/curriculum/locales`        |
 
 One capability has one name everywhere: the spec folder, the package or
 slice, and the web feature folder.
@@ -98,13 +98,13 @@ The engine is the deepest module in the product. Its interface is four pure
 functions; everything hard sits behind them.
 
 ```ts
-scene(...parts): Scene                               // build a full diagram state
+scene(...parts): Scene                               // build the full state of a figure
 plan(from: Scene, to: Scene): Transition             // what enters, leaves, moves, changes
 frame(transition: Transition, t: number): Frame      // the picture at time t, 0..1
 toSvg(frame: Frame, view: View): string              // markup, the same on server and client
 ```
 
-- A `Scene` is the **full state** of the diagram: nodes, links, packets on
+- A `Scene` is the **full state** of the figure: nodes, links, packets on
   links, labels and highlights. A step never says "move this there".
 - `plan` matches parts by id. A part in both scenes moves or changes. A part
   only in `to` enters. A part only in `from` leaves. This is why ids must be
@@ -157,7 +157,7 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
 - The package imports nothing: no React, no DOM types, no npm package (G1).
 
 `apps/web/src/features/stage` is the only code that touches the DOM for the
-diagram. It is one React component that owns an `<svg>`, runs the clock with
+figure. It is one React component that owns an `<svg>`, runs the clock with
 `requestAnimationFrame` and writes each frame to the DOM directly. React
 mounts it and passes `from`, `to` and `playing`; React does not render per
 frame. When the learner asks for reduced motion, it shows the last frame at
@@ -208,7 +208,7 @@ once.
 
 ```
 packages/curriculum/
-├─ src/schema.ts                     zod: Lesson, Step, Chapter, Metric, Lever, Check
+├─ src/schema.ts                     zod: Lesson, Step, Chapter, Metric, Lever, Exercise
 ├─ src/define-lesson.ts              the only authoring API a lesson may import
 ├─ src/facts.ts                      the fact registry
 ├─ src/facts/<nn-module>.ts          the facts of one module; facts.ts joins them
@@ -261,7 +261,7 @@ The real example is
   that matters is a prediction, a lever or a fact.
 - A step may hold a `predict` prompt (asked on its step; the learner thinks,
   then reveals the answer) and a
-  `check` (an ordering or free-recall question). Both are data in the same
+  `exercise` (an ordering or free-recall question). Both are data in the same
   schema, so the player needs no second format.
 - A step may hold a `lever`: the control that the learner works. The
   `kind` says which: a `cut` (a row of `bars` cut in two by one number,
@@ -288,6 +288,19 @@ The real example is
   that every change leaves a sound scene.
 - A prediction can hold `options` and the place of the `right` one. Then
   the learner picks an option to see the answer.
+- A wrong option of a question is a real mistake: what a learner at that
+  point can believe. Each option but the right one has a reason (`at`, the
+  place of the option, and `why`): under `wrong`, what the mistake is, or
+  under `partly`, what is right in the option and what it misses. After the
+  pick the player shows the reason under each option, and the `answer` says
+  why the right option is right. An option that is right in part counts as
+  not right.
+- The player shows the options of a question in an order of its own, made
+  from the words of the question (`features/learn/order.ts`), the same each
+  time and for every learner. So no option points at another option. The
+  content rules refuse a right option that its length gives away, and a
+  lesson in which the longest option is the right one in more than half of
+  its questions.
 - A step may hold an `explain`: a `question` that the learner answers in
   words of their own, a `sample` answer and two to four `criteria`. The
   player shows the sample only after the learner wrote something. The
@@ -314,7 +327,7 @@ The real example is
 - While a prediction is open, the player shows only the question, and the
   figure stays one step back. The answer plays the change.
 - Product names, prices and commands do not go in `body`. They go in the
-  lesson's `tools` layer (one tab per tool) and in facts. The diagram and
+  lesson's `tools` layer (one tab per tool) and in facts. The figure and
   the narration stay vendor-neutral, so they age slowly.
 - English is the source language and lives in the lesson file. A
   translation is a JSON file per lesson per locale, keyed by
@@ -384,8 +397,8 @@ apps/web/src/
 │  ├─ learn/$lesson/$step.tsx       a step of a lesson; step 1 is prerendered
 │  └─ practice/…                    the simulator
 ├─ features/
-│  ├─ stage/                        the SVG component (the only diagram DOM code)
-│  ├─ learn/                        the player: reducer, keys, predictions, levers, checks
+│  ├─ stage/                        the SVG component (the only figure DOM code)
+│  ├─ learn/                        the player: reducer, keys, predictions, levers, exercises
 │  ├─ practice/                     dials, state-to-scene mapping, run sharing
 │  ├─ progress/                     the browser store and the sync client
 │  ├─ search/                       the palette and its index

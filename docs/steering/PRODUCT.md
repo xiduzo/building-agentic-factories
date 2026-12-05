@@ -10,7 +10,7 @@ propose a change or name something. Entry point: [AGENTS.md](../../AGENTS.md).
 Building Agentic Factories (working title) is a free, visual, step-by-step
 course on how work gets built by agents: from one model call, through one
 reliable agent, to a factory that turns requests into delivered work, and what
-lies past that. Each lesson is an animated diagram the learner steps through,
+lies past that. Each lesson is an animated figure the learner steps through,
 with short text and live numbers. Each fix in a lesson causes the next
 problem.
 
@@ -48,7 +48,7 @@ There is no admin screen. Content changes through pull requests.
 
 ## The course
 
-Seven levels and ten modules of fifty-eight lessons.
+Seven levels and ten modules of fifty-nine lessons.
 `packages/curriculum/src/course.ts` is the source of truth. The structure
 comes from the research.
 
@@ -74,16 +74,16 @@ factory for a small team) and the first version of the simulator.
 
 ## Capabilities
 
-| Capability     | What it covers                                                                    |
-| -------------- | --------------------------------------------------------------------------------- |
-| `curriculum`   | levels, modules, lessons, steps, facts and their sources                          |
-| `stage`        | drawing a scene and moving from one scene to the next                             |
-| `player`       | walking through a lesson: steps, keys, a link to any step, predictions and checks |
-| `practice`     | the factory simulator: dials in, a run out, a link to share it                    |
-| `progress`     | what a learner completed, in the browser and across devices                       |
-| `search`       | finding a lesson, a step or a term                                                |
-| `identity`     | sign-in and the account                                                           |
-| `localization` | interface text and translated lessons                                             |
+| Capability     | What it covers                                                                       |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `curriculum`   | levels, modules, lessons, steps, facts and their sources                             |
+| `stage`        | drawing a scene and moving from one scene to the next                                |
+| `player`       | walking through a lesson: steps, keys, a link to any step, predictions and exercises |
+| `practice`     | the factory simulator: dials in, a run out, a link to share it                       |
+| `progress`     | what a learner completed, in the browser and across devices                          |
+| `search`       | finding a lesson, a step or a term                                                   |
+| `identity`     | sign-in and the account                                                              |
+| `localization` | interface text and translated lessons                                                |
 
 How a learner practises, decided on 2026-12-05 after two outside reviews
 (the reasons and the sources are in
