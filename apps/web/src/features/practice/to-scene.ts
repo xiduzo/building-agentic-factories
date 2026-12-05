@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   link,
   queue,
@@ -36,7 +36,7 @@ export const toScene = (state: FactoryState, config: FactoryConfig): Scene => {
       label: `Agents (${config.agents})`,
       note: `${state.working} busy`,
     }),
-    gate("checks", {
+    check("checks", {
       at: [2, 0],
       label: "Checks",
       note: state.checking > 0 ? `${state.checking} waiting` : "",

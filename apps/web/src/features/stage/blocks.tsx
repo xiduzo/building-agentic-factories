@@ -1,4 +1,5 @@
 import type { Block } from "@factories/scene/model";
+import type { ReactNode } from "react";
 import { area, cross, grid, lamps, ring, rules, stroke, tick } from "./details";
 import type { Faces, Solid } from "./solids";
 
@@ -20,13 +21,18 @@ export const PAD_HEIGHT = 4;
 
 /** What a block needs to know about the part it draws. */
 export interface Site {
-  /** The part's tone is red: a gate is shut, a window is too full. */
+  /**
+   * The part's tone is red: a check fails, a guardrail stops an action, a
+   * window is too full.
+   */
   readonly alarm: boolean;
   /** The centre of the pad. */
   readonly cx: number;
   readonly cy: number;
   /** How full the part is, from 0 to 1. */
   readonly level: number;
+  /** For a tool: the object it acts on, picked out of its toolbox. */
+  readonly sign?: Block;
 }
 
 interface Place {
@@ -81,8 +87,29 @@ const THREE: readonly Place[] = [
   { x: 2, y: 20 },
 ];
 
+/**
+ * The classes that move a piece of a block while work reaches the part or
+ * leaves it. Each moves only inside the block; `index.css` animates them.
+ * A number after a motion makes it start a little later than the one
+ * before, so the pieces move one after another.
+ */
+const motion = (name: string, order = 0): string =>
+  order === 0 ? name : `${name} fig-d${order}`;
+
+/** A group of face marks with a motion of their own. */
+const moving = (name: string, key: string, marks: ReactNode): ReactNode => (
+  <g className={name} key={key}>
+    {marks}
+  </g>
+);
+
 /** A figure: a foot, a body that narrows, a head. */
-const figure = (site: Site, scale = 1, place: Place = {}): Solid[] => {
+const figure = (
+  site: Site,
+  scale = 1,
+  place: Place = {},
+  order = 0
+): Solid[] => {
   const x = site.cx + (place.x ?? 0);
   const y = site.cy + (place.y ?? 0);
   const foot = 3 * scale;
@@ -108,34 +135,172 @@ const figure = (site: Site, scale = 1, place: Place = {}): Solid[] => {
     },
     {
       at: [x, y, PAD_HEIGHT + foot + body + 7 * scale],
+      className: motion("fig-nod", order),
       r: 10 * scale,
       type: "ball",
     },
   ];
 };
 
-/** The loop on an agent's lid, around the model it runs. */
-const LOOP =
-  "M29 10A19 19 0 0 1 48 29M44 25l4 4l4-4M29 48A19 19 0 0 1 10 29M6 33l4-4l4 4";
+/** The four-pointed star of the model, from the kit's glyph. */
+const STAR = "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z";
 
-/** A model in a loop: a block with the model as a core and a loop on it. */
-const looper = (site: Site, scale = 1, place: Place = {}): Solid => {
-  const side = 58 * scale;
-  const h = 46 * scale;
-  return box(site, side, side, h, place, {
-    front: [
-      rules(0, 8 * scale, side, 1, 0, "ik-line"),
-      lamps(side - 8 * scale, h - 8 * scale),
-    ],
-    side: rules(0, 8 * scale, side, 1, 0, "ik-line"),
-    top: (
-      <g transform={`scale(${scale})`}>
-        {area(21, 21, 16, 16, "fig-ink")}
-        {stroke(LOOP)}
-      </g>
+/** The loop on the plate under an agent's model, in a box of 62 by 62. */
+const LOOP =
+  "M31 7A24 24 0 0 1 55 31M51 27l4 4l4-4M31 55A24 24 0 0 1 7 31M3 35l4-4l4 4";
+
+/** How large the harness and the model stand in an agent. */
+const AGENT_HARNESS = 0.72;
+const AGENT_MODEL = 0.42;
+/** How high the harness rack stands above its pad, at full size. */
+const RACK_HEIGHT = 60;
+/** The loop plate on the lid of the rack, and how thick it is. */
+const LOOP_PLATE = 52;
+const PLATE_HEIGHT = 2;
+/** How large the toolbox on the loop plate stands. */
+const RACK_TOOLS = 0.34;
+/** Where the toolbox and the model stand on the loop plate. */
+const TOOLS_AT: Place = { x: 14, y: -12 };
+const MODEL_AT: Place = { x: -8, y: 8 };
+
+/** A small copy of a block, standing at a point of its site. */
+const small = (
+  site: Site,
+  block: Block,
+  scale: number,
+  at: Place = {},
+  className?: string
+): Solid => ({
+  className,
+  from: [site.cx, site.cy, PAD_HEIGHT],
+  scale,
+  // The copy draws the block plainly: a toolbox in it holds no object.
+  solids: BLOCKS[block]({ ...site, sign: undefined }),
+  to: [site.cx + (at.x ?? 0), site.cy + (at.y ?? 0), PAD_HEIGHT + (at.z ?? 0)],
+  type: "small",
+});
+
+/**
+ * A harness: the cabinet of bays, with the loop turning on its lid and a
+ * toolbox on the loop. The front of the loop is free: that is where the
+ * model stands when the harness runs one.
+ */
+const harnessOf = (site: Site): Solid[] => [
+  box(site, 74, 62, 4),
+  box(
+    site,
+    66,
+    54,
+    RACK_HEIGHT - 4,
+    { z: 4 },
+    {
+      front: [0, 1, 2].flatMap((bay) => [
+        moving(
+          motion("fig-pop", bay),
+          `bay-${bay}`,
+          area(6, 6 + bay * 16, 54, 12, "ik-well")
+        ),
+        rules(11, 12 + bay * 16, 26, 1, 0, "fig-fine"),
+        lamps(54, 12 + bay * 16),
+      ]),
+      side: rules(8, 12, 38, 5, 8),
+    }
+  ),
+  box(
+    site,
+    LOOP_PLATE,
+    LOOP_PLATE * 0.8,
+    PLATE_HEIGHT,
+    { z: RACK_HEIGHT },
+    {
+      top: (
+        <g transform={`scale(${LOOP_PLATE / 62} ${(LOOP_PLATE * 0.8) / 62})`}>
+          <g className="fig-turn">{stroke(LOOP)}</g>
+        </g>
+      ),
+    }
+  ),
+  small(site, "toolbox", RACK_TOOLS, {
+    ...TOOLS_AT,
+    z: RACK_HEIGHT + PLATE_HEIGHT,
+  }),
+];
+
+/**
+ * An agent: a model and the harness that runs it. The harness stands on
+ * the pad, smaller, and the model stands on its loop, beside the tools.
+ * A reader sees all three: the model, the loop and the tools.
+ */
+const agentOf = (site: Site): Solid[] => [
+  small(site, "rack", AGENT_HARNESS),
+  small(site, "model", AGENT_MODEL, {
+    x: (MODEL_AT.x ?? 0) * AGENT_HARNESS,
+    y: (MODEL_AT.y ?? 0) * AGENT_HARNESS,
+    z: (RACK_HEIGHT + PLATE_HEIGHT) * AGENT_HARNESS,
+  }),
+];
+
+/** How high the column of a check stands, and of a judge under its model. */
+const PRESS_COLUMN = 50;
+const JUDGE_COLUMN = 34;
+const JUDGE_MODEL = 0.34;
+const PRESS_AT: Place = { x: -20, y: -24 };
+
+/**
+ * A press that stamps a verdict: a column at the back, an arm over a
+ * stamp, and a card at the front with a tick, or a cross when it failed.
+ * A check is the press alone: code, the same every time. A judge carries
+ * a model on its column: a model makes the call.
+ */
+const pressOf = (site: Site, column: number): Solid[] => {
+  const x = PRESS_AT.x ?? 0;
+  return [
+    box(site, 82, 82, 6),
+    box(site, 16, 16, column, { ...PRESS_AT, z: 6 }),
+    box(site, 16, 42, 8, { x, y: -11, z: column - 2 }),
+    box(site, 6, 6, 12, { x, y: 3, z: column - 14 }, {}, motion("fig-nod")),
+    box(site, 24, 24, 8, { x, y: 3, z: column - 22 }, {}, motion("fig-nod")),
+    box(
+      site,
+      34,
+      34,
+      2,
+      { x: 18, y: 18, z: 6 },
+      {
+        top: [
+          area(3, 3, 28, 28, "fig-plate"),
+          moving(
+            "fig-draw",
+            "verdict",
+            site.alarm ? cross(9, 9, 16) : tick(8, 7, 18)
+          ),
+        ],
+      },
+      site.alarm ? "fig-shake" : "fig-slide"
     ),
-  });
+  ];
 };
+
+/** How many posts a guardrail has along each side. */
+const RAIL_POSTS = [-38, -13, 12, 37];
+
+/**
+ * A guardrail: a low rail of posts and a beam along the back and the side
+ * of the pad, open at the front: the agent may act inside it. When it
+ * stops an action, a beam closes the front.
+ */
+const railOf = (site: Site): Solid[] => [
+  ...RAIL_POSTS.map((x) => box(site, 5, 5, 26, { x, y: -40 })),
+  box(site, 84, 4, 8, { y: -40, z: 14 }, { front: rules(0, 4, 84) }),
+  ...RAIL_POSTS.slice(1).map((y) => box(site, 5, 5, 26, { x: 40, y })),
+  box(site, 4, 84, 8, { x: 40, z: 14 }, { side: rules(0, 4, 84) }),
+  ...(site.alarm
+    ? [
+        ...RAIL_POSTS.slice(1).map((x) => box(site, 5, 5, 26, { x, y: 40 })),
+        box(site, 80, 4, 8, { x: 2, y: 40, z: 14 }, {}, "fig-shake"),
+      ]
+    : []),
+];
 
 /** An upright panel on a foot, with a drawing on its front. */
 const panel = (site: Site, front: Faces["front"], foot = 30): Solid[] => [
@@ -143,14 +308,40 @@ const panel = (site: Site, front: Faces["front"], foot = 30): Solid[] => [
   box(site, 62, 9, 48, { y: -2, z: 5 }, { front }),
 ];
 
-/** The four-pointed star of the model, from the kit's glyph. */
-const STAR = "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z";
+/** The objects a tool can hold: what it acts on, shown inside it. */
+const HELD: readonly Block[] = [
+  "calendar",
+  "checklist",
+  "drum",
+  "envelope",
+  "filebox",
+  "keycard",
+  "ledger",
+  "page",
+  "table",
+  "terminal",
+];
+
+/** How large the object of a tool stands, and how small its toolbox. */
+const PICKED_SCALE = 0.74;
+const KIT_SCALE = 0.42;
+
+/**
+ * A tool that acts on an object: the object, picked out of a small
+ * toolbox that stands beside it, at the front. A reader sees what the tool works on, and
+ * the toolbox says that it is a tool and not the object itself. When the
+ * tool works, the object lifts out once more.
+ */
+const pickedTool = (site: Site, held: Block): Solid[] => [
+  small(site, held, PICKED_SCALE, { x: 9, y: -9 }, motion("fig-rise")),
+  small(site, "toolbox", KIT_SCALE, { x: -28, y: 28 }),
+];
 
 type Draw = (site: Site) => Solid[];
 
 const BLOCKS: Readonly<Record<Block, Draw>> = {
-  // A model in a loop with tools.
-  agent: (site) => [looper(site)],
+  // A model and the harness that runs it: the model stands on the loop.
+  agent: (site) => agentOf(site),
 
   // A leaf of days on a foot, with today marked.
   calendar: (site) =>
@@ -160,7 +351,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         area(0, 0, 62, 11, "fig-ink"),
         stroke("M18 3v5M44 3v5", "fig-cut"),
         grid(7, 17, 48, 26, 4, 3),
-        area(31, 25.67, 12, 8.67, "fig-level"),
+        moving("fig-pop", "today", area(31, 25.67, 12, 8.67, "fig-level")),
       ],
       26
     ),
@@ -178,11 +369,16 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         top: [10, 22, 34, 46].flatMap((y, row) => [
           area(6, y - 3.5, 7, 7, "fig-plate"),
           rules(18, y, row === 3 ? 14 : 24),
-          row < 2 ? tick(7, y - 2.5, 5) : null,
+          row < 2
+            ? moving("fig-draw", `tick-${row}`, tick(7, y - 2.5, 5))
+            : null,
+          row === 2
+            ? moving("fig-new fig-draw", "tick-new", tick(7, y - 2.5, 5))
+            : null,
         ]),
       }
     ),
-    box(site, 22, 7, 5, { y: -30, z: 4 }),
+    box(site, 22, 7, 5, { y: -30, z: 4 }, {}, motion("fig-nod")),
   ],
 
   // A program a person looks at: a screen and a keyboard.
@@ -207,12 +403,16 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
   ],
 
   // Several agents at work.
-  crew: (site) => THREE.map((place) => looper(site, 0.56, place)),
+  crew: (site) =>
+    THREE.map((place, index) =>
+      small(site, "agent", 0.5, place, motion("fig-rise", index))
+    ),
 
   // Stored state: a drum of disks.
   drum: (site) => [
     {
       at: [site.cx, site.cy, PAD_HEIGHT],
+      className: "fig-disks",
       h: 46,
       inset: 0.7,
       r: 30,
@@ -236,7 +436,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
           stroke("M0 0L33 26L66 0"),
           stroke("M0 44L25 20M66 44L41 20", "ik-detail"),
         ],
-      }
+      },
+      motion("fig-rise")
     ),
   ],
 
@@ -254,29 +455,26 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       }
     ),
     ...[-12, 0, 12].flatMap((y, index) => [
-      box(site, 50, 3, 7, { y, z: 26 }),
-      box(site, 14, 3, 4, { x: -14 + index * 14, y, z: 33 }),
+      box(site, 50, 3, 7, { y, z: 26 }, {}, motion("fig-rise", index)),
+      box(
+        site,
+        14,
+        3,
+        4,
+        { x: -14 + index * 14, y, z: 33 },
+        {},
+        motion("fig-rise", index)
+      ),
     ]),
   ],
 
-  // A check: two posts and a beam. Work passes under it, or it does not.
-  gate: (site) => [
-    box(site, 10, 20, 52, { x: -31 }),
-    ...(site.alarm ? [box(site, 52, 4, 5, { z: 22 })] : []),
-    box(site, 10, 20, 52, { x: 31 }),
-    box(
-      site,
-      72,
-      20,
-      13,
-      { z: 52 },
-      {
-        front: [
-          area(26, 1.5, 20, 10, "fig-plate"),
-          site.alarm ? cross(32.5, 3, 7) : tick(31.5, 2.5, 8),
-        ],
-      }
-    ),
+  // A judge: the press of a check, with a model on its column.
+  judge: (site) => [
+    ...pressOf(site, JUDGE_COLUMN),
+    small(site, "model", JUDGE_MODEL, {
+      ...PRESS_AT,
+      z: 6 + JUDGE_COLUMN,
+    }),
   ],
 
   // A secret: a card with a key on it.
@@ -292,9 +490,10 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         top: [
           ring(15, 18, 6.5),
           ring(15, 18, 2, "ik-detail"),
-          stroke("M21.5 18H45M38 18v6M43.5 18v5"),
+          moving("fig-draw", "key", stroke("M21.5 18H45M38 18v6M43.5 18v5")),
         ],
-      }
+      },
+      motion("fig-slide")
     ),
   ],
 
@@ -311,7 +510,13 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         side: rules(0, 5.5, 48, 2, 5),
         top: [48, 40, 52, 36, 44].flatMap((length, row) => [
           ring(8, 8 + row * 8, 1.4),
-          rules(14, 8 + row * 8, length - 14),
+          row === 4
+            ? moving(
+                "fig-new fig-draw",
+                "line-new",
+                rules(14, 8 + row * 8, length - 14, 1, 0, "ik-line")
+              )
+            : rules(14, 8 + row * 8, length - 14),
         ]),
       }
     ),
@@ -336,14 +541,16 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       {
         front: [
           ring(17, 17, 8),
-          stroke("M17 17l5-5"),
+          <g key="needle" transform="translate(17 17)">
+            <g className="fig-needle">{stroke("M0 0l5-5")}</g>
+          </g>,
           area(34, 8, 18, 9, "fig-screen"),
           lamps(60, 12.5, 2, 7),
           rules(34, 26, 34, 2, 5),
         ],
       }
     ),
-    box(site, 18, 18, 8, { x: 10, y: 11, z: 14 }),
+    box(site, 18, 18, 8, { x: 10, y: 11, z: 14 }, {}, motion("fig-slide")),
   ],
 
   // The model: a sealed block with a black lid. Text in, text out.
@@ -362,7 +569,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         side: rules(0, 10, 64, 1, 0, "ik-line"),
         top: (
           <g transform="translate(14 14) scale(1.5)">
-            {stroke(STAR, "fig-cut")}
+            <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
           </g>
         ),
       },
@@ -376,18 +583,33 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       rules(0, 9, 62, 1, 0, "ik-line"),
       lamps(5, 4.5, 3, 5, 0),
       area(6, 14, 50, 14, "fig-screen"),
-      area(6, 32, 23, 11, "ik-detail"),
-      area(33, 32, 23, 11, "ik-detail"),
+      moving(motion("fig-pop", 1), "card-1", area(6, 32, 23, 11, "ik-detail")),
+      moving(motion("fig-pop", 2), "card-2", area(33, 32, 23, 11, "ik-detail")),
     ]),
 
   // A closed place to act in: a floor with a wall around it.
   pen: (site) => [
-    box(site, 88, 88, 3, {}, { top: area(6, 6, 76, 76, "ik-well") }),
+    box(
+      site,
+      88,
+      88,
+      3,
+      {},
+      {
+        top: [
+          area(6, 6, 76, 76, "ik-well"),
+          moving("fig-sweep", "sweep", stroke("M6 6h76")),
+        ],
+      }
+    ),
     box(site, 88, 4, 22, { y: -42, z: 3 }),
     box(site, 4, 80, 22, { x: -42, z: 3 }),
     box(site, 4, 80, 22, { x: 42, z: 3 }),
     box(site, 88, 4, 22, { y: 42, z: 3 }),
   ],
+
+  // A hard check: a press that stamps a verdict on the work.
+  press: (site) => pressOf(site, PRESS_COLUMN),
 
   // A person.
   person: (site) => figure(site, 1.35),
@@ -407,32 +629,26 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       ),
       ...slots
         .slice(0, waiting)
-        .map((x) =>
-          box(site, 8, 34, 24, { x, z: 6 }, { side: rules(6, 7, 22, 2, 6) })
+        .map((x, index) =>
+          box(
+            site,
+            8,
+            34,
+            24,
+            { x, z: 6 },
+            { side: rules(6, 7, 22, 2, 6) },
+            motion("fig-rise", index)
+          )
         ),
     ];
   },
 
-  // The program around the model: a cabinet of bays, each one a job it does.
-  rack: (site) => [
-    box(site, 74, 62, 4),
-    box(
-      site,
-      66,
-      54,
-      56,
-      { z: 4 },
-      {
-        front: [0, 1, 2].flatMap((bay) => [
-          area(6, 6 + bay * 16, 54, 12, "ik-well"),
-          rules(11, 12 + bay * 16, 26, 1, 0, "fig-fine"),
-          lamps(54, 12 + bay * 16),
-        ]),
-        side: rules(8, 12, 38, 5, 8),
-        top: area(6, 6, 54, 42, "ik-detail"),
-      }
-    ),
-  ],
+  // The program around the model: a cabinet of bays, with the loop on its
+  // lid and the tools on the loop.
+  rack: (site) => harnessOf(site),
+
+  // A rule applied before an action: a low rail around where the agent acts.
+  rail: (site) => railOf(site),
 
   // A computer to run things on: a tower with drives and vents.
   server: (site) => [
@@ -445,7 +661,13 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       { z: 4 },
       {
         front: [
-          ...[0, 1, 2].map((bay) => area(6, 6 + bay * 12, 34, 8, "ik-well")),
+          ...[0, 1, 2].map((bay) =>
+            moving(
+              motion("fig-pop", bay),
+              `drive-${bay}`,
+              area(6, 6 + bay * 12, 34, 8, "ik-well")
+            )
+          ),
           ring(12, 51, 3.5),
           lamps(36, 51),
         ],
@@ -469,9 +691,10 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         top: [
           rules(8, 11, 22, 1, 0, "ik-line"),
           rules(8, 21, 36, 4, 8),
-          rules(8, 53, 20),
+          moving("fig-draw", "last", rules(8, 53, 20, 1, 0, "ik-line")),
         ],
-      }
+      },
+      motion("fig-rise")
     ),
   ],
 
@@ -487,8 +710,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         front: rules(0, 4.5, 76),
         side: rules(0, 4.5, 58),
         top: [
-          area(6, 6, 64, 9.2, "ik-fill"),
-          area(6, 6, 16, 46, "ik-fill"),
+          moving("fig-pop", "head", area(6, 6, 64, 9.2, "ik-fill")),
+          moving(motion("fig-pop", 1), "keys", area(6, 6, 16, 46, "ik-fill")),
           grid(6, 6, 64, 46, 4, 5),
         ],
       }
@@ -496,35 +719,44 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
   ],
 
   // Several people.
-  team: (site) => THREE.flatMap((place) => figure(site, 0.95, place)),
+  team: (site) =>
+    THREE.flatMap((place, index) => figure(site, 0.95, place, index)),
 
   // Commands: a dark screen with a prompt.
   terminal: (site) =>
     panel(site, [
       area(5, 5, 52, 38, "fig-ink"),
-      stroke("M12 14l8 6l-8 6M24 29h12", "fig-cut"),
+      moving("fig-draw", "prompt", stroke("M12 14l8 6l-8 6", "fig-cut")),
+      <g className="fig-blink" key="cursor">
+        {stroke("M24 29h12", "fig-cut")}
+      </g>,
     ]),
 
   // Something an agent can call: a box with a lid, a latch and a handle.
-  toolbox: (site) => [
-    box(
-      site,
-      64,
-      42,
-      26,
-      {},
-      {
-        front: [
-          rules(0, 9, 64, 1, 0, "ik-line"),
-          area(28, 5, 8, 8, "fig-plate"),
+  // A tool that acts on an object is that object, picked out of a small
+  // toolbox beside it.
+  toolbox: (site) =>
+    site.sign !== undefined && HELD.includes(site.sign)
+      ? pickedTool(site, site.sign)
+      : [
+          box(
+            site,
+            64,
+            42,
+            26,
+            {},
+            {
+              front: [
+                rules(0, 9, 64, 1, 0, "ik-line"),
+                moving("fig-nod", "latch", area(28, 5, 8, 8, "fig-plate")),
+              ],
+              side: rules(0, 9, 42, 1, 0, "ik-line"),
+            }
+          ),
+          box(site, 4, 6, 7, { x: -15, z: 26 }, {}, motion("fig-rise")),
+          box(site, 4, 6, 7, { x: 15, z: 26 }, {}, motion("fig-rise")),
+          box(site, 38, 6, 4, { z: 33 }, {}, motion("fig-rise")),
         ],
-        side: rules(0, 9, 42, 1, 0, "ik-line"),
-      }
-    ),
-    box(site, 4, 6, 7, { x: -15, z: 26 }),
-    box(site, 4, 6, 7, { x: 15, z: 26 }),
-    box(site, 38, 6, 4, { z: 33 }),
-  ],
 
   // Everything the model reads in one call: a tray that fills up.
   tray: (site) => {
@@ -543,7 +775,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
               6,
               { x: (filled - inner) / 2, z: 5 },
               {},
-              site.alarm ? "alarm" : "live"
+              site.alarm ? "alarm fig-fill" : "live fig-fill"
             ),
           ]
         : []),
@@ -562,6 +794,9 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
 
 /** Every block in the kit, by name. */
 export const BLOCK_NAMES = Object.keys(BLOCKS) as readonly Block[];
+
+/** Every object a tool can carry the sign of. */
+export const SIGN_NAMES = HELD;
 
 /** The solids of a block at a place, with its pad, back to front. */
 export const solidsOfBlock = (block: Block, site: Site): Solid[] => [

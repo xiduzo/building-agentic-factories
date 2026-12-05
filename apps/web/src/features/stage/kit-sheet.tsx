@@ -1,8 +1,9 @@
 import { LESSONS } from "@factories/curriculum/course";
 import type { Block, NodePart, Scene, Tone } from "@factories/scene/model";
 import { cn } from "@factories/ui/lib/utils";
+import { Link } from "@tanstack/react-router";
 import { Plate } from "react-isokit";
-import { BLOCK_NAMES } from "./blocks";
+import { BLOCK_NAMES, SIGN_NAMES } from "./blocks";
 import { boundsOf, PartBody } from "./parts";
 import { Stage } from "./stage";
 
@@ -25,13 +26,33 @@ const STATES = [
 /** How full the blocks that fill up are drawn on the sheet. */
 const SHOWN_LEVEL = 0.6;
 
-const sample = (block: Block, tone: Tone): NodePart => ({
+/**
+ * What the sheet draws: every block, then every tool with the sign of the
+ * object it acts on.
+ */
+const ENTRIES: readonly {
+  readonly block: Block;
+  readonly kind: string;
+  readonly name: string;
+}[] = [
+  ...BLOCK_NAMES.map((block) => ({ block, kind: block, name: block })),
+  ...SIGN_NAMES.map((block) => ({
+    block,
+    kind: "tool",
+    name: `tool · ${block}`,
+  })),
+];
+
+const sample = (
+  { block, kind }: { readonly block: Block; readonly kind: string },
+  tone: Tone
+): NodePart => ({
   at: { x: 0, y: 0 },
   block,
   glyph: "",
   highlight: false,
   id: block,
-  kind: block,
+  kind,
   label: block,
   level: SHOWN_LEVEL,
   note: "",
@@ -60,25 +81,32 @@ export function KitSheet() {
         <h1 className="text-4xl font-bold tracking-tight">Blocks</h1>
         <p className="text-muted-foreground max-w-prose">
           Every object a figure is built from, at rest, live and in alarm. All
-          blocks stand on the same pad and use the same solids and details.
+          blocks stand on the same pad and use the same solids and details.{" "}
+          <Link className="text-signal underline" to="/kit/motion">
+            See every block move
+          </Link>
+          .
         </p>
       </header>
       <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
-        {BLOCK_NAMES.map((block) => (
-          <li className="border-border grid gap-2 border-t pt-3" key={block}>
+        {ENTRIES.map((entry) => (
+          <li
+            className="border-border grid gap-2 border-t pt-3"
+            key={entry.name}
+          >
             <p className="font-mono text-xs tracking-widest uppercase">
-              {block}
+              {entry.name}
             </p>
             <div className="grid grid-cols-[2fr_1fr] grid-rows-2 gap-1 [&>:first-child]:row-span-2">
               {STATES.map((state) => {
-                const node = sample(block, state.tone);
+                const node = sample(entry, state.tone);
                 return (
                   <Plate
                     aspect={0.8}
                     credit={false}
                     fit={boundsOf(node)}
                     key={state.name}
-                    label={`The ${block} block, ${state.name}.`}
+                    label={`The ${entry.name} block, ${state.name}.`}
                     pad={0.06}
                     role="img"
                   >

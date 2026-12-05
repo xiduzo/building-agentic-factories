@@ -29,6 +29,8 @@ export type Solid =
   | {
       /** The centre of the bottom face. */
       readonly at: Vec3;
+      /** A class for the drum: a motion of its own. */
+      readonly className?: string;
       readonly h: number;
       /** A smaller circle on the lid, as a share of the lid. 0 for none. */
       readonly inset: number;
@@ -40,7 +42,34 @@ export type Solid =
       readonly rTop: number;
       readonly type: "drum";
     }
-  | { readonly at: Vec3; readonly r: number; readonly type: "ball" };
+  | {
+      readonly at: Vec3;
+      /** A class for the ball: a motion of its own. */
+      readonly className?: string;
+      readonly r: number;
+      readonly type: "ball";
+    }
+  | {
+      /** A class for the copy: a motion of its own. */
+      readonly className?: string;
+      /** The point the solids shrink towards, and where it moves to. */
+      readonly from: Vec3;
+      readonly scale: number;
+      readonly solids: readonly Solid[];
+      readonly to: Vec3;
+      /** A small copy of other solids: an object inside an open box. */
+      readonly type: "small";
+    };
+
+/** A point of a small copy: shrunk towards `from`, then moved to `to`. */
+const shrink = (
+  solid: Extract<Solid, { type: "small" }>,
+  [x, y, z]: Vec3
+): Vec3 => [
+  solid.to[0] + (x - solid.from[0]) * solid.scale,
+  solid.to[1] + (y - solid.from[1]) * solid.scale,
+  solid.to[2] + (z - solid.from[2]) * solid.scale,
+];
 
 /** The box that holds a solid, to keep it in view. */
 export const boundOf = (solid: Solid): Box3 => {
@@ -65,6 +94,20 @@ export const boundOf = (solid: Solid): Box3 => {
         y: solid.at[1] - solid.r,
         z: solid.at[2] - solid.r,
       };
+    case "small": {
+      const bounds = solid.solids.map(boundOf);
+      const [x0, y0, z0] = shrink(solid, [
+        Math.min(...bounds.map((b) => b.x)),
+        Math.min(...bounds.map((b) => b.y)),
+        Math.min(...bounds.map((b) => b.z)),
+      ]);
+      const [x1, y1, z1] = shrink(solid, [
+        Math.max(...bounds.map((b) => b.x + b.w)),
+        Math.max(...bounds.map((b) => b.y + b.d)),
+        Math.max(...bounds.map((b) => b.z + b.h)),
+      ]);
+      return { d: y1 - y0, h: z1 - z0, w: x1 - x0, x: x0, y: y0, z: z0 };
+    }
     default: {
       const unknown: never = solid;
       return unknown;
@@ -76,7 +119,7 @@ export const boundOf = (solid: Solid): Box3 => {
  * An upright drum or cone, drawn from the projection of its two circles.
  */
 function Drum({ solid }: { readonly solid: Extract<Solid, { type: "drum" }> }) {
-  const { at, h, inset, r, rings, rTop } = solid;
+  const { at, className, h, inset, r, rings, rTop } = solid;
   const a = r * ELLIPSE_X;
   const b = r * ELLIPSE_Y;
   const aTop = rTop * ELLIPSE_X;
@@ -86,7 +129,7 @@ function Drum({ solid }: { readonly solid: Extract<Solid, { type: "drum" }> }) {
   const wall = `M${x - aTop} ${lid}L${x - a} ${bottom}A${a} ${b} 0 0 0 ${x + a} ${bottom}L${x + aTop} ${lid}Z`;
   const shade = `M${x} ${lid}H${x + aTop}L${x + a} ${bottom}A${a} ${b} 0 0 1 ${x} ${bottom + b}Z`;
   return (
-    <g>
+    <g className={className}>
       <path className="ik-face" d={wall} />
       <path className="ik-tint" d={shade} />
       {Array.from({ length: rings }, (_, index) => {
@@ -118,10 +161,18 @@ function Drum({ solid }: { readonly solid: Extract<Solid, { type: "drum" }> }) {
 }
 
 /** A round head: a circle with a lid-coloured face. */
-function Ball({ at, r }: { readonly at: Vec3; readonly r: number }) {
+function Ball({
+  at,
+  className,
+  r,
+}: {
+  readonly at: Vec3;
+  readonly className?: string;
+  readonly r: number;
+}) {
   const [x, y] = project(...at);
   return (
-    <g>
+    <g className={className}>
       <circle className="ik-face ik-top" cx={x} cy={y} r={r} />
       <circle className="ik-edge" cx={x} cy={y} r={r} />
     </g>
@@ -129,7 +180,11 @@ function Ball({ at, r }: { readonly at: Vec3; readonly r: number }) {
 }
 
 /** A list of solids as a drawing, in the order given. */
-export function Solids({ solids }: { readonly solids: readonly Solid[] }) {
+export function Solids({
+  solids,
+}: {
+  readonly solids: readonly Solid[];
+}): ReactNode {
   return solids.map((solid, index) => {
     const key = `${solid.type}-${index}`;
     switch (solid.type) {
@@ -147,7 +202,31 @@ export function Solids({ solids }: { readonly solids: readonly Solid[] }) {
       case "drum":
         return <Drum key={key} solid={solid} />;
       case "ball":
-        return <Ball at={solid.at} key={key} r={solid.r} />;
+        return (
+          <Ball
+            at={solid.at}
+            className={solid.className}
+            key={key}
+            r={solid.r}
+          />
+        );
+      case "small": {
+        // The projection is linear, so a world copy that shrinks towards a
+        // point is the drawing that shrinks towards that point on the page.
+        const [fx, fy] = project(...solid.from);
+        const [tx, ty] = project(...solid.to);
+        return (
+          // The class goes on an outer group: a motion sets a CSS transform,
+          // which would replace the transform that makes the copy small.
+          <g className={solid.className} key={key}>
+            <g
+              transform={`translate(${tx} ${ty}) scale(${solid.scale}) translate(${-fx} ${-fy})`}
+            >
+              <Solids solids={solid.solids} />
+            </g>
+          </g>
+        );
+      }
       default: {
         const unknown: never = solid;
         return unknown;

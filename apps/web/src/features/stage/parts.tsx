@@ -12,16 +12,22 @@ import { boundOf, Solids } from "./solids";
  */
 
 /** World units between two grid positions. */
-export const CELL = 200;
+export const CELL = 240;
 
-/** The solids a part is drawn with, back to front. */
-export const solidsOf = (node: NodePart): Solid[] =>
-  solidsOfBlock(node.block, {
+/**
+ * The solids a part is drawn with, back to front. A tool is an action, so
+ * it is always a toolbox; the object it names is the sign on its front.
+ */
+export const solidsOf = (node: NodePart): Solid[] => {
+  const tool = node.kind === "tool";
+  return solidsOfBlock(tool ? "toolbox" : node.block, {
     alarm: node.tone === "red",
     cx: node.at.x * CELL,
     cy: node.at.y * CELL,
     level: node.level,
+    sign: tool && node.block !== "toolbox" ? node.block : undefined,
   });
+};
 
 /** The boxes that hold a part, to keep it in view. */
 export const boundsOf = (node: NodePart): Box3[] => solidsOf(node).map(boundOf);

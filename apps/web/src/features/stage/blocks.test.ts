@@ -54,9 +54,15 @@ describe("the blocks of the kit", () => {
     }
   });
 
-  it("shuts a gate whose tone is red", () => {
-    expect(boundsOf("gate", site(0, true)).length).toBe(
-      boundsOf("gate", site(0, false)).length + 1
+  it("closes the front of a guardrail whose tone is red", () => {
+    expect(boundsOf("rail", site(0, true)).length).toBeGreaterThan(
+      boundsOf("rail", site(0, false)).length
+    );
+  });
+
+  it("puts a model on a judge and none on a check", () => {
+    expect(boundsOf("judge", site(0, false)).length).toBeGreaterThan(
+      boundsOf("press", site(0, false)).length
     );
   });
 });

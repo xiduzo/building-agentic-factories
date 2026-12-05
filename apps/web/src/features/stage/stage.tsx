@@ -2,11 +2,21 @@ import type { Frame, FrameNode, FramePacket } from "@factories/scene/frame";
 import { frame, still } from "@factories/scene/frame";
 import type { NodePart, Scene } from "@factories/scene/model";
 import { plan } from "@factories/scene/plan";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@factories/ui/components/item";
 import { cn } from "@factories/ui/lib/utils";
+import { MousePointer2 } from "lucide-react";
 import type { FocusEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Box3, Vec3 } from "react-isokit";
 import { Box, corners, hull, Plate, Press, path, project } from "react-isokit";
+import type { Arrival } from "./fill";
+import { fillAt } from "./fill";
 import { boundsOf, CELL, crownOf, heightOf, PartBody } from "./parts";
 import type { Run } from "./runs";
 import { along, headOf, runOf, twoWayOf } from "./runs";
@@ -21,10 +31,20 @@ const DURATION_MS = 700;
 const STEP_MS = 1150;
 /** How long a block takes to run along one link. */
 const PULSE_MS = 900;
-/** A part that a pulse reaches bobs for this share of a pulse. */
+/**
+ * A part that a pulse reaches works for this share of a pulse: its screen
+ * types, its lamps flash, its star turns. It does not move.
+ */
 const HIT_FROM = 0.85;
-const HIT_TO = 1.3;
-const HIT_LIFT = 5;
+const HIT_TO = 1.9;
+/** A part that sends work works too, for this share of a pulse. */
+const SEND_TO = 0.35;
+/** A block hops this high on its way along a link. */
+const HOP = 7;
+/** The share of a run in which a block fades in. */
+const FADE_IN = 0.08;
+/** At the end of a loop the contexts drain in this time. */
+const DRAIN_MS = 450;
 /** A part the reader points at lifts this far, as on the home page. */
 const FOCUS_LIFT = 12;
 /** The share of the frame left free around the drawing. */
@@ -46,17 +66,23 @@ const TAG_CHAR = 7.4;
 
 /** What each kind of part is, for the caption when a reader points at it. */
 const KIND_TEXT: Readonly<Record<string, string>> = {
-  agent: "a model in a loop with tools",
-  app: "a program around the model",
-  gate: "a check that lets work through or sends it back",
+  agent: "a model and the harness that runs it on a task",
+  app: "a program a person uses that calls a model",
+  check: "code that passes or fails work, the same way every time",
+  guardrail: "a rule the harness applies before an action",
+  harness: "the program that runs a model in a loop, with tools and guardrails",
   human: "a person",
-  instructions: "written text the model reads",
+  instructions: "advice the model reads: it stops nothing",
+  judge: "a model that passes or fails work: it can be wrong",
+  machine: "a computer that work runs on",
   model: "a language model: text in, text out",
   queue: "work that waits",
   repository: "stored code or stored state",
   sandbox: "a closed place where an agent may act",
+  script: "plain code that decides a step without a model",
   station: "a fixed step of the line",
-  tool: "something an agent can call",
+  system: "a system outside the factory",
+  tool: "an action an agent can call",
   window: "everything the model reads in one call",
 };
 
@@ -83,8 +109,17 @@ export const fitOf = (scenes: readonly Scene[]): (Box3 | Vec3)[] =>
  * How long the flow of a scene takes: one pulse per link, in the order the
  * lesson lists its links.
  */
-export const flowLength = (scene: Scene): number =>
-  scene.links.length === 0 ? 0 : (scene.links.length - 1) * STEP_MS + PULSE_MS;
+const flowOf = (links: number): number =>
+  links === 0 ? 0 : (links - 1) * STEP_MS + PULSE_MS;
+
+export const flowLength = (scene: Scene): number => flowOf(scene.links.length);
+
+/** The pause after the last part bobs, before the flow starts again. */
+const REST_MS = 1200;
+
+/** How long one loop of the flow takes, with the pause after it. */
+const loopOf = (flow: number): number =>
+  flow + PULSE_MS * (HIT_TO - 1) + REST_MS;
 
 /**
  * Where the pulse of a link is at a moment of the flow: below 0 it has not
@@ -159,7 +194,7 @@ function Solid({
     (_event: FocusEvent<SVGGElement>) => onFocus(undefined),
     [onFocus]
   );
-  const lift = (focus === node.id ? FOCUS_LIFT : 0) + (hit ? HIT_LIFT : 0);
+  const lift = focus === node.id ? FOCUS_LIFT : 0;
   return (
     <Press
       className="fig-press"
@@ -173,7 +208,12 @@ function Solid({
     >
       <path className="fig-hit-area" d={area} />
       <g
-        className={cn("fig-part", classOf(node), focusClass(node.id, pointing))}
+        className={cn(
+          "fig-part",
+          classOf(node),
+          focusClass(node.id, pointing),
+          hit && "hit"
+        )}
         opacity={node.opacity}
         transform={`translate(0 ${-lift})`}
       >
@@ -258,11 +298,17 @@ function Carrier({
   readonly pulse: number;
   readonly run: Run;
 }) {
-  const [px, py] = along(run, ease(Math.min(1, pulse)));
+  const t = Math.min(1, pulse);
+  const [px, py] = along(run, ease(t));
+  const hop = Math.sin(Math.PI * t) * HOP;
+  const opacity =
+    pulse > 1
+      ? 1 - (pulse - 1) / (STEP_MS / PULSE_MS - 1)
+      : Math.min(1, pulse / FADE_IN);
   return (
-    <g>
-      <Work alarm={alarm} x={px} y={py} />
-      <Tag alarm={alarm} label={label} x={px} y={py} />
+    <g opacity={Math.max(0, opacity)}>
+      <Work alarm={alarm} x={px} y={py} z={hop} />
+      <Tag alarm={alarm} label={label} x={px} y={py} z={hop} />
     </g>
   );
 }
@@ -272,10 +318,12 @@ function Work({
   alarm,
   x,
   y,
+  z = 0,
 }: {
   readonly alarm: boolean;
   readonly x: number;
   readonly y: number;
+  readonly z?: number;
 }) {
   return (
     <g className={alarm ? "alarm" : "live"}>
@@ -291,7 +339,7 @@ function Work({
         w={PACKET}
         x={x - PACKET / 2}
         y={y - PACKET / 2}
-        z={0}
+        z={z}
       />
     </g>
   );
@@ -303,16 +351,18 @@ function Tag({
   label,
   x,
   y,
+  z = 0,
 }: {
   readonly alarm: boolean;
   readonly label: string;
   readonly x: number;
   readonly y: number;
+  readonly z?: number;
 }) {
   if (label === "") {
     return null;
   }
-  const [lx, ly] = project(x, y, PACKET_HEIGHT);
+  const [lx, ly] = project(x, y, PACKET_HEIGHT + z);
   return (
     <g className={alarm ? "alarm" : ""}>
       <rect
@@ -330,24 +380,17 @@ function Tag({
 }
 
 /**
- * A piece of work at rest on a link, with its tag. While the flow plays, it
- * stays out of sight until the block has run its link.
+ * A piece of work at rest on a link, with its tag. Drawn only when the flow
+ * does not play: while it plays, the block on the link is the work, so the
+ * reader sees one piece and not two.
  */
 function Packet({
-  flow,
   packet,
   run,
-  turn,
 }: {
-  readonly flow: number | undefined;
   readonly packet: FramePacket;
   readonly run: Run;
-  readonly turn: number;
 }) {
-  const pulse = flow === undefined ? 1 : pulseAt(turn, flow);
-  if (pulse < STEP_MS / PULSE_MS) {
-    return null;
-  }
   const [px, py] = along(run, packet.at);
   const alarm = packet.tone === "red";
   return (
@@ -417,18 +460,26 @@ function LinkName({
   );
 }
 
-/** Whether a link's pulse runs now, and whether it is reaching its end. */
+/**
+ * Whether a link's pulse runs now, whether it is reaching its end, and
+ * whether it is just leaving its start.
+ */
 const pulseState = (
   index: number,
   flow: number | undefined
-): { readonly hit: boolean; readonly running: boolean } => {
+): {
+  readonly hit: boolean;
+  readonly running: boolean;
+  readonly sending: boolean;
+} => {
   if (flow === undefined) {
-    return { hit: false, running: false };
+    return { hit: false, running: false, sending: false };
   }
   const pulse = pulseAt(index, flow);
   return {
     hit: pulse >= HIT_FROM && pulse < HIT_TO,
     running: pulse >= 0 && pulse < 1,
+    sending: pulse >= 0 && pulse < SEND_TO,
   };
 };
 
@@ -439,24 +490,49 @@ interface LinkMarks {
   readonly links: ReactNode[];
 }
 
+/**
+ * Whether a link's name stands on the figure. While the flow plays, the
+ * block on a link carries its name, so a name at rest only repeats it. It
+ * stays for a link the step points at (highlighted), for a link that does
+ * not carry work (dashed), and for the links of the part the reader points
+ * at. Without the flow every name stays, because nothing else shows it.
+ */
+const showsName = (
+  link: Frame["links"][number],
+  flow: number | undefined,
+  focus: string | undefined
+): boolean =>
+  link.label !== "" &&
+  (flow === undefined ||
+    link.highlight ||
+    link.dashed ||
+    link.from === focus ||
+    link.to === focus);
+
 /** The lines, pulses and names of a frame's links. */
 const linkMarks = (
   current: Frame,
   runs: ReadonlyMap<string, Run>,
-  flow: number | undefined
+  flow: number | undefined,
+  focus: string | undefined
 ): LinkMarks => {
   const hits = new Set<string>();
   const links: ReactNode[] = [];
+
   const labels: ReactNode[] = [];
   for (const [index, link] of current.links.entries()) {
     const run = runs.get(link.id);
     if (run === undefined) {
       continue;
     }
-    const { hit, running } = pulseState(index, flow);
+    const { hit, running, sending } = pulseState(index, flow);
     if (hit) {
       hits.add(link.to);
     }
+    if (sending) {
+      hits.add(link.from);
+    }
+    const pulse = flow === undefined ? -1 : pulseAt(index, flow);
     const live = link.highlight || running;
     links.push(
       <g
@@ -469,9 +545,15 @@ const linkMarks = (
           d={path([run.from, run.to])}
         />
         <path className="fig-head" d={headOf(run)} />
+        {running ? (
+          <path
+            className="fig-trail"
+            d={path([run.from, along(run, ease(pulse))])}
+          />
+        ) : null}
       </g>
     );
-    if (link.label !== "") {
+    if (showsName(link, flow, focus)) {
       labels.push(
         <LinkName
           key={`${link.id}-label`}
@@ -483,6 +565,33 @@ const linkMarks = (
     }
   }
   return { hits, labels, links };
+};
+
+/**
+ * A context fills while the flow plays: empty at the start of a loop, a
+ * share for each message that lands in it, and empty again at the end.
+ */
+const filled = (
+  node: FrameNode,
+  current: Frame,
+  byId: ReadonlyMap<string, FrameNode>,
+  flow: number | undefined
+): FrameNode => {
+  if (flow === undefined || node.block !== "tray") {
+    return node;
+  }
+  const arrivals: Arrival[] = [];
+  for (const [index, link] of current.links.entries()) {
+    if (link.to === node.id) {
+      arrivals.push({
+        pulse: pulseAt(index, flow),
+        tokens: byId.get(link.from)?.kind === "model",
+      });
+    }
+  }
+  const loop = loopOf(flowOf(current.links.length));
+  const drain = (flow - (loop - DRAIN_MS)) / DRAIN_MS;
+  return { ...node, level: fillAt(node.level, arrivals, drain) };
 };
 
 /** The run of every link whose two parts are in the frame, by link id. */
@@ -504,9 +613,9 @@ const runsOf = (
 
 /**
  * The figure for one frame, back to front. While the flow plays, `flow` is
- * the time since it started: a block runs along each link in turn, a packet
- * shows at its place once the block on its link gets there, and a part bobs
- * when a block reaches it.
+ * the time since it started: a block runs along each link in turn, with the
+ * tag of the packet on that link, and a part bobs when a block reaches it.
+ * Packets rest at their place only when the flow does not play.
  */
 function Drawing({
   current,
@@ -520,24 +629,25 @@ function Drawing({
   readonly pointing: Pointing;
 }) {
   const byId = new Map(current.nodes.map((node) => [node.id, node]));
-  const nodes = current.nodes.toSorted(
-    (a, b) => a.at.x + a.at.y - (b.at.x + b.at.y)
-  );
-  const turnOf = new Map(current.links.map((link, index) => [link.id, index]));
+  const nodes = current.nodes
+    .map((node) => filled(node, current, byId, flow))
+    .toSorted((a, b) => a.at.x + a.at.y - (b.at.x + b.at.y));
   const runs = runsOf(current, byId);
-  const { hits, labels, links } = linkMarks(current, runs, flow);
-  const packets = current.packets.map((packet) => {
-    const run = runs.get(packet.on);
-    return run === undefined ? null : (
-      <Packet
-        flow={flow}
-        key={packet.id}
-        packet={packet}
-        run={run}
-        turn={turnOf.get(packet.on) ?? 0}
-      />
-    );
-  });
+  const { hits, labels, links } = linkMarks(
+    current,
+    runs,
+    flow,
+    pointing.focus
+  );
+  const packets =
+    flow === undefined
+      ? current.packets.map((packet) => {
+          const run = runs.get(packet.on);
+          return run === undefined ? null : (
+            <Packet key={packet.id} packet={packet} run={run} />
+          );
+        })
+      : [];
   const carriers =
     flow === undefined
       ? []
@@ -648,12 +758,10 @@ const useBoxAspect = (on: boolean) => {
 const prefersStillness = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The pause after the last part bobs, before the flow starts again. */
-const REST_MS = 1200;
-
 /**
- * The flow clock: the time since the current loop of the flow started, or
- * undefined in the pause between loops. The flow plays on a loop for as
+ * The flow clock: the time since the current loop of the flow started. In
+ * the pause between loops every block has arrived, so nothing moves. It is
+ * undefined only when there is no flow. The flow plays on a loop for as
  * long as the scene has links. A change of `start` begins it again from the
  * first link. A reader who asks for less motion gets no flow.
  */
@@ -673,9 +781,8 @@ const useFlow = (length: number, start: unknown) => {
     let startedAt: number | undefined;
     const tick = (now: number) => {
       startedAt ??= now;
-      const active = lengthRef.current + PULSE_MS * (HIT_TO - 1);
-      const time = (now - startedAt) % (active + REST_MS);
-      setElapsed(time < active ? time : undefined);
+      const time = (now - startedAt) % loopOf(lengthRef.current);
+      setElapsed(time);
       request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
@@ -772,35 +879,36 @@ export function Stage({
     </Plate>
   );
   const caption = (
-    <div aria-live="polite" className="grid min-w-0 gap-1 text-sm">
-      {focused === undefined ? (
-        <p className="text-muted-foreground">
-          Point at a part to see what it is.
-        </p>
-      ) : (
-        <>
-          <p className="text-signal font-mono">{focused.label}</p>
-          <p>
-            {focused.note === ""
-              ? (KIND_TEXT[focused.kind] ?? focused.kind)
-              : focused.note}
-          </p>
-        </>
-      )}
-    </div>
+    <Item
+      aria-live="polite"
+      className="max-w-sm min-w-0 items-start px-0"
+      size="xs"
+    >
+      <ItemMedia className="text-muted-foreground" variant="icon">
+        <MousePointer2 />
+      </ItemMedia>
+      <ItemContent>
+        {focused === undefined ? (
+          <ItemDescription>Point at a part to see what it is.</ItemDescription>
+        ) : (
+          <>
+            <ItemTitle className="text-signal font-mono text-xs">
+              {focused.label}
+            </ItemTitle>
+            <ItemDescription className="text-foreground line-clamp-none">
+              {focused.note === ""
+                ? (KIND_TEXT[focused.kind] ?? focused.kind)
+                : focused.note}
+            </ItemDescription>
+          </>
+        )}
+      </ItemContent>
+    </Item>
   );
   return (
-    <div
-      className={fill ? "absolute inset-0" : "relative grid gap-3"}
-      ref={measured.ref}
-    >
+    <div className={fill ? "absolute inset-0" : "relative"} ref={measured.ref}>
       {plate}
-      <div
-        className={cn(
-          "flex items-end justify-between gap-4",
-          fill && "pointer-events-none absolute inset-x-0 bottom-0"
-        )}
-      >
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start">
         {caption}
       </div>
     </div>
