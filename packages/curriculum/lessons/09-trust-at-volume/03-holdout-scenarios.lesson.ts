@@ -1,11 +1,11 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
+  judge,
   link,
-  model,
   packet,
   repository,
   sandbox,
@@ -17,18 +17,12 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "holdout-scenarios",
-  metrics: [
-    { id: "green", label: "Own checks that pass" },
-    { id: "works", label: "Right in real use" },
-    { id: "score", label: "Runs the judge calls satisfied" },
-    { id: "checked", label: "Judge checked by a person" },
-  ],
   minutes: 9,
   module: "09-trust-at-volume",
   recall: [
     {
       answer:
-        "Little. A holdout scenario is a check that the builder never saw. It makes a pass mean more.",
+        "Little. Keep holdout scenarios that the builder never saw. Then a pass means more.",
       options: [
         "The change is correct",
         "The tests are good",
@@ -67,7 +61,6 @@ export default defineLesson({
       chapter: "setup",
       id: "tests-are-the-evidence",
       label: "The tests are the evidence",
-      metrics: { checked: "—", green: "all", score: "—", works: "yes" },
       scene: scene(
         human("you", { at: [0, 1], note: "not reading" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
@@ -76,7 +69,7 @@ export default defineLesson({
           label: "Repository",
           note: "code and tests",
         }),
-        gate("tests", { at: [3, 1], highlight: true, label: "Tests" }),
+        check("tests", { at: [3, 1], highlight: true, label: "Tests pass?" }),
         link("ticket", "you", "builder", { label: "ticket" }),
         link("write", "builder", "repo", { label: "writes both" }),
         link("run", "repo", "tests", { label: "runs" })
@@ -103,7 +96,6 @@ export default defineLesson({
       chapter: "problem",
       id: "green-and-wrong",
       label: "Green, and wrong",
-      metrics: { checked: "—", green: "all", score: "—", works: "no" },
       scene: scene(
         human("you", { at: [0, 1], note: "not reading" }),
         agent("builder", {
@@ -119,10 +111,10 @@ export default defineLesson({
           label: "Repository",
           note: "code and tests",
         }),
-        gate("tests", {
+        check("tests", {
           at: [3, 1],
           highlight: true,
-          label: "Tests",
+          label: "Tests pass?",
           note: "pass",
           tone: "red",
         }),
@@ -146,7 +138,8 @@ export default defineLesson({
           text: "Keep the scenarios where the builder cannot read them. The builder still has its own tests as feedback. It does not see the scenarios, so it cannot aim at them.",
         },
       ],
-      callout: "A holdout scenario is a check that the builder never saw.",
+      callout:
+        "A holdout scenario is a test case that the builder never saw. It cannot aim at it.",
       changed: [
         "You keep the scenarios outside the repository",
         "The builder has no link to them",
@@ -154,10 +147,9 @@ export default defineLesson({
       chapter: "technique",
       id: "scenarios-out-of-sight",
       label: "Scenarios out of sight",
-      metrics: { checked: "—", green: "all", score: "—", works: "no" },
       predict: {
         answer:
-          "In a place that the builder cannot read or write: outside its repository and outside its sandbox. Something other than the builder then runs the check.",
+          "In a place that the builder cannot read or write: outside its repository and outside its sandbox. Something other than the builder then runs the scenarios.",
         options: [
           "In the repository, next to the tests",
           "In the ticket for the builder",
@@ -171,7 +163,7 @@ export default defineLesson({
         human("you", { at: [0, 1], note: "writes scenarios" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", { at: [2, 1], label: "Repository" }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
+        check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
@@ -189,7 +181,7 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: "A judge now tests the built software. The judge is a model. It plays each scenario many times against the software while the software runs. Then it reads the results.",
+          text: "A judge now tests the built software. The judge is a model, because no code can tell if a user is satisfied. It plays each scenario many times against the running software. Then it reads the results.",
         },
         "The judge does not answer pass or fail. It reports a share: of all the runs through all the scenarios, how many probably satisfy the user. The moved bookings disappear in most runs, and the score shows it.",
       ],
@@ -202,12 +194,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-share-not-a-yes",
       label: "A judge gives a share, not a yes",
-      metrics: {
-        checked: "never",
-        green: "all",
-        score: "two in ten",
-        works: "no",
-      },
       predict: {
         answer:
           "Few runs satisfy the user. This check plays the full scenario many times, and the builder could not aim at it.",
@@ -224,13 +210,13 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", { at: [2, 1], label: "Repository" }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
+        check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
           label: "Scenarios",
         }),
-        model("judge", {
+        judge("judge", {
           at: [4, 1],
           highlight: true,
           label: "Judge",
@@ -300,23 +286,21 @@ export default defineLesson({
         prompt: "The judge wants to play",
         task: "Pick each test. Find the tests that are possible only on the imitation services.",
       },
-      metrics: {
-        checked: "never",
-        green: "all",
-        score: "nine in ten",
-        works: "it seems so",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", { at: [2, 1], label: "Repository" }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
+        check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
           label: "Scenarios",
         }),
-        model("judge", { at: [4, 1], label: "Judge", note: "nine in ten" }),
+        judge("judge", {
+          at: [4, 1],
+          label: "Judge",
+          note: "nine in ten",
+        }),
         sandbox("copies", {
           at: [4, 2],
           highlight: true,
@@ -378,23 +362,17 @@ export default defineLesson({
         ],
         task: "Set the two checks on and off. Find the setting that covers the judge and the imitation services.",
       },
-      metrics: {
-        checked: "a sample each month",
-        green: "all",
-        score: "nine in ten",
-        works: "seven in ten",
-      },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "checks a sample" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", { at: [2, 1], label: "Repository" }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
+        check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
           label: "Scenarios",
         }),
-        model("judge", {
+        judge("judge", {
           at: [4, 1],
           highlight: true,
           label: "Judge",
@@ -429,7 +407,7 @@ export default defineLesson({
         },
         {
           at: "scenarios",
-          text: "Keep a set of invoices with known answers out of its view: cases from closed books, and hard cases such as a split delivery or a credit note. A step that the agent cannot reach compares its matches with the answers.",
+          text: "Keep a set of invoices with known answers out of its view: cases from closed books, and hard cases such as a credit note. A check that the agent cannot reach compares its matches with the answers.",
         },
         {
           at: "copies",
@@ -446,12 +424,6 @@ export default defineLesson({
       chapter: "insight",
       id: "known-answer-invoices",
       label: "Known answers for a finance line",
-      metrics: {
-        checked: "each answer known",
-        green: "all",
-        score: "—",
-        works: "eight in ten",
-      },
       predict: {
         answer:
           "To a test ledger, an imitation of the live ledger. The run is then like real work, and a wrong match costs nothing. The live books stay clean.",
@@ -476,7 +448,7 @@ export default defineLesson({
           block: "ledger",
           label: "Its matches",
         }),
-        gate("tests", { at: [3, 1], label: "Its own checks" }),
+        check("tests", { at: [3, 1], label: "Its own checks" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
@@ -485,7 +457,7 @@ export default defineLesson({
           note: "out of sight",
           tone: "green",
         }),
-        gate("compare", { at: [4, 1], label: "Compare", tone: "green" }),
+        check("compare", { at: [4, 1], label: "Compare", tone: "green" }),
         sandbox("copies", {
           at: [4, 2],
           highlight: true,
@@ -504,7 +476,7 @@ export default defineLesson({
     {
       body: [
         "A builder that can read or change its check satisfies the check and can miss the work. Keep the scenarios, or the known answers, where the builder cannot see them.",
-        "A judge plays the scenarios many times and reports the share of runs that satisfy the user. Imitation services, such as a test ledger, make that volume possible.",
+        "A judge plays the scenarios many times and reports the share of runs that satisfy the user. Where code can know the answer, as with known invoices, a check compares. Imitation services make that volume possible.",
         "The judge can be generous, and an imitation can differ from the real service. Your reading moves from the work to scenarios and to samples of verdicts.",
       ],
       callout:
@@ -513,23 +485,17 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        checked: "a sample each month",
-        green: "all",
-        score: "nine in ten",
-        works: "seven in ten",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", { at: [2, 1], label: "Repository" }),
-        gate("tests", { at: [3, 1], label: "Tests" }),
+        check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
           at: [3, 0],
           block: "checklist",
           label: "Scenarios",
         }),
-        model("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         sandbox("copies", { at: [4, 2], label: "Imitation services" }),
         tool("real", { at: [5, 2], label: "Real services" }),
         link("ticket", "you", "builder", { label: "ticket" }),

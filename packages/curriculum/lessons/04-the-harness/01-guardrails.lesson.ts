@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  guardrail,
+  harness,
   human,
   instructions,
   link,
@@ -14,19 +14,14 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "guardrails",
-  metrics: [
-    { id: "sent", label: "Mails sent that you did not want" },
-    { id: "asked", label: "Times you were asked" },
-    { id: "holds", label: "The rule holds" },
-  ],
   minutes: 8,
   module: "04-the-harness",
   recall: [
     {
       answer:
-        "A check in the harness. The model decides what to ask for. The harness decides what happens.",
+        "A guardrail in the harness. The model decides what to ask for. The harness applies the guardrail before the tool runs, and decides what happens.",
       options: [
-        "A check in the harness that each tool request must pass",
+        "A guardrail that the harness applies before the mail tool runs",
         "The rule in capital letters",
         "The rule at the top of the file",
       ],
@@ -51,21 +46,25 @@ export default defineLesson({
   steps: [
     {
       body: [
+        {
+          at: "harness",
+          text: "You know the harness: the program that runs the model in a loop and runs each tool that the model asks for. Until now, it applied no rule of its own. This module gives it rules.",
+        },
         "Your agent answers customer questions. It can read the order system, and it can send mail.",
         {
           at: "file",
           text: "One line in your instruction file is the most important to you: do not mail a customer before I read the draft.",
         },
       ],
-      callout: "The rule is in the instruction file. The agent read it.",
+      callout:
+        "The rule is in the instruction file. The model read it. The harness did not.",
       changed: [],
       chapter: "setup",
       id: "a-rule-you-care-about",
       label: "A rule you care about",
-      metrics: { asked: 0, holds: "so far", sent: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -114,10 +113,9 @@ export default defineLesson({
       chapter: "problem",
       id: "it-sends-anyway",
       label: "It sends anyway",
-      metrics: { asked: 0, holds: "no", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1], note: "not asked" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           label: "Instruction file",
@@ -142,7 +140,7 @@ export default defineLesson({
       body: [
         {
           at: "file",
-          text: "There are two kinds of instruction. The model reads the first kind: the prompt, the instruction file, a skill. The model obeys them most of the time.",
+          text: "There are two kinds of instruction. The model reads the first kind: the prompt, the instruction file, a skill. This is advice. The model obeys it most of the time, and it stops nothing.",
         },
         {
           at: "harness",
@@ -157,12 +155,10 @@ export default defineLesson({
       chapter: "insight",
       id: "two-kinds-of-instruction",
       label: "Two kinds of instruction",
-      metrics: { asked: 0, holds: "no", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
         }),
@@ -188,24 +184,23 @@ export default defineLesson({
       body: [
         {
           at: "guardrail",
-          text: "Put the rule where it can hold: in the harness, between the request and the tool. This check is a guardrail.",
+          text: "Put the rule where it can hold: in the harness, between the request and the tool. This rule is a guardrail.",
         },
-        "A guardrail examines each request before a tool runs. It has three answers: allow the request, ask a person, or refuse the request.",
-        "Elsewhere, guardrail also means a check on what goes in and what comes out, such as a check that a reply holds no personal data and breaks no brand rule. This course uses the word for the check before a tool.",
+        "The harness applies a guardrail to each request before the tool runs. It has three answers: allow the request, ask a person, or refuse the request.",
+        "Elsewhere, guardrail can also mean a filter on what goes in or comes out. In this course, a guardrail acts before an action. Code that tests the work after it is made is a check. Later lessons show checks.",
       ],
       callout:
-        "A guardrail is a check in the harness that every tool request must pass.",
+        "A guardrail is a rule that the harness applies before an action. The action goes through, waits for a person, or stops.",
       changed: [
         "A guardrail stands before the mail tool",
         "Requests go through it first",
       ],
       chapter: "technique",
       id: "a-check-before-the-tool",
-      label: "A check before the tool",
-      metrics: { asked: 0, holds: "—", sent: 1 },
+      label: "A rule before the tool",
       predict: {
         answer:
-          "The harness. It runs every tool, so it can check every request first. The words of the model cannot change a program.",
+          "The harness. It runs every tool, so it can apply a rule to every request first. The words of the model cannot change a program.",
         options: [
           "The instruction file",
           "The model",
@@ -218,10 +213,10 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", {
+        guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
           label: "Guardrail",
@@ -291,13 +286,12 @@ export default defineLesson({
       chapter: "solution",
       id: "it-asks-first",
       label: "It asks first",
-      metrics: { asked: 1, holds: "always", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "approve?" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1], note: "send it" }),
-        gate("guardrail", {
+        guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
           label: "Guardrail",
@@ -341,28 +335,28 @@ export default defineLesson({
         goal: {
           found:
             "A guardrail sees only the tool that it stands before. Every other route to a customer needs its own rule, or the agent must not have that route.",
-          reading: "the guardrail checks it",
+          reading: "the guardrail stands before it",
         },
         kind: "choice",
         options: [
           {
             label: "A web form",
-            reading: "no check sees it",
+            reading: "no guardrail sees it",
             spot: ["form"],
           },
           {
             label: "A reply in a chat",
-            reading: "no check sees it",
+            reading: "no guardrail sees it",
           },
           {
             label: "The mail tool",
-            reading: "the guardrail checks it",
+            reading: "the guardrail stands before it",
             spot: ["guardrail", "mail"],
           },
         ],
         outcome: "This route",
         prompt: "The agent reaches a customer through",
-        task: "Pick each route. Find the route that the guardrail checks.",
+        task: "Pick each route. Find the route that the guardrail stands before.",
       },
       predict: {
         answer:
@@ -379,13 +373,12 @@ export default defineLesson({
       chapter: "trade-off",
       id: "the-price-of-asking",
       label: "The price of a guardrail",
-      metrics: { asked: 1, holds: "on one route", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", {
+        guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
           label: "Guardrail",
@@ -418,9 +411,9 @@ export default defineLesson({
     },
     {
       body: [
-        "An instruction that the model reads is advice. The harness enforces an instruction that it applies itself.",
-        "A guardrail checks a tool request before the tool runs. It allows the request, asks a person, or refuses. Put there the few rules that must never break.",
-        "Keep advice for style and judgement. A guardrail that refuses too much stops honest work, and it sees only the routes that you thought of.",
+        "An instruction that the model reads is advice: it changes the odds, and it stops nothing. The harness enforces a rule that it applies itself.",
+        "A guardrail is a rule that the harness applies before an action. It allows the request, asks a person, or refuses. Put there the few rules that are costly to break.",
+        "Keep advice for style and for rules that are cheap to break. A guardrail that refuses too much stops honest work, and it sees only the routes that you thought of.",
       ],
       callout:
         "Next: a guardrail that asks about everything, and why you stop reading the questions.",
@@ -428,13 +421,12 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { asked: 1, holds: "always", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("mail", {
           at: [2, 2],
           block: "envelope",
@@ -449,7 +441,8 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why a written rule is not enough, and where a rule can hold",
+  subtitle:
+    "The harness gets rules of its own, and applies them before an action",
   title: "Guardrails: the model decides, the harness enforces",
   volatility: "evergreen",
 });

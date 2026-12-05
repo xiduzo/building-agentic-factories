@@ -193,20 +193,7 @@ const paragraph = (step: Step, item: Paragraph, used: Set<string>): string =>
     ? said(item, used)
     : `**${label(step, item.at)}:** ${said(item.text, used)}`;
 
-const metricsLine = (lesson: Lesson, step: Step): string =>
-  `<sub>${lesson.metrics
-    .map((metric) => {
-      const value = step.metrics[metric.id] ?? "—";
-      const unit =
-        metric.unit !== undefined && typeof value === "number"
-          ? ` ${metric.unit}`
-          : "";
-      return `${metric.label}: ${value}${unit}`;
-    })
-    .join(" · ")}</sub>`;
-
 const stepBlocks = (
-  lesson: Lesson,
   step: Step,
   number: number,
   used: Set<string>
@@ -226,7 +213,6 @@ const stepBlocks = (
   `**Keep this:** ${said(step.callout, used)}`,
   ...(step.lever === undefined ? [] : [leverBlock(step.lever, used)]),
   ...(step.explain === undefined ? [] : [explanationBlock(step.explain, used)]),
-  metricsLine(lesson, step),
 ];
 
 const recallBlock = (
@@ -266,9 +252,7 @@ const lessonBlocks = (
   `_${lesson.subtitle}_`,
   `${lesson.difficulty} · ${lesson.minutes} min · reviewed ${lesson.reviewedAt}`,
   ...openingBlocks(recallFor(lesson.id), number),
-  ...lesson.steps.flatMap((step, index) =>
-    stepBlocks(lesson, step, index + 1, used)
-  ),
+  ...lesson.steps.flatMap((step, index) => stepBlocks(step, index + 1, used)),
   "#### Recall questions about this lesson",
   "_Later lessons open with these. The learner answers from memory._",
   ...lesson.recall.map((question, index) =>

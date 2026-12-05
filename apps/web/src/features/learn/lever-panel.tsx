@@ -69,14 +69,14 @@ function Outcome({
   const found = reached(lever, shown);
   return (
     <div aria-live="polite" className="grid gap-3 border-t pt-4">
-      <p className="text-[15px] leading-6 text-pretty">
+      <p className="text-pretty">
         {lever.outcome}:{" "}
         <strong className="text-signal font-bold">
           {shown === undefined ? "—" : say(shown, unit)}
         </strong>
       </p>
       {found && lever.goal !== undefined ? (
-        <p className="flex gap-2 text-[15px] leading-6 font-medium text-pretty">
+        <p className="flex gap-2 font-medium text-pretty">
           <Check
             aria-hidden="true"
             className="text-signal mt-1 size-4 flex-none"
@@ -117,7 +117,7 @@ function CutControl({ lever }: { readonly lever: Cut }) {
       <p className={PROMPT}>
         <Sentence pieces={fill(lever.prompt, reading)} />
       </p>
-      <figure className="grid gap-2">
+      <figure className="not-typeset grid gap-2">
         <div aria-hidden="true" className="flex h-24 items-end gap-[3px]">
           {lever.bars.map((bar, index) => (
             <span
@@ -146,10 +146,7 @@ function CutControl({ lever }: { readonly lever: Cut }) {
           </span>
         </figcaption>
       </figure>
-      <p
-        aria-live="polite"
-        className="border-t pt-4 text-[15px] leading-6 text-pretty"
-      >
+      <p aria-live="polite" className="border-t pt-4 text-pretty">
         <Sentence pieces={fill(lever.outcome, reading)} />
       </p>
     </>
@@ -343,7 +340,7 @@ export function LeverPanel({
         <p className="text-muted-foreground text-sm">{HINT[lever.kind]}</p>
       </div>
       {lever.task === undefined ? null : (
-        <p className="text-[15px] leading-6 text-pretty">{lever.task}</p>
+        <p className="text-pretty">{lever.task}</p>
       )}
       {control(lever, onSpot)}
     </section>

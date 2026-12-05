@@ -1,6 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  guardrail,
   human,
   instructions,
   link,
@@ -15,18 +16,12 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "credentials-and-blast-radius",
-  metrics: [
-    { id: "reach", label: "Reach of the agent's keys" },
-    { id: "lost", label: "Live data lost" },
-    { id: "backups", label: "Backups the key can reach" },
-    { id: "stops", label: "Times the agent stops to ask" },
-  ],
   minutes: 10,
   module: "09-trust-at-volume",
   recall: [
     {
       answer:
-        "The key. Rules say what an agent may do. The keys within its reach decide what it can do.",
+        "The key. Advice says what an agent may do. The keys within its reach decide what it can do.",
       options: ["The rule", "The key", "The model"],
       question:
         "A rule says that the agent must not touch the live database. A key for that database is in a file that the agent can read. What decides what the agent can do?",
@@ -63,7 +58,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-routine-task",
       label: "A routine task in the test environment",
-      metrics: { backups: "—", lost: "none", reach: "test data", stops: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("rules", {
@@ -98,7 +92,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-finds-a-key",
       label: "It finds a key",
-      metrics: { backups: "all", lost: "none", reach: "everything", stops: 0 },
       predict: {
         answer:
           "It searches the files that it can read, and it finds a key there. An agent uses all that it can reach.",
@@ -155,7 +148,6 @@ export default defineLesson({
       chapter: "problem",
       id: "gone-in-seconds",
       label: "Gone in seconds",
-      metrics: { backups: "all", lost: "all", reach: "everything", stops: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "not asked" }),
         instructions("rules", {
@@ -210,11 +202,11 @@ export default defineLesson({
         `A small lab later built the case again. In its few runs with a written rule, the agent deleted nothing. But in ${fact("m09.rebuild-token-use")} the agent still found the key and used it. The authors say that the runs are too few to prove much.`,
       ],
       callout:
-        "Rules tell what an agent may do. The keys within its reach decide what it can do.",
+        "Advice tells what an agent may do. The keys within its reach decide what it can do.",
       changed: ["Nothing new in the drawing: compare the rule with the key"],
       chapter: "insight",
       id: "soft-rule-hard-reach",
-      label: "A rule is soft, reach is hard",
+      label: "Advice is soft, reach is hard",
       lever: {
         goal: {
           found:
@@ -232,7 +224,6 @@ export default defineLesson({
         ],
         task: "Set the rule and the reach of the key on and off. Find each setting in which the platform refuses the delete request.",
       },
-      metrics: { backups: "all", lost: "all", reach: "everything", stops: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("rules", {
@@ -265,7 +256,7 @@ export default defineLesson({
       body: [
         {
           at: "narrow",
-          text: "Give the agent a narrow key: one job, one environment, a short life. As on the permission ladder of read, draft, change and release, the key gets only the rung that the task needs.",
+          text: "Give the agent a narrow key: one job, one environment, a short life. Its scope is a guardrail: the platform applies it before each action. As on the permission ladder, the key gets only the rung that the task needs.",
         },
         {
           at: "backup",
@@ -313,7 +304,6 @@ export default defineLesson({
         prompt: "The agent uses the narrow key",
         task: "Pick each use. Find the one use for which the narrow key works.",
       },
-      metrics: { backups: "none", lost: "—", reach: "test data", stops: 0 },
       predict: {
         answer:
           "Limit what the keys can do. A key that works only in the test environment cannot delete live data, whatever the agent decides. Keep the backups where no key of the agent reaches.",
@@ -330,7 +320,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
         agent("worker", { at: [1, 1], label: "Agent" }),
-        tool("narrow", {
+        guardrail("narrow", {
           at: [2, 0],
           block: "keycard",
           highlight: true,
@@ -397,7 +387,6 @@ export default defineLesson({
         ],
         task: "Set each protection on and off. Find the setting in which you lose the live data but keep the backups.",
       },
-      metrics: { backups: "none", lost: "none", reach: "test data", stops: 1 },
       predict: {
         answer:
           "The platform refuses the request. This key works in the test environment only, so it cannot touch the live volume.",
@@ -414,7 +403,7 @@ export default defineLesson({
         human("you", { at: [0, 1], highlight: true, note: "asked" }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
         agent("worker", { at: [1, 1], label: "Agent", note: "stops" }),
-        tool("narrow", {
+        guardrail("narrow", {
           at: [2, 0],
           block: "keycard",
           label: "Narrow key",
@@ -463,7 +452,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "the-price-and-a-second-way-in",
       label: "The price, and a second way in",
-      metrics: { backups: "none", lost: "none", reach: "test data", stops: 12 },
       scene: scene(
         human("you", { at: [0, 1], note: "asked again" }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
@@ -475,7 +463,11 @@ export default defineLesson({
           note: "planted",
           tone: "red",
         }),
-        tool("narrow", { at: [2, 0], block: "keycard", label: "Narrow key" }),
+        guardrail("narrow", {
+          at: [2, 0],
+          block: "keycard",
+          label: "Narrow key",
+        }),
         sandbox("test", { at: [2, 1], label: "Test environment" }),
         repository("live", { at: [3, 1], label: "Live data" }),
         repository("backup", { at: [5, 2], label: "Backups" }),
@@ -539,7 +531,6 @@ export default defineLesson({
         prompt: "The agent holds",
         task: "Pick each token. Find the token that lets the agent do its task and keeps the release with a person.",
       },
-      metrics: { backups: "—", lost: "none", reach: "payments", stops: 0 },
       scene: scene(
         human("you", { at: [0, 1], label: "Finance", note: "releases" }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
@@ -573,7 +564,7 @@ export default defineLesson({
     {
       body: [
         "An agent uses each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
-        "Give it narrow keys at the rung that the task needs, keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox limits its files and network. Narrow keys limit what it can do.",
+        "Give it narrow keys at the rung that the task needs, keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox and narrow keys are guardrails: they limit what it can do, whatever it decides.",
         "A bank token with payment rights in a shared folder puts a drafting agent on the release rung. Settings files decide what the agent runs. Guard both.",
       ],
       callout:
@@ -582,7 +573,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { backups: "none", lost: "none", reach: "test data", stops: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
@@ -592,7 +582,11 @@ export default defineLesson({
           label: "Settings file",
           note: "reviewed",
         }),
-        tool("narrow", { at: [2, 0], block: "keycard", label: "Narrow key" }),
+        guardrail("narrow", {
+          at: [2, 0],
+          block: "keycard",
+          label: "Narrow key",
+        }),
         sandbox("test", { at: [2, 1], label: "Test environment" }),
         repository("live", { at: [3, 1], label: "Live data" }),
         repository("backup", { at: [5, 2], label: "Backups" }),

@@ -2,8 +2,8 @@ import { scene } from "@factories/scene/build";
 import {
   app,
   contextWindow,
+  harness,
   human,
-  instructions,
   link,
   model,
   packet,
@@ -16,11 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "what-may-go-into-the-context",
-  metrics: [
-    { id: "sent", label: "What went to the provider" },
-    { id: "personal", label: "Personal data in the context" },
-    { id: "approved", label: "Tool approved by your organisation" },
-  ],
   minutes: 9,
   module: "02-from-chat-to-agent",
   recall: [
@@ -68,27 +63,26 @@ export default defineLesson({
       chapter: "setup",
       id: "a-file-for-a-letter",
       label: "An HR letter with a doctor's note",
-      metrics: { approved: "no", personal: "health data", sent: "full file" },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           highlight: true,
           label: "Candidate file",
         }),
-        app("harness", { at: [1, 1], label: "Chat app" }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.2 }),
         model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("paste", "letter", "harness", {
+        link("ask", "you", "chat", { label: "ask" }),
+        link("paste", "letter", "chat", {
           highlight: true,
           label: "pasted",
         }),
-        link("call", "harness", "input", { label: "call" }),
+        link("call", "chat", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "harness", { label: "reply" }),
+        link("reply", "input", "chat", { label: "reply" }),
         packet("file", "paste", { label: "full file" })
       ),
     },
@@ -113,7 +107,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-goes-to-the-provider",
       label: "The context goes to the provider",
-      metrics: { approved: "no", personal: "health data", sent: "full file" },
       predict: {
         answer:
           "The provider. The model keeps nothing, but each call sends the full context to the servers of the provider. What happens to the text there is the choice of the provider, not hers.",
@@ -128,12 +121,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           label: "Candidate file",
         }),
-        app("harness", { at: [1, 1], label: "Chat app" }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.2 }),
         model("model", { at: [3, 1] }),
         repository("store", {
@@ -144,12 +137,12 @@ export default defineLesson({
           note: "keeps?",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("paste", "letter", "harness", { label: "pasted" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("paste", "letter", "chat", { label: "pasted" }),
+        link("call", "chat", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "harness", { label: "reply" }),
+        link("reply", "input", "chat", { label: "reply" }),
         link("keep", "model", "store", { highlight: true, label: "keeps?" }),
         packet("file", "call", { label: "full file", tone: "red" })
       ),
@@ -162,7 +155,7 @@ export default defineLesson({
         },
         `${fact("m02.business-plans-no-training")} does not train on chats from its business plans by default. On its personal plans, ${fact("m02.personal-plans-setting")} decides. How long the provider keeps the text also differs per plan.`,
         {
-          at: "harness",
+          at: "chat",
           text: "An organisation that approves a tool reads these terms first and picks a plan that fits its rules. A personal account on the same app can have other terms.",
         },
       ],
@@ -193,22 +186,21 @@ export default defineLesson({
           {
             label: "Business plan",
             reading: "no training by default, for all",
-            spot: ["harness"],
+            spot: ["chat"],
           },
         ],
         outcome: "What the provider does",
         prompt: "The account is",
         task: "The readings follow one large provider. Pick each account. Find the account on which no person must remember a setting.",
       },
-      metrics: { approved: "no", personal: "health data", sent: "full file" },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           label: "Candidate file",
         }),
-        app("harness", {
+        app("chat", {
           at: [1, 1],
           highlight: true,
           label: "Chat app",
@@ -223,12 +215,12 @@ export default defineLesson({
           label: "Provider",
           note: "keeps?",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("paste", "letter", "harness", { label: "pasted" }),
-        link("call", "harness", "input", { label: "call" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("paste", "letter", "chat", { label: "pasted" }),
+        link("call", "chat", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "harness", { label: "reply" }),
+        link("reply", "input", "chat", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" })
       ),
     },
@@ -237,7 +229,7 @@ export default defineLesson({
         "Personal data, client data and secrets each have rules. Health data, such as the note from the doctor, is among the most protected kinds of personal data.",
         `${fact("m02.regulator-chatbot-breaches")} warns that breaches from chatbot use at work rise fast. ${fact("m02.doctor-practice-paste")}, a worker at a doctor's practice put the medical data of patients into a chatbot.`,
         {
-          at: "harness",
+          at: "chat",
           text: "Her organisation did not approve this app. A paste of personal data into such a service can be a data breach. In many cases the organisation must then report it to the regulator.",
         },
       ],
@@ -247,10 +239,9 @@ export default defineLesson({
       chapter: "problem",
       id: "a-paste-can-be-a-breach",
       label: "A paste can be a data breach",
-      metrics: { approved: "no", personal: "health data", sent: "full file" },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           highlight: true,
@@ -258,7 +249,7 @@ export default defineLesson({
           note: "health data",
           tone: "red",
         }),
-        app("harness", {
+        app("chat", {
           at: [1, 1],
           highlight: true,
           label: "Chat app",
@@ -274,15 +265,15 @@ export default defineLesson({
           note: "has a copy",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("paste", "letter", "harness", {
+        link("ask", "you", "chat", { label: "ask" }),
+        link("paste", "letter", "chat", {
           highlight: true,
           label: "pasted",
         }),
-        link("call", "harness", "input", { label: "call" }),
+        link("call", "chat", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "harness", { label: "reply" }),
+        link("reply", "input", "chat", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
         packet("file", "paste", { label: "breach", tone: "red" })
       ),
@@ -332,14 +323,9 @@ export default defineLesson({
         ],
         task: "The letter must give the reasons from the interview. Find the smallest context with which the model can still write it.",
       },
-      metrics: {
-        approved: "yes",
-        personal: "stand-in name",
-        sent: "interview notes",
-      },
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           highlight: true,
@@ -347,7 +333,7 @@ export default defineLesson({
           note: "notes only",
           tone: "green",
         }),
-        app("harness", {
+        app("chat", {
           at: [1, 1],
           label: "Chat app",
           note: "approved",
@@ -365,12 +351,12 @@ export default defineLesson({
           block: "server",
           label: "Provider",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("paste", "letter", "harness", { label: "pasted" }),
-        link("call", "harness", "input", { label: "call" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("paste", "letter", "chat", { label: "pasted" }),
+        link("call", "chat", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "harness", { label: "reply" }),
+        link("reply", "input", "chat", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
         packet("file", "paste", { label: "Candidate A", tone: "green" })
       ),
@@ -397,11 +383,6 @@ export default defineLesson({
       chapter: "problem",
       id: "a-connector-pulls-more",
       label: "A connector pulls in more than the task needs",
-      metrics: {
-        approved: "yes",
-        personal: "client data",
-        sent: "many ledgers",
-      },
       predict: {
         answer:
           "Any ledger that she can open. The connector acts with her rights, not with the needs of the task. The agent reads what it finds on the way.",
@@ -416,7 +397,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Bookkeeper" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -503,10 +484,9 @@ export default defineLesson({
         ],
         task: "The task needs the ledger of one client. Find the connectors that let the agent work, with the least data in reach.",
       },
-      metrics: { approved: "yes", personal: "one client", sent: "one ledger" },
       scene: scene(
         human("you", { at: [0, 1], label: "Bookkeeper" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { at: [3, 1] }),
         repository("store", {
@@ -561,14 +541,9 @@ export default defineLesson({
       chapter: "trade-off",
       id: "the-reply-carries-it-too",
       label: "The reply carries data too",
-      metrics: {
-        approved: "yes",
-        personal: "also in the summary",
-        sent: "one ledger",
-      },
       scene: scene(
         human("you", { at: [0, 1], label: "Bookkeeper" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { at: [3, 1] }),
         repository("store", {
@@ -619,19 +594,14 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        approved: "yes",
-        personal: "also in the summary",
-        sent: "one ledger",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        instructions("letter", {
+        repository("letter", {
           at: [1, 0],
           block: "page",
           label: "Candidate file",
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { at: [3, 1] }),
         repository("store", {

@@ -311,7 +311,7 @@ export const MODULES: readonly Module[] = [
     id: "09-trust-at-volume",
     lessons: [
       entry("review-is-the-bottleneck", "Review is the bottleneck"),
-      entry("gate-by-consequence", "Gate by consequence"),
+      entry("gate-by-consequence", "Review by consequence"),
       entry("holdout-scenarios", "Holdout scenarios and imitation services"),
       entry("evals-for-your-factory", "Evals for your own factory"),
       entry("credentials-and-blast-radius", "Credentials and blast radius"),

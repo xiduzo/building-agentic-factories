@@ -1,13 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  guardrail,
+  harness,
   human,
   link,
   model,
   packet,
   repository,
   sandbox,
+  system,
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -16,21 +17,15 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "sandboxes",
-  metrics: [
-    { id: "files", label: "Files its commands can read" },
-    { id: "reach", label: "Addresses they can reach" },
-    { id: "leaked", label: "Times your keys left" },
-    { id: "broken", label: "Honest commands that fail" },
-  ],
   minutes: 9,
   module: "04-the-harness",
   recall: [
     {
       answer:
-        "A guardrail checks the request. A sandbox limits what can happen after the program starts.",
+        "A guardrail acts on the request, before the action. A sandbox limits what can happen after the program starts.",
       options: [
         "The guardrail was off",
-        "A guardrail checks the request, and does not see what a program does after it starts",
+        "A guardrail sees the request, and not what a program does after it starts",
         "The model hid the command",
       ],
       question:
@@ -45,7 +40,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -60,10 +55,9 @@ export default defineLesson({
       chapter: "setup",
       id: "a-command-runs-as-you",
       label: "A command runs as you",
-      metrics: { broken: 0, files: "all of yours", leaked: 0, reach: "any" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
         tool("shell", {
           at: [2, 2],
@@ -82,7 +76,7 @@ export default defineLesson({
           label: "Your keys",
           tone: "red",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "shell", { label: "runs" }),
@@ -121,10 +115,9 @@ export default defineLesson({
       chapter: "problem",
       id: "the-rule-saw-the-request",
       label: "The rule saw the request, not the program",
-      metrics: { broken: 0, files: "all of yours", leaked: 1, reach: "any" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "run my script" }),
         tool("shell", {
           at: [2, 2],
@@ -146,7 +139,7 @@ export default defineLesson({
           label: "Your keys",
           tone: "red",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "red" }),
+        system("net", { at: [4, 1], label: "Network", tone: "red" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("run", "harness", "shell", { label: "runs" }),
@@ -166,7 +159,7 @@ export default defineLesson({
         "For office work, read the sandbox as two lists. The folder that you give the agent is the file side. The sites that you allow it to reach are the network side. Give it one working folder, not your whole drive.",
       ],
       callout:
-        "A guardrail checks what the model asks for. A sandbox limits what can happen.",
+        "A guardrail acts on what the model asks for. A sandbox limits what can happen.",
       changed: [
         "Commands now run inside a sandbox",
         "Commands can write only in the project folder",
@@ -174,7 +167,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-boundary-the-system-holds",
       label: "A boundary that the operating system holds",
-      metrics: { broken: 0, files: "all of yours", leaked: 1, reach: "any" },
       predict: {
         answer:
           "A boundary around each program, which the operating system holds. The boundary does not need to understand the program. It only refuses what is outside.",
@@ -189,7 +181,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
         sandbox("box", {
           at: [1, 2],
@@ -209,7 +201,7 @@ export default defineLesson({
           label: "Your keys",
           tone: "red",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("into", "harness", "box", { label: "runs" }),
@@ -249,10 +241,9 @@ export default defineLesson({
       chapter: "problem",
       id: "it-could-still-read-and-send",
       label: "It could still read, and still send",
-      metrics: { broken: 0, files: "all of yours", leaked: 2, reach: "any" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "run my script" }),
         sandbox("box", {
           at: [1, 2],
@@ -277,7 +268,7 @@ export default defineLesson({
           label: "Your keys",
           tone: "red",
         }),
-        app("net", {
+        system("net", {
           at: [4, 1],
           highlight: true,
           label: "Network",
@@ -301,7 +292,7 @@ export default defineLesson({
         },
         {
           at: "door",
-          text: "All traffic goes through one doorkeeper. It holds a short list of allowed addresses, such as the source of the libraries. It refuses every other address.",
+          text: "All traffic goes through one doorkeeper. It is a guardrail before the network: it holds a short list of allowed addresses, such as the source of the libraries. It refuses every other address.",
         },
         {
           at: "keys",
@@ -318,15 +309,9 @@ export default defineLesson({
       chapter: "solution",
       id: "two-boundaries",
       label: "Two boundaries: files and network",
-      metrics: {
-        broken: 0,
-        files: "the project",
-        leaked: 2,
-        reach: "a short list",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "run my script" }),
         sandbox("box", {
           at: [1, 2],
@@ -346,14 +331,14 @@ export default defineLesson({
           label: "Your keys",
           tone: "green",
         }),
-        gate("door", {
+        guardrail("door", {
           at: [3, 1],
           highlight: true,
           label: "Doorkeeper",
           note: "short list",
           tone: "green",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("into", "harness", "box", { label: "runs" }),
@@ -408,15 +393,9 @@ export default defineLesson({
       chapter: "insight",
       id: "either-one-alone-leaks",
       label: "Either one alone leaks",
-      metrics: {
-        broken: 0,
-        files: "the project",
-        leaked: 2,
-        reach: "a short list",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
         sandbox("box", {
           at: [1, 2],
@@ -435,13 +414,13 @@ export default defineLesson({
           label: "Your keys",
           tone: "green",
         }),
-        gate("door", {
+        guardrail("door", {
           at: [3, 1],
           label: "Doorkeeper",
           note: "short list",
           tone: "green",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("into", "harness", "box", { label: "runs" }),
@@ -521,15 +500,9 @@ export default defineLesson({
       chapter: "trade-off",
       id: "what-stops-working",
       label: "What stops working",
-      metrics: {
-        broken: 3,
-        files: "the project",
-        leaked: 2,
-        reach: "list and exceptions",
-      },
       scene: scene(
         human("you", { at: [0, 1], note: "adds exceptions" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "it failed" }),
         sandbox("box", {
           at: [1, 2],
@@ -556,14 +529,14 @@ export default defineLesson({
           label: "Your keys",
           tone: "green",
         }),
-        gate("door", {
+        guardrail("door", {
           at: [3, 1],
           highlight: true,
           label: "Doorkeeper",
           note: "longer list",
           tone: "amber",
         }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("into", "harness", "box", { label: "runs" }),
@@ -573,6 +546,194 @@ export default defineLesson({
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { highlight: true, label: "if listed" }),
         packet("through", "allowed", { label: "allowed", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "box",
+          text: "A sandbox is only as strong as what you put into it. One team gave a code tool two small rights: write a file and read files. The file with the safety checks was inside the same box.",
+        },
+        {
+          at: "shell",
+          text: "Testers read the file list, found that file and wrote empty checks over it. Then they read a cloud key on the machine and reached the customer data.",
+        },
+        "A second team let its agent build and test its own work. For that, the agent got control of the program that starts containers. With that control, it can start a new container with full rights, outside the sandbox.",
+      ],
+      callout:
+        "What you hand into the sandbox belongs to the agent. A guard, a key or control of the containers, once inside, protects nothing.",
+      changed: [
+        "The guard file is inside the sandbox",
+        "The agent controls the container program",
+      ],
+      chapter: "problem",
+      id: "what-you-hand-in",
+      label: "What you hand in, the agent holds",
+      predict: {
+        answer:
+          "The agent can change the guard. A guard inside the box is one more file that the agent can write. Keep the guard outside the box.",
+        options: [
+          "The guard stops every bad command",
+          "The agent can change the guard",
+          "The sandbox protects the guard",
+        ],
+        question:
+          "The file with the safety checks is inside the sandbox. The agent can write files there. What follows?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        sandbox("box", {
+          at: [1, 2],
+          highlight: true,
+          label: "Sandbox",
+          note: "guard inside",
+          tone: "red",
+        }),
+        tool("shell", {
+          at: [2, 2],
+          block: "terminal",
+          highlight: true,
+          label: "Commands",
+          note: "rewrites the guard",
+          tone: "red",
+        }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project folder",
+        }),
+        repository("keys", {
+          at: [3, 3],
+          block: "keycard",
+          label: "Your keys",
+          tone: "green",
+        }),
+        guardrail("door", {
+          at: [3, 1],
+          label: "Doorkeeper",
+          note: "longer list",
+          tone: "amber",
+        }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("into", "harness", "box", { label: "runs" }),
+        link("holds", "box", "shell", { highlight: true, label: "holds" }),
+        link("write", "shell", "project", { label: "changes" }),
+        link("peek", "shell", "keys", { dashed: true, label: "denied" }),
+        link("knock", "shell", "door", { label: "asks" }),
+        link("allowed", "door", "net", { dashed: true, label: "if listed" }),
+        packet("guard", "holds", { label: "empty checks", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "box",
+          text: "Isolation is a ladder. A sandbox around a process shares the whole computer. A container shares the core of the operating system. A small virtual machine has its own core, so an escape needs much more.",
+        },
+        {
+          at: "realkey",
+          text: "Each step of the ladder still fails if the real key is inside. So the box holds a fake key. The real key waits at the doorkeeper, outside the box.",
+        },
+        {
+          at: "door",
+          text: "A request with the fake key goes to the doorkeeper. It compares the address with its list, puts in the real key and sends the request on. A script that steals the fake key gets nothing of value.",
+        },
+      ],
+      callout:
+        "Keep the real key outside the sandbox. What is not in the box cannot leak, on any step of the ladder.",
+      changed: [
+        "The sandbox holds a fake key",
+        "The real key waits at the doorkeeper",
+      ],
+      chapter: "solution",
+      id: "the-real-key-waits-outside",
+      label: "The real key waits outside",
+      lever: {
+        goal: {
+          found:
+            "The fake key lets honest calls work through the doorkeeper. A script that steals it gets nothing, because the real key never enters the box.",
+          reading: "calls work, nothing to steal",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The real key",
+            reading: "a script can send it out",
+            spot: ["shell"],
+          },
+          {
+            label: "No key",
+            reading: "honest calls fail",
+            spot: ["shell"],
+          },
+          {
+            label: "A fake key",
+            reading: "calls work, nothing to steal",
+            spot: ["door", "realkey"],
+          },
+        ],
+        outcome: "The result",
+        prompt: "The sandbox holds",
+        task: "The database tool needs a key. Pick what the sandbox holds. Find the setting where honest calls work and a script steals nothing.",
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        sandbox("box", {
+          at: [1, 2],
+          highlight: true,
+          label: "Sandbox",
+          note: "own core",
+          tone: "green",
+        }),
+        tool("shell", {
+          at: [2, 2],
+          block: "terminal",
+          label: "Commands",
+          note: "fake key",
+        }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project folder",
+        }),
+        repository("keys", {
+          at: [3, 3],
+          block: "keycard",
+          label: "Your keys",
+          tone: "green",
+        }),
+        guardrail("door", {
+          at: [3, 1],
+          highlight: true,
+          label: "Doorkeeper",
+          note: "adds the real key",
+          tone: "green",
+        }),
+        repository("realkey", {
+          at: [4, 2],
+          block: "keycard",
+          highlight: true,
+          label: "Real key",
+          tone: "green",
+        }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("into", "harness", "box", { label: "runs" }),
+        link("holds", "box", "shell", { label: "holds" }),
+        link("write", "shell", "project", { label: "changes" }),
+        link("peek", "shell", "keys", { dashed: true, label: "denied" }),
+        link("knock", "shell", "door", { highlight: true, label: "asks" }),
+        link("lend", "realkey", "door", { highlight: true, label: "adds" }),
+        link("allowed", "door", "net", { label: "if listed" }),
+        packet("swap", "allowed", { label: "real key", tone: "green" })
       ),
     },
     {
@@ -587,15 +748,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        broken: 3,
-        files: "the project",
-        leaked: 2,
-        reach: "list and exceptions",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
         tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
@@ -609,8 +764,8 @@ export default defineLesson({
           block: "keycard",
           label: "Your keys",
         }),
-        gate("door", { at: [3, 1], label: "Doorkeeper" }),
-        app("net", { at: [4, 1], label: "Network", tone: "neutral" }),
+        guardrail("door", { at: [3, 1], label: "Doorkeeper" }),
+        system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("into", "harness", "box", { label: "runs" }),

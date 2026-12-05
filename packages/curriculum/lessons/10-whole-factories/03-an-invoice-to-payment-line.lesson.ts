@@ -1,8 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
   human,
   instructions,
   link,
@@ -10,6 +9,7 @@ import {
   queue,
   repository,
   station,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -17,12 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "an-invoice-to-payment-line",
-  metrics: [
-    { id: "release", label: "Who releases payments" },
-    { id: "waiting", label: "Invoices waiting for a clerk" },
-    { id: "wrong", label: "Wrong payments" },
-    { id: "cost", label: "Cost per approved match" },
-  ],
   minutes: 10,
   module: "10-whole-factories",
   recall: [
@@ -74,7 +68,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-brief",
       label: "The brief",
-      metrics: { cost: "—", release: "a person", waiting: "—", wrong: "—" },
       scene: scene(
         queue("invoices", {
           at: [0, 1],
@@ -84,7 +77,7 @@ export default defineLesson({
         }),
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("gap", "invoices", "run", { dashed: true, label: "?" }),
         link("release", "approver", "run", { label: "releases" }),
         link("pay", "run", "bank", { label: "pays" })
@@ -111,12 +104,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-numbers",
       label: "The numbers",
-      metrics: {
-        cost: "clerk hours",
-        release: "the controller",
-        waiting: "all of them",
-        wrong: "rare",
-      },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.7 }),
         repository("orders", {
@@ -134,7 +121,7 @@ export default defineLesson({
           label: "Clerks",
           note: "match by hand",
         }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("gap", "invoices", "run", { dashed: true, label: "?" }),
         link("cleared", "clerks", "run"),
         link("release", "approver", "run", { label: "releases" }),
@@ -165,15 +152,9 @@ export default defineLesson({
       chapter: "technique",
       id: "the-first-draft",
       label: "The simplest first draft",
-      metrics: {
-        cost: "?",
-        release: "the controller",
-        waiting: "few",
-        wrong: "?",
-      },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.6 }),
-        app("account", { at: [1, 0], label: "Shared account" }),
+        system("account", { at: [1, 0], label: "Shared account" }),
         agent("reader", { at: [1, 1], highlight: true, label: "Agent" }),
         repository("suppliers", {
           at: [1, 2],
@@ -188,7 +169,7 @@ export default defineLesson({
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
         human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("find", "orders", "reader", { label: "order, receipt" }),
@@ -213,7 +194,7 @@ export default defineLesson({
           at: "suppliers",
           text: "The account of the agent can edit supplier records, so the agent changes the bank details. Nothing in the run looks odd. The controller releases it, and the money goes to a stranger.",
         },
-        "You know this from the trifecta: text from strangers, and an ability to change where money goes. A line in the instructions is advice. It is not a control.",
+        "You know this from the trifecta: text from strangers, and an ability to change where money goes. A line in the instructions is advice. It stops nothing.",
       ],
       callout:
         "The agent believes what it reads. Keep the old control outside the agent.",
@@ -224,12 +205,6 @@ export default defineLesson({
       chapter: "problem",
       id: "an-invoice-that-gives-orders",
       label: "What breaks first: an invoice that gives orders",
-      metrics: {
-        cost: "?",
-        release: "the controller",
-        waiting: "few",
-        wrong: "one, to a stranger",
-      },
       predict: {
         answer:
           "An invoice changes where the money goes. The agent reads text from strangers, and its account can edit supplier records. One hidden line is enough.",
@@ -251,7 +226,7 @@ export default defineLesson({
           note: "white text",
           tone: "red",
         }),
-        app("account", { at: [1, 0], label: "Shared account" }),
+        system("account", { at: [1, 0], label: "Shared account" }),
         agent("reader", { at: [1, 1], label: "Agent" }),
         repository("suppliers", {
           at: [1, 2],
@@ -269,7 +244,7 @@ export default defineLesson({
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
         human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
-        app("bank", {
+        system("bank", {
           at: [5, 1],
           block: "server",
           label: "Bank",
@@ -293,11 +268,11 @@ export default defineLesson({
       body: [
         {
           at: "reader",
-          text: `The reader agent reads each invoice and writes its fields. A match agent gets only those fields. Neither can edit supplier records or pay. One finance writer says that the agent that reads outside documents ${fact("m10.read-not-pay")}.`,
+          text: `The reader agent reads each invoice and writes its fields. A match agent gets only those fields. Neither can edit supplier records or pay: a guardrail, not advice. One finance writer says that the agent that reads outside documents ${fact("m10.read-not-pay")}.`,
         },
         {
           at: "clerks",
-          text: "A change to bank details goes to a person, always, as with gate by consequence. A clerk calls the supplier back on the number in the supplier file, not the number on the invoice.",
+          text: "A change to bank details goes to a person, always, as with review by consequence. A clerk calls the supplier back on the number in the supplier file, not the number on the invoice.",
         },
         {
           at: "account",
@@ -317,7 +292,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each switch closes one route. The reader cannot act on what it reads, a person checks each bank change, and the trail names who did what.",
+            "Each switch closes one route. The reader cannot act on what it reads, a person confirms each bank change, and the trail names who did what.",
           reading: "the agent prepares, a named person releases",
         },
         kind: "switches",
@@ -336,15 +311,9 @@ export default defineLesson({
         ],
         task: "Set the three switches. Find what stays wrong when one switch is off. Then find the state with no problem left.",
       },
-      metrics: {
-        cost: "?",
-        release: "the controller",
-        waiting: "few",
-        wrong: "none so far",
-      },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.6 }),
-        app("account", {
+        system("account", {
           at: [1, 0],
           highlight: true,
           label: "Agent account",
@@ -379,7 +348,7 @@ export default defineLesson({
           label: "Clerks",
           note: "call back",
         }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", {
@@ -402,7 +371,7 @@ export default defineLesson({
         },
         {
           at: "tieout",
-          text: "A match has no pass or fail, as you saw in work with no pass or fail. So recompute. A fixed program ties out each invoice: order price times received quantity, against the invoice total.",
+          text: "A match has no pass or fail, as you saw in work with no pass or fail. So recompute. A check, in plain code, ties out each invoice: order price times received quantity, against the invoice total.",
         },
         {
           at: "known",
@@ -419,15 +388,9 @@ export default defineLesson({
       chapter: "technique",
       id: "a-match-is-a-claim",
       label: "What breaks next: a match is only a claim",
-      metrics: {
-        cost: "?",
-        release: "the controller",
-        waiting: "many",
-        wrong: "found before payment",
-      },
       predict: {
         answer:
-          "Recompute the totals outside the agent. A match has no pass or fail of its own. A fixed program ties out each invoice, and invoices with known answers measure the line.",
+          "Recompute the totals outside the agent. A match has no pass or fail of its own. A check ties out each invoice, and invoices with known answers measure the line.",
         options: [
           "Ask the agent to check again",
           "Recompute the totals outside the agent",
@@ -439,7 +402,11 @@ export default defineLesson({
       },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.6 }),
-        app("account", { at: [1, 0], label: "Agent account", tone: "green" }),
+        system("account", {
+          at: [1, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
         agent("reader", { at: [1, 1], label: "Reader agent", tone: "green" }),
         repository("suppliers", {
           at: [1, 2],
@@ -464,7 +431,7 @@ export default defineLesson({
           label: "Known answers",
           tone: "green",
         }),
-        gate("tieout", {
+        check("tieout", {
           at: [3, 1],
           highlight: true,
           label: "Tie-out",
@@ -474,7 +441,7 @@ export default defineLesson({
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
         human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", { label: "fields" }),
@@ -535,12 +502,6 @@ export default defineLesson({
         start: 0,
         task: "The numbers are an example. Find the smallest tolerance at which the clerks keep up.",
       },
-      metrics: {
-        cost: "?",
-        release: "the controller",
-        waiting: "few",
-        wrong: "found before payment",
-      },
       predict: {
         answer:
           "The work waits at the clerks. Each small difference becomes an exception. When you fix one bottleneck, the work waits at the next place where people decide.",
@@ -555,7 +516,11 @@ export default defineLesson({
       },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.5 }),
-        app("account", { at: [1, 0], label: "Agent account", tone: "green" }),
+        system("account", {
+          at: [1, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
         agent("reader", { at: [1, 1], label: "Reader agent", tone: "green" }),
         repository("suppliers", {
           at: [1, 2],
@@ -575,7 +540,7 @@ export default defineLesson({
           label: "Known answers",
           tone: "green",
         }),
-        gate("tieout", {
+        check("tieout", {
           at: [3, 1],
           label: "Tie-out",
           note: "tolerance",
@@ -602,7 +567,7 @@ export default defineLesson({
           note: "next bottleneck",
           tone: "red",
         }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", { label: "fields" }),
@@ -645,15 +610,13 @@ export default defineLesson({
       chapter: "trade-off",
       id: "operating-it",
       label: "Operating it",
-      metrics: {
-        cost: "measured",
-        release: "the controller",
-        waiting: "few",
-        wrong: "found before payment",
-      },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.5 }),
-        app("account", { at: [1, 0], label: "Agent account", tone: "green" }),
+        system("account", {
+          at: [1, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
         agent("reader", { at: [1, 1], label: "Reader agent", tone: "green" }),
         repository("suppliers", {
           at: [1, 2],
@@ -681,7 +644,7 @@ export default defineLesson({
           note: "after each change",
           tone: "green",
         }),
-        gate("tieout", { at: [3, 1], label: "Tie-out", tone: "green" }),
+        check("tieout", { at: [3, 1], label: "Tie-out", tone: "green" }),
         queue("exceptions", { at: [3, 2], label: "Exceptions", level: 0.3 }),
         station("run", {
           at: [4, 1],
@@ -691,7 +654,7 @@ export default defineLesson({
         }),
         human("approver", { at: [4, 0], label: "Controller" }),
         human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", { label: "fields" }),
@@ -714,7 +677,7 @@ export default defineLesson({
     {
       body: [
         "Who releases? A named person, always. For payments the audit rules close the dark end, whatever the evidence.",
-        "What may the agents do? Read and draft. The reader of text from strangers cannot change where money goes, and a person checks each bank change.",
+        "What may the agents do? Read and draft. The reader of text from strangers cannot change where money goes, and a person confirms each bank change.",
         "How do you know a match is right? A tie-out recomputes it, and known answers measure the line. The bottleneck moves each time you fix one.",
       ],
       callout:
@@ -723,15 +686,13 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        cost: "measured",
-        release: "the controller",
-        waiting: "few",
-        wrong: "found before payment",
-      },
       scene: scene(
         queue("invoices", { at: [0, 1], label: "Invoices", level: 0.5 }),
-        app("account", { at: [1, 0], label: "Agent account", tone: "green" }),
+        system("account", {
+          at: [1, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
         agent("reader", { at: [1, 1], label: "Reader agent", tone: "green" }),
         repository("suppliers", {
           at: [1, 2],
@@ -757,12 +718,12 @@ export default defineLesson({
           label: "Known answers",
           tone: "green",
         }),
-        gate("tieout", { at: [3, 1], label: "Tie-out", tone: "green" }),
+        check("tieout", { at: [3, 1], label: "Tie-out", tone: "green" }),
         queue("exceptions", { at: [3, 2], label: "Exceptions", level: 0.3 }),
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
         human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
-        app("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", { label: "fields" }),

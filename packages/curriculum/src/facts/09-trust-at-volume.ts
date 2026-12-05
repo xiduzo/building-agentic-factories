@@ -266,4 +266,48 @@ export const FACTS_09 = {
     value: "a little over half",
     volatility: "fast",
   },
+  "m09.auto-approval-share": {
+    asOf: "2026-06",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=4_VQBbs2iQA",
+    },
+    value: "about 18 percent",
+    volatility: "fast",
+  },
+  "m09.data-merge-no-review": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=MQiojLnK-E0",
+    },
+    value: "about 60 percent",
+    volatility: "fast",
+  },
+  "m09.data-review-miss-rate": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=MQiojLnK-E0",
+    },
+    value: "about 2 percent",
+    volatility: "fast",
+  },
+  "m09.too-good-first-score": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=3z2uT5aDx_Y",
+    },
+    value: "above 90 percent",
+    volatility: "evergreen",
+  },
 } as const satisfies FactRegistry;

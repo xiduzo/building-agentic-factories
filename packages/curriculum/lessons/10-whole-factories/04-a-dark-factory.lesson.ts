@@ -1,14 +1,15 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
   human,
   instructions,
+  judge,
   link,
   packet,
   repository,
   sandbox,
+  script,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -16,25 +17,19 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "a-dark-factory",
-  metrics: [
-    { id: "read", label: "Changes a person reads" },
-    { id: "score", label: "Scenario score" },
-    { id: "unread", label: "Months of code nobody has read" },
-    { id: "product", label: "Share of agent work on the product" },
-  ],
   minutes: 10,
   module: "10-whole-factories",
   recall: [
     {
       answer:
-        "The code becomes hard to change. A check on behaviour says nothing about how hard the next change will be. Unread code is a debt.",
+        "The code becomes hard to change. A score on behaviour says nothing about how hard the next change will be. Unread code is a debt.",
       options: [
-        "The code becomes hard to change, and no check sees that",
+        "The code becomes hard to change, and no score shows it",
         "The checks stop",
         "The model forgets the code",
       ],
       question:
-        "In a dark factory nobody reads the code, and each check on behaviour passes. What can still go wrong over months?",
+        "In a dark factory nobody reads the code, and each change passes the judge. What can still go wrong over months?",
       right: 0,
     },
     {
@@ -67,7 +62,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-brief",
       label: "The brief: nobody reads the code",
-      metrics: { product: "all", read: "none", score: "—", unread: 0 },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
@@ -103,12 +97,11 @@ export default defineLesson({
       chapter: "technique",
       id: "what-replaces-reading",
       label: "What replaces reading",
-      metrics: { product: "all", read: "none", score: 0.93, unread: 1 },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
         agent("builder", { at: [2, 1], label: "Builder" }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        check("tests", { at: [3, 1], label: "Own tests" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
@@ -117,7 +110,7 @@ export default defineLesson({
           note: "hidden",
           tone: "green",
         }),
-        gate("judge", {
+        judge("judge", {
           at: [4, 1],
           highlight: true,
           label: "Judge",
@@ -149,15 +142,14 @@ export default defineLesson({
         `As with the agent-ready workspace: one team that wrote no code by hand cleaned for ${fact("m08.cleanup-day")}, until that stopped scaling.`,
       ],
       callout:
-        "A check on behaviour says nothing about how hard the next change will be.",
+        "A score on behaviour, from a check or a judge, says nothing about how hard the next change will be.",
       changed: ["Low-quality code collects in the product"],
       chapter: "problem",
       id: "low-quality-work-piles-up",
       label: "Then it rots: low-quality work piles up",
-      metrics: { product: "most", read: "none", score: 0.94, unread: 4 },
       predict: {
         answer:
-          "They do not see if the code is still easy to change. A check on behaviour says nothing about the structure of the code.",
+          "They do not see if the code is still easy to change. A score on behaviour says nothing about the structure of the code.",
         options: [
           "If a user is satisfied",
           "If the code is still easy to change",
@@ -175,14 +167,18 @@ export default defineLesson({
           label: "Builder",
           note: "copies what it finds",
         }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        check("tests", { at: [3, 1], label: "Own tests" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
           label: "Scenarios",
           tone: "green",
         }),
-        gate("judge", { at: [4, 1], label: "Judge", note: "still high" }),
+        judge("judge", {
+          at: [4, 1],
+          label: "Judge",
+          note: "still high",
+        }),
         sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
@@ -226,7 +222,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-factory-turns-inward",
       label: "The factory turns inward, and the model changes",
-      metrics: { product: "little", read: "none", score: 0.94, unread: 5 },
       predict: {
         answer:
           "The share of agent work that reaches the product. The score looks only at the product, so it stays high while the agents work on the factory.",
@@ -249,21 +244,20 @@ export default defineLesson({
           note: "new model",
           tone: "red",
         }),
-        app("factory", {
+        script("factory", {
           at: [2, 2],
-          block: "rack",
           highlight: true,
           label: "Factory",
           tone: "red",
         }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        check("tests", { at: [3, 1], label: "Own tests" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
           label: "Scenarios",
           tone: "green",
         }),
-        gate("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
@@ -326,12 +320,6 @@ export default defineLesson({
         start: 1,
         task: "Make the time without a reader as long as you can. Look at what a person must read before the repair.",
       },
-      metrics: {
-        product: "none",
-        read: "all of it, late",
-        score: 0.94,
-        unread: 5,
-      },
       scene: scene(
         human("team", {
           at: [0, 1],
@@ -343,15 +331,15 @@ export default defineLesson({
         }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
         agent("builder", { at: [2, 1], label: "Builder", note: "stuck" }),
-        app("factory", { at: [2, 2], block: "rack", label: "Factory" }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        script("factory", { at: [2, 2], label: "Factory" }),
+        check("tests", { at: [3, 1], label: "Own tests" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
           label: "Scenarios",
           tone: "green",
         }),
-        gate("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
           at: [5, 1],
@@ -396,12 +384,6 @@ export default defineLesson({
       chapter: "insight",
       id: "what-is-documented",
       label: "What is documented, and what is second-hand",
-      metrics: {
-        product: "none",
-        read: "all of it, late",
-        score: 0.94,
-        unread: 5,
-      },
       scene: scene(
         human("team", {
           at: [0, 1],
@@ -412,14 +394,13 @@ export default defineLesson({
         }),
         instructions("spec", { at: [1, 1], label: "Spec", tone: "neutral" }),
         agent("builder", { at: [2, 1], label: "Builder", tone: "neutral" }),
-        app("factory", {
+        script("factory", {
           at: [2, 2],
-          block: "rack",
           label: "Factory",
           note: "first-hand",
           tone: "green",
         }),
-        gate("tests", { at: [3, 1], label: "Own tests", tone: "neutral" }),
+        check("tests", { at: [3, 1], label: "Own tests", tone: "neutral" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
@@ -427,7 +408,7 @@ export default defineLesson({
           note: "first-hand",
           tone: "green",
         }),
-        gate("judge", { at: [4, 1], label: "Judge", tone: "green" }),
+        judge("judge", { at: [4, 1], label: "Judge", tone: "green" }),
         sandbox("imitations", {
           at: [4, 2],
           label: "Imitation services",
@@ -463,25 +444,19 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        product: "none",
-        read: "all of it, late",
-        score: 0.94,
-        unread: 5,
-      },
       scene: scene(
         human("team", { at: [0, 1], block: "team", label: "People" }),
         instructions("spec", { at: [1, 1], label: "Spec" }),
         agent("builder", { at: [2, 1], label: "Builder" }),
-        app("factory", { at: [2, 2], block: "rack", label: "Factory" }),
-        gate("tests", { at: [3, 1], label: "Own tests" }),
+        script("factory", { at: [2, 2], label: "Factory" }),
+        check("tests", { at: [3, 1], label: "Own tests" }),
         instructions("scenarios", {
           at: [4, 0],
           block: "checklist",
           label: "Scenarios",
           tone: "green",
         }),
-        gate("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", { at: [5, 1], block: "page", label: "Product" }),
         link("write", "team", "spec", { label: "write" }),

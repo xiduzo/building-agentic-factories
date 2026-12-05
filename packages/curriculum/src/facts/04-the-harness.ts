@@ -112,6 +112,17 @@ export const FACTS_04 = {
     value: "about 4 in 10",
     volatility: "fast",
   },
+  "m04.planted-flags-upheld": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=CDqzWpwkSls",
+    },
+    value: "half",
+    volatility: "evergreen",
+  },
   "m04.prompts-approved": {
     asOf: "2026-08",
     reviewedAt: "2026-12-04",

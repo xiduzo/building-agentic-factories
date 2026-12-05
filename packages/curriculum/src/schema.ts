@@ -39,12 +39,6 @@ const isScene = (value: unknown): value is Scene =>
   "links" in value &&
   "packets" in value;
 
-export const metricSchema = z.object({
-  id,
-  label: z.string().min(1),
-  unit: z.string().optional(),
-});
-
 /** A value a lever shows: a number, or a few words. */
 const reading = z.union([z.number(), z.string().min(1)]);
 
@@ -250,8 +244,6 @@ export const stepSchema = z.object({
   label: z.string().min(1).max(MAX_LABEL),
   /** The control of this step that the learner works. */
   lever: leverSchema.optional(),
-  /** The value of every metric of the lesson at this step. */
-  metrics: z.record(z.string(), z.union([z.number(), z.string()])),
   /** Asked before this step is shown. */
   predict: predictionSchema.optional(),
   /** The full state of the diagram at this step. */
@@ -261,7 +253,6 @@ export const stepSchema = z.object({
 export const lessonSchema = z.object({
   difficulty: z.enum(DIFFICULTIES),
   id,
-  metrics: z.array(metricSchema),
   minutes: z.number().int().positive(),
   /** The id of the module in the course, such as "01-the-model-call". */
   module: z.string().min(1),
@@ -284,7 +275,6 @@ export type Lever = z.infer<typeof leverSchema>;
 export type LeverReading = z.infer<typeof reading>;
 export type Paragraph = z.infer<typeof paragraphSchema>;
 export type LeverToken = (typeof LEVER_TOKENS)[number];
-export type Metric = z.infer<typeof metricSchema>;
 export type Prediction = z.infer<typeof predictionSchema>;
 export type Recall = z.infer<typeof recallSchema>;
 export type Explanation = z.infer<typeof explanationSchema>;

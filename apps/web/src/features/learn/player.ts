@@ -79,17 +79,15 @@ export interface View {
   readonly asking: boolean;
   /** The step before this one in the lesson: what "changed" compares with. */
   readonly before: Step;
-  /** The step whose figure and metrics are on screen. */
+  /** The step whose figure is on screen. */
   readonly drawn: Step;
-  /** The step before the drawn one, for the metrics that moved. */
-  readonly drawnBefore: Step | undefined;
   /** The step the figure moves from. */
   readonly drawnFrom: Step;
   readonly step: Step;
 }
 
 /**
- * While a question is open, the figure and the metrics stay one step back;
+ * While a question is open, the figure stays one step back;
  * the answer then plays the change. A step that asks nothing moves from the
  * step the learner came from.
  */
@@ -109,7 +107,6 @@ export const viewOf = (
       asking,
       before,
       drawn: before,
-      drawnBefore: lesson.steps[state.step - 2],
       drawnFrom: left,
       step,
     };
@@ -118,7 +115,6 @@ export const viewOf = (
     asking,
     before,
     drawn: step,
-    drawnBefore: lesson.steps[state.step - 1],
     drawnFrom: step.predict === undefined ? left : before,
     step,
   };

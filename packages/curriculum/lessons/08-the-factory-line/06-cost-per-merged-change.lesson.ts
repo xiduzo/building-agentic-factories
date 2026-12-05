@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   link,
   model,
@@ -15,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "cost-per-merged-change",
-  metrics: [
-    { id: "bill", label: "Model invoice, first month is 100" },
-    { id: "turns", label: "Turns per run" },
-    { id: "perrun", label: "Cost per run" },
-    { id: "permerged", label: "Cost per accepted result" },
-  ],
   minutes: 10,
   module: "08-the-factory-line",
   recall: [
@@ -49,7 +43,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -58,7 +52,10 @@ export default defineLesson({
           at: "bill",
           text: "Then the invoice from the model provider arrives. It shows one number, and the number is larger than each guess of the team.",
         },
-        "The team asks two questions. Is this too much? And where does the money go?",
+        {
+          at: "harness",
+          text: "The team asks two questions. Is this too much? And where does the money go? The figure opens the agent of each run. The harness runs the loop, and each turn calls the model with the context.",
+        },
       ],
       callout:
         "A factory line changes tokens into results. At some time, a person asks what one accepted result costs.",
@@ -66,11 +63,10 @@ export default defineLesson({
       chapter: "setup",
       id: "the-invoice-arrives",
       label: "The invoice arrives",
-      metrics: { bill: 100, permerged: "?", perrun: "?", turns: "?" },
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "People" }),
         queue("runs", { at: [1, 1], label: "Runs", level: 0.6 }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         contextWindow("input", { at: [4, 1], label: "Context", level: 0.6 }),
         queue("bill", {
@@ -107,7 +103,6 @@ export default defineLesson({
       chapter: "problem",
       id: "one-total-explains-nothing",
       label: "One total explains nothing",
-      metrics: { bill: 150, permerged: "?", perrun: "?", turns: "?" },
       scene: scene(
         human("people", {
           at: [0, 1],
@@ -116,9 +111,8 @@ export default defineLesson({
           note: "more of them?",
         }),
         queue("runs", { at: [1, 1], label: "Runs", level: 0.8 }),
-        app("harness", {
+        harness("harness", {
           at: [2, 1],
-          block: "rack",
           label: "Harness",
           note: "more turns?",
         }),
@@ -183,7 +177,6 @@ export default defineLesson({
         ],
         task: "Each switch makes one factor half as large. Guess what you pay with two switches on. Then try each pair, and find the pair that gives exactly a quarter.",
       },
-      metrics: { bill: 150, permerged: "?", perrun: 10, turns: 40 },
       predict: {
         answer:
           "Divide it into things that you can count apart. These are the requests, the runs for each request, the turns per run, the calls and tokens per turn, and the price. The invoice is the product of all of them.",
@@ -209,7 +202,7 @@ export default defineLesson({
           label: "Runs per request",
           level: 0.8,
         }),
-        app("harness", {
+        harness("harness", {
           at: [2, 1],
           highlight: true,
           label: "Turns per run",
@@ -291,7 +284,6 @@ export default defineLesson({
         prompt: "You measure the line and find",
         task: "Pick each finding. Find the finding that you repair with fixed steps and a ready repository.",
       },
-      metrics: { bill: 80, permerged: "?", perrun: 5, turns: 18 },
       predict: {
         answer:
           "Requests. They are use: more of them show that people want the line. Runs per request and the other factors are work that the line adds.",
@@ -317,7 +309,7 @@ export default defineLesson({
           level: 0.8,
           note: "attempts",
         }),
-        app("harness", {
+        harness("harness", {
           at: [2, 1],
           highlight: true,
           label: "Turns per run",
@@ -368,11 +360,10 @@ export default defineLesson({
       chapter: "insight",
       id: "figures-do-not-compare",
       label: "Other companies' figures do not compare",
-      metrics: { bill: 80, permerged: "?", perrun: 5, turns: 18 },
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "Requests" }),
         queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
-        app("harness", { at: [2, 1], label: "Turns per run" }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", { at: [3, 1], label: "Calls per turn" }),
         contextWindow("input", {
           at: [4, 1],
@@ -397,6 +388,62 @@ export default defineLesson({
           dashed: true,
           highlight: true,
           label: "not the same count",
+        })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "bill",
+          text: "Three people read the same spend, and each asks a different question. The engineer asks which models and runs use it. The team lead asks which team gets results for its spend. Finance asks who owns the spend, and what it returns.",
+        },
+        {
+          at: "readers",
+          text: "Give each reader a view of the same figures, with an owner for each part of the spend. And expect the bill to move. A provider can correct an invoice after the month closes.",
+        },
+      ],
+      callout:
+        "One cost has three readers: the engineer, the team lead and finance. Give each a view. Treat the bill of this month as an estimate.",
+      changed: [
+        "Three readers look at the invoice",
+        "The invoice can still change",
+      ],
+      chapter: "insight",
+      id: "three-readers-of-one-cost",
+      label: "Three readers of one cost",
+      scene: scene(
+        human("people", { at: [0, 1], block: "team", label: "Requests" }),
+        queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
+        model("model", { at: [3, 1], label: "Calls per turn" }),
+        contextWindow("input", {
+          at: [4, 1],
+          label: "Tokens per call",
+          level: 0.35,
+        }),
+        queue("bill", {
+          at: [5, 1],
+          highlight: true,
+          label: "Invoice",
+          level: 0.5,
+          note: "can still change",
+          tone: "amber",
+        }),
+        human("readers", {
+          at: [5, 2],
+          block: "team",
+          highlight: true,
+          label: "Engineer, lead, finance",
+          note: "three questions",
+        }),
+        link("start", "people", "runs", { label: "times" }),
+        link("loop", "runs", "harness", { label: "times" }),
+        link("call", "harness", "model", { label: "times" }),
+        link("send", "model", "input", { label: "times" }),
+        link("pay", "input", "bill", { label: "times price" }),
+        link("views", "bill", "readers", {
+          highlight: true,
+          label: "three views",
         })
       ),
     },
@@ -433,9 +480,8 @@ export default defineLesson({
         prompt: "A change needs {{value}} runs before one is merged.",
         readings: [5, 10, 15, 20, 25, 30],
         start: 1,
-        task: "One run costs five, as the metrics show. Set the dial to the number of runs that the invoice button took. Read what the button cost.",
+        task: "One run costs five. Set the dial to the number of runs that the invoice button took. Read what the button cost.",
       },
-      metrics: { bill: 80, permerged: 15, perrun: 5, turns: 18 },
       predict: {
         answer:
           "By the merged changes. Failed runs and stopped runs cost money too, and the team paid that money to get the merged changes.",
@@ -456,7 +502,7 @@ export default defineLesson({
           label: "Runs per request",
           level: 0.8,
         }),
-        app("harness", { at: [2, 1], label: "Turns per run" }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", { at: [3, 1], label: "Calls per turn" }),
         contextWindow("input", {
           at: [4, 1],
@@ -492,11 +538,11 @@ export default defineLesson({
       body: [
         {
           at: "lost",
-          text: "Look at what the levers do to this number. A cheaper model decreases the cost per run. If more runs then end flawed, each merged change needs more attempts and costs more than before.",
+          text: "A cheaper model usually decreases the cost per run, but not always: a model that is cheaper per token can use more tokens for each task. If more runs then end flawed, each merged change costs more than before.",
         },
         {
           at: "people",
-          text: "The number also leaves things out. The model invoice does not show the hours of review by the engineer. It also does not show a merged change that the team reverses the next week.",
+          text: "The number also leaves things out. The model invoice does not show the hours of review by the engineer. It also does not show a merged change that a person must correct or reverse the next week.",
         },
         "And a team can make the number look good: it merges faster and reads less.",
       ],
@@ -513,7 +559,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "At five runs, the cost is equal. From six runs, the cheaper model makes each merged change more expensive. In the metrics, a merged change needs seven runs.",
+            "At five runs, the cost is equal. From six runs, the cheaper model makes each merged change more expensive. In this team, a merged change needs seven runs.",
           reading: 18,
         },
         kind: "dial",
@@ -525,7 +571,6 @@ export default defineLesson({
         start: 3,
         task: "With the cheapest model, one run costs three. Before, a merged change cost fifteen. Find the first number of runs that makes a merged change more expensive than before.",
       },
-      metrics: { bill: 70, permerged: 21, perrun: 3, turns: 22 },
       scene: scene(
         human("people", {
           at: [0, 1],
@@ -534,7 +579,7 @@ export default defineLesson({
           note: "review hours",
         }),
         queue("runs", { at: [1, 1], label: "Runs per request", level: 0.9 }),
-        app("harness", { at: [2, 1], label: "Turns per run" }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", {
           at: [3, 1],
           highlight: true,
@@ -577,6 +622,79 @@ export default defineLesson({
     {
       body: [
         {
+          at: "model",
+          text: `One team tested a cheaper model on the same requests as its current setup. The two disagreed on ${fact("m08.candidate-disagreement")}, so the team rejected the cheaper model.`,
+        },
+        {
+          at: "runs",
+          text: `Then the team ran the current setup again, several times, on the same requests. It disagreed with itself on ${fact("m08.baseline-self-disagreement")}. A part of the first difference was noise in the old setup, not a fault of the cheaper model.`,
+        },
+        "So measure the noise of the old setup before you compare. Then read the differences by hand. Some answers are worse, some are better, and some are two good answers to an unclear request.",
+      ],
+      callout:
+        "Before you compare a new setup with the old one, measure how much the old one disagrees with itself. Not every difference is a fault.",
+      changed: [
+        "The old setup runs against itself",
+        "Part of the difference is noise",
+      ],
+      chapter: "technique",
+      id: "noise-in-the-baseline",
+      label: "Measure the noise of the old setup first",
+      lever: {
+        goal: {
+          found:
+            "When the old setup disagrees with itself as often as with the cheaper model, the cheaper model adds no difference that you can measure. Measure this noise before you reject or accept a cheaper model.",
+          reading: 0,
+        },
+        kind: "dial",
+        min: 0,
+        outcome: "Differences that the cheaper model adds",
+        prompt:
+          "The old setup disagrees with itself on {{value}} answers in a hundred.",
+        readings: [
+          18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+        ],
+        start: 0,
+        task: "The numbers are an example. The cheaper model differs from the old setup on eighteen answers in a hundred. Increase the noise of the old setup. Find the noise at which the cheaper model adds no difference.",
+      },
+      scene: scene(
+        human("people", { at: [0, 1], block: "team", label: "Requests" }),
+        queue("runs", {
+          at: [1, 1],
+          highlight: true,
+          label: "Runs per request",
+          level: 0.9,
+          note: "same requests again",
+        }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
+        model("model", {
+          at: [3, 1],
+          highlight: true,
+          label: "Calls per turn",
+          note: "old against old",
+          tone: "amber",
+        }),
+        contextWindow("input", {
+          at: [4, 1],
+          label: "Tokens per call",
+          level: 0.35,
+        }),
+        queue("bill", { at: [5, 1], label: "Invoice", level: 0.45 }),
+        repository("merged", { at: [1, 2], label: "Merged" }),
+        queue("lost", { at: [2, 2], label: "Not merged", level: 0.6 }),
+        link("start", "people", "runs", { label: "times" }),
+        link("loop", "runs", "harness", { label: "times" }),
+        link("call", "harness", "model", { label: "times" }),
+        link("send", "model", "input", { label: "times" }),
+        link("pay", "input", "bill", { label: "times price" }),
+        link("landed", "runs", "merged", { label: "merged" }),
+        link("dropped", "runs", "lost", { label: "paid for too" }),
+        packet("noise", "call", { label: "noise", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "runs",
           text: "Now the second example. A finance line matches supplier invoices to orders, and a clerk approves each match. Count the cost per approved match: the runs of the month, the rejected ones too, divided by the approved matches.",
         },
@@ -584,7 +702,7 @@ export default defineLesson({
           at: "clerk",
           text: "Then add the time of the clerk. She reads each match, and she reads the rejected ones too. Her time is on no model invoice, but the line cannot work without it.",
         },
-        "Many people pay a fixed fee for each seat. They meet the model cost only as a usage limit. But the time of the reviewer can cost more than the model.",
+        `Many people pay a fixed fee for each seat, and see the model cost only as a usage limit. One firm that measures engineering teams found that models were only ${fact("m08.ai-share-of-change")} of the cost of a merged change. Salaries were the rest.`,
       ],
       callout:
         "Cost per accepted result includes the person who accepts it. A cheap run that takes a long review is not a cheap result.",
@@ -621,7 +739,6 @@ export default defineLesson({
         ],
         task: "Switch on each cost that belongs to one approved match. Find the setting that gives the full cost.",
       },
-      metrics: { bill: 80, permerged: 15, perrun: 5, turns: 18 },
       predict: {
         answer:
           "The time of the clerk. The fee per seat stays the same with more use, so a few more runs cost nothing extra until the usage limit. Each minute of review still costs.",
@@ -686,11 +803,10 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { bill: 80, permerged: 15, perrun: 5, turns: 18 },
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "Requests" }),
         queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
-        app("harness", { at: [2, 1], label: "Turns per run" }),
+        harness("harness", { at: [2, 1], label: "Turns per run" }),
         model("model", { at: [3, 1], label: "Calls per turn" }),
         contextWindow("input", {
           at: [4, 1],

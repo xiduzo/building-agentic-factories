@@ -13,12 +13,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "the-audit-trail",
-  metrics: [
-    { id: "named", label: "Items with a named approver" },
-    { id: "origin", label: "Items with a known writer" },
-    { id: "explain", label: "People who can explain the work" },
-    { id: "merged", label: "Items accepted", unit: "per week" },
-  ],
   minutes: 9,
   module: "09-trust-at-volume",
   recall: [
@@ -43,7 +37,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -59,7 +53,6 @@ export default defineLesson({
       chapter: "setup",
       id: "who-approved-this",
       label: "Who approved this payment?",
-      metrics: { explain: 2, merged: 90, named: "unknown", origin: "unknown" },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Invoices", level: 0.3 }),
         agent("builder", { at: [1, 1], label: "Payment agent" }),
@@ -99,7 +92,6 @@ export default defineLesson({
       chapter: "problem",
       id: "an-agent-approved-an-agent",
       label: "An agent approved an agent",
-      metrics: { explain: 2, merged: 90, named: "none", origin: "unknown" },
       predict: {
         answer:
           "Nobody. The record names two agents on the account of the team, and no person.",
@@ -173,7 +165,6 @@ export default defineLesson({
         prompt: "The second look comes from",
         task: "Pick who gives the second look at a change. Find the second look that makes two parties.",
       },
-      metrics: { explain: 2, merged: 90, named: "none", origin: "unknown" },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Invoices", level: 0.3 }),
         agent("builder", {
@@ -213,7 +204,6 @@ export default defineLesson({
       chapter: "technique",
       id: "write-the-trail",
       label: "Write the trail as the work happens",
-      metrics: { explain: 2, merged: 90, named: "none", origin: "all" },
       predict: {
         answer:
           "Record the request, who or what wrote the work, and the evidence that it is right. Record who approved it or which written rule let it through, and how to undo it. Record these items when they occur.",
@@ -248,6 +238,87 @@ export default defineLesson({
     {
       body: [
         {
+          at: "trail",
+          text: "An auditor who is new to the work must be able to follow how the agent decided. Four controls make that possible. First, a guardrail: the agent may draft a row, but it may not change a row that a person approved.",
+        },
+        "Second, the trail records each step as a chain that you can run again. Then you find the step where two runs differ. Third, each citation names a document id and a version, not only a file name.",
+        {
+          at: "checker",
+          text: "Fourth, check the reference data itself. A set of approved answers can hold old or wrong answers. When a control fails, the agent stops and asks a person.",
+        },
+      ],
+      callout:
+        "Four controls: rules for each item and its state, steps that you can run again, citations with a version, and checked reference data.",
+      changed: [
+        "The trail records each step as a chain",
+        "Each citation names a version",
+        "The agent cannot change approved rows",
+      ],
+      chapter: "technique",
+      id: "four-controls",
+      label: "Four controls an auditor can follow",
+      lever: {
+        goal: {
+          found:
+            "Each control closes one gap. With all four, an auditor who is new to the work can follow each decision of the agent.",
+          reading: "the auditor can follow each decision",
+        },
+        kind: "switches",
+        otherwise: "the auditor can follow each decision",
+        outcome: "Result",
+        prompt: "The trail has",
+        rules: [
+          {
+            off: [0],
+            reading: "an answer changes under the reviewer",
+          },
+          {
+            off: [1],
+            reading: "nobody can find the step that changed",
+          },
+          { off: [2], reading: "a wrong answer has no source" },
+          { off: [3], reading: "the score flatters the agent" },
+        ],
+        switches: [
+          { label: "Rules per item, state", on: true },
+          { label: "Steps you can rerun", on: false },
+          { label: "Citations with versions", on: false },
+          { label: "Checked reference data", on: false },
+        ],
+        task: "Set the four controls on and off. Find what goes wrong when one control is off. Then find the state in which the auditor can follow each decision.",
+      },
+      scene: scene(
+        queue("tickets", { at: [0, 1], label: "Invoices", level: 0.3 }),
+        agent("builder", { at: [1, 1], label: "Payment agent" }),
+        agent("checker", {
+          at: [2, 1],
+          label: "Approver agent",
+          note: "stops and asks",
+        }),
+        repository("main", { at: [3, 1], label: "Payment run" }),
+        repository("trail", {
+          at: [2, 2],
+          block: "ledger",
+          highlight: true,
+          label: "Audit trail",
+          note: "steps, versions",
+          tone: "green",
+        }),
+        human("auditor", { at: [4, 1], label: "Auditor", note: "can follow" }),
+        link("take", "tickets", "builder", { label: "takes" }),
+        link("hand", "builder", "checker", { label: "draft run" }),
+        link("merge", "checker", "main", { label: "approves" }),
+        link("wrote", "builder", "trail", { label: "who wrote" }),
+        link("proof", "checker", "trail", {
+          highlight: true,
+          label: "evidence",
+        }),
+        link("ask", "auditor", "main", { label: "asks" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "owner",
           text: "The controller reads each payment run and approves it herself before the bank file goes out.",
         },
@@ -255,6 +326,7 @@ export default defineLesson({
           at: "auditor",
           text: "The auditor asks again. Now the trail answers. This invoice asked for the payment, an agent prepared it, these checks passed, and this person approved it.",
         },
+        `A rule with an owner can also approve. One company reports an automatic approval rate of ${fact("m09.auto-approval-share")} for its code changes. Its agents approve only small, safe changes, under a rule tested on old changes. Its auditors accepted this, with audit controls in place.`,
       ],
       callout:
         "Agents can do the work. A named person stays answerable for it.",
@@ -292,7 +364,6 @@ export default defineLesson({
         ],
         task: "Nobody reads the work in the fast lane. Set the owners on and off. Find the setting in which each item has a person who answers for it.",
       },
-      metrics: { explain: 2, merged: 80, named: "all", origin: "all" },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Invoices", level: 0.3 }),
         agent("builder", { at: [1, 1], label: "Payment agent" }),
@@ -342,7 +413,6 @@ export default defineLesson({
       chapter: "problem",
       id: "nobody-can-explain-it",
       label: "Nobody can explain the code",
-      metrics: { explain: 0, merged: 80, named: "all", origin: "all" },
       predict: {
         answer:
           "Who understands the code. The trail tells who approved a change. It does not tell who can explain how the code works.",
@@ -432,7 +502,6 @@ export default defineLesson({
         prompt: "Before she approves, the owner",
         task: "The numbers are the example of this lesson. Pick each habit. Find the price of a team that can explain its code.",
       },
-      metrics: { explain: 2, merged: 60, named: "all", origin: "all" },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.5 }),
         agent("builder", { at: [1, 1], label: "Builder" }),
@@ -466,8 +535,74 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "builder",
+          text: "A complete answer can hide a gap. The agent fills each open question with a choice of its own. The result looks finished, so nobody asks which choices were open.",
+        },
+        "Take a change to the refund rule. The agent picks how to round the amount, the time limit and what occurs with a partial refund. Nobody asked for those three choices.",
+        {
+          at: "owner",
+          text: "So the agent lists its assumptions in the intent. Before she approves, the owner reads that list. She accepts or changes each choice, and the trail records it.",
+        },
+      ],
+      callout:
+        "A finished answer is not a finished decision. Make the agent list the choices that nobody asked it to make.",
+      changed: [
+        "The builder lists its assumptions",
+        "The owner decides each one",
+      ],
+      chapter: "insight",
+      id: "decisions-nobody-made",
+      label: "The decisions that nobody made",
+      predict: {
+        answer:
+          "The agent. It filled each open question with its own choice. The polish of the result hides that no person made those decisions.",
+        options: ["The person who asked", "The agent", "The reviewer agent"],
+        question:
+          "An agent delivers a complete, tidy change to the refund rule. Nobody told it how to round the amount or which time limit to use. Who decided those things?",
+        right: 1,
+      },
+      scene: scene(
+        queue("tickets", { at: [0, 1], label: "Tickets", level: 0.5 }),
+        agent("builder", {
+          at: [1, 1],
+          highlight: true,
+          label: "Builder",
+          note: "fills the gaps",
+          tone: "amber",
+        }),
+        agent("checker", { at: [2, 1], label: "Reviewer agent" }),
+        human("owner", {
+          at: [2, 0],
+          highlight: true,
+          label: "Named owner",
+          note: "decides each choice",
+        }),
+        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("trail", {
+          at: [2, 2],
+          block: "ledger",
+          label: "Audit trail",
+        }),
+        human("auditor", { at: [4, 1], label: "Auditor" }),
+        link("take", "tickets", "builder", { label: "takes" }),
+        link("explain", "builder", "owner", {
+          highlight: true,
+          label: "assumptions",
+        }),
+        link("hand", "builder", "checker", { label: "change" }),
+        link("merge", "checker", "main", { dashed: true, label: "low risk" }),
+        link("sign", "owner", "main", { label: "approves" }),
+        link("wrote", "builder", "trail", { label: "who wrote" }),
+        link("proof", "checker", "trail", { label: "evidence" }),
+        link("look", "trail", "auditor", { label: "answers" }),
+        packet("why", "explain", { label: "open choices" })
+      ),
+    },
+    {
+      body: [
         "Record each payment and change when it occurs: the request, the writer, the evidence, the approver and the way back. Give each lane a named owner.",
-        "An agent that approves the work of an agent adds a check. It does not add a second party. How auditors will judge that is still open.",
+        "An agent that approves the work of an agent adds a judge, and a judge can be wrong. It does not add a second party. One company got its auditors to accept agent approval, but only under a rule with an owner.",
         "A trail tells you who approved the work. Understanding needs people who still read intent, and some of the work itself.",
       ],
       callout:
@@ -476,7 +611,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { explain: 2, merged: 60, named: "all", origin: "all" },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.5 }),
         agent("builder", { at: [1, 1], label: "Builder" }),

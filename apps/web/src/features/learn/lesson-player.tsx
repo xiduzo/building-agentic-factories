@@ -3,6 +3,7 @@ import { nextLesson, recallFor } from "@factories/curriculum/course";
 import type { Lesson, Step } from "@factories/curriculum/schema";
 import { wordsOf } from "@factories/curriculum/schema";
 import { Button } from "@factories/ui/components/button";
+import { ScrollArea } from "@factories/ui/components/scroll-area";
 import { cn } from "@factories/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Eye } from "lucide-react";
@@ -12,26 +13,21 @@ import Header from "@/components/header";
 import { lessonNumber, twoDigits } from "@/features/course/numbering";
 import { useProgress } from "@/features/progress/store";
 import { Stage } from "@/features/stage/stage";
-import type { Change, Note, Reading } from "./changes";
-import { changesOf, marksOf, noteMarks, notesOf, readingsOf } from "./changes";
+import type { Change, Note } from "./changes";
+import { changesOf, marksOf, noteMarks, notesOf } from "./changes";
 import { DiagnosePanel } from "./diagnose-panel";
 import { ExplainPanel } from "./explain-panel";
 import { LeverPanel } from "./lever-panel";
 import type { PlayerEvent, PlayerState } from "./player";
 import { reduce, start, viewOf } from "./player";
 import { RecallPanel } from "./recall-panel";
-import { LABEL, LARGE, Option, Words } from "./words";
+import { LABEL, LARGE, Option, PART, Words } from "./words";
 import type { Written } from "./work";
 import { answerRecall, openLesson, stepKey, write } from "./work";
 import { useWork } from "./work-store";
 
-const NUMBER = new Intl.NumberFormat("en");
-
 /** Parts of the figure to put in the spot. */
 type Spot = readonly string[];
-
-const figure = (value: number | string): string =>
-  typeof value === "number" ? NUMBER.format(value) : value;
 
 /** What the learner points at: a line, and its parts of the figure. */
 interface Pointer {
@@ -57,7 +53,7 @@ function PointLine({
   const leave = useCallback(() => onPoint(undefined), [onPoint]);
   return (
     <Button
-      className="-mx-2 h-auto w-[calc(100%+1rem)] items-start justify-start gap-3 px-2 py-1.5 text-left text-[15px] leading-6 font-normal whitespace-normal"
+      className="text-typeset -mx-2 h-auto w-[calc(100%+1rem)] items-start justify-start gap-3 px-2 py-1.5 text-left font-normal whitespace-normal sm:-ml-10 sm:w-[calc(100%+3rem)]"
       onBlur={leave}
       onFocus={point}
       onPointerEnter={point}
@@ -97,7 +93,7 @@ function Narration({
     <div aria-live="polite" className="grid gap-4">
       {notes.map((note) =>
         note.number === 0 ? (
-          <p className="text-[15px] leading-6 text-pretty" key={note.text}>
+          <p className="text-pretty" key={note.text}>
             <Words text={note.text} />
           </p>
         ) : (
@@ -108,7 +104,7 @@ function Narration({
             {...pointer}
           >
             {note.name === undefined ? null : (
-              <span className={cn(LABEL, "block")}>{note.name}</span>
+              <span className={cn(PART, "block")}>{note.name}</span>
             )}
             <span className="block text-pretty">
               <Words text={note.text} />
@@ -139,7 +135,7 @@ function WhatChanged({
   return (
     <section className="grid gap-2">
       <h2 className={LABEL}>What changed</h2>
-      <ol className="grid">
+      <ol className="not-typeset grid">
         {changes.map((change, index) => (
           <li key={change.text}>
             <PointLine
@@ -161,9 +157,14 @@ function WhatChanged({
 /** The sentence to keep from a step. On the recap it says what comes next. */
 function KeepThis({ step }: { readonly step: Step }) {
   return (
-    <p className={`border-signal border-l-2 pl-4 ${LARGE}`}>
-      <Words text={step.callout} />
-    </p>
+    <section className="grid gap-2 border-t pt-6">
+      <h2 className={LABEL}>
+        {step.chapter === "recap" ? "Up next" : "Keep this"}
+      </h2>
+      <p className={LARGE}>
+        <Words text={step.callout} />
+      </p>
+    </section>
   );
 }
 
@@ -171,7 +172,7 @@ function KeepThis({ step }: { readonly step: Step }) {
 function KeptSoFar({ lesson }: { readonly lesson: Lesson }) {
   return (
     <section aria-label="Summary of this lesson" className="border-t pt-5">
-      <ol className="grid gap-2">
+      <ol className="not-typeset grid gap-2">
         {lesson.steps.map((step, index) =>
           step.chapter === "recap" ? null : (
             <li className="flex gap-3" key={step.id}>
@@ -179,7 +180,7 @@ function KeptSoFar({ lesson }: { readonly lesson: Lesson }) {
                 {twoDigits(index + 1)}
               </span>
               <Link
-                className="hover:text-signal text-[15px] leading-6 font-medium text-pretty transition-colors"
+                className="hover:text-signal font-medium text-pretty transition-colors"
                 params={{ lesson: lesson.id, step: String(index + 1) }}
                 to="/learn/$lesson/$step"
               >
@@ -213,7 +214,7 @@ function Question({
       <p className={LARGE}>
         <Words text={step.predict.question} />
       </p>
-      <p className="text-muted-foreground text-[15px] leading-6">
+      <p className="text-muted-foreground">
         {options === undefined
           ? "The figure still shows the step before. Think of an answer, then look."
           : "The figure still shows the step before. Pick the answer you think is right."}
@@ -223,7 +224,7 @@ function Question({
           Show the answer <Eye />
         </Button>
       ) : (
-        <ol className="grid w-full gap-2">
+        <ol className="not-typeset grid w-full gap-2">
           {options.map((option, index) => (
             <li key={option}>
               <Option index={index} onPick={onPick} text={option} />
@@ -249,7 +250,7 @@ function Verdict({
   }
   const right = picked === step.predict?.right;
   return (
-    <p className="text-[15px] leading-6 text-pretty">
+    <p className="text-pretty">
       <span className="text-muted-foreground">You picked: </span>
       <Words text={choice} />{" "}
       <strong className={right ? "text-signal" : undefined}>
@@ -272,43 +273,14 @@ function Answer({
   return (
     <section className="grid gap-2">
       <h2 className={LABEL}>You were asked</h2>
-      <p className="text-muted-foreground text-[15px] leading-6 text-pretty">
+      <p className="text-muted-foreground text-pretty">
         <Words text={step.predict.question} />
       </p>
       <Verdict picked={picked} step={step} />
-      <p className="text-[15px] leading-6 font-medium text-pretty">
+      <p className="font-medium text-pretty">
         <Words text={step.predict.answer} />
       </p>
     </section>
-  );
-}
-
-/** Each metric of the lesson; one that moved in this step stands in blue. */
-function Metrics({ readings }: { readonly readings: readonly Reading[] }) {
-  return (
-    <dl className="flex flex-wrap gap-x-10 gap-y-3">
-      {readings.map((reading) => (
-        <div className="flex min-w-0 flex-col-reverse gap-0.5" key={reading.id}>
-          <dt className="text-muted-foreground text-xs leading-snug">
-            {reading.label}
-            {reading.moved && reading.was !== undefined ? (
-              <span className="font-mono"> · was {figure(reading.was)}</span>
-            ) : null}
-          </dt>
-          <dd
-            className={cn(
-              "font-mono text-base leading-none font-bold whitespace-nowrap tabular-nums",
-              reading.moved && "text-signal"
-            )}
-          >
-            {figure(reading.value)}
-            {reading.unit && typeof reading.value === "number"
-              ? ` ${reading.unit}`
-              : null}
-          </dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -346,9 +318,12 @@ function Ticks({
   );
 }
 
-/** The two lines of a way on or back: the direction, and where it leads. */
+/**
+ * The two lines of a way on or back: the direction, and where it leads.
+ * A fixed width, so a long or short title does not move the ticks.
+ */
 const WAY =
-  "h-auto max-w-[40%] flex-none flex-col gap-0.5 px-0 py-1 hover:bg-transparent sm:max-w-64";
+  "h-auto w-[40%] flex-none flex-col gap-0.5 px-4 py-2 hover:bg-transparent sm:w-64";
 const WAY_LABEL =
   "text-muted-foreground flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase";
 const WAY_TITLE =
@@ -555,7 +530,7 @@ interface LessonPlayerProps {
 /**
  * The lesson screen, an open page with no panels: the name of the step
  * large at the top; under it the text, what changed and the sentence to
- * keep on the left, and the figure with its metrics on the right, where it
+ * keep on the left, and the figure on the right, where it
  * stays in view. The way on and back is at the bottom.
  */
 export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
@@ -715,45 +690,57 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   const number = twoDigits(lessonNumber(lesson.id));
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
       <Header />
-      <main className="max-w-page mx-auto w-full flex-1 px-6 pt-6 pb-12 sm:px-12 2xl:px-24">
+      <main className="max-w-page mx-auto w-full flex-1 px-6 pt-6 pb-12 sm:px-12 lg:flex lg:min-h-0 lg:flex-col lg:pb-6 2xl:px-24">
         <header
-          className="grid gap-1.5 border-b pb-4"
+          className="border-foreground grid gap-3 border-b-2 pb-5"
           data-chapter={step.chapter}
         >
-          <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs font-bold tracking-widest uppercase">
-            <Link className="text-signal hover:underline" to="/map">
+          <p className="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-wider uppercase">
+            <Link className="hover:text-foreground transition-colors" to="/map">
               Lesson {number} · {lesson.title}
             </Link>
-            <span className="text-(--chapter)">{step.chapter}</span>
-            <span className="text-muted-foreground font-normal">
+            <span aria-hidden="true">/</span>
+            <span>
               Step {state.step + 1} of {lesson.steps.length}
             </span>
+            <span aria-hidden="true">/</span>
+            <span className="font-bold text-(--chapter)">{step.chapter}</span>
           </p>
-          <h1 className="font-display text-2xl leading-tight font-bold tracking-[-0.5px] text-balance">
+          <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.8px] text-balance sm:text-4xl">
             {step.label}
           </h1>
         </header>
-        <div className="grid gap-x-16 gap-y-8 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <article className="grid content-start gap-7">
-            <Content
-              asking={asking}
-              changes={changes}
-              lesson={lesson}
-              notes={notes}
-              onPick={pick}
-              onPoint={setPointed}
-              onReveal={reveal}
-              onSpot={setTried}
-              picked={picked}
-              step={step}
-              tasks={tasks}
-            />
-          </article>
-          <figure className="order-first flex flex-col gap-4 lg:sticky lg:top-24 lg:order-none lg:h-[calc(100svh-20rem)] lg:min-h-[28rem] lg:self-start">
-            <Metrics readings={readingsOf(lesson, drawn, view.drawnBefore)} />
-            <div className="relative h-[70vw] max-h-[30rem] flex-none border-y lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1">
+        {/*
+         * From lg up the page is one screen high: the text scrolls in its
+         * column and the figure stays in view. The scroll area reaches into
+         * the page margin so the numbers that hang left are not cut off. A
+         * new step starts at the top of its text.
+         */}
+        <div className="grid gap-x-16 gap-y-8 pt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)]">
+          <ScrollArea
+            className="lg:-ml-12 lg:h-full"
+            key={`${lesson.id}/${step.id}`}
+          >
+            <article className="typeset typeset-lesson grid content-start gap-7 lg:pr-4 lg:pb-2 lg:pl-12">
+              <Content
+                asking={asking}
+                changes={changes}
+                lesson={lesson}
+                notes={notes}
+                onPick={pick}
+                onPoint={setPointed}
+                onReveal={reveal}
+                onSpot={setTried}
+                picked={picked}
+                step={step}
+                tasks={tasks}
+              />
+            </article>
+          </ScrollArea>
+          <figure className="order-first flex flex-col gap-4 lg:order-none lg:h-full lg:min-h-0">
+            <div className="relative h-[70vw] max-h-[30rem] flex-none border-b lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1">
               <Stage
                 description={`${drawn.label}. ${drawn.body.map(wordsOf).join(" ")}`}
                 fill

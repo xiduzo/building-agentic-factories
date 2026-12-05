@@ -28,8 +28,7 @@ One sitting of about ten minutes: an ordered list of steps with one diagram.
 _Avoid_: page, tutorial, article
 
 **Step**:
-One state of a lesson: a label, short text, a callout, the metric values and
-a scene. The learner moves one step at a time.
+One state of a lesson: a label, short text, a callout and a scene. The learner moves one step at a time.
 _Avoid_: slide, frame (that is one picture in a transition), screen
 
 **Chapter**:

@@ -1,12 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   instructions,
   link,
   model,
   packet,
+  tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -14,17 +15,12 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "instruction-files-are-advice",
-  metrics: [
-    { id: "always", label: "Sent with every call", unit: "tokens" },
-    { id: "repeat", label: "Times you repeat yourself" },
-    { id: "followed", label: "Rules followed" },
-  ],
   minutes: 7,
   module: "03-context-engineering",
   recall: [
     {
       answer:
-        "The file is advice. The model reads it and usually follows it. A rule that must always hold needs a part that enforces it.",
+        "The file is advice. The model reads it and usually follows it, but nothing in the file stops the work. A rule that must always hold needs a part that can stop an action.",
       options: [
         "The model reads the file as advice, and can fail to follow it",
         "The harness does not load the file",
@@ -61,10 +57,9 @@ export default defineLesson({
       chapter: "setup",
       id: "every-session-starts-empty",
       label: "Every session starts empty",
-      metrics: { always: 0, followed: "—", repeat: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.02 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -111,10 +106,9 @@ export default defineLesson({
         ],
         task: "Each switch is one rule. Find what you must type before the agent follows all three rules.",
       },
-      metrics: { always: 0, followed: "when told", repeat: 12 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "again" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
@@ -144,7 +138,6 @@ export default defineLesson({
       chapter: "technique",
       id: "write-it-down-once",
       label: "Write it down once",
-      metrics: { always: 300, followed: "—", repeat: 0 },
       predict: {
         answer:
           "Put the rules in a file that the harness adds to the context of every call. The model keeps nothing, and the harness runs in every session.",
@@ -159,7 +152,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -191,10 +184,9 @@ export default defineLesson({
       chapter: "solution",
       id: "there-every-time",
       label: "It is there every time",
-      metrics: { always: 300, followed: "most", repeat: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1], highlight: true, note: "your tone" }),
@@ -259,7 +251,6 @@ export default defineLesson({
         prompt: "A line in the file",
         task: "You want a short file. Pick each line. Find the line that must stay in the file.",
       },
-      metrics: { always: 9000, followed: "some", repeat: 0 },
       predict: {
         answer:
           "Each rule gets less weight. The model reads the full file on every call, and one rule among many is easy to miss.",
@@ -274,7 +265,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -299,16 +290,26 @@ export default defineLesson({
     },
     {
       body: [
-        "There is a second limit, and a short file does not remove it.",
         {
           at: "model",
-          text: "The model reads the file as it reads all of the context: as text. It usually does what the text says, but nothing forces it.",
+          text: "There is a second limit, and a short file does not remove it. The model reads the file as it reads all of the context: as text. It usually does what the text says, but nothing forces it.",
         },
-        "Deep in a long task, the task in front of the model can win. Then the model ignores the line that says to ask before you send.",
+        {
+          at: "send",
+          text: "Deep in a long task, the task in front of the model can win. The model skips the line that says to ask before you send. The harness sends the mail, and the file stops nothing.",
+        },
+        {
+          at: "file",
+          text: "The file is not in the path of the work. Advice changes the odds, and the work can go past it. A later module adds parts to the harness that can stop an action.",
+        },
       ],
       callout:
-        "An instruction file is advice. If a rule must always hold, the file is the wrong place.",
-      changed: ["The file is short again", "The model still ignores one rule"],
+        "An instruction file is advice. It stops nothing. If a rule must always hold, the file is the wrong place.",
+      changed: [
+        "The file is short again",
+        "The model still ignores one rule",
+        "A mail goes out unread",
+      ],
       chapter: "insight",
       id: "advice-not-a-rule",
       label: "Advice, not a rule",
@@ -331,13 +332,13 @@ export default defineLesson({
           {
             label: "Ask before you send",
             reading: "a text goes to a customer unread",
+            spot: ["send"],
           },
         ],
         outcome: "One miss means",
         prompt: "The model ignores this rule one time",
         task: "Pick each rule. Find the rule for which one miss is too many.",
       },
-      metrics: { always: 300, followed: "most", repeat: 0 },
       predict: {
         answer:
           "No. The model reads each rule as text. It usually does what the text says, but nothing forces it.",
@@ -352,7 +353,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", {
@@ -364,8 +365,17 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
+        tool("send", {
+          at: [1, 2],
+          block: "envelope",
+          highlight: true,
+          label: "Send mail",
+          tone: "red",
+        }),
         link("read", "input", "model", { dashed: true, label: "reads" }),
-        link("write", "model", "input", { dashed: true, label: "writes" })
+        link("write", "model", "input", { dashed: true, label: "writes" }),
+        link("out", "harness", "send", { highlight: true, label: "runs" }),
+        packet("unread", "out", { label: "unread text", tone: "red" })
       ),
     },
     {
@@ -386,10 +396,9 @@ export default defineLesson({
       chapter: "technique",
       id: "notes-the-agent-writes",
       label: "Notes that the agent writes itself",
-      metrics: { always: 500, followed: "most", repeat: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", {
           at: [2, 0],
@@ -467,7 +476,6 @@ export default defineLesson({
         prompt: "A note of the agent says",
         task: "You read the notes of the agent. Pick each note. Find the note that a stranger planted.",
       },
-      metrics: { always: 500, followed: "a wrong note too", repeat: 0 },
       predict: {
         answer:
           "The note loads at the start of the next session, as your own rules do. The model cannot see that a stranger wrote it, so the note steers the agent.",
@@ -482,7 +490,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", {
           at: [2, 0],
@@ -517,17 +525,16 @@ export default defineLesson({
       body: [
         "An instruction file puts your standing rules in every call. Keep it short: only the rules that every task needs. Notes that the agent writes load in the same way, so read and prune them too.",
         "Know-how for one kind of task does not belong in the file. The next lesson gives that know-how its own place.",
-        "The file and the notes are advice. A rule that must never break needs something that can enforce it.",
+        "The file and the notes are advice: they change the odds, but they stop nothing. A rule that must never break needs a part that can stop the action. The harness module shows that part.",
       ],
       callout: "Next: skills, for know-how that should load only when needed.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { always: 500, followed: "most", repeat: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", { at: [2, 0], label: "Agent notes" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),

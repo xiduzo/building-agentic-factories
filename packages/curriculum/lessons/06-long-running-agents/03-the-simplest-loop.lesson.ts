@@ -1,14 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
+  check,
   contextWindow,
-  gate,
   human,
   instructions,
   link,
   packet,
   repository,
+  script,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -16,12 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "the-simplest-loop",
-  metrics: [
-    { id: "byhand", label: "Times you pressed start" },
-    { id: "rounds", label: "Rounds in this run" },
-    { id: "broken", label: "Broken rounds saved" },
-    { id: "working", label: "Items that work" },
-  ],
   minutes: 9,
   module: "06-long-running-agents",
   recall: [
@@ -34,7 +28,7 @@ export default defineLesson({
         "A second model",
       ],
       question:
-        "A loop gives the same prompt to a fresh session, again and again, through the night. What must each round hold?",
+        "A loop gives the same prompt to a fresh agent, again and again, through the night. What must each round hold?",
       right: 1,
     },
     {
@@ -50,7 +44,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -60,16 +54,15 @@ export default defineLesson({
         },
         {
           at: "prompt",
-          text: "Each session does one item and stops. Then you start the next session. The prompt is always the same: read the list and the note, take the most important open item, build it, save, stop.",
+          text: "Each run of the agent does one item and stops. Then you start the next run. The prompt is always the same: read the list and the note, take the most important open item, build it, save, stop.",
         },
       ],
       callout:
-        "When each session gets the same prompt, you can start a session without thought.",
+        "When each run gets the same prompt, you can start a run without thought.",
       changed: [],
       chapter: "setup",
       id: "the-same-prompt",
-      label: "You start every session yourself",
-      metrics: { broken: 0, byhand: 3, rounds: 3, working: 13 },
+      label: "You start every run yourself",
       scene: scene(
         human("you", { at: [0, 1], note: "start" }),
         instructions("prompt", {
@@ -78,7 +71,7 @@ export default defineLesson({
           note: "always the same",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
@@ -98,16 +91,15 @@ export default defineLesson({
       body: [
         {
           at: "you",
-          text: "By evening, you started eight sessions. Then you go home, and nothing happens until morning.",
+          text: "By evening, you started eight runs. Then you go home, and nothing happens until morning.",
         },
         "You saw this before with one tool call: the work stopped until you said continue. This is the same job, one level higher.",
       ],
       callout: "If the work moves only when you press start, you are the loop.",
-      changed: ["You started eight sessions", "At night nothing runs"],
+      changed: ["You started eight runs", "At night nothing runs"],
       chapter: "problem",
       id: "you-are-the-loop-again",
       label: "You are the loop again",
-      metrics: { broken: 0, byhand: 8, rounds: 8, working: 18 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -121,7 +113,7 @@ export default defineLesson({
           note: "always the same",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.02 }),
-        agent("session", { at: [2, 1], label: "Fresh session", note: "idle" }),
+        agent("session", { at: [2, 1], label: "Agent", note: "idle" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
@@ -144,7 +136,7 @@ export default defineLesson({
       body: [
         {
           at: "loop",
-          text: "Write a script of a few lines. It starts a fresh session, gives it the prompt, and waits until the session stops. Then it does that again. It never stops by itself.",
+          text: "Write a script of a few lines. It starts the agent with a fresh context, gives it the prompt, and waits until the agent stops. Then it does that again. It never stops by itself.",
         },
         {
           at: "plan",
@@ -158,24 +150,23 @@ export default defineLesson({
       callout:
         "The simplest long-running setup: the same prompt, given to a fresh window, again and again.",
       changed: [
-        "An outer loop stands between you and the session",
+        "An outer loop stands between you and the agent",
         "You start it once",
         "The loop starts each round",
       ],
       chapter: "technique",
       id: "a-loop-around-the-agent",
       label: "A loop around the agent",
-      metrics: { broken: 0, byhand: 9, rounds: 1, working: 19 },
       predict: {
         answer:
-          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh session that reads the list, does one item and stops.",
+          "A script that runs the agent with that prompt in an endless loop. Each round is a fresh run that reads the list, does one item and stops.",
         options: [
           "A longer prompt that lists all items",
           "A script that starts the agent again and again",
           "A second agent that plans the work",
         ],
         question:
-          "You give each session the same prompt. What is the smallest thing that can start the sessions for you?",
+          "You give each run the same prompt. What is the smallest thing that can start the runs for you?",
         right: 1,
       },
       scene: scene(
@@ -185,15 +176,14 @@ export default defineLesson({
           label: "Prompt",
           note: "always the same",
         }),
-        app("loop", {
+        script("loop", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Outer loop",
           tone: "green",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
@@ -267,7 +257,6 @@ export default defineLesson({
         prompt: "A round saves a fault in",
         task: "The loop runs sixty rounds. Pick the round that saves the fault. Find the fault that breaks the most rounds.",
       },
-      metrics: { broken: 49, byhand: 9, rounds: 60, working: 0 },
       predict: {
         answer:
           "It continues. The script knows nothing about the work, so it cannot see a fault. Each later round builds on the fault.",
@@ -283,14 +272,13 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
         instructions("prompt", { at: [1, 0], label: "Prompt" }),
-        app("loop", {
+        script("loop", {
           at: [1, 1],
-          block: "rack",
           label: "Outer loop",
           note: "still going",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
@@ -318,7 +306,7 @@ export default defineLesson({
         "You go back to the last good save point. Then you put checks in each round: the tests, and a checker that reads the code for mistakes and does not run it.",
         {
           at: "checks",
-          text: "A round can save only when each check passes. When a check fails, its output goes back to the session. The session must repair the work first.",
+          text: "A round can save only when each check passes. When a check fails, its output goes back to the agent. The agent must repair the work first.",
         },
         "People who run such loops call this backpressure. The checks run in each round.",
       ],
@@ -345,10 +333,9 @@ export default defineLesson({
         start: 1,
         task: "The numbers are an example. A night has sixty rounds, and each round runs the checks. Find the check time that uses eight hours.",
       },
-      metrics: { broken: 0, byhand: 10, rounds: 0, working: 29 },
       predict: {
         answer:
-          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure goes back to the session, and the session repairs the work.",
+          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure goes back to the agent, and the agent repairs the work.",
         options: [
           "A stricter prompt",
           "Checks in each round before the save",
@@ -361,15 +348,15 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("prompt", { at: [1, 0], label: "Prompt" }),
-        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
           label: "Must-work list, progress note",
         }),
-        gate("checks", {
+        check("checks", {
           at: [3, 1],
           highlight: true,
           label: "Checks",
@@ -398,6 +385,10 @@ export default defineLesson({
           at: "checks",
           text: "Eleven rounds had a check that failed. Each of them repaired its work in the round, or stopped without a save. The next round started from good work.",
         },
+        {
+          at: "session",
+          text: "Each round also gives the model a short job: one item. A long job is a chain of steps. One wrong step can spoil the whole chain, so the chance of success falls with each step.",
+        },
       ],
       callout:
         "With backpressure, a bad round costs one round. Without backpressure, it costs each round after it.",
@@ -409,19 +400,35 @@ export default defineLesson({
       chapter: "solution",
       id: "the-second-night",
       label: "The second night",
-      metrics: { broken: 0, byhand: 10, rounds: 60, working: 36 },
+      lever: {
+        goal: {
+          found:
+            "Each step goes right ninety-nine times in a hundred. Ten steps in a row get through about nine times in ten. A hundred steps get through about one time in three. Give the model short jobs, and let the loop repeat them.",
+          reading: 90,
+        },
+        kind: "choice",
+        options: [
+          { label: "Ten steps", reading: 90 },
+          { label: "Thirty steps", reading: 74 },
+          { label: "A hundred steps", reading: 37 },
+          { label: "Three hundred steps", reading: 5 },
+        ],
+        outcome: "Rounds in a hundred with no step wrong",
+        prompt: "One round gives the model a job of",
+        task: "The numbers are an example. Each step of the model goes right ninety-nine times in a hundred. Pick each job size. Find the size that gets through about nine times in ten.",
+      },
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
         instructions("prompt", { at: [1, 0], label: "Prompt" }),
-        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
           label: "Must-work list, progress note",
         }),
-        gate("checks", {
+        check("checks", {
           at: [3, 1],
           highlight: true,
           label: "Checks",
@@ -455,7 +462,7 @@ export default defineLesson({
         },
         {
           at: "repo",
-          text: "Some rounds build a thing that exists already: the session searched, did not find it, and decided that it was absent. Other rounds save an empty shell.",
+          text: "Some rounds build a thing that exists already: the agent searched, did not find it, and decided that it was absent. Other rounds save an empty shell.",
         },
         {
           at: "plan",
@@ -496,7 +503,7 @@ export default defineLesson({
           },
           {
             label: "Work that breaks a test",
-            reading: "it fails, and goes back to the session",
+            reading: "it fails, and goes back to the agent",
             spot: ["session"],
           },
         ],
@@ -504,25 +511,23 @@ export default defineLesson({
         prompt: "The round wants to save",
         task: "Pick each kind of work. Find the work that passes the checks but adds no item that works.",
       },
-      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("prompt", { at: [1, 0], label: "Prompt" }),
-        app("loop", {
+        script("loop", {
           at: [1, 1],
-          block: "rack",
           label: "Outer loop",
           note: "still going",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
           label: "Must-work list, progress note",
           note: "read again",
         }),
-        gate("checks", {
+        check("checks", {
           at: [3, 1],
           highlight: true,
           label: "Checks",
@@ -565,7 +570,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "where-not-to-use-it",
       label: "Where its author would not use it",
-      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -578,15 +582,15 @@ export default defineLesson({
           label: "Prompt",
           note: "changed",
         }),
-        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
           label: "Must-work list, progress note",
         }),
-        gate("checks", { at: [3, 1], label: "Checks" }),
+        check("checks", { at: [3, 1], label: "Checks" }),
         repository("repo", {
           at: [4, 1],
           label: "Repository",
@@ -663,7 +667,6 @@ export default defineLesson({
         start: 0,
         task: "Pick each thing that can happen to a run. Find the run whose result looks complete, but is not.",
       },
-      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("prompt", {
@@ -671,16 +674,15 @@ export default defineLesson({
           label: "Prompt",
           note: "same each week",
         }),
-        app("loop", {
+        script("loop", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Schedule",
           note: "every Monday",
           tone: "green",
         }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
@@ -693,7 +695,7 @@ export default defineLesson({
           note: "how old?",
           tone: "amber",
         }),
-        gate("checks", { at: [3, 1], label: "Checks" }),
+        check("checks", { at: [3, 1], label: "Checks" }),
         repository("repo", { at: [4, 1], label: "Reports" }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
@@ -710,9 +712,9 @@ export default defineLesson({
     },
     {
       body: [
-        "A small outer loop gives the same prompt to a fresh session again and again. Each round does one item from the list.",
+        "A small outer loop gives the same prompt to a fresh agent again and again. Each round does one item from the list.",
         "Without checks in the round, you wake up to broken work. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
-        "A scheduled job is the same loop with a clock, and each run is a fresh session. Guard against a run that starts twice, a run that stops halfway, and old inputs.",
+        "A scheduled job is the same loop with a clock, and each run starts with a fresh context. Guard against a run that starts twice, a run that stops halfway, and old inputs.",
       ],
       callout:
         "Next: the list itself. A long list in a text file goes stale, and a task graph can answer what is ready now.",
@@ -720,19 +722,18 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { broken: 0, byhand: 10, rounds: 90, working: 37 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("prompt", { at: [1, 0], label: "Prompt" }),
-        app("loop", { at: [1, 1], block: "rack", label: "Outer loop" }),
+        script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
-        agent("session", { at: [2, 1], label: "Fresh session" }),
+        agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
           block: "checklist",
           label: "Must-work list, progress note",
         }),
-        gate("checks", { at: [3, 1], label: "Checks" }),
+        check("checks", { at: [3, 1], label: "Checks" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),

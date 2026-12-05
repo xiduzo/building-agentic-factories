@@ -1,8 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
   contextWindow,
+  harness,
   human,
   link,
   model,
@@ -15,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "sub-agents-as-firewalls",
-  metrics: [
-    { id: "main", label: "Main context used", unit: "%" },
-    { id: "lands", label: "Lands in the main context", unit: "tokens" },
-    { id: "total", label: "Spent in total", unit: "tokens" },
-    { id: "fits", label: "The answer fits your question" },
-  ],
   minutes: 9,
   module: "03-context-engineering",
   recall: [
@@ -61,10 +55,9 @@ export default defineLesson({
       chapter: "setup",
       id: "one-question-a-big-search",
       label: "One question, a big search",
-      metrics: { fits: "—", lands: 0, main: 20, total: 40_000 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Main context",
@@ -106,10 +99,9 @@ export default defineLesson({
       chapter: "problem",
       id: "the-search-floods-the-input",
       label: "The search floods the context",
-      metrics: { fits: "yes", lands: 150_000, main: 85, total: 190_000 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -153,7 +145,6 @@ export default defineLesson({
       chapter: "technique",
       id: "give-the-search-its-own-input",
       label: "Give the search its own context",
-      metrics: { fits: "—", lands: 0, main: 21, total: 42_000 },
       predict: {
         answer:
           "In a second agent with its own context. It reads the pages there and sends back only the answer.",
@@ -168,7 +159,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Main context",
@@ -228,10 +219,9 @@ export default defineLesson({
       chapter: "solution",
       id: "only-the-answer-comes-back",
       label: "Only the answer comes back",
-      metrics: { fits: "yes", lands: 1500, main: 23, total: 235_000 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -308,7 +298,6 @@ export default defineLesson({
         ],
         task: "Each switch is one part of the task message. Find what the message must hold before the answer fits your question.",
       },
-      metrics: { fits: "no", lands: 1500, main: 23, total: 235_000 },
       predict: {
         answer:
           "It searches without the condition. The sub-agent sees the task message, not your conversation, so the condition does not exist for it.",
@@ -323,7 +312,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Main context",
@@ -405,7 +394,6 @@ export default defineLesson({
         task: "The numbers are an example. Each run is a full search by a new sub-agent. Run the search one more time, then go back to no search. Look at the total each time.",
         unit: "tokens",
       },
-      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
       predict: {
         answer:
           "Only if it knows what to ask. Some harnesses can resume the sub-agent with its full context. But the main agent never saw the remark, so it has no reason to ask.",
@@ -420,7 +408,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Main context",
@@ -498,10 +486,9 @@ export default defineLesson({
         prompt: "The job is",
         task: "Pick each job. Find the job that you must not give to a sub-agent.",
       },
-      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -542,15 +529,14 @@ export default defineLesson({
         "Write the task message as for a stranger: the goal, the conditions and what to send back.",
       ],
       callout:
-        "Next: guardrails. Until now the model read your rules as advice. Now the harness enforces one.",
+        "Next: the harness gets guardrails. Until now your rules were advice that the model could skip. A guardrail is a rule that the harness applies before an action.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { fits: "mostly", lands: 1500, main: 24, total: 430_000 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Main context",

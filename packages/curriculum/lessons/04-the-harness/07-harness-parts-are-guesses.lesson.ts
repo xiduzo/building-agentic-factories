@@ -1,8 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  guardrail,
+  harness,
   human,
+  judge,
   link,
   model,
   packet,
@@ -17,11 +18,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "harness-parts-are-guesses",
-  metrics: [
-    { id: "parts", label: "Parts in your harness" },
-    { id: "overhead", label: "Extra cost of each report" },
-    { id: "tested", label: "Parts you tested one at a time" },
-  ],
   minutes: 9,
   module: "04-the-harness",
   recall: [
@@ -49,7 +45,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -60,7 +56,7 @@ export default defineLesson({
         },
         {
           at: "checker",
-          text: "The model also judged its own reports too kindly. So you added a checker: a second agent that reads each report and sends it back with the faults that it finds.",
+          text: "The model also judged its own reports too kindly. So you added a judge: a second model that reads each report and sends it back with the faults that it finds.",
         },
       ],
       callout:
@@ -69,27 +65,26 @@ export default defineLesson({
       chapter: "setup",
       id: "a-harness-that-grew",
       label: "A harness that grew",
-      metrics: { overhead: "high", parts: 4, tested: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", { at: [2, 1] }),
         repository("report", { at: [3, 1], block: "page", label: "Report" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
           at: [2, 2],
           highlight: true,
           label: "Reset part",
         }),
-        gate("checker", { at: [3, 2], highlight: true, label: "Checker" }),
+        judge("checker", { at: [3, 2], highlight: true, label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("out", "model", "report", { label: "writes" }),
         link("fence", "harness", "box", { label: "uses" }),
         link("cap", "harness", "limit", { label: "uses" }),
         link("fresh", "harness", "reset", { label: "uses" }),
-        link("check", "report", "checker", { label: "checks" })
+        link("check", "report", "checker", { label: "judges" })
       ),
     },
     {
@@ -104,7 +99,7 @@ export default defineLesson({
         },
         {
           at: "checker",
-          text: `The checker guesses that the model cannot judge its own work. One team wrote about this in ${fact("m03.resets-removed")}: every part of a harness holds an assumption about what the model cannot do alone.`,
+          text: `The judge guesses that the model cannot judge its own work. One team wrote about this in ${fact("m03.resets-removed")}: every part of a harness holds an assumption about what the model cannot do alone.`,
         },
       ],
       callout:
@@ -113,7 +108,6 @@ export default defineLesson({
       chapter: "insight",
       id: "every-part-is-a-guess",
       label: "Every part is a guess",
-      metrics: { overhead: "high", parts: 4, tested: 0 },
       predict: {
         answer:
           "It assumes that the model cannot stay on course alone when its context fills. That is a guess about the model of today.",
@@ -128,16 +122,15 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Your harness",
         }),
         model("model", { at: [2, 1] }),
         repository("report", { at: [3, 1], block: "page", label: "Report" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
           at: [2, 2],
           highlight: true,
@@ -145,10 +138,10 @@ export default defineLesson({
           note: "a guess",
           tone: "amber",
         }),
-        gate("checker", {
+        judge("checker", {
           at: [3, 2],
           highlight: true,
-          label: "Checker",
+          label: "Judge",
           note: "a guess",
           tone: "amber",
         }),
@@ -160,7 +153,7 @@ export default defineLesson({
         link("fresh", "harness", "reset", { highlight: true, label: "uses" }),
         link("check", "report", "checker", {
           highlight: true,
-          label: "checks",
+          label: "judges",
         })
       ),
     },
@@ -182,7 +175,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-guess-goes-stale",
       label: "The guess goes stale",
-      metrics: { overhead: "high, for nothing", parts: 4, tested: 0 },
       predict: {
         answer:
           "The part now only costs. Each reset takes time and loses some detail, and the weakness that the part repaired is gone.",
@@ -197,7 +189,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", {
           at: [2, 1],
           highlight: true,
@@ -207,7 +199,7 @@ export default defineLesson({
         }),
         repository("report", { at: [3, 1], block: "page", label: "Report" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
           at: [2, 2],
           highlight: true,
@@ -215,14 +207,14 @@ export default defineLesson({
           note: "no load now",
           tone: "red",
         }),
-        gate("checker", { at: [3, 2], label: "Checker" }),
+        judge("checker", { at: [3, 2], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("out", "model", "report", { label: "writes" }),
         link("fence", "harness", "box", { label: "uses" }),
         link("cap", "harness", "limit", { label: "uses" }),
         link("fresh", "harness", "reset", { highlight: true, label: "uses" }),
-        link("check", "report", "checker", { label: "checks" }),
+        link("check", "report", "checker", { label: "judges" }),
         packet("lost", "fresh", { label: "detail lost", tone: "red" })
       ),
     },
@@ -263,7 +255,6 @@ export default defineLesson({
         start: 4,
         task: "The numbers are an example. Change how many parts you remove before one test. Find the number where worse results name their cause.",
       },
-      metrics: { overhead: "lower", parts: 3, tested: 1 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         queue("tasks", {
@@ -273,7 +264,7 @@ export default defineLesson({
           level: 0.3,
           tone: "green",
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", { at: [2, 1], label: "New model" }),
         repository("report", {
           at: [3, 1],
@@ -283,8 +274,8 @@ export default defineLesson({
           tone: "green",
         }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
-        gate("checker", { at: [3, 2], label: "Checker" }),
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
+        judge("checker", { at: [3, 2], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("run", "tasks", "harness", {
           highlight: true,
@@ -294,27 +285,27 @@ export default defineLesson({
         link("out", "model", "report", { label: "writes" }),
         link("fence", "harness", "box", { label: "uses" }),
         link("cap", "harness", "limit", { label: "uses" }),
-        link("check", "report", "checker", { label: "checks" })
+        link("check", "report", "checker", { label: "judges" })
       ),
     },
     {
       body: [
         {
           at: "checker",
-          text: "Next you examine the checker. On short, easy reports, the new model rarely makes a fault that the checker finds. There the checker only costs time.",
+          text: "Next you examine the judge. On short, easy reports, the new model rarely makes a fault that the judge finds. There the judge only costs time.",
         },
-        "On reports at the limit of what the model can do, the checker still finds real faults. That team found the same: its checker was extra cost on easy tasks and gave real help on hard ones.",
+        "On reports at the limit of what the model can do, the judge still finds real faults. That team found the same: its judge was extra cost on easy tasks and gave real help on hard ones.",
       ],
       callout:
         "A guess can be stale for easy work and still true for hard work. Keep the part where the model works at its limit.",
-      changed: ["The checker runs only on hard reports"],
+      changed: ["The judge runs only on hard reports"],
       chapter: "insight",
       id: "useful-at-the-limit",
       label: "A guess can still hold for hard work",
       lever: {
         goal: {
           found:
-            "The checker earns its cost where the work is at the limit of the model. Run it on those reports only.",
+            "The judge earns its cost where the work is at the limit of the model. Run it on those reports only.",
           reading: "finds real faults",
         },
         kind: "choice",
@@ -327,15 +318,14 @@ export default defineLesson({
             spot: ["checker"],
           },
         ],
-        outcome: "The checker",
+        outcome: "The judge",
         prompt: "The report is",
-        task: "Pick each report. Find the report where the checker still earns its cost.",
+        task: "Pick each report. Find the report where the judge still earns its cost.",
       },
-      metrics: { overhead: "lower", parts: 3, tested: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("tasks", { at: [0, 2], label: "Your tasks", level: 0.3 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", { at: [2, 1], label: "New model" }),
         repository("report", {
           at: [3, 1],
@@ -345,11 +335,11 @@ export default defineLesson({
           note: "hard ones only",
         }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
-        gate("checker", {
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
+        judge("checker", {
           at: [3, 2],
           highlight: true,
-          label: "Checker",
+          label: "Judge",
           note: "at the limit",
           tone: "green",
         }),
@@ -361,7 +351,7 @@ export default defineLesson({
         link("cap", "harness", "limit", { label: "uses" }),
         link("check", "report", "checker", {
           highlight: true,
-          label: "checks",
+          label: "judges",
         }),
         packet("fault", "check", { label: "a real fault", tone: "green" })
       ),
@@ -370,7 +360,7 @@ export default defineLesson({
       body: [
         {
           at: "box",
-          text: "Some parts are no guess about a weakness. The sandbox, the spending limit and a guardrail that refuses hold a boundary. They exist so that nothing depends on what the model decides.",
+          text: "Some parts are no guess about a weakness. The sandbox, the spending limit and the other guardrails hold a boundary. They act before the action, so that nothing depends on what the model decides.",
         },
         {
           at: "limit",
@@ -404,13 +394,12 @@ export default defineLesson({
         ],
         switches: [
           { label: "Reset part", on: true },
-          { label: "Checker on easy reports", on: true },
+          { label: "Judge on easy reports", on: true },
           { label: "Sandbox", on: true },
           { label: "Spending limit", on: true },
         ],
         task: "The new model stays on course and judges easy reports well. Switch off parts. Find the harness that costs less and still holds its boundaries.",
       },
-      metrics: { overhead: "lower", parts: 3, tested: 2 },
       predict: {
         answer:
           "The sandbox. It holds a boundary, so that nothing depends on what the model decides. A better model is no reason to remove it.",
@@ -428,7 +417,7 @@ export default defineLesson({
           note: "run again",
           tone: "amber",
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", { at: [2, 1], label: "New model" }),
         repository("report", { at: [3, 1], block: "page", label: "Report" }),
         sandbox("box", {
@@ -438,21 +427,95 @@ export default defineLesson({
           note: "stays",
           tone: "green",
         }),
-        gate("limit", {
+        guardrail("limit", {
           at: [1, 0],
           highlight: true,
           label: "Spending limit",
           note: "stays",
           tone: "green",
         }),
-        gate("checker", { at: [3, 2], label: "Checker" }),
+        judge("checker", { at: [3, 2], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("run", "tasks", "harness", { label: "runs again" }),
         link("call", "harness", "model", { label: "call" }),
         link("out", "model", "report", { label: "writes" }),
         link("fence", "harness", "box", { highlight: true, label: "uses" }),
         link("cap", "harness", "limit", { highlight: true, label: "uses" }),
-        link("check", "report", "checker", { label: "checks" })
+        link("check", "report", "checker", { label: "judges" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "harness",
+          text: "Parts age at different speeds. One practitioner gives a rough rule: a prompt lasts weeks, a choice of model lasts months. The parts that keep the work running and hold the boundaries can last years.",
+        },
+        {
+          at: "checker",
+          text: "So let each small patch report when it acts. One team logs every patch that nudges the model, each time it fires. When a patch stops firing, a bot proposes to remove it.",
+        },
+        "A patch that never acts any more is a stale guess with proof. Review the fast parts often and the slow parts seldom.",
+      ],
+      callout:
+        "Count how often each patch acts. A patch that stopped acting is ready to go.",
+      changed: [
+        "Each patch logs when it acts",
+        "A patch that stopped acting is marked",
+      ],
+      chapter: "insight",
+      id: "parts-age-at-different-speeds",
+      label: "Parts age at different speeds",
+      predict: {
+        answer:
+          "Remove it, and run your tasks again. The log shows that the weakness is gone. A part that never acts only adds weight.",
+        options: [
+          "Keep it, to be safe",
+          "Remove it, then run your tasks",
+          "Add a second patch",
+        ],
+        question:
+          "A patch nudges the model when it waits too long to answer. Since the new model arrived, the log shows that the patch never fires. What do you do?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        queue("tasks", { at: [0, 2], label: "Your tasks", level: 0.3 }),
+        harness("harness", {
+          at: [1, 1],
+          highlight: true,
+          label: "Your harness",
+        }),
+        model("model", { at: [2, 1], label: "New model" }),
+        repository("report", { at: [3, 1], block: "page", label: "Report" }),
+        sandbox("box", {
+          at: [1, 2],
+          label: "Sandbox",
+          note: "lasts years",
+          tone: "green",
+        }),
+        guardrail("limit", {
+          at: [1, 0],
+          label: "Spending limit",
+          note: "lasts years",
+          tone: "green",
+        }),
+        judge("checker", {
+          at: [3, 2],
+          highlight: true,
+          label: "Judge",
+          note: "fires less",
+          tone: "amber",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("run", "tasks", "harness", { label: "runs again" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("out", "model", "report", { label: "writes" }),
+        link("fence", "harness", "box", { label: "uses" }),
+        link("cap", "harness", "limit", { label: "uses" }),
+        link("check", "report", "checker", {
+          highlight: true,
+          label: "judges",
+        })
       ),
     },
     {
@@ -467,23 +530,22 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { overhead: "lower", parts: 3, tested: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("tasks", { at: [0, 2], label: "Your tasks", level: 0.3 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Your harness" }),
+        harness("harness", { at: [1, 1], label: "Your harness" }),
         model("model", { at: [2, 1], label: "New model" }),
         repository("report", { at: [3, 1], block: "page", label: "Report" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        gate("limit", { at: [1, 0], label: "Spending limit" }),
-        gate("checker", { at: [3, 2], label: "Checker" }),
+        guardrail("limit", { at: [1, 0], label: "Spending limit" }),
+        judge("checker", { at: [3, 2], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("run", "tasks", "harness", { label: "runs again" }),
         link("call", "harness", "model", { label: "call" }),
         link("out", "model", "report", { label: "writes" }),
         link("fence", "harness", "box", { label: "uses" }),
         link("cap", "harness", "limit", { label: "uses" }),
-        link("check", "report", "checker", { label: "checks" })
+        link("check", "report", "checker", { label: "judges" })
       ),
     },
   ],

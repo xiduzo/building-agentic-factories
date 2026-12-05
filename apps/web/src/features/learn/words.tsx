@@ -7,13 +7,23 @@ const FACT = /\{\{fact:(?<id>[a-z0-9.-]+)\}\}/u;
 const registry: FactRegistry = FACTS;
 const LETTER_A = 65;
 
-/** The small blue capitals that name a part of the page: the question, … */
+/**
+ * The small grey capitals that name a section of the page: what changed,
+ * keep this, the question. Structure, so it stays quiet.
+ */
 export const LABEL =
+  "text-muted-foreground font-mono text-[11px] font-bold uppercase tracking-wider";
+
+/**
+ * The small blue capitals that name a part of the figure. Blue on this page
+ * means "this is in the figure".
+ */
+export const PART =
   "text-signal font-mono text-[11px] font-bold uppercase tracking-wider";
 
 /** The one sentence set large: the callout, a question. */
 export const LARGE =
-  "font-display text-xl leading-snug font-bold tracking-[-0.3px] text-pretty";
+  "font-display text-2xl leading-snug font-bold tracking-[-0.4px] text-pretty";
 
 /** The sentence that leads a panel the learner works. */
 export const PROMPT =
@@ -61,7 +71,7 @@ export function Option({
   const pick = useCallback(() => onPick(index), [index, onPick]);
   return (
     <Button
-      className="h-auto w-full justify-start gap-3 px-3 py-2.5 text-left text-[15px] leading-6 font-medium whitespace-normal"
+      className="text-typeset h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-medium whitespace-normal"
       disabled={disabled}
       onClick={pick}
       variant="outline"

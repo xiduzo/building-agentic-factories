@@ -1,13 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  guardrail,
   human,
   instructions,
   link,
   packet,
   queue,
   repository,
+  script,
   station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -16,12 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "gate-by-consequence",
-  metrics: [
-    { id: "wait", label: "Wait of a low-risk change", unit: "hours" },
-    { id: "share", label: "Changes a person reads" },
-    { id: "risky", label: "How risky changes are read" },
-    { id: "incidents", label: "Incidents this month" },
-  ],
   minutes: 11,
   module: "09-trust-at-volume",
   recall: [
@@ -49,7 +44,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -64,7 +59,6 @@ export default defineLesson({
       chapter: "setup",
       id: "one-queue-for-everything",
       label: "One queue for everything",
-      metrics: { incidents: 3, risky: "in the pile", share: "all", wait: 9 },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", {
@@ -101,7 +95,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-same-glance",
       label: "The same glance for every change",
-      metrics: { incidents: 4, risky: "skimmed", share: "all", wait: 9 },
       predict: {
         answer:
           "The refund change. Two minutes is more than the spelling fix needs, and much less than the refund change needs.",
@@ -178,7 +171,6 @@ export default defineLesson({
         prompt: "The mistake is in",
         task: "Pick each place. Find the mistake that you can undo quickly.",
       },
-      metrics: { incidents: 4, risky: "skimmed", share: "all", wait: 9 },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", {
@@ -207,7 +199,7 @@ export default defineLesson({
         },
         {
           at: "hold",
-          text: "A payment run can wait in a hold before the bank sends it. A person can stop a wrong payment during the hold. After the release, the money is gone.",
+          text: "A payment run can wait in a hold before the bank sends it. The hold is a guardrail: a rule before the action. A person can stop a wrong payment during the hold.",
         },
       ],
       callout:
@@ -253,7 +245,6 @@ export default defineLesson({
         prompt: "The agent",
         task: "Pick each action. Find the action that you cannot make undoable.",
       },
-      metrics: { incidents: 4, risky: "skimmed", share: "all", wait: 9 },
       predict: {
         answer:
           "Hold the run before the bank sends it. A person can stop a wrong payment during the hold. After the bank sends it, a return depends on the other bank.",
@@ -285,7 +276,7 @@ export default defineLesson({
           level: 0.3,
           tone: "green",
         }),
-        gate("hold", {
+        guardrail("hold", {
           at: [4, 2],
           highlight: true,
           label: "Payment hold",
@@ -303,7 +294,7 @@ export default defineLesson({
       body: [
         {
           at: "router",
-          text: "Put a router after the queue. It follows written routing rules. The rules name the areas where a mistake is costly or hard to undo. A change that touches one of those areas goes to a person, always.",
+          text: "Put a router after the queue. It is a script: plain code that follows written routing rules. The rules name the areas where a mistake is costly or hard to undo. A change in one of those areas goes to a person, always.",
         },
         {
           at: "rules",
@@ -353,10 +344,9 @@ export default defineLesson({
         prompt: "This change touches",
         task: "Pick each change. Find which changes always go to a person.",
       },
-      metrics: { incidents: 4, risky: "—", share: "—", wait: 9 },
       predict: {
         answer:
-          "People decide, in written rules, and a fixed step applies the rules. The agent that wrote the change does not decide.",
+          "People decide, in written rules, and a script applies the rules. The agent that wrote the change does not decide.",
         options: [
           "The agent that wrote the change",
           "A model that rates the risk",
@@ -374,7 +364,7 @@ export default defineLesson({
           label: "Routing rules",
           note: "owned by people",
         }),
-        gate("router", {
+        script("router", {
           at: [1, 1],
           highlight: true,
           label: "Router",
@@ -431,17 +421,11 @@ export default defineLesson({
         ],
         task: "Set the parts of the evidence on and off. Find each setting that lets the change merge with no person.",
       },
-      metrics: {
-        incidents: 1,
-        risky: "fully",
-        share: "one in three",
-        wait: 0.5,
-      },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
-        gate("router", { at: [1, 1], label: "Router" }),
+        script("router", { at: [1, 1], label: "Router" }),
         station("evidence", {
           at: [2, 0],
           label: "Evidence",
@@ -472,6 +456,72 @@ export default defineLesson({
         link("approve", "owner", "main", { label: "approve" }),
         packet("typo", "merge", { label: "spelling", tone: "green" }),
         packet("refund", "high", { label: "refunds" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "evidence",
+          text: "Give each part of the evidence an owner. A check proves what a record can prove: the tests, the owner tags, the known readers of the data. It gives the same answer each time. Do not ask a model a yes-or-no fact.",
+        },
+        {
+          at: "judge",
+          text: "A reviewer agent is a judge for what needs context, such as a reader of the data that no record lists. A judge can be wrong. For some classes, it can flag a risk but never clear it. A person decides.",
+        },
+        `One team uses this split for changes to its data pipelines. It reports that ${fact("m09.data-merge-no-review")} of them merge with no human review, at a miss rate of ${fact("m09.data-review-miss-rate")}. Most misses came from gaps in its rules.`,
+      ],
+      callout:
+        "Checks prove, a judge weighs, and people own the protected calls. The judge can flag a risk. Only a person clears it.",
+      changed: [
+        "Checks prove the facts",
+        "A reviewer agent judges what needs context",
+        "The agent flags risks to the owner",
+      ],
+      chapter: "technique",
+      id: "three-duties-three-owners",
+      label: "Three duties, three owners",
+      predict: {
+        answer:
+          "No. An average can hide a zero. Give each dimension its own minimum, and let a failed rule check stop the change alone.",
+        options: [
+          "Yes: the average is high",
+          "No: each dimension needs its minimum",
+          "Only if the reviewer agent agrees",
+        ],
+        question:
+          "A judge scores a change on four dimensions. The average is high, but the score for the rule check is zero. Does the change pass?",
+        right: 1,
+      },
+      scene: scene(
+        agent("line", { at: [0, 0], label: "The line" }),
+        queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
+        instructions("rules", { at: [1, 0], label: "Routing rules" }),
+        script("router", { at: [1, 1], label: "Router" }),
+        station("evidence", {
+          at: [2, 0],
+          highlight: true,
+          label: "Evidence",
+          note: "scripts prove",
+          tone: "green",
+        }),
+        agent("judge", {
+          at: [3, 0],
+          highlight: true,
+          label: "Reviewer agent",
+          note: "flags, never clears",
+        }),
+        human("owner", { at: [2, 2], label: "Named owner", note: "decides" }),
+        repository("main", { at: [3, 1], label: "Main code" }),
+        link("open", "line", "changes", { label: "opens" }),
+        link("sort", "changes", "router", { label: "each" }),
+        link("guide", "rules", "router", { label: "decide" }),
+        link("low", "router", "evidence", { label: "low risk" }),
+        link("high", "router", "owner", { label: "high risk" }),
+        link("judged", "evidence", "judge", { label: "then" }),
+        link("flag", "judge", "owner", { highlight: true, label: "flags" }),
+        link("pass", "judge", "main", { label: "merge" }),
+        link("approve", "owner", "main", { label: "approve" }),
+        packet("risk", "flag", { label: "a risk" })
       ),
     },
     {
@@ -525,12 +575,6 @@ export default defineLesson({
         prompt: "The work is",
         task: "Pick each kind of work. Find the work that may go through with no person.",
       },
-      metrics: {
-        incidents: 1,
-        risky: "fully",
-        share: "one in three",
-        wait: 0.5,
-      },
       predict: {
         answer:
           "No. Under segregation of duties, the party that prepares a payment cannot approve it. Strong evidence does not change that. A person approves.",
@@ -547,7 +591,7 @@ export default defineLesson({
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
-        gate("router", { at: [1, 1], label: "Router" }),
+        script("router", { at: [1, 1], label: "Router" }),
         instructions("law", {
           at: [1, 2],
           highlight: true,
@@ -598,12 +642,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "the-lane-widens",
       label: "The fast lane widens quietly",
-      metrics: {
-        incidents: 3,
-        risky: "some unseen",
-        share: "one in ten",
-        wait: 0.5,
-      },
       predict: {
         answer:
           "The risky change sent to merge on evidence. The other mistake costs one more review. This mistake ships a defect that nobody saw.",
@@ -629,7 +667,7 @@ export default defineLesson({
           note: "loosened",
           tone: "red",
         }),
-        gate("router", { at: [1, 1], label: "Router" }),
+        script("router", { at: [1, 1], label: "Router" }),
         station("evidence", { at: [2, 0], label: "Evidence" }),
         human("owner", { at: [2, 2], label: "Named owner", note: "idle" }),
         repository("main", { at: [3, 1], label: "Main code" }),
@@ -669,17 +707,11 @@ export default defineLesson({
       chapter: "insight",
       id: "count-your-own",
       label: "Two numbers to watch",
-      metrics: {
-        incidents: 2,
-        risky: "fully",
-        share: "one in three",
-        wait: 0.5,
-      },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
-        gate("router", { at: [1, 1], label: "Router" }),
+        script("router", { at: [1, 1], label: "Router" }),
         station("evidence", { at: [2, 0], label: "Evidence" }),
         human("owner", { at: [2, 2], label: "Named owner" }),
         repository("main", { at: [3, 1], label: "Main code" }),
@@ -705,9 +737,78 @@ export default defineLesson({
     },
     {
       body: [
-        "Route work by what can go wrong and whether you can undo it. Make actions undoable with history, a delay on deletes and a hold on payments. Low-risk work goes through on evidence.",
-        "People own the routing rules, and a fixed step applies them. Payments, public texts and hiring stay with a person, whatever the evidence.",
-        "Keep the fast lane narrow. Count the merges without review and the incidents for each change, and read a sample.",
+        "Widen the fast lane in stages, on evidence. Take a month-end report agent. First it runs in shadow: it works next to the analysts, and you compare the results. Then it drafts, and a person reads each line.",
+        "Then people read only the exceptions and a random sample. Last, people read only the exceptions, and an independent check samples the rest. At each stage, the owner can also step back.",
+        {
+          at: "owner",
+          text: "After some weeks, the owner corrects the agent less and less. Do not read that number alone.",
+        },
+      ],
+      callout:
+        "Give autonomy in stages, on evidence. Fewer corrections can mean a better agent, or an owner who reads less deeply.",
+      changed: [
+        "The lane widens in stages",
+        "An independent sample checks the owner",
+      ],
+      chapter: "insight",
+      id: "autonomy-in-stages",
+      label: "Autonomy in stages",
+      predict: {
+        answer:
+          "Either one. The agent can be better, or the review became shallow. Only an independent sample of the work tells you which.",
+        options: [
+          "The agent became better",
+          "The owner reads less deeply",
+          "Either one: a sample tells",
+        ],
+        question:
+          "The agent reads only exceptions now. Each week, the owner overrides it less. What does the fall in overrides tell you?",
+        right: 2,
+      },
+      scene: scene(
+        agent("line", { at: [0, 0], label: "The line" }),
+        queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
+        instructions("rules", {
+          at: [1, 0],
+          label: "Routing rules",
+          note: "widened in stages",
+        }),
+        script("router", { at: [1, 1], label: "Router" }),
+        station("evidence", { at: [2, 0], label: "Evidence" }),
+        human("owner", {
+          at: [2, 2],
+          highlight: true,
+          label: "Named owner",
+          note: "fewer overrides",
+          tone: "amber",
+        }),
+        repository("main", { at: [3, 1], label: "Main code" }),
+        station("count", {
+          at: [4, 1],
+          highlight: true,
+          label: "Count",
+          note: "independent sample",
+          tone: "green",
+        }),
+        link("open", "line", "changes", { label: "opens" }),
+        link("sort", "changes", "router", { label: "each" }),
+        link("guide", "rules", "router", { label: "decide" }),
+        link("low", "router", "evidence", { label: "low risk" }),
+        link("high", "router", "owner", { label: "high risk" }),
+        link("doubt", "evidence", "owner", {
+          dashed: true,
+          label: "if in doubt",
+        }),
+        link("merge", "evidence", "main", { label: "merge" }),
+        link("approve", "owner", "main", { label: "approve" }),
+        link("watch", "main", "count", { highlight: true, label: "per lane" })
+      ),
+    },
+    {
+      body: [
+        "Route work by what can go wrong and whether you can undo it. The higher the risk, the stronger the control: advice, then a judge, then a check or a guardrail, then a person.",
+        "Make actions undoable with history, a delay on deletes and a hold on payments. People own the routing rules, and a script applies them. Payments, public texts and hiring stay with a person.",
+        "Keep the fast lane narrow, and widen it only in stages. Count the merges without review and the incidents for each change, and read a sample.",
       ],
       callout:
         "Next: the evidence itself. Sometimes the agent that built the change also wrote its tests.",
@@ -715,17 +816,11 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        incidents: 1,
-        risky: "fully",
-        share: "one in three",
-        wait: 0.5,
-      },
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
-        gate("router", { at: [1, 1], label: "Router" }),
+        script("router", { at: [1, 1], label: "Router" }),
         station("evidence", { at: [2, 0], label: "Evidence" }),
         human("owner", { at: [2, 2], label: "Named owner" }),
         repository("main", { at: [3, 1], label: "Main code" }),
@@ -747,6 +842,6 @@ export default defineLesson({
   ],
   subtitle:
     "Low-risk work goes through on evidence, a named person reads what you cannot undo, and some work always needs a person",
-  title: "Gate by consequence",
+  title: "Review by consequence",
   volatility: "fast",
 });

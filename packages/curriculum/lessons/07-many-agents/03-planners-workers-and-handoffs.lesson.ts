@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
   link,
@@ -13,12 +13,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "planners-workers-and-handoffs",
-  metrics: [
-    { id: "workers", label: "Workers" },
-    { id: "right", label: "Pages done right" },
-    { id: "wrong", label: "Pages done wrong" },
-    { id: "piled", label: "Workers on the same fault" },
-  ],
   minutes: 10,
   module: "07-many-agents",
   recall: [
@@ -47,7 +41,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -61,11 +55,10 @@ export default defineLesson({
       chapter: "setup",
       id: "a-job-too-wide",
       label: "A job too wide for one writer",
-      metrics: { piled: 0, right: 0, workers: 0, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Writer", note: "days of work" }),
-        gate("check", { at: [4, 1], label: "Site check" }),
+        check("check", { at: [4, 1], label: "Site check" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
         link("solo", "planner", "check", { label: "writes" }),
@@ -97,14 +90,13 @@ export default defineLesson({
       chapter: "technique",
       id: "a-planner-and-workers",
       label: "A planner and isolated workers",
-      metrics: { piled: 0, right: 0, workers: 3, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], highlight: true, label: "Planner" }),
         agent("wa", { at: [3, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
-        gate("check", { at: [4, 1], label: "Site check" }),
+        check("check", { at: [4, 1], label: "Site check" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { label: "brief" }),
@@ -147,7 +139,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-handoff-loses-things",
       label: "The handoff loses things",
-      metrics: { piled: 0, right: 1, workers: 3, wrong: 2 },
       predict: {
         answer:
           "Each worker guesses. A worker has only the brief, and the knowledge about tax stays in the context window of the planner.",
@@ -166,7 +157,7 @@ export default defineLesson({
         agent("wa", { at: [3, 0], label: "Worker", note: "guesses" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "guesses" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "has a doubt" }),
-        gate("check", { at: [4, 1], label: "Site check" }),
+        check("check", { at: [4, 1], label: "Site check" }),
         repository("repo", {
           at: [5, 1],
           label: "Repository",
@@ -243,7 +234,6 @@ export default defineLesson({
         ],
         task: "Set one switch at a time and look at what the planner gets. Then find the setting that repairs both problems.",
       },
-      metrics: { piled: 0, right: 3, workers: 3, wrong: 0 },
       predict: {
         answer:
           "Write more into the handoff, in both directions. The brief says what done means and where the limits are. The result adds doubts and changes of plan.",
@@ -262,7 +252,7 @@ export default defineLesson({
         agent("wa", { at: [3, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
-        gate("check", { at: [4, 1], label: "Site check" }),
+        check("check", { at: [4, 1], label: "Site check" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
         link("brief-a", "planner", "wa", { highlight: true, label: "brief" }),
@@ -282,6 +272,79 @@ export default defineLesson({
           label: "done, one doubt",
           tone: "green",
         })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "notes",
+          text: "The workers also share a notes file. One worker cannot find the tax rate for one country. It writes its best guess in the notes, with no mark that it is a guess.",
+        },
+        {
+          at: "wb",
+          text: "Two other workers read the note as a fact and use it. Three pages now agree, so the planner trusts the rate. It is one guess, counted three times.",
+        },
+        "Workers that share notes are a distributed system. So each note says where it came from: seen in a source, or guessed. Each handoff ends in a named state: done, partly done, failed or not sure.",
+      ],
+      callout:
+        "Workers that read the same notes are not independent, so their agreement proves nothing. A note names its source. A handoff names its end state.",
+      changed: [
+        "The workers share a notes file",
+        "One guess goes into the notes",
+        "Three pages use the guess",
+      ],
+      chapter: "problem",
+      id: "a-guess-read-as-a-fact",
+      label: "A guess in shared notes reads as a fact",
+      predict: {
+        answer:
+          "Possibly nothing. The three workers read the same notes. If one of them wrote a guess there, the other two copied it. Agreement counts only when the sources are separate.",
+        options: [
+          "The rate is right",
+          "Three separate sources agree",
+          "Possibly nothing: it can be one copied guess",
+        ],
+        question:
+          "Three workers use the same tax rate on their pages. All three read one shared notes file. What does their agreement prove?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("planner", { at: [1, 1], label: "Planner", note: "trusts it" }),
+        instructions("notes", {
+          at: [2, 0],
+          highlight: true,
+          label: "Shared notes",
+          note: "a guess, unmarked",
+          tone: "red",
+        }),
+        agent("wa", { at: [3, 0], label: "Worker", note: "guesses" }),
+        agent("wb", { at: [3, 1], label: "Worker", note: "reads it" }),
+        agent("wc", { at: [3, 2], label: "Worker", note: "reads it" }),
+        check("check", { at: [4, 1], label: "Site check" }),
+        repository("repo", {
+          at: [5, 1],
+          label: "Repository",
+          note: "one guess, three times",
+          tone: "red",
+        }),
+        link("ask", "you", "planner", { label: "the job" }),
+        link("brief-a", "planner", "wa", { label: "brief" }),
+        link("brief-b", "planner", "wb", { label: "brief" }),
+        link("brief-c", "planner", "wc", { label: "brief" }),
+        link("guess", "wa", "notes", { highlight: true, label: "writes" }),
+        link("read-b", "notes", "wb", { highlight: true, label: "reads" }),
+        link("read-c", "notes", "wc", { highlight: true, label: "reads" }),
+        link("hand-c", "wc", "planner", { label: "handoff" }),
+        link("hand-a", "wa", "planner", { dashed: true }),
+        link("hand-b", "wb", "planner", { dashed: true }),
+        link("work-a", "wa", "check", { dashed: true }),
+        link("work-b", "wb", "check", { dashed: true }),
+        link("work-c", "wc", "check", { dashed: true }),
+        link("pass", "check", "repo", { label: "merge" }),
+        packet("rate", "guess", { label: "tax rate?", tone: "red" }),
+        packet("rate-b", "read-b", { label: "tax rate", tone: "red" }),
+        packet("rate-c", "read-c", { label: "tax rate", tone: "red" })
       ),
     },
     {
@@ -319,7 +382,6 @@ export default defineLesson({
         start: 3,
         task: "The numbers are an example. Each worker sees the same error. Make the team as large as you can, and find what more workers do to the header.",
       },
-      metrics: { piled: 3, right: 3, workers: 3, wrong: 0 },
       predict: {
         answer:
           "Each worker repairs the header itself. No worker knows that the others do the same, so three repairs go to the same lines.",
@@ -338,7 +400,7 @@ export default defineLesson({
         agent("wa", { at: [3, 0], label: "Worker", note: "fixes header" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "fixes header" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "fixes header" }),
-        gate("check", {
+        check("check", {
           at: [4, 1],
           highlight: true,
           label: "Site check",
@@ -386,14 +448,13 @@ export default defineLesson({
       chapter: "solution",
       id: "something-that-scatters-them",
       label: "Something that scatters them",
-      metrics: { piled: 0, right: 6, workers: 3, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
         agent("wa", { at: [3, 0], label: "Worker", note: "own page" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "own page" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "the header" }),
-        gate("check", { at: [4, 1], label: "Site check", tone: "green" }),
+        check("check", { at: [4, 1], label: "Site check", tone: "green" }),
         repository("ref", {
           at: [5, 0],
           highlight: true,
@@ -420,23 +481,25 @@ export default defineLesson({
     },
     {
       body: [
-        "One gap stays. A worker says done, and the checker reads the result in its own way. Another published setup closes this gap before the work starts.",
+        "One gap stays. A worker says done, and a reviewer agent reads the result in its own way. Another published setup closes this gap before the work starts.",
         {
           at: "contract",
-          text: "The builder writes what it will build and how to test it. The checker reviews the list. They exchange versions until both accept it. This is a contract.",
+          text: "The worker writes what it will build and how to test it. The reviewer reads the list. They exchange versions until both accept it. This is a contract.",
         },
         {
-          at: "check",
-          text: "The same report says that an agent that checks is often mild about the work of an agent. Fixed points to test give it less room for that.",
+          at: "reviewer",
+          text: "The same report says that an agent that reviews is often mild about the work of an agent. It judges, and it can be wrong. The fixed points to test in the contract go into the site check, which gives the same answer each time.",
         },
       ],
       callout:
-        "Builder and checker must agree what done means before the work, not argue about it after the work.",
-      changed: ["Builder and checker agree a contract before the work starts"],
+        "Worker and reviewer must agree what done means before the work, not argue about it after the work.",
+      changed: [
+        "A reviewer agent joins",
+        "Worker and reviewer agree a contract before the work starts",
+      ],
       chapter: "technique",
       id: "agree-on-done-first",
       label: "Agree on done before the work",
-      metrics: { piled: 0, right: 9, workers: 3, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
@@ -450,7 +513,12 @@ export default defineLesson({
           note: "what done means",
           tone: "green",
         }),
-        gate("check", { at: [4, 1], highlight: true, label: "Checker" }),
+        check("check", { at: [4, 1], label: "Site check" }),
+        agent("reviewer", {
+          at: [5, 2],
+          highlight: true,
+          label: "Reviewer",
+        }),
         repository("ref", { at: [5, 0], label: "Known-good version" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
@@ -466,11 +534,11 @@ export default defineLesson({
         }),
         link("agree", "contract", "check", {
           highlight: true,
-          label: "agreed",
+          label: "tests",
         }),
-        link("review", "check", "contract", {
+        link("vet", "reviewer", "contract", {
           highlight: true,
-          label: "reviews",
+          label: "agrees",
         }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
@@ -481,7 +549,7 @@ export default defineLesson({
     },
     {
       body: [
-        "You pay for each layer. The plan, the briefs, the results, the contracts and the checks all use tokens and time before one page is better.",
+        "You pay for each layer. The plan, the briefs, the results, the contracts and the reviews all use tokens and time before one page is better.",
         {
           at: "planner",
           text: "The workers still cannot see each other. If the pieces are not truly separate, the decisions clash as with the two writers of the booking page, many times. A wrong plan also goes to each worker, and each worker follows it.",
@@ -525,7 +593,6 @@ export default defineLesson({
         ],
         task: "Set the three switches. Find the only job that you give to a planner with workers. Read why each other job goes to one writer.",
       },
-      metrics: { piled: 0, right: 9, workers: 3, wrong: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", {
@@ -539,7 +606,8 @@ export default defineLesson({
         agent("wb", { at: [3, 1], label: "Worker", note: "follows it" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "follows it" }),
         instructions("contract", { at: [4, 2], label: "Contract" }),
-        gate("check", { at: [4, 1], label: "Checker" }),
+        check("check", { at: [4, 1], label: "Site check" }),
+        agent("reviewer", { at: [5, 2], label: "Reviewer" }),
         repository("ref", { at: [5, 0], label: "Known-good version" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
@@ -550,8 +618,8 @@ export default defineLesson({
         link("hand-a", "wa", "planner", { dashed: true }),
         link("hand-b", "wb", "planner", { dashed: true }),
         link("propose", "wc", "contract", { label: "proposes" }),
-        link("agree", "contract", "check", { label: "agreed" }),
-        link("review", "check", "contract", { label: "reviews" }),
+        link("agree", "contract", "check", { label: "tests" }),
+        link("vet", "reviewer", "contract", { label: "agrees" }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
         link("work-c", "wc", "check"),
@@ -566,7 +634,7 @@ export default defineLesson({
       body: [
         "A planner divides a wide job. Isolated workers each do one piece and send a written result back to the planner.",
         "A handoff loses what the sender does not write, so briefs and results must say more than done. Workers crowd onto a shared failure unless the check gives each worker its own.",
-        "Builder and checker agree on done first. Each layer costs tokens and time.",
+        "Worker and reviewer agree on done first. Each layer costs tokens and time.",
       ],
       callout:
         "Next: when many agents share one repository, how do they stay clear of each other?",
@@ -574,7 +642,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { piled: 0, right: 9, workers: 3, wrong: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
@@ -582,7 +649,8 @@ export default defineLesson({
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
         instructions("contract", { at: [4, 2], label: "Contract" }),
-        gate("check", { at: [4, 1], label: "Checker" }),
+        check("check", { at: [4, 1], label: "Site check" }),
+        agent("reviewer", { at: [5, 2], label: "Reviewer" }),
         repository("ref", { at: [5, 0], label: "Known-good version" }),
         repository("repo", { at: [5, 1], label: "Repository" }),
         link("ask", "you", "planner", { label: "the job" }),
@@ -593,8 +661,8 @@ export default defineLesson({
         link("hand-a", "wa", "planner", { dashed: true }),
         link("hand-b", "wb", "planner", { dashed: true }),
         link("propose", "wc", "contract", { label: "proposes" }),
-        link("agree", "contract", "check", { label: "agreed" }),
-        link("review", "check", "contract", { label: "reviews" }),
+        link("agree", "contract", "check", { label: "tests" }),
+        link("vet", "reviewer", "contract", { label: "agrees" }),
         link("work-a", "wa", "check"),
         link("work-b", "wb", "check"),
         link("work-c", "wc", "check"),

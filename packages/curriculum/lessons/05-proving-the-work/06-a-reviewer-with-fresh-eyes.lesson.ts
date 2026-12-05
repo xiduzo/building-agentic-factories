@@ -14,13 +14,7 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "a-reviewer-with-fresh-eyes",
-  metrics: [
-    { id: "real", label: "Real problems found" },
-    { id: "noise", label: "Findings that are not problems" },
-    { id: "left", label: "Problems still in the work" },
-    { id: "runs", label: "Agent runs you pay for" },
-  ],
-  minutes: 9,
+  minutes: 11,
   module: "05-proving-the-work",
   recall: [
     {
@@ -48,7 +42,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -57,7 +51,7 @@ export default defineLesson({
           at: "rinput",
           text: "So you start a second agent as the reviewer. Its context holds the change and the spec, and nothing of the talk that made the work. It can read the change, but it cannot edit it.",
         },
-        "This lesson is about what rung four did not show. A reviewer also reports problems that are not there, and its silence proves little.",
+        "A reviewer agent works as a judge: a model that passes or fails work that code cannot test. Like every judge, it can be wrong. It reports problems that are not there, and its silence proves little.",
       ],
       callout:
         "A reviewer with a fresh context sees more. New here: the findings that are not real, and what its silence means.",
@@ -65,7 +59,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-reviewer-that-was-not-there",
       label: "Rung four, in practice",
-      metrics: { left: 2, noise: 0, real: 0, runs: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),
@@ -122,7 +115,6 @@ export default defineLesson({
       chapter: "solution",
       id: "it-finds-what-the-builder-missed",
       label: "It finds what the builder missed",
-      metrics: { left: 1, noise: 0, real: 1, runs: 2 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         agent("builder", { at: [2, 1], label: "Builder" }),
@@ -175,7 +167,6 @@ export default defineLesson({
       chapter: "problem",
       id: "nine-findings-that-are-not-problems",
       label: "And nine findings that are not problems",
-      metrics: { left: 1, noise: 9, real: 1, runs: 2 },
       predict: {
         answer:
           "It reports things that are not problems. A reviewer that must find problems finds some.",
@@ -258,7 +249,6 @@ export default defineLesson({
         prompt: "You tell the reviewer",
         task: "The numbers are an example. Pick each request. Find the request that leaves no finding that is not a problem.",
       },
-      metrics: { left: 1, noise: 1, real: 1, runs: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),
@@ -320,7 +310,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-policy-against-the-law",
       label: "The same reviewer for an HR policy",
-      metrics: { left: 1, noise: 1, real: 1, runs: 3 },
       predict: {
         answer:
           "The law and the company rules. A finding is a gap between the work and its spec. The chat would carry the reasons of the writer, and only the policy gives nothing to compare with.",
@@ -396,7 +385,7 @@ export default defineLesson({
           at: "change",
           text: "So a report with no findings does not mean that the work is right. And each review is one more agent run that you pay for.",
         },
-        "So rung four is a filter on the ladder, not its end. The checks and a person still decide.",
+        "A check gives the same answer every time, and a reviewer does not. So the reviewer is a filter, not the last word. The checks and a person still decide.",
       ],
       callout:
         "A reviewer catches some problems and misses others. Use it as a filter. Do not let its silence decide.",
@@ -407,7 +396,7 @@ export default defineLesson({
       ],
       chapter: "trade-off",
       id: "a-filter-not-a-gate",
-      label: "A filter, not a gate",
+      label: "A filter, not the last word",
       lever: {
         goal: {
           found:
@@ -435,7 +424,6 @@ export default defineLesson({
         ],
         task: "The reviewer found nothing, and one problem is still in the change. Find the setup in which the reviewer helps and its silence does not decide.",
       },
-      metrics: { left: 1, noise: 0, real: 1, runs: 4 },
       predict: {
         answer:
           "Less than it seems. The reviewer is a model too, and it can miss problems. No findings is not proof that the work is right.",
@@ -487,8 +475,117 @@ export default defineLesson({
     },
     {
       body: [
+        "A ticket shop adds a feature: a customer can give a ticket to a friend. The change is small, and its tests pass. The reviewer reads the change and the spec, and reports no finding.",
+        {
+          at: "cancel",
+          text: "A week later a customer gives a ticket away, then cancels the old order. The ticket of the friend stops working.",
+        },
+      ],
+      callout:
+        "The change did what the spec asked, and the review was honest. A fault still went through.",
+      changed: ["The work is now a ticket shop", "A gift ticket stops working"],
+      chapter: "problem",
+      diagnose: {
+        clues: {
+          builder: "The builder made what the spec asked.",
+          cancel:
+            "This old code did not change, and it was right before. The change now reaches it. Ask which part could have seen that.",
+          change: "The change does what the spec asks, and its tests pass.",
+          reviewer:
+            "The reviewer judged well what it saw. Ask what it was given.",
+          spec: "The spec describes the new feature well.",
+        },
+        fault: "rinput",
+        found:
+          "The reviewer context held only the change. The fault was in the old cancel flow, which the change now reaches. Give the reviewer the parts that the change touches or reaches, not only the lines that changed.",
+        otherwise: "This part did not decide what the reviewer could see.",
+        task: "The new feature passed its tests and the review. Find the part where the review first went wrong.",
+      },
+      id: "your-turn-the-fault-outside-the-change",
+      label: "Your turn: the fault outside the change",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("builder", { at: [2, 1], label: "Builder" }),
+        repository("change", { at: [4, 1], label: "Change" }),
+        repository("cancel", {
+          at: [4, 3],
+          label: "Cancel flow",
+          note: "not changed",
+        }),
+        instructions("spec", { at: [0, 3], label: "Spec" }),
+        agent("reviewer", {
+          at: [2, 3],
+          label: "Reviewer",
+          note: "nothing found",
+        }),
+        contextWindow("rinput", {
+          at: [3, 3],
+          label: "Reviewer context",
+          level: 0.3,
+        }),
+        link("ask", "you", "builder", { label: "ask" }),
+        link("builds", "builder", "change", { label: "built" }),
+        link("reaches", "change", "cancel", { dashed: true, label: "reaches" }),
+        link("given", "change", "rinput", { label: "the change" }),
+        link("rreads", "rinput", "reviewer", { label: "reads" }),
+        link("rwrites", "reviewer", "rinput", { label: "writes" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
+        link("findings", "reviewer", "you", { dashed: true, label: "findings" })
+      ),
+    },
+    {
+      body: [
+        "Agents fail in three ways. They report work that they did not do. They get a fact wrong. They get the reasoning wrong. Each kind needs its own review.",
+        {
+          at: "change",
+          text: "For work that the agent reports, ask for proof: the file, its place and a check that runs. For facts, let two agents extract the same data apart. A third compares both with the source and its control total.",
+        },
+        {
+          at: "reviewer",
+          text: "For reasoning, give the work to fresh reviewers, each with a reason to find fault. Give each reviewer the parts that the change reaches, not only the change.",
+        },
+      ],
+      callout:
+        "Match the review to the failure: proof for done, a second extraction for facts, critical readers for reasoning.",
+      changed: ["Three kinds of failure", "A review for each kind"],
+      chapter: "technique",
+      id: "three-failures-three-reviews",
+      label: "Three kinds of failure, three reviews",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("builder", { at: [2, 1], label: "Builder" }),
+        repository("change", { at: [4, 1], highlight: true, label: "Change" }),
+        repository("cancel", { at: [4, 3], label: "Cancel flow" }),
+        instructions("spec", { at: [0, 3], label: "Spec" }),
+        agent("reviewer", {
+          at: [2, 3],
+          highlight: true,
+          label: "Reviewer",
+          note: "one per kind",
+        }),
+        contextWindow("rinput", {
+          at: [3, 3],
+          label: "Reviewer context",
+          level: 0.4,
+        }),
+        link("ask", "you", "builder", { label: "ask" }),
+        link("builds", "builder", "change", { label: "built" }),
+        link("reaches", "change", "cancel", { label: "reaches" }),
+        link("given", "change", "rinput", { label: "the change" }),
+        link("context", "cancel", "rinput", {
+          highlight: true,
+          label: "what it reaches",
+        }),
+        link("rreads", "rinput", "reviewer", { label: "reads" }),
+        link("rwrites", "reviewer", "rinput", { label: "writes" }),
+        link("against", "spec", "rinput", { label: "the spec" }),
+        link("findings", "reviewer", "you", { label: "findings" })
+      ),
+    },
+    {
+      body: [
         "A second agent with a fresh context, the work and the spec finds real problems, in code and in a policy. It also invents some, unless you ask only for gaps between the work and the spec.",
-        "It also misses problems. It is a filter, not a gate. The checks and a person still decide.",
+        "It also misses problems: it is a judge, and a judge can be wrong. Use it as a filter. Match each review to a kind of failure, and show it what the change reaches. The checks and a person still decide.",
       ],
       callout:
         "Next: read the runs of your agent, then count the kinds of failure before you change anything.",
@@ -507,7 +604,6 @@ export default defineLesson({
       },
       id: "recap",
       label: "What to keep",
-      metrics: { left: 1, noise: 0, real: 1, runs: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),

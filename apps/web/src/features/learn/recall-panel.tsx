@@ -18,14 +18,14 @@ function Outcome({
   const right = picked === item.question.right;
   return (
     <div aria-live="polite" className="grid gap-2">
-      <p className="text-[15px] leading-6 text-pretty">
+      <p className="text-pretty">
         <span className="text-muted-foreground">You picked: </span>
         <Words text={item.question.options[picked] ?? ""} />{" "}
         <strong className={right ? "text-signal" : undefined}>
           {right ? "That is right." : "Not this one."}
         </strong>
       </p>
-      <p className="text-[15px] leading-6 font-medium text-pretty">
+      <p className="font-medium text-pretty">
         <Words text={item.question.answer} />
       </p>
       {right ? null : (
@@ -91,7 +91,7 @@ export function RecallPanel({
       <h2 className={LABEL}>
         Recall · question {at + 1} of {asked.length}
       </h2>
-      <p className="text-muted-foreground text-[15px] leading-6 text-pretty">
+      <p className="text-muted-foreground text-pretty">
         From lesson {twoDigits(lessonNumber(item.lesson.id))},{" "}
         {item.lesson.title}. Answer from memory. An answer that you must search
         for stays with you longer.
@@ -100,7 +100,7 @@ export function RecallPanel({
         <Words text={item.question.question} />
       </p>
       {picked === undefined ? (
-        <ol className="grid w-full gap-2">
+        <ol className="not-typeset grid w-full gap-2">
           {item.question.options.map((option, index) => (
             <li key={option}>
               <Option index={index} onPick={pick} text={option} />

@@ -13,6 +13,17 @@ export const FACTS_03 = {
     value: "legal or finance work",
     volatility: "evergreen",
   },
+  "m03.index-search-cost": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=T3SS931wU0I",
+    },
+    value: "about four times as much",
+    volatility: "evergreen",
+  },
   "m03.memory-poisoning": {
     asOf: "2026-06",
     reviewedAt: "2026-12-04",

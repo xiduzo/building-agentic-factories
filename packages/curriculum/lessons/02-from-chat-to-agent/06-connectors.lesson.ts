@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   link,
   model,
@@ -14,11 +14,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "connectors",
-  metrics: [
-    { id: "sets", label: "Tool sets written in your team" },
-    { id: "descriptions", label: "Tool descriptions in every call" },
-    { id: "whose", label: "Whose text the model reads" },
-  ],
   minutes: 8,
   module: "02-from-chat-to-agent",
   recall: [
@@ -47,7 +42,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -60,10 +55,9 @@ export default defineLesson({
       chapter: "setup",
       id: "three-systems-one-agent",
       label: "Three systems, one agent",
-      metrics: { descriptions: 12, sets: 3, whose: "yours" },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -98,7 +92,7 @@ export default defineLesson({
       body: [
         {
           at: "other",
-          text: "A colleague uses another harness, for example a desktop chat app, an office assistant or a coding agent. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
+          text: "A colleague uses another harness, for example the one in an office assistant or in a coding agent. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
         },
         "Three systems and two harnesses make six sets to write and maintain. The maker of the calendar system knows it best, but cannot write a set for every harness that exists.",
       ],
@@ -108,7 +102,6 @@ export default defineLesson({
       chapter: "problem",
       id: "written-again-for-every-harness",
       label: "Written again for every harness",
-      metrics: { descriptions: 12, sets: 6, whose: "yours" },
       predict: {
         answer:
           "No. Her harness describes and runs tools in its own way, so your sets do not fit. She must write them again.",
@@ -123,7 +116,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -144,9 +137,8 @@ export default defineLesson({
           label: "Files",
           note: "your tools",
         }),
-        app("other", {
+        harness("other", {
           at: [2, 3],
-          block: "rack",
           highlight: true,
           label: "Other harness",
           tone: "red",
@@ -207,7 +199,6 @@ export default defineLesson({
         start: 2,
         task: "Add harnesses, as many as you can. Compare the connectors with the sets of tools each time.",
       },
-      metrics: { descriptions: "—", sets: 0, whose: "—" },
       predict: {
         answer:
           "An agreed standard for how a harness and a system talk. Then one connector for each system works in every harness that follows the standard.",
@@ -222,7 +213,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -246,7 +237,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
@@ -310,16 +301,10 @@ export default defineLesson({
         prompt: "The action is",
         task: "Pick each action. Find the one action that the model does.",
       },
-      metrics: {
-        descriptions: 60,
-        sets: 0,
-        whose: "yours and the makers'",
-      },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [2, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
         }),
@@ -343,7 +328,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", {
@@ -380,14 +365,9 @@ export default defineLesson({
       chapter: "solution",
       id: "what-a-connector-brings",
       label: "What a connector brings",
-      metrics: {
-        descriptions: 60,
-        sets: 0,
-        whose: "yours and the makers'",
-      },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.4 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -411,7 +391,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -473,14 +453,9 @@ export default defineLesson({
         ],
         task: "The numbers are an example. Your task needs only the calendar. Find the fewest descriptions with which the task can still run.",
       },
-      metrics: {
-        descriptions: 60,
-        sets: 0,
-        whose: "yours and the makers'",
-      },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", {
           at: [3, 1],
           highlight: true,
@@ -508,7 +483,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -544,11 +519,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "somebody-elses-text-and-code",
       label: "Somebody else's text and code",
-      metrics: {
-        descriptions: 60,
-        sets: 0,
-        whose: "whoever wrote them",
-      },
       predict: {
         answer:
           "It can hold a hidden instruction, and the model can follow it. The model reads descriptions and results as part of the context, like your request.",
@@ -563,7 +533,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
         model("model", { at: [4, 1], note: "follows it?" }),
         tool("calendar", {
@@ -586,7 +556,7 @@ export default defineLesson({
           note: "whose code?",
           tone: "red",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -603,23 +573,85 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "tracker",
+          text: "You ask the agent: how many tasks did the team finish last month? It gives a number from the tracker. Next week you ask again, and it gives a smaller number from the monthly report in your files.",
+        },
+        {
+          at: "files",
+          text: "Both numbers are right. The tracker counts a task as finished when someone closes it. The report counts it when the customer accepts it. Each time the agent picked one source and did not say so.",
+        },
+        "A connection does not make two sources agree. Give each term an owner, and decide which source wins for that term before the question comes. If the agent cannot tell, it shows both answers with their meanings.",
+      ],
+      callout:
+        "Connected is not agreed. Two sources can both be right for different meanings of one word. Decide which source wins before someone asks.",
+      changed: [
+        "Tracker and files both answer the question",
+        "The two numbers differ",
+        "The agent picks one source and does not say so",
+      ],
+      chapter: "trade-off",
+      id: "connected-is-not-agreed",
+      label: "Connected is not agreed",
+      scene: scene(
+        human("you", { at: [1, 1], note: "which number?" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
+        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [4, 1], note: "picks one" }),
+        tool("calendar", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Calendar",
+          note: "connector",
+        }),
+        tool("tracker", {
+          at: [2, 2],
+          block: "table",
+          highlight: true,
+          label: "Tracker",
+          note: "closed tasks",
+          tone: "amber",
+        }),
+        tool("files", {
+          at: [3, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Files",
+          note: "accepted tasks",
+          tone: "amber",
+        }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { highlight: true, label: "answer" }),
+        link("mycalendar", "harness", "calendar", { label: "uses" }),
+        link("mytracker", "harness", "tracker", {
+          highlight: true,
+          label: "uses",
+        }),
+        link("myfiles", "harness", "files", { highlight: true, label: "uses" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("othercalendar", "other", "calendar", { label: "uses" }),
+        link("othertracker", "other", "tracker", { label: "uses" }),
+        link("otherfiles", "other", "files", { label: "uses" }),
+        packet("answer", "reply", { label: "one number", tone: "amber" })
+      ),
+    },
+    {
+      body: [
         "An open standard lets one connector for a system work in every harness that follows it. Nobody writes the tools again.",
         "The harness fetches the list of tools of each connector, puts it in the context and sends the requests of the model on. A connector can offer tools, data and ready-made requests.",
-        "A connector has two costs. Every description fills the context, used or not. And a connector is the text and code of another party in your agent.",
+        "A connector has costs. Every description fills the context, used or not. A connector is the text and code of another party in your agent. And two connected sources can disagree, so decide which one wins.",
       ],
       callout: "Next: what may go into the context.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        descriptions: 60,
-        sets: 0,
-        whose: "yours and the makers'",
-      },
       scene: scene(
         human("you", { at: [1, 1] }),
-        app("harness", { at: [2, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -640,7 +672,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        app("other", { at: [2, 3], block: "rack", label: "Other harness" }),
+        harness("other", { at: [2, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),

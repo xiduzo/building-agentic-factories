@@ -116,10 +116,40 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   from the theme; the web app sets them as CSS variables in `index.css`,
   for light and dark.
 - The package has two layers. `core` knows nodes, links and packets. `kit`
-  holds the drawing vocabulary of this course: model, context window, tool,
-  agent, human, queue, station, gate, sandbox, repository. A new lesson uses
-  the kit. A new kind of part is a change to the kit, with a spec. A new
-  block is a smaller change: a name in `Block` and a drawing in the stage.
+  holds the drawing vocabulary of this course: model, context window, app,
+  harness, agent, tool, script, system, machine, human, queue, station,
+  check, judge, guardrail, sandbox, repository, instructions. A new lesson uses the kit. A new
+  kind of part is a change to the kit, with a spec. A new block is a smaller
+  change: a name in `Block` and a drawing in the stage.
+- **Model, harness, agent.** A model is text in, text out. A harness is the
+  program that runs a model in a loop: it runs the tools the model asks
+  for, keeps the context and applies the guardrails. An agent is a model
+  and a harness that runs it on a task. The course draws them in this
+  order: a chat app and a model (module 01), a harness and a model (from
+  module 02), the agent block once a step says what it is; the harness
+  gains guardrails in module 04. A scene draws an agent either closed, as
+  one agent block, or opened, as a harness, a context and a model. An
+  agent links to a model only to say which model it runs on, with a link
+  named "runs on" (G12).
+- **Advice, guardrails, checks and judges.** Each stops a different thing.
+  `instructions` is advice, such as an instruction file or a skill: the
+  model reads it and can ignore it, so it stands in the context and never
+  in the path of the work. A `guardrail` is a rule the harness applies
+  before an action: a permission, a sandbox door, a limit, a lock. A
+  `check` is code that passes or fails the work after it is made, the same
+  way every time: lint, types, tests. A `judge` is a model that passes or
+  fails work that code cannot test; it can be wrong. A part named a judge
+  is a judge or an agent, and one named a guardrail or a limit is a
+  guardrail (G12).
+- **Kinds that look alike stay apart.** An `app` is a program a person uses
+  that calls a model, with no loop; a `harness` has the loop. A `script` is
+  plain code that decides a step without a model, such as a router. A `system` is outside the
+  factory: a ticket system, a bank. A `machine` is a computer; a `sandbox`
+  is a closed place. A `tool` is an action: the stage draws the object it
+  acts on, picked out of a small toolbox beside it, and the block it names
+  is that object. The harness rack carries a turning loop plate with a small
+  toolbox on its lid; the agent block is that rack, smaller, with the model
+  block standing on the loop.
 - A `View` holds the theme, the projection (isometric or flat) and the
   extent: the grid area of all scenes of a lesson, so every frame fits one
   box. The projection and the theme are arguments. No colour,
@@ -135,10 +165,13 @@ once.
 
 - **A part is drawn as a block.** A block is one isometric object: a figure
   for a person, a black block for the model, a cabinet of bays for a
-  harness, a tray that fills for the context window, a gate, a drum for
-  stored state. Every kind has a block of its own, so a reader tells the
+  harness, a tray that fills for the context window, a press that stamps a
+  verdict for a check (a judge has a model on its column), a low rail for
+  a guardrail, a drum for stored state. Every kind has a block of its own, so a reader tells the
   kinds apart by shape alone. A part names another block when its kind
-  covers things that look different: `tool("cal", { block: "calendar" })`.
+  covers things that look different: `repository("log", { block: "ledger" })`.
+  For a tool the named block is the object picked out of its toolbox:
+  `tool("cal", { block: "calendar" })`.
   The names are the `Block` type in `packages/scene`; the flat drawing
   ignores them.
 - **Blocks are built from shared pieces**, in three layers. A change goes in
@@ -160,7 +193,7 @@ once.
   drawing does the same. A model that reads the context and writes into
   it has both links: `reads` from the context, `writes` back to it.
 - A block takes its state from its part: `level` fills a tray or a queue, a
-  red tone shuts a gate. It names no colour: the state classes (`live`,
+  red tone fails a check or closes a guardrail. It names no colour: the state classes (`live`,
   `alarm`) and the tokens in `index.css` colour every block alike.
 - `/kit` shows every block at rest, live and in alarm, and the fullest
   figure of every lesson. Look at it after a change to a block.
@@ -195,10 +228,6 @@ export default defineLesson({
   difficulty: "beginner", // "level" means the rung 0-6, set by the module
   volatility: "evergreen", // or "fast"
   reviewedAt: "2026-12-04",
-  metrics: [
-    { id: "turns", label: "Turns" },
-    { id: "tokens", label: "Context size", unit: "tokens" },
-  ],
   steps: [
     {
       id: "one-call", // stable: progress uses it
@@ -207,7 +236,6 @@ export default defineLesson({
       body: ["The model answers once and stops."],
       callout: "Nothing here can read a file.",
       changed: [],
-      metrics: { turns: 1, tokens: 2 },
       scene: scene(
         human("you", { at: [0, 0] }),
         model("model", { at: [1, 0] }),
@@ -226,8 +254,12 @@ The real example is
   kit from `packages/scene`. It
   has no logic: no `Date`, no `Math.random`, no loops that hide content from
   a reviewer (G3).
-- Every step carries the full values of every metric and the full scene.
-  The player shows the difference; the author does not write it.
+- Every step carries the full scene. The player shows the difference; the
+  author does not write it.
+- A lesson has no metrics. A strip of numbers next to the figure was
+  removed on 2026-12-05: the text rarely used it, a third of it repeated
+  the text in words, and its numbers were made up with no source. A figure
+  that matters is a prediction, a lever or a fact.
 - A step may hold a `predict` prompt (asked on its step; the learner thinks,
   then reveals the answer) and a
   `check` (an ordering or free-recall question). Both are data in the same
@@ -240,7 +272,7 @@ The real example is
   agrees with the switches gives the reading). A lever can hold a `task`
   (what to find out) and a `goal` (the reading to find, and what to say
   then). The player reads the lever (`features/learn/lever.ts`); the lesson
-  holds no formula. A lever does not change the scene or the metrics. An
+  holds no formula. A lever does not change the scene. An
   option of a choice can put parts of the figure in the spot.
 - A prediction can hold `options` and the place of the `right` one. Then
   the learner picks an option to see the answer.
@@ -271,10 +303,9 @@ The real example is
   of a step with the scene before it (`features/learn/changes.ts`). A line
   of `changed` that names a part by its label points at that part, and the
   figure shows the number of the line; any other line points at every part
-  that changed. The same file sets each metric next to its value one step
-  earlier.
+  that changed.
 - While a prediction is open, the player shows only the question, and the
-  figure and the metrics stay one step back. The answer plays the change.
+  figure stays one step back. The answer plays the change.
 - Product names, prices and commands do not go in `body`. They go in the
   lesson's `tools` layer (one tab per tool) and in facts. The diagram and
   the narration stay vendor-neutral, so they age slowly.
@@ -334,9 +365,8 @@ simulate(config: FactoryConfig, seed: number): Run
 - The rates inside the model (how often an agent fails a test, what a review
   costs) are facts with sources where a source exists, and are marked as
   assumptions where none does. The interface shows which is which.
-- From module 07 on, the metric values in a lesson come from a recorded
-  simulator run where the simulator covers the subject, so the lesson and
-  the practice never disagree.
+- A lesson that quotes a figure the simulator covers takes it from a
+  recorded simulator run, so the lesson and the practice never disagree.
 
 ## Web shape
 
@@ -442,16 +472,16 @@ The engine is pure so that the animation needs no browser to be tested.
 licence. We take the pattern and write everything ourselves; we copy no text,
 no code, no drawing and not its look.
 
-| Pattern                                                   | Here                                              |
-| --------------------------------------------------------- | ------------------------------------------------- |
-| lesson = data, step = full scene, engine derives motion   | the same idea, our own engine                     |
-| typed chapters, one callout, "what changed", live metrics | the same idea, in our schema                      |
-| fixes that cause the next problem                         | the rule for every module's storyline             |
-| one page with `#/lesson/step`                             | real, prerendered addresses                       |
-| a fixed canvas scaled to fit                              | a responsive layout                               |
-| the English sentence as translation key                   | stable keys per step                              |
-| Practice, Design Lab and Cheatsheets as empty tabs        | Practice is built; nothing ships as a placeholder |
-| no sources, no dates                                      | the fact registry and the freshness check         |
+| Pattern                                                 | Here                                              |
+| ------------------------------------------------------- | ------------------------------------------------- |
+| lesson = data, step = full scene, engine derives motion | the same idea, our own engine                     |
+| typed chapters, one callout, "what changed"             | the same idea, in our schema                      |
+| fixes that cause the next problem                       | the rule for every module's storyline             |
+| one page with `#/lesson/step`                           | real, prerendered addresses                       |
+| a fixed canvas scaled to fit                            | a responsive layout                               |
+| the English sentence as translation key                 | stable keys per step                              |
+| Practice, Design Lab and Cheatsheets as empty tabs      | Practice is built; nothing ships as a placeholder |
+| no sources, no dates                                    | the fact registry and the freshness check         |
 
 ## Open decisions
 

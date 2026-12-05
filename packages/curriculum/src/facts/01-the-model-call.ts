@@ -24,4 +24,15 @@ export const FACTS_01 = {
     value: "A guide from one model provider",
     volatility: "evergreen",
   },
+  "m01.prompt-ritual-advice": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=ys6YQ2yfBpM",
+    },
+    value: "One model maker",
+    volatility: "fast",
+  },
 } as const satisfies FactRegistry;

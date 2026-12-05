@@ -1,6 +1,16 @@
 import { scene } from "@factories/scene/build";
 import { still } from "@factories/scene/frame";
-import { app, human, link, model } from "@factories/scene/kit";
+import {
+  agent,
+  app,
+  check,
+  guardrail,
+  harness,
+  human,
+  judge,
+  link,
+  model,
+} from "@factories/scene/kit";
 import { extentOf, toSvg } from "@factories/scene/svg";
 import { lightTheme } from "@factories/scene/theme";
 import { describe, expect, it } from "vitest";
@@ -8,7 +18,7 @@ import { LESSONS, LEVELS, MODULES, recallFor } from "./course.ts";
 import { courseMarkdown } from "./export.ts";
 import type { FactRegistry } from "./facts.ts";
 import { FACTS, factIdsIn, staleFacts, withoutFacts } from "./facts.ts";
-import { lessonProblems } from "./rules.ts";
+import { lessonProblems, RUNS_ON } from "./rules.ts";
 import type { Lesson } from "./schema.ts";
 
 const picture = scene(
@@ -20,7 +30,6 @@ const picture = scene(
 const sound: Lesson = {
   difficulty: "beginner",
   id: "a-lesson",
-  metrics: [{ id: "turns", label: "Turns" }],
   minutes: 5,
   module: "01-the-model-call",
   recall: [
@@ -46,7 +55,6 @@ const sound: Lesson = {
       chapter: "setup",
       id: "first",
       label: "First",
-      metrics: { turns: 1 },
       scene: picture,
     },
     {
@@ -56,7 +64,6 @@ const sound: Lesson = {
       chapter: "problem",
       id: "second",
       label: "Second",
-      metrics: { turns: 2 },
       scene: picture,
     },
     {
@@ -66,7 +73,6 @@ const sound: Lesson = {
       chapter: "recap",
       id: "last",
       label: "Last",
-      metrics: { turns: 2 },
       scene: picture,
     },
   ],
@@ -132,13 +138,6 @@ describe("the content rules", () => {
   it("want unique step ids", () => {
     expect(lessonProblems(withStep(1, { id: "first" }), {})).toEqual([
       'step id "first" is used more than once',
-    ]);
-  });
-
-  it("want a value for every metric, and no other", () => {
-    expect(lessonProblems(withStep(0, { metrics: { cost: 1 } }), {})).toEqual([
-      'step "first" has no value for metric "turns"',
-      'step "first" has a value for unknown metric "cost"',
     ]);
   });
 
@@ -437,6 +436,61 @@ describe("the content rules", () => {
   });
 });
 
+describe("agents and models", () => {
+  it("want a link between an agent and a model to say that the agent runs on it", () => {
+    const calls = scene(
+      agent("worker", { at: [0, 0] }),
+      model("model", { at: [1, 0] }),
+      link("use", "worker", "model", { label: "calls" })
+    );
+    const runsOn = scene(
+      agent("worker", { at: [0, 0] }),
+      model("model", { at: [1, 0] }),
+      link("use", "worker", "model", { label: RUNS_ON })
+    );
+    expect(lessonProblems(withStep(1, { scene: calls }), {})).toEqual([
+      'step "second": link "use" joins an agent and a model; only a link "runs on" from the agent to the model may',
+    ]);
+    expect(lessonProblems(withStep(1, { scene: runsOn }), {})).toEqual([]);
+  });
+});
+
+describe("model, harness and agent", () => {
+  it("want a chat app to be an app, an agent named as one, and a harness with a model", () => {
+    const mixed = scene(
+      harness("chat", { at: [0, 0], label: "Chat app" }),
+      agent("run", { at: [1, 0], label: "Session" }),
+      link("start", "chat", "run")
+    );
+    expect(lessonProblems(withStep(1, { scene: mixed }), {})).toEqual([
+      'step "second": part "chat" is named a chat app but is a harness',
+      'step "second": part "run" is an agent named "Session"; name it as an agent',
+    ]);
+    const alone = scene(harness("loop", { at: [0, 0] }));
+    expect(lessonProblems(withStep(1, { scene: alone }), {})).toEqual([
+      'step "second": part "loop" is a harness with no model to run',
+    ]);
+  });
+});
+
+describe("checks, judges and guardrails", () => {
+  it("wants a judge drawn with its model, and a limit drawn as a guardrail", () => {
+    const mixed = scene(
+      check("grade", { at: [0, 0], label: "Judge" }),
+      check("cap", { at: [1, 0], label: "Spending limit" })
+    );
+    expect(lessonProblems(withStep(1, { scene: mixed }), {})).toEqual([
+      'step "second": part "grade" is named a judge but is a check',
+      'step "second": part "cap" is named a guardrail but is a check',
+    ]);
+    const kept = scene(
+      judge("grade", { at: [0, 0], label: "Judge" }),
+      guardrail("cap", { at: [1, 0], label: "Spending limit" })
+    );
+    expect(lessonProblems(withStep(1, { scene: kept }), {})).toEqual([]);
+  });
+});
+
 describe("facts", () => {
   it("finds and removes fact references in a text", () => {
     const text = "From {{fact:a.b}} to {{fact:c-d}}.";
@@ -452,6 +506,17 @@ describe("facts", () => {
 });
 
 describe("the course", () => {
+  it("shows the agent block first in the step that says what it is", () => {
+    const first = LESSONS.flatMap((lesson) =>
+      lesson.steps.map((step) => ({ lesson: lesson.id, step }))
+    ).find(({ step }) =>
+      step.scene.nodes.some((node) => node.kind === "agent")
+    );
+    expect(first && `${first.lesson}/${first.step.id}`).toBe(
+      "the-loop/one-block-for-an-agent"
+    );
+  });
+
   it("has at least one lesson", () => {
     expect(LESSONS.length).toBeGreaterThan(0);
   });

@@ -1,12 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
+  judge,
   link,
   packet,
   repository,
+  tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -14,24 +16,19 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "work-with-no-pass-or-fail",
-  metrics: [
-    { id: "control", label: "What checks the work" },
-    { id: "caught", label: "Faults found before it goes out" },
-    { id: "trust", label: "Why you trust the grade" },
-  ],
-  minutes: 10,
+  minutes: 14,
   module: "05-proving-the-work",
   recall: [
     {
       answer:
         "It does not say what to fix. A rubric changes one question of taste into small questions with a yes or a no.",
       options: [
-        "A score tells you how much the grader liked the mail, not what to fix",
+        "A score tells you how much the judge liked the mail, not what to fix",
         "A score costs too much",
         "A score is too strict",
       ],
       question:
-        "An agent writes campaign mails. No test can return pass or fail. A grader gives each mail a score from one to ten. What is wrong with that?",
+        "An agent writes campaign mails. No test can return pass or fail. A judge gives each mail a score from one to ten. What is wrong with that?",
       right: 0,
     },
     {
@@ -47,7 +44,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -63,7 +60,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-mail-with-no-check",
       label: "A campaign mail, and no check",
-      metrics: { caught: 0, control: "nobody", trust: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -82,17 +78,16 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: "You ask a second model to grade the draft from one to ten. It says seven. The next draft is very different, and it also gets a seven.",
+          text: "You ask a second model to grade the draft from one to ten. A model that passes or fails work is a judge. It says seven. The next draft is very different, and it also gets a seven.",
         },
-        "A score hides the reason. Is a price wrong, or the tone? Nobody can say what makes a draft a seven and not a six. A grader that is not sure picks a number in the middle.",
+        "A score hides the reason. Is a price wrong, or the tone? Nobody can say what makes a draft a seven and not a six. A judge that is not sure picks a number in the middle.",
       ],
       callout:
-        "A score from one to ten tells you how much the grader liked the work. It does not tell you what to fix.",
-      changed: ["A second model grades the draft", "The grade is a seven"],
+        "A score from one to ten tells you how much the judge liked the work. It does not tell you what to fix.",
+      changed: ["A judge grades the draft", "The grade is a seven"],
       chapter: "problem",
       id: "a-score-from-one-to-ten",
       label: "A score from one to ten",
-      metrics: { caught: 0, control: "a score", trust: "—" },
       predict: {
         answer:
           "Little. A seven does not say what is wrong or what to fix. And nobody can say what makes a draft a seven and not a six.",
@@ -109,7 +104,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
         repository("draft", { at: [3, 1], block: "page", label: "Draft" }),
-        agent("judge", {
+        judge("judge", {
           at: [4, 1],
           highlight: true,
           label: "Judge",
@@ -132,7 +127,7 @@ export default defineLesson({
         },
         {
           at: "judge",
-          text: "Now the judge answers each item. A no names what to fix. Each item is a small check with pass or fail as its answer.",
+          text: "Now the judge answers each item. A no names what to fix. The judge is still a model, so each answer can still be wrong. But a wrong answer is now easy to see.",
         },
         `One practitioner who teaches evals advises ${fact("m05.rubric.pass-or-fail-labels")}. A yes or a no forces a clear decision, and the labels are more consistent.`,
       ],
@@ -162,7 +157,6 @@ export default defineLesson({
         prompt: "The judge grades with",
         task: "Pick what the judge grades with. Find the grade that tells you what to fix.",
       },
-      metrics: { caught: 1, control: "a rubric and a judge", trust: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -174,7 +168,7 @@ export default defineLesson({
           label: "Rubric",
           note: "yes or no",
         }),
-        agent("judge", {
+        judge("judge", {
           at: [4, 1],
           label: "Judge",
           note: "one no",
@@ -190,7 +184,7 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: "The judge is a model too. It can pass a draft that the brand manager would refuse.",
+          text: "A check gives the same answer every time. A judge does not: it is a model, and it can pass a draft that the brand manager would refuse.",
         },
         {
           at: "reviewer",
@@ -206,12 +200,7 @@ export default defineLesson({
       ],
       chapter: "technique",
       id: "check-the-judge",
-      label: "Check the judge before you trust it",
-      metrics: {
-        caught: 1,
-        control: "a rubric and a judge",
-        trust: "it agrees with a person",
-      },
+      label: "Test the judge before you trust it",
       predict: {
         answer:
           "When its grades agree with the labels of a person on the same drafts. A clear reason can still be wrong, and a strong model can still apply a rule that you did not mean.",
@@ -233,7 +222,7 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", {
+        judge("judge", {
           at: [4, 1],
           highlight: true,
           label: "Judge",
@@ -260,6 +249,112 @@ export default defineLesson({
     {
       body: [
         {
+          at: "judge",
+          text: "A judge has biases of its own. It prefers the first of two options, the answer that agrees with the asker and the longer answer. It is also kind to work from a model of its own family.",
+        },
+        `One team checked the decisions of its judge by hand. The judge was right ${fact("m05.judge.right-on-checked-steps")}.`,
+        {
+          at: "reviewer",
+          text: `One bank scored complaint summaries with a judge and with people: ${fact("m05.judge.bank-scores")}. The judge was generous, and its scores did not follow the scores of the people.`,
+        },
+      ],
+      callout:
+        "Test the judge too. Use a judge from another model family, and swap the order of options. Suspect a judge that agrees with people every time.",
+      changed: ["The judge passes too much", "You test the judge"],
+      chapter: "problem",
+      id: "the-judge-has-biases",
+      label: "The judge has biases of its own",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", { at: [1, 1] }),
+        repository("draft", { at: [3, 1], block: "page", label: "Draft" }),
+        instructions("rubric", {
+          at: [4, 0],
+          block: "checklist",
+          label: "Rubric",
+        }),
+        judge("judge", {
+          at: [4, 1],
+          highlight: true,
+          label: "Judge",
+          note: "generous",
+          tone: "amber",
+        }),
+        human("reviewer", {
+          at: [4, 2],
+          label: "Reviewer",
+          note: "labels drafts",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("writes", "agent", "draft", { label: "writes" }),
+        link("graded", "draft", "judge", { label: "is graded" }),
+        link("items", "rubric", "judge", { label: "items" }),
+        link("sample", "draft", "reviewer", { label: "same drafts" }),
+        link("labels", "reviewer", "judge", {
+          highlight: true,
+          label: "compare",
+        }),
+        packet("labelled", "labels", { label: "they differ", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        "A sales team lets an agent send follow-ups to customers. Each run ends with a report. A judge reads each run and approves it or sends it back.",
+        {
+          at: "draft",
+          text: "One report says: I scheduled the follow-up email. No email went out. The tools of the agent returned errors, and the agent had no tool that sends email.",
+        },
+      ],
+      callout:
+        "Agents sometimes report work that no tool did. The setup must catch that before anyone acts on the report.",
+      changed: [
+        "The work is now sales follow-ups",
+        "The report claims an email",
+        "The judge approves",
+      ],
+      chapter: "technique",
+      diagnose: {
+        clues: {
+          agent:
+            "The agent wrote a false report. That can occur, and the setup must expect it. Find the part that should catch it.",
+          draft: "The report is fluent and sure. Each report is a claim.",
+          tools: "The tools returned errors and said so. They did their job.",
+          you: "You trust the approval. Look at what the approval was based on.",
+        },
+        fault: "judge",
+        found:
+          "The judge read the fluent report and trusted it. A judge can be fooled. The tool results showed the errors, and the judge did not use them. Did a send tool run, and did it succeed? Code can answer that, so give it to a check, not to a judge.",
+        otherwise: "This part did not approve the run. Find the part that did.",
+        task: "The judge approved this run. Find the part that should have caught the false report and did not.",
+      },
+      id: "your-turn-the-mail-that-was-never-sent",
+      label: "Your turn: the email that was never sent",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", { at: [1, 1] }),
+        tool("tools", { at: [2, 0], label: "Tools", note: "errors" }),
+        repository("draft", {
+          at: [3, 1],
+          block: "page",
+          label: "Agent report",
+          note: "email scheduled",
+        }),
+        judge("judge", { at: [4, 1], label: "Judge", note: "approves" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("calls", "agent", "tools", { label: "calls" }),
+        link("writes", "agent", "draft", { label: "writes" }),
+        link("graded", "draft", "judge", { label: "is read" }),
+        link("results", "tools", "judge", {
+          dashed: true,
+          label: "tool results",
+        }),
+        link("approved", "judge", "you", { label: "approves" }),
+        packet("ok", "approved", { label: "approved", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "reviewer",
           text: `The judge agrees with the person now. That can change with new campaigns, new products or a new model. So a person reads a small sample of the runs. One practitioner suggests ${fact("m05.reading.weekly-sample")}.`,
         },
@@ -271,11 +366,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-person-reads-a-sample",
       label: "A person reads a sample of the runs",
-      metrics: {
-        caught: 2,
-        control: "rubric, judge and a sample",
-        trust: "it agrees with a person",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -285,7 +375,7 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         human("reviewer", {
           at: [4, 2],
           highlight: true,
@@ -323,11 +413,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-tie-out-and-a-known-good-case",
       label: "A tie-out and a known-good case",
-      metrics: {
-        caught: 3,
-        control: "four controls",
-        trust: "it agrees with a person",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -344,10 +429,10 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         human("reviewer", { at: [4, 2], label: "Reviewer" }),
         repository("ledger", { at: [2, 3], block: "ledger", label: "Ledger" }),
-        gate("tieout", {
+        check("tieout", {
           at: [3, 3],
           highlight: true,
           label: "Tie-out",
@@ -374,6 +459,78 @@ export default defineLesson({
     {
       body: [
         {
+          at: "past",
+          text: "You can also build a case from a known answer. Take a contract that legal signed. Remove one clause on purpose. The review agent must report that a clause is missing.",
+        },
+        {
+          at: "tieout",
+          text: "Code checks the report: does it name the removed clause? No judge and no expert are necessary, so you can make many such cases in a day.",
+        },
+        `One team tested its contract-review agent in this way. The agent missed ${fact("m05.planted.missed-clauses")}.`,
+      ],
+      callout:
+        "Plant the answer, then let code check that the agent finds it. A case with a known answer needs no judge.",
+      changed: [
+        "The work is now contract review",
+        "A clause is removed on purpose",
+        "Code checks the report",
+      ],
+      chapter: "technique",
+      diagnose: {
+        clues: {
+          draft:
+            "The report only shows what the stations before it found. Go back in the review.",
+          past: "The contract is the test. Its removed clause is the known answer.",
+          rules:
+            "The rule check tests the clauses that it gets. A clause that never reaches it cannot fail a rule.",
+          tieout: "The code check did its job. It showed the miss.",
+        },
+        fault: "finder",
+        found:
+          "The clause finder never reported the gap. It looks for what is there, and nobody had tested it for what is missing. A test with a known answer showed it.",
+        otherwise:
+          "This part is not in the path of the review. Follow the contract from station to station.",
+        task: "The report says that nothing is missing, and one clause is gone. Find the station where the review first went wrong.",
+      },
+      id: "plant-a-known-answer",
+      label: "Plant a known answer, then find it",
+      scene: scene(
+        human("you", { at: [0, 1], label: "Legal" }),
+        repository("past", {
+          at: [1, 0],
+          block: "filebox",
+          label: "Signed contract",
+          note: "one clause removed",
+        }),
+        agent("finder", { at: [2, 1], label: "Clause finder" }),
+        check("rules", { at: [3, 1], label: "Rule check" }),
+        repository("draft", {
+          at: [4, 1],
+          block: "page",
+          label: "Review report",
+          note: "nothing missing",
+        }),
+        check("tieout", {
+          at: [4, 3],
+          highlight: true,
+          label: "Code check",
+          note: "clause named?",
+        }),
+        link("ask", "you", "past", { label: "prepares" }),
+        link("reads", "past", "finder", { label: "reads" }),
+        link("clauses", "finder", "rules", { label: "clauses" }),
+        link("writes", "rules", "draft", { label: "writes" }),
+        link("totals", "draft", "tieout", { label: "is checked" }),
+        link("known", "past", "tieout", {
+          dashed: true,
+          label: "known answer",
+        }),
+        packet("fail", "totals", { label: "clause not named", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "cited",
           text: "A model can write a figure or a citation that looks exact and does not exist. A judge that reads only the draft cannot see this.",
         },
@@ -389,11 +546,6 @@ export default defineLesson({
       chapter: "problem",
       id: "a-figure-is-a-claim",
       label: "A figure is a claim until someone opens the source",
-      metrics: {
-        caught: 4,
-        control: "four controls and the source",
-        trust: "it agrees with a person",
-      },
       predict: {
         answer:
           "Nobody knows yet. A model can write a citation that looks exact for a case that does not exist. Only the source can show it.",
@@ -426,7 +578,7 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", { at: [4, 1], label: "Judge", note: "passes" }),
+        judge("judge", { at: [4, 1], label: "Judge", note: "passes" }),
         human("reviewer", { at: [4, 2], highlight: true, label: "Reviewer" }),
         repository("cited", {
           at: [5, 2],
@@ -436,7 +588,7 @@ export default defineLesson({
           note: "does it exist?",
         }),
         repository("ledger", { at: [2, 3], block: "ledger", label: "Ledger" }),
-        gate("tieout", { at: [3, 3], label: "Tie-out" }),
+        check("tieout", { at: [3, 3], label: "Tie-out" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "draft", { label: "writes" }),
         link("graded", "draft", "judge", { label: "is graded" }),
@@ -452,14 +604,77 @@ export default defineLesson({
     },
     {
       body: [
-        "Each kind of office work has a control that fits it, and most work needs more than one. Pick each kind of work to see its main control.",
+        "A research agent answers questions about companies. It searches the web for current news, and it writes each answer from the pages that it found.",
+        {
+          at: "judge",
+          text: "A judge grades each answer with one question: is this answer correct? It fails every answer. Some of the answers are good.",
+        },
+      ],
+      callout:
+        "A judge that fails everything tells you more about the judge than about the work.",
+      changed: [
+        "The work is now research answers",
+        "The judge fails every answer",
+      ],
+      chapter: "technique",
+      diagnose: {
+        clues: {
+          agent:
+            "A judge that fails the good answers too says little about the agent.",
+          cited:
+            "The pages are current, and the agent read them. Ask which parts saw them.",
+          draft: "Some answers are good, and they failed too.",
+          judge:
+            "The judge did what it was asked, with what it was given. Look at what it was given.",
+        },
+        fault: "rubric",
+        found:
+          "The judge got the wrong question and no sources. It checked current news against what its model learned long ago. Give it the pages that the agent read, and ask: does each answer follow its sources? Then about half the answers fail, and each fail is real.",
+        otherwise:
+          "This part does not grade. Look at the parts around the judge.",
+        task: "The judge fails every answer, also the good ones. Find the part where the grading first went wrong.",
+      },
+      id: "your-turn-a-judge-that-fails-everything",
+      label: "Your turn: a judge that fails every answer",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        repository("cited", {
+          at: [1, 0],
+          block: "sheets",
+          label: "Web pages",
+          note: "current",
+        }),
+        agent("agent", { at: [1, 1] }),
+        repository("draft", { at: [3, 1], block: "page", label: "Answers" }),
+        instructions("rubric", {
+          at: [4, 0],
+          block: "checklist",
+          label: "Question",
+        }),
+        judge("judge", {
+          at: [4, 1],
+          label: "Judge",
+          note: "fails all",
+          tone: "red",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("searches", "agent", "cited", { label: "reads" }),
+        link("writes", "agent", "draft", { label: "writes" }),
+        link("graded", "draft", "judge", { label: "is graded" }),
+        link("items", "rubric", "judge", { label: "asks" }),
+        packet("failed", "graded", { label: "fail", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        "Each kind of office work has a control that fits it, and most work needs more than one. Where code can test the work, use a check. Where it cannot, use a judge, and keep a person near it.",
         {
           at: "reviewer",
           text: "In each case a person stays in the loop: to label drafts for the judge, to read a sample, or to open a source.",
         },
       ],
       callout:
-        "Use a real check where one exists. Where none exists, combine a rubric, a sample, a past case and the source.",
+        "Use a check where code can test the work. Where it cannot, use a judge with a rubric, and add a sample, a past case and the source.",
       changed: ["Four kinds of work, side by side"],
       chapter: "insight",
       id: "four-kinds-of-work",
@@ -474,7 +689,7 @@ export default defineLesson({
         options: [
           {
             label: "Campaign copy",
-            reading: "a rubric of the brand rules",
+            reading: "a judge with the brand rules",
             spot: ["rubric", "judge"],
           },
           {
@@ -497,11 +712,6 @@ export default defineLesson({
         prompt: "The work is",
         task: "Pick each kind of work. Find the work where a real pass or fail is still possible.",
       },
-      metrics: {
-        caught: 4,
-        control: "four controls and the source",
-        trust: "it agrees with a person",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -516,11 +726,11 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         human("reviewer", { at: [4, 2], label: "Reviewer" }),
         repository("cited", { at: [5, 2], block: "sheets", label: "Source" }),
         repository("ledger", { at: [2, 3], block: "ledger", label: "Ledger" }),
-        gate("tieout", { at: [3, 3], label: "Tie-out" }),
+        check("tieout", { at: [3, 3], label: "Tie-out" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "draft", { label: "writes" }),
         link("graded", "draft", "judge", { label: "is graded" }),
@@ -535,9 +745,9 @@ export default defineLesson({
     },
     {
       body: [
-        "Most office work has no check that returns pass or fail. A score from one to ten does not say what to fix.",
-        "Use a rubric of yes-or-no items, and check the judge against the labels of a person. A person reads a sample. A tie-out computes the total again. A past case shows the differences.",
-        "A figure or a citation is a claim until someone opens the source.",
+        "Most office work has no check: no code can test it. A judge can pass or fail it, but a score from one to ten does not say what to fix.",
+        "Give the judge a rubric of yes-or-no items. A judge can be wrong, generous or fooled, so compare it with the labels of a person, and let a person read a sample. Where code can test a part, such as a total, use a check.",
+        "A figure or a citation is a claim until someone opens the source. Plant known answers that a check can find.",
       ],
       callout:
         "Next: the agent that edited the test. Where a check exists, an agent can change the check and not the work.",
@@ -550,17 +760,12 @@ export default defineLesson({
           "A no tells the writer what to fix.",
         ],
         question:
-          "Choose work of your own that has no pass or fail, such as a letter or a proposal. Write two questions with a yes or a no that a grader can answer about it.",
+          "Choose work of your own that has no pass or fail, such as a letter or a proposal. Write two questions with a yes or a no that a judge can answer about it.",
         sample:
           "For a reply to a complaint. Does the reply name what went wrong, in the words of the customer? Does the reply say what we do next, and on which day?",
       },
       id: "recap",
       label: "What to keep",
-      metrics: {
-        caught: 4,
-        control: "four controls and the source",
-        trust: "it agrees with a person",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1] }),
@@ -575,11 +780,11 @@ export default defineLesson({
           block: "checklist",
           label: "Rubric",
         }),
-        agent("judge", { at: [4, 1], label: "Judge" }),
+        judge("judge", { at: [4, 1], label: "Judge" }),
         human("reviewer", { at: [4, 2], label: "Reviewer" }),
         repository("cited", { at: [5, 2], block: "sheets", label: "Source" }),
         repository("ledger", { at: [2, 3], block: "ledger", label: "Ledger" }),
-        gate("tieout", { at: [3, 3], label: "Tie-out" }),
+        check("tieout", { at: [3, 3], label: "Tie-out" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "draft", { label: "writes" }),
         link("graded", "draft", "judge", { label: "is graded" }),

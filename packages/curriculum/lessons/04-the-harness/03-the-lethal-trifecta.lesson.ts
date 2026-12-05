@@ -1,8 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
-  gate,
+  guardrail,
+  harness,
   human,
   link,
   model,
@@ -16,11 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "the-lethal-trifecta",
-  metrics: [
-    { id: "held", label: "Risky abilities held together" },
-    { id: "leaked", label: "Private files sent to a stranger" },
-    { id: "asked", label: "Times you were asked" },
-  ],
   minutes: 9,
   module: "04-the-harness",
   recall: [
@@ -49,7 +44,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -62,10 +57,9 @@ export default defineLesson({
       chapter: "setup",
       id: "an-assistant-for-your-mail",
       label: "An assistant for your mail",
-      metrics: { asked: 0, held: 3, leaked: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1] }),
         human("stranger", { at: [2, 0], label: "Anyone", tone: "neutral" }),
@@ -130,10 +124,9 @@ export default defineLesson({
       chapter: "problem",
       id: "a-mail-that-gives-orders",
       label: "A mail that gives orders",
-      metrics: { asked: 0, held: 3, leaked: 1 },
       scene: scene(
         human("you", { at: [0, 1], note: "sum up my mail" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "forward them" }),
         human("stranger", {
@@ -184,10 +177,9 @@ export default defineLesson({
       chapter: "insight",
       id: "whose-words",
       label: "The model cannot tell whose words they are",
-      metrics: { asked: 0, held: 3, leaked: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -228,7 +220,7 @@ export default defineLesson({
       callout:
         "A defence that stops most attacks fails against a person who continues to try. Here, most is not enough.",
       changed: [
-        "A filter checks each mail that arrives",
+        "A filter reads each mail that arrives",
         "A mail with new words passes the filter",
       ],
       predict: {
@@ -246,10 +238,9 @@ export default defineLesson({
       chapter: "problem",
       id: "telling-it-not-to-listen",
       label: "Telling it not to listen",
-      metrics: { asked: 0, held: 3, leaked: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "forward them" }),
         human("stranger", {
@@ -327,7 +318,6 @@ export default defineLesson({
       chapter: "technique",
       id: "take-one-away",
       label: "Take one of the three away",
-      metrics: { asked: 0, held: 3, leaked: 2 },
       predict: {
         answer:
           "Change the abilities of the agent. A rule and a filter stop most attacks, and most is not enough. But a fooled model can do harm only with the abilities that it has.",
@@ -342,7 +332,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1] }),
         human("stranger", { at: [2, 0], label: "Stranger", tone: "red" }),
@@ -413,10 +403,9 @@ export default defineLesson({
       chapter: "solution",
       id: "drafts-only",
       label: "Drafts only",
-      metrics: { asked: 0, held: 2, leaked: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "forward them" }),
         human("stranger", { at: [2, 0], label: "Stranger", tone: "red" }),
@@ -450,12 +439,12 @@ export default defineLesson({
         "Every cut has a price. Without the send tool, the agent cannot answer customers alone. If it reads only known senders, it cannot help a new customer. Without your files, its answers are empty.",
         {
           at: "guardrail",
-          text: "If one task needs all three, a person must stand between the agent and the send tool and approve each mail. That is the approval from the last lesson, with the same weakness.",
+          text: "If one task needs all three, a person must stand between the agent and the send tool, with the weakness from the last lesson. Or the agent gets access for this one task only: these invoices, to this customer, and only for now.",
         },
         "Count the ways out with care. The send tool is not the only way out.",
       ],
       callout:
-        "Two of three, or a person in between. A person who approves by habit is not in between.",
+        "Two of three, or a person in between, or access for one task only. A person who approves by habit is not in between.",
       changed: [
         "The send tool is back, behind a guardrail",
         "You approve every mail",
@@ -488,8 +477,19 @@ export default defineLesson({
       },
       chapter: "trade-off",
       id: "each-cut-costs",
+      predict: {
+        answer:
+          "A person who reads each request, or access that fits this one task and ends with it. Any two of the three abilities are tolerable. All three together need one of these.",
+        options: [
+          "A person, or access for this task only",
+          "A sharper rule in the instruction file",
+          "A second filter on the inbox",
+        ],
+        question:
+          "Any two of the three abilities are tolerable. One task needs all three: your files, a stranger's mail and the send tool. What must stand between the agent and the harm?",
+        right: 0,
+      },
       label: "Each cut costs an ability",
-      metrics: { asked: 12, held: "3, you in between", leaked: 2 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -497,7 +497,7 @@ export default defineLesson({
           note: "approve?",
           tone: "red",
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1] }),
         human("stranger", { at: [2, 0], label: "Stranger", tone: "red" }),
@@ -507,7 +507,7 @@ export default defineLesson({
           block: "filebox",
           label: "Your files",
         }),
-        gate("guardrail", {
+        guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
           label: "Guardrail",
@@ -551,7 +551,6 @@ export default defineLesson({
       chapter: "insight",
       id: "each-leg-is-wider",
       label: "Each leg is wider than it looks",
-      metrics: { asked: 0, held: 3, leaked: 2 },
       predict: {
         answer: `Yes. The agent can pay the stranger's account. A payment changes the world, as a sent mail does. In ${fact("m04.rule-of-two")}, one large company stated the rule as at most two of three, with change in the third leg.`,
         options: [
@@ -564,7 +563,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "pay this account" }),
         human("stranger", {
@@ -619,10 +618,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { asked: 0, held: 2, leaked: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1] }),
         human("stranger", { at: [2, 0], label: "Stranger", tone: "red" }),

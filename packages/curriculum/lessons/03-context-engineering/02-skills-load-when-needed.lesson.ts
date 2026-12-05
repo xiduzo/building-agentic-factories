@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   instructions,
   link,
@@ -14,11 +14,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "skills-load-when-needed",
-  metrics: [
-    { id: "always", label: "Sent with every call", unit: "tokens" },
-    { id: "loaded", label: "Loaded for this task", unit: "tokens" },
-    { id: "known", label: "Procedures the agent knows" },
-  ],
   minutes: 8,
   module: "03-context-engineering",
   recall: [
@@ -60,10 +55,9 @@ export default defineLesson({
       chapter: "setup",
       id: "know-how-in-one-file",
       label: "All the know-how in one file",
-      metrics: { always: 9000, known: 3, loaded: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           label: "Instruction file",
@@ -116,10 +110,9 @@ export default defineLesson({
         task: "The numbers are an example. Add ten procedures to the file. Then go down to one. Look at the unused context each time.",
         unit: "tokens",
       },
-      metrics: { always: 9000, known: 3, loaded: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -164,7 +157,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-shelf-of-skills",
       label: "A shelf of skills",
-      metrics: { always: 600, known: 3, loaded: 0 },
       predict: {
         answer:
           "Only that the procedure exists and when to use it. One line is enough until the task comes. With no line, the model cannot ask for the procedure.",
@@ -179,7 +171,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", {
           at: [2, 0],
@@ -254,7 +246,6 @@ export default defineLesson({
         prompt: "You ask for",
         task: "Pick each ask. Find the ask for which the harness loads nothing from the shelf.",
       },
-      metrics: { always: 600, known: 3, loaded: 2000 },
       predict: {
         answer:
           "Only the report skill loads in full. The model sees from the descriptions that this skill fits, and it asks the harness for it.",
@@ -269,7 +260,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
         contextWindow("input", {
@@ -310,10 +301,9 @@ export default defineLesson({
       chapter: "technique",
       id: "layers-inside-a-skill",
       label: "Layers inside a skill",
-      metrics: { always: 600, known: 3, loaded: 2300 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
         instructions("template", {
@@ -345,7 +335,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "A skill is still advice: the model reads it and can ignore parts of it.",
+          text: "A skill is still advice, as the instruction file is. The model reads it and can skip parts of it. A skill changes the odds, but it stops nothing.",
         },
         "A skill from a different person holds their instructions, and possibly their programs. These run in your agent. Read the skill first.",
       ],
@@ -386,7 +376,6 @@ export default defineLesson({
         prompt: "The line of the report skill says",
         task: "You ask for the monthly report. Pick each line. Find the line that makes the skill load.",
       },
-      metrics: { always: 600, known: 3, loaded: 0 },
       predict: {
         answer:
           "The model sees no match, so it does not ask for the skill. The instructions stay on the shelf, and the agent works without them.",
@@ -401,7 +390,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", {
           at: [2, 0],
@@ -437,10 +426,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { always: 600, known: 3, loaded: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),

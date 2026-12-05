@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
   link,
@@ -14,12 +14,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "review-the-plan",
-  metrics: [
-    { id: "first", label: "Lines in your first review" },
-    { id: "wrong", label: "Lines built on a wrong choice" },
-    { id: "wait", label: "Wait before work starts", unit: "min" },
-    { id: "caught", label: "The wrong choice is caught" },
-  ],
   minutes: 9,
   module: "05-proving-the-work",
   recall: [
@@ -63,13 +57,12 @@ export default defineLesson({
       chapter: "setup",
       id: "green-checks-a-large-change",
       label: "Green checks, a large change",
-      metrics: { caught: "—", first: 2000, wait: 0, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0.9 }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks", tone: "green" }),
+        check("checks", { at: [4, 2], label: "Checks", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "diff", { label: "writes" }),
         link("checked", "diff", "checks", { label: "is tested" }),
@@ -98,7 +91,6 @@ export default defineLesson({
       chapter: "problem",
       id: "too-much-to-read",
       label: "Too much to read",
-      metrics: { caught: "after weeks", first: 2000, wait: 0, wrong: 600 },
       predict: {
         answer:
           "You read the start, scroll through the rest and approve. Nobody can read that much with care every day. You know this from approval fatigue.",
@@ -128,7 +120,7 @@ export default defineLesson({
           note: "wrong choice inside",
           tone: "red",
         }),
-        gate("checks", { at: [4, 2], label: "Checks", tone: "green" }),
+        check("checks", { at: [4, 2], label: "Checks", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "diff", { label: "writes" }),
         link("checked", "diff", "checks", { label: "is tested" }),
@@ -141,7 +133,7 @@ export default defineLesson({
       body: [
         {
           at: "plan",
-          text: "You know plan mode from the lesson on hooks. The harness blocks edits, and the agent first writes a plan of one page. A wrong line in a plan becomes hundreds of wrong lines of work.",
+          text: "You know plan mode from the lesson on hooks. A guardrail in the harness blocks edits, and the agent first writes a plan of one page. A wrong line in a plan becomes hundreds of wrong lines of work.",
         },
         {
           at: "you",
@@ -158,7 +150,6 @@ export default defineLesson({
       chapter: "technique",
       id: "ask-for-the-plan-before-the-work",
       label: "A plan first, as in plan mode",
-      metrics: { caught: "—", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         agent("agent", { at: [2, 1] }),
@@ -171,7 +162,7 @@ export default defineLesson({
         }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks" }),
+        check("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", {
@@ -225,7 +216,6 @@ export default defineLesson({
         prompt: "The line of the plan",
         task: "Pick each line of the plan. Find the line where one choice steers the rest of the work.",
       },
-      metrics: { caught: "—", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
@@ -238,7 +228,7 @@ export default defineLesson({
         }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks" }),
+        check("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", {
@@ -272,7 +262,6 @@ export default defineLesson({
       chapter: "technique",
       id: "read-the-assumptions",
       label: "Read the assumptions",
-      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       predict: {
         answer:
           "That the list in the folder is this year's list. Nothing in the plan says which year the list is from, and last year's list is in the same folder.",
@@ -298,7 +287,7 @@ export default defineLesson({
         }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks" }),
+        check("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", {
@@ -355,7 +344,6 @@ export default defineLesson({
         ],
         task: "Switch on what the plan lists. Find the plan in which the old price list has the most places to show.",
       },
-      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
@@ -369,7 +357,7 @@ export default defineLesson({
         }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0, note: "empty" }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 2],
           highlight: true,
           label: "Checks",
@@ -435,7 +423,6 @@ export default defineLesson({
         prompt: "The mistake is",
         task: "Pick each mistake. Find a mistake that your review of the plan cannot catch.",
       },
-      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       predict: {
         answer:
           "Nothing yet. The plan is advice to the agent, and the work comes after your review.",
@@ -466,7 +453,7 @@ export default defineLesson({
           tone: "amber",
         }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 2],
           highlight: true,
           label: "Checks",
@@ -499,7 +486,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "what-nobody-has-measured-yet",
       label: "What nobody measured yet",
-      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "waits" }),
         agent("agent", { at: [2, 1] }),
@@ -513,7 +499,7 @@ export default defineLesson({
         }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0.2 }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks" }),
+        check("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", {
@@ -538,14 +524,13 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { caught: "before the work", first: 50, wait: 10, wrong: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
         instructions("plan", { at: [2, 0], block: "checklist", label: "Plan" }),
         queue("diff", { at: [2, 2], label: "Diff", level: 0.9 }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("checks", { at: [4, 2], label: "Checks" }),
+        check("checks", { at: [4, 2], label: "Checks" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", { label: "you read" }),

@@ -13,12 +13,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "worktrees-and-the-session-ceiling",
-  metrics: [
-    { id: "agents", label: "Agents running" },
-    { id: "lost", label: "Edits overwritten" },
-    { id: "conflicts", label: "Conflicts at the merge" },
-    { id: "waiting", label: "Sessions waiting for you" },
-  ],
   minutes: 8,
   module: "07-many-agents",
   recall: [
@@ -60,7 +54,6 @@ export default defineLesson({
       chapter: "setup",
       id: "one-agent-six-changes",
       label: "One agent, six changes",
-      metrics: { agents: 1, conflicts: 0, lost: 0, waiting: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "waiting" }),
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.05 }),
@@ -94,7 +87,6 @@ export default defineLesson({
       chapter: "problem",
       id: "three-agents-one-folder",
       label: "Three agents, one folder",
-      metrics: { agents: 3, conflicts: 0, lost: 1, waiting: 1 },
       predict: {
         answer:
           "An edit can be lost, or the two edits mix into a broken file. The folder keeps one copy of each file, and nothing makes the agents take turns.",
@@ -153,7 +145,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-copy-for-each-agent",
       label: "A working copy for each agent",
-      metrics: { agents: 3, conflicts: 0, lost: 1, waiting: 1 },
       predict: {
         answer:
           "Its own copy of the files. When each agent writes in a separate folder, no save can replace the work of another agent.",
@@ -227,7 +218,6 @@ export default defineLesson({
       chapter: "solution",
       id: "nothing-is-overwritten",
       label: "Nothing is overwritten",
-      metrics: { agents: 3, conflicts: 0, lost: 0, waiting: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.3 }),
@@ -319,7 +309,6 @@ export default defineLesson({
         prompt: "Merge these branches",
         task: "Pick each group of branches. Find the group that the repository can merge without your help.",
       },
-      metrics: { agents: 3, conflicts: 1, lost: 0, waiting: 2 },
       predict: {
         answer:
           "Someone must read both versions and decide. The repository cannot choose between two changes to the same lines. The clash did not go away. It moved.",
@@ -395,7 +384,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-limit-is-you",
       label: "The limit is you",
-      metrics: { agents: 3, conflicts: 1, lost: 0, waiting: 3 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -492,7 +480,6 @@ export default defineLesson({
         ],
         task: "Set the two switches. Find the one case in which the work of one more agent gets used without a new problem.",
       },
-      metrics: { agents: 3, conflicts: 1, lost: 0, waiting: 3 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.95 }),
@@ -546,7 +533,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { agents: 3, conflicts: 1, lost: 0, waiting: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.5 }),

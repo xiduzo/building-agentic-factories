@@ -1,12 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   app,
+  guardrail,
   human,
   instructions,
   link,
   model,
   packet,
   queue,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -14,12 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "dials-and-shapes",
-  metrics: [
-    { id: "time", label: "Time per mail", unit: "seconds" },
-    { id: "cost", label: "Cost per mail", unit: "cents" },
-    { id: "unreadable", label: "Replies the program cannot read, per hundred" },
-    { id: "wrong", label: "Mails filed wrong, per hundred" },
-  ],
   minutes: 10,
   module: "01-the-model-call",
   recall: [
@@ -47,7 +43,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -63,12 +59,11 @@ export default defineLesson({
       chapter: "setup",
       id: "a-program-reads-the-reply",
       label: "A program reads the reply",
-      metrics: { cost: "—", time: "—", unreadable: "—", wrong: "—" },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.3 }),
         app("app", { at: [1, 1], label: "App" }),
         model("model", { at: [2, 1] }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -97,7 +92,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-full-treatment",
       label: "Every mail gets the full treatment",
-      metrics: { cost: 2, time: 20, unreadable: 3, wrong: 2 },
       scene: scene(
         queue("mails", {
           at: [0, 1],
@@ -109,7 +103,7 @@ export default defineLesson({
         }),
         app("app", { at: [1, 1], label: "App" }),
         model("model", { at: [2, 1], highlight: true, note: "thinks long" }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -139,7 +133,6 @@ export default defineLesson({
       chapter: "technique",
       id: "the-effort-dial",
       label: "The effort dial",
-      metrics: { cost: 0.3, time: 3, unreadable: 3, wrong: "?" },
       predict: {
         answer:
           "Tell the model how much effort to use. Low effort fits simple mails: each reply comes sooner and costs less.",
@@ -163,7 +156,7 @@ export default defineLesson({
           tone: "green",
         }),
         model("model", { at: [2, 1], note: "thinks briefly" }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -212,7 +205,6 @@ export default defineLesson({
         prompt: "The effort is",
         task: "The readings are an example for these mails. Pick each level. Find the lowest level that still files the mails well.",
       },
-      metrics: { cost: 0.3, time: 3, unreadable: 3, wrong: 9 },
       predict: {
         answer:
           "The model can file the mail as a plain question. With less thinking, it can miss the hard part of a mail.",
@@ -236,7 +228,7 @@ export default defineLesson({
           tone: "red",
         }),
         model("model", { at: [2, 1] }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -281,7 +273,6 @@ export default defineLesson({
         start: 0,
         task: "The readings are an example. Start at the strongest model. Then swap down. Find the cheapest model that still files the mails well.",
       },
-      metrics: { cost: 1.5, time: 8, unreadable: 3, wrong: 2 },
       predict: {
         answer:
           "Start with the strongest model. It shows what is possible and gives a baseline. Then you can see what each smaller model loses.",
@@ -306,7 +297,7 @@ export default defineLesson({
         }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
         model("model", { at: [2, 1] }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -353,14 +344,13 @@ export default defineLesson({
         start: 1,
         task: "The numbers are an example. Make the number of mails larger. Find how many mails your team files by hand at five hundred mails a day.",
       },
-      metrics: { cost: 0.6, time: 6, unreadable: 3, wrong: 3 },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
         app("app", { at: [1, 1], label: "App" }),
         instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
         model("model", { at: [2, 1] }),
-        app("tickets", {
+        system("tickets", {
           at: [3, 1],
           highlight: true,
           label: "Ticket system",
@@ -404,7 +394,6 @@ export default defineLesson({
       chapter: "solution",
       id: "constrain-the-output",
       label: "Constrain the output",
-      metrics: { cost: 0.6, time: 6, unreadable: 0, wrong: 3 },
       predict: {
         answer:
           "Do not only ask for the shape. Limit what the model can write, so that a reply outside the shape is not possible.",
@@ -423,14 +412,18 @@ export default defineLesson({
         instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
         model("model", { at: [2, 1] }),
-        instructions("schema", {
+        guardrail("schema", {
           at: [2, 2],
           highlight: true,
           label: "Schema",
           note: "the shape",
           tone: "green",
         }),
-        app("tickets", { at: [3, 1], label: "Ticket system", note: "reads" }),
+        system("tickets", {
+          at: [3, 1],
+          label: "Ticket system",
+          note: "reads",
+        }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),
@@ -488,19 +481,22 @@ export default defineLesson({
         prompt: "The reply has this fault",
         task: "Pick each fault. Find the fault that the schema cannot prevent.",
       },
-      metrics: { cost: 0.6, time: 6, unreadable: 0, wrong: 3 },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
         app("app", { at: [1, 1], label: "App" }),
         instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
         model("model", { at: [2, 1] }),
-        instructions("schema", {
+        guardrail("schema", {
           at: [2, 2],
           label: "Schema",
           note: "the shape",
         }),
-        app("tickets", { at: [3, 1], label: "Ticket system", note: "reads" }),
+        system("tickets", {
+          at: [3, 1],
+          label: "Ticket system",
+          note: "reads",
+        }),
         human("you", {
           at: [4, 1],
           block: "team",
@@ -521,8 +517,65 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "schema",
+          text: "Some mails name no order. But the schema needs an order number, and it has no value that means: I do not know. Thus the model must write a number, and it writes one that looks correct.",
+        },
+        {
+          at: "you",
+          text: "Give the shape an exit: a value named unknown for each field. The ticket system sends a reply with unknown to a person, and it does not file that mail.",
+        },
+        "Also, do not let the model write the order number. Let it point to the line of the mail that holds the number. Code copies the number from that line. If no such line exists, no number appears.",
+      ],
+      callout:
+        "A shape with no exit forces a guess. Let the model say unknown, and let code copy the numbers that the model points to.",
+      changed: [
+        "Each field can say unknown",
+        "A mail with unknown goes to a person",
+        "Code copies the order number",
+      ],
+      chapter: "technique",
+      id: "give-the-shape-an-exit",
+      label: "Give the shape an exit",
+      scene: scene(
+        queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
+        app("app", { at: [1, 1], label: "App" }),
+        instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
+        instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
+        model("model", { at: [2, 1], note: "points to the line" }),
+        guardrail("schema", {
+          at: [2, 2],
+          highlight: true,
+          label: "Schema",
+          note: "can say unknown",
+          tone: "green",
+        }),
+        system("tickets", {
+          at: [3, 1],
+          label: "Ticket system",
+          note: "reads",
+        }),
+        human("you", {
+          at: [4, 1],
+          block: "team",
+          highlight: true,
+          label: "Your team",
+          note: "checks unknown",
+        }),
+        link("in", "mails", "app", { label: "mail" }),
+        link("call", "app", "model", { label: "call" }),
+        link("picks", "pick", "model", { label: "picks" }),
+        link("dial", "effort", "model", { label: "sets" }),
+        link("limit", "schema", "model", { highlight: true, label: "limits" }),
+        link("reply", "model", "tickets", { label: "reply" }),
+        link("file", "tickets", "you", { highlight: true, label: "files" }),
+        packet("sorted", "file", { label: "unknown: to a person" })
+      ),
+    },
+    {
+      body: [
         "The model and the effort are dials on the call. Start with the strongest model, then swap down. Use the smallest model and the lowest effort that still do your work well.",
-        "A schema limits what the model can write. Thus a program can always read the reply. The schema guarantees the shape, not the content.",
+        "A schema limits what the model can write. Thus a program can always read the reply. The schema guarantees the shape, not the content. Give the shape an exit for unknown.",
         "A program can act on a reply in a fixed shape. A tool call is such a reply: the model asks for an action in a fixed shape.",
       ],
       callout: "Next: how a model that only writes text completes a task.",
@@ -530,19 +583,18 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { cost: 0.6, time: 6, unreadable: 0, wrong: 3 },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
         app("app", { at: [1, 1], label: "App" }),
         instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
         model("model", { at: [2, 1] }),
-        instructions("schema", {
+        guardrail("schema", {
           at: [2, 2],
           label: "Schema",
           note: "the shape",
         }),
-        app("tickets", { at: [3, 1], label: "Ticket system" }),
+        system("tickets", { at: [3, 1], label: "Ticket system" }),
         human("you", { at: [4, 1], block: "team", label: "Your team" }),
         link("in", "mails", "app", { label: "mail" }),
         link("call", "app", "model", { label: "call" }),

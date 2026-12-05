@@ -1,8 +1,10 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  guardrail,
+  harness,
   human,
+  instructions,
+  judge,
   link,
   model,
   packet,
@@ -15,11 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "approval-fatigue",
-  metrics: [
-    { id: "asked", label: "Prompts you saw" },
-    { id: "read", label: "Prompts you read" },
-    { id: "slipped", label: "Bad actions that ran" },
-  ],
   minutes: 8,
   module: "04-the-harness",
   recall: [
@@ -37,7 +34,7 @@ export default defineLesson({
     },
     {
       answer:
-        "Few questions. A check is only as strong as the attention behind it. Keep that attention for the requests that matter.",
+        "Few questions. A question to a person is only as strong as the attention behind it. Keep that attention for the requests that matter.",
       options: [
         "Few questions, so that the person reads each one",
         "A question for each action, so that nothing is missed",
@@ -48,7 +45,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -64,13 +61,12 @@ export default defineLesson({
       chapter: "setup",
       id: "every-action-asks",
       label: "Every action asks",
-      metrics: { asked: 3, read: 3, slipped: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "reads each one" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.1 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", {
+        guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
           label: "Guardrail",
@@ -119,7 +115,6 @@ export default defineLesson({
       chapter: "problem",
       id: "you-stop-reading",
       label: "You stop reading",
-      metrics: { asked: 40, read: 6, slipped: 0 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -133,9 +128,9 @@ export default defineLesson({
           label: "Prompts",
           level: 0.8,
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
@@ -176,13 +171,12 @@ export default defineLesson({
       chapter: "problem",
       id: "the-one-that-mattered",
       label: "The one that mattered",
-      metrics: { asked: 41, read: 6, slipped: 1 },
       scene: scene(
         human("you", { at: [0, 1], note: "yes", tone: "red" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "delete them" }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail", tone: "red" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail", tone: "red" }),
         tool("orders", {
           at: [2, 2],
           block: "table",
@@ -215,7 +209,7 @@ export default defineLesson({
         "So treat your attention as a budget. You can read only a few questions with care in an hour. Every routine question uses some of that budget.",
       ],
       callout:
-        "A check is only as strong as the attention behind it. Keep your attention for the few requests that matter.",
+        "A guardrail that asks a person is only as strong as the attention behind it. Keep your attention for the few requests that matter.",
       changed: ["Nothing new in the drawing. Look at the part that answers."],
       lever: {
         goal: {
@@ -234,7 +228,6 @@ export default defineLesson({
       chapter: "insight",
       id: "a-weak-layer",
       label: "Approval is a weak layer",
-      metrics: { asked: 41, read: 6, slipped: 1 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -243,9 +236,9 @@ export default defineLesson({
           tone: "red",
         }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
@@ -262,20 +255,19 @@ export default defineLesson({
       body: [
         {
           at: "approver",
-          text: "Some harnesses add an automatic approver. It is a second model. It reads each request before the request runs, and it also reads what you asked for.",
+          text: "Some harnesses add an automatic approver. It is a judge: a second model that passes or fails each request before it runs. It also reads what you asked for.",
         },
         "The approver allows routine requests. It blocks the requests that look risky: a delete of many things, data that goes out, work outside the task. A blocked request returns to the first model with the reason.",
       ],
       callout:
         "An automatic approver does not tire. The last request gets the same care as the first.",
       changed: [
-        "A second model stands behind the guardrail",
-        "The guardrail asks the second model first",
+        "A judge stands behind the guardrail",
+        "The guardrail asks the judge first",
       ],
       chapter: "technique",
       id: "a-second-model-reads",
       label: "A second model reads every request",
-      metrics: { asked: 41, read: 6, slipped: 1 },
       predict: {
         answer:
           "A second model can read every request and allow the routine ones. Only the requests that it cannot decide, or that you always want to see, reach you.",
@@ -291,11 +283,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        model("approver", {
+        judge("approver", {
           at: [1, 3],
           highlight: true,
           label: "Approver",
@@ -338,7 +330,6 @@ export default defineLesson({
       chapter: "solution",
       id: "few-prompts",
       label: "Few prompts, and you read them",
-      metrics: { asked: 1, read: 1, slipped: 1 },
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -347,11 +338,11 @@ export default defineLesson({
           tone: "green",
         }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "delete them" }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        model("approver", {
+        judge("approver", {
           at: [1, 3],
           highlight: true,
           label: "Approver",
@@ -379,7 +370,7 @@ export default defineLesson({
       body: [
         {
           at: "approver",
-          text: "The approver is a model. It judges each request, so it is not a rule that always holds. In that test it allowed the other dangerous commands. Its maker writes that it does not replace careful review where a mistake is costly.",
+          text: "The approver is a judge, and a judge can be wrong. It is not a rule that always holds. In that test it allowed the other dangerous commands. Its maker writes that it does not replace careful review where a mistake is costly.",
         },
         "The approver also blocks a harmless request now and then. And every figure in this lesson comes from the tests of one maker on its own product. Read the figures as the report of that maker.",
         "So approval cannot be the only layer. You also need a boundary around the agent for the requests that still pass.",
@@ -393,7 +384,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Only a guardrail that refuses holds every time. A person and an approver judge each request, so each of them misses some. Keep the rules that must never break in guardrails that refuse.",
+            "Only a guardrail that refuses holds every time. A person and a judge decide each request anew, so each of them misses some. Keep the rules that are costly to break in guardrails that refuse.",
           reading: "refused every time",
         },
         kind: "switches",
@@ -427,13 +418,12 @@ export default defineLesson({
       chapter: "trade-off",
       id: "it-judges-so-it-misses",
       label: "It judges, so it misses",
-      metrics: { asked: 2, read: 2, slipped: 2 },
       scene: scene(
         human("you", { at: [0, 1], note: "not asked" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", {
           at: [2, 2],
           block: "table",
@@ -441,7 +431,7 @@ export default defineLesson({
           label: "Order system",
           tone: "red",
         }),
-        model("approver", {
+        judge("approver", {
           at: [1, 3],
           highlight: true,
           label: "Approver",
@@ -463,8 +453,80 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "you",
+          text: `A question is a control only when the screen makes the person judge. One team hid false alarms in the normal queue of its skilled reviewers. The reviewers upheld ${fact("m04.planted-flags-upheld")} of them.`,
+        },
+        "Then the team changed only the guidance text: the alarm is a hint, and you must find your own evidence before you agree. More reviewers rejected the false alarms.",
+        {
+          at: "job",
+          text: "Also ask about the job, not each step. You approve one time: merge doubles and correct addresses in this list. The guardrail compares each action with that job. A delete is not in the job, so it comes back to you.",
+        },
+      ],
+      callout:
+        "Approve the job one time, and ask again only when the job changes. Make each question ask for judgment, not for a click.",
+      changed: [
+        "You approve the job, not each step",
+        "The guardrail compares each action with the job",
+      ],
+      chapter: "solution",
+      id: "approve-the-job",
+      label: "Approve the job, not the step",
+      predict: {
+        answer:
+          "It went down. The reviewers stopped taking the alarm as a decision and looked for evidence. The fix was in the question, not in the model or the people.",
+        options: ["It went down", "It stayed the same", "It went up"],
+        question:
+          "Skilled reviewers upheld many false alarms from a model. The team changed only the guidance text: the alarm is a hint, find your own evidence. What happened to the share of false alarms they upheld?",
+        right: 0,
+      },
+      scene: scene(
+        human("you", {
+          at: [0, 1],
+          highlight: true,
+          note: "approved the job",
+          tone: "green",
+        }),
+        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [2, 1] }),
+        guardrail("guardrail", {
+          at: [1, 2],
+          highlight: true,
+          label: "Guardrail",
+          note: "in the job?",
+          tone: "green",
+        }),
+        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        judge("approver", { at: [1, 3], label: "Approver" }),
+        instructions("job", {
+          at: [0, 3],
+          block: "checklist",
+          highlight: true,
+          label: "The job you approved",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "guardrail", { label: "request" }),
+        link("judge", "guardrail", "approver", { label: "asks first" }),
+        link("terms", "job", "guardrail", {
+          highlight: true,
+          label: "compares with",
+        }),
+        link("wait", "guardrail", "prompts", { dashed: true, label: "rarely" }),
+        link("show", "prompts", "you", { label: "to you" }),
+        link("pass", "guardrail", "orders", {
+          dashed: true,
+          label: "if in the job",
+        }),
+        packet("outside", "wait", { label: "delete: not in job" })
+      ),
+    },
+    {
+      body: [
         "A question to a person before every action looks safe. But people approve almost all prompts, and they read less when they get more prompts.",
-        "An automatic approver reads every request and leaves you a few questions. It is a model, so it misses some requests.",
+        "An automatic approver is a judge. It reads every request and leaves you a few questions. A judge can be wrong, so it misses some requests.",
         "Approval, by a person or by a model, is one weak layer. The guardrails that refuse and the boundaries around the agent must hold when approval fails.",
       ],
       callout:
@@ -473,15 +535,14 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { asked: 2, read: 2, slipped: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        model("approver", { at: [1, 3], label: "Approver" }),
+        judge("approver", { at: [1, 3], label: "Approver" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "guardrail", { label: "request" }),

@@ -14,12 +14,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "the-window-is-a-budget",
-  metrics: [
-    { id: "used", label: "Window used", unit: "%" },
-    { id: "lookalikes", label: "Passages that look like the answer" },
-    { id: "rule", label: "The answer follows your rule" },
-    { id: "missing", label: "Things you said that are not in the call" },
-  ],
   minutes: 8,
   module: "01-the-model-call",
   recall: [
@@ -47,7 +41,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -66,7 +60,6 @@ export default defineLesson({
       chapter: "setup",
       id: "one-long-chat",
       label: "One long chat",
-      metrics: { lookalikes: 0, missing: 0, rule: "—", used: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -112,7 +105,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-misses-the-rule",
       label: "It misses your rule with room left",
-      metrics: { lookalikes: 3, missing: 0, rule: "no", used: 34 },
       predict: {
         answer:
           "The answer can break your rule, and no warning shows. The rule is in the context, but the model can give it too little weight.",
@@ -145,8 +137,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           tone: "red",
         }),
@@ -182,7 +175,18 @@ export default defineLesson({
       chapter: "insight",
       id: "attention-is-the-budget",
       label: "Attention is the budget",
-      metrics: { lookalikes: 3, missing: 0, rule: "no", used: 34 },
+      predict: {
+        answer:
+          "The two in the middle. A model gives the most weight to the start and the end of a long context, and the least to the middle. In an agent, tool results fill most of that middle.",
+        options: [
+          "The first and the last request",
+          "The two in the middle",
+          "None, because the window has room",
+        ],
+        question:
+          "In one long message you ask for four things in a row: a place, a date, a menu and a budget. The answer leaves out two of them. Which two does it most often leave out?",
+        right: 1,
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -204,8 +208,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           tone: "red",
         }),
@@ -257,7 +262,6 @@ export default defineLesson({
         prompt: "The context holds",
         task: "Each brochure is one distractor. The tests compared none, one and four. Find the smallest number of distractors that makes the answers worse.",
       },
-      metrics: { lookalikes: 3, missing: 0, rule: "no", used: 34 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -273,8 +277,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           highlight: true,
           label: "Brochures",
           note: "also on travel",
@@ -317,7 +322,6 @@ export default defineLesson({
       chapter: "technique",
       id: "send-less",
       label: "Send less, and send what matters",
-      metrics: { lookalikes: 0, missing: 0, rule: "—", used: 3 },
       predict: {
         answer:
           "Send less. Leave out what this question does not need. Then your rule competes with less text. A larger window does not help, because the window already had room.",
@@ -351,8 +355,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           note: "left out",
           tone: "neutral",
@@ -381,7 +386,6 @@ export default defineLesson({
       chapter: "solution",
       id: "the-focused-call",
       label: "The focused call gives the right answer",
-      metrics: { lookalikes: 0, missing: 0, rule: "yes", used: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -403,8 +407,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           note: "left out",
           tone: "neutral",
@@ -466,7 +471,6 @@ export default defineLesson({
         ],
         task: "Change the content of the brief. Find the content that gives the model all that this question needs, and no more.",
       },
-      metrics: { lookalikes: 0, missing: 1, rule: "yes", used: 3 },
       predict: {
         answer:
           "The model can propose one of those days. The call does not hold them, and the model sees only the call.",
@@ -494,8 +498,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           note: "left out",
           tone: "neutral",
@@ -533,7 +538,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { lookalikes: 0, missing: 1, rule: "yes", used: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -549,8 +553,9 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        instructions("brochures", {
+        repository("brochures", {
           at: [2, 2],
+          block: "sheets",
           label: "Brochures",
           note: "left out",
           tone: "neutral",

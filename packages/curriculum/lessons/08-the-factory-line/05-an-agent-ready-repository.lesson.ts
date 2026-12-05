@@ -1,14 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
   link,
+  machine,
   packet,
   queue,
   repository,
-  sandbox,
   station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -17,12 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "an-agent-ready-repository",
-  metrics: [
-    { id: "success", label: "Runs that end in success, of ten" },
-    { id: "blocked", label: "Runs that end blocked, of ten" },
-    { id: "setup", label: "Time to a working machine", unit: "min" },
-    { id: "round", label: "Time for one round of checks", unit: "min" },
-  ],
   minutes: 10,
   module: "08-the-factory-line",
   recall: [
@@ -67,11 +61,10 @@ export default defineLesson({
       chapter: "setup",
       id: "count-how-runs-end",
       label: "Count how the runs end",
-      metrics: { blocked: 4, round: 40, setup: "—", success: 3 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", {
           at: [3, 1],
           highlight: true,
@@ -79,7 +72,7 @@ export default defineLesson({
         }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         station("setup", { at: [3, 2], label: "Setup" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("blocked", {
           at: [5, 2],
@@ -117,11 +110,10 @@ export default defineLesson({
       chapter: "problem",
       id: "the-machine-cannot-start-the-shop",
       label: "Blocked: the shop does not start",
-      metrics: { blocked: 4, round: 40, setup: "never", success: 3 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1], note: "which password?" }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         station("setup", {
@@ -131,7 +123,7 @@ export default defineLesson({
           note: "steps by hand",
           tone: "red",
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("blocked", {
           at: [5, 2],
@@ -198,7 +190,6 @@ export default defineLesson({
         ],
         task: "The switches start as in the blocked run. Change one switch at a time. Find if one change is sufficient.",
       },
-      metrics: { blocked: 1, round: 40, setup: 3, success: 5 },
       predict: {
         answer:
           "Write the setup as a program in the repository: one command that installs everything and starts the shop with test data. Secrets come from a store, so no step needs a person.",
@@ -214,9 +205,8 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           label: "Machine",
           note: "shop runs",
         }),
@@ -229,7 +219,7 @@ export default defineLesson({
           note: "one command",
           tone: "green",
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("blocked", { at: [5, 2], label: "Blocked", level: 0.1 }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
@@ -276,7 +266,6 @@ export default defineLesson({
         start: 8,
         task: "The numbers are an example. The full suite takes forty minutes. Find how many tries fit in that time when one round takes two minutes.",
       },
-      metrics: { blocked: 1, round: 2, setup: 3, success: 6 },
       predict: {
         answer:
           "The fast checks. The format step and simple rules answer in seconds on the machine. The full suite runs one time, at the end.",
@@ -292,11 +281,11 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 1],
           highlight: true,
           label: "Checks",
@@ -326,7 +315,7 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "Make the rule a check. Write its error message for the reader who gets it: pages must not read the database, use the order service.",
+          text: "Make the rule a check. A line in the instruction file is only advice, and the agent can ignore it. Write its error message for the reader who gets it: pages must not read the database, use the order service.",
         },
         {
           at: "agent",
@@ -368,7 +357,6 @@ export default defineLesson({
         prompt: "The error message says",
         task: "Pick each message. Find what each one leaves for the agent to guess.",
       },
-      metrics: { blocked: 1, round: 2, setup: 3, success: 7 },
       predict: {
         answer:
           "Make the rule a check. The check finds the error in seconds, and its message tells the agent the rule and the repair.",
@@ -384,11 +372,11 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1], highlight: true, note: "repairs it" }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 1],
           highlight: true,
           label: "Checks",
@@ -433,11 +421,10 @@ export default defineLesson({
       chapter: "technique",
       id: "a-short-map",
       label: "A short map that points to deeper documents",
-      metrics: { blocked: 1, round: 2, setup: 3, success: 8 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", {
           at: [3, 0],
@@ -452,7 +439,7 @@ export default defineLesson({
           note: "when needed",
         }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
@@ -478,7 +465,6 @@ export default defineLesson({
       chapter: "insight",
       id: "what-helps-agents-helps-people",
       label: "What helps agents also helps people",
-      metrics: { blocked: 1, round: 2, setup: 3, success: 8 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
@@ -487,12 +473,12 @@ export default defineLesson({
           highlight: true,
           label: "New colleague",
         }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         instructions("docs", { at: [4, 0], label: "Deeper documents" }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
@@ -527,12 +513,11 @@ export default defineLesson({
       chapter: "trade-off",
       id: "work-that-does-not-finish",
       label: "Real work, and it does not finish",
-      metrics: { blocked: 1, round: 4, setup: 3, success: 7 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1], note: "copies what it finds" }),
         human("newcomer", { at: [1, 2], label: "New colleague" }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", {
           at: [3, 1],
           highlight: true,
@@ -548,7 +533,7 @@ export default defineLesson({
           tone: "amber",
         }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
-        gate("checks", { at: [4, 1], label: "Checks", note: "slower again" }),
+        check("checks", { at: [4, 1], label: "Checks", note: "slower again" }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { highlight: true, label: "copy of" }),
@@ -571,17 +556,16 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { blocked: 1, round: 2, setup: 3, success: 8 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("agent", { at: [1, 1] }),
         human("newcomer", { at: [1, 2], label: "New colleague" }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("repo", { at: [3, 1], label: "Repository" }),
         instructions("file", { at: [3, 0], label: "Instruction file" }),
         instructions("docs", { at: [4, 0], label: "Deeper documents" }),
         station("setup", { at: [3, 2], label: "Setup" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),

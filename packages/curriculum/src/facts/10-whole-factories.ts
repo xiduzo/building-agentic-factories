@@ -101,4 +101,16 @@ export const FACTS_10 = {
     value: "uses this job as its example of an agent",
     volatility: "fast",
   },
+  "m10.judge-agreement": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=yH7_SIIgI-Y",
+    },
+    value:
+      "about 55 percent on the weakest work and about 80 percent on the best work",
+    volatility: "evergreen",
+  },
 } as const satisfies FactRegistry;

@@ -1,13 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
   human,
   instructions,
   link,
   packet,
   repository,
+  script,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -15,21 +15,15 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "the-factory-that-improves-itself",
-  metrics: [
-    { id: "cleanup", label: "Days a week people clean up" },
-    { id: "rules", label: "Rules in force" },
-    { id: "load", label: "Proposals a person reads per task" },
-    { id: "found", label: "Faults found in the factory's own checks" },
-  ],
   minutes: 10,
   module: "10-whole-factories",
   recall: [
     {
       answer:
-        "A person or an outside checker. A factory cannot be the only judge of its own checks.",
+        "A person or an outside tester. A factory cannot be the only judge of its own checks.",
       options: [
         "The factory, if its checks pass",
-        "A person, or a checker from outside the factory",
+        "A person, or a tester from outside the factory",
         "Nobody",
       ],
       question:
@@ -49,7 +43,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -68,7 +62,6 @@ export default defineLesson({
       chapter: "problem",
       id: "cleanup-by-hand",
       label: "Cleanup by hand does not scale",
-      metrics: { cleanup: 1, found: "—", load: 0, rules: 0 },
       scene: scene(
         human("person", {
           at: [0, 1],
@@ -77,7 +70,7 @@ export default defineLesson({
           note: "clean by hand",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         repository("product", {
           at: [3, 1],
           block: "page",
@@ -107,7 +100,6 @@ export default defineLesson({
       chapter: "solution",
       id: "cleanup-agents",
       label: "Cleanup agents",
-      metrics: { cleanup: 0.1, found: "—", load: 0, rules: 5 },
       predict: {
         answer:
           "Agents. Scheduled agents look for departures from written principles and open small fixes. People check and merge the fixes.",
@@ -123,7 +115,7 @@ export default defineLesson({
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", {
           at: [3, 2],
@@ -146,7 +138,7 @@ export default defineLesson({
       body: [
         {
           at: "rules",
-          text: "When a task fails a check, an agent writes the symptom, the cause and a rule. Each agent reads the rules before it starts. Useful rules go to other projects too.",
+          text: "When a task fails a check, an agent writes the symptom, the cause and a rule. Each agent reads the rules first. A rule is advice. Where code can test a rule, also make it a check.",
         },
         {
           at: "factory",
@@ -167,11 +159,11 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The loop needs all three parts. A rule that nobody reads changes nothing, and a factory that changes itself has no person at the gate.",
-          reading: "the factory learns, and a person keeps the gate",
+            "The loop needs all three parts. A rule that nobody reads changes nothing, and a factory that changes itself has no person to approve the change.",
+          reading: "the factory learns, and a person approves its changes",
         },
         kind: "switches",
-        otherwise: "the factory learns, and a person keeps the gate",
+        otherwise: "the factory learns, and a person approves its changes",
         outcome: "Result",
         prompt: "The loop has",
         rules: [
@@ -179,7 +171,7 @@ export default defineLesson({
           { off: [1], reading: "the next agent repeats the failure" },
           {
             off: [2],
-            reading: "the factory changes itself with no person at the gate",
+            reading: "the factory changes itself, and no person approves",
           },
         ],
         switches: [
@@ -189,7 +181,6 @@ export default defineLesson({
         ],
         task: "Set the three switches. Find what goes wrong when one switch is off. Then find the state with no problem left.",
       },
-      metrics: { cleanup: 0.1, found: "—", load: 0.4, rules: 40 },
       predict: {
         answer:
           "Write each failure as a rule that each later agent reads. Let agents propose changes to the factory itself, and let only a person apply them.",
@@ -216,8 +207,8 @@ export default defineLesson({
           tone: "green",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        script("factory", { at: [1, 0], label: "Factory scripts" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
         link("work", "person", "builder", { label: "work" }),
@@ -268,7 +259,6 @@ export default defineLesson({
         start: 2,
         task: "The numbers are an example: one and a half proposals for each delivered task. Deliver as many tasks as you can. Look at the load on the person.",
       },
-      metrics: { cleanup: 0.1, found: "—", load: 1.5, rules: 100 },
       scene: scene(
         human("person", {
           at: [0, 1],
@@ -285,8 +275,8 @@ export default defineLesson({
           tone: "amber",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        script("factory", { at: [1, 0], label: "Factory scripts" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
         link("work", "person", "builder", { label: "work" }),
@@ -312,25 +302,19 @@ export default defineLesson({
           at: "outside",
           text: `A second, independent agent tested the factory and found ${fact("m10.independent-found")}.`,
         },
-        "A checker built inside the factory has the blind spots of the factory. You know the fix from proving the work: a reviewer with fresh eyes, from outside.",
+        "A tester built inside the factory has the blind spots of the factory. You know the fix from proving the work: a reviewer with fresh eyes, from outside.",
       ],
       callout:
-        "A factory cannot be the only judge of its own checks. Bring a checker from outside.",
+        "A factory cannot be the only judge of its own checks. Bring a tester from outside.",
       changed: [
         "The checks of the factory have faults that it cannot see",
-        "An outside checker tests the checks",
+        "An outside tester tests the checks",
       ],
       chapter: "problem",
       id: "its-own-checks-miss",
       label: "The factory's own checks miss their own faults",
-      metrics: {
-        cleanup: 0.1,
-        found: "most, from outside",
-        load: 1.5,
-        rules: 100,
-      },
       predict: {
-        answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}. A checker from inside has the blind spots of the factory.`,
+        answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}. A tester from inside has the blind spots of the factory.`,
         options: [
           "The harness of the factory",
           "The independent agent",
@@ -344,8 +328,8 @@ export default defineLesson({
         human("person", { at: [0, 1], block: "team", label: "People" }),
         instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
-        gate("checks", {
+        script("factory", { at: [1, 0], label: "Factory scripts" }),
+        check("checks", {
           at: [2, 1],
           highlight: true,
           label: "Checks",
@@ -355,7 +339,7 @@ export default defineLesson({
         agent("outside", {
           at: [2, 2],
           highlight: true,
-          label: "Outside checker",
+          label: "Outside tester",
           tone: "green",
         }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
@@ -380,8 +364,79 @@ export default defineLesson({
     {
       body: [
         {
+          at: "judge",
+          text: "Some loops tune the prompt of an agent by themselves. A judge agent scores the work. An agent looks for the cause of low scores and proposes an edit. The edit with the best score wins.",
+        },
+        `Thus the loop is only as good as its judge. One team compared its judge with human reviews. Agreement was ${fact("m10.judge-agreement")}. The judge saw good work well and told weak work apart badly.`,
+        {
+          at: "person",
+          text: "The team repaired the rubric, not only the model. A person still reviews each edit before it ships. This course found no controlled test that shows a gain from such a loop. Keep it under unproven.",
+        },
+      ],
+      callout:
+        "Rate the judge against people before you trust a loop that tunes itself to that judge.",
+      changed: ["A model judge scores the work", "People rate the judge"],
+      chapter: "problem",
+      id: "rate-the-judge",
+      label: "Rate the judge before you trust the loop",
+      predict: {
+        answer:
+          "What the judge rewards. Where the judge is wrong, the loop tunes the agent toward the mistake of the judge.",
+        options: [
+          "What people want",
+          "What the judge rewards",
+          "Nothing at all",
+        ],
+        question:
+          "A loop tunes an agent to the scores of a model judge. Nobody checked the judge against people. What does the agent learn?",
+        right: 1,
+      },
+      scene: scene(
+        human("person", {
+          at: [0, 1],
+          block: "team",
+          highlight: true,
+          label: "People",
+          note: "rate the judge",
+        }),
+        agent("judge", {
+          at: [0, 2],
+          highlight: true,
+          label: "Judge agent",
+          note: "scores the work",
+          tone: "amber",
+        }),
+        instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
+        agent("builder", { at: [1, 1], label: "Builder" }),
+        script("factory", { at: [1, 0], label: "Factory scripts" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
+        agent("outside", {
+          at: [2, 2],
+          label: "Outside tester",
+          tone: "green",
+        }),
+        repository("product", { at: [3, 1], block: "page", label: "Product" }),
+        agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
+        link("work", "person", "builder", { label: "work" }),
+        link("rate", "person", "judge", { highlight: true, label: "rates" }),
+        link("grade", "judge", "builder", { label: "scores" }),
+        link("read", "rules", "builder", { label: "reads" }),
+        link("build", "builder", "checks"),
+        link("learn", "checks", "rules", { label: "failure" }),
+        link("propose", "builder", "factory", {
+          dashed: true,
+          label: "proposes",
+        }),
+        link("probe", "outside", "checks", { label: "tests the checks" }),
+        link("pass", "checks", "product"),
+        link("tidy", "cleaner", "product", { label: "small fixes" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "cleaner",
-          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, rules, and changes to the factory with a person at the gate. Each rests on the own report of one team or one author.",
+          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, rules, and changes to the factory that a person approves. Each rests on the own report of one team or one author.",
         },
         {
           at: "watcher",
@@ -402,12 +457,6 @@ export default defineLesson({
       chapter: "insight",
       id: "three-kinds-of-claim",
       label: "Three kinds of claim",
-      metrics: {
-        cleanup: 0.1,
-        found: "most, from outside",
-        load: 1.5,
-        rules: 100,
-      },
       scene: scene(
         human("person", {
           at: [0, 1],
@@ -429,17 +478,16 @@ export default defineLesson({
           tone: "green",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", {
+        script("factory", {
           at: [1, 0],
-          block: "rack",
           label: "Factory scripts",
           note: "documented",
           tone: "green",
         }),
-        gate("checks", { at: [2, 1], label: "Checks", tone: "neutral" }),
+        check("checks", { at: [2, 1], label: "Checks", tone: "neutral" }),
         agent("outside", {
           at: [2, 2],
-          label: "Outside checker",
+          label: "Outside tester",
           tone: "green",
         }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
@@ -449,7 +497,7 @@ export default defineLesson({
           note: "documented",
           tone: "green",
         }),
-        app("watcher", {
+        script("watcher", {
           at: [3, 0],
           label: "Watches itself",
           note: "vendor claim",
@@ -491,12 +539,6 @@ export default defineLesson({
       chapter: "insight",
       id: "picking-its-own-work",
       label: "A factory that picks its own work is unproven",
-      metrics: {
-        cleanup: 0.1,
-        found: "most, from outside",
-        load: 1.5,
-        rules: 100,
-      },
       scene: scene(
         human("person", {
           at: [0, 1],
@@ -514,20 +556,23 @@ export default defineLesson({
         }),
         instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", {
+        script("factory", {
           at: [1, 0],
-          block: "rack",
           label: "Factory scripts",
         }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         agent("outside", {
           at: [2, 2],
-          label: "Outside checker",
+          label: "Outside tester",
           tone: "green",
         }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
-        app("watcher", { at: [3, 0], label: "Watches itself", tone: "amber" }),
+        script("watcher", {
+          at: [3, 0],
+          label: "Watches itself",
+          tone: "amber",
+        }),
         link("work", "person", "builder", { highlight: true, label: "work" }),
         link("pick", "chooser", "builder", { dashed: true, label: "?" }),
         link("read", "rules", "builder", { label: "reads" }),
@@ -548,9 +593,9 @@ export default defineLesson({
     },
     {
       body: [
-        "Cleanup agents and a loop from failure to rule are real, in the reports of the few who operate them. Both keep a person at the gate, and the load on that person grows.",
-        "The own checks of a factory miss their own faults, and an independent checker finds them. A factory that picks its own work is unproven.",
-        "One thing held across the whole course. To make work became cheap, and to prove it stayed hard.",
+        "Cleanup agents and a loop from failure to rule are real, in the reports of the few who operate them. Both keep a person who approves, and the load on that person grows.",
+        "The own checks of a factory miss their own faults, and an independent tester finds them. Rate a judge against people before a loop tunes to it. A factory that picks its own work is unproven.",
+        "One thing held across the whole course. To make work became cheap, and to prove it stayed hard. So put each rule where its risk needs it: advice, guardrail, check, judge or a person.",
       ],
       callout:
         "Keep the judge out of the reach of the builder. Read what a mistake would make costly. Keep a named person responsible. That is the course.",
@@ -558,21 +603,15 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        cleanup: 0.1,
-        found: "most, from outside",
-        load: 1.5,
-        rules: 100,
-      },
       scene: scene(
         human("person", { at: [0, 1], block: "team", label: "People" }),
         instructions("rules", { at: [2, 0], label: "Rules", tone: "green" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
-        app("factory", { at: [1, 0], block: "rack", label: "Factory scripts" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        script("factory", { at: [1, 0], label: "Factory scripts" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         agent("outside", {
           at: [2, 2],
-          label: "Outside checker",
+          label: "Outside tester",
           tone: "green",
         }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),

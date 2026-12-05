@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   instructions,
   link,
@@ -14,13 +14,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "writing-a-skill",
-  metrics: [
-    { id: "explained", label: "Times you explained it" },
-    { id: "always", label: "Sent with every call", unit: "tokens" },
-    { id: "loaded", label: "Loaded for this task", unit: "tokens" },
-    { id: "fires", label: "Loads when it should" },
-    { id: "tests", label: "Tests that pass" },
-  ],
   minutes: 9,
   module: "03-context-engineering",
   recall: [
@@ -61,10 +54,9 @@ export default defineLesson({
       chapter: "setup",
       id: "the-task-you-keep-explaining",
       label: "The task you keep explaining",
-      metrics: { always: 300, explained: 6, fires: "—", loaded: 0, tests: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1] }),
@@ -94,7 +86,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-lives-in-your-head",
       label: "It lives in your head",
-      metrics: { always: 300, explained: 7, fires: "—", loaded: 0, tests: "—" },
       predict: {
         answer:
           "The agent does what seems likely. It keeps nothing from last Friday, and it cannot know that you left a step out.",
@@ -109,7 +100,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "again" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", {
@@ -170,13 +161,6 @@ export default defineLesson({
         ],
         task: "Each switch is one kind of test. Find the set that catches each way in which the skill can fail.",
       },
-      metrics: {
-        always: 300,
-        explained: 7,
-        fires: "—",
-        loaded: 0,
-        tests: "2 of 6",
-      },
       predict: {
         answer:
           "Before the body. A run with no skill shows what fails today, so you write only what fixes it. The same tests show later that the skill works.",
@@ -191,12 +175,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
           highlight: true,
-          label: "Tests",
+          label: "Test cases",
           note: "asks and near misses",
           tone: "green",
         }),
@@ -263,13 +247,6 @@ export default defineLesson({
         ],
         task: "Each switch is one line in the body. Find the shortest body that leaves the agent no step to guess.",
       },
-      metrics: {
-        always: 300,
-        explained: 7,
-        fires: "—",
-        loaded: 0,
-        tests: "2 of 6",
-      },
       predict: {
         answer:
           "Do the task one time with the agent and keep the things that you had to say. A thing that the agent did right without help needs no line.",
@@ -284,11 +261,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
-          label: "Tests",
+          label: "Test cases",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
@@ -362,13 +339,6 @@ export default defineLesson({
         prompt: "You ask for",
         task: "The skill has the description from the text. Pick each ask. Find the ask that does not load the skill.",
       },
-      metrics: {
-        always: 360,
-        explained: 8,
-        fires: "yes",
-        loaded: 900,
-        tests: "6 of 6",
-      },
       predict: {
         answer:
           "What the skill does and when to use it, in the words that people use when they ask for that task.",
@@ -383,11 +353,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
-          label: "Tests",
+          label: "Test cases",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
@@ -462,13 +432,6 @@ export default defineLesson({
         prompt: "The description says",
         task: "You test two asks: the Friday update and a contract mail. Pick each description. Find the description that passes both tests.",
       },
-      metrics: {
-        always: 360,
-        explained: 8,
-        fires: "too often",
-        loaded: 900,
-        tests: "4 of 6",
-      },
       predict: {
         answer:
           "The skill loads, because a contract mail is writing for a client. Then the steps for the weekly update steer a task that they do not fit.",
@@ -483,12 +446,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
           highlight: true,
-          label: "Tests",
+          label: "Test cases",
           note: "near misses fail",
           tone: "red",
         }),
@@ -568,21 +531,14 @@ export default defineLesson({
         prompt: "A real ask did not load the skill. You",
         task: "Pick each way. Find the way that keeps the fix.",
       },
-      metrics: {
-        always: 360,
-        explained: 8,
-        fires: "yes",
-        loaded: 1100,
-        tests: "7 of 7",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
           highlight: true,
-          label: "Tests",
+          label: "Test cases",
           note: "one more ask",
           tone: "green",
         }),
@@ -622,20 +578,13 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        always: 360,
-        explained: 8,
-        fires: "yes",
-        loaded: 0,
-        tests: "7 of 7",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
-          label: "Tests",
+          label: "Test cases",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", { at: [2, 0], label: "Update skill" }),

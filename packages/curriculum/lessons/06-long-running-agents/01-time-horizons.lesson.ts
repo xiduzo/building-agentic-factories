@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
   link,
@@ -16,12 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "time-horizons",
-  metrics: [
-    { id: "handed", label: "Jobs handed over" },
-    { id: "right", label: "Came back right" },
-    { id: "size", label: "Job size for a person" },
-    { id: "reading", label: "How you read the figure" },
-  ],
   minutes: 9,
   module: "06-long-running-agents",
   recall: [
@@ -69,7 +63,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-number-in-a-headline",
       label: "A number in a headline",
-      metrics: { handed: 10, reading: "a promise", right: 0, size: "a week" },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("figure", {
@@ -112,7 +105,6 @@ export default defineLesson({
       chapter: "technique",
       id: "how-the-number-is-made",
       label: "How the number is made",
-      metrics: { handed: 10, reading: "a promise", right: 0, size: "a week" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("suite", {
@@ -161,12 +153,6 @@ export default defineLesson({
       chapter: "problem",
       id: "half-means-half",
       label: "Half means half",
-      metrics: {
-        handed: 10,
-        reading: "a coin flip",
-        right: 5,
-        size: "a week",
-      },
       predict: {
         answer:
           "At most about five. At the horizon, the agent succeeds on half of the test tasks. Your own jobs can do worse.",
@@ -225,12 +211,6 @@ export default defineLesson({
       chapter: "problem",
       id: "a-persons-hours",
       label: "The hours are a person's hours",
-      metrics: {
-        handed: 10,
-        reading: "a person's hours",
-        right: 5,
-        size: "a week",
-      },
       predict: {
         answer:
           "The time that a skilled person needs for the task. The group records that time for each test task.",
@@ -290,12 +270,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-range-is-wide",
       label: "The range is very wide",
-      metrics: {
-        handed: 10,
-        reading: "a wide range",
-        right: 5,
-        size: "a week",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("suite", {
@@ -376,12 +350,6 @@ export default defineLesson({
         ],
         task: "The switches describe a test task. Change them to describe one of your own jobs. Read the result.",
       },
-      metrics: {
-        handed: 10,
-        reading: "clean tasks only",
-        right: 5,
-        size: "a week",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("suite", {
@@ -450,12 +418,6 @@ export default defineLesson({
         start: 1,
         task: "You have ten jobs of one work week each. Cut each job into more pieces. Find the cut that gives pieces of half a day.",
       },
-      metrics: {
-        handed: 100,
-        reading: "a direction",
-        right: 90,
-        size: "half a day",
-      },
       predict: {
         answer:
           "Shorter. Success falls as tasks get longer, so a higher success rate needs shorter tasks. Then count your own results, because your work is different from the test tasks.",
@@ -482,7 +444,7 @@ export default defineLesson({
           tone: "green",
         }),
         agent("agent", { at: [2, 1] }),
-        gate("check", {
+        check("check", {
           at: [3, 1],
           highlight: true,
           label: "Check",
@@ -552,12 +514,6 @@ export default defineLesson({
         task: "Add doublings. Find how many doublings make the true value sixteen times the old figure.",
         unit: "×",
       },
-      metrics: {
-        handed: 100,
-        reading: "out of date",
-        right: 90,
-        size: "half a day",
-      },
       scene: scene(
         human("you", { at: [0, 1], note: "many hand-offs" }),
         station("suite", { at: [1, 0], label: "Test tasks", note: "used up" }),
@@ -581,7 +537,7 @@ export default defineLesson({
           tone: "amber",
         }),
         agent("agent", { at: [2, 1] }),
-        gate("check", { at: [3, 1], label: "Check" }),
+        check("check", { at: [3, 1], label: "Check" }),
         repository("done", { at: [4, 1], block: "ledger", label: "Results" }),
         instructions("count", {
           at: [3, 2],
@@ -612,12 +568,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        handed: 100,
-        reading: "a direction",
-        right: 90,
-        size: "half a day",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("suite", { at: [1, 0], label: "Test tasks" }),
@@ -625,7 +575,7 @@ export default defineLesson({
         instructions("figure", { at: [3, 0], label: "Published figure" }),
         queue("jobs", { at: [1, 1], label: "Your jobs", level: 0.6 }),
         agent("agent", { at: [2, 1] }),
-        gate("check", { at: [3, 1], label: "Check" }),
+        check("check", { at: [3, 1], label: "Check" }),
         repository("done", { at: [4, 1], block: "ledger", label: "Results" }),
         instructions("count", { at: [3, 2], label: "Your own count" }),
         link("timed", "suite", "expert", { label: "how long?" }),

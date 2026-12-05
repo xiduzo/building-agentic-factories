@@ -156,4 +156,49 @@ export const FACTS_05 = {
     value: "March 2026",
     volatility: "evergreen",
   },
+  "m05.judge.right-on-checked-steps": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=DQwcuXgAIA0",
+    },
+    value: "65 times in 100, on 500 steps from production",
+    volatility: "fast",
+  },
+  "m05.judge.bank-scores": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=5UgnatzpZ9E",
+    },
+    value:
+      "a mean of 0.97 from the judge and 0.83 from people, on about 14,000 cases",
+    volatility: "fast",
+  },
+  "m05.gaming.long-task-shortcuts": {
+    asOf: "2026-06",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://arxiv.org/abs/2606.07682",
+    },
+    value: "about 14 runs in 100",
+    volatility: "fast",
+  },
+  "m05.planted.missed-clauses": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=c_SPW__jF9w",
+    },
+    value: "most of the removed clauses",
+    volatility: "fast",
+  },
 } as const satisfies FactRegistry;

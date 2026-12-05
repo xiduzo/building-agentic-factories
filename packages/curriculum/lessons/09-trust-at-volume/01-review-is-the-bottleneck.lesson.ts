@@ -1,6 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  check,
   human,
   link,
   packet,
@@ -13,12 +14,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "review-is-the-bottleneck",
-  metrics: [
-    { id: "opened", label: "Items opened", unit: "per week" },
-    { id: "wait", label: "Wait for a first review", unit: "hours" },
-    { id: "read", label: "Items a person read closely" },
-    { id: "escaped", label: "Mistakes that reached customers" },
-  ],
   minutes: 8,
   module: "09-trust-at-volume",
   recall: [
@@ -43,7 +38,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -59,7 +54,6 @@ export default defineLesson({
       chapter: "setup",
       id: "two-reviewers-keep-up",
       label: "Two reviewers keep up",
-      metrics: { escaped: 0, opened: 30, read: "all", wait: 2 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line" }),
@@ -113,7 +107,6 @@ export default defineLesson({
         start: 2,
         task: "The numbers are an example: one reviewer reads fifteen changes each week. Find how many reviewers can read all ninety.",
       },
-      metrics: { escaped: 0, opened: 90, read: "all", wait: 9 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line", note: "more agents" }),
@@ -155,7 +148,6 @@ export default defineLesson({
       chapter: "problem",
       id: "approve-at-a-glance",
       label: "Approve at a glance",
-      metrics: { escaped: 3, opened: 90, read: "few", wait: 4 },
       predict: {
         answer:
           "They read faster and approve after a glance. The wait drops, but few changes get a careful read.",
@@ -236,7 +228,6 @@ export default defineLesson({
         prompt: "You add",
         task: "Pick each addition. Find the addition that gives more checked work.",
       },
-      metrics: { escaped: 3, opened: 90, read: "few", wait: 4 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line", note: "cheap" }),
@@ -287,7 +278,6 @@ export default defineLesson({
       chapter: "technique",
       id: "an-agent-reads-first",
       label: "An agent reads first",
-      metrics: { escaped: 2, opened: 90, read: "some", wait: 3 },
       predict: {
         answer:
           "A different agent with a fresh context window. It did not write the change. It can read each pull request in minutes and write its findings.",
@@ -329,7 +319,7 @@ export default defineLesson({
       body: [
         {
           at: "checker",
-          text: "As with the reviewer with fresh eyes, this agent is a filter, not a gate. Its silence is no approval.",
+          text: "This agent acts as a judge, and a judge can be wrong. As with the reviewer with fresh eyes, use it as a filter. Its silence is no approval.",
         },
         `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. Most published tests of this type come from sellers.`,
         {
@@ -345,8 +335,7 @@ export default defineLesson({
       ],
       chapter: "trade-off",
       id: "a-filter-not-a-gate",
-      label: "A filter, not a gate",
-      metrics: { escaped: 4, opened: 90, read: "none", wait: 0.2 },
+      label: "A filter, not the final word",
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line" }),
@@ -384,6 +373,70 @@ export default defineLesson({
     {
       body: [
         {
+          at: "tests",
+          text: "The tests of a change pass, and the reviewer agent finds nothing. The change looks ready. But a green check is a claim, not a proof.",
+        },
+        {
+          at: "line",
+          text: "The agent that wrote the change also wrote its tests. One test repeats what the code does, so it passes for wrong code too. One test calls only fakes, so it has no way to fail.",
+        },
+        {
+          at: "reviewers",
+          text: "Plans also became cheap, so the team plans less together. The first time that the team talks about what to build is frequently at review. Thus review must also catch a change that nobody wanted.",
+        },
+      ],
+      callout:
+        "Checks can lie. Each later layer tests the claims of the layer before it: first the reviewer agent, then a person.",
+      changed: [
+        "The tests pass for wrong code",
+        "A green change reaches the reviewers",
+      ],
+      chapter: "problem",
+      id: "checks-can-lie",
+      label: "Checks can lie",
+      predict: {
+        answer:
+          "Little. A test that only repeats what the code does passes for wrong code too. It shows that the code does what the code does.",
+        options: [
+          "The change does what the ticket asks",
+          "The change has no mistakes",
+          "Little: they pass for wrong code too",
+        ],
+        question:
+          "Each test of a change passes. But the tests only repeat what the code does. What do the green tests prove?",
+        right: 2,
+      },
+      scene: scene(
+        queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
+        agent("line", {
+          at: [1, 1],
+          label: "The line",
+          note: "writes its tests",
+        }),
+        check("tests", {
+          at: [1, 2],
+          highlight: true,
+          label: "Tests pass?",
+          note: "all green",
+          tone: "red",
+        }),
+        queue("waiting", { at: [2, 1], label: "Review queue", level: 0.5 }),
+        agent("checker", { at: [2, 2], label: "Reviewer agent" }),
+        human("reviewers", { at: [3, 1], block: "team", label: "Reviewers" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
+        link("take", "tickets", "line", { label: "takes" }),
+        link("open", "line", "waiting", { label: "opens" }),
+        link("test", "line", "tests", { highlight: true, label: "tests" }),
+        link("first", "waiting", "checker", { label: "first read" }),
+        link("notes", "checker", "reviewers", { label: "findings" }),
+        link("review", "waiting", "reviewers", { label: "review" }),
+        link("merge", "reviewers", "main", { label: "approve" }),
+        packet("green", "test", { label: "green", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "line",
           text: "A campaign team has the same line. An agent drafts ninety campaign mails each week from the briefs. Two brand reviewers must read each mail before it goes to the list.",
         },
@@ -406,7 +459,6 @@ export default defineLesson({
       chapter: "insight",
       id: "the-same-queue-for-mails",
       label: "The same queue for campaign mails",
-      metrics: { escaped: 1, opened: 90, read: "some", wait: 3 },
       predict: {
         answer:
           "Reading. The agent drafts a mail in minutes. Two brand reviewers cannot read ninety mails each week with care, so the mails wait for them.",
@@ -454,17 +506,94 @@ export default defineLesson({
     },
     {
       body: [
-        "When agents make the work, review becomes the bottleneck. The queue grows, or the reviewers skim. In each case, people check less of the output. This is true for code and for campaign mails.",
-        "A reviewer agent reads each change fast and finds part of the problems. Use it to clean changes and to prepare the work of the person who reads.",
-        "It does not replace the person. You must still choose where the few hours of human attention go.",
+        "Review has two jobs. The first job is to check that the work is right. The second job is to understand the work. Agents can do more of the checking each year.",
+        {
+          at: "reviewers",
+          text: "Understanding stays with people. A team that does not understand its system cannot decide what to build next. Work that nobody understood becomes a debt in the heads of the team.",
+        },
+        "So do not ask if a person must read each change. Ask what proof this change needs. Then give the attention of people to the changes that need it.",
       ],
       callout:
-        "Next: gate by consequence. Some work needs a person. Other work can go through on evidence.",
+        "Ask what proof a change needs. Agents can take more of the checking. Understanding stays with people.",
+      changed: [
+        "The reviewer agent takes more of the checking",
+        "The reviewers read where proof needs a person",
+      ],
+      chapter: "insight",
+      id: "what-proof-does-it-need",
+      label: "What proof does this change need?",
+      lever: {
+        goal: {
+          found:
+            "A change to money, sign-in or data that you cannot restore needs a careful read. A spelling fix can pass on green checks and a reviewer agent.",
+          reading: "green checks and an agent",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The refund rule",
+            reading: "a careful read by a person",
+            spot: ["reviewers"],
+          },
+          {
+            label: "The sign-in page",
+            reading: "a careful read by a person",
+            spot: ["reviewers"],
+          },
+          {
+            label: "A spelling fix",
+            reading: "green checks and an agent",
+            spot: ["checker"],
+          },
+          {
+            label: "A delete of old data",
+            reading: "a careful read by a person",
+            spot: ["reviewers"],
+          },
+        ],
+        outcome: "The proof it needs",
+        prompt: "The change touches",
+        task: "Pick each change. Find the change that can pass with no careful read by a person.",
+      },
+      scene: scene(
+        queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
+        agent("line", { at: [1, 1], label: "The line" }),
+        queue("waiting", { at: [2, 1], label: "Review queue", level: 0.5 }),
+        agent("checker", {
+          at: [2, 2],
+          highlight: true,
+          label: "Reviewer agent",
+          note: "checks",
+          tone: "green",
+        }),
+        human("reviewers", {
+          at: [3, 1],
+          block: "team",
+          highlight: true,
+          label: "Reviewers",
+          note: "understand",
+        }),
+        repository("main", { at: [4, 1], label: "Main code" }),
+        link("take", "tickets", "line", { label: "takes" }),
+        link("open", "line", "waiting", { label: "opens" }),
+        link("first", "waiting", "checker", { label: "first read" }),
+        link("notes", "checker", "reviewers", { label: "findings" }),
+        link("review", "waiting", "reviewers", { label: "review" }),
+        link("merge", "reviewers", "main", { label: "approve" })
+      ),
+    },
+    {
+      body: [
+        "When agents make the work, review becomes the bottleneck. The queue grows, or the reviewers skim. In each case, people check less of the output. This is true for code and for campaign mails.",
+        "A reviewer agent reads each change fast and finds part of the problems. Use it to clean changes and to prepare the work of the person who reads.",
+        "It does not replace the person. Checks can lie, and understanding stays with people. Ask what proof each change needs, and give human attention there.",
+      ],
+      callout:
+        "Next: review by consequence. Some work needs a person. Other work can go through on evidence.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { escaped: 2, opened: 90, read: "some", wait: 3 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line" }),

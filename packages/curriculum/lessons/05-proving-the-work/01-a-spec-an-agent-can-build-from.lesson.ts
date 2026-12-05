@@ -6,7 +6,9 @@ import {
   instructions,
   link,
   packet,
+  queue,
   repository,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -14,13 +16,7 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "a-spec-an-agent-can-build-from",
-  metrics: [
-    { id: "guesses", label: "Rules the agent has to guess" },
-    { id: "corrections", label: "Corrections after the build" },
-    { id: "lines", label: "Lines of spec to read" },
-    { id: "missed", label: "Spec lines the agent missed" },
-  ],
-  minutes: 9,
+  minutes: 11,
   module: "05-proving-the-work",
   recall: [
     {
@@ -47,7 +43,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -61,7 +57,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-request-in-one-line",
       label: "A request in one line",
-      metrics: { corrections: 0, guesses: 4, lines: 1, missed: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
@@ -94,7 +89,6 @@ export default defineLesson({
       chapter: "problem",
       id: "confident-and-wrong",
       label: "Confident and wrong",
-      metrics: { corrections: 3, guesses: 4, lines: 1, missed: 0 },
       predict: {
         answer:
           "It guesses and reports that the work is done. The report does not say which parts are guesses.",
@@ -172,7 +166,6 @@ export default defineLesson({
         prompt: "The agent needs to know",
         task: "Pick each piece of knowledge. Find the piece that the agent cannot get from the files.",
       },
-      metrics: { corrections: 3, guesses: 4, lines: 1, missed: 0 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "knows the rules" }),
         agent("agent", { at: [2, 1], note: "cannot see them" }),
@@ -227,7 +220,6 @@ export default defineLesson({
         ],
         task: "Add the parts of the spec one at a time. Find what goes wrong when a part is not there.",
       },
-      metrics: { corrections: 3, guesses: 0, lines: 12, missed: 0 },
       predict: {
         answer:
           "The rules that it cannot see, some example orders with the totals that they must give, and the things that must never occur.",
@@ -308,7 +300,6 @@ export default defineLesson({
         prompt: "The line of the HR spec",
         task: "Pick each line of the HR spec. Find the line that is an acceptance criterion.",
       },
-      metrics: { corrections: 3, guesses: 0, lines: 12, missed: 0 },
       scene: scene(
         human("you", { at: [0, 1], label: "HR" }),
         instructions("spec", {
@@ -356,7 +347,6 @@ export default defineLesson({
       chapter: "technique",
       id: "let-the-agent-interview-you",
       label: "Let the agent interview you, then start fresh",
-      metrics: { corrections: 0, guesses: 0, lines: 12, missed: 0 },
       predict: {
         answer:
           "Only the spec file. It holds what the agent must build and when the work is done. The long talk only fills the window.",
@@ -388,6 +378,109 @@ export default defineLesson({
         link("writes", "agent", "input", { label: "writes" }),
         link("builds", "agent", "shop", { label: "builds" }),
         packet("handover", "loads", { label: "the spec", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        "A finance team writes a spec for an agent that pays invoices. Rule one: an invoice over the limit needs approval. Rule two: an invoice from a trusted supplier is paid at once.",
+        {
+          at: "spec",
+          text: "Each rule reads well alone. A reviewer reads the rules one at a time and finds no problem. The agent builds both rules and reports no problem.",
+        },
+        {
+          at: "agent",
+          text: "Ask the agent to list each place where it had to choose. Its choices show where the spec is not clear.",
+        },
+      ],
+      callout:
+        "Spec faults sit between rules: one sentence with two meanings, two rules that cannot both hold, a case that no rule covers. Read the rules together.",
+      changed: [
+        "The work is now invoice payments",
+        "Two rules meet on one invoice",
+      ],
+      chapter: "problem",
+      id: "faults-between-rules",
+      label: "Each rule reads well, and the spec is wrong",
+      predict: {
+        answer:
+          "Between the rules. Each rule is correct alone. For this invoice the two rules disagree, and the agent picks one without a word. Read the rules together, and look for the cases where they meet.",
+        options: [
+          "In rule one",
+          "In rule two",
+          "Between the rules: no rule says which wins",
+        ],
+        question:
+          "A trusted supplier sends an invoice over the limit. Where is the fault of the spec?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], label: "Finance" }),
+        instructions("spec", {
+          at: [1, 0],
+          highlight: true,
+          label: "Spec",
+          note: "invoice rules",
+        }),
+        agent("agent", { at: [2, 1], note: "picks one" }),
+        contextWindow("input", { at: [3, 0], label: "Context", level: 0.15 }),
+        repository("shop", {
+          at: [4, 1],
+          block: "ledger",
+          label: "Payments",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("loads", "spec", "input", { label: "loads" }),
+        link("holds", "input", "agent", { label: "reads" }),
+        link("writes", "agent", "input", { label: "writes" }),
+        link("builds", "agent", "shop", { label: "pays" }),
+        packet("invoice", "loads", {
+          label: "approve or pay?",
+          tone: "amber",
+        })
+      ),
+    },
+    {
+      body: [
+        "A shipping firm lets an agent approve large orders. Experts wrote the approval rules as text, and the agent reads them. An order system checks the same orders in code.",
+        {
+          at: "orders",
+          text: "One order passes the agent and fails in the order system. Nothing reports an error. Each part says that it followed the rules.",
+        },
+      ],
+      callout:
+        "Two parts give two answers for one case. Compare where each part gets its rule.",
+      changed: ["The work is now order approval", "One order gets two answers"],
+      chapter: "technique",
+      diagnose: {
+        clues: {
+          agent:
+            "The agent read the written rule and applied it correctly. Its yes follows the rule.",
+          orders:
+            "The order is the same in both places. So the difference is in a rule, not in the order.",
+          spec: "The written rule is the one that the experts agreed. It is the reference. Look for a part that uses a different limit.",
+          you: "You see two answers. Look at where each answer gets its rule.",
+        },
+        fault: "check",
+        found:
+          "The order system holds its own copy of the limit, and that copy is lower than the written rule. One rule lived in two places, and the copies drifted apart with no error. Keep one copy, and let the other part read it.",
+        otherwise:
+          "This part did its job with what it had. Compare the limit that each part uses.",
+        task: "The same order gets a yes from the agent and a no from the order system. Find the part where the work first went wrong.",
+      },
+      id: "your-turn-one-order-two-answers",
+      label: "Your turn: one order, two answers",
+      scene: scene(
+        human("you", { at: [0, 1], label: "Experts" }),
+        instructions("spec", { at: [1, 0], label: "Written rules" }),
+        agent("agent", { at: [2, 1], label: "Approval agent" }),
+        queue("orders", { at: [3, 0], label: "Orders", level: 0.4 }),
+        system("check", { at: [4, 1], label: "Order system" }),
+        link("write", "you", "spec", { label: "writes" }),
+        link("reads", "spec", "agent", { label: "reads" }),
+        link("ordera", "orders", "agent", { label: "same order" }),
+        link("orderb", "orders", "check", { label: "same order" }),
+        packet("yes", "ordera", { label: "yes", tone: "green" }),
+        packet("no", "orderb", { label: "no", tone: "red" })
       ),
     },
     {
@@ -429,7 +522,6 @@ export default defineLesson({
         start: 6,
         task: "The numbers are an example. Make the spec shorter, one page at a time. Find a length at which the agent misses no line.",
       },
-      metrics: { corrections: 1, guesses: 0, lines: 300, missed: 5 },
       predict: {
         answer:
           "It skips some lines. The agent reads a spec as advice, and a longer spec gives it more lines to skip.",
@@ -486,7 +578,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "is-the-spec-the-only-source",
       label: "Is the spec the only source?",
-      metrics: { corrections: 0, guesses: 0, lines: 12, missed: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", {
@@ -515,10 +606,10 @@ export default defineLesson({
       body: [
         "A vague request gives a confident wrong result. The agent fills every gap with a guess.",
         "A spec closes the gaps: what the agent does not know, how it will know that the work is done, what must never occur. The tests for done are the acceptance criteria, for code and for an HR summary.",
-        "Let the agent interview you to find the gaps. Keep the spec short. The agent does not follow a long spec better.",
+        "Read the rules together: faults sit between them. Let the agent interview you to find the gaps. Keep the spec short. The agent reads it as advice, and a long spec only gives it more to skip.",
       ],
       callout:
-        "Next: the spec says when the work is done. Give the agent a way to check that itself.",
+        "Next: the spec says when the work is done. A check makes that hold: code that passes or fails the work, the same way every time.",
       changed: [],
       chapter: "recap",
       explain: {
@@ -534,7 +625,6 @@ export default defineLesson({
       },
       id: "recap",
       label: "What to keep",
-      metrics: { corrections: 0, guesses: 0, lines: 12, missed: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", { at: [1, 0], label: "Spec" }),

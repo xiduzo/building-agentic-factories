@@ -1,12 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
   human,
   link,
   packet,
   queue,
   repository,
+  script,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -14,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "tickets-as-the-queue",
-  metrics: [
-    { id: "sessions", label: "Sessions the engineer follows" },
-    { id: "inwork", label: "Pieces of work in progress" },
-    { id: "stalled", label: "Stalled runs nobody noticed" },
-    { id: "review", label: "Waiting for a person" },
-  ],
   minutes: 9,
   module: "08-the-factory-line",
   recall: [
@@ -68,10 +63,9 @@ export default defineLesson({
       chapter: "setup",
       id: "attention-runs-out",
       label: "Too many sessions to follow",
-      metrics: { inwork: 8, review: 0, sessions: 8, stalled: 2 },
       scene: scene(
         human("you", { at: [0, 1], note: "any news?" }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
         human("engineer", {
           at: [2, 1],
           highlight: true,
@@ -121,7 +115,6 @@ export default defineLesson({
       chapter: "technique",
       id: "the-ticket-is-the-unit",
       label: "The ticket is the unit of work",
-      metrics: { inwork: 8, review: 0, sessions: 0, stalled: 0 },
       predict: {
         answer:
           "A program. Put each piece of work on a list with a status. The program starts an agent for each item and starts it again when it stalls.",
@@ -142,9 +135,8 @@ export default defineLesson({
           label: "Tracker",
           level: 0.6,
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           highlight: true,
           label: "Orchestrator",
         }),
@@ -211,7 +203,6 @@ export default defineLesson({
         prompt: "The status of the ticket is",
         task: "Pick each status. Find the status at which a person must act.",
       },
-      metrics: { inwork: 8, review: 0, sessions: 0, stalled: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("tracker", {
@@ -221,9 +212,8 @@ export default defineLesson({
           level: 0.6,
           note: "in progress",
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", {
@@ -271,7 +261,6 @@ export default defineLesson({
       chapter: "solution",
       id: "a-question-is-a-status",
       label: "A question becomes a status",
-      metrics: { inwork: 8, review: 1, sessions: 0, stalled: 0 },
       predict: {
         answer:
           "Onto the ticket. The agent writes the question there and sets the status to waiting for a person. Everyone who opens the tracker sees who must answer.",
@@ -294,9 +283,8 @@ export default defineLesson({
           note: "waiting for a person",
           tone: "amber",
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", {
@@ -344,7 +332,6 @@ export default defineLesson({
       chapter: "solution",
       id: "people-act-at-fixed-points",
       label: "People act at fixed points",
-      metrics: { inwork: 8, review: 1, sessions: 0, stalled: 0 },
       predict: {
         answer:
           "A person writes the ticket, answers a question on it, and reviews the result. Between those points, the orchestrator and the agents move the work.",
@@ -365,9 +352,8 @@ export default defineLesson({
           level: 0.6,
           note: "human review",
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", { at: [3, 0], label: "Agent", note: "invoice button" }),
@@ -429,7 +415,6 @@ export default defineLesson({
         start: 8,
         task: "The numbers are an example. The engineer reviews four results each day. Find the largest number of tickets that leaves no result in the queue.",
       },
-      metrics: { inwork: 20, review: 9, sessions: 0, stalled: 0 },
       predict: {
         answer:
           "At review. A ticket runs to the end first, so a vague ticket gives a wrong result before a person sees it.",
@@ -451,9 +436,8 @@ export default defineLesson({
           note: "human review",
           tone: "amber",
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", { at: [3, 0], label: "Agent" }),
@@ -535,10 +519,9 @@ export default defineLesson({
         prompt: "The agent finds that the",
         task: "Pick each case. Find the case in which the agent stops and asks a person.",
       },
-      metrics: { inwork: 8, review: 2, sessions: 0, stalled: 0 },
       scene: scene(
         human("supplier", { at: [0, 1], label: "Suppliers" }),
-        app("inbox", {
+        system("inbox", {
           at: [0, 2],
           block: "envelope",
           label: "Shared inbox",
@@ -551,9 +534,8 @@ export default defineLesson({
           label: "Invoice tickets",
           level: 0.6,
         }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", { at: [3, 0], label: "Agent", note: "price differs" }),
@@ -590,13 +572,11 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { inwork: 8, review: 1, sessions: 0, stalled: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("tracker", { at: [1, 1], label: "Tracker", level: 0.6 }),
-        app("orchestrator", {
+        script("orchestrator", {
           at: [2, 1],
-          block: "rack",
           label: "Orchestrator",
         }),
         agent("a1", { at: [3, 0], label: "Agent" }),

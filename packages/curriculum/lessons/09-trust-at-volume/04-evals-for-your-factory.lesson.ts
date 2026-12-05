@@ -1,9 +1,10 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  guardrail,
   human,
   instructions,
+  judge,
   link,
   packet,
   queue,
@@ -16,12 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "evals-for-your-factory",
-  metrics: [
-    { id: "published", label: "Public score of the new model" },
-    { id: "own", label: "Your own set passes" },
-    { id: "chain", label: "The whole chain succeeds" },
-    { id: "live", label: "Live work on a new change" },
-  ],
   minutes: 10,
   module: "09-trust-at-volume",
   recall: [
@@ -50,7 +45,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -66,7 +61,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-higher-public-score",
       label: "A higher public score",
-      metrics: { chain: "—", live: "—", own: "—", published: "high" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", {
@@ -100,7 +94,6 @@ export default defineLesson({
       chapter: "problem",
       id: "public-scores-did-not-hold",
       label: "The public scores did not hold",
-      metrics: { chain: "—", live: "—", own: "—", published: "in doubt" },
       predict: {
         answer:
           "The tests of the tasks can be wrong. The maker found many tests that reject correct work.",
@@ -176,12 +169,6 @@ export default defineLesson({
         ],
         task: "A score comes from a model, a harness, machines and tasks. Set which of them are yours. Find when the score is about your factory.",
       },
-      metrics: {
-        chain: "—",
-        live: "—",
-        own: "—",
-        published: "about a different setup",
-      },
       predict: {
         answer: `It moved ${fact("m04.infra-gap")}. That is more than many leads on a public table. Tasks failed because a machine had no memory left. The model did not fail.`,
         options: [
@@ -226,23 +213,18 @@ export default defineLesson({
           at: "grader",
           text: "Your factory needs that set too. Run it on the old model to get the baseline. Then run it on the new model, in your own harness, on your own machines.",
         },
+        "Grade each outcome with a check where code can test it. Here the grader is a judge: a model that scores outcomes that code cannot test. A judge can be wrong, so read a sample.",
       ],
       callout:
         "Measure the switch with your own set, against your own baseline. The public score is a hint.",
       changed: [
         "Your own set of tasks",
-        "A grader checks each outcome",
+        "A grader scores each outcome",
         "The baseline comes from your factory",
       ],
       chapter: "technique",
       id: "tasks-from-your-failures",
       label: "Your own set, your own baseline",
-      metrics: {
-        chain: "—",
-        live: "—",
-        own: "seven in ten",
-        published: "a hint",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", { at: [1, 0], label: "Public scores" }),
@@ -255,7 +237,7 @@ export default defineLesson({
           tone: "green",
         }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
-        gate("grader", { at: [3, 1], highlight: true, label: "Grader" }),
+        judge("grader", { at: [3, 1], highlight: true, label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
@@ -268,6 +250,67 @@ export default defineLesson({
         link("read", "record", "you", { label: "read" }),
         link("score", "grader", "you", { label: "score" }),
         packet("task", "give", { label: "task" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "tasks",
+          text: `One support team built its first own set. A model played the customer in each task. The first score was ${fact("m09.too-good-first-score")}. The model played a polite, patient customer, and real customers are frequently impatient.`,
+        },
+        "The team trained the simulated customer on real messages. Then the set became useful. A very high first score frequently points to a weak test, not to a good agent.",
+        {
+          at: "grader",
+          text: "A grader can also be too narrow. Some checks fix one path to the answer, such as one exact tool call. A stronger model takes a different, valid path and fails. Grade the outcome, and keep fixed-path checks for regressions.",
+        },
+      ],
+      callout:
+        "Test the test. A very high first score, or a stronger model that scores lower, can point at the set and not at the agent.",
+      changed: [
+        "A simulated customer plays each task",
+        "The grader checks the outcome, not one path",
+      ],
+      chapter: "insight",
+      id: "test-the-test",
+      label: "Test the test",
+      predict: {
+        answer:
+          "It goes down. The set becomes harder and more like real work. A lower score from a truer test is the useful result.",
+        options: ["It goes up", "It stays the same", "It goes down"],
+        question:
+          "A model plays a polite customer in your set. You make it more like real customers: short and impatient. What does the score of your agent do?",
+        right: 2,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        station("board", { at: [1, 0], label: "Public scores" }),
+        queue("tasks", {
+          at: [1, 1],
+          highlight: true,
+          label: "Your tasks",
+          level: 0.4,
+          note: "too polite?",
+          tone: "amber",
+        }),
+        agent("factory", { at: [2, 1], label: "Your factory" }),
+        judge("grader", {
+          at: [3, 1],
+          highlight: true,
+          label: "Grader",
+          note: "outcome, not path",
+        }),
+        repository("record", {
+          at: [3, 2],
+          block: "ledger",
+          label: "Transcripts",
+        }),
+        link("published", "board", "you", { dashed: true, label: "scores" }),
+        link("give", "tasks", "factory", { highlight: true, label: "task" }),
+        link("result", "factory", "grader", { label: "outcome" }),
+        link("log", "factory", "record", { label: "writes" }),
+        link("read", "record", "you", { label: "read" }),
+        link("score", "grader", "you", { label: "score" }),
+        packet("task", "give", { label: "a real customer" })
       ),
     },
     {
@@ -306,12 +349,6 @@ export default defineLesson({
         task: "The numbers are an example: each step passes its own eval three times in four, independently. Find how much work passes your line of three steps. Then try a longer line.",
         unit: "of a hundred",
       },
-      metrics: {
-        chain: "four in ten",
-        live: "—",
-        own: "seven in ten",
-        published: "a hint",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", { at: [1, 0], label: "Public scores" }),
@@ -323,7 +360,7 @@ export default defineLesson({
           note: "three steps in a row",
           tone: "red",
         }),
-        gate("grader", { at: [3, 1], label: "Grader" }),
+        judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
@@ -359,12 +396,6 @@ export default defineLesson({
       chapter: "problem",
       id: "drift-after-a-change",
       label: "Drift after a change",
-      metrics: {
-        chain: "lower",
-        live: "all",
-        own: "a little lower",
-        published: "a hint",
-      },
       predict: {
         answer:
           "Users who reported weaker work. The evals of the maker did not show the problem at first. So the reports from real use count as data.",
@@ -395,7 +426,7 @@ export default defineLesson({
           note: "drifts",
           tone: "red",
         }),
-        gate("grader", { at: [3, 1], label: "Grader" }),
+        judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
@@ -462,12 +493,6 @@ export default defineLesson({
         prompt: "Your set grows from",
         task: "Pick each source. Find the source that adds the tasks your factory gets wrong.",
       },
-      metrics: {
-        chain: "rising",
-        live: "all",
-        own: "harder set",
-        published: "a hint",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("board", { at: [1, 0], label: "Public scores" }),
@@ -487,7 +512,7 @@ export default defineLesson({
           label: "Real use",
           note: "sends back",
         }),
-        gate("grader", { at: [3, 1], label: "Grader" }),
+        judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
@@ -511,7 +536,7 @@ export default defineLesson({
       body: [
         {
           at: "rollout",
-          text: "Before a change to a prompt, a skill or a model goes live, run your set against the baseline. Then give the change a small share of the live work first, such as a tenth of the campaign mails.",
+          text: "Before a change to a prompt, a skill or a model goes live, run your set against the baseline. Then a guardrail gives the change only a small share of the live work, such as a tenth of the mails.",
         },
         {
           at: "users",
@@ -522,7 +547,7 @@ export default defineLesson({
       callout:
         "A change reaches all the work only after it passed your set and a small share of real work.",
       changed: [
-        "A rollout gate stands before the factory",
+        "A staged rollout guards the factory",
         "A small share of the work gets the change",
       ],
       chapter: "solution",
@@ -559,12 +584,6 @@ export default defineLesson({
         ],
         task: "The change has a fault that your set does not test. Set the three habits on and off. Find the setting that limits the harm most.",
       },
-      metrics: {
-        chain: "four in ten",
-        live: "a tenth first",
-        own: "seven in ten",
-        published: "a hint",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("update", {
@@ -572,10 +591,10 @@ export default defineLesson({
           label: "A change",
           note: "prompt or model",
         }),
-        gate("rollout", {
+        guardrail("rollout", {
           at: [2, 0],
           highlight: true,
-          label: "Rollout",
+          label: "Staged rollout",
           note: "a tenth first",
           tone: "green",
         }),
@@ -587,7 +606,7 @@ export default defineLesson({
           label: "Real use",
           note: "watched",
         }),
-        gate("grader", { at: [3, 1], label: "Grader" }),
+        judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",
@@ -620,20 +639,14 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        chain: "four in ten",
-        live: "a tenth first",
-        own: "seven in ten",
-        published: "a hint",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("update", { at: [1, 0], label: "A change" }),
-        gate("rollout", { at: [2, 0], label: "Rollout" }),
+        guardrail("rollout", { at: [2, 0], label: "Staged rollout" }),
         queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.6 }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
         human("users", { at: [2, 2], block: "team", label: "Real use" }),
-        gate("grader", { at: [3, 1], label: "Grader" }),
+        judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
           at: [3, 2],
           block: "ledger",

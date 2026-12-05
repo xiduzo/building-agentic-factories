@@ -1,11 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  check,
+  harness,
   human,
+  judge,
   link,
   model,
   packet,
+  script,
   station,
   tool,
 } from "@factories/scene/kit";
@@ -15,11 +17,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "workflow-or-agent",
-  metrics: [
-    { id: "calls", label: "Model calls per mail" },
-    { id: "same", label: "Same route every time" },
-    { id: "fits", label: "Mails it can handle" },
-  ],
   minutes: 10,
   module: "02-from-chat-to-agent",
   recall: [
@@ -48,22 +45,21 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
         "Each morning, customer mails wait for an answer. Your agent takes one mail at a time. It reads the mail, looks up the order and drafts a reply for you.",
-        "It is an agent as you know it. The model chooses each next step, and the harness does that step.",
+        "It is an agent as you know it: a model and a harness. The model chooses each next step, and the harness does that step.",
       ],
       callout: "The job is the same each day. Remember that.",
       changed: [],
       chapter: "setup",
       id: "the-same-job-every-morning",
       label: "The same job every morning",
-      metrics: { calls: 3, fits: "any", same: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 0] }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "mail" }),
@@ -109,13 +105,12 @@ export default defineLesson({
         prompt: "The job is",
         task: "Pick each job. Find the job that needs no model.",
       },
-      metrics: { calls: "0 or 3", fits: "any", same: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 0] }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        gate("rule", {
+        script("rule", {
           at: [0, 2],
           highlight: true,
           label: "Fixed rule",
@@ -146,7 +141,6 @@ export default defineLesson({
       chapter: "problem",
       id: "same-job-different-route",
       label: "Same job, different route",
-      metrics: { calls: "3 to 9", fits: "any", same: "no" },
       predict: {
         answer:
           "No. The model chooses the steps again on every run, and nothing fixes their order. The route can differ.",
@@ -161,7 +155,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", {
           at: [2, 0],
           highlight: true,
@@ -191,12 +185,10 @@ export default defineLesson({
       chapter: "insight",
       id: "who-owns-the-order",
       label: "Who owns the order of the steps",
-      metrics: { calls: "3 to 9", fits: "any", same: "no" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           label: "Harness",
           note: "carries out",
         }),
@@ -218,14 +210,13 @@ export default defineLesson({
       callout:
         "In a workflow, the program or tool fixes the steps and the model fills them in. In an agent the model chooses the steps.",
       changed: [
-        "The harness becomes three fixed steps",
+        "Three fixed steps replace the harness and its loop",
         "Each step that needs the model calls it one time",
         "Plain code looks up the order",
       ],
       chapter: "technique",
       id: "write-the-steps-in-code",
       label: "Write the steps in code or in an automation tool",
-      metrics: { calls: 2, fits: "—", same: "yes" },
       predict: {
         answer:
           "Write the order in a program or an automation tool. It calls the model for one step at a time, and the model does not choose the next step.",
@@ -258,7 +249,7 @@ export default defineLesson({
         "Now every mail takes two model calls and one look-up. Each call gets a small context and one clear job, so each call is easier to get right.",
         {
           at: "check",
-          text: "Between steps, the code can check a result with no model. Here a check holds back each draft that does not name the order.",
+          text: "Between steps, code can check a result with no model. A check is code, so it gives the same answer every time. Here it holds back each draft that does not name the order.",
         },
       ],
       callout:
@@ -281,13 +272,12 @@ export default defineLesson({
         start: 1,
         task: "The numbers are the example of this lesson. Say how many model calls six mails take. Then drag to six and compare.",
       },
-      metrics: { calls: 2, fits: "the usual ones", same: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Look up" }),
         station("draft", { at: [3, 1], label: "Draft" }),
-        gate("check", {
+        check("check", {
           at: [4, 1],
           highlight: true,
           label: "Check",
@@ -338,13 +328,12 @@ export default defineLesson({
             reading: "a router",
             spot: ["sort", "complaints"],
           },
-          { label: "Two checks of one draft", reading: "parallel calls" },
+          { label: "Two reviews of one draft", reading: "parallel calls" },
         ],
         outcome: "The shape that fits",
         prompt: "The job is",
         task: "Pick each job. Find the job in which no call must wait for the result of another call.",
       },
-      metrics: { calls: 2, fits: "two kinds", same: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], highlight: true, label: "Sort" }),
@@ -355,7 +344,7 @@ export default defineLesson({
           highlight: true,
           label: "Complaints",
         }),
-        gate("check", { at: [4, 1], label: "Check", tone: "green" }),
+        check("check", { at: [4, 1], label: "Check", tone: "green" }),
         model("model", { at: [2, 0], note: "fills in" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
@@ -403,21 +392,24 @@ export default defineLesson({
         start: 1,
         task: "The numbers follow from the figure. Add rounds. Find the round at which this mail costs the nine calls of the worst agent run.",
       },
-      metrics: { calls: "3 or more", fits: "two kinds", same: "mostly" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Look up" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
-        gate("check", {
+        check("check", {
           at: [4, 1],
           highlight: true,
           label: "Check",
-          note: "or write again",
           tone: "green",
         }),
-        model("judge", { at: [4, 0], highlight: true, label: "Judge" }),
+        judge("judge", {
+          at: [4, 0],
+          highlight: true,
+          label: "Judge",
+          note: "or write again",
+        }),
         model("model", { at: [2, 0], note: "fills in" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
@@ -446,7 +438,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "a-mail-no-step-was-written-for",
       label: "A mail no step was written for",
-      metrics: { calls: "3 or more", fits: "not this one", same: "yes" },
       predict: {
         answer:
           "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes down a wrong path. A path named other can send such a mail to a person.",
@@ -471,8 +462,8 @@ export default defineLesson({
         station("lookup", { at: [2, 1], label: "Look up" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
-        gate("check", { at: [4, 1], label: "Check", tone: "green" }),
-        model("judge", { at: [4, 0], label: "Judge" }),
+        check("check", { at: [4, 1], label: "Check", tone: "green" }),
+        judge("judge", { at: [4, 0], label: "Judge" }),
         model("model", { at: [2, 0], note: "fills in" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
@@ -489,6 +480,51 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "sort",
+          text: "Look at the sort step again. The code lists the kinds of mail, and one fast model call picks one of them. The model judges the mail, but it cannot leave the list. This is a middle tier between a workflow and an agent.",
+        },
+        "Give the model the whole route only when four things are true. Nobody can write the steps before the work starts. The job is worth many calls. The model can do each part. A mistake costs little, or you find it soon.",
+        "Your mails fail the first test, because you know the steps. So the mails stay in a workflow, and the model judges only inside fixed steps.",
+      ],
+      callout:
+        "Let the model pick from options that your code lists. Give it the whole route only when all four answers are yes.",
+      changed: [
+        "Nothing new in the drawing: look at the sort step",
+        "The model picks, the code lists the options",
+      ],
+      chapter: "insight",
+      id: "a-middle-tier",
+      label: "A middle tier, and when an agent pays",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        station("sort", {
+          at: [1, 1],
+          highlight: true,
+          label: "Sort",
+          note: "picks from a list",
+          tone: "green",
+        }),
+        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("draft", { at: [3, 1], label: "Draft" }),
+        station("complaints", { at: [1, 2], label: "Complaints" }),
+        check("check", { at: [4, 1], label: "Check", tone: "green" }),
+        judge("judge", { at: [4, 0], label: "Judge" }),
+        model("model", { at: [2, 0], note: "fills in" }),
+        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        link("in", "you", "sort", { label: "mail" }),
+        link("kind", "sort", "model", { highlight: true, label: "one call" }),
+        link("first", "sort", "lookup", { label: "question" }),
+        link("route", "sort", "complaints", { label: "complaint" }),
+        link("look", "lookup", "orders", { label: "runs" }),
+        link("second", "lookup", "draft"),
+        link("write", "draft", "model", { label: "one call" }),
+        link("out", "draft", "check"),
+        link("judged", "check", "judge", { label: "asks" })
+      ),
+    },
+    {
+      body: [
         "First ask if the job needs a model at all. In a workflow your program owns the order of the steps and the model fills them in. In an agent the model owns the order.",
         "A workflow is cheaper and takes the same route each time, but it handles only what you foresaw. An agent adapts, costs more and is harder to predict.",
         "Real systems mix the two: a fixed chain can have an agent as one of its steps. Start simple and add freedom only where the job needs it.",
@@ -499,15 +535,14 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: "2 or more", fits: "what you foresaw", same: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Look up" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
-        gate("check", { at: [4, 1], label: "Check", tone: "green" }),
-        model("judge", { at: [4, 0], label: "Judge" }),
+        check("check", { at: [4, 1], label: "Check", tone: "green" }),
+        judge("judge", { at: [4, 0], label: "Judge" }),
         model("model", { at: [2, 0], note: "fills in" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),

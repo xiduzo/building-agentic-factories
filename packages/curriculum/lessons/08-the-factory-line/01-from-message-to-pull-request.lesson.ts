@@ -1,13 +1,15 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
   human,
+  judge,
   link,
+  machine,
   packet,
   queue,
   repository,
-  sandbox,
+  script,
+  system,
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -16,12 +18,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "from-message-to-pull-request",
-  metrics: [
-    { id: "start", label: "Wait before the agent starts", unit: "min" },
-    { id: "watched", label: "Minutes a person watches the run" },
-    { id: "waiting", label: "Requests that wait for a free laptop" },
-    { id: "idle", label: "Machines kept ready and unused" },
-  ],
   minutes: 9,
   module: "08-the-factory-line",
   recall: [
@@ -50,7 +46,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -66,15 +62,14 @@ export default defineLesson({
       chapter: "setup",
       id: "a-request-in-the-chat",
       label: "A request in the team chat",
-      metrics: { idle: 0, start: 5, waiting: 0, watched: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
-        sandbox("laptop", { at: [3, 2], block: "server", label: "Her laptop" }),
+        machine("laptop", { at: [3, 2], label: "Her laptop" }),
         agent("agent", { at: [4, 1] }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("reads", "chat", "engineer", { label: "reads" }),
         link("starts", "engineer", "laptop", { label: "starts" }),
@@ -128,19 +123,17 @@ export default defineLesson({
         ],
         task: "Change the switches. Find what the run does when the laptop stays open and the engineer goes away.",
       },
-      metrics: { idle: 0, start: 90, waiting: 2, watched: 60 },
       scene: scene(
         human("you", { at: [0, 1], note: "waiting" }),
-        app("chat", { at: [1, 1], label: "Team chat", note: "two more" }),
+        system("chat", { at: [1, 1], label: "Team chat", note: "two more" }),
         human("engineer", {
           at: [2, 2],
           highlight: true,
           label: "Engineer",
           note: "may I?",
         }),
-        sandbox("laptop", {
+        machine("laptop", {
           at: [3, 2],
-          block: "server",
           highlight: true,
           label: "Her laptop",
           note: "busy",
@@ -148,7 +141,7 @@ export default defineLesson({
         }),
         agent("agent", { at: [4, 1] }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("reads", "chat", "engineer", { label: "reads" }),
         link("starts", "engineer", "laptop", {
@@ -203,21 +196,19 @@ export default defineLesson({
         ],
         task: "Recall the sandbox lesson. The switches start as on the laptop. Find how many switches you must set to off before the agent can work alone.",
       },
-      metrics: { idle: 0, start: 6, waiting: 0, watched: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
         human("engineer", { at: [2, 2], label: "Engineer", note: "free" }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           highlight: true,
           label: "Fresh machine",
           note: "closed",
         }),
         agent("agent", { at: [4, 1] }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("trigger", "chat", "machine", {
           highlight: true,
@@ -250,7 +241,6 @@ export default defineLesson({
       chapter: "solution",
       id: "a-pull-request-comes-back",
       label: "A proposed change comes back",
-      metrics: { idle: 0, start: 6, waiting: 0, watched: 0 },
       predict: {
         answer:
           "The change with evidence. The engineer did not see the run, so the test results and a picture of the button show her what the agent did.",
@@ -265,16 +255,15 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
         human("engineer", {
           at: [2, 2],
           highlight: true,
           label: "Engineer",
           note: "reads, merges",
         }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           label: "Fresh machine",
         }),
         agent("agent", { at: [4, 1], note: "done" }),
@@ -282,7 +271,7 @@ export default defineLesson({
         tool("tests", {
           at: [4, 2],
           block: "terminal",
-          label: "Tests",
+          label: "Run tests",
           note: "passed",
         }),
         link("ask", "you", "chat", { label: "ask" }),
@@ -296,6 +285,72 @@ export default defineLesson({
         }),
         link("merge", "engineer", "code", { dashed: true, label: "merges" }),
         packet("pr", "proposal", { label: "with evidence", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "chat",
+          text: "Now each message can start a run. One message says: the invoice screen feels slow. It names no step and no error. The agent starts anyway, and it changes something.",
+        },
+        {
+          at: "ready",
+          text: "Put a judge between the message and the machine: a small model that reads the request. It gives one of three outcomes. Wait: there is not enough evidence yet. Ask: a person must decide first. Act: start the run.",
+        },
+        "Specific requests suit an agent: an error with its trace, a test that fails, a clear rule. A vague complaint does not. Code cannot test if a request is clear, and the judge can be wrong. So when in doubt, it asks.",
+      ],
+      callout:
+        "Give an agent only a request that it can act on. With a vague request, the agent still changes something, but not always the right thing.",
+      changed: [
+        "A judge stands before the machine",
+        "A vague request waits",
+        "An unclear request goes to a person",
+      ],
+      chapter: "technique",
+      id: "is-the-request-ready",
+      label: "Not every request is ready for an agent",
+      predict: {
+        answer:
+          "A change to something. An agent with a vague request does not stop. It picks a cause that it can change, and that is often not the real cause.",
+        options: [
+          "A question back to the sender",
+          "A change to something, maybe not the cause",
+          "No change at all",
+        ],
+        question:
+          "A message says: the invoice screen feels slow. It names no step and no error, and it starts an agent run. What do you most likely get back?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        system("chat", {
+          at: [1, 1],
+          label: "Team chat",
+          note: "vague request",
+        }),
+        judge("ready", {
+          at: [2, 1],
+          highlight: true,
+          label: "Triage",
+          note: "wait, ask or act",
+          tone: "green",
+        }),
+        human("engineer", { at: [2, 2], label: "Engineer", note: "decides" }),
+        machine("machine", {
+          at: [3, 1],
+          label: "Fresh machine",
+        }),
+        agent("agent", { at: [4, 1] }),
+        repository("code", { at: [4, 0], label: "Shared code" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("screen", "chat", "ready", { highlight: true, label: "request" }),
+        link("act", "ready", "machine", { label: "act" }),
+        link("unclear", "ready", "engineer", { label: "ask" }),
+        link("runs", "machine", "agent", { label: "runs" }),
+        link("copy", "code", "machine", { dashed: true, label: "copy" }),
+        link("check", "agent", "tests", { label: "runs" }),
+        packet("vague", "screen", { label: "feels slow", tone: "amber" })
       ),
     },
     {
@@ -318,15 +373,13 @@ export default defineLesson({
       chapter: "problem",
       id: "every-run-starts-cold",
       label: "Every run starts cold",
-      metrics: { idle: 0, start: 6, waiting: 0, watched: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "still waiting" }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
-        app("schedule", { at: [1, 0], label: "Schedule" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
+        script("schedule", { at: [1, 0], label: "Schedule" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           highlight: true,
           label: "Fresh machine",
           note: "installing",
@@ -334,7 +387,7 @@ export default defineLesson({
         }),
         agent("agent", { at: [4, 1], note: "not yet" }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("trigger", "chat", "machine", { label: "starts" }),
         link("nightly", "schedule", "machine", { label: "starts" }),
@@ -364,7 +417,6 @@ export default defineLesson({
       chapter: "solution",
       id: "a-warm-pool",
       label: "A warm pool",
-      metrics: { idle: 3, start: 0, waiting: 0, watched: 0 },
       predict: {
         answer:
           "Prepare machines before a request arrives. The machine copies and installs the same things for each run, so this work can come first.",
@@ -379,8 +431,8 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
-        app("schedule", { at: [1, 0], label: "Schedule" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
+        script("schedule", { at: [1, 0], label: "Schedule" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
         queue("pool", {
           at: [2, 0],
@@ -389,15 +441,14 @@ export default defineLesson({
           level: 0.6,
           tone: "green",
         }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           label: "Fresh machine",
           note: "ready",
         }),
         agent("agent", { at: [4, 1], note: "working" }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("trigger", "chat", "machine", { label: "starts" }),
         link("nightly", "schedule", "machine", { label: "starts" }),
@@ -453,11 +504,10 @@ export default defineLesson({
         start: 6,
         task: "The numbers are an example. On a busy morning, three requests arrive at the same time. Find the smallest pool that gives no cold start.",
       },
-      metrics: { idle: 6, start: 1, waiting: 0, watched: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
-        app("schedule", { at: [1, 0], label: "Schedule" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
+        script("schedule", { at: [1, 0], label: "Schedule" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
         queue("pool", {
           at: [2, 0],
@@ -467,9 +517,8 @@ export default defineLesson({
           note: "idle, paid for",
           tone: "amber",
         }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           label: "Fresh machine",
           note: "old copy",
         }),
@@ -479,7 +528,7 @@ export default defineLesson({
           label: "Shared code",
           note: "moved on",
         }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("trigger", "chat", "machine", { label: "starts" }),
         link("nightly", "schedule", "machine", { label: "starts" }),
@@ -505,21 +554,19 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { idle: 3, start: 0, waiting: 0, watched: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("chat", { at: [1, 1], label: "Team chat" }),
-        app("schedule", { at: [1, 0], label: "Schedule" }),
+        system("chat", { at: [1, 1], label: "Team chat" }),
+        script("schedule", { at: [1, 0], label: "Schedule" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
         queue("pool", { at: [2, 0], label: "Warm pool", level: 0.6 }),
-        sandbox("machine", {
+        machine("machine", {
           at: [3, 1],
-          block: "server",
           label: "Fresh machine",
         }),
         agent("agent", { at: [4, 1] }),
         repository("code", { at: [4, 0], label: "Shared code" }),
-        tool("tests", { at: [4, 2], block: "terminal", label: "Tests" }),
+        tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
         link("trigger", "chat", "machine", { label: "starts" }),
         link("nightly", "schedule", "machine", { label: "starts" }),

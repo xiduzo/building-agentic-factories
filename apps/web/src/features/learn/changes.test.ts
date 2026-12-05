@@ -9,7 +9,6 @@ import {
   noteMarks,
   notesOf,
   partsNamed,
-  readingsOf,
 } from "./changes";
 import {
   clampCut,
@@ -74,26 +73,6 @@ describe("what a step changed", () => {
       ["harness", 2],
       ["model", 2],
     ]);
-  });
-
-  it("sets every metric next to its value one step earlier", () => {
-    const lesson = findLesson("the-loop");
-    const [first, second] = lesson?.steps ?? [];
-    if (lesson === undefined || first === undefined || second === undefined) {
-      throw new Error("the loop lesson has no two steps");
-    }
-    const readings = readingsOf(lesson, second, first);
-    expect(readings.map((reading) => reading.id)).toEqual(
-      lesson.metrics.map((metric) => metric.id)
-    );
-    expect(readings.find((reading) => reading.id === "calls")).toMatchObject({
-      moved: true,
-      value: 2,
-      was: 0,
-    });
-    expect(readingsOf(lesson, first, undefined).some((r) => r.moved)).toBe(
-      false
-    );
   });
 });
 

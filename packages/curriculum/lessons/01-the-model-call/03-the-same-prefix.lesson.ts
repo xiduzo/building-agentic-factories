@@ -15,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "the-same-prefix",
-  metrics: [
-    { id: "full", label: "Read at full price", unit: "tokens" },
-    { id: "cached", label: "Read from the cache", unit: "tokens" },
-    { id: "cost", label: "Cost of this call", unit: "cents" },
-    { id: "hit", label: "The start matched" },
-  ],
   minutes: 8,
   module: "01-the-model-call",
   recall: [
@@ -49,7 +43,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -64,7 +58,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-same-start",
       label: "Every call starts the same way",
-      metrics: { cached: 0, cost: 9, full: 9040, hit: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -102,7 +95,6 @@ export default defineLesson({
       chapter: "problem",
       id: "paid-every-time",
       label: "You pay for the handbook every time",
-      metrics: { cached: 0, cost: 10, full: 10_200, hit: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -139,7 +131,6 @@ export default defineLesson({
       chapter: "technique",
       id: "keep-the-work",
       label: "Keep the work on the start",
-      metrics: { cached: 0, cost: 11, full: 9040, hit: "first call" },
       predict: {
         answer:
           "The provider keeps the result of its work on the start. It uses that result again when the next call starts with exactly the same text.",
@@ -209,7 +200,6 @@ export default defineLesson({
         task: "The numbers are an example. Find the number of questions for which the cache costs more than no cache.",
         unit: " cents",
       },
-      metrics: { cached: 9000, cost: 1.1, full: 240, hit: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -252,7 +242,6 @@ export default defineLesson({
       chapter: "problem",
       id: "one-line-at-the-top",
       label: "One line at the top breaks the match",
-      metrics: { cached: 0, cost: 13, full: 10_400, hit: "no" },
       predict: {
         answer:
           "None of it. The match starts at the first word and runs only to the last stored point before the first difference. No stored point comes before the first line, so nothing matches.",
@@ -305,7 +294,6 @@ export default defineLesson({
       chapter: "technique",
       id: "stable-first",
       label: "Stable first, changing last",
-      metrics: { cached: 10_100, cost: 1.3, full: 300, hit: "yes" },
       predict: {
         answer:
           "Move the date and time to the end of the call. Then all the text before them is the same as last time, and it matches.",
@@ -396,7 +384,6 @@ export default defineLesson({
         prompt: "You make this change",
         task: "Pick each change. Find the change that keeps the cache.",
       },
-      metrics: { cached: 0, cost: 11.5, full: 9200, hit: "no" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", {
@@ -432,6 +419,63 @@ export default defineLesson({
     },
     {
       body: [
+        {
+          at: "start",
+          text: "Your start is old. It holds lines that helped older models: think step by step, check your work again, be very thorough. Another line says: be brief.",
+        },
+        {
+          at: "model",
+          text: `Newer models choose by themselves when to think. ${fact("m01.prompt-ritual-advice")} says that such lines now make its models use more tokens. A newer model can also become confused by two rules that contradict each other.`,
+        },
+        "Thus remove the old lines. The edit breaks the cache one time, as the last step showed. A line that costs tokens and quality on every call is a good reason for that edit.",
+      ],
+      callout:
+        "Read the start of a call as you read old code. A line that helped an older model can cost tokens and quality now.",
+      changed: [
+        "The start holds old lines for older models",
+        "The edit breaks the cache one time",
+      ],
+      chapter: "insight",
+      id: "old-lines-in-the-start",
+      label: "Old lines in the start",
+      predict: {
+        answer:
+          "They cost tokens on every call, and they can make the answers worse. A newer model chooses when to think. A line that asks for more thinking makes it write more. Two rules that contradict each other can confuse it.",
+        options: [
+          "They make each answer better",
+          "They cost tokens, and can cost quality",
+          "They cost nothing, because they are cached",
+        ],
+        question:
+          "The start holds old lines: think step by step, check your work again, be very thorough. It also says: be brief. A newer model now answers. What do these lines do?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        app("app", { at: [1, 1], label: "Chat app" }),
+        instructions("start", {
+          at: [1, 0],
+          highlight: true,
+          label: "Same start",
+          note: "old lines",
+          tone: "amber",
+        }),
+        instructions("time", { at: [0, 0], label: "Date and time" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.31 }),
+        model("model", { at: [3, 1], note: "thinks too long" }),
+        repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
+        link("ask", "you", "app", { label: "ask" }),
+        link("first", "start", "app", { highlight: true, label: "goes first" }),
+        link("last", "time", "app", { label: "goes last" }),
+        link("call", "app", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("keep", "model", "cache", { label: "keeps" }),
+        packet("price", "read", { label: "full price", tone: "red" })
+      ),
+    },
+    {
+      body: [
         "Each call reads its start again. A cache keeps the work on a start that is exactly the same, and the provider bills it at a fraction of the price.",
         "The match starts at the top and runs to the last stored point before the first difference. Put stable text first and add only at the end.",
         "A cached start is cheaper. It is not shorter: it still fills the window.",
@@ -442,7 +486,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { cached: 0, cost: 11.5, full: 9200, hit: "no" },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),

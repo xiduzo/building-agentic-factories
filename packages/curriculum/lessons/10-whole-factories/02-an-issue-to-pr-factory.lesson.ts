@@ -1,13 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
   human,
   link,
   packet,
   queue,
   station,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -15,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "an-issue-to-pr-factory",
-  metrics: [
-    { id: "merges", label: "Who merges" },
-    { id: "owner", label: "Who owns the factory" },
-    { id: "open", label: "Changes waiting unread" },
-    { id: "rework", label: "Changes that need rework" },
-  ],
   minutes: 9,
   module: "10-whole-factories",
   recall: [
@@ -68,7 +62,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-brief",
       label: "The brief",
-      metrics: { merges: "—", open: 0, owner: "—", rework: "—" },
       scene: scene(
         queue("issues", {
           at: [0, 1],
@@ -76,7 +69,7 @@ export default defineLesson({
           label: "Issues",
           level: 0.7,
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0 }),
         human("team", { at: [5, 0], block: "team", label: "Team" }),
         link("gap", "issues", "checks", { dashed: true, label: "?" }),
@@ -99,10 +92,9 @@ export default defineLesson({
       chapter: "setup",
       id: "the-numbers",
       label: "The numbers",
-      metrics: { merges: "a person", open: 0, owner: "—", rework: "—" },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.7 }),
-        gate("checks", { at: [4, 1], highlight: true, label: "Checks" }),
+        check("checks", { at: [4, 1], highlight: true, label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0 }),
         human("team", {
           at: [5, 0],
@@ -120,11 +112,11 @@ export default defineLesson({
       body: [
         {
           at: "implement",
-          text: "Use what exists. An issue starts the run. Three agent sessions follow in order. One implements, one reviews with fresh eyes, and one fixes what the review found.",
+          text: "Use what exists. An issue starts the run. Three agents follow in order. One implements, one reviews with fresh eyes, and one fixes what the review found.",
         },
         {
           at: "checks",
-          text: "The automation of the team moves the work along, and the existing checks are the gate. The result is a pull request.",
+          text: "The automation of the team moves the work along. The existing checks pass or fail each change, the same way each time. The result is a pull request.",
         },
         {
           at: "account",
@@ -134,20 +126,19 @@ export default defineLesson({
       callout:
         "Build the first draft from what the team already uses. Then ask what breaks first.",
       changed: [
-        "Three agent sessions join issues to checks",
+        "Three agents join issues to checks",
         "The agents run under your account",
       ],
       chapter: "technique",
       id: "the-first-draft",
       label: "The simplest first draft",
-      metrics: { merges: "a person", open: 0, owner: "you", rework: "?" },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.7 }),
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", { at: [2, 0], label: "Your account" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        system("account", { at: [2, 0], label: "Your account" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.1 }),
         human("team", { at: [5, 0], block: "team", label: "Team" }),
         link("start", "issues", "implement", { label: "starts" }),
@@ -181,17 +172,16 @@ export default defineLesson({
       chapter: "problem",
       id: "a-flood-nobody-asked-for",
       label: "What breaks first is social",
-      metrics: { merges: "nobody", open: 14, owner: "you", rework: "?" },
       predict: {
         answer:
           "The team does not read the pull requests. Nobody asked for them, and each one carries your name. Nothing technical fails.",
         options: [
           "The checks become too slow",
           "The team does not read the output",
-          "The agent sessions stop",
+          "The agents stop",
         ],
         question:
-          "You point the first draft at the whole backlog. The agent sessions work, and the checks pass. What breaks first?",
+          "You point the first draft at the whole backlog. The agents work, and the checks pass. What breaks first?",
         right: 1,
       },
       scene: scene(
@@ -199,14 +189,14 @@ export default defineLesson({
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", {
+        system("account", {
           at: [2, 0],
           highlight: true,
           label: "Your account",
           note: "your name",
           tone: "red",
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", {
           at: [5, 1],
           highlight: true,
@@ -273,12 +263,6 @@ export default defineLesson({
         ],
         task: "Set the three switches. Find what stays wrong when one switch is off. Then find the state with no problem left.",
       },
-      metrics: {
-        merges: "a person",
-        open: 3,
-        owner: "the team",
-        rework: "?",
-      },
       predict: {
         answer:
           "The owner. Move the factory from one person to the team. Give the agents their own account, show the setup to all, and let the team choose the issues.",
@@ -288,7 +272,7 @@ export default defineLesson({
           "Stricter automatic checks",
         ],
         question:
-          "The agent sessions work, but the team ignores their output. What must change before the team reads these changes?",
+          "The agents work, but the team ignores their output. What must change before the team reads these changes?",
         right: 1,
       },
       scene: scene(
@@ -296,13 +280,13 @@ export default defineLesson({
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", {
+        system("account", {
           at: [2, 0],
           highlight: true,
           label: "Agent account",
           tone: "green",
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.2 }),
         human("team", {
           at: [5, 0],
@@ -353,12 +337,6 @@ export default defineLesson({
         prompt: "The pull request is",
         task: "Pick each kind of pull request. Find the kind that the team accepts.",
       },
-      metrics: {
-        merges: "a person",
-        open: 3,
-        owner: "the team",
-        rework: "half",
-      },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.6 }),
         station("scope", {
@@ -371,8 +349,12 @@ export default defineLesson({
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", { at: [2, 0], label: "Agent account", tone: "green" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        system("account", {
+          at: [2, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.2 }),
         human("team", { at: [5, 0], block: "team", label: "Team" }),
         link("toscope", "issues", "scope", { highlight: true }),
@@ -391,7 +373,7 @@ export default defineLesson({
       body: [
         {
           at: "account",
-          text: "The factory is now a product that the team maintains. Instructions change, and the model behind the agents changes. After each change, a person must check that the output is still good. A feeling is not a measurement.",
+          text: "The factory is now a product that the team maintains. Instructions change, and the model behind the agents changes. After each change, you must measure that the output is still good. A feeling is not a measurement.",
         },
         {
           at: "team",
@@ -405,25 +387,19 @@ export default defineLesson({
       chapter: "trade-off",
       id: "operating-it",
       label: "Operating it",
-      metrics: {
-        merges: "a person",
-        open: 2,
-        owner: "the team",
-        rework: "measured",
-      },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.5 }),
         station("scope", { at: [1, 2], label: "Plan step", tone: "green" }),
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", {
+        system("account", {
           at: [2, 0],
           label: "Agent account",
           note: "new model?",
           tone: "amber",
         }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.1 }),
         human("team", {
           at: [5, 0],
@@ -455,20 +431,18 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        merges: "a person",
-        open: 2,
-        owner: "the team",
-        rework: "measured",
-      },
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.5 }),
         station("scope", { at: [1, 2], label: "Plan step", tone: "green" }),
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
-        app("account", { at: [2, 0], label: "Agent account", tone: "green" }),
-        gate("checks", { at: [4, 1], label: "Checks" }),
+        system("account", {
+          at: [2, 0],
+          label: "Agent account",
+          tone: "green",
+        }),
+        check("checks", { at: [4, 1], label: "Checks" }),
         queue("open", { at: [5, 1], label: "Pull requests", level: 0.1 }),
         human("team", { at: [5, 0], block: "team", label: "Team" }),
         link("toscope", "issues", "scope"),
@@ -484,7 +458,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "A capstone: three agent sessions on the checks you have, and why ownership comes first",
+    "A capstone: three agents on the checks you have, and why ownership comes first",
   title: "Design an issue-to-PR factory for a small team",
   volatility: "fast",
 });

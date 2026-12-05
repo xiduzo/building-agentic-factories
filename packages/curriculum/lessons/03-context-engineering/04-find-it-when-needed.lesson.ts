@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   instructions,
   link,
@@ -16,11 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "find-it-when-needed",
-  metrics: [
-    { id: "loaded", label: "Library text in the context" },
-    { id: "calls", label: "Model calls for one question" },
-    { id: "right", label: "Finds the right text" },
-  ],
   minutes: 10,
   module: "03-context-engineering",
   recall: [
@@ -48,7 +43,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -65,10 +60,9 @@ export default defineLesson({
       chapter: "setup",
       id: "one-answer-in-a-library",
       label: "One answer in a large library",
-      metrics: { calls: 1, loaded: "none", right: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.05 }),
         model("model", { at: [3, 1] }),
@@ -105,7 +99,6 @@ export default defineLesson({
       chapter: "problem",
       id: "load-it-all",
       label: "Load it all: eager",
-      metrics: { calls: 1, loaded: "all of it", right: "lost in the bulk" },
       predict: {
         answer:
           "A library of hundreds of documents does not fit. A part that fits still crowds the window, and the one right paragraph is easy to miss.",
@@ -120,7 +113,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
           at: [2, 1],
@@ -170,10 +163,9 @@ export default defineLesson({
       chapter: "technique",
       id: "retrieval",
       label: "Retrieval: an index made in advance",
-      metrics: { calls: 1, loaded: "a few passages", right: "usually" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
@@ -213,7 +205,7 @@ export default defineLesson({
           at: "library",
           text: "A search by meaning can also miss exact words. Finance asks for one invoice number. Many passages are about invoices, and the passage with that number is not among the closest.",
         },
-        "The harness also chooses the passages one time. If they are wrong, the model gets no second look.",
+        "The passages were cut before any question existed. A short passage loses the text around it, and a long passage blurs its meaning. The harness also chooses the passages one time, so the model gets no second look.",
       ],
       callout:
         "An index goes stale, and a search by meaning can miss an exact name or number.",
@@ -252,7 +244,6 @@ export default defineLesson({
         prompt: "The question asks for",
         task: "Pick each question. Find the question that the index handles well.",
       },
-      metrics: { calls: 1, loaded: "a few passages", right: "not when stale" },
       predict: {
         answer:
           "The old rule. The index holds the passage as it was last month, and nothing tells the model that the policy changed.",
@@ -267,7 +258,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
           at: [2, 1],
@@ -325,7 +316,6 @@ export default defineLesson({
       chapter: "technique",
       id: "agentic-search",
       label: "Agentic search: look when needed",
-      metrics: { calls: 4, loaded: "the files it opened", right: "yes" },
       predict: {
         answer:
           "A search for the exact words. The number is a fixed string of characters, and a search for words finds that string. A search by meaning finds passages that are about invoices.",
@@ -340,7 +330,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { at: [3, 1], note: "picks the files" }),
@@ -394,15 +384,21 @@ export default defineLesson({
       changed: ["The agent makes many calls", "One search finds nothing"],
       chapter: "trade-off",
       id: "what-looking-costs",
-      label: "What looking costs",
-      metrics: {
-        calls: 9,
-        loaded: "the files it opened",
-        right: "if the words match",
+      predict: {
+        answer: `The agent with the index: ${fact("m03.index-search-cost")}, in one small test of that team. Its passages did not hold the code around them, so it searched again and again. Each search was one more model call.`,
+        options: [
+          "The agent with the index",
+          "The agent that searched files",
+          "They cost the same",
+        ],
+        question:
+          "One team gave two agents the same hunts for faults in code. One agent searched an index by meaning. The other agent searched the files for words. Both found the same share of faults. Which agent cost more?",
+        right: 0,
       },
+      label: "What looking costs",
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.35 }),
         model("model", {
@@ -440,6 +436,81 @@ export default defineLesson({
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", { label: "passages" }),
         packet("miss", "look", { label: "refunds?", tone: "red" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "tools",
+          text: "A colleague asks about leave for a move abroad. The agent searches, finds the leave page and stops. The page looks like the answer, so the agent answers.",
+        },
+        {
+          at: "library",
+          text: "The deciding rule is in an old memo: a move abroad gives extra days. The agent never opened it. Doctors who read scans know this trap. After the first finding, the eye stops looking.",
+        },
+        "Give the agent a list of the places to check for each kind of question. Tell it to check all of them before it answers, and to name the places that it checked.",
+      ],
+      callout:
+        "The first likely hit wins. An agent that finds a plausible answer stops looking, and the deciding fact stays unread.",
+      changed: [
+        "The agent stops at the first page",
+        "The memo with the rule stays unread",
+      ],
+      chapter: "trade-off",
+      id: "the-first-hit-wins",
+      label: "The first likely hit wins",
+      predict: {
+        answer:
+          "It stops at the leave page. That page looks like the answer, and nothing tells the agent that a memo changes it.",
+        options: [
+          "It reads every leave document",
+          "It stops at the first page that fits",
+          "It asks you where to look",
+        ],
+        question:
+          "The agent searches for leave after a move. The first page that it opens looks like the answer. What does the agent do next?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.2 }),
+        model("model", { at: [3, 1], note: "answers early" }),
+        tool("tools", {
+          at: [1, 2],
+          highlight: true,
+          label: "Search tools",
+          note: "stops at one",
+          tone: "red",
+        }),
+        repository("library", {
+          at: [2, 2],
+          block: "filebox",
+          highlight: true,
+          label: "Library",
+          note: "memo unread",
+          tone: "red",
+        }),
+        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("load", "file", "harness", { label: "loads" }),
+        link("call", "harness", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("run", "harness", "tools", { label: "runs" }),
+        link("look", "tools", "library", {
+          highlight: true,
+          label: "searches",
+        }),
+        link("opened", "library", "input", {
+          dashed: true,
+          highlight: true,
+          label: "what it opened",
+        }),
+        link("build", "library", "index", { dashed: true, label: "builds" }),
+        link("passages", "index", "input", { label: "passages" }),
+        packet("first", "opened", { label: "leave page", tone: "red" })
       ),
     },
     {
@@ -488,10 +559,9 @@ export default defineLesson({
         prompt: "The tool is",
         task: "This agent answers policy questions. Pick each tool. Find the tool that must stay in the context.",
       },
-      metrics: { calls: 5, loaded: "the files it opened", right: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("shelf", {
           at: [2, 0],
@@ -581,10 +651,9 @@ export default defineLesson({
         prompt: "The store is",
         task: "Pick each store. Find the store for which an index goes stale too fast.",
       },
-      metrics: { calls: 3, loaded: "a map, passages, files", right: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -652,10 +721,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: 3, loaded: "a map, passages, files", right: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("shelf", {
           at: [2, 0],

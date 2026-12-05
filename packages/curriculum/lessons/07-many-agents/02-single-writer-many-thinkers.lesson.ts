@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   link,
   packet,
@@ -14,12 +14,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "single-writer-many-thinkers",
-  metrics: [
-    { id: "writers", label: "Agents that write" },
-    { id: "readers", label: "Agents that only read" },
-    { id: "clashes", label: "Decisions that clash" },
-    { id: "cost", label: "Cost against one agent", unit: "×" },
-  ],
   minutes: 8,
   module: "07-many-agents",
   recall: [
@@ -56,13 +50,12 @@ export default defineLesson({
       chapter: "setup",
       id: "two-writers",
       label: "Two writers to go twice as fast",
-      metrics: { clashes: 0, cost: 2, readers: 0, writers: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("writer", { at: [2, 1], label: "Agent", note: "the form" }),
         agent("second", { at: [2, 2], label: "Agent", note: "the mail" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it" }),
+        check("tests", { at: [5, 1], label: "Booking test" }),
         link("ask-1", "you", "writer", { label: "half" }),
         link("ask-2", "you", "second", { label: "half" }),
         link("w-1", "writer", "repo", { label: "writes" }),
@@ -78,7 +71,7 @@ export default defineLesson({
         },
         {
           at: "tests",
-          text: "Then you try to book. The form sends the date as day, then month. The confirmation reads month, then day. The form calls the person a patient. The confirmation looks for a client. The halves do not work together.",
+          text: "Then the booking test runs, and it fails. The form sends the date as day, then month. The confirmation reads month, then day. The form calls the person a patient. The confirmation looks for a client. The halves do not work together.",
         },
         "The same happens outside software. Two people, or two agents, write the two halves of one sales report. One counts an active customer as one who bought this year. The other counts one who signed in this month. Each half is right. Together they disagree.",
       ],
@@ -90,7 +83,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-halves-do-not-fit",
       label: "The halves do not fit",
-      metrics: { clashes: 2, cost: 2, readers: 0, writers: 2 },
       predict: {
         answer:
           "No. A clean merge shows only that no file has two changes. Each agent made its own choices, and the halves can still disagree.",
@@ -108,10 +100,10 @@ export default defineLesson({
         agent("writer", { at: [2, 1], label: "Agent", note: "the form" }),
         agent("second", { at: [2, 2], label: "Agent", note: "the mail" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", {
+        check("tests", {
           at: [5, 1],
           highlight: true,
-          label: "Try it",
+          label: "Booking test",
           note: "fails",
           tone: "red",
         }),
@@ -157,7 +149,6 @@ export default defineLesson({
         prompt: "Give both agents",
         task: "Pick each addition to the task. Find what one written rule can do about the two clashes.",
       },
-      metrics: { clashes: 2, cost: 2, readers: 0, writers: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("writer", {
@@ -173,7 +164,7 @@ export default defineLesson({
           note: "own window",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it", tone: "red" }),
+        check("tests", { at: [5, 1], label: "Booking test", tone: "red" }),
         link("ask-1", "you", "writer", { label: "half" }),
         link("ask-2", "you", "second", { label: "half" }),
         link("w-1", "writer", "repo", { label: "writes" }),
@@ -195,7 +186,6 @@ export default defineLesson({
       chapter: "technique",
       id: "one-hand-writes",
       label: "One hand writes",
-      metrics: { clashes: 0, cost: 1, readers: 0, writers: 1 },
       predict: {
         answer:
           "Let one agent do all the writing. Its earlier choices stay in its own context, so its later edits follow them.",
@@ -218,9 +208,9 @@ export default defineLesson({
           tone: "green",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", {
+        check("tests", {
           at: [5, 1],
-          label: "Try it",
+          label: "Booking test",
           note: "works",
           tone: "green",
         }),
@@ -283,7 +273,6 @@ export default defineLesson({
         prompt: "A spare agent gets this task",
         task: "Pick each task. Find the task that brings the clash back.",
       },
-      metrics: { clashes: 0, cost: 3, readers: 2, writers: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("writer", { at: [2, 1], label: "Writer", tone: "green" }),
@@ -301,7 +290,7 @@ export default defineLesson({
           tone: "blue",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it", tone: "green" }),
+        check("tests", { at: [5, 1], label: "Booking test", tone: "green" }),
         link("ask-1", "you", "writer", { label: "whole job" }),
         link("r-read", "research", "old", { dashed: true, label: "reads" }),
         link("r-rep", "research", "writer", { label: "reports" }),
@@ -328,7 +317,6 @@ export default defineLesson({
       chapter: "insight",
       id: "what-the-argument-settled-on",
       label: "What the builders agree on, for now",
-      metrics: { clashes: 0, cost: 3, readers: 2, writers: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("writer", {
@@ -341,7 +329,7 @@ export default defineLesson({
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
         agent("review", { at: [3, 2], label: "Reviewer", tone: "blue" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it", tone: "green" }),
+        check("tests", { at: [5, 1], label: "Booking test", tone: "green" }),
         link("ask-1", "you", "writer", { label: "whole job" }),
         link("r-read", "research", "old", { dashed: true, label: "reads" }),
         link("r-rep", "research", "writer", { label: "reports" }),
@@ -384,7 +372,6 @@ export default defineLesson({
         task: "The numbers are an example. The writer keeps the same pace for each value. Find the team that costs the same as one agent.",
         unit: "×",
       },
-      metrics: { clashes: 0, cost: 3, readers: 2, writers: 1 },
       predict: {
         answer:
           "No. The one writer sets the pace. A reader adds knowledge or a fresh look, but it does not write.",
@@ -420,7 +407,7 @@ export default defineLesson({
           tone: "blue",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it" }),
+        check("tests", { at: [5, 1], label: "Booking test" }),
         link("ask-1", "you", "writer", { label: "whole job" }),
         link("r-read", "research", "old", { dashed: true, label: "reads" }),
         link("r-rep", "research", "writer", { label: "reports" }),
@@ -434,7 +421,7 @@ export default defineLesson({
     {
       body: [
         "Agents that write in parallel make separate decisions. Those decisions clash even when the files do not.",
-        "Keep the writing in one agent. Use extra agents to research, review and check, and let them report in writing.",
+        "Keep the writing in one agent. Use extra agents to research and review, and let them report in writing. A check on the whole change shows if the parts work together.",
         "This is the view that builders share today. It rests mostly on their own reports.",
       ],
       callout:
@@ -443,7 +430,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { clashes: 0, cost: 3, readers: 2, writers: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("writer", { at: [2, 1], label: "Writer" }),
@@ -451,7 +437,7 @@ export default defineLesson({
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
         agent("review", { at: [3, 2], label: "Reviewer" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
-        gate("tests", { at: [5, 1], label: "Try it" }),
+        check("tests", { at: [5, 1], label: "Booking test" }),
         link("ask-1", "you", "writer", { label: "whole job" }),
         link("r-read", "research", "old", { dashed: true, label: "reads" }),
         link("r-rep", "research", "writer", { label: "reports" }),

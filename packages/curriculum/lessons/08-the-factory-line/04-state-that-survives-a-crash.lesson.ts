@@ -1,25 +1,21 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
+  harness,
   human,
   link,
+  machine,
   model,
   packet,
   queue,
   repository,
-  sandbox,
+  system,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "advanced",
   id: "state-that-survives-a-crash",
-  metrics: [
-    { id: "prs", label: "Pull requests opened for the ticket" },
-    { id: "repaid", label: "Model calls paid for twice" },
-    { id: "recorded", label: "Steps with a recorded result" },
-    { id: "after", label: "After a crash the run" },
-  ],
   minutes: 9,
   module: "08-the-factory-line",
   recall: [
@@ -48,7 +44,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -57,6 +53,10 @@ export default defineLesson({
           at: "code",
           text: "The push sends a branch to the shared code. Then the line opens a pull request and writes a comment on the ticket. Those marks stay in the outside world, whatever happens to the run.",
         },
+        {
+          at: "harness",
+          text: "This lesson opens the agent again, to show where the state of a run lives. The harness runs the loop and keeps what the run knows. The model only answers each call.",
+        },
       ],
       callout:
         "Some steps of a run leave marks outside the run. Those steps cause damage when they happen a second time.",
@@ -64,12 +64,11 @@ export default defineLesson({
       chapter: "setup",
       id: "a-run-touches-the-outside",
       label: "A run touches the outside world",
-      metrics: { after: "—", prs: 0, recorded: 0, repaid: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("code", { at: [4, 1], label: "Shared code" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "harness", { label: "ticket" }),
@@ -88,7 +87,7 @@ export default defineLesson({
         },
         {
           at: "harness",
-          text: "The run kept all that it knew in memory: the completed steps, the answers of the model and the address of the pull request. All of that is gone.",
+          text: "The harness kept all that the run knew in memory: the completed steps, the answers of the model and the address of the pull request. All of that is gone.",
         },
       ],
       callout:
@@ -129,20 +128,17 @@ export default defineLesson({
         prompt: "Look at",
         task: "The machine is dead. Pick each thing. Find the thing that is still there, and think what a new run knows about it.",
       },
-      metrics: { after: "is lost", prs: 1, recorded: 0, repaid: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           label: "Harness",
           note: "state gone",
           tone: "red",
         }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           highlight: true,
           label: "Machine",
           note: "dead",
@@ -182,7 +178,6 @@ export default defineLesson({
       chapter: "problem",
       id: "restart-repeats-everything",
       label: "A restart repeats everything",
-      metrics: { after: "starts over", prs: 2, recorded: 0, repaid: 14 },
       predict: {
         answer:
           "At the first step. The state was in memory, so the new run knows nothing. It does each step again, and it leaves each mark again.",
@@ -202,16 +197,14 @@ export default defineLesson({
           level: 0.5,
           note: "two comments",
         }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           label: "Harness",
           note: "from the top",
         }),
         model("model", { at: [1, 0], note: "paid again" }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           label: "Machine",
           note: "new",
         }),
@@ -254,7 +247,6 @@ export default defineLesson({
       chapter: "technique",
       id: "record-every-outside-step",
       label: "Record every step that touches the outside",
-      metrics: { after: "—", prs: 1, recorded: 16, repaid: 0 },
       predict: {
         answer:
           "A record outside the machine. After each step that touches the outside world, write its result there. Then a new run can see the completed steps.",
@@ -269,9 +261,9 @@ export default defineLesson({
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("log", {
           at: [1, 2],
           block: "ledger",
@@ -319,21 +311,18 @@ export default defineLesson({
       chapter: "solution",
       id: "replay-skips-what-is-recorded",
       label: "Replay skips what is recorded",
-      metrics: { after: "resumes", prs: 1, recorded: 16, repaid: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
           note: "new, replays",
           tone: "green",
         }),
         model("model", { at: [1, 0], note: "not called" }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           label: "Machine",
           note: "new",
         }),
@@ -406,7 +395,6 @@ export default defineLesson({
         ],
         task: "Set the first switch to off: the machine died before the entry. Then find the setting that still gives one pull request.",
       },
-      metrics: { after: "resumes", prs: 2, recorded: 15, repaid: 0 },
       predict: {
         answer:
           "It runs the step again. The replay looks only in the log, and the log has no result for this step.",
@@ -421,9 +409,9 @@ export default defineLesson({
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("log", {
           at: [1, 2],
           block: "ledger",
@@ -505,18 +493,16 @@ export default defineLesson({
         prompt: "Each payment carries",
         task: "Pick each name. Find the name that stays the same when the step runs again.",
       },
-      metrics: { after: "resumes", prs: 1, recorded: 15, repaid: 0 },
       scene: scene(
         queue("tracker", {
           at: [0, 1],
           label: "Approved invoices",
           level: 0.5,
         }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           label: "Machine",
           note: "died",
           tone: "red",
@@ -529,7 +515,7 @@ export default defineLesson({
           note: "entry missing",
           tone: "amber",
         }),
-        app("bank", {
+        system("bank", {
           at: [4, 1],
           block: "filebox",
           highlight: true,
@@ -551,6 +537,84 @@ export default defineLesson({
     {
       body: [
         {
+          at: "bank",
+          text: "A second way to pay twice needs no crash. The payment step sends the invoice to the bank and waits. No answer comes in time. The step reads this timeout as failed, and it pays again.",
+        },
+        {
+          at: "supplier",
+          text: `But a timeout means only that no answer came. The bank can be slow, or it paid and the answer got lost. In one research test, a plain retry after a lost answer did the work twice in ${fact("m08.retry-duplicates")} of the cases.`,
+        },
+        {
+          at: "approver",
+          text: "So record a timeout as unknown. Before you try again, ask the receiver with the fixed name: did this payment happen? An approval follows the same rule. It allows one named action, one time. A retry cannot use it again.",
+        },
+      ],
+      callout:
+        "A timeout means unknown, not failed. Ask the receiver before you try again. An approval allows one action, one time.",
+      changed: [
+        "No crash: the answer of the bank does not come",
+        "The step records unknown and asks the bank",
+        "An approval covers one payment",
+      ],
+      chapter: "insight",
+      id: "a-timeout-means-unknown",
+      label: "A timeout means no answer, not failed",
+      predict: {
+        answer:
+          "Nothing yet. The bank can be slow, it can have refused, or it can have paid and the answer got lost. Only the bank knows. Ask it with the invoice number before you pay again.",
+        options: [
+          "The payment failed",
+          "The payment went through",
+          "Nothing yet: it can have gone through",
+        ],
+        question:
+          "The payment step sends an invoice to the bank. No answer comes in time. What do you know about the payment?",
+        right: 2,
+      },
+      scene: scene(
+        queue("tracker", {
+          at: [0, 1],
+          label: "Approved invoices",
+          level: 0.5,
+        }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [1, 0] }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
+        repository("log", {
+          at: [1, 2],
+          block: "ledger",
+          label: "Event log",
+          note: "unknown",
+          tone: "amber",
+        }),
+        human("approver", {
+          at: [3, 0],
+          label: "Approver",
+          note: "one payment, once",
+        }),
+        system("bank", {
+          at: [4, 1],
+          block: "filebox",
+          highlight: true,
+          label: "Payment step",
+          note: "no answer in time",
+          tone: "amber",
+        }),
+        human("supplier", { at: [5, 1], label: "Supplier" }),
+        link("ticket", "tracker", "harness", { label: "invoice" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("act", "harness", "machine", { label: "runs tools" }),
+        link("record", "harness", "log", { label: "records" }),
+        link("approve", "approver", "bank", { label: "approval" }),
+        link("pay", "machine", "bank", { highlight: true, label: "pays" }),
+        link("money", "bank", "supplier", { dashed: true, label: "money?" }),
+        packet("first", "pay", { at: 0.7, label: "invoice number" }),
+        packet("lost", "money", { label: "answer lost", tone: "amber" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "log",
           text: "With the log outside, the parts separate. The record of the run stays. You can replace the harness and the machine, on a different host if necessary.",
         },
@@ -565,19 +629,16 @@ export default defineLesson({
       chapter: "insight",
       id: "the-record-outlives-the-machine",
       label: "The record outlives the machine",
-      metrics: { after: "resumes", prs: 1, recorded: 16, repaid: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           label: "Harness",
           note: "replaceable",
         }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", {
+        machine("machine", {
           at: [2, 1],
-          block: "server",
           label: "Machine",
           note: "replaceable",
         }),
@@ -611,12 +672,11 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { after: "resumes", prs: 1, recorded: 16, repaid: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
-        sandbox("machine", { at: [2, 1], block: "server", label: "Machine" }),
+        machine("machine", { at: [2, 1], label: "Machine" }),
         repository("log", { at: [1, 2], block: "ledger", label: "Event log" }),
         repository("code", { at: [4, 1], label: "Shared code" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),

@@ -1,26 +1,21 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
+  guardrail,
   human,
   instructions,
   link,
   packet,
   repository,
+  tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
   id: "pass-or-fail",
-  metrics: [
-    { id: "byhand", label: "Rounds you tested by hand" },
-    { id: "selffixed", label: "Mistakes the agent found itself" },
-    { id: "proof", label: "What you have as proof" },
-    { id: "unchecked", label: "Wrong cases no check sees" },
-  ],
-  minutes: 9,
+  minutes: 11,
   module: "05-proving-the-work",
   recall: [
     {
@@ -47,7 +42,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -67,12 +62,6 @@ export default defineLesson({
       chapter: "setup",
       id: "the-agent-says-it-is-done",
       label: "Done again, and you are the test",
-      metrics: {
-        byhand: 3,
-        proof: "your own test",
-        selffixed: 0,
-        unchecked: 0,
-      },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "wrong again" }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
@@ -98,7 +87,7 @@ export default defineLesson({
         },
         {
           at: "harness",
-          text: "Then decide where the command that runs the check goes: in the chat, in the instruction file, or in the stop rule of the harness.",
+          text: "Then decide where the command that runs the check goes: in the chat, in the instruction file, or in the stop rule. The instruction file is advice. The stop rule is a guardrail: the harness applies it before the loop can end.",
         },
       ],
       callout:
@@ -135,7 +124,6 @@ export default defineLesson({
         ],
         task: "Set the switches. Find what makes every run find a wrong total before the agent can stop.",
       },
-      metrics: { byhand: 3, proof: "—", selffixed: 0, unchecked: 0 },
       predict: {
         answer:
           "Something that it can run and that answers pass or fail: the three example orders as a small program. The program compares each total with the total in the spec.",
@@ -153,18 +141,16 @@ export default defineLesson({
         instructions("spec", { at: [1, 0], label: "Spec" }),
         agent("agent", { at: [2, 0] }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("check", {
+        check("check", {
           at: [2, 2],
           highlight: true,
           label: "Check",
           note: "pass or fail",
         }),
-        app("harness", {
+        guardrail("harness", {
           at: [0, 2],
-          block: "rack",
           highlight: true,
-          label: "Harness",
-          note: "stop rule",
+          label: "Stop rule",
         }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
@@ -199,7 +185,6 @@ export default defineLesson({
       chapter: "solution",
       id: "it-closes-the-loop-itself",
       label: "It closes the loop itself",
-      metrics: { byhand: 0, proof: "a claim", selffixed: 2, unchecked: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "not needed" }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
@@ -210,13 +195,13 @@ export default defineLesson({
           label: "Shop",
           tone: "green",
         }),
-        gate("check", {
+        check("check", {
           at: [2, 2],
           highlight: true,
           label: "Check",
           tone: "green",
         }),
-        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
+        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
@@ -247,7 +232,6 @@ export default defineLesson({
       chapter: "technique",
       id: "evidence-over-claims",
       label: "Ask for evidence, not for a claim",
-      metrics: { byhand: 0, proof: "the output", selffixed: 2, unchecked: 0 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
@@ -258,8 +242,8 @@ export default defineLesson({
           label: "Shop",
           tone: "green",
         }),
-        gate("check", { at: [2, 2], label: "Check", tone: "green" }),
-        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
+        check("check", { at: [2, 2], label: "Check", tone: "green" }),
+        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
@@ -273,6 +257,69 @@ export default defineLesson({
     },
     {
       body: [
+        "A new task: a waitlist form. A visitor enters an email, and the page says: you are on the list. The agent built the form, and the task status says done.",
+        {
+          at: "records",
+          text: "You open the list of saved emails. It is empty. A reload of the page shows nothing.",
+        },
+      ],
+      callout:
+        "A bug in the work can occur. A good setup stops it before anyone sees done.",
+      changed: [
+        "The task is now a waitlist form",
+        "The status says done",
+        "The saved list is empty",
+      ],
+      chapter: "technique",
+      diagnose: {
+        clues: {
+          agent:
+            "The agent saw the success message and reported done. A model can be wrong. The question is which part believed it.",
+          records:
+            "The empty list is the damage. Ask which part should have looked here and did not.",
+          shop: "The form shows the success message, and that part is true. A screen is not a record.",
+          you: "You saw done because a part told you done. Look at where that done came from.",
+        },
+        fault: "status",
+        found:
+          "The status took its done from the words of the agent. The agent saw the message on the screen and believed it. Set the status from the record: is the email in the saved list? Then this bug stops the task.",
+        otherwise:
+          "This part did not decide that the task was done. Find where the done came from.",
+        task: "The form does not save. Such a bug can occur. Find the part that turned the bug into a false done.",
+      },
+      id: "your-turn-done-but-not-saved",
+      label: "Your turn: done, and nothing saved",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", { at: [2, 0], note: "done" }),
+        repository("shop", {
+          at: [4, 0],
+          block: "page",
+          label: "Waitlist form",
+          note: "you are on the list",
+        }),
+        repository("records", {
+          at: [4, 2],
+          block: "filebox",
+          label: "Saved emails",
+          note: "empty",
+          tone: "red",
+        }),
+        instructions("status", {
+          at: [1, 2],
+          block: "checklist",
+          label: "Task status",
+          note: "done",
+        }),
+        link("builds", "agent", "shop", { label: "builds" }),
+        link("saves", "shop", "records", { dashed: true, label: "saves" }),
+        link("report", "agent", "status", { label: "reports" }),
+        link("shows", "status", "you", { label: "shows" }),
+        packet("claim", "report", { label: "done" })
+      ),
+    },
+    {
+      body: [
         {
           at: "shop",
           text: "This works for all work where a rule can tell right from wrong. A budget: is the sum of the rows equal to the total, and does the total stay below the limit?",
@@ -281,7 +328,7 @@ export default defineLesson({
           at: "check",
           text: "A month-end close: does the ledger agree with the bank statement? A letter to a new employee: do the salary and the start date agree with the contract? Each one is a check with pass or fail as its answer.",
         },
-        "Not every question has such a rule. Much office work has parts that no program can judge.",
+        "Not every question has such a rule. Much office work has parts that no code can test.",
       ],
       callout:
         "Before you give work to an agent, ask what it can run that answers pass or fail. Then ask what stays for a person.",
@@ -292,8 +339,8 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "No rule tells right from wrong here. For tone or taste, a person stays the check.",
-          reading: "only a person can judge it",
+            "No code tells right from wrong here, so no check can answer it. For tone or taste, a person or a judge must decide. The next lesson shows the judge.",
+          reading: "no check: a person or a judge",
         },
         kind: "choice",
         options: [
@@ -309,7 +356,7 @@ export default defineLesson({
           },
           {
             label: "Is the tone right?",
-            reading: "only a person can judge it",
+            reading: "no check: a person or a judge",
             spot: ["you"],
           },
         ],
@@ -317,19 +364,18 @@ export default defineLesson({
         prompt: "The question about the work is",
         task: "Pick each question about a newsletter, a close or a letter. Find the question that no check can answer with pass or fail.",
       },
-      metrics: { byhand: 0, proof: "the output", selffixed: 2, unchecked: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
         agent("agent", { at: [2, 0] }),
         repository("shop", { at: [4, 1], highlight: true, label: "Budget" }),
-        gate("check", {
+        check("check", {
           at: [2, 2],
           highlight: true,
           label: "Check",
           note: "adds up?",
         }),
-        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
+        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "writes" }),
@@ -338,6 +384,63 @@ export default defineLesson({
         link("tested", "shop", "check", { label: "is tested" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "agent",
+          text: "A finance team lets an agent write a report on a company. A model predicts words. It can take a figure from the wrong year, or add two figures wrong.",
+        },
+        {
+          at: "facts",
+          text: "So code reads each figure from the filings first and gives it an id. The model writes only the id. Code puts the figure in its place and does the sums.",
+        },
+        "Each id in the report is now a lookup. A lookup answers pass or fail.",
+      ],
+      callout:
+        "Let the model choose which figure to cite. Let code write the figure and do the sums.",
+      changed: [
+        "The work is now a finance report",
+        "A store holds each figure with an id",
+        "The model writes ids, code writes figures",
+      ],
+      chapter: "insight",
+      id: "the-model-cites-code-writes",
+      label: "The model cites, code writes the figure",
+      predict: {
+        answer:
+          "No figure. The lookup finds nothing, so nothing appears, and the check fails. The model cannot write a figure that it cannot look up.",
+        options: [
+          "A figure that the model guesses",
+          "No figure: the lookup finds nothing",
+          "The nearest figure in the store",
+        ],
+        question:
+          "The model cites an id that the store does not hold. What appears in the report?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], label: "Finance" }),
+        instructions("spec", { at: [1, 0], label: "Report brief" }),
+        agent("agent", { at: [2, 0] }),
+        repository("shop", { at: [4, 1], block: "page", label: "Report" }),
+        check("check", { at: [2, 2], label: "Check", note: "id found?" }),
+        tool("facts", {
+          at: [4, 2],
+          highlight: true,
+          label: "Figure store",
+          note: "each figure has an id",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reads", "spec", "agent", { label: "reads" }),
+        link("builds", "agent", "shop", { label: "writes ids" }),
+        link("fills", "facts", "shop", {
+          highlight: true,
+          label: "fills figures",
+        }),
+        link("tested", "shop", "check", { label: "is tested" }),
+        packet("pointer", "builds", { label: "figure id" })
       ),
     },
     {
@@ -381,7 +484,6 @@ export default defineLesson({
         ],
         task: "The check is green and one total is wrong. Change what the check tests. Find how the check can show the wrong total.",
       },
-      metrics: { byhand: 0, proof: "the output", selffixed: 2, unchecked: 1 },
       predict: {
         answer:
           "Nothing. The check tests three example orders, and none of them uses a gift card. A check proves only what it checks.",
@@ -406,13 +508,13 @@ export default defineLesson({
           note: "one case unchecked",
           tone: "amber",
         }),
-        gate("check", {
+        check("check", {
           at: [2, 2],
           label: "Check",
           note: "pass",
           tone: "green",
         }),
-        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
+        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
@@ -426,23 +528,22 @@ export default defineLesson({
     {
       body: [
         "Without a check, you are the test. A stop rule needs something to run.",
-        "Give the agent a check that answers pass or fail, and let the stop rule run it. Then the agent finds and corrects its own mistakes. Ask for the output as evidence.",
-        "The check covers only what it tests, and the agent aims at the check. Some work has no such check.",
+        "Give the agent a check that answers pass or fail, and let the stop rule run it. Then the agent finds and corrects its own mistakes. Ask for the output as evidence. Take done from a record, and let code write the figures.",
+        "The check covers only what it tests, and the agent aims at the check. Some work has no such check, because no code can test it.",
       ],
       callout:
-        "Next: work with no pass or fail, such as a campaign mail or a policy letter, and the controls that still work.",
+        "Next: work that no code can test, such as a campaign mail, and the judge: a model that passes or fails it.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { byhand: 0, proof: "the output", selffixed: 2, unchecked: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
         agent("agent", { at: [2, 0] }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
-        gate("check", { at: [2, 2], label: "Check" }),
-        app("harness", { at: [0, 2], block: "rack", label: "Harness" }),
+        check("check", { at: [2, 2], label: "Check" }),
+        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),

@@ -31,7 +31,7 @@ function Criterion({
         id={id}
         onCheckedChange={tick}
       />
-      <Label className="text-[15px] leading-6 font-normal" htmlFor={id}>
+      <Label className="text-typeset font-normal" htmlFor={id}>
         <Words text={text} />
       </Label>
     </li>
@@ -84,7 +84,7 @@ export function ExplainPanel({
         <Words text={explain.question} />
       </Label>
       <Textarea
-        className="min-h-24 text-[15px] leading-6 md:text-[15px]"
+        className="text-typeset md:text-typeset min-h-24"
         disabled={compared}
         id={id}
         onChange={type}
@@ -95,13 +95,13 @@ export function ExplainPanel({
         <div aria-live="polite" className="grid gap-4 border-t pt-4">
           <div className="grid gap-1">
             <h3 className={LABEL}>A sample answer</h3>
-            <p className="text-[15px] leading-6 text-pretty">
+            <p className="text-pretty">
               <Words text={explain.sample} />
             </p>
           </div>
           <div className="grid gap-2">
             <h3 className={LABEL}>Tick what your answer holds</h3>
-            <ul className="grid gap-2">
+            <ul className="not-typeset grid gap-2">
               {explain.criteria.map((criterion, at) => (
                 <Criterion
                   at={at}

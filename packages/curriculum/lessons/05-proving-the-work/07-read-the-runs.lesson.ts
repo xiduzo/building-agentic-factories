@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   instructions,
   link,
@@ -16,12 +16,7 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "read-the-runs",
-  metrics: [
-    { id: "read", label: "Failed runs you read" },
-    { id: "kinds", label: "Kinds of failure found" },
-    { id: "baseline", label: "What you compare a change with" },
-  ],
-  minutes: 11,
+  minutes: 12,
   module: "05-proving-the-work",
   recall: [
     {
@@ -48,7 +43,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -65,7 +60,6 @@ export default defineLesson({
       chapter: "setup",
       id: "replies-to-customer-mails",
       label: "An agent drafts replies to customer mails",
-      metrics: { baseline: "nothing", kinds: 0, read: 0 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -95,7 +89,6 @@ export default defineLesson({
       chapter: "problem",
       id: "change-and-hope",
       label: "Change the instructions, and hope",
-      metrics: { baseline: "nothing", kinds: 0, read: 0 },
       predict: {
         answer:
           "Little. You did not know what went wrong before the change, and you have no measure from before. Some good replies can come from luck.",
@@ -148,7 +141,6 @@ export default defineLesson({
       chapter: "technique",
       id: "read-the-full-record",
       label: "Read the full record of a run",
-      metrics: { baseline: "nothing", kinds: 0, read: 5 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -190,7 +182,6 @@ export default defineLesson({
       chapter: "technique",
       id: "the-first-thing-that-went-wrong",
       label: "Find the first thing that went wrong",
-      metrics: { baseline: "nothing", kinds: 0, read: 25 },
       predict: {
         answer:
           "The wrong order. The amount and the date came from the wrong order, so they follow from it. Fix the first fault, and the faults after it often go away.",
@@ -264,7 +255,6 @@ export default defineLesson({
       },
       id: "find-the-first-fault",
       label: "Your turn: find the first fault",
-      metrics: { baseline: "nothing", kinds: 0, read: 25 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -325,7 +315,6 @@ export default defineLesson({
         prompt: "You fix first",
         task: "The numbers are an example. Pick each kind. Find the fix that removes the most failed runs.",
       },
-      metrics: { baseline: "nothing", kinds: 4, read: 25 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -362,7 +351,7 @@ export default defineLesson({
           text: "Keep each failed mail as a task, with a check for its reply: the reply names the right order, and the amount agrees with the order system. Together the tasks are a small eval set.",
         },
         `Run the set before every change to a prompt, a skill, the harness or the model. The first run gives the baseline. One maker of models says that ${fact("m09.eval-starting-size")} tasks from real failures are a good start.`,
-        "For a coding agent, the tasks are past issues, each with its test.",
+        "For a coding agent, the tasks are past issues, each with its test. No code can test a tone that is too cold, so such a task gets a judge.",
       ],
       callout:
         "The baseline is the measure from before. A change must do better than the baseline, or at least not worse.",
@@ -373,7 +362,18 @@ export default defineLesson({
       chapter: "technique",
       id: "keep-the-failures-as-an-eval-set",
       label: "Keep the failed tasks as a small eval set",
-      metrics: { baseline: "the eval set", kinds: 4, read: 25 },
+      predict: {
+        answer:
+          "A fix can raise one score and lower another. In one example, safety went up and finished tasks went down by about the same amount. Score each dimension apart, and read the runs.",
+        options: [
+          "Nothing more",
+          "Fewer tasks finish: one score rose, and one fell",
+          "That the model is now stronger",
+        ],
+        question:
+          "A change tells the agent to ask the customer before each refund. Wrong refunds go down. What can the eval set show you that the changed line cannot?",
+        right: 1,
+      },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -389,10 +389,10 @@ export default defineLesson({
         }),
         human("you", { at: [2, 2] }),
         queue("kinds", { at: [2, 3], label: "Failure kinds", level: 0.6 }),
-        gate("evals", {
+        check("evals", {
           at: [4, 3],
           highlight: true,
-          label: "Eval set",
+          label: "Eval checks",
           note: "the baseline",
         }),
         link("reads", "mails", "agent", { label: "reads" }),
@@ -439,7 +439,6 @@ export default defineLesson({
         task: "The numbers are an example. Add tries, one at a time. Find the number of tries at which all tries pass less than half of the time.",
         unit: "%",
       },
-      metrics: { baseline: "the eval set, several tries", kinds: 4, read: 25 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", {
@@ -459,10 +458,10 @@ export default defineLesson({
         }),
         human("you", { at: [2, 2] }),
         queue("kinds", { at: [2, 3], label: "Failure kinds", level: 0.6 }),
-        gate("evals", {
+        check("evals", {
           at: [4, 3],
           highlight: true,
-          label: "Eval set",
+          label: "Eval checks",
           note: "several tries",
         }),
         link("reads", "mails", "agent", { label: "reads" }),
@@ -480,13 +479,78 @@ export default defineLesson({
     {
       body: [
         {
+          at: "agent",
+          text: "Some tasks pass on one run and fail on the next, with the same mail. One mail asks for a refund for a gift that arrived late. The agent says yes, then no.",
+        },
+        {
+          at: "record",
+          text: "Record what enters and leaves each step of a run: the context, each tool call and its result, the model version. Then you can replay a failed run, and test a fix with no new model calls.",
+        },
+      ],
+      callout:
+        "A case that flips shows a gap in your policy. Write the policy. Temperature zero does not make the answers stable.",
+      changed: ["A task flips between runs", "Each step is recorded"],
+      chapter: "problem",
+      id: "the-runs-that-disagree",
+      label: "The runs that disagree",
+      predict: {
+        answer:
+          "Find the missing rule. Cases that flip often sit where no policy decides, and people would disagree too. Write the policy. Temperature zero does not fix this: a server can still vary, and a wrong plan comes back the same way.",
+        options: [
+          "Set the temperature to zero",
+          "Find the rule that the case needs, and write it",
+          "Remove the mail from the eval set",
+        ],
+        question:
+          "A refund mail gets a yes on one run and a no on the next. What do you do first?",
+        right: 1,
+      },
+      scene: scene(
+        queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
+        agent("agent", {
+          at: [2, 0],
+          highlight: true,
+          note: "yes, then no",
+          tone: "amber",
+        }),
+        repository("replies", {
+          at: [4, 0],
+          block: "envelope",
+          label: "Draft replies",
+        }),
+        instructions("record", {
+          at: [2, 1],
+          block: "sheets",
+          highlight: true,
+          label: "Transcript",
+          note: "each step",
+        }),
+        human("you", { at: [2, 2] }),
+        queue("kinds", { at: [2, 3], label: "Failure kinds", level: 0.6 }),
+        check("evals", {
+          at: [4, 3],
+          label: "Eval checks",
+          note: "several tries",
+        }),
+        link("reads", "mails", "agent", { label: "reads" }),
+        link("drafts", "agent", "replies", { label: "drafts" }),
+        link("logs", "agent", "record", { highlight: true, label: "records" }),
+        link("read", "record", "you", { label: "you read" }),
+        link("group", "you", "kinds", { label: "you group" }),
+        link("tasks", "kinds", "evals", { label: "become tasks" }),
+        link("checked", "replies", "evals", { label: "are checked" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "evals",
-          text: "A check is code or a model, and it can be wrong. As with the judge for work with no pass or fail, check the grader too.",
+          text: "Each task has a grader: a check or a judge. A check is code, and it can test the wrong thing. A judge is a model, and it can be wrong. So test the grader too.",
         },
         `One maker of models found a grader that refused a correct answer, because the answer had fewer decimals. After fixes to the grader and the tasks, and a change of harness, the score of one model went ${fact("m05.evals.grader-fix")}.`,
         {
           at: "you",
-          text: "So read the transcripts behind the failures, also after the eval set exists. They show if the agent failed, or if the check refused a good reply.",
+          text: "So read the transcripts behind the failures, also after the eval set exists. They show if the agent failed, or if the grader refused a good reply.",
         },
       ],
       callout:
@@ -495,13 +559,12 @@ export default defineLesson({
       chapter: "problem",
       id: "the-grader-can-be-wrong",
       label: "The grader can be wrong",
-      metrics: { baseline: "the eval set, several tries", kinds: 4, read: 25 },
       predict: {
         answer:
-          "Read the transcript. A check is code or a model, and it can be wrong. The transcript shows if the agent failed or if the check refused a good reply.",
+          "Read the transcript. The grader can be wrong: a check can test the wrong thing, and a judge can misread. The transcript shows if the agent failed or if the grader refused a good reply.",
         options: [
           "Change the instructions of the agent",
-          "Read the transcript: the agent or the check can be wrong",
+          "Read the transcript: the agent or the grader can be wrong",
           "Remove the task from the set",
         ],
         question:
@@ -525,10 +588,10 @@ export default defineLesson({
         }),
         human("you", { at: [2, 2], highlight: true }),
         queue("kinds", { at: [2, 3], label: "Failure kinds", level: 0.6 }),
-        gate("evals", {
+        check("evals", {
           at: [4, 3],
           highlight: true,
-          label: "Eval set",
+          label: "Eval checks",
           note: "wrong grade?",
           tone: "amber",
         }),
@@ -546,7 +609,7 @@ export default defineLesson({
       body: [
         "Read the transcripts of failed runs. In each one, note the first thing that went wrong. Group the notes into kinds, count them, and fix the largest kind first.",
         "Keep the failed tasks as a small eval set, each with a check. Run it before every change to get a baseline. Run each task more than once.",
-        "The grader can be wrong too. Read the transcripts behind the failures.",
+        "The grader, a check or a judge, can be wrong too. Read the transcripts behind the failures.",
       ],
       callout:
         "Next: how long a task an agent can complete, and how to read that figure.",
@@ -554,7 +617,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { baseline: "the eval set, several tries", kinds: 4, read: 25 },
       scene: scene(
         queue("mails", { at: [0, 0], label: "Inbox", level: 0.6 }),
         agent("agent", { at: [2, 0] }),
@@ -570,7 +632,7 @@ export default defineLesson({
         }),
         human("you", { at: [2, 2] }),
         queue("kinds", { at: [2, 3], label: "Failure kinds", level: 0.6 }),
-        gate("evals", { at: [4, 3], label: "Eval set" }),
+        check("evals", { at: [4, 3], label: "Eval checks" }),
         link("reads", "mails", "agent", { label: "reads" }),
         link("drafts", "agent", "replies", { label: "drafts" }),
         link("logs", "agent", "record", { label: "records" }),

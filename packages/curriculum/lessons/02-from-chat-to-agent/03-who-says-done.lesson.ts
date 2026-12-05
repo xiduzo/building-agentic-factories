@@ -1,12 +1,14 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  app,
-  gate,
+  check,
+  harness,
   human,
+  judge,
   link,
   model,
   packet,
+  repository,
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -14,17 +16,12 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "who-says-done",
-  metrics: [
-    { id: "calls", label: "Model calls" },
-    { id: "missing", label: "Regions missing from the report" },
-    { id: "judge", label: "Who says it is done" },
-  ],
   minutes: 8,
   module: "02-from-chat-to-agent",
   recall: [
     {
       answer:
-        "A stop rule in the harness. It runs each time, and the agent cannot finish while the check fails. Advice to the model can be skipped.",
+        "A stop rule in the harness: the agent cannot finish while the check fails. The check is code that gives the same answer every time. Advice to the model can be skipped.",
       options: [
         "Tell the model to check its work with more care",
         "A stop rule in the harness that runs a check before the agent can finish",
@@ -47,7 +44,7 @@ export default defineLesson({
       right: 0,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -59,10 +56,9 @@ export default defineLesson({
       chapter: "setup",
       id: "a-clear-finish",
       label: "A report with a clear finish",
-      metrics: { calls: 0, judge: "the model", missing: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -86,7 +82,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-says-done",
       label: "It says done",
-      metrics: { calls: 5, judge: "the model", missing: 1 },
       predict: {
         answer:
           "The model. The loop ends when the model replies with plain text, so the model says done. Nothing checks the report.",
@@ -97,7 +92,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], highlight: true, note: "looks done" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -127,10 +122,9 @@ export default defineLesson({
       chapter: "technique",
       id: "ask-it-to-check",
       label: "First rung: ask it to check",
-      metrics: { calls: 7, judge: "the model", missing: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "check first" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], note: "compares" }),
         tool("orders", {
           at: [1, 2],
@@ -161,16 +155,15 @@ export default defineLesson({
       ],
       chapter: "technique",
       id: "a-separate-check-of-the-goal",
-      label: "Second rung: a separate check of the goal",
-      metrics: { calls: 9, judge: "a second model", missing: 0 },
+      label: "Second rung: a judge of the goal",
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], note: "done?" }),
-        model("second", {
+        judge("second", {
           at: [2, 0],
           highlight: true,
-          label: "Second model",
+          label: "Judge",
           note: "goal met?",
         }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
@@ -183,14 +176,14 @@ export default defineLesson({
     },
     {
       body: [
-        "A program can check some finishes. A program can add four figures and compare the sum with the order system. That needs no judgement.",
+        "Code can check some finishes. Code can add four figures and compare the sum with the order system. That is a check: code that gives the same answer every time.",
         {
           at: "rule",
-          text: "So give the harness a stop rule. When the model tries to end, the harness runs that program. If the check fails, the harness does not end the loop. It adds the failure to the context and calls the model again.",
+          text: "So give the harness a stop rule. When the model tries to end, the harness runs the check. If the check fails, the harness does not end the loop. It adds the failure to the context and calls the model again.",
         },
       ],
       callout:
-        "A stop rule in the harness runs every time. The agent cannot finish while the check fails.",
+        "A stop rule makes the harness run a check before the end. The check gives the same answer every time. The agent cannot finish while it fails.",
       changed: [
         "A stop rule replaces the second model",
         "The rule compares the report with the order system",
@@ -225,7 +218,6 @@ export default defineLesson({
         prompt: "The report is done when",
         task: "Pick each finish. Find the finish that a stop rule cannot check.",
       },
-      metrics: { calls: 8, judge: "a harness rule", missing: 0 },
       predict: {
         answer:
           "The harness. It ends the loop, so it can run a check first and send the agent back when the check fails.",
@@ -236,13 +228,13 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], note: "done?" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        gate("rule", {
+        check("rule", {
           at: [2, 2],
           highlight: true,
-          label: "Stop rule",
+          label: "Done check",
           tone: "green",
         }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -303,13 +295,12 @@ export default defineLesson({
         prompt: "The judge is",
         task: "The numbers are the example of this lesson. Pick each judge. Find the judge that checks every time for the fewest model calls.",
       },
-      metrics: { calls: 12, judge: "rule and reviewer", missing: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        gate("rule", { at: [2, 2], label: "Stop rule", tone: "green" }),
+        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
         agent("reviewer", {
           at: [3, 2],
           highlight: true,
@@ -381,7 +372,6 @@ export default defineLesson({
         ],
         task: "The order system stays down. Set the other switches. Find a setup that ends the loop and does not call the report done.",
       },
-      metrics: { calls: 40, judge: "the limit", missing: 0 },
       predict: {
         answer:
           "The check fails on every try, so the harness never ends the loop. The agent continues to work on a report that was already right.",
@@ -396,9 +386,8 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "not finished" }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
           note: "limit reached",
@@ -411,10 +400,10 @@ export default defineLesson({
           note: "down",
           tone: "red",
         }),
-        gate("rule", {
+        check("rule", {
           at: [2, 2],
           highlight: true,
-          label: "Stop rule",
+          label: "Done check",
           note: "fails again",
           tone: "red",
         }),
@@ -434,9 +423,61 @@ export default defineLesson({
     },
     {
       body: [
+        "Your manager asks: is the sales report done? The model said ready. The stop rule passed. The reviewer read the report. These are three different claims, and one word hides them.",
+        {
+          at: "record",
+          text: "So treat done as a record with fields: the result, the evidence, who checked it and who approved it. Here the evidence is the output of the stop rule: four regions, and a total that matches.",
+        },
+        {
+          at: "harness",
+          text: "The harness writes the status from the records of the checks. The words of the model are not a record. When the status says done, each field points to its proof.",
+        },
+      ],
+      callout:
+        "Done is not a word from the model. It is a record: the result, the evidence, who checked it and who approved it.",
+      changed: [
+        "A record holds the status of the report",
+        "The checks write to the record",
+        "You approve the report",
+      ],
+      chapter: "insight",
+      id: "done-is-a-record",
+      label: "Done is a record, not a word",
+      scene: scene(
+        human("you", { at: [0, 1], highlight: true, note: "approves" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [3, 1], note: "says ready" }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
+        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        repository("record", {
+          at: [2, 0],
+          block: "ledger",
+          highlight: true,
+          label: "Record of done",
+          note: "result, evidence",
+          tone: "green",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("stop", "harness", "rule", { label: "done?" }),
+        link("compare", "rule", "orders", { label: "compares" }),
+        link("review", "rule", "reviewer", { label: "then reads" }),
+        link("writes", "harness", "record", {
+          highlight: true,
+          label: "writes",
+        }),
+        link("approve", "you", "record", { label: "signs" }),
+        packet("status", "writes", { label: "status", tone: "green" })
+      ),
+    },
+    {
+      body: [
         "The loop ends when the model stops its requests. So by default the model says done, and it says so when the work looks done.",
-        "Stricter stops form a ladder. Ask the model to check. Let a second model judge a goal. Let a harness rule refuse to end. Let a reviewer that did not do the work read the result.",
-        "Use a program for what it can count and a reviewer for what needs judgement. Put a limit on turns and spend beside each of them.",
+        "Stricter stops form a ladder. Ask the model to check. Let a judge, a second model, test a goal. Let a check in the harness refuse to end. Let a reviewer that did not do the work read the result.",
+        "A check is code: it gives the same answer every time, but only on what code can count. A judge or a reviewer is a model: it covers judgement, and it can be wrong. Put a limit on turns and spend beside each of them.",
       ],
       callout:
         "Next: whether this job needed an agent, or only a fixed list of steps.",
@@ -444,13 +485,12 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: 12, judge: "rule, reviewer, limit", missing: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        gate("rule", { at: [2, 2], label: "Stop rule", tone: "green" }),
+        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
         agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),

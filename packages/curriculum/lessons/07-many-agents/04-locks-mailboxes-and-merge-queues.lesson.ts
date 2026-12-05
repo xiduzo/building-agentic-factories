@@ -1,7 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
+  guardrail,
   instructions,
   link,
   packet,
@@ -14,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "locks-mailboxes-and-merge-queues",
-  metrics: [
-    { id: "pace", label: "Pace, in agents' worth of work" },
-    { id: "waiting", label: "Agents that wait" },
-    { id: "broken", label: "Times the main line broke" },
-    { id: "queued", label: "Changes waiting to merge" },
-  ],
   minutes: 10,
   module: "07-many-agents",
   recall: [
@@ -62,7 +57,6 @@ export default defineLesson({
       chapter: "setup",
       id: "one-shared-plan",
       label: "One shared plan, equal agents",
-      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
@@ -93,19 +87,18 @@ export default defineLesson({
         },
       ],
       callout:
-        "A lock lets one agent at a time change a shared thing. All the others wait.",
+        "A lock is a guardrail. It stops a second agent before it writes, so one agent at a time changes a shared thing.",
       changed: ["A lock stands before the plan", "One agent at a time passes"],
       chapter: "technique",
       id: "a-lock-on-the-plan",
       label: "A lock on the plan",
-      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
           block: "checklist",
           label: "Shared plan",
         }),
-        gate("lock", { at: [1, 1], highlight: true, label: "Lock" }),
+        guardrail("lock", { at: [1, 1], highlight: true, label: "Lock" }),
         agent("a1", { at: [2, 0], label: "Agent", note: "has the key" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent" }),
@@ -155,14 +148,13 @@ export default defineLesson({
         start: 3,
         task: "The numbers are an example. One agent holds the lock while it thinks. Make the team as large as you can. Find how many agents work and how many wait.",
       },
-      metrics: { broken: 0, pace: 1, queued: 0, waiting: 2 },
       scene: scene(
         instructions("plan", {
           at: [0, 1],
           block: "checklist",
           label: "Shared plan",
         }),
-        gate("lock", {
+        guardrail("lock", {
           at: [1, 1],
           highlight: true,
           label: "Lock",
@@ -233,7 +225,6 @@ export default defineLesson({
         prompt: "An agent wants to",
         task: "Pick each need of an agent. Find the need that does not go to the task list.",
       },
-      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       predict: {
         answer:
           "Only the claim of one task, and only for the moment of the claim. This is the safe claim of a task graph. Agents on different tasks never wait for each other.",
@@ -328,7 +319,6 @@ export default defineLesson({
         prompt: "The cart agent sends its note to",
         task: "Pick each address for the note. Find the one that reaches the owner and fills no other context.",
       },
-      metrics: { broken: 0, pace: 3, queued: 0, waiting: 0 },
       predict: {
         answer:
           "It sends a note to the gift agent. If it repairs the gift option itself, that work has two writers, and their decisions can clash, as with the single writer.",
@@ -399,7 +389,6 @@ export default defineLesson({
       chapter: "problem",
       id: "two-good-changes-break-main",
       label: "Two good changes break the main line",
-      metrics: { broken: 1, pace: 3, queued: 0, waiting: 0 },
       predict: {
         answer:
           "The main line breaks. Each test run saw one change alone. No test saw the two changes together.",
@@ -481,7 +470,6 @@ export default defineLesson({
         prompt: "The order in the queue is",
         task: "Change the order of the two changes in the queue. Find which change the queue sends back each time.",
       },
-      metrics: { broken: 0, pace: 3, queued: 2, waiting: 0 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -495,10 +483,10 @@ export default defineLesson({
           level: 0.3,
           tone: "green",
         }),
-        gate("tests", {
+        check("tests", {
           at: [4, 1],
           highlight: true,
-          label: "Tests",
+          label: "Tests pass?",
           tone: "green",
         }),
         repository("main", { at: [5, 1], label: "Main line", note: "whole" }),
@@ -555,7 +543,6 @@ export default defineLesson({
         start: 3,
         task: "The numbers are an example. Move the change that fails along the queue. Find the place where its failure costs the least.",
       },
-      metrics: { broken: 0, pace: 2, queued: 9, waiting: 3 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -570,7 +557,7 @@ export default defineLesson({
           note: "full",
           tone: "red",
         }),
-        gate("tests", { at: [4, 1], label: "Tests", note: "slow" }),
+        check("tests", { at: [4, 1], label: "Tests pass?", note: "slow" }),
         repository("main", { at: [5, 1], label: "Main line" }),
         link("claim-1", "a1", "tasks", { label: "claims" }),
         link("claim-2", "a2", "tasks", { label: "claims" }),
@@ -590,9 +577,9 @@ export default defineLesson({
     },
     {
       body: [
-        "One lock on a shared plan makes many agents as slow as a few. Lock only the claim of one task.",
+        "A lock is a guardrail before the write. One lock on a shared plan makes many agents as slow as a few. Lock only the claim of one task.",
         "A mailbox carries the rest. A note goes to the agent that owns the work, and the owner repairs it.",
-        "A merge queue tests each change together with the changes ahead of it. It keeps the main line, or the master budget, whole. A failure sends the changes behind it back to test again.",
+        "A merge queue is a check after the work. It tests each change together with the changes ahead of it. It keeps the main line, or the master budget, whole. A failure sends the changes behind it back to test again.",
       ],
       callout:
         "Next: all these agents use tokens. What does the team cost against one agent alone?",
@@ -600,7 +587,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { broken: 0, pace: 2, queued: 9, waiting: 3 },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
         queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
@@ -608,7 +594,7 @@ export default defineLesson({
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent" }),
         queue("mq", { at: [3, 1], label: "Merge queue", level: 0.5 }),
-        gate("tests", { at: [4, 1], label: "Tests" }),
+        check("tests", { at: [4, 1], label: "Tests pass?" }),
         repository("main", { at: [5, 1], label: "Main line" }),
         link("claim-1", "a1", "tasks", { label: "claims" }),
         link("claim-2", "a2", "tasks", { label: "claims" }),

@@ -2,6 +2,39 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 08-the-factory-line. Every id starts with "m08.". */
 export const FACTS_08 = {
+  "m08.ai-share-of-change": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=U7ZYBCcdJPg",
+    },
+    value: "about 2.5 percent",
+    volatility: "fast",
+  },
+  "m08.baseline-self-disagreement": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=8g1N_a3h9H0",
+    },
+    value: "about 7 in 100 answers",
+    volatility: "fast",
+  },
+  "m08.candidate-disagreement": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=8g1N_a3h9H0",
+    },
+    value: "about 18 in 100 answers",
+    volatility: "fast",
+  },
   "m08.built-for-people": {
     asOf: "2026-02",
     reviewedAt: "2026-12-04",
@@ -66,6 +99,17 @@ export const FACTS_08 = {
       url: "https://openai.com/index/harness-engineering/",
     },
     value: "about a hundred lines",
+    volatility: "fast",
+  },
+  "m08.retry-duplicates": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=BT1Mo-fD-g0",
+    },
+    value: "about half",
     volatility: "fast",
   },
   "m08.warm-machine-ready": {

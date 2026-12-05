@@ -1,7 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
+  agent,
   contextWindow,
+  harness,
   human,
   link,
   model,
@@ -13,11 +14,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "the-loop",
-  metrics: [
-    { id: "calls", label: "Model calls" },
-    { id: "ran", label: "Tools run" },
-    { id: "pushes", label: "Times you had to say go on" },
-  ],
   minutes: 7,
   module: "02-from-chat-to-agent",
   recall: [
@@ -40,7 +36,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -53,10 +49,9 @@ export default defineLesson({
       chapter: "setup",
       id: "more-than-one-step",
       label: "A task with more than one step",
-      metrics: { calls: 0, pushes: 0, ran: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.05 }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
@@ -85,7 +80,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-stops-after-one-step",
       label: "It stops after one step",
-      metrics: { calls: 2, pushes: 1, ran: 1 },
       predict: {
         answer:
           "The work stops. That harness runs one tool and calls the model one more time. The model answers you, and you must tell it to continue.",
@@ -100,7 +94,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "go on" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
@@ -119,7 +113,7 @@ export default defineLesson({
           at: "harness",
           text: "Give the harness one rule. If the reply is a request for a tool, run the tool, add the result, and call the model again.",
         },
-        "If the reply is plain text, stop and show the text to the person. The harness repeats this rule and does not ask you.",
+        "If the reply is plain text, stop and show the text to the person. The harness repeats this rule and does not ask you. The turning plate on the harness shows this loop.",
       ],
       callout:
         "Call, run the tool, add the result, call again. That is the loop.",
@@ -127,7 +121,6 @@ export default defineLesson({
       chapter: "technique",
       id: "call-again",
       label: "Call again",
-      metrics: { calls: 2, pushes: 0, ran: 1 },
       predict: {
         answer:
           "The harness can do it. After each tool result it calls the model again, until the reply is not a request.",
@@ -142,9 +135,8 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
         }),
@@ -196,10 +188,9 @@ export default defineLesson({
         start: 3,
         task: "Make the task as long as you can. Then make it as short as you can. Compare the model calls with the tools each time.",
       },
-      metrics: { calls: 4, pushes: 0, ran: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1], note: "booked" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
@@ -221,15 +212,18 @@ export default defineLesson({
     },
     {
       body: [
-        "People call this an agent: a model, in a loop, with tools.",
-        { at: "model", text: "The model decides the next step." },
+        "This is an agent: a model and a harness. The harness gives the model tools and a loop. Tools alone do not make an agent; the loop does. Nobody wrote the order of the steps before the work started.",
+        {
+          at: "model",
+          text: "The model decides the next step. It reads a prompt, and a context that the harness builds for each call.",
+        },
         {
           at: "harness",
-          text: "The harness does that step. Nobody wrote the order of the steps before the work started.",
+          text: "The harness does that step. It has a switch on each reply: a request runs a tool, and plain text ends the loop. That switch is the exit of the loop.",
         },
       ],
       callout:
-        "An agent is a model that uses tools in a loop until it says that it is done.",
+        "An agent is a prompt, a context that you build, a switch on each reply and a loop with an exit. You design each part.",
       changed: ["Nothing new in the drawing: this is an agent"],
       chapter: "insight",
       id: "this-is-an-agent",
@@ -260,12 +254,10 @@ export default defineLesson({
         ],
         task: "Remove one part at a time. Find what remains when only the loop is off.",
       },
-      metrics: { calls: 4, pushes: 0, ran: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", {
+        harness("harness", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
         }),
@@ -294,13 +286,46 @@ export default defineLesson({
     },
     {
       body: [
+        "From now on, the course draws an agent as one block. The block is the harness, smaller, with the model on its loop. The toolbox on the lid holds its tools.",
+        {
+          at: "agent",
+          text: "The context, the tools and the guardrails are still in the harness. When a lesson must show them, it opens the block again.",
+        },
+        "One harness program can run many agents. Each agent has its own task, its own instructions and its own context.",
+      ],
+      callout:
+        "An agent is a model and a harness. The model decides each step. The harness loops, runs the tools and keeps the context.",
+      changed: [
+        "The harness, the context and the model show as one agent block",
+      ],
+      chapter: "insight",
+      id: "one-block-for-an-agent",
+      label: "One block for an agent",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", {
+          at: [2, 1],
+          highlight: true,
+          label: "Agent",
+          note: "harness and model",
+        }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("run", "agent", "calendar", { label: "runs" }),
+        link("book", "agent", "rooms", { label: "runs" })
+      ),
+    },
+    {
+      body: [
         {
           at: "input",
           text: "Every turn sends everything again, plus the new result. The context grows with each step, and the cost grows too.",
         },
         {
           at: "model",
-          text: "The loop ends when the model stops its requests. The model can stop too early and call half the work done. It can also never stop. A harness needs a limit on turns.",
+          text: "The loop ends when the model stops its requests. The model can stop too early and call half the work done. It can also never stop. Thus a limit on turns is part of the design of the loop. It is not an extra.",
         },
       ],
       callout:
@@ -327,7 +352,6 @@ export default defineLesson({
         task: "Move the limit down. Find the limit at which you pay for about half of the context. Count the turns that it cuts.",
         unit: "Turn",
       },
-      metrics: { calls: 30, pushes: 0, ran: 29 },
       predict: {
         answer:
           "Each turn costs more than the turn before. Every turn sends everything again, plus the new result.",
@@ -342,7 +366,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "waiting" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -366,7 +390,7 @@ export default defineLesson({
     },
     {
       body: [
-        "An agent is a model, in a loop, with tools. The harness calls the model again after every tool result.",
+        "An agent is a model and a harness. The harness gives the model tools and a loop: it calls the model again after every tool result.",
         "The model chooses each step. Thus an agent can do work that nobody wrote as a script.",
         "Each turn costs more than the turn before, and the model decides when to stop. Both need a limit from outside.",
       ],
@@ -375,10 +399,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: 30, pushes: 0, ran: 29 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.9 }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),

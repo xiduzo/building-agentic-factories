@@ -13,11 +13,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "one-call-no-memory",
-  metrics: [
-    { id: "sent", label: "Messages in this call" },
-    { id: "input", label: "Context size", unit: "tokens" },
-    { id: "name", label: "Knows your name" },
-  ],
   minutes: 6,
   module: "01-the-model-call",
   recall: [
@@ -59,7 +54,6 @@ export default defineLesson({
       chapter: "setup",
       id: "round-trip",
       label: "A question and an answer",
-      metrics: { input: 12, name: "—", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -90,7 +84,6 @@ export default defineLesson({
       chapter: "setup",
       id: "what-the-model-sees",
       label: "What the model sees",
-      metrics: { input: 12, name: "—", sent: 1 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -127,7 +120,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-forgets",
       label: "It does not know your name",
-      metrics: { input: 9, name: "no", sent: 1 },
       predict: {
         answer:
           "The model says that it does not know. Your name is not in this context, and the model sees only the context.",
@@ -170,7 +162,6 @@ export default defineLesson({
       chapter: "insight",
       id: "the-model-keeps-nothing",
       label: "The model keeps nothing",
-      metrics: { input: 0, name: "no", sent: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -208,7 +199,6 @@ export default defineLesson({
       chapter: "technique",
       id: "send-it-again",
       label: "Send the conversation again",
-      metrics: { input: 34, name: "—", sent: 3 },
       predict: {
         answer:
           "The app must send the earlier messages together with the new message. An instruction to remember does not help, because the model keeps nothing after a call.",
@@ -274,7 +264,6 @@ export default defineLesson({
         ],
         task: "Change one switch at a time. Find the switch that decides if the model knows your name.",
       },
-      metrics: { input: 34, name: "yes", sent: 3 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
@@ -325,7 +314,6 @@ export default defineLesson({
         task: "Make the conversation longer, then shorter. Compare the messages in the last call with the messages that the model read in all turns.",
         unit: "Turn",
       },
-      metrics: { input: 2400, name: "yes", sent: 41 },
       predict: {
         answer:
           "The context grows with each turn. Each call carries all earlier messages, so a short question still gives a large context.",
@@ -378,7 +366,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { input: 2400, name: "yes", sent: 41 },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),

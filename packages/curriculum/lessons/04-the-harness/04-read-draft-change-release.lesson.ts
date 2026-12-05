@@ -1,6 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
+  harness,
   human,
   instructions,
   link,
@@ -15,11 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "read-draft-change-release",
-  metrics: [
-    { id: "rung", label: "Highest rung the agent can reach" },
-    { id: "releaser", label: "Who releases the work" },
-    { id: "worst", label: "Worst result of one mistake" },
-  ],
   minutes: 9,
   module: "04-the-harness",
   recall: [
@@ -60,10 +55,9 @@ export default defineLesson({
       chapter: "setup",
       id: "prepare-or-finish",
       label: "Prepare the work, or finish it",
-      metrics: { releaser: "not set", rung: "not set", worst: "not known" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         tool("read", { at: [1, 2], block: "table", label: "Read" }),
         repository("draft", {
@@ -137,10 +131,9 @@ export default defineLesson({
         prompt: "The agent",
         task: "Pick each action. Find the action that you cannot undo after it runs.",
       },
-      metrics: { releaser: "not set", rung: "not set", worst: "not known" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         tool("read", {
           at: [1, 2],
@@ -197,11 +190,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-key-decides",
       label: "The file says draft, the key says release",
-      metrics: {
-        releaser: "the agent",
-        rung: "release",
-        worst: "a wrong payment",
-      },
       predict: {
         answer:
           "Release. The model reads the file as advice. The key decides what the bank accepts.",
@@ -212,7 +200,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0], note: "it is urgent" }),
         instructions("file", {
           at: [0, 0],
@@ -255,7 +243,7 @@ export default defineLesson({
       body: [
         {
           at: "keys",
-          text: "Set the rung where it holds: in the keys and the tools. Give the agent a bank key that can only prepare payments. Give it no tool that releases.",
+          text: "Set the rung where it holds: in the keys and the tools. A key acts before the action, as a guardrail does. Give the agent a bank key that can only prepare payments. Give it no tool that releases.",
         },
         {
           at: "draft",
@@ -296,10 +284,9 @@ export default defineLesson({
         ],
         task: "The agent must prepare the payment run. Switch off what it does not need. Find the lowest rung at which it can still do the work.",
       },
-      metrics: { releaser: "you", rung: "draft", worst: "a wrong draft" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0], note: "it is urgent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
@@ -350,30 +337,25 @@ export default defineLesson({
       ],
       callout:
         "The one who prepares does not release. This holds for agents as it holds for people.",
-      changed: ["An approver checks each draft", "Only the approver releases"],
+      changed: ["An approver reviews each draft", "Only the approver releases"],
       chapter: "insight",
       id: "prepare-is-not-release",
       label: "The one who prepares does not release",
-      metrics: {
-        releaser: "a second person",
-        rung: "draft",
-        worst: "a wrong draft",
-      },
       predict: {
         answer:
-          "It checks with the same view that made the mistake. A second party sees the run fresh, with a view of its own.",
+          "It reviews with the same view that made the mistake. A second party sees the run fresh, with a view of its own.",
         options: [
           "It is too slow",
           "It shares the view that made the mistake",
           "It cannot read the run",
         ],
         question:
-          "The agent that prepared the payment run now also checks it before the release. Why is that a weak check?",
+          "The agent that prepared the payment run now also reviews it before the release. Why is that a weak review?",
         right: 1,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
@@ -403,7 +385,7 @@ export default defineLesson({
         link("r-change", "harness", "change", { label: "changes" }),
         link("review", "draft", "approver", {
           highlight: true,
-          label: "checks",
+          label: "reviews",
         }),
         link("sign", "approver", "release", {
           highlight: true,
@@ -450,11 +432,6 @@ export default defineLesson({
         prompt: "As evidence, you have",
         task: "Pick each kind of evidence. Find the evidence that lets the agent move up a rung.",
       },
-      metrics: {
-        releaser: "a second person",
-        rung: "change, for small cases",
-        worst: "an edit that you undo",
-      },
       predict: {
         answer:
           "Let it change small things. Move up one rung, and first only for small cases. The release of payments stays with a person.",
@@ -469,7 +446,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
@@ -509,7 +486,7 @@ export default defineLesson({
           highlight: true,
           label: "changes",
         }),
-        link("review", "draft", "approver", { label: "checks" }),
+        link("review", "draft", "approver", { label: "reviews" }),
         link("sign", "approver", "release", { label: "releases" }),
         link("log", "approver", "record", { highlight: true, label: "counts" })
       ),
@@ -532,14 +509,9 @@ export default defineLesson({
       chapter: "trade-off",
       id: "a-low-rung-is-slow",
       label: "A low rung is safe and slow",
-      metrics: {
-        releaser: "a second person",
-        rung: "change, for small cases",
-        worst: "an edit that you undo",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
@@ -576,7 +548,7 @@ export default defineLesson({
         link("r-change", "harness", "change", { label: "changes" }),
         link("review", "draft", "approver", {
           highlight: true,
-          label: "checks",
+          label: "reviews",
         }),
         link("sign", "approver", "release", { label: "releases" }),
         link("log", "approver", "record", { label: "counts" }),
@@ -586,7 +558,7 @@ export default defineLesson({
     {
       body: [
         "An agent can stand on four rungs: read, draft, change and release. Each rung up needs more trust, because a mistake there costs more and is harder to undo.",
-        "The keys and tools that the agent holds set its rung. The instruction file does not. The one who prepares the work does not release it.",
+        "The keys and tools that the agent holds set its rung. They act before the action, as a guardrail does. The instruction file is advice. The one who prepares the work does not release it.",
         "An agent moves up one rung at a time, for small cases first, and only on evidence from its record. Keep the low rung for what you cannot undo.",
       ],
       callout: "Next: a closed place for what the agent runs.",
@@ -594,14 +566,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: {
-        releaser: "a second person",
-        rung: "change, for small cases",
-        worst: "an edit that you undo",
-      },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [1, 0] }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", { at: [0, 2], block: "keycard", label: "Keys" }),
@@ -618,7 +585,7 @@ export default defineLesson({
         link("r-read", "harness", "read", { label: "reads" }),
         link("r-draft", "harness", "draft", { label: "writes" }),
         link("r-change", "harness", "change", { label: "changes" }),
-        link("review", "draft", "approver", { label: "checks" }),
+        link("review", "draft", "approver", { label: "reviews" }),
         link("sign", "approver", "release", { label: "releases" }),
         link("log", "approver", "record", { label: "counts" })
       ),

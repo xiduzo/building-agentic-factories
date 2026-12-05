@@ -382,19 +382,6 @@ const textProblems = (step: Step, facts: FactRegistry): string[] => {
   return problems;
 };
 
-const metricProblems = (step: Step, lesson: Lesson): string[] => {
-  const expected = lesson.metrics.map((metric) => metric.id);
-  const given = Object.keys(step.metrics);
-  const missing = expected.filter((id) => !given.includes(id));
-  const extra = given.filter((id) => !expected.includes(id));
-  return [
-    ...missing.map((id) => `step "${step.id}" has no value for metric "${id}"`),
-    ...extra.map(
-      (id) => `step "${step.id}" has a value for unknown metric "${id}"`
-    ),
-  ];
-};
-
 /** A part keeps its kind for the whole lesson, so the engine can match it. */
 const partProblems = (lesson: Lesson): string[] => {
   const kinds = new Map<string, string>();
@@ -412,6 +399,85 @@ const partProblems = (lesson: Lesson): string[] => {
   }
   return problems;
 };
+
+/** The one label a link between an agent and a model may have. */
+export const RUNS_ON = "runs on";
+
+/**
+ * An agent block already holds its model. A scene shows which model an
+ * agent uses with one link from the agent to the model, named "runs on";
+ * any other link would show the model a second time, outside the agent.
+ */
+const agentModelProblems = (step: Step): string[] => {
+  const kinds = new Map(step.scene.nodes.map((node) => [node.id, node.kind]));
+  return step.scene.links.flatMap((link) => {
+    const from = kinds.get(link.from);
+    const to = kinds.get(link.to);
+    const joins =
+      (from === "agent" && to === "model") ||
+      (from === "model" && to === "agent");
+    if (!joins || (from === "agent" && link.label === RUNS_ON)) {
+      return [];
+    }
+    return [
+      `step "${step.id}": link "${link.id}" joins an agent and a model; only a link "${RUNS_ON}" from the agent to the model may`,
+    ];
+  });
+};
+
+const CHAT_APP = /chat app/iu;
+const NOT_AN_AGENT = /model|session/iu;
+
+/**
+ * Model, harness and agent stay three things. A chat app is an app: it has
+ * no loop. An agent is not named for its model or for one of its runs. A
+ * harness runs a model, so a scene with a harness has a model; an agent
+ * block already holds its own harness.
+ */
+const harnessProblems = (step: Step): string[] => {
+  const { nodes } = step.scene;
+  const hasModel = nodes.some((node) => node.kind === "model");
+  return nodes.flatMap((node) => {
+    const at = `step "${step.id}": part "${node.id}"`;
+    if (CHAT_APP.test(node.label) && node.kind !== "app") {
+      return [`${at} is named a chat app but is a ${node.kind}`];
+    }
+    if (node.kind === "agent" && NOT_AN_AGENT.test(node.label)) {
+      return [`${at} is an agent named "${node.label}"; name it as an agent`];
+    }
+    if (node.kind === "harness" && !hasModel) {
+      return [`${at} is a harness with no model to run`];
+    }
+    return [];
+  });
+};
+
+const JUDGE_NAME = /judge|grader/iu;
+const GUARDRAIL_NAME = /guardrail|limit|permission/iu;
+
+/**
+ * A judge and a hard check stay two things. A part named a judge is a
+ * judge, which carries a model, or an agent. A part named a guardrail or a
+ * limit is a guardrail: it acts before the action, not on the work.
+ */
+const checkProblems = (step: Step): string[] =>
+  step.scene.nodes.flatMap((node) => {
+    const at = `step "${step.id}": part "${node.id}"`;
+    if (
+      JUDGE_NAME.test(node.label) &&
+      node.kind !== "judge" &&
+      node.kind !== "agent"
+    ) {
+      return [`${at} is named a judge but is a ${node.kind}`];
+    }
+    if (
+      GUARDRAIL_NAME.test(node.label) &&
+      (node.kind === "check" || node.kind === "judge")
+    ) {
+      return [`${at} is named a guardrail but is a ${node.kind}`];
+    }
+    return [];
+  });
 
 const duplicateStepIds = (lesson: Lesson): string[] => {
   const seen = new Set<string>();
@@ -448,10 +514,12 @@ export const lessonProblems = (
   for (const step of lesson.steps) {
     problems.push(
       ...textProblems(step, facts),
-      ...metricProblems(step, lesson),
       ...leverProblems(step),
       ...predictionProblems(step),
       ...diagnosisProblems(step),
+      ...agentModelProblems(step),
+      ...harnessProblems(step),
+      ...checkProblems(step),
       ...noteProblems(step),
       ...check(step.scene).map((problem) => `step "${step.id}": ${problem}`)
     );

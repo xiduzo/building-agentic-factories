@@ -1,7 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
+  harness,
   human,
   link,
   model,
@@ -13,12 +13,6 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "tools-an-agent-cannot-misuse",
-  metrics: [
-    { id: "tools", label: "Tools described in every call" },
-    { id: "mistakes", label: "Mistakes in ten tasks" },
-    { id: "calls", label: "Tool calls to move one meeting" },
-    { id: "cannot", label: "Requests no tool can do" },
-  ],
   minutes: 9,
   module: "02-from-chat-to-agent",
   recall: [
@@ -47,7 +41,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -63,10 +57,9 @@ export default defineLesson({
       chapter: "setup",
       id: "every-function-becomes-a-tool",
       label: "Every function becomes a tool",
-      metrics: { calls: "—", cannot: 0, mistakes: "—", tools: 24 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.4 }),
         model("model", { at: [3, 1] }),
         tool("people", { at: [1, 0], block: "table", label: "List people" }),
@@ -112,7 +105,6 @@ export default defineLesson({
       chapter: "problem",
       id: "the-wrong-tool",
       label: "It picks the wrong tool",
-      metrics: { calls: 5, cannot: 0, mistakes: 4, tools: 24 },
       predict: {
         answer:
           "Two team meetings. Create event adds a meeting on Thursday and does not remove the old one. Nothing fails, so nobody sees the mistake.",
@@ -127,7 +119,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.45 }),
         model("model", { at: [3, 1], note: "create?" }),
         tool("people", { at: [1, 0], block: "table", label: "List people" }),
@@ -183,10 +175,9 @@ export default defineLesson({
       chapter: "problem",
       id: "filled-in-wrong",
       label: "The right tool, filled in wrong",
-      metrics: { calls: 7, cannot: 0, mistakes: 4, tools: 24 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           label: "Context",
@@ -270,7 +261,6 @@ export default defineLesson({
         prompt: "The agent has",
         task: "The numbers are the example of this lesson. Pick each set of tools. Find how many mistakes remain with the better set.",
       },
-      metrics: { calls: 1, cannot: 0, mistakes: 2, tools: 4 },
       predict: {
         answer:
           "Offer fewer tools, each shaped like a full task such as the move of a meeting. The small steps happen in the tool.",
@@ -285,7 +275,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
         model("model", { at: [3, 1] }),
         tool("schedule", {
@@ -322,10 +312,9 @@ export default defineLesson({
       chapter: "technique",
       id: "results-that-carry-meaning",
       label: "Results that carry meaning",
-      metrics: { calls: 1, cannot: 0, mistakes: 1, tools: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -362,7 +351,6 @@ export default defineLesson({
       chapter: "technique",
       id: "errors-that-say-what-to-do",
       label: "Errors that say what to do",
-      metrics: { calls: 2, cannot: 0, mistakes: "1, then fixed", tools: 4 },
       predict: {
         answer:
           "What was wrong and what to send. The model reads the error in the context, so the error can be an instruction for the next turn.",
@@ -377,7 +365,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.14 }),
         model("model", { at: [3, 1], note: "corrects" }),
         tool("schedule", {
@@ -400,6 +388,62 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("runmove", "harness", "move", { label: "runs" }),
         packet("result", "call", { label: "give a later day" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "move",
+          text: "One day the room system does not answer. The move meeting tool catches the problem and returns an empty result. The model sees no error, so it tells you: the meeting moved.",
+        },
+        "A failure that a tool hides reads as success to the agent. The same happens when a long result is cut short, and the error was in the part that was cut.",
+        {
+          at: "input",
+          text: "So make a tool fail loudly. The last lines of each result hold a short summary: failed, the room system did not answer. After that comes the place of the full log.",
+        },
+      ],
+      callout:
+        "An agent cannot see a failure that its tool hides. End each result with a short summary, and say where the full log is.",
+      changed: [
+        "The room system does not answer",
+        "The tool reports the failure at the end of its result",
+      ],
+      chapter: "technique",
+      id: "fail-loudly",
+      label: "Fail loudly",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.14,
+        }),
+        model("model", { at: [3, 1], note: "sees the failure" }),
+        tool("schedule", {
+          at: [1, 2],
+          block: "calendar",
+          label: "Schedule meeting",
+        }),
+        tool("move", {
+          at: [2, 2],
+          block: "calendar",
+          highlight: true,
+          label: "Move meeting",
+          note: "fails loudly",
+          tone: "amber",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("reply", "harness", "you", { label: "answer" }),
+        link("call", "harness", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("runmove", "harness", "move", { label: "runs" }),
+        packet("result", "call", {
+          label: "failed, see the log",
+          tone: "amber",
+        })
       ),
     },
     {
@@ -445,10 +489,9 @@ export default defineLesson({
         prompt: "The tool needs",
         task: "Pick each value. Find the value that you cannot fix before the model fills it in.",
       },
-      metrics: { calls: 1, cannot: 0, mistakes: 0, tools: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         tool("schedule", {
@@ -511,10 +554,9 @@ export default defineLesson({
         prompt: "The agent has",
         task: "Pick each set of tools. Find the set that can do this request, and look at its price.",
       },
-      metrics: { calls: "—", cannot: 1, mistakes: 0, tools: 4 },
       scene: scene(
         human("you", { at: [0, 1], note: "every two weeks?" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", {
           at: [3, 1],
@@ -548,10 +590,9 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: 1, cannot: 1, mistakes: 0, tools: 4 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         tool("schedule", {

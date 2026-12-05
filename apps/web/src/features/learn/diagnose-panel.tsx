@@ -58,7 +58,7 @@ function Verdict({
 }) {
   if (picked === diagnose.fault || given) {
     return (
-      <p className="flex gap-2 text-[15px] leading-6 font-medium text-pretty">
+      <p className="flex gap-2 font-medium text-pretty">
         <Check
           aria-hidden="true"
           className="text-signal mt-1 size-4 flex-none"
@@ -72,13 +72,13 @@ function Verdict({
   }
   if (picked === undefined) {
     return (
-      <p className="text-muted-foreground text-[15px] leading-6">
+      <p className="text-muted-foreground">
         The text of this step shows after you find the fault.
       </p>
     );
   }
   return (
-    <p className="text-[15px] leading-6 text-pretty">
+    <p className="text-pretty">
       <strong>Not this part. </strong>
       <Words text={diagnose.clues?.[picked] ?? diagnose.otherwise} />
     </p>

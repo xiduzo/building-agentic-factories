@@ -1,12 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  gate,
+  check,
   human,
   link,
   packet,
   queue,
   repository,
+  script,
   station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -15,12 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "light-or-dark",
-  metrics: [
-    { id: "read", label: "Changes a person reads" },
-    { id: "wait", label: "Days a change waits to merge" },
-    { id: "late", label: "Faults found after the merge" },
-    { id: "unread", label: "Code nobody has read" },
-  ],
   minutes: 9,
   module: "10-whole-factories",
   recall: [
@@ -62,16 +57,16 @@ export default defineLesson({
           text: "A tired reader skims. That person is still the last one who knows what went into the product.",
         },
       ],
-      callout: "Reading is a check. It is also the slowest step on the line.",
+      callout:
+        "A reader catches faults that the checks miss. Reading is also the slowest step on the line.",
       changed: [],
       chapter: "setup",
       id: "a-line-with-a-reader",
       label: "A line with a reader at the end",
-      metrics: { late: 3, read: "all, skimmed", unread: "none", wait: 4 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         queue("review", {
           at: [3, 2],
           label: "Review queue",
@@ -108,11 +103,10 @@ export default defineLesson({
       chapter: "insight",
       id: "one-axis",
       label: "One axis: who reads the work",
-      metrics: { late: 3, read: "all, skimmed", unread: "none", wait: 4 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         queue("review", { at: [3, 2], label: "Review queue", level: 1 }),
         human("reader", {
           at: [4, 2],
@@ -149,10 +143,9 @@ export default defineLesson({
       chapter: "problem",
       id: "fully-dark",
       label: "Dark: no queue, and no reader",
-      metrics: { late: 9, read: "none", unread: "all new code", wait: 0 },
       predict: {
         answer:
-          "They increase. Reading was a check too. The agents could see the other checks and satisfy them.",
+          "They increase. The reader caught faults too. The agents could see the checks and satisfy them.",
         options: [
           "They stay the same: the checks catch them",
           "They increase: the reader caught faults too",
@@ -165,7 +158,7 @@ export default defineLesson({
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         repository("main", {
           at: [5, 1],
           block: "page",
@@ -231,7 +224,6 @@ export default defineLesson({
         prompt: "The pack holds",
         task: "Pick each piece of evidence. Find the pieces that come from outside the builder.",
       },
-      metrics: { late: 5, read: "none", unread: "all new code", wait: 0 },
       predict: {
         answer:
           "You need evidence from outside the agent that wrote the change: a check that the builder did not write, and the findings of a fresh reviewer.",
@@ -247,7 +239,7 @@ export default defineLesson({
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         station("evidence", {
           at: [3, 0],
           highlight: true,
@@ -270,7 +262,7 @@ export default defineLesson({
     },
     {
       body: [
-        "You do not set one point for the whole factory. As with gate by consequence, a risk gate sorts each change: low risk merges on its evidence, and high risk goes to a person.",
+        "You do not set one point for the whole factory. As with review by consequence, a risk router sorts each change: low risk merges on its evidence, and high risk goes to a person.",
         {
           at: "reader",
           text: "As that lesson showed, the rules close the fast lane for payments, hiring and text for the public. No evidence pack opens it. A named person releases that work.",
@@ -280,7 +272,7 @@ export default defineLesson({
       callout:
         "The rules set the dial per kind of work. The mix of work decides how dark the whole line can go.",
       changed: [
-        "A risk gate sorts the changes",
+        "A risk router sorts the changes",
         "Some work always goes to a person",
       ],
       chapter: "solution",
@@ -289,7 +281,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "For payments and hiring the rules keep a person at the gate, whatever the evidence. Public text can go out unread only with a label that says a machine made it.",
+            "For payments and hiring the rules keep a person at the release, whatever the evidence. Public text can go out unread only with a label that says a machine made it.",
           reading: "a person, by the rules",
         },
         kind: "choice",
@@ -319,10 +311,9 @@ export default defineLesson({
         prompt: "The work is",
         task: "Pick each kind of work. Find work where the rules keep a person, whatever the evidence.",
       },
-      metrics: { late: 2, read: "by risk", unread: "the safe lane", wait: 0.5 },
       predict: {
         answer:
-          "The help-text factory. The evidence is the same, but the rules keep a named person at each payment release. So the payment factory stays light at that gate.",
+          "The help-text factory. The evidence is the same, but the rules keep a named person at each payment release. So the payment factory stays light at that release.",
         options: [
           "The help-text factory",
           "The payment factory",
@@ -335,16 +326,16 @@ export default defineLesson({
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         station("evidence", {
           at: [3, 0],
           label: "Evidence pack",
           tone: "green",
         }),
-        gate("risk", {
+        script("risk", {
           at: [4, 0],
           highlight: true,
-          label: "Risk gate",
+          label: "Risk router",
           tone: "green",
         }),
         queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
@@ -381,17 +372,16 @@ export default defineLesson({
       chapter: "insight",
       id: "what-is-known",
       label: "What is known, and who says so",
-      metrics: { late: 2, read: "by risk", unread: "the safe lane", wait: 0.5 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         station("evidence", {
           at: [3, 0],
           label: "Evidence pack",
           tone: "green",
         }),
-        gate("risk", { at: [4, 0], label: "Risk gate", tone: "green" }),
+        script("risk", { at: [4, 0], label: "Risk router", tone: "green" }),
         queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
         human("reader", {
           at: [4, 2],
@@ -413,7 +403,7 @@ export default defineLesson({
     {
       body: [
         "One axis separates factories: a person merges with evidence, or nobody reads the work. Evidence can replace reading when the builder cannot write it.",
-        "Set the dial for each change, as with gate by consequence. A named person owns that rule, as with the audit trail. For payments, hiring and public text, the rules keep a person.",
+        "Set the dial for each change, as with review by consequence. A named person owns that rule, as with the audit trail. For payments, hiring and public text, the rules keep a person.",
         "Published factories at scale are light. The dark factories report on themselves.",
       ],
       callout:
@@ -422,17 +412,16 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { late: 2, read: "by risk", unread: "the safe lane", wait: 0.5 },
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
-        gate("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { at: [2, 1], label: "Checks" }),
         station("evidence", {
           at: [3, 0],
           label: "Evidence pack",
           tone: "green",
         }),
-        gate("risk", { at: [4, 0], label: "Risk gate", tone: "green" }),
+        script("risk", { at: [4, 0], label: "Risk router", tone: "green" }),
         queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
         human("reader", { at: [4, 2], label: "Reader" }),
         repository("main", { at: [5, 1], block: "page", label: "Product" }),

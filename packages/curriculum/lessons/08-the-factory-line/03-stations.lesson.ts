@@ -1,8 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  check,
   contextWindow,
-  gate,
   human,
   link,
   packet,
@@ -15,12 +15,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "advanced",
   id: "stations",
-  metrics: [
-    { id: "turns", label: "Model turns in the run" },
-    { id: "mechanical", label: "Turns spent on mechanical work" },
-    { id: "rounds", label: "Rounds of the full checks" },
-    { id: "ends", label: "How the run ends" },
-  ],
   minutes: 9,
   module: "08-the-factory-line",
   recall: [
@@ -47,7 +41,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -64,12 +58,11 @@ export default defineLesson({
       chapter: "setup",
       id: "one-agent-does-everything",
       label: "One agent does the whole run",
-      metrics: { ends: "—", mechanical: 0, rounds: 0, turns: 0 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent" }),
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.1 }),
-        gate("checks", { at: [4, 1], label: "Full checks" }),
+        check("checks", { at: [4, 1], label: "Full checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
@@ -104,7 +97,6 @@ export default defineLesson({
       chapter: "problem",
       id: "turns-on-mechanical-work",
       label: "Turns spent on mechanical work",
-      metrics: { ends: "still running", mechanical: 28, rounds: 5, turns: 40 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", {
@@ -119,7 +111,7 @@ export default defineLesson({
           level: 0.8,
           tone: "red",
         }),
-        gate("checks", {
+        check("checks", {
           at: [4, 1],
           highlight: true,
           label: "Full checks",
@@ -190,7 +182,6 @@ export default defineLesson({
         prompt: "The step is",
         task: "Pick each step. Find the one step that code cannot do, and think why.",
       },
-      metrics: { ends: "—", mechanical: 0, rounds: 0, turns: 0 },
       predict: {
         answer:
           "Ordinary code. To format, to run checks and to push are the same each time. A program does them with no model call, and it never forgets.",
@@ -219,7 +210,7 @@ export default defineLesson({
           label: "Push",
           tone: "green",
         }),
-        gate("checks", { at: [4, 1], label: "Full checks" }),
+        check("checks", { at: [4, 1], label: "Full checks" }),
         agent("fix", { at: [3, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
@@ -257,14 +248,13 @@ export default defineLesson({
       chapter: "solution",
       id: "the-ticket-on-the-line",
       label: "The invoice ticket on the line",
-      metrics: { ends: "success", mechanical: 0, rounds: 2, turns: 16 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 1],
           highlight: true,
           label: "Full checks",
@@ -313,7 +303,6 @@ export default defineLesson({
       chapter: "insight",
       id: "an-invoice-line",
       label: "The same split for an invoice",
-      metrics: { ends: "success", mechanical: 0, rounds: 1, turns: 6 },
       predict: {
         answer:
           "The match of the lines to the order. Each supplier writes its lines in a different way, so that needs judgement. To add up, to file and to route are the same each time.",
@@ -375,7 +364,7 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "Thus the line counts. After two rounds of the full checks, the line stops and gives the branch to a person. The limit is in the line, where the agent cannot argue with it.",
+          text: "Thus the line counts. After two rounds of the full checks, the line stops and gives the branch to a person. The limit is a guardrail in the line, where the agent cannot argue with it.",
         },
       ],
       callout:
@@ -410,7 +399,6 @@ export default defineLesson({
         start: 2,
         task: "The numbers are an example. On this ticket, the checks fail in each round. Increase the limit to its largest value. Find what the limit changes.",
       },
-      metrics: { ends: "stopped", mechanical: 0, rounds: 2, turns: 24 },
       predict: {
         answer:
           "The line. It counts the rounds and stops at a fixed limit. The agent that repairs can always think that one more round will help.",
@@ -429,7 +417,7 @@ export default defineLesson({
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
-        gate("checks", {
+        check("checks", {
           at: [4, 1],
           highlight: true,
           label: "Full checks",
@@ -512,19 +500,13 @@ export default defineLesson({
         prompt: "The run ended because",
         task: "Pick each cause. Find the end state that you repair with better instructions or a new check.",
       },
-      metrics: {
-        ends: "one of four",
-        mechanical: 0,
-        rounds: 2,
-        turns: 24,
-      },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
-        gate("checks", { at: [4, 1], label: "Full checks" }),
+        check("checks", { at: [4, 1], label: "Full checks" }),
         agent("fix", { at: [3, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer", note: "success" }),
         queue("ends", {
@@ -550,6 +532,89 @@ export default defineLesson({
     {
       body: [
         {
+          at: "tracker",
+          text: "Look at the line as two kinds of pressure. Forward pressure starts work: a ticket, an alert or a customer request goes straight into the line, with no person between.",
+        },
+        {
+          at: "checks",
+          text: "Back pressure pushes quality up before a person looks: the checks, a review agent, and lint rules that catch the known bad habits of agents. Each failure goes back into the line, not to the engineer.",
+        },
+        {
+          at: "reviewer",
+          text: "Agents make a change for almost nothing. A person still needs the same time to read it. With forward pressure and no back pressure, the queue at the engineer grows each day.",
+        },
+      ],
+      callout:
+        "Forward pressure feeds the line. Back pressure protects the person at its end. Making work became cheap, and reading it did not.",
+      changed: [
+        "Alerts and requests enter the line directly",
+        "The checks send failures back into the line",
+      ],
+      chapter: "insight",
+      id: "forward-and-back-pressure",
+      label: "Forward pressure and back pressure",
+      predict: {
+        answer:
+          "They pile up at the engineer. Making a change became cheap, but reading it did not. Only back pressure in the line keeps poor changes away from the person.",
+        options: [
+          "They wait less",
+          "They pile up at the engineer",
+          "Their number stays the same",
+        ],
+        question:
+          "The agent step now writes a change in minutes. The engineer still needs an hour to review each change. What happens to the changes that wait for review?",
+        right: 1,
+      },
+      scene: scene(
+        queue("tracker", {
+          at: [0, 1],
+          highlight: true,
+          label: "Tracker",
+          level: 0.8,
+          note: "forward pressure",
+        }),
+        agent("write", { at: [1, 1], label: "Agent: write" }),
+        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
+        station("format", { at: [2, 1], label: "Format, fast checks" }),
+        station("send", { at: [3, 1], label: "Push" }),
+        check("checks", {
+          at: [4, 1],
+          highlight: true,
+          label: "Full checks",
+          note: "back pressure",
+          tone: "green",
+        }),
+        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        human("reviewer", {
+          at: [5, 1],
+          highlight: true,
+          label: "Engineer",
+          note: "same time per review",
+          tone: "amber",
+        }),
+        queue("ends", { at: [5, 2], label: "Not shipped", level: 0.4 }),
+        link("ticket", "tracker", "write", {
+          highlight: true,
+          label: "ticket",
+        }),
+        link("reads", "input", "write", { label: "reads" }),
+        link("writes", "write", "input", { label: "writes" }),
+        link("done", "write", "format", { label: "change" }),
+        link("clean", "format", "send", { label: "clean" }),
+        link("push", "send", "checks", { label: "pushes" }),
+        link("failed", "checks", "fix", {
+          highlight: true,
+          label: "if failed",
+        }),
+        link("again", "fix", "format", { dashed: true, label: "repaired" }),
+        link("review", "checks", "reviewer", { label: "pull request" }),
+        link("stop", "checks", "ends", { dashed: true, label: "ends as" }),
+        packet("alert", "ticket", { label: "alert" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "write",
           text: "A fixed line does only the work that you foresaw. A ticket that needs two pull requests, or no code at all, does not fit its stations.",
         },
@@ -565,7 +630,6 @@ export default defineLesson({
       chapter: "trade-off",
       id: "a-line-fits-what-you-foresaw",
       label: "A line fits only what you foresaw",
-      metrics: { ends: "manual", mechanical: 0, rounds: 0, turns: 6 },
       predict: {
         answer:
           "It ends as manual, and a person takes it. A fixed line does only the work that you foresaw. A ticket with no code does not fit its stations.",
@@ -595,7 +659,7 @@ export default defineLesson({
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.2 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
-        gate("checks", { at: [4, 1], label: "Full checks" }),
+        check("checks", { at: [4, 1], label: "Full checks" }),
         agent("fix", { at: [3, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("ends", {
@@ -633,14 +697,13 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { ends: "success", mechanical: 0, rounds: 2, turns: 16 },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
         contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
-        gate("checks", { at: [4, 1], label: "Full checks" }),
+        check("checks", { at: [4, 1], label: "Full checks" }),
         agent("fix", { at: [3, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("ends", { at: [5, 2], label: "Not shipped", level: 0.4 }),

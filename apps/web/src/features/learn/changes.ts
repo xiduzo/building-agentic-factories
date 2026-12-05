@@ -1,4 +1,4 @@
-import type { Lesson, Step } from "@factories/curriculum/schema";
+import type { Step } from "@factories/curriculum/schema";
 import type { NodePart, Scene } from "@factories/scene/model";
 
 /**
@@ -12,16 +12,6 @@ export interface Change {
   readonly named: boolean;
   readonly parts: readonly string[];
   readonly text: string;
-}
-
-/** A metric of a step, with the value it had one step earlier. */
-export interface Reading {
-  readonly id: string;
-  readonly label: string;
-  readonly moved: boolean;
-  readonly unit: string | undefined;
-  readonly value: number | string;
-  readonly was: number | string | undefined;
 }
 
 const LETTER = /[a-z0-9]/u;
@@ -144,27 +134,3 @@ export const noteMarks = (notes: readonly Note[]): Map<string, number> =>
       note.parts.map((part): [string, number] => [part, note.number])
     )
   );
-
-/** Every metric of a step, next to its value one step earlier. */
-export const readingsOf = (
-  lesson: Lesson,
-  step: Step,
-  before: Step | undefined
-): Reading[] =>
-  lesson.metrics.flatMap((metric) => {
-    const value = step.metrics[metric.id];
-    if (value === undefined) {
-      return [];
-    }
-    const was = before?.metrics[metric.id];
-    return [
-      {
-        id: metric.id,
-        label: metric.label,
-        moved: was !== undefined && was !== value,
-        unit: metric.unit,
-        value,
-        was,
-      },
-    ];
-  });

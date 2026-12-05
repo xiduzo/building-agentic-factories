@@ -1,7 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
-  gate,
+  check,
+  guardrail,
+  harness,
   human,
   instructions,
   link,
@@ -16,24 +17,19 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "hooks-checkpoints-and-plans",
-  metrics: [
-    { id: "skipped", label: "House rules the agent skipped" },
-    { id: "redo", label: "Files you must repair by hand" },
-    { id: "gone", label: "Things you cannot take back" },
-  ],
   minutes: 10,
   module: "04-the-harness",
   recall: [
     {
       answer:
-        "A hook. The harness runs it at a fixed moment and does not ask the model. A rule that the model must remember is a rule that it can forget.",
+        "A hook that refuses the push. A break is costly, and code can test the rule, so the harness must apply it before the action. A line in a file is advice, and a judge can be wrong.",
       options: [
-        "Tell it a fourth time",
-        "A stronger model",
-        "A hook: the harness runs the formatter after each edit",
+        "A clearer line in the instruction file",
+        "A judge: a model that reads each push",
+        "A hook that refuses each push to the main branch",
       ],
       question:
-        "The agent sometimes forgets to run the formatter after an edit. You told it three times. What is the right repair?",
+        "In real work, an agent pushed a change straight to the main branch. The instruction file forbids that. Where should the rule live now?",
       right: 2,
     },
     {
@@ -49,7 +45,7 @@ export default defineLesson({
       right: 1,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -62,10 +58,9 @@ export default defineLesson({
       chapter: "setup",
       id: "a-long-task-with-house-rules",
       label: "A long task with house rules",
-      metrics: { gone: 0, redo: 0, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "knows the rules" }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
@@ -103,13 +98,44 @@ export default defineLesson({
           "Late in the long task, the agent changes four files and runs no test. Then it starts to change the tax file. Which part stops it?",
         right: 2,
       },
+      lever: {
+        goal: {
+          found:
+            "A break is costly, and code can test the rule: is this the tax file? So the rule belongs in code that the harness runs before the edit. Advice changes the odds. A judge can be wrong.",
+          reading: "the harness refuses every edit to it",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "The instruction file",
+            reading: "advice: the model can skip it again",
+            spot: ["model"],
+          },
+          {
+            label: "A skill for tax work",
+            reading: "advice: it loads only if the model asks",
+            spot: ["model"],
+          },
+          {
+            label: "A judge reads each edit",
+            reading: "a model decides, and it can miss one",
+          },
+          {
+            label: "A hook before the edit",
+            reading: "the harness refuses every edit to it",
+            spot: ["harness", "edit"],
+          },
+        ],
+        outcome: "The tax file rule",
+        prompt: "You put the rule in",
+        task: "A changed tax file is costly, and code can see which file an edit touches. Pick each place for the rule. Find the place where it holds every time.",
+      },
       chapter: "problem",
       id: "the-rules-were-advice",
       label: "The rules were advice",
-      metrics: { gone: 0, redo: 1, skipped: 2 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], highlight: true, note: "no tests run" }),
         tool("edit", {
           at: [2, 2],
@@ -139,12 +165,15 @@ export default defineLesson({
           at: "hook",
           text: "A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent wants to stop.",
         },
-        "A hook before a tool can refuse the request and tell the model why. A hook after an edit can run the tests. A hook at the end can send the agent back to work until the tests pass.",
+        "A hook before a tool can refuse the request and tell the model why: it is a guardrail. A hook after an edit can run the tests: it is a check. A hook at the end can send the agent back until the tests pass.",
         "Hooks work for documents too. A hook can refuse every edit in the folder Signed contracts. A hook after each edit of a campaign text can check the brand words.",
       ],
       callout:
         "A hook always runs, because the harness runs it. The harness does not ask the model.",
-      changed: ["A hook stands before the edit tool"],
+      changed: [
+        "A hook stands before the edit tool",
+        "A test hook runs after each edit",
+      ],
       chapter: "technique",
       id: "hooks",
       label: "Hooks: your code at fixed moments",
@@ -174,7 +203,6 @@ export default defineLesson({
         prompt: "The hook refuses at this moment",
         task: "The rule is: do not change the tax file. Pick each moment for the hook. Find the moment that protects the file.",
       },
-      metrics: { gone: 0, redo: 1, skipped: 2 },
       predict: {
         answer:
           "Before a tool runs, after a tool ran, and when the agent wants to stop. The harness passes those moments every time, so code at those moments always runs.",
@@ -189,13 +217,20 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("hook", {
+        guardrail("hook", {
           at: [1, 2],
           highlight: true,
           label: "Hook",
-          note: "before and after",
+          note: "before the edit",
+          tone: "green",
+        }),
+        check("tests", {
+          at: [3, 1],
+          highlight: true,
+          label: "Test hook",
+          note: "after each edit",
           tone: "green",
         }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
@@ -212,6 +247,10 @@ export default defineLesson({
           label: "request",
         }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("test", "project", "tests", {
+          highlight: true,
+          label: "after each edit",
+        }),
         link("change", "edit", "project", { label: "changes" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" })
       ),
@@ -254,17 +293,22 @@ export default defineLesson({
       changed: ["The hook refuses the tax file", "Tests run after every edit"],
       chapter: "solution",
       id: "the-checks-always-run",
-      label: "The checks always run",
-      metrics: { gone: 0, redo: 0, skipped: 0 },
+      label: "The hooks always run",
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "another way" }),
-        gate("hook", {
+        guardrail("hook", {
           at: [1, 2],
           highlight: true,
           label: "Hook",
           note: "refused",
+          tone: "green",
+        }),
+        check("tests", {
+          at: [3, 1],
+          label: "Test hook",
+          note: "runs the tests",
           tone: "green",
         }),
         tool("edit", {
@@ -283,6 +327,7 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" }),
         packet("stopped", "request", { label: "tax file", tone: "green" })
@@ -300,7 +345,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A hook holds the rules that you thought of. It does not see that the agent misunderstood the task.",
+        "A hook holds only the rules that you thought of. Tests that pass do not show that the agent understood the task.",
       changed: [
         "Twenty files changed in the wrong direction",
         "A mail went out",
@@ -316,12 +361,18 @@ export default defineLesson({
       chapter: "problem",
       id: "a-wrong-turn",
       label: "A wrong turn across twenty files",
-      metrics: { gone: 1, redo: 20, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "go back" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "all customers" }),
-        gate("hook", { at: [1, 2], label: "Hook" }),
+        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        check("tests", {
+          at: [3, 1],
+          highlight: true,
+          label: "Test hook",
+          note: "tests pass",
+          tone: "green",
+        }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
           at: [3, 2],
@@ -342,6 +393,7 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { label: "allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", {
           highlight: true,
           label: "changes",
@@ -407,12 +459,12 @@ export default defineLesson({
       chapter: "solution",
       id: "checkpoints",
       label: "Checkpoints: rewind what the agent changed",
-      metrics: { gone: 1, redo: 0, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "rewind" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        gate("hook", { at: [1, 2], label: "Hook" }),
+        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        check("tests", { at: [3, 1], label: "Test hook" }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
           at: [3, 2],
@@ -439,10 +491,74 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
         link("back", "saved", "project", { highlight: true, label: "rewind" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" }),
         packet("copies", "back", { label: "old files", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "mail",
+          text: "Files are not the only state. A sent mail, a new ticket in the help desk and a changed setting are changes in the world. No copy of a file returns them.",
+        },
+        {
+          at: "you",
+          text: "Each kind of change needs its own way back. For a sent mail, the way back is a new action: a second mail that corrects the first. Plan that action before the agent sends anything. Before a setting changes, save the old value.",
+        },
+        "Watch the retries too. The help desk does not answer in time, so the agent tries again, and now there are two tickets. No answer does not mean that the action failed. Check first, then try again.",
+      ],
+      callout:
+        "A checkpoint rewinds files. For an action in the world, plan the correction before the action, and check before a retry.",
+      changed: [
+        "The mail needs a correction mail",
+        "A retry made a second ticket",
+      ],
+      chapter: "insight",
+      id: "the-world-has-no-checkpoint",
+      label: "The world has no checkpoint",
+      predict: {
+        answer:
+          "Two tickets. The help desk made the first ticket and its answer came late. No answer in time does not mean that the action failed.",
+        options: ["One ticket", "Two tickets", "No ticket"],
+        question:
+          "The agent asks the help desk to make a ticket. No answer arrives in time, so the agent asks again. What can the customer find later?",
+        right: 1,
+      },
+      scene: scene(
+        human("you", { at: [0, 1], note: "correct it" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
+        model("model", { at: [2, 1], note: "try again?" }),
+        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        check("tests", { at: [3, 1], label: "Test hook" }),
+        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        repository("project", {
+          at: [3, 2],
+          block: "filebox",
+          label: "Project files",
+          note: "as before",
+          tone: "green",
+        }),
+        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        tool("mail", {
+          at: [2, 0],
+          block: "envelope",
+          highlight: true,
+          label: "Mail",
+          note: "no rewind",
+          tone: "red",
+        }),
+        link("ask", "you", "harness", { label: "ask" }),
+        link("call", "harness", "model", { label: "call" }),
+        link("request", "harness", "hook", { label: "request" }),
+        link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
+        link("change", "edit", "project", { label: "changes" }),
+        link("back", "saved", "project", { dashed: true, label: "rewind" }),
+        link("send", "harness", "mail", { highlight: true, label: "runs" }),
+        packet("fix", "send", { label: "correction", tone: "amber" })
       ),
     },
     {
@@ -479,10 +595,9 @@ export default defineLesson({
       chapter: "technique",
       id: "plan-mode",
       label: "Plan mode: propose before acting",
-      metrics: { gone: 1, redo: 0, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "not this" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "reads only" }),
         instructions("plan", {
           at: [1, 0],
@@ -491,7 +606,8 @@ export default defineLesson({
           label: "Plan",
           tone: "green",
         }),
-        gate("hook", { at: [1, 2], label: "Hook" }),
+        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        check("tests", { at: [3, 1], label: "Test hook" }),
         tool("edit", {
           at: [2, 2],
           block: "filebox",
@@ -509,7 +625,7 @@ export default defineLesson({
         link("call", "harness", "model", { label: "call" }),
         link("propose", "model", "plan", { highlight: true, label: "writes" }),
         link("review", "plan", "you", { highlight: true, label: "you read" }),
-        gate("approval", {
+        guardrail("approval", {
           at: [2, 3],
           highlight: true,
           label: "Plan approval",
@@ -520,6 +636,7 @@ export default defineLesson({
           dashed: true,
           label: "after you approve",
         }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { dashed: true, label: "changes" }),
         packet("page", "review", { label: "the plan" })
       ),
@@ -540,13 +657,17 @@ export default defineLesson({
         },
       ],
       callout:
-        "Hooks enforce what you foresaw. Checkpoints undo file changes. A plan catches a wrong idea early. None of them checks the result.",
-      changed: ["You approved the plan", "The work still needs a check"],
+        "Hooks enforce what you foresaw. Checkpoints undo file changes. A plan catches a wrong idea early. None of them shows that the result is right.",
+      changed: [
+        "You approved the plan",
+        "The tests pass",
+        "Nobody read the result",
+      ],
       lever: {
         goal: {
           found:
-            "Each part catches one kind of problem. An approved plan and passed hooks do not show that the result is correct. Something must still check the work itself.",
-          reading: "none of the three checks it",
+            "Each part catches one kind of problem. An approved plan and passed tests do not show that the result is correct. A person or a judge must still read the work itself.",
+          reading: "none of the three sees it",
         },
         kind: "choice",
         options: [
@@ -567,7 +688,7 @@ export default defineLesson({
           },
           {
             label: "A wrong result",
-            reading: "none of the three checks it",
+            reading: "none of the three sees it",
             spot: ["project"],
           },
         ],
@@ -578,10 +699,9 @@ export default defineLesson({
       chapter: "trade-off",
       id: "what-each-one-costs",
       label: "What each one costs",
-      metrics: { gone: 1, redo: 0, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1], note: "is it right?" }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "done" }),
         instructions("plan", {
           at: [1, 0],
@@ -589,7 +709,8 @@ export default defineLesson({
           label: "Plan",
           note: "approved",
         }),
-        gate("hook", { at: [1, 2], label: "Hook", note: "every step" }),
+        guardrail("hook", { at: [1, 2], label: "Hook", note: "every step" }),
+        check("tests", { at: [3, 1], label: "Test hook" }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
           at: [3, 2],
@@ -607,6 +728,7 @@ export default defineLesson({
         link("review", "plan", "you", { label: "you read" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { label: "allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", {
           highlight: true,
           label: "changes",
@@ -616,7 +738,7 @@ export default defineLesson({
     },
     {
       body: [
-        "A hook is your own code, which the harness runs at a fixed moment. It can refuse a request, and it never forgets.",
+        "A hook is code that the harness runs at a fixed moment. Before a tool, it is a guardrail. After an edit, it is a check. Put a rule in a hook when a break is costly and code can test it.",
         "A checkpoint lets you rewind the files that the edit tool changed. For the rest, keep version history or a backup before the agent starts. Nothing brings back what left the computer.",
         "Plan mode makes the agent propose before it acts. A plan is short, so you read it with care. There you catch a wrong idea.",
       ],
@@ -626,13 +748,13 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { gone: 1, redo: 0, skipped: 0 },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("harness", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
         instructions("plan", { at: [1, 0], block: "checklist", label: "Plan" }),
-        gate("hook", { at: [1, 2], label: "Hook" }),
+        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        check("tests", { at: [3, 1], label: "Test hook" }),
         tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
           at: [3, 2],
@@ -647,6 +769,7 @@ export default defineLesson({
         link("review", "plan", "you", { label: "you read" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
+        link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
         link("back", "saved", "project", { dashed: true, label: "rewind" })
       ),

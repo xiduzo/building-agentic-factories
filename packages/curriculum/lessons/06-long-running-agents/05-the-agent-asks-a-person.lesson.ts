@@ -16,12 +16,6 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "intermediate",
   id: "the-agent-asks-a-person",
-  metrics: [
-    { id: "done", label: "Tasks done" },
-    { id: "guesses", label: "Wrong guesses that ship" },
-    { id: "waiting", label: "Tasks waiting for a person" },
-    { id: "asks", label: "Questions to a person" },
-  ],
   minutes: 9,
   module: "06-long-running-agents",
   recall: [
@@ -50,7 +44,7 @@ export default defineLesson({
       right: 2,
     },
   ],
-  reviewedAt: "2026-12-04",
+  reviewedAt: "2026-12-05",
   steps: [
     {
       body: [
@@ -70,7 +64,6 @@ export default defineLesson({
       chapter: "setup",
       id: "a-question-at-night",
       label: "A question with nobody there",
-      metrics: { asks: 0, done: 0, guesses: 0, waiting: 0 },
       scene: scene(
         queue("tasks", {
           at: [1, 1],
@@ -110,7 +103,6 @@ export default defineLesson({
       chapter: "problem",
       id: "it-guesses",
       label: "It guesses, and the guess looks finished",
-      metrics: { asks: 0, done: 20, guesses: 3, waiting: 0 },
       predict: {
         answer:
           "A decision with no sign of a guess. The agent can only complete the task or fail, so it picks the likely answer. Nothing in the result shows that it guessed.",
@@ -167,7 +159,6 @@ export default defineLesson({
       chapter: "technique",
       id: "a-tool-to-ask",
       label: "A tool to ask a person",
-      metrics: { asks: 0, done: 20, guesses: 3, waiting: 0 },
       scene: scene(
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.8 }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
@@ -193,11 +184,11 @@ export default defineLesson({
       body: [
         {
           at: "state",
-          text: "The answer can take hours. So the run does not hold a session open. It records its state: the task, the work so far, and the question. Then it stops.",
+          text: "The answer can take hours. So the agent does not wait. It records its state: the task, the work so far, and the question. Then it stops.",
         },
         {
           at: "tasks",
-          text: "The task gets the status waiting for a person. As with a status in the task graph, no session takes it now. The other ready tasks continue.",
+          text: "The task gets the status waiting for a person. As with a status in the task graph, no agent takes it now. The other ready tasks continue.",
         },
         {
           at: "person",
@@ -217,7 +208,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "With all three, the run uses no window while it waits, no session takes the task, and the work so far is kept. The answer starts it again where it stopped.",
+            "With all three, the run uses no window while it waits, no agent takes the task, and the work so far is kept. The answer starts it again where it stopped.",
           reading: "continues where it stopped, hours later",
         },
         kind: "switches",
@@ -227,7 +218,7 @@ export default defineLesson({
         rules: [
           {
             off: [2],
-            reading: "kept a session open for hours, and it timed out",
+            reading: "kept the run open for hours, and it timed out",
           },
           {
             off: [0],
@@ -235,17 +226,16 @@ export default defineLesson({
           },
           {
             off: [1],
-            reading: "is done already: another session took it and guessed",
+            reading: "is done already: another agent took it and guessed",
           },
         ],
         switches: [
           { label: "Saves its state", on: false },
           { label: "Marks the task waiting", on: false },
-          { label: "Stops the session", on: true },
+          { label: "Stops the agent", on: true },
         ],
         task: "The run asks a question and the answer comes the next morning. Change what the run does when it asks. Find the setting that keeps the work and waits safely.",
       },
-      metrics: { asks: 3, done: 17, guesses: 0, waiting: 3 },
       scene: scene(
         queue("tasks", {
           at: [1, 1],
@@ -329,7 +319,6 @@ export default defineLesson({
         prompt: "The agent meets",
         task: "Pick each case. Find the case in which the agent must not ask.",
       },
-      metrics: { asks: 3, done: 17, guesses: 0, waiting: 3 },
       scene: scene(
         instructions("rules", {
           at: [1, 0],
@@ -387,7 +376,20 @@ export default defineLesson({
       chapter: "solution",
       id: "the-next-night",
       label: "The next night",
-      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
+      lever: {
+        goal: {
+          found:
+            "At seven, the agent asks about the unclear cases and rarely acts wrongly. Lower, wrong actions cost the most time. Higher, the questions cost more. The model did not change. Only the threshold moved. A second, lower threshold can make the agent stop and leave the task with no guess.",
+          reading: 42,
+        },
+        kind: "dial",
+        min: 0,
+        outcome: "Minutes of the person's time each night",
+        prompt: "The agent acts alone at a confidence of {{value}} or more.",
+        readings: [160, 160, 142, 124, 88, 72, 56, 42, 52, 70, 80],
+        start: 0,
+        task: "The numbers are an example. The agent gives each task a confidence from zero to ten. Below the threshold it asks, and above it acts. A wrong action costs much more time than a question. Find the cheapest threshold.",
+      },
       scene: scene(
         instructions("rules", { at: [1, 0], label: "When to ask" }),
         queue("tasks", {
@@ -481,7 +483,6 @@ export default defineLesson({
         start: 0,
         task: "The numbers are an example. The agent asks about the cases with the most risk first. Change how often it asks. Find the setting with the fewest wrong results that ship.",
       },
-      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
       predict: {
         answer:
           "They get worse. As with approval fatigue, a person who gets a question for every small doubt reads each question less, and approves what the agent suggests.",
@@ -542,7 +543,6 @@ export default defineLesson({
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { asks: 3, done: 20, guesses: 0, waiting: 0 },
       scene: scene(
         instructions("rules", { at: [1, 0], label: "When to ask" }),
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),

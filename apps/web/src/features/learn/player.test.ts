@@ -108,6 +108,5 @@ describe("the player", () => {
     const view = viewOf(lesson, play(start(lesson, 0), { type: "next" }));
     expect(view?.drawn).toBe(lesson.steps[1]);
     expect(view?.drawnFrom).toBe(lesson.steps[0]);
-    expect(view?.drawnBefore).toBe(lesson.steps[0]);
   });
 });

@@ -1,15 +1,18 @@
 import { scene } from "@factories/scene/build";
-import { app, human, link, model, packet, tool } from "@factories/scene/kit";
+import {
+  app,
+  harness,
+  human,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 
 export default defineLesson({
   difficulty: "beginner",
   id: "the-model-asks-the-harness-acts",
-  metrics: [
-    { id: "calls", label: "Model calls" },
-    { id: "ran", label: "Tools run" },
-    { id: "true", label: "Answer is from your calendar" },
-  ],
   minutes: 7,
   module: "02-from-chat-to-agent",
   recall: [
@@ -54,15 +57,14 @@ export default defineLesson({
       chapter: "setup",
       id: "a-question-about-tomorrow",
       label: "A question about tomorrow",
-      metrics: { calls: 1, ran: 0, true: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], label: "Chat app" }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
-        link("ask", "you", "app", { label: "ask" }),
-        link("call", "app", "model", { label: "call" }),
-        link("reply", "model", "app", { label: "reply" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("call", "chat", "model", { label: "call" }),
+        link("reply", "model", "chat", { label: "reply" }),
         packet("message", "call", { label: "tomorrow?" })
       ),
     },
@@ -80,7 +82,6 @@ export default defineLesson({
       chapter: "problem",
       id: "a-confident-guess",
       label: "A confident guess",
-      metrics: { calls: 1, ran: 0, true: "no" },
       predict: {
         answer:
           "It can write a reply that sounds right. Many models say that they cannot see your calendar, but you cannot count on that. A model writes likely text, and a guess is likely text too.",
@@ -95,19 +96,19 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], label: "Chat app" }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
         model("model", { at: [3, 1], highlight: true, note: "guesses" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
-        link("ask", "you", "app", { label: "ask" }),
-        link("call", "app", "model", { label: "call" }),
-        link("reply", "model", "app", { label: "reply" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("call", "chat", "model", { label: "call" }),
+        link("reply", "model", "chat", { label: "reply" }),
         packet("message", "reply", { at: 0.3, label: "made up", tone: "red" })
       ),
     },
     {
       body: [
         {
-          at: "app",
+          at: "chat",
           text: "Text can be a request. The app tells the model in the call: there is a calendar tool, and this is how you ask for it.",
         },
         {
@@ -124,15 +125,14 @@ export default defineLesson({
       chapter: "insight",
       id: "text-can-be-a-request",
       label: "Text can be a request",
-      metrics: { calls: 1, ran: 0, true: "—" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], label: "Chat app" }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
         model("model", { at: [3, 1], note: "asks" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
-        link("ask", "you", "app", { label: "ask" }),
-        link("call", "app", "model", { highlight: true, label: "call" }),
-        link("reply", "model", "app", { label: "reply" }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("call", "chat", "model", { highlight: true, label: "call" }),
+        link("reply", "model", "chat", { label: "reply" }),
         packet("message", "reply", { at: 0.3, label: "look up" })
       ),
     },
@@ -144,7 +144,7 @@ export default defineLesson({
         },
         {
           at: "app",
-          text: "An app that does this has a name: a harness. The harness is the program around the model. It runs what the model asks for.",
+          text: "A program that does this is a harness. It runs the tools that the model asks for, and it keeps the context. The toolbox on the harness holds the tools that it can run.",
         },
       ],
       callout: "The model asks. The harness acts.",
@@ -155,7 +155,6 @@ export default defineLesson({
       chapter: "technique",
       id: "the-harness-acts",
       label: "The harness acts",
-      metrics: { calls: 1, ran: 1, true: "—" },
       predict: {
         answer:
           "The app around the model. The app reads the request, and then the app reads the calendar.",
@@ -170,9 +169,8 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", {
+        harness("app", {
           at: [1, 1],
-          block: "rack",
           highlight: true,
           label: "Harness",
         }),
@@ -235,10 +233,9 @@ export default defineLesson({
         ],
         task: "Set the switches. Find the parts that you need before the answer comes from your calendar.",
       },
-      metrics: { calls: 2, ran: 1, true: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("app", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], highlight: true, note: "reads it" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
@@ -292,7 +289,6 @@ export default defineLesson({
         prompt: "The model asks to",
         task: "Pick each request. Find the request that changes nothing outside.",
       },
-      metrics: { calls: 2, ran: 1, true: "yes" },
       predict: {
         answer:
           "The harness. A request is only text until the harness runs it, so the harness can also refuse.",
@@ -303,7 +299,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("app", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("mail", {
@@ -323,18 +319,17 @@ export default defineLesson({
     {
       body: [
         "A model only writes text. A tool call is text that asks for an action.",
-        "The harness is the program around the model. It runs the tool and puts the result in the next call.",
-        "The harness runs every tool, so it is the place where rules can hold. A later lesson continues from that.",
+        "A harness is the program that runs a model. It gives the model tools: it runs each request and puts the result in the next call.",
+        "A model with tools is not yet an agent. The harness also needs a loop. The harness runs every tool, so it is the place where rules can hold.",
       ],
       callout: "Next: what happens when one request is not enough.",
       changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
-      metrics: { calls: 2, ran: 1, true: "yes" },
       scene: scene(
         human("you", { at: [0, 1] }),
-        app("app", { at: [1, 1], block: "rack", label: "Harness" }),
+        harness("app", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("mail", {
