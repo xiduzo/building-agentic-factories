@@ -219,12 +219,12 @@ export default defineLesson({
           "Yes: the harness repeats the steps of the first run",
         ],
         question:
-          "The model chooses each next step. Two similar mails arrive on two days. Do they get the same steps?",
+          "The model chooses each next step. Two similar mails arrive on two days. Can you be sure that they get the same steps?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "Similar input does not give the same choices. The model can read the order two times, or skip it.",
+            why: "Similar mails frequently get similar steps, but not each time. The model can read the order two times, or skip it.",
           },
           {
             at: 2,
@@ -757,7 +757,7 @@ export default defineLesson({
         "Real systems mix the two: a fixed chain can have an agent as one of its steps. Start simple and add freedom only where the job needs it.",
       ],
       callout:
-        "Next: when the model does choose, how to give it tools that it cannot use wrongly.",
+        "Next: when the model does choose, how to give it tools that are hard to use wrongly.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

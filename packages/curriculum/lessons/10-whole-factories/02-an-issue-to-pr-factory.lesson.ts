@@ -308,7 +308,7 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "The automation of the team moves the work from step to step. The existing checks pass or fail each change, the same way each time. The result is a pull request.",
+          text: "The automation of the team moves the work from station to station. The existing checks pass or fail each change, the same way each time. The result is a pull request.",
         },
         {
           at: "account",
@@ -641,11 +641,11 @@ export default defineLesson({
     },
     {
       body: [
-        `Ownership makes the problem visible. It does not make the changes better. In the published account behind this design, ${fact("m08.follow-up-share")} of the pull requests still needed more commits.`,
-        "The pull requests did not all get the same answer from the team. Some got a clear yes. Others got no clear answer.",
+        `Ownership makes the problem visible. It does not make the changes better. In the published account behind this design, ${fact("m08.follow-up-share")} still needed more commits.`,
+        "The author showed pull requests to the engineers. A small, focused one got a clear yes. Large ones with long descriptions got no clear answer.",
         {
           at: "scope",
-          text: "Thus the team adds a plan step before the build. The step scopes the issue first, and a person reviews the plan. The account ends here. The plan step was not complete, so nobody reported its effect.",
+          text: "Thus the team adds a plan step before the build. The step scopes the issue first. In this design, a person reviews the plan. The account ends here. The plan step was not complete, so nobody reported its effect.",
         },
       ],
       callout:
@@ -836,6 +836,6 @@ export default defineLesson({
   ],
   subtitle:
     "A capstone: three agents on the checks you have, and why ownership comes first",
-  title: "Design an issue-to-PR factory for a small team",
+  title: "Design an issue-to-pull-request factory for a small team",
   volatility: "fast",
 });

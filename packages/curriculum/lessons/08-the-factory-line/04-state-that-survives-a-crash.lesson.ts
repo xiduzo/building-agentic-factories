@@ -108,7 +108,7 @@ export default defineLesson({
         },
         {
           at: "harness",
-          text: "The harness kept all that the run knew in memory: the completed steps, the answers of the model and the address of the pull request. All of that is gone.",
+          text: "The harness kept all that the run knew in the working memory of the machine: the completed steps, the answers of the model and the address of the pull request. All of that is gone.",
         },
       ],
       callout:
@@ -374,7 +374,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The run starts at the first step and does not repeat a recorded step. It arrives where it stopped, and nothing happens a second time.",
+        "The run starts at the first step and does not repeat a recorded step. It arrives where it stopped.",
       chapter: "solution",
       id: "replay-skips-what-is-recorded",
       label: "Replay skips the recorded steps",
@@ -760,7 +760,7 @@ export default defineLesson({
         },
         {
           at: "approver",
-          text: "So record a timeout as unknown. Before you try again, ask the receiver with the fixed name: did this payment happen? An approval follows the same rule. It allows one named action, one time. A retry cannot use it again.",
+          text: "So record a timeout as unknown. Before you try again, ask the receiver with the fixed name: did this payment happen? Give an approval the same rule. It allows one named action, one time, so a retry cannot use it again.",
         },
       ],
       callout:
@@ -837,7 +837,7 @@ export default defineLesson({
           at: "log",
           text: "With the log outside, the parts separate. The record of the run stays. You can replace the harness and the machine, on a different host if necessary.",
         },
-        "The record can be light. One published orchestrator keeps no database. After a restart, it reads the tracker and the workspaces that it kept on disk, so that disk must survive. Choose the smallest record that lets your runs resume.",
+        `The record can be light. One published orchestrator ${fact("m08.orchestrator-no-database")}. After a restart, it reads the tracker and the workspaces that it kept on disk, so that disk must survive. Choose the smallest record that lets your runs resume.`,
       ],
       callout:
         "Keep the record of a run apart from the things that can die. Then you can discard each machine.",
@@ -877,7 +877,7 @@ export default defineLesson({
     },
     {
       body: [
-        "A run that dies and starts again repeats its marks on the outside world. It opens a second pull request, pays a supplier twice and pays again for each model call.",
+        "A run with no record that dies and starts again repeats its marks on the outside world. It can open a second pull request or pay a supplier twice, and it pays again for each model call.",
         "Record the result of each such step in an event log outside the machine. After a crash, the run replays from the first step and does not repeat a recorded step.",
         "Durable is not correct. A repeated action needs a fixed name that the receiver knows: the branch of the ticket, or the invoice number of a payment. And the world changes while a run waits.",
       ],

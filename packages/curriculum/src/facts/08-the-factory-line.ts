@@ -120,7 +120,7 @@ export const FACTS_08 = {
       standing: "primary",
       url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
     },
-    value: "aims for about ten seconds",
+    value: "aims for at most ten seconds",
     volatility: "fast",
   },
   "m08.rigid-steps": {
@@ -131,7 +131,7 @@ export const FACTS_08 = {
       standing: "primary",
       url: "https://openai.com/index/open-source-codex-orchestration-symphony/",
     },
-    value: "rigid steps do not work well for agents",
+    value: "agents as rigid parts of a fixed line do not work well",
     volatility: "evergreen",
   },
   "m08.fixed-steps-gain": {
@@ -143,7 +143,51 @@ export const FACTS_08 = {
       url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
     },
     value:
-      "save tokens and give the agent less opportunity to get things wrong",
+      "save tokens and give the agent a little less opportunity to get things wrong",
     volatility: "evergreen",
+  },
+  "m08.orchestrator-no-database": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://openai.com/index/open-source-codex-orchestration-symphony/",
+    },
+    value: "keeps no database",
+    volatility: "fast",
+  },
+  "m08.cost-report-per-run": {
+    asOf: "2026-10",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://madewithlove.com/blog/owning-the-software-factory/",
+    },
+    value: "a cost for each run",
+    volatility: "fast",
+  },
+  "m08.cost-report-per-engineer-day": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://factory.strongdm.ai/",
+    },
+    value: "a spend for each engineer for each day",
+    volatility: "fast",
+  },
+  "m08.cost-report-tokens-per-day": {
+    asOf: "2026-05",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "secondary",
+      url: "https://every.to/context-window/inside-the-100-agent-software-factory",
+    },
+    value: "the tokens that it uses each day",
+    volatility: "fast",
   },
 } as const satisfies FactRegistry;

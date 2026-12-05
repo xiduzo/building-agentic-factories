@@ -10,6 +10,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -168,7 +169,7 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "So the plan is where your reading counts most. But a plan is a page of confident text, and every line sounds right. This lesson is about how to read it.",
+          text: "So the plan is where a little reading can change much work. But a plan is a page of confident text, and every line sounds right. This lesson is about how to read it.",
         },
       ],
       callout:
@@ -570,7 +571,7 @@ export default defineLesson({
       body: [
         {
           at: "agent",
-          text: "An approved plan is advice to the agent, as all text is. In one study, agents did not always follow the plan that they got.",
+          text: `An approved plan is advice to the agent, as all text is. In a study from ${fact("m05.plan.compliance-study-date")}, coding agents did not always follow the plan that they got.`,
         },
         {
           at: "plan",
@@ -715,10 +716,10 @@ export default defineLesson({
     },
     {
       body: [
-        "Many practitioners say that plan review works for them. Those are their own reports. No controlled study yet compares a plan first with a direct start for agents that build software.",
+        "Many practitioners say that plan review works for them. Those are their own reports. This course found no controlled study of a plan that a person reviews, for agents that build software.",
         {
           at: "plan",
-          text: "One small controlled study exists, for spreadsheet work. With a plan, people corrected less after the work and used more time before it. The results were about equally good with and without a plan.",
+          text: `One small controlled study exists, for spreadsheet work, with ${fact("m05.plan.spreadsheet-study-size")}. With a plan, people corrected less after the work and used a little more time. The results were about equally good with and without a plan.`,
         },
       ],
       callout:
@@ -756,7 +757,7 @@ export default defineLesson({
       body: [
         "You cannot read each changed line of each change. A review that you cannot complete becomes approval by habit.",
         "Review the short plan before the work. Read its decisions, its assumptions and the check of each step. Ask for the assumptions as a list.",
-        "A plan review misses what occurs after it. The evidence for it comes from practice. No measurement exists yet.",
+        "A plan review misses what occurs after it, so keep the checks and still look at the result. The evidence for plan review comes from practice. For coding agents, nobody measured it yet.",
       ],
       callout:
         "Next: a second agent reviews the result. It did not do the work and did not see your conversation.",
@@ -780,7 +781,7 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Where the reading of a person helps most",
-  title: "Review the plan, not the diff",
+  subtitle: "What to read in a plan, and what a plan review cannot catch",
+  title: "Review the plan before the work",
   volatility: "fast",
 });

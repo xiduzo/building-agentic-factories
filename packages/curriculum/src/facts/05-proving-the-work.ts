@@ -201,4 +201,37 @@ export const FACTS_05 = {
     value: "most of the removed clauses",
     volatility: "fast",
   },
+  "m05.plan.compliance-study-date": {
+    asOf: "2026-04",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://arxiv.org/abs/2604.12147",
+    },
+    value: "April 2026",
+    volatility: "evergreen",
+  },
+  "m05.plan.spreadsheet-study-size": {
+    asOf: "2026-07",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://arxiv.org/abs/2607.23670",
+    },
+    value: "24 people",
+    volatility: "fast",
+  },
+  "m05.reviewer.overcorrection-study-date": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://arxiv.org/abs/2603.00539",
+    },
+    value: "February 2026",
+    volatility: "evergreen",
+  },
 } as const satisfies FactRegistry;

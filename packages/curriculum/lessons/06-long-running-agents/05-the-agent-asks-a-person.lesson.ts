@@ -114,7 +114,7 @@ export default defineLesson({
         },
         {
           at: "agent",
-          text: "The agent had two ways out: guess, or stop the run. A guess looks like progress, so it guesses.",
+          text: "The agent had two ways out: guess, or stop the run. A guess looks like progress, so most often it guesses.",
         },
         "When it stops instead, the run fails on the question. The other ready tasks of the night stop with it.",
       ],
@@ -143,7 +143,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "Nothing tells the agent to leave a task open or to write a note. An open task looks like a failure to it.",
+            why: "Nothing tells the agent to leave a task open or to write a note. Its instruction is to complete the tasks.",
           },
         ],
       },
@@ -371,7 +371,7 @@ export default defineLesson({
       body: [
         {
           at: "rules",
-          text: "Write the cases in which the agent must ask. Three rules cover most cases: before an action with high risk, when information is missing, and after a fixed number of failed tries.",
+          text: "Write the cases in which the agent must ask. Start with three rules: ask before an action with high risk, when information is missing, and after a fixed number of failed tries.",
         },
         {
           at: "agent",
@@ -854,7 +854,7 @@ export default defineLesson({
     },
     {
       body: [
-        "An unattended agent with no way to ask guesses, and the guess looks finished. Or the run fails.",
+        "An unattended agent with no way to ask most often guesses, and the guess looks finished. Or the run fails.",
         "Give it a tool to ask a person. The run saves its state, marks the task waiting for a person, and stops. The answer starts it again where it stopped.",
         "Ask before high risk, when information is missing, and after a fixed number of failed tries. Ask rarely, gather the questions, and offer options.",
       ],

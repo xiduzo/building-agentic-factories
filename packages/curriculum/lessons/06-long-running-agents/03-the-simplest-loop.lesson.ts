@@ -21,11 +21,11 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A check that bad work cannot pass. That is backpressure. With it, a bad round cannot save, so no later round builds on it.",
+        "A check that bad work cannot pass. That is backpressure. With it, a bad run cannot save, so no later run builds on it.",
       options: [
         "A rule in the prompt to test the work before the save",
         "A check that bad work cannot pass before the save",
-        "A limit on how many rounds the loop can run",
+        "A limit on how many runs the loop can start",
       ],
       partly: [
         {
@@ -34,12 +34,12 @@ export default defineLesson({
         },
       ],
       question:
-        "A loop gives the same prompt to a fresh agent, again and again, through the night. What must each round hold, so that the morning does not bring broken work?",
+        "A loop gives the same prompt to a fresh agent, again and again, through the night. What must each run hold, so that the morning does not bring broken work?",
       right: 1,
       wrong: [
         {
           at: 2,
-          why: "A limit makes the damage smaller, but does not prevent it. Each round before the limit can still save bad work.",
+          why: "A limit makes the damage smaller, but does not prevent it. Each run before the limit can still save bad work.",
         },
       ],
     },
@@ -48,8 +48,8 @@ export default defineLesson({
         "It can grow. A loop moves toward what its checks measure, and nothing more.",
       options: [
         "It can grow, because nothing in the loop measures it",
-        "It stays low, because correct work needs few rounds",
-        "It grows only in the rounds that fail a check",
+        "It stays low, because correct work needs few runs",
+        "It grows only in the runs that fail a check",
       ],
       question:
         "A loop runs with strong checks on correct results and no check on cost. What happens to cost?",
@@ -57,11 +57,11 @@ export default defineLesson({
       wrong: [
         {
           at: 1,
-          why: "Correct work can cost many rounds. A round that passes can also add nothing, and you pay for it.",
+          why: "Correct work can cost many runs. A run that passes can also add nothing, and you pay for it.",
         },
         {
           at: 2,
-          why: "Each round costs, also a round that passes. Each round reads the state again from the start.",
+          why: "Each run costs, also a run that passes. Each run reads the state again from the start.",
         },
       ],
     },
@@ -164,11 +164,11 @@ export default defineLesson({
         },
         {
           at: "session",
-          text: "Each round starts with an empty context and takes one item.",
+          text: "Each run starts with an empty context and takes one item.",
         },
       ],
       callout:
-        "The simplest long-running setup: the same prompt, given to a fresh window, again and again.",
+        "The simplest long-running setup: the same prompt, given to a fresh context, again and again.",
       chapter: "technique",
       id: "a-loop-around-the-agent",
       label: "A loop around the agent",
@@ -221,7 +221,7 @@ export default defineLesson({
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", {
           highlight: true,
-          label: "new round",
+          label: "new run",
         }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
@@ -234,11 +234,11 @@ export default defineLesson({
       body: [
         {
           at: "repo",
-          text: "By morning, the loop ran sixty rounds. The site does not start.",
+          text: "By morning, the loop started sixty runs. The site does not start.",
         },
         {
           at: "session",
-          text: "Round twelve saved work with a fault in it. Nothing stopped it. Each later round built on the fault, and some rounds marked their item as working.",
+          text: "Run twelve saved work with a fault in it. Nothing stopped it. Each later run built on the fault, and some runs marked their item as working.",
         },
         {
           at: "loop",
@@ -253,13 +253,13 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A fault in round one breaks all sixty rounds, because each later round builds on it. The loop does not stop.",
+            "A fault in run one breaks all sixty runs, because each later run builds on it. The loop does not stop.",
           reading: 60,
         },
         kind: "choice",
         options: [
           {
-            label: "Round one",
+            label: "Run one",
             reading: 60,
             scene: {
               put: [
@@ -273,13 +273,13 @@ export default defineLesson({
                 agent("session", {
                   at: [2, 1],
                   label: "Agent",
-                  note: "round one",
+                  note: "run one",
                 }),
               ],
             },
           },
           {
-            label: "Round twelve",
+            label: "Run twelve",
             reading: 49,
             scene: {
               put: [
@@ -293,13 +293,13 @@ export default defineLesson({
                 agent("session", {
                   at: [2, 1],
                   label: "Agent",
-                  note: "round twelve",
+                  note: "run twelve",
                 }),
               ],
             },
           },
           {
-            label: "Round thirty",
+            label: "Run thirty",
             reading: 31,
             scene: {
               put: [
@@ -313,13 +313,13 @@ export default defineLesson({
                 agent("session", {
                   at: [2, 1],
                   label: "Agent",
-                  note: "round thirty",
+                  note: "run thirty",
                 }),
               ],
             },
           },
           {
-            label: "Round sixty",
+            label: "Run sixty",
             reading: 1,
             scene: {
               put: [
@@ -327,41 +327,43 @@ export default defineLesson({
                   at: [4, 1],
                   highlight: true,
                   label: "Repository",
-                  note: "last round broken",
+                  note: "last run broken",
                   tone: "amber",
                 }),
                 agent("session", {
                   at: [2, 1],
                   label: "Agent",
-                  note: "last round",
+                  note: "last run",
                 }),
               ],
             },
           },
         ],
-        outcome: "Broken rounds saved",
-        prompt: "A round saves a fault in",
-        task: "The loop runs sixty rounds. Pick the round that saves the fault. Find the fault that breaks the most rounds.",
+        outcome: "Broken runs saved",
+        prompt: "A run saves a fault in",
+        task: "The loop starts sixty runs. Pick the run that saves the fault. Find the fault that breaks the most runs.",
       },
       predict: {
         answer:
-          "It continues. The script knows nothing about the work, so it cannot see a fault. Each later round builds on the fault.",
+          "It continues. The script knows nothing about the work, so it cannot see a fault. Each later run builds on the fault.",
         options: [
-          "It stops, because the next round cannot start the site",
-          "It continues, and the next round repairs the fault first",
-          "It continues, and each later round builds on the fault",
+          "It stops, because the next run cannot start the site",
+          "It continues, and the next run repairs the fault first",
+          "It continues, and each later run builds on the fault",
+        ],
+        partly: [
+          {
+            at: 1,
+            why: "The loop does continue, and a later run can find the fault and repair it. But nothing makes a run look for the fault, so you cannot rely on that.",
+          },
         ],
         question:
-          "The loop runs all night with nobody awake. One round saves work with a fault in it. What does the loop do next?",
+          "The loop runs all night with nobody awake. One run saves work with a fault in it. What does the loop do next?",
         right: 2,
         wrong: [
           {
             at: 0,
             why: "The script only starts the agent again. It does not look at the site, so a broken site does not stop it.",
-          },
-          {
-            at: 1,
-            why: "Nothing makes a round look for the fault first. A round takes its item and builds on what is there.",
           },
         ],
       },
@@ -389,7 +391,7 @@ export default defineLesson({
         }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
@@ -399,28 +401,27 @@ export default defineLesson({
     },
     {
       body: [
-        "You return to the last good save point. Then you put checks in each round: the tests, and a checker that reads the code for mistakes and does not run it.",
+        "You return to the last good save point. Then you put checks in each run: the tests, and a checker that reads the code for mistakes and does not run it.",
         {
           at: "checks",
-          text: "A round can save only when each check passes. When a check fails, its output returns to the agent. The agent must repair the work first.",
+          text: "A run can save only when each check passes. When a check fails, its output returns to the agent. The agent must repair the work first.",
         },
-        "People who run such loops call this backpressure. The checks run in each round.",
+        "People who run such loops call this backpressure. The checks are in each run.",
       ],
-      callout:
-        "Backpressure is a check in the round that bad work cannot pass.",
+      callout: "Backpressure is a check in the run that bad work cannot pass.",
       chapter: "technique",
       id: "checks-that-push-back",
       label: "Checks that block bad work",
       lever: {
         goal: {
           found:
-            "Sixty rounds run the checks sixty times. Checks of eight minutes use eight hours of the night. Thus the checks must be fast.",
+            "Sixty runs do the checks sixty times. Checks of eight minutes use eight hours of the night. Thus the checks must be fast.",
           reading: 8,
         },
         kind: "dial",
         min: 1,
-        outcome: "Hours of checks in sixty rounds",
-        prompt: "Minutes for the checks in one round: {{value}}.",
+        outcome: "Hours of checks in sixty runs",
+        prompt: "Minutes for the checks in one run: {{value}}.",
         readings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         scenes: [
           {
@@ -472,27 +473,29 @@ export default defineLesson({
           },
         ],
         start: 1,
-        task: "The numbers are an example. A night has sixty rounds, and each round runs the checks. Find the check time that uses eight hours.",
+        task: "The numbers are an example. A night has sixty runs, and each run does the checks. Find the check time that uses eight hours.",
       },
       predict: {
         answer:
-          "Checks in each round, such as the tests. A round can save only when the checks pass, and a failure returns to the agent.",
+          "Checks in each run, such as the tests. A run can save only when the checks pass, and a failure returns to the agent.",
         options: [
           "A line in the prompt: test the work before you save",
-          "Checks in each round that must pass before the save",
-          "A summary of each round, for you to read in the morning",
+          "Checks in each run that must pass before the save",
+          "A summary of each run, for you to read in the morning",
+        ],
+        partly: [
+          {
+            at: 0,
+            why: "The aim is right, and the agent frequently does the test. But a line in the prompt is advice. The agent can skip the test and save.",
+          },
         ],
         question:
           "The loop saved a fault and built on it. What can stop bad work before the save, with nobody awake?",
         right: 1,
         wrong: [
           {
-            at: 0,
-            why: "A line in the prompt is advice. The agent can skip the test and save.",
-          },
-          {
             at: 2,
-            why: "A summary comes after the save. By morning, later rounds built on the fault.",
+            why: "A summary comes after the save. By morning, later runs built on the fault.",
           },
         ],
       },
@@ -517,7 +520,7 @@ export default defineLesson({
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
@@ -530,19 +533,19 @@ export default defineLesson({
       body: [
         {
           at: "repo",
-          text: "You start the loop again. By morning, sixty more rounds ran, and the site still starts.",
+          text: "You start the loop again. By morning, sixty more runs finished, and the site still starts.",
         },
         {
           at: "checks",
-          text: "Eleven rounds had a check that failed. Each of them repaired its work in the round, or stopped without a save. The next round started from good work.",
+          text: "Eleven runs had a check that failed. Each of them repaired its work in the run, or stopped without a save. The next run started from good work.",
         },
         {
           at: "session",
-          text: "Each round also gives the model a short job: one item. A long job is a chain of steps. One wrong step can spoil the whole chain, so the chance of success falls with each step.",
+          text: "Each run also gives the model a short job: one item. A long job is a chain of steps. One wrong step can spoil the whole chain, so the chance of success falls with each step.",
         },
       ],
       callout:
-        "With backpressure, a bad round costs one round. Without backpressure, it costs each round after it.",
+        "With backpressure, a bad run costs one run. Without backpressure, it costs each run after it.",
       chapter: "solution",
       id: "the-second-night",
       label: "The second night",
@@ -632,8 +635,8 @@ export default defineLesson({
             },
           },
         ],
-        outcome: "Rounds in a hundred with no step wrong",
-        prompt: "One round gives the model a job of",
+        outcome: "Runs in a hundred with no step wrong",
+        prompt: "One run gives the model a job of",
         task: "The numbers are an example. Each step of the model goes right ninety-nine times in a hundred. Pick each job size. Find the size that succeeds about nine times in ten.",
       },
       scene: scene(
@@ -662,7 +665,7 @@ export default defineLesson({
         }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
@@ -681,11 +684,11 @@ export default defineLesson({
         },
         {
           at: "repo",
-          text: "Some rounds build a thing that exists already: the agent searched, did not find it, and decided that it was absent. Other rounds save an empty shell.",
+          text: "Some runs build a thing that exists already: the agent searched, did not find it, and decided that it was absent. Other runs save an empty shell.",
         },
         {
           at: "plan",
-          text: "Each round also reads the list and the note again from the start. You pay for that each time.",
+          text: "Each run also reads the list and the note again from the start. You pay for that each time.",
         },
       ],
       callout:
@@ -776,7 +779,7 @@ export default defineLesson({
           },
         ],
         outcome: "At the checks",
-        prompt: "The round wants to save",
+        prompt: "The run tries to save",
         task: "Pick each kind of work. Find the work that passes the checks but adds no item that works.",
       },
       scene: scene(
@@ -810,7 +813,7 @@ export default defineLesson({
         }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
@@ -824,11 +827,11 @@ export default defineLesson({
       body: [
         {
           at: "repo",
-          text: "The person who made this loop known is plain about its limits. He does not point it at an existing product. He uses it to start new products. He expects it to bring a new project most of the way, not to the end.",
+          text: `The person who made this loop known is plain about its limits. It is not for an existing product. It is for the start of a new product, and the expectation is that it brings that product ${fact("m06.loop-author-expectation")}, not to the end.`,
         },
         {
           at: "you",
-          text: "He also says that it needs a skilled person. This person watches the rounds, and changes the prompt each time the loop fails in the same way.",
+          text: "The same author says that it needs a skilled person. This person watches the runs, and changes the prompt each time the loop fails in the same way.",
         },
         "The evidence is stories from people who ran the loop. We found no measured study of how frequently such a loop succeeds.",
       ],
@@ -866,7 +869,7 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("tune", "you", "prompt", { highlight: true, label: "tunes" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
@@ -879,7 +882,7 @@ export default defineLesson({
       body: [
         {
           at: "loop",
-          text: `Most people meet this loop in an everyday form: a scheduled job. A report every Monday, or a month-end checklist, is the same loop with a clock in place of the script. One widely used assistant runs each scheduled task ${fact("m06.schedule-own-session")}.`,
+          text: `Most people meet this loop in an everyday form: a scheduled job. A report every Monday, or a month-end checklist, is the same loop with a clock in place of the script. One widely used agent runs each scheduled task ${fact("m06.schedule-own-session")}.`,
         },
         {
           at: "plan",
@@ -1037,8 +1040,8 @@ export default defineLesson({
     },
     {
       body: [
-        "A small outer loop gives the same prompt to a fresh agent again and again. Each round does one item from the list.",
-        "Without checks in the round, you find broken work in the morning. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
+        "A small outer loop gives the same prompt to a fresh agent again and again. Each run does one item from the list.",
+        "Without checks in the run, you find broken work in the morning. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
         "A scheduled job is the same loop with a clock, and each run starts with a fresh context. Guard against a run that starts twice, a run that stops halfway, and old inputs.",
       ],
       callout:
@@ -1061,7 +1064,7 @@ export default defineLesson({
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
-        link("round", "loop", "session", { label: "new round" }),
+        link("round", "loop", "session", { label: "new run" }),
         link("read", "input", "session", { label: "reads" }),
         link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),

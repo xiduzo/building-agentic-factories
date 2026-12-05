@@ -117,7 +117,7 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "The checks look at tone and form. A reply with a wrong price passes them. So nothing tells the line to stop, and it continues at full speed.",
+          text: "The checks test the form, and a judge scores the tone. A reply with a wrong price passes them all. So nothing tells the line to stop, and it continues at full speed.",
         },
         "A changed price table, a new model version or a bad instruction can cause such a fault. You do not know yet which one. Also, nobody knows who may stop the line, or how.",
       ],
@@ -133,6 +133,7 @@ export default defineLesson({
           "It sends each wrong reply",
           "It holds the replies for a person",
           "It stops after some wrong replies",
+          "It reports the fault to the team",
         ],
         question:
           "A fault enters a line at night. Each wrong reply passes the checks, and nobody is awake. What does the line do until morning?",
@@ -145,6 +146,10 @@ export default defineLesson({
           {
             at: 2,
             why: "The line cannot see that a reply is wrong. It stops only when a part of it counts a signal and stops it.",
+          },
+          {
+            at: 3,
+            why: "The agent has no source that says that the price is wrong. It reads the price table and uses the price.",
           },
         ],
       },
@@ -197,7 +202,7 @@ export default defineLesson({
           at: "stop",
           text: "A stop control does two things. It closes the intake, so no new work starts. It holds each release, so no result leaves. Runs in progress save their state, as in the lesson on state that survives a crash.",
         },
-        `For high-risk systems, the law asks for this. By ${fact("m09.ai-act-stop")}, a person can interrupt the system with a stop button or a similar procedure, and the system comes to a halt in a safe state.`,
+        `By ${fact("m09.ai-act-stop")}, a person must be able to interrupt a high-risk AI system with a stop button, so that it halts in a safe state. The rule applies from ${fact("m09.ai-act-hiring")} for most such systems.`,
       ],
       callout:
         "A stop control closes the intake and holds each release. It has one named owner, and the line stands in a safe state.",
@@ -939,14 +944,14 @@ export default defineLesson({
           at: "provider",
           text: `Your line runs on the model of a provider. The provider can be down. It can retire the model: one maker promises ${fact("m09.retire-notice-short")} of notice, and another ${fact("m09.retire-notice-long")} for its generally available models.`,
         },
-        `The provider can also change behavior. One model maker made ${fact("m09.drift-changes")} under its users, and at first its own evals did not show the weaker work.`,
+        `What you build on can also change under you. One model maker made ${fact("m09.drift-changes")} to its own harness, and at first its evals did not show the weaker work. The model behind its API did not change.`,
         {
           at: "inbox",
           text: "So design for it. Work waits in the queue and does not fail. The old way stays possible: people who can still do the work take the most urgent mail. A replacement model is a change, so it passes your evals first.",
         },
       ],
       callout:
-        "A provider can be down, retire a model or change it. Let work wait, keep the old way possible, and test a replacement model with your evals.",
+        "A provider can be down or retire a model. A harness can change. Let work wait, keep the old way possible, and test a replacement model with your evals.",
       chapter: "insight",
       id: "the-cause-is-outside",
       label: "The cause can be outside your line",
@@ -1030,13 +1035,13 @@ export default defineLesson({
       body: [
         {
           at: "tripwire",
-          text: "A tripwire that is too sensitive stops honest work. After some false stops, people learn to switch it off. Then the night of the real fault has no tripwire.",
+          text: "A tripwire that is too sensitive stops honest work. After some false stops, people frequently switch it off. Then the night of the real fault has no tripwire.",
         },
         {
           at: "desk",
           text: "A tripwire that is too slow lets many wrong results leave. Set the limit from the normal level of the signal, and correct it after each false stop and each late stop. The old way also costs: people must keep the skill.",
         },
-        "The evidence is not equal for each part. The stop control is law for high-risk systems, and published incidents show the causes. How to restart after an incident is the opinion of practitioners, and nobody measured it.",
+        "The evidence is not equal for each part. European law asks for a stop control on high-risk AI systems, and published incidents show the causes. How to restart after an incident is the opinion of practitioners. We found no measurement of it.",
       ],
       callout:
         "Each false stop costs trust in the tripwire. Each late stop costs wrong results. You set the limit between them, and you correct it.",

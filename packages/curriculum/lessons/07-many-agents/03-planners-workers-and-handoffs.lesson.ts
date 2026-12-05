@@ -9,6 +9,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "intermediate",
@@ -40,7 +41,7 @@ export default defineLesson({
     },
     {
       answer:
-        "The pieces must be separate, or the decisions of the workers clash. The check must be strong, or nothing catches a wrong piece. For other jobs, one writer is cheaper and safer.",
+        "The pieces must be separate, or the decisions of the workers clash. The check must be strong, or nothing catches a wrong piece. For other jobs, one writer is most often cheaper and safer.",
       options: [
         "A wide job of linked pieces, with a strong planner",
         "A wide job with a near deadline, on a strong model",
@@ -92,7 +93,7 @@ export default defineLesson({
         },
         {
           at: "wa",
-          text: "Each task goes to a worker: a fresh agent with its own context window and its own worktree. A worker talks to no other worker.",
+          text: "Each task goes to a worker: a fresh agent with its own context and its own worktree. A worker talks to no other worker.",
         },
         {
           at: "wc",
@@ -150,7 +151,7 @@ export default defineLesson({
       label: "The handoff loses things",
       predict: {
         answer:
-          "Each worker guesses. A worker has only the brief, and the rule about tax stays in the context window of the planner.",
+          "Each worker guesses. A worker has only the brief, and the rule about tax stays in the context of the planner.",
         options: [
           "Each worker asks the planner about tax",
           "Each worker guesses in its own way",
@@ -166,7 +167,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The worker cannot see what the planner wants. That knowledge is in the context window of the planner, not in the brief.",
+            why: "The worker cannot see what the planner wants. That knowledge is in the context of the planner, not in the brief.",
           },
         ],
       },
@@ -306,7 +307,7 @@ export default defineLesson({
         options: [
           "A full brief, and a result that names doubts",
           "A full brief, and a result that says done",
-          "The whole context window of the planner",
+          "The whole context of the planner",
         ],
         partly: [
           {
@@ -315,12 +316,12 @@ export default defineLesson({
           },
         ],
         question:
-          "Workers return wrong pages and do not report their doubts. A worker cannot see the context window of the planner. What do you put in the handoff?",
+          "Workers return wrong pages and do not report their doubts. A worker cannot see the context of the planner. What do you put in the handoff?",
         right: 0,
         wrong: [
           {
             at: 2,
-            why: "A full window hides the task between things that the worker does not need. It also brings nothing back from the worker.",
+            why: "A full context hides the task between things that the worker does not need. It also brings nothing back from the worker.",
           },
         ],
       },
@@ -362,7 +363,7 @@ export default defineLesson({
           at: "wb",
           text: "Two other workers read the note as a fact and use it. Three pages now agree, so the planner trusts the rate. It is one guess, counted three times.",
         },
-        "Workers that share notes are a distributed system. So each note says where it came from: seen in a source, or guessed. Each handoff ends in a named state: done, partly done, failed or not sure.",
+        "Workers that share notes can copy the mistakes of each other. So each note says where it came from: seen in a source, or guessed. Each handoff ends in a named state: done, partly done, failed or not sure.",
       ],
       callout:
         "Workers that read the same notes are not independent, so their agreement proves nothing. A note names its source. A handoff names its end state.",
@@ -438,7 +439,7 @@ export default defineLesson({
         },
         {
           at: "wa",
-          text: "Each worker wants to pass its check, so each worker repairs the header. The workers do not know about each other. Three repairs go to the same lines and cancel each other.",
+          text: "The goal of each worker is a check that passes, so each worker repairs the header. The workers do not know about each other. Three repairs go to the same lines and cancel each other.",
         },
       ],
       callout:
@@ -585,14 +586,14 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Each worker repairs the header itself. No worker knows that the others do the same, so three repairs go to the same lines.",
+          "It repairs the header itself. No worker knows that the others do the same, so several repairs can go to the same lines.",
         options: [
           "It waits for the planner to act",
           "It repairs the header itself",
           "It reports the error and continues",
         ],
         question:
-          "The page header breaks, and each page uses it. The site check now fails for each worker, with the same error. Each worker wants its check to pass. What does a worker do?",
+          "The page header breaks, and each page uses it. The site check now fails for each worker, with the same error. The goal of each worker is a check that passes. What does a worker most likely do?",
         right: 1,
         wrong: [
           {
@@ -639,7 +640,7 @@ export default defineLesson({
       body: [
         {
           at: "ref",
-          text: "One published project found a solution: a known-good version. Its check built most of the whole with the trusted version, and only a part, picked at random, with the new work. Then the workers met different faults.",
+          text: `One published project found a solution: a known-good version. Its check ${fact("m07.known-good-version")}. Then the workers met different faults.`,
         },
         {
           at: "check",
@@ -695,7 +696,7 @@ export default defineLesson({
         },
         {
           at: "reviewer",
-          text: "The same report says that an agent that reviews is often mild about the work of an agent. It judges, and it can be wrong. The contract puts the fixed points to test in the site check, which gives the same answer each time.",
+          text: `The same report says that an agent that reviews ${fact("m07.reviewer-leniency")}. It judges, and it can be wrong. The contract puts the fixed points to test in the site check, which gives the same answer each time.`,
         },
       ],
       callout:
@@ -760,14 +761,14 @@ export default defineLesson({
         "All of this comes from builders who describe their own projects. One of them says that its result was never for use outside the company.",
       ],
       callout:
-        "A planner with workers is worth its cost on wide jobs with separate pieces and a strong check. For other jobs, one writer is cheaper and safer.",
+        "A planner with workers is worth its cost on wide jobs with separate pieces and a strong check. For other jobs, one writer is most often cheaper and safer.",
       chapter: "trade-off",
       id: "what-the-tree-costs",
       label: "What the tree costs",
       lever: {
         goal: {
           found:
-            "Only this job has all three conditions. Without one of them, the layers cost more than they give, and one writer is the better choice.",
+            "Only this job has all three conditions. Without one of them, the layers most often cost more than they give, and one writer is the safer choice.",
           reading: "a planner with workers",
         },
         kind: "switches",

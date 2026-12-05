@@ -2,6 +2,17 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 03-context-engineering. Every id starts with "m03.". */
 export const FACTS_03 = {
+  "m03.compaction-lost-rule": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "secondary",
+      url: "https://simonwillison.net/2026/feb/23/summer-yue",
+    },
+    value: "In one case from February 2026",
+    volatility: "evergreen",
+  },
   "m03.hybrid-fit": {
     asOf: "2025-09",
     reviewedAt: "2026-12-04",

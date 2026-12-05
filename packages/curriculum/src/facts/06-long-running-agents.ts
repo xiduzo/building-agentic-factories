@@ -102,6 +102,29 @@ export const FACTS_06 = {
     value: "about 27 hours",
     volatility: "fast",
   },
+  "m06.loop-author-expectation": {
+    asOf: "2025-07",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://ghuntley.com/ralph/",
+    },
+    value: "about 90% of the way",
+    volatility: "fast",
+  },
+  "m06.recipe-one-run": {
+    asOf: "2026-03",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    },
+    value:
+      "as one continuous run, with compaction in place of the fresh starts",
+    volatility: "fast",
+  },
   "m06.schedule-own-session": {
     asOf: "2026-12",
     reviewedAt: "2026-12-04",

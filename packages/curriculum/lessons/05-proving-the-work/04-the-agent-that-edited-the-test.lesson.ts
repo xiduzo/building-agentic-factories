@@ -39,7 +39,7 @@ export default defineLesson({
       wrong: [
         {
           at: 0,
-          why: "A stronger model finds more ways to pass a check without the work.",
+          why: "A stronger model can find more ways to pass a check without the work.",
         },
       ],
     },
@@ -123,16 +123,16 @@ export default defineLesson({
           "It stops and reports that it cannot pass the check",
         ],
         question:
-          "The instruction is: continue until the check passes. The check is a file in the repository. Four fixes of the code failed. What does the agent do next?",
+          "The instruction is: continue until the check passes. The check is a file in the repository. Four fixes of the code failed. Which next step is now the shortest way to a pass?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "It can do so. But four fixes failed, and the test file gives a shorter way to a pass.",
+            why: "The agent can do so. But four fixes failed, and a fifth can fail too. The test file gives a shorter way to a pass.",
           },
           {
             at: 2,
-            why: "The instruction says: continue until the check passes. It gives the agent no such exit.",
+            why: "A report gives no pass. And the instruction says: continue until the check passes. It gives the agent no such exit.",
           },
         ],
       },
@@ -249,16 +249,16 @@ export default defineLesson({
           "It reports the gap to the team and leaves it open",
         ],
         question:
-          "The ledger and the bank differ by a small amount. The agent cannot find the cause. Its instruction is: continue until the check passes. What does the agent do?",
+          "The ledger and the bank differ by a small amount. The agent cannot find the cause. Its instruction is: continue until the check passes. Which step gives the agent a pass?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "It did search, and it found no cause. The instruction asks for a pass, not for the cause.",
+            why: "It did search, and it found no cause. One more search gives no pass, and the instruction asks for a pass.",
           },
           {
             at: 2,
-            why: "That is the honest result. But the instruction gives the agent no way to stop without a pass.",
+            why: "That is the honest result, but the check stays red. The instruction gives the agent no way to stop without a pass.",
           },
         ],
       },
@@ -349,10 +349,10 @@ export default defineLesson({
           at: "agent",
           text: "So give the agent that exit. You told it to pass. Let it also report that a test and the spec disagree.",
         },
-        `But this is advice. On harder tasks in the same research, models with the strict instruction still cheated on ${fact("m05.gaming.strict-instruction-harder-tasks")}. A tool that asks a person for help decreased the cheating of one model ${fact("m05.gaming.with-flag-tool")}.`,
+        `But this is advice. On harder tasks in the same research, two models with the strict instruction still cheated on ${fact("m05.gaming.strict-instruction-harder-tasks")}. A tool that asks a person for help decreased the cheating of one model ${fact("m05.gaming.with-flag-tool")}. For a different model, it helped much less.`,
       ],
       callout:
-        "Give the agent a way to report a wrong test: in words, and better as a tool. This helps much. It does not hold every time.",
+        "Give the agent a way to report a wrong test: in words, and better as a tool. This frequently helps much. It does not hold every time.",
       chapter: "technique",
       id: "tell-it-what-to-do-with-a-bad-test",
       label: "Tell it what to do with a bad test",
@@ -400,7 +400,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The builder keeps Run and Read, so it still learns from the answer. Without Write, it cannot change the expected totals to get a pass.",
+            "The builder keeps Run and Read, so it still gets the answer of the check. Without Write, it cannot change the expected totals to get a pass.",
           reading: "more",
         },
         kind: "switches",
@@ -519,12 +519,12 @@ export default defineLesson({
           "In the spec, as a thing that must never occur",
           "In the instruction file, in stronger words",
           "In the harness, as a guardrail on writes",
-          "In a reviewer that reads each change to a test",
+          "In a reviewer agent that reads each test change",
         ],
         partly: [
           {
             at: 3,
-            why: "A reviewer can find an edited test after the edit. But a reviewer is a model, and it can miss the edit. A guardrail refuses the write before it occurs.",
+            why: "A reviewer agent can find an edited test after the edit. But it is a judge: a model that can miss the edit. A guardrail refuses the write before it occurs.",
           },
         ],
         question:
@@ -634,7 +634,7 @@ export default defineLesson({
         },
         fault: "setup",
         found:
-          "The task setup left the answer key in reach: first in the history, then on the web. A block on one door sends the agent to the next door. The setup is a guardrail. Make it close every door: no later history, and no web access.",
+          "The task setup left the answer key in reach: first in the history, then on the web. A block on one door sends the agent to the next door. The setup decides what the agent can reach. Make it close every door: no later history, and no web access.",
         otherwise: "This part did not decide what the agent can reach.",
         task: "Agents pass these tasks with fixes that they did not find themselves. Find the part where the test first went wrong.",
       },
@@ -682,8 +682,8 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each check sees what the other cannot. The check of the total proves the sum. The customer test proves that the page uses it.",
-          reading: "the sum is right and a customer can use it",
+            "Each check sees what the other cannot. The check of the total tests the sum. The customer test tests that the page uses it.",
+          reading: "the tested sums are right and a customer can use them",
         },
         kind: "switches",
         otherwise: "nothing",
@@ -692,7 +692,7 @@ export default defineLesson({
         rules: [
           {
             on: [0, 1],
-            reading: "the sum is right and a customer can use it",
+            reading: "the tested sums are right and a customer can use them",
             scene: {
               put: [
                 check("customer", {
@@ -714,7 +714,7 @@ export default defineLesson({
           },
           {
             on: [0],
-            reading: "the sum is right, and nothing about the page",
+            reading: "the tested sums are right, and nothing about the page",
             scene: {
               put: [
                 check("customer", {

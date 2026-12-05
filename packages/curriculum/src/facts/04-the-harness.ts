@@ -24,6 +24,17 @@ export const FACTS_04 = {
     value: "89 in 100",
     volatility: "fast",
   },
+  "m04.container-control": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=LqLoYksJ6do",
+    },
+    value: "2026",
+    volatility: "evergreen",
+  },
   "m04.files-deleted": {
     asOf: "2026-03",
     reviewedAt: "2026-12-04",
@@ -33,6 +44,17 @@ export const FACTS_04 = {
       url: "https://github.com/anthropics/claude-code/issues/32637",
     },
     value: "March 2026",
+    volatility: "evergreen",
+  },
+  "m04.guard-file-overwritten": {
+    asOf: "2025-12",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=kv-QAuKWllQ",
+    },
+    value: "2025",
     volatility: "evergreen",
   },
   "m04.hidden-file-upload": {
@@ -100,6 +122,29 @@ export const FACTS_04 = {
     },
     value: "3 percentage points",
     volatility: "fast",
+  },
+  "m04.part-lifetimes": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=X1kp-ABIIxQ",
+    },
+    value:
+      "a prompt lasts weeks, a choice of model lasts months, and the part that runs the work can last years",
+    volatility: "evergreen",
+  },
+  "m04.patch-removal": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=7Y4sbZgBdnc",
+    },
+    value: "2026",
+    volatility: "evergreen",
   },
   "m04.plans-rejected": {
     asOf: "2026-08",

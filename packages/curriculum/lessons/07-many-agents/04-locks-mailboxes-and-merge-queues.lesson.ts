@@ -111,6 +111,7 @@ export default defineLesson({
           at: "a1",
           text: "An agent takes the lock, reads the plan, writes its name and returns the lock. Now no two agents can claim the same task.",
         },
+        "A guardrail is not only a rule in a harness. A system around the agents can also stop an action before it occurs. A lock does that.",
       ],
       callout:
         "A lock is a guardrail. It stops a second agent before it writes, so one agent at a time changes a shared thing.",
@@ -142,7 +143,7 @@ export default defineLesson({
       body: [
         {
           at: "a1",
-          text: "The lock works while each agent is quick. But an agent keeps the lock while it thinks. Some agents never return it.",
+          text: "The lock works while each agent is quick. But an agent keeps the lock while it thinks. Some agents do not return it.",
         },
         {
           at: "lock",
@@ -568,15 +569,17 @@ export default defineLesson({
         ],
         question:
           "The cart agent sees that the cart counts the gift price two times. The fault is in the gift option, and that is the task of another agent. What is the best step for the cart agent?",
+        partly: [
+          {
+            at: 2,
+            why: "This keeps one writer for the gift option, and the fault is on record. But a finding there waits until some agent reads the plan, and possibly the owner never reads it.",
+          },
+        ],
         right: 1,
         wrong: [
           {
             at: 0,
             why: "The gift option then has two writers. The gift agent does not know about the repair, and the decisions of the two can clash.",
-          },
-          {
-            at: 2,
-            why: "The plan holds who does what. A finding there waits until some agent reads the plan, and possibly the owner never reads it.",
           },
         ],
       },
@@ -641,6 +644,7 @@ export default defineLesson({
           "The merge stops and reports a conflict",
           "The main line breaks, with no warning",
           "The main line works, as the tests showed",
+          "The second merge fails its tests and stops",
         ],
         question:
           "One agent renames the price field. Another agent adds a gift option that reads the old name. Each change passes its tests on its own branch, and no lines clash. What happens after both merge?",
@@ -653,6 +657,10 @@ export default defineLesson({
           {
             at: 2,
             why: "Each test ran on one change alone. A test of the gift option did not know about the new name of the price field.",
+          },
+          {
+            at: 3,
+            why: "Nothing here runs the tests again at the merge. Each test ran before the merge, on one change alone.",
           },
         ],
       },
@@ -774,15 +782,15 @@ export default defineLesson({
       body: [
         {
           at: "tests",
-          text: "The queue tests several changes at the same time, each on top of the changes ahead of it. But when one change fails, each change behind it must run its tests again, without the failed change.",
+          text: "A queue can test several changes at the same time, each on top of the changes ahead of it. But when one change fails, each change behind it must run its tests again, without the failed change.",
         },
         {
           at: "mq",
-          text: "One team with hundreds of agents removed its one merge agent, because all work had to pass through it. They accept that the code is broken for short moments, and later work repairs it. They describe it as research.",
+          text: "One team with hundreds of agents removed its one merge agent, because all work had to pass through it. They accept a small, steady rate of errors, and later work repairs them. They describe it as research.",
         },
         {
           at: "tasks",
-          text: `The task list keeps its weak point from task graphs. The makers of one such tool warn that an agent ${fact("m07.task-status-lag")} forgets to mark a task done, and the tasks behind it stay blocked.`,
+          text: `The task list keeps its weak point from task graphs. The makers of one such tool warn that an agent ${fact("m07.task-status-lag")} does not mark a task done, and the tasks behind it stay blocked.`,
         },
       ],
       callout:

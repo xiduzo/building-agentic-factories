@@ -111,7 +111,7 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "The model runs at a provider. Each call sends the full context to the servers of that provider, and the reply returns from there.",
+          text: "Most models run at a provider, not on your device. Each call sends the full context to the servers of that provider, and the reply returns from there.",
         },
         {
           at: "store",
@@ -120,7 +120,7 @@ export default defineLesson({
         "When text is in the context, it is out of your hands. You cannot recall it.",
       ],
       callout:
-        "Everything in the context goes to the provider of the model. Choose the content before you send it.",
+        "When a model runs at a provider, everything in the context goes to that provider. Choose the content before you send it.",
       chapter: "problem",
       id: "it-goes-to-the-provider",
       label: "The context goes to the provider",
@@ -131,6 +131,7 @@ export default defineLesson({
           "Nobody: the model keeps nothing after the call",
           "The provider: the call sent it to its servers",
           "Only the chat app, in the history on her device",
+          "The model: it learned the note from this call",
         ],
         question:
           "As the first lesson showed, the model keeps nothing after a call. Who can still have a copy of the note from the doctor after this call?",
@@ -143,6 +144,10 @@ export default defineLesson({
           {
             at: 2,
             why: "The chat app sends each call to the provider. The text does not stay on her device.",
+          },
+          {
+            at: 3,
+            why: "A call does not change a model. A provider can train a later model on stored text, but this model stays the same.",
           },
         ],
       },
@@ -320,7 +325,7 @@ export default defineLesson({
     {
       body: [
         "Personal data, client data and secrets each have rules. Health data, such as the note from the doctor, is among the most protected kinds of personal data.",
-        `${fact("m02.regulator-chatbot-breaches")} warns that breaches from chatbot use at work rise fast. ${fact("m02.doctor-practice-paste")}, a worker at a medical practice put the health data of patients into a chatbot.`,
+        `${fact("m02.regulator-chatbot-breaches")} warns that breaches from the use of chat apps at work rise fast. ${fact("m02.doctor-practice-paste")}, a worker at a medical practice put personal data of patients into a chat app.`,
         {
           at: "chat",
           text: "Her organization did not approve this app. A paste of personal data into such a service can be a data breach. In many cases the organization must then report it to the regulator.",
@@ -585,7 +590,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "The request names one client, but it does not limit the connector. The agent reads other ledgers while it searches.",
+            why: "The request names one client, but it does not limit the connector. The agent can read other ledgers while it searches.",
           },
           {
             at: 2,
@@ -853,7 +858,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Everything in the context goes to the provider of the model. When text is in the context, it is out of your hands. The plan and its settings decide what the provider keeps.",
+        "When a model runs at a provider, everything in the context goes to that provider. Then the text is out of your hands. The plan and its settings decide what the provider keeps.",
         "A paste of personal data into a tool that your organization did not approve can be a breach that it must report. A connector fetches data with your rights.",
         "Send what the call needs. Omit names or use stand-in names, use approved tools only, and disable connectors that the job does not need. Then check where the reply goes.",
       ],

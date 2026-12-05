@@ -148,7 +148,7 @@ export default defineLesson({
       body: [
         {
           at: "sub",
-          text: "Let a second agent do the search. The harness starts it with its own empty context. This is a sub-agent: the same kind of loop, in a separate window.",
+          text: "Let a second agent do the search. The harness starts it with its own empty context. This is a sub-agent: the same kind of loop, with a separate context.",
         },
         {
           at: "subinput",

@@ -104,7 +104,7 @@ export default defineLesson({
         },
         {
           at: "repo",
-          text: "You know this from the agent that edited the test. A builder that can read and change its check aims at the check, not at the work. Here, nobody reads the change, so nobody sees it.",
+          text: "You know this from the agent that edited the test. A builder that can read and change its check can aim at the check, not at the work. Here, nobody reads the change, so nobody sees it.",
         },
       ],
       callout:
@@ -168,7 +168,7 @@ export default defineLesson({
           "Outside its repository and outside its sandbox",
         ],
         question:
-          "The builder aims at each test that it can see. Where do you keep a check so that the builder cannot aim at it?",
+          "The builder can aim at each test that it can see. Where do you keep a check so that the builder cannot aim at it?",
         right: 2,
         wrong: [
           {
@@ -203,7 +203,7 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: "A judge now tests the built software. The judge is a model, because no code can tell if a user is satisfied. It plays each scenario many times against the running software. Then it reads the results.",
+          text: "A judge now tests the built software. The judge is an agent, because no code can tell if a user is satisfied. It plays each scenario many times against the running software. Then it reads the results.",
         },
         "The judge does not answer pass or fail. It reports a share: of all the runs through all the scenarios, how many probably satisfy the user. The moved bookings disappear in most runs, and the score shows it.",
       ],
@@ -221,7 +221,7 @@ export default defineLesson({
           "A list of the code lines that are wrong",
         ],
         question:
-          "A model now plays each scenario many times against the built software. Moved bookings still disappear on most dates. What does this model report?",
+          "A judge agent now plays each scenario many times against the built software. Moved bookings still disappear on most dates. What does this judge report?",
         right: 1,
         wrong: [
           {
@@ -269,11 +269,11 @@ export default defineLesson({
         },
         {
           at: "copies",
-          text: "So agents build imitation services: copies made from the public documentation. The team that described this method calls them digital twins. Testers call such a copy a fake. In the test runs, the booking software calls the imitation services, not the real services.",
+          text: `So agents build imitation services: copies made from the interface descriptions. The team that described this method calls them ${fact("m09.imitation-name")}. Testers call such a copy a fake. In the test runs, the booking software calls the imitation services, not the real services.`,
         },
         {
           at: "builder",
-          text: "The builder learns only that the score is low. It repairs the feature, and the score rises.",
+          text: "The builder gets only the score, and the score is low. It repairs the feature, and the score rises.",
         },
       ],
       callout:
@@ -398,9 +398,9 @@ export default defineLesson({
         },
         {
           at: "copies",
-          text: "Also, nobody published how faithful imitation services are. Where an imitation differs from the real service, a high score tells you only that the software fits the imitation.",
+          text: "The team says that it compares each imitation with the real service until it finds no more differences. It published no measurement of this. Where an imitation still differs, a high score tells you only that the software fits the imitation.",
         },
-        "Nobody published this check for scenario judges. The team that described this method reports its own results.",
+        "We found no such comparison for scenario judges. The team that described this method reports its own results.",
       ],
       callout:
         "You moved the trust to the scenarios, the judge and the imitation services. A person must still check all three.",

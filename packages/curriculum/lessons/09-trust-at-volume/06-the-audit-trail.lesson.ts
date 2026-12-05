@@ -26,15 +26,17 @@ export default defineLesson({
       ],
       question:
         "One agent wrote a change, and a second agent approved it. An auditor asks who answers for it. What does the record lack?",
+      partly: [
+        {
+          at: 1,
+          why: "An auditor does need that log. But a log tells what the agents did, and it makes no person answerable.",
+        },
+      ],
       right: 2,
       wrong: [
         {
           at: 0,
           why: "A third agent is one more judge. It still names no person who can answer.",
-        },
-        {
-          at: 1,
-          why: "A log tells what the agents did. It does not make a person answerable.",
         },
       ],
     },
@@ -177,7 +179,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Two agents of one team are one party. Published commentary reads the rule as a need for a second person. The standard setters did not rule on agents.",
+            "Two agents of one team are one party. One audit firm warns of this. The control rules were written for people, so ask your auditor how they apply to agents.",
           reading: "two parties",
         },
         kind: "choice",
@@ -259,7 +261,7 @@ export default defineLesson({
             },
           },
         ],
-        outcome: "By published commentary",
+        outcome: "The control counts",
         prompt: "The second look comes from",
         task: "Pick who gives the second look at a change. Find the second look that makes two parties.",
       },
@@ -335,14 +337,14 @@ export default defineLesson({
           at: "trail",
           text: "An auditor who is new to the work must be able to follow how the agent decided. Four controls make that possible. First, a guardrail: the agent may draft a row, but it may not change a row that a person approved.",
         },
-        "Second, the trail records each step as a chain that you can run again. Then you find the step where two runs differ. Third, each citation names a document id and a version, not only a file name.",
+        "Second, the trail records each step: what the agent read and what it wrote. Then you can compare two runs and find the step where they differ. Third, each citation names a document id and a version, not only a file name.",
         {
           at: "checker",
-          text: "Fourth, check the reference data itself. A set of approved answers can hold old or wrong answers. When a control fails, the agent stops and asks a person.",
+          text: "Fourth, check the reference data itself. A set of approved answers can hold old or wrong answers. When a control fails, the work stops and goes to a person.",
         },
       ],
       callout:
-        "Four controls: rules for each item and its state, steps that you can run again, citations with a version, and checked reference data.",
+        "Four controls: rules for each item and its state, a record of each step, citations with a version, and checked reference data.",
       chapter: "technique",
       id: "four-controls",
       label: "Four controls an auditor can follow",
@@ -390,7 +392,7 @@ export default defineLesson({
                   block: "ledger",
                   highlight: true,
                   label: "Audit trail",
-                  note: "no rerun",
+                  note: "no step record",
                   tone: "red",
                 }),
                 human("auditor", {
@@ -467,7 +469,7 @@ export default defineLesson({
         ],
         switches: [
           { label: "Rules per item, state", on: true },
-          { label: "Steps you can rerun", on: false },
+          { label: "A record of each step", on: false },
           { label: "Citations with versions", on: false },
           { label: "Checked reference data", on: false },
         ],
@@ -669,7 +671,7 @@ export default defineLesson({
         "Those who asked the assistant to explain did much better than those who only delegated. It was one short task with a chat assistant, so read it as a hint.",
       ],
       callout:
-        "Reading kept people in touch with the code. One trial suggests that you learn less when an assistant does the work. Nobody measured how fast understanding fades.",
+        "Reading kept people in touch with the code. One trial suggests that you learn less when an assistant does the work. The trial did not measure how fast understanding fades.",
       chapter: "problem",
       id: "nobody-can-explain-it",
       label: "Nobody can explain the code",
@@ -733,9 +735,9 @@ export default defineLesson({
         },
         {
           at: "owner",
-          text: "The owner reads the intent. She also tells the agent to explain a risky change before she approves it. This takes time, and the trail needs storage and care.",
+          text: "The owner reads the intent. She also asks the agent to explain a risky change. That explanation is new text and a claim, so she compares it with the change. This takes time, and the trail needs storage and care.",
         },
-        "Nobody measured which of these habits keep understanding alive.",
+        "We found no measurement of which of these habits keep understanding alive.",
       ],
       callout:
         "Understanding costs speed. You accept less speed, or you run code that nobody can explain.",
@@ -916,7 +918,7 @@ export default defineLesson({
     {
       body: [
         "Record each payment and change when it occurs: the request, the writer, the evidence, the approver and the way back. Give each lane a named owner.",
-        "An agent that approves the work of an agent adds a judge, and a judge can be wrong. It does not add a second party. The auditors of one company accepted agent approval, but only under a rule with an owner.",
+        "An agent that approves the work of an agent adds a judge, and a judge can be wrong. It does not add a second party. The auditors of one company accepted agent approval for small, safe changes, with audit controls in place.",
         "A trail tells you who approved the work. Understanding needs people who still read intent, and some of the work itself.",
       ],
       callout:

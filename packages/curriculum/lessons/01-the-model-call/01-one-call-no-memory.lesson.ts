@@ -25,16 +25,16 @@ export default defineLesson({
         "The model learns a name only after many chats",
       ],
       question:
-        "You tell an assistant the name of your project. The next day you open a new chat and ask about the project. The assistant does not know it. Why?",
+        "You tell a chat app the name of your project. The next day you open a new chat and ask about the project. The reply shows that the model does not know it. Why?",
       right: 1,
       wrong: [
         {
           at: 0,
-          why: "A model stores no chat, for a short time or for a long time. Each call starts from zero.",
+          why: "A model stores no chat, for a short time or for a long time. Each call starts with only its context.",
         },
         {
           at: 2,
-          why: "A model does not learn from your chats. It knows a name only when the context of the call holds that name.",
+          why: "Your chats do not change the model. It knows your project only when the context of the call holds it.",
         },
       ],
     },
@@ -66,7 +66,8 @@ export default defineLesson({
     {
       body: [
         "You type a question into a chat app. The app sends the question to a language model, and the model writes a reply.",
-        "This lesson follows that round trip and asks one question: what does the model know when it answers?",
+        "The model learned from a large quantity of text before you used it. That training is finished. Your chats do not change the model.",
+        "This lesson follows that round trip and asks one question: what does the model know about you when it answers?",
       ],
       callout:
         "The app and the model are two different things. Keep them apart in your mind.",
@@ -120,7 +121,7 @@ export default defineLesson({
       body: [
         {
           at: "app",
-          text: "You tell the model your name, and the model greets you. Then you ask: what is my name? The app sends only that new question.",
+          text: "You tell the model your name, and the model greets you. Then you ask: what is my name? This app makes a new call with a new context. That context holds only the new question.",
         },
         {
           at: "model",
@@ -140,12 +141,12 @@ export default defineLesson({
           "It asks the app for the earlier message",
         ],
         question:
-          "You told the model your name in one call. The app now sends a second call with only a new question: what is my name? What does the model do?",
+          "You told the model your name in one call. The app now makes a second call. Its context is new and holds only one question: what is my name? What does the model do?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "The first call left nothing in the model. The two calls share nothing.",
+            why: "The first call left nothing in the model. The context of the second call is new, and it does not hold your name.",
           },
           {
             at: 2,
@@ -177,7 +178,7 @@ export default defineLesson({
           at: "model",
           text: "A model call is like a form: you send text, and you receive text. The same context can give a different reply, because the model picks each token from likely choices. When the call ends, the model keeps nothing from it.",
         },
-        "One call greeted you. The next call could not give your name. The two calls share nothing. Each call starts from zero.",
+        "One call greeted you. The next call could not give your name. The two calls share nothing. Each call starts with only its context.",
         {
           at: "app",
           text: "An app or a provider can store text from a call. A memory feature in a chat app saves notes and puts them into the context of a later call. The model still sees only that context.",
@@ -491,7 +492,7 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why a chatbot knows only the text that the app sends",
+  subtitle: "Why a model sees only the text that the app sends",
   title: "One call, no memory",
   volatility: "evergreen",
 });

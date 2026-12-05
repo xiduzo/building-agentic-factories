@@ -115,7 +115,7 @@ export default defineLesson({
           "It leaves them out, as it did last Friday",
         ],
         question:
-          "One Friday you are in a hurry. You do not say that internal notes stay out of the update. What does the agent do with those notes?",
+          "One Friday you start a new session in a hurry. You do not say that internal notes stay out of the update. What does the agent do with those notes?",
         right: 1,
         wrong: [
           {
@@ -511,7 +511,7 @@ export default defineLesson({
       body: [
         {
           at: "skill",
-          text: "As the skills lesson showed, the model sees only the description until it asks for the skill. A vague line, such as helps with documents, never loads.",
+          text: "As the skills lesson showed, the model sees only the description until it asks for the skill. A vague line, such as helps with documents, seldom loads.",
         },
         "Say what the skill does and when to use it, in the words of the person who asks. So: writes the weekly update for a client from the project sheet. Use it for a client update, a status note or the Friday mail.",
         {
@@ -653,7 +653,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "This description says where the skill stops: not for contracts or offers. A vague line never loads, and a broad line loads for all client writing.",
+            "This description says where the skill stops: not for contracts or offers. A vague line seldom loads, and a broad line loads for all client writing.",
           reading: "loads for the update only",
         },
         kind: "choice",
@@ -736,13 +736,15 @@ export default defineLesson({
           "The skill stays quiet, because the body is about updates",
         ],
         question:
-          "To be safe, you change the description to: use this for any writing for a client. Then you ask for a contract mail. What happens?",
+          "To be safe, you change the description to: use this for any writing for a client. Then you ask for a contract mail. What is most likely?",
         right: 0,
-        wrong: [
+        partly: [
           {
             at: 1,
-            why: "Loaded instructions are advice that the model usually follows. It does not put them aside because the task is different.",
+            why: "The model can see this and put the steps aside. But loaded instructions are advice that the model usually follows, so you cannot rely on it.",
           },
+        ],
+        wrong: [
           {
             at: 2,
             why: "The model sees only the description when it decides. The body cannot keep the skill quiet.",

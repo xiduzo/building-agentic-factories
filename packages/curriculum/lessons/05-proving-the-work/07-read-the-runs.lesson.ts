@@ -666,11 +666,11 @@ export default defineLesson({
         },
         {
           at: "record",
-          text: "Record what enters and leaves each step of a run: the context, each tool call and its result, the model version. Then you can replay a failed run, and test a fix with no new model calls.",
+          text: "Record what enters and leaves each step of a run: the context, each tool call and its result, the model version. Then you can replay a failed run step by step, and test a fix to a tool with no new model calls.",
         },
       ],
       callout:
-        "A case that flips shows a gap in your policy. Write the policy. Temperature zero does not make the answers stable.",
+        "A case that flips shows a gap in your policy. Write the policy. A setting of the model does not close the gap.",
       chapter: "problem",
       id: "the-runs-that-disagree",
       label: "The runs that disagree",
@@ -694,7 +694,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "Temperature zero does not make the answers stable. And a stable answer can be the wrong answer.",
+            why: "Temperature is a setting for how much the model varies its choice of tokens, and not each model lets you change it. At zero the answers vary less, but they can still differ. And a stable answer can be the wrong answer.",
           },
         ],
       },

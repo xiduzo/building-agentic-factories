@@ -354,7 +354,7 @@ export default defineLesson({
         "You do not set one point for the whole factory. As with review by consequence, a risk router sorts each change: low risk merges on its evidence, and high risk goes to a person.",
         {
           at: "reader",
-          text: "As that lesson showed, the rules close the fast lane for payments, hiring and text for the public. No evidence pack opens it. A named person releases that work.",
+          text: "As that lesson showed, controls and the law close the fast lane for payments, hiring and text for the public. No evidence pack opens it. A named person releases that work.",
         },
         "So one factory runs at more than one point on the dial. Its mix of work decides how dark the whole line can go. A line of help texts can go far. A line of payment runs stays light at the release.",
       ],
@@ -520,15 +520,15 @@ export default defineLesson({
     },
     {
       body: [
-        "Look at the published accounts. The large companies that describe their factories keep a person at the merge, at least for risky changes.",
+        "Look at the published accounts. Most accounts of factories at scale keep a person at the merge, at least for risky changes.",
         {
           at: "reader",
           text: `One company reports ${fact("m10.human-read-changes-weekly")} agent-written changes merged each week. A person reviewed each one.`,
         },
-        "Some companies let routine upkeep merge unread. The fully dark factories are small teams. We know them from their own accounts and from a demonstration to a small group of invited guests. Nobody from outside audited one.",
+        `Some companies let routine upkeep merge unread. The fully dark factories that we found are small teams. We know them from their own accounts and from a demonstration to ${fact("m10.dark-factory-guests")}. We found no audit of one from outside.`,
       ],
       callout:
-        "The published accounts at scale keep a person at the merge. The dark factories are small teams that speak only about themselves.",
+        "Most published accounts at scale keep a person at the merge. The dark factories are small teams that speak only about themselves.",
       chapter: "insight",
       id: "what-is-known",
       label: "What we know, and who says so",
@@ -564,7 +564,7 @@ export default defineLesson({
       body: [
         "One axis separates factories: a person reads each result before the merge, or no person does. Dark is not the absence of oversight. People still read samples and exceptions, and a named person owns the rule, as with the audit trail.",
         "Evidence can replace reading when the builder cannot write it. Set the dial for each change, as with review by consequence. For payments, hiring and public text, the rules keep a person.",
-        "Published factories at scale are light. The dark factories report on themselves.",
+        "Most published factories at scale are light. The dark factories report on themselves.",
       ],
       callout:
         "Next: a design sheet of seven questions, and a small factory from an empty page. The first thing that breaks is not technical.",

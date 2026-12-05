@@ -175,7 +175,7 @@ export default defineLesson({
         "Write the finish as a condition: all four regions are in the report and the total matches. Give the condition to the harness.",
         {
           at: "second",
-          text: "Each time the model wants to stop, the harness makes a second model call. That call reads the conversation and answers one question: is the condition true? If not, the harness makes the agent work again.",
+          text: "Each time the model tries to end, the harness makes a second model call. That call reads the conversation and answers one question: is the condition true? If not, the harness makes the agent work again.",
         },
         "The judge is now a different call from the worker. The judge is still a model, and it sees only what the conversation shows.",
       ],
@@ -472,7 +472,7 @@ export default defineLesson({
       body: [
         {
           at: "reviewer",
-          text: "Each rung adds model calls. A reviewer that must find problems always finds some. Thus a fix for every finding makes the work longer and not always better.",
+          text: "Each rung adds model calls. A reviewer that must find problems frequently finds some in good work too. Thus a fix for every finding makes the work longer and not always better.",
         },
         {
           at: "rule",
@@ -723,7 +723,7 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why an agent stops too early, and four stricter ways to end",
+  subtitle: "Why an agent can stop too early, and four stricter ways to end",
   title: "Who says done?",
   volatility: "evergreen",
 });

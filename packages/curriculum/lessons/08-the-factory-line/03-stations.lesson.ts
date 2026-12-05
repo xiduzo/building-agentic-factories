@@ -20,23 +20,25 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Fixed steps in code. Code does the work that must always happen, with no model call.",
+        "Fixed stations in code. Code does the work that must always happen, with no model call.",
       options: [
         "A firm rule in the prompt to do this work each time",
         "A second, cheaper agent that does only this work",
-        "A fixed step in code that does this work each time",
+        "A fixed station in code that does this work each time",
       ],
       question:
-        "In each run an agent uses turns to format files and to file the result, and sometimes it forgets. What is the repair?",
+        "In each run an agent uses turns to format files and to file the result, and sometimes it omits this work. What is the repair?",
+      partly: [
+        {
+          at: 1,
+          why: "Each turn costs less. But a cheaper agent is still a model: each step costs a call, and the agent can still omit a step.",
+        },
+      ],
       right: 2,
       wrong: [
         {
           at: 0,
-          why: "A rule in the prompt is advice. The agent still uses turns for the work, and it can still forget.",
-        },
-        {
-          at: 1,
-          why: "A cheaper agent is still a model. Each step costs a call, and the agent can still forget a step.",
+          why: "A rule in the prompt is advice. The agent still uses turns for the work, and it can still omit the work.",
         },
       ],
     },
@@ -151,29 +153,29 @@ export default defineLesson({
       body: [
         {
           at: "format",
-          text: "This lesson applies the lesson on workflow or agent to a line. Remove the mechanical steps from the agent. Write them as ordinary code: format, run the fast checks, push. A fixed step calls no model.",
+          text: "This lesson applies the lesson on workflow or agent to a line. Remove the mechanical steps from the agent. Write them as ordinary code: format, run the fast checks, push. Each becomes a fixed station: a part of the line that calls no model.",
         },
         {
           at: "fix",
-          text: "Now the run is a line of stations that alternate. An agent step writes the change. Fixed steps format and push it. A second agent step starts only if the full checks fail.",
+          text: "Now the run is a line of stations that alternate. An agent station writes the change. Fixed stations format and push it. A second agent station starts only if the full checks fail.",
         },
       ],
       callout:
         "As in workflow or agent: give the agent the steps that need judgment. Give code the steps that must always happen.",
       chapter: "technique",
       id: "fixed-steps-in-code",
-      label: "Fixed steps in code",
+      label: "Fixed stations in code",
       lever: {
         goal: {
           found:
             "A repair needs judgment, because each failure is different. The other three steps are the same each time, so code can do them.",
-          reading: "an agent step: each failure is different",
+          reading: "an agent station: each failure is different",
         },
         kind: "choice",
         options: [
           {
             label: "Format the code",
-            reading: "a fixed step: it is the same each time",
+            reading: "a fixed station: it is the same each time",
             scene: {
               put: [
                 station("format", {
@@ -190,7 +192,7 @@ export default defineLesson({
           },
           {
             label: "Push the branch",
-            reading: "a fixed step: it is the same each time",
+            reading: "a fixed station: it is the same each time",
             scene: {
               put: [
                 station("send", {
@@ -207,7 +209,7 @@ export default defineLesson({
           },
           {
             label: "Open the pull request",
-            reading: "a fixed step: it is the same each time",
+            reading: "a fixed station: it is the same each time",
             scene: {
               put: [
                 link("review", "checks", "reviewer", {
@@ -223,7 +225,7 @@ export default defineLesson({
           },
           {
             label: "Repair a failed check",
-            reading: "an agent step: each failure is different",
+            reading: "an agent station: each failure is different",
             scene: {
               put: [
                 agent("fix", {
@@ -250,7 +252,7 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Ordinary code. To format, to run checks and to push are the same each time. A program does them with no model call, and it never forgets.",
+          "Ordinary code. To format, to run checks and to push are the same each time. A program does them with no model call, and it omits no step.",
         options: [
           "A second agent with a small model and a small context",
           "Ordinary code that runs the steps and calls no model",
@@ -259,7 +261,7 @@ export default defineLesson({
         partly: [
           {
             at: 0,
-            why: "Each turn costs less. But it is still a model: each step costs a call, and the agent can still forget a step.",
+            why: "Each turn costs less. But it is still a model: each step costs a call, and the agent can still omit a step.",
           },
         ],
         question:
@@ -310,7 +312,7 @@ export default defineLesson({
         },
         {
           at: "format",
-          text: "The fixed step formats the change. Then it repeats the fast checks on the machine until they are clean. That takes seconds and no turns.",
+          text: "The fixed station formats the change. Then it repeats the fast checks on the machine until they are clean. That takes seconds and no turns.",
         },
         {
           at: "fix",
@@ -318,7 +320,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Each agent step gets a narrow job and a small context. The line carries the work between them.",
+        "Each agent station gets a narrow job and a small context. The line carries the work between them.",
       chapter: "solution",
       id: "the-ticket-on-the-line",
       label: "The invoice ticket on the line",
@@ -360,11 +362,11 @@ export default defineLesson({
         },
         {
           at: "match",
-          text: "An agent step reads the invoice and matches its lines to the order. That needs judgment: names, units and lines differ from supplier to supplier.",
+          text: "An agent station reads the invoice and matches its lines to the order. That needs judgment: names, units and lines differ from supplier to supplier.",
         },
         {
           at: "totals",
-          text: "Fixed steps follow. Code checks the totals, files the invoice under its number and puts it in the approval queue. A second agent step starts only if the totals are wrong.",
+          text: "Fixed stations follow. Code checks the totals, files the invoice under its number and puts it in the approval queue. A second agent station starts only if the totals are wrong.",
         },
       ],
       callout:
@@ -382,7 +384,7 @@ export default defineLesson({
           "Put the invoice in the approval queue",
         ],
         question:
-          "A line handles supplier invoices. Which of these steps needs an agent step?",
+          "A line handles supplier invoices. Which of these steps needs an agent station?",
         right: 1,
         wrong: [
           {
@@ -395,7 +397,7 @@ export default defineLesson({
           },
           {
             at: 3,
-            why: "Each invoice goes to the same queue by a fixed rule. A fixed step can route it.",
+            why: "Each invoice goes to the same queue by a fixed rule. A fixed station can route it.",
           },
         ],
       },
@@ -588,7 +590,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "The agent that repairs can always think that one more round will help. It has no reason to stop.",
+            why: "Nothing in the agent ends the loop. Each failure gives it one more thing to repair.",
           },
           {
             at: 2,
@@ -793,11 +795,11 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "Back pressure raises quality before a person looks: the checks, a review agent, and lint rules that catch the known bad habits of agents. Each failure returns to the line, not to the engineer.",
+          text: "Back pressure raises quality before a person looks: the checks, a reviewer agent, and lint rules that catch the known bad habits of agents. Each failure returns to the line, not to the engineer.",
         },
         {
           at: "reviewer",
-          text: "Agents make a change for almost nothing. A person still needs the same time to read it. With forward pressure and no back pressure, the queue at the engineer grows each day.",
+          text: "Agents make a change for little money. A person still needs the same time to read it. With forward pressure and no back pressure, the queue at the engineer grows each day.",
         },
       ],
       callout:
@@ -810,16 +812,16 @@ export default defineLesson({
           "They collect at the engineer, and their number grows. A change became cheap to make, but not cheap to read.",
         options: [
           "They collect at the engineer, and the queue grows",
-          "The line slows the agent step until the queue is empty",
+          "The line slows the agent station until the queue is empty",
           "The checks stop the surplus, and the queue stays level",
         ],
         question:
-          "The agent step now writes a change in minutes. The engineer still needs an hour to review each change. What happens to the changes that wait for review?",
+          "The agent station now writes a change in minutes. The engineer still needs an hour to review each change. What happens to the changes that wait for review?",
         right: 0,
         wrong: [
           {
             at: 1,
-            why: "Nothing in the line looks at the review queue. The agent step continues at its own pace.",
+            why: "Nothing in the line looks at the review queue. The agent station continues at its own pace.",
           },
           {
             at: 2,
@@ -880,7 +882,7 @@ export default defineLesson({
           at: "write",
           text: "A fixed line does only the work that you foresaw. A ticket that needs two pull requests, or no code at all, does not fit its stations.",
         },
-        `Builders disagree. One team built such a line and wrote that ${fact("m08.rigid-steps")}. It moved to goals with tools. Another team reports that fixed steps ${fact("m08.fixed-steps-gain")}. Each team speaks of its own code.`,
+        `Builders disagree. One team built such a line and wrote that ${fact("m08.rigid-steps")}. It moved to goals with tools. Another team reports that fixed stations in code ${fact("m08.fixed-steps-gain")}. Each team speaks of its own code.`,
         "The limit also has a price. A run that can pass in a third round goes to a person.",
       ],
       callout:
@@ -955,12 +957,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A line applies workflow or agent to each step. Code does the steps that are the same each time. Agent steps keep the judgment: write the code, match an invoice, repair a failure.",
+        "A line applies workflow or agent to each step. Code does the steps that are the same each time. Agent stations keep the judgment: write the code, match an invoice, repair a failure.",
         "Each loop in the line has a hard limit. Each run ends in a named state: success, flawed, blocked or manual. The ticket status is a different list, and the end state moves it.",
         "A fixed line does only the work that you foresaw. Fix the mechanical steps and leave the other steps open.",
       ],
       callout:
-        "Next: a machine dies between two steps of the line. Does the run push a second time, or pay an invoice twice?",
+        "Next: a machine dies between two stations of the line. Does the run push a second time, or pay an invoice twice?",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

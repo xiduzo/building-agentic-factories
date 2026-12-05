@@ -42,7 +42,7 @@ export default defineLesson({
     },
     {
       answer:
-        "Tell it what a finding is: a gap between the work and the spec. A reviewer that you ask for problems gives problems.",
+        "Tell it what a finding is: a gap between the work and the spec. A reviewer that you ask for problems frequently gives problems.",
       options: [
         "Report only the problems that you are sure of",
         "Report at most three problems for each change",
@@ -55,7 +55,7 @@ export default defineLesson({
         },
       ],
       question:
-        "You ask a reviewer agent to find problems. It always finds some, and a number of them are not real. Which instruction helps most?",
+        "You ask a reviewer agent to find problems. It finds some each time, and a number of them are not real. Which instruction helps most?",
       right: 2,
       wrong: [
         {
@@ -77,7 +77,7 @@ export default defineLesson({
         "A reviewer agent works as a judge: a model that passes or fails work that code cannot test. Like every judge, it can be wrong. It reports problems that are not there, and its silence proves little.",
       ],
       callout:
-        "A reviewer with a fresh context sees more. New here: the findings that are not real, and what its silence means.",
+        "A reviewer with a fresh context can see more. New here: the findings that are not real, and what its silence means.",
       chapter: "setup",
       id: "a-reviewer-that-was-not-there",
       label: "Rung four, in practice",
@@ -129,7 +129,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The reviewer runs on the same model as the builder. The difference is what its context window holds.",
+        "The reviewer runs on the same model as the builder. The difference is what its context holds.",
       chapter: "solution",
       id: "it-finds-what-the-builder-missed",
       label: "It finds what the builder missed",
@@ -172,30 +172,30 @@ export default defineLesson({
         },
         {
           at: "reviewer",
-          text: "A reviewer that must find problems finds some. In one study, models judged work against its requirements. They often called correct work wrong, and more often when they had to explain and propose a fix.",
+          text: `A reviewer that must find problems frequently finds some. In a study from ${fact("m05.reviewer.overcorrection-study-date")}, models judged code against its requirements. They often called correct code wrong, and more often when they had to explain and propose a fix.`,
         },
         "If you act on all ten, the work grows and becomes harder to read.",
       ],
       callout:
-        "A reviewer that you ask for problems gives problems. Some are real. A fix for the others makes the work worse.",
+        "A reviewer that you ask for problems gives problems. Some are real. A fix for the others can make the work worse.",
       chapter: "problem",
       id: "nine-findings-that-are-not-problems",
       label: "And nine findings that are not problems",
       predict: {
         answer:
-          "It reports things that are not problems. A reviewer that must find problems finds some.",
+          "It reports things that are not problems. A reviewer that must find problems frequently finds some.",
         options: [
           "It reports the one real problem and stops",
           "It reports more things, and they are not problems",
           "It reports that the rest of the change is correct",
         ],
         question:
-          "The reviewer found the double use. Its instruction was: find the problems in this change. What does it do when the real problems are all in its report?",
+          "The reviewer found the double use. Its instruction was: find the problems in this change. What does it most often do when the real problems are all in its report?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "Its instruction is to find problems. So it does not stop at one.",
+            why: "Its instruction is to find problems. So it seldom stops at one.",
           },
           {
             at: 2,
@@ -550,14 +550,14 @@ export default defineLesson({
           },
           {
             off: [1],
-            reading: "no check proves the work",
+            reading: "no check tests the work",
             scene: {
               put: [
                 repository("change", {
                   at: [4, 1],
                   highlight: true,
                   label: "Change",
-                  note: "not proved",
+                  note: "not tested",
                   tone: "amber",
                 }),
               ],
@@ -758,7 +758,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Agents fail in three ways. They report work that they did not do. They get a fact wrong. They get the reasoning wrong. Each kind needs its own review.",
+        "Three kinds of failure are common. Agents report work that they did not do. They get a fact wrong. They get the reasoning wrong. Each kind needs its own review.",
         {
           at: "change",
           text: "For work that the agent reports, ask for proof: the file, its place and a check that runs. For facts, let two agents extract the same data separately. A third compares both with the source and its control total.",
@@ -853,7 +853,8 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why a second agent sees more, and why its report is not a verdict",
+  subtitle:
+    "Why a second agent can see more, and why its report is not a verdict",
   title: "A reviewer with fresh eyes",
   volatility: "evergreen",
 });

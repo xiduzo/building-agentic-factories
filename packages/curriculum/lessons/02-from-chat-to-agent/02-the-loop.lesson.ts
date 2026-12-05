@@ -24,10 +24,15 @@ export default defineLesson({
         "A loop that calls it again after each tool result",
         "A tool for each step that the task can need",
         "A prompt that tells it to plan the full task",
+        "A stronger model that makes fewer mistakes",
       ],
       question: "What makes a model with tools an agent?",
       right: 0,
       wrong: [
+        {
+          at: 3,
+          why: "A stronger model still only writes text. A different part must call it again after each tool result.",
+        },
         {
           at: 1,
           why: "With more tools the model can ask for more, but the work still stops after one tool result.",
@@ -290,15 +295,15 @@ export default defineLesson({
         },
       ],
       callout:
-        "An agent is a prompt, a context that you build, a switch on each reply and a loop with an exit. You design each part.",
+        "Around the model, an agent is a prompt, a context that the harness builds, a switch on each reply and a loop with an exit. You design each part.",
       chapter: "insight",
       id: "this-is-an-agent",
       label: "This is an agent",
       lever: {
         goal: {
           found:
-            "Without the loop the work stops after each tool, and you must say continue. The loop makes a chatbot with tools an agent.",
-          reading: "a chatbot that stops after each step",
+            "Without the loop the work stops after each tool, and you must say continue. The loop makes a model with tools an agent.",
+          reading: "a chat app that stops after each step",
         },
         kind: "switches",
         otherwise: "a program with no model",
@@ -309,7 +314,7 @@ export default defineLesson({
           {
             off: [1],
             on: [0, 2],
-            reading: "a chatbot that stops after each step",
+            reading: "a chat app that stops after each step",
             scene: {
               put: [
                 human("you", {
@@ -430,7 +435,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The model decides when the loop ends. That is the weak point of every agent.",
+        "In a plain loop, the model decides when the loop ends. That is the weak point of the loop.",
       chapter: "trade-off",
       id: "no-brake",
       label: "The loop has no brake",
@@ -553,7 +558,7 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "What makes a chatbot with tools an agent",
+  subtitle: "What makes a model with tools an agent",
   title: "The loop",
   volatility: "evergreen",
 });

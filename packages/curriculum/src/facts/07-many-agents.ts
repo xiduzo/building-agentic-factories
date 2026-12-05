@@ -46,6 +46,40 @@ export const FACTS_07 = {
     value: "twenty agents slowed to the pace of one to three",
     volatility: "fast",
   },
+  "m07.known-good-version": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.anthropic.com/engineering/building-c-compiler",
+    },
+    value:
+      "built most of the whole with the trusted version, and only a part, picked at random, with the new work",
+    volatility: "evergreen",
+  },
+  "m07.reviewer-leniency": {
+    asOf: "2026-03",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    },
+    value: "tends to be generous to work that a model made",
+    volatility: "fast",
+  },
+  "m07.strong-planner-saving": {
+    asOf: "2026-11",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=maitMe9HCvw",
+    },
+    value: "about 60 percent less",
+    volatility: "fast",
+  },
   "m07.session-ceiling": {
     asOf: "2026-04",
     reviewedAt: "2026-12-04",

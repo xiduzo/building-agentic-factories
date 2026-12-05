@@ -67,7 +67,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "It now costs one chat message to start a run, so the team starts many. Each run is a session: a live conversation with one agent that a person reads and steers.",
+        "It now costs one chat message to start a run, so the team starts many. People follow each run as a session: a live conversation with one agent that a person reads and steers.",
         {
           at: "engineer",
           text: `You know the limit from the lesson on worktrees: the attention of the person. One team reports that most engineers could follow ${fact("m07.session-ceiling")} sessions. The engineer now has eight.`,
@@ -139,15 +139,17 @@ export default defineLesson({
         ],
         question:
           "One person cannot follow eight sessions. What can track the work in her place, and see a run that stalls?",
+        partly: [
+          {
+            at: 2,
+            why: "This shows a run that waits with a question. But a run that dies sends no message, so something outside the run must see that it stalled.",
+          },
+        ],
         right: 1,
         wrong: [
           {
             at: 0,
             why: "A second person has the same limit. When the number of sessions grows again, the two of them miss questions too.",
-          },
-          {
-            at: 2,
-            why: "A run that dies sends no message. Something outside the run must see that it stalled.",
           },
         ],
       },
@@ -544,7 +546,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Agents complete tickets faster than a person reviews them. Above the pace of the reviewer, each extra ticket adds one result that waits.",
+            "Here the agents complete tickets faster than the engineer reviews them. Above the pace of the reviewer, each extra ticket adds one result that waits.",
           reading: 0,
         },
         kind: "dial",
@@ -697,7 +699,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The agent does not guess about money. A difference becomes a question on the ticket, and the status shows the clerk that she must answer.",
+            "The agent must not guess about money. Thus the line changes a difference into a question on the ticket, and the status shows the clerk that she must answer.",
           reading: "waiting for a person: the question is on the ticket",
         },
         kind: "choice",
@@ -830,7 +832,7 @@ export default defineLesson({
         "People act at fixed points: they write the ticket, answer a question that the agent puts on it, and review the result. You cannot steer during the run, so the ticket must say enough.",
       ],
       callout:
-        "Next: in one run, the agent uses turns to format and to push. Fixed steps take this work from the agent.",
+        "Next: in one run, the agent uses turns to format and to push. Fixed stations in code take this work from the agent.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

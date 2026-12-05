@@ -628,7 +628,7 @@ export default defineLesson({
             },
           },
           {
-            label: "A promise of the vendor",
+            label: "A promise of the maker",
             reading: "stay at draft",
             scene: {
               put: [

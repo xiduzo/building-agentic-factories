@@ -423,7 +423,7 @@ export default defineLesson({
         "The agent still makes mistakes, so an error is part of the conversation. The harness puts the error in the context like each other result.",
         {
           at: "move",
-          text: "Invalid input helps nobody. Write the error as an instruction: that day is in the past, today is Tuesday, give a later day. The model reads the error and corrects itself on the next turn.",
+          text: "Invalid input helps nobody. Write the error as an instruction: that day is in the past, today is Tuesday, give a later day. The model reads the error and can correct its request on the next turn.",
         },
       ],
       callout:
@@ -658,7 +658,7 @@ export default defineLesson({
           text: "You ask for a meeting every two weeks. No tool can do that. Each new kind of task is a tool that you must build.",
         },
         "Good tools also come from what you see. You run real tasks, read where the agent went wrong and change the tool. A fix that helps one model does not always help another.",
-        "Most of this advice comes from the tests of the vendors. Use it as a start and measure on your own tasks.",
+        "Most of this advice comes from the tests of model makers. Use it as a start and measure on your own tasks.",
       ],
       callout:
         "Fewer, stricter tools mean fewer mistakes and fewer things that the agent can do. You choose where that line is.",
@@ -802,6 +802,6 @@ export default defineLesson({
   ],
   subtitle:
     "Why agents pick wrong tools and give them wrong values, and how to shape the tools",
-  title: "Tools an agent cannot misuse",
+  title: "Tools that are hard to misuse",
   volatility: "evergreen",
 });

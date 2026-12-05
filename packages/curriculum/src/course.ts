@@ -98,19 +98,19 @@ export const LEVELS: readonly Level[] = [
     number: 0,
     rung: "Chatbot",
     summary:
-      "One call to a model: what it sees, what it forgets and what you pay.",
+      "One call to a model: what it sees, what it keeps and what you pay.",
   },
   {
     number: 1,
     rung: "Agent",
     summary:
-      "A model that calls tools in a loop, and how the right context reaches it.",
+      "A model that asks for tools, a harness that runs them in a loop, and how the right context reaches the model.",
   },
   {
     number: 2,
     rung: "Supervised agent",
     summary:
-      "The harness that limits what an agent can do, and the checks that prove its work.",
+      "The harness that limits what an agent can do, and the checks and judges that test its work.",
   },
   {
     number: 3,
@@ -147,12 +147,12 @@ export const MODULES: readonly Module[] = [
       entry("the-same-prefix", "Paying for the same prefix"),
       entry(
         "dials-and-shapes",
-        "Dials and shapes: model, effort and structured output"
+        "Settings and shapes: model, effort and structured output"
       ),
     ],
     level: 0,
     outcomes: [
-      "Say what a model sees in one call, and why it knows nothing else.",
+      "Say what a model sees in one call, and why it knows nothing else about you.",
       "Predict what makes a call slow, costly or impossible for a program to read.",
     ],
     title: "The model call",
@@ -167,7 +167,7 @@ export const MODULES: readonly Module[] = [
       entry("the-loop", "The loop"),
       entry("who-says-done", "Who says done?"),
       entry("workflow-or-agent", "Workflow or agent: who owns control flow"),
-      entry("tools-an-agent-cannot-misuse", "Tools an agent cannot misuse"),
+      entry("tools-an-agent-cannot-misuse", "Tools that are hard to misuse"),
       entry("connectors", "Connectors: tools from the systems you already use"),
       entry("what-may-go-into-the-context", "What may enter the context"),
     ],
@@ -175,7 +175,7 @@ export const MODULES: readonly Module[] = [
     outcomes: [
       "Follow one task through the loop: who asks, who acts and who says that the work is done.",
       "Decide if a job needs an agent or a fixed workflow.",
-      "Say what the harness must not put in the context.",
+      "Say which text must not enter the context, and why.",
     ],
     title: "From chat to agent",
   },
@@ -197,7 +197,7 @@ export const MODULES: readonly Module[] = [
     ],
     level: 1,
     outcomes: [
-      "Decide what loads on each call and what loads only when the agent needs it.",
+      "Decide what is in every context and what loads only when the agent needs it.",
       "Find why an agent did not follow a rule or did not use a skill.",
     ],
     title: "Context engineering",
@@ -217,7 +217,7 @@ export const MODULES: readonly Module[] = [
       ),
       entry("sandboxes", "Sandboxes: files and network"),
       entry("hooks-checkpoints-and-plans", "Hooks, checkpoints and plan mode"),
-      entry("harness-parts-are-guesses", "Every harness part is a guess"),
+      entry("harness-parts-are-guesses", "Which harness parts are guesses"),
     ],
     level: 2,
     outcomes: [
@@ -234,7 +234,7 @@ export const MODULES: readonly Module[] = [
       entry("pass-or-fail", "Something that returns pass or fail"),
       entry("work-with-no-pass-or-fail", "Work with no pass or fail"),
       entry("the-agent-that-edited-the-test", "The agent that edited the test"),
-      entry("review-the-plan", "Review the plan, not the diff"),
+      entry("review-the-plan", "Review the plan before the work"),
       entry("a-reviewer-with-fresh-eyes", "A reviewer with fresh eyes"),
       entry("read-the-runs", "Read the runs, then count them"),
     ],
@@ -252,7 +252,7 @@ export const MODULES: readonly Module[] = [
       entry("time-horizons", "Reading time horizons honestly"),
       entry(
         "a-chain-of-fresh-windows",
-        "A long task is a chain of fresh windows"
+        "A long task is a chain of fresh contexts"
       ),
       entry("the-simplest-loop", "The simplest loop that keeps going"),
       entry("task-graphs", "Task graphs or a plan file"),
@@ -260,7 +260,7 @@ export const MODULES: readonly Module[] = [
     ],
     level: 3,
     outcomes: [
-      "Cut a long job into pieces that each fit one fresh session.",
+      "Cut a long job into pieces that each fit one run with a fresh context.",
       "Say what keeps an unattended agent on course, and where it must ask a person.",
     ],
     title: "Long-running agents",
@@ -334,7 +334,7 @@ export const MODULES: readonly Module[] = [
       entry("light-or-dark", "Light or dark: choosing how much to read"),
       entry(
         "an-issue-to-pr-factory",
-        "Design an issue-to-PR factory for a small team"
+        "Design an issue-to-pull-request factory for a small team"
       ),
       entry(
         "an-invoice-to-payment-line",

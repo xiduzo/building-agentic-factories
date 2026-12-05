@@ -79,7 +79,7 @@ export default defineLesson({
         "Your agent writes long market reports. Over a year, your team added parts to its harness, one part after each failure that you saw.",
         {
           at: "reset",
-          text: "The model often finished a report too early, when it believed that its context was almost full. So you added a reset part. It stops the agent, writes a handoff, and starts a fresh agent with an empty context.",
+          text: "The model often finished a report too early when its context was almost full. So you added a reset part. It stops the agent, writes a handoff, and starts a fresh agent with an empty context.",
         },
         {
           at: "checker",
@@ -117,7 +117,7 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "Look at why each part exists. Someone added it because the model could not do something alone. So each part holds a guess about a weakness of the model.",
+          text: "Look at why each part exists. Someone added it because the model could not do something alone. So each of these parts holds a guess about a weakness of the model.",
         },
         {
           at: "reset",
@@ -129,10 +129,10 @@ export default defineLesson({
         },
       ],
       callout:
-        "Every part of a harness holds a guess about what the model cannot do alone.",
+        "A part that repairs a weakness holds a guess about what the model cannot do alone.",
       chapter: "insight",
       id: "every-part-is-a-guess",
-      label: "Every part is a guess",
+      label: "A part can hold a guess",
       predict: {
         answer:
           "It assumes that the model cannot stay on course alone when its context fills. That is a guess about the model of today.",
@@ -508,7 +508,7 @@ export default defineLesson({
       body: [
         {
           at: "box",
-          text: "Some parts are no guess about a weakness. The sandbox, the spending limit and the other guardrails hold a boundary. They act before the action, so that nothing depends on what the model decides.",
+          text: "Some parts are no guess about a weakness. The sandbox, the spending limit and the guardrails that refuse hold a boundary. Nothing there depends on what the model decides.",
         },
         {
           at: "limit",
@@ -714,13 +714,13 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "Parts age at different speeds. One practitioner gives a rough rule: a prompt lasts weeks, a choice of model lasts months. The parts that run the work and hold the boundaries can last years.",
+          text: `Parts age at different speeds. One practitioner gives a rough rule: ${fact("m04.part-lifetimes")}. That is an estimate, not a measurement.`,
         },
         {
           at: "checker",
-          text: "So let each small patch report when it acts. One team logs every patch that nudges the model, each time it fires. When a patch no longer fires, a bot proposes to remove it.",
+          text: `So let each small patch report when it acts. In ${fact("m04.patch-removal")}, one team told that it logs every patch that nudges the model, each time it fires. When a patch no longer fires, a bot proposes to remove it.`,
         },
-        "A patch that never acts any more is a stale guess with proof. Review the fast parts often and the slow parts seldom.",
+        "A patch that never acts any more is a stale guess with evidence. Review the fast parts often and the slow parts seldom.",
       ],
       callout:
         "Count how often each patch acts. You can remove a patch that no longer acts.",
@@ -729,7 +729,7 @@ export default defineLesson({
       label: "Parts age at different speeds",
       predict: {
         answer:
-          "Remove it, and run your tasks again. The log shows that the weakness is gone.",
+          "Remove it, and run your tasks again. The log is evidence that the weakness is gone, and the test confirms it.",
         options: [
           "Keep it: a patch that never fires costs nothing",
           "Remove it, and run your tasks again as a test",
@@ -738,14 +738,16 @@ export default defineLesson({
         question:
           "A patch nudges the model when it waits too long to answer. Since the new model arrived, the log shows that the patch never fires. What do you do?",
         right: 1,
+        partly: [
+          {
+            at: 2,
+            why: "A weakness can return with a later model. But your set of tasks shows you if it does, and you cannot keep a patch for each weakness that can return.",
+          },
+        ],
         wrong: [
           {
             at: 0,
             why: "A part that never acts still costs. Someone must keep it and understand it.",
-          },
-          {
-            at: 2,
-            why: "You cannot keep a patch for each weakness that can return. Your set of tasks shows you if this one returns.",
           },
         ],
       },
@@ -822,6 +824,6 @@ export default defineLesson({
   ],
   subtitle:
     "Why builders remove harness parts when models improve, and which parts stay",
-  title: "Every harness part is a guess",
+  title: "Which harness parts are guesses",
   volatility: "evergreen",
 });

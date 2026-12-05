@@ -41,7 +41,7 @@ export default defineLesson({
     },
     {
       answer:
-        "The model sees only the description when it decides. With a vague description, the model never asks for the skill.",
+        "The model sees only the description when it decides. With a vague description, the model sees no match and does not ask for the skill.",
       options: [
         "At its description, the line that the model picks from",
         "At its instructions, which the model can find unclear",
@@ -460,7 +460,7 @@ export default defineLesson({
       body: [
         {
           at: "skills",
-          text: "The one-line description decides when the model asks for the skill. With a vague line, the model never asks for it, or it asks for the wrong one. A person can still call a skill by its name.",
+          text: "The one-line description decides when the model asks for the skill. With a vague line, the model frequently does not ask for it, or it asks for the wrong one. A person can still call a skill by its name.",
         },
         {
           at: "model",
@@ -552,9 +552,10 @@ export default defineLesson({
           "The model opens the skill to read more",
           "The model asks you which skill to use",
           "The model does not ask for the skill",
+          "The model asks for a different skill",
         ],
         question:
-          "The model picks a skill from its one-line description. The line of one skill is vague. You ask for the task of that skill. What happens?",
+          "The model picks a skill from its one-line description. The line of one skill is vague. You ask for the task of that skill. What is most likely?",
         right: 2,
         wrong: [
           {
@@ -564,6 +565,12 @@ export default defineLesson({
           {
             at: 1,
             why: "The model does not know that a fitting skill exists, so it sees nothing to ask about. It starts the task.",
+          },
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "This can happen when the line of a different skill seems to fit. More often, the model sees no match and asks for no skill.",
           },
         ],
       },

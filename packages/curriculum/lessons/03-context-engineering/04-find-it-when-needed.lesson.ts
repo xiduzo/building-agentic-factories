@@ -188,7 +188,7 @@ export default defineLesson({
           at: "input",
           text: "With each question, the harness finds the passages closest to the question. It puts only those few passages into the context, and then calls the model.",
         },
-        "This is retrieval. The search happens before the model reads, and the model answers in one call.",
+        "This is retrieval. Here the search happens before the model reads, and the model answers in one call. An agent can also get the index as a tool and search it when it needs to.",
       ],
       callout:
         "Retrieval: an index made in advance gives the context a few close passages, not the whole library.",
@@ -550,7 +550,7 @@ export default defineLesson({
         "Give the agent a list of the places to check for each kind of question. Tell it to check all of them before it answers, and to name the places that it checked.",
       ],
       callout:
-        "The first likely hit wins. An agent that finds a plausible answer stops the search, and the deciding fact stays unread.",
+        "The first likely hit wins. An agent that finds a plausible answer frequently stops the search, and the deciding fact stays unread.",
       chapter: "trade-off",
       id: "the-first-hit-wins",
       label: "The first likely hit wins",
@@ -563,12 +563,12 @@ export default defineLesson({
           "It answers from that page and stops",
         ],
         question:
-          "The agent searches for leave after a move. The first page that it opens looks like the answer. What does the agent do next?",
+          "The agent searches for leave after a move. The first page that it opens looks like the answer. What does the agent most often do next?",
         right: 2,
         wrong: [
           {
             at: 0,
-            why: "The agent has no sign that a different page matters. It opens related pages only when a list tells it to check them.",
+            why: "The agent has no sign that a different page matters. With no list of places to check, it seldom opens related pages.",
           },
           {
             at: 1,
@@ -623,7 +623,7 @@ export default defineLesson({
         "As with connectors, each tool description fills every call and makes the choice harder. Tools can load lazily too: keep the descriptions out of the context until the model searches for them.",
         {
           at: "shelf",
-          text: `The harness keeps the descriptions on a shelf, and the model gets one tool to search it. One maker of models tested this. With every description loaded, its model picked the right tool in ${fact("m03.tool-search-before")}. With search, it picked the right tool in ${fact("m03.tool-search-after")}.`,
+          text: `The harness keeps the descriptions on a shelf, and the model gets one tool to search it. One model maker tested this with many tools. With every description loaded, an earlier model passed ${fact("m03.tool-search-before")} of the tasks. With search, it passed ${fact("m03.tool-search-after")}.`,
         },
         "A command-line program works the same way: the agent asks for its help text only when it needs the program.",
       ],
@@ -746,7 +746,7 @@ export default defineLesson({
         `One model maker suggests this mix for work in which the documents change little, such as ${fact("m03.hybrid-fit")}.`,
       ],
       callout:
-        "Most agents mix the ways: a small eager start, an index for the large store that seldom changes, and search for the rest.",
+        "Many agents mix the ways: a small eager start, an index for the large store that seldom changes, and search for the rest.",
       chapter: "solution",
       id: "mix-them",
       label: "Mix the three ways",

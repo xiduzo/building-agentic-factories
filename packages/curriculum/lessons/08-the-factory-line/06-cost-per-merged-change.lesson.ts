@@ -23,7 +23,7 @@ export default defineLesson({
         "The cost of an accepted result. It holds the two effects: the cheaper runs and the runs that fail.",
       options: [
         "The cost of one run, before and after",
-        "The total of the model invoice",
+        "The total of the model bill",
         "The cost of one accepted result",
         "The share of runs that pass review",
       ],
@@ -49,23 +49,23 @@ export default defineLesson({
     },
     {
       answer:
-        "The time of the person. It is on no model invoice, and a cheap run that takes a long review is not a cheap result.",
+        "The time of the person. It is on no model bill, and a cheap run that takes a long review is not a cheap result.",
       options: [
         "The runs that failed and gave no result",
         "The time of the person who reviews each result",
         "The model calls of the sub-agents in each run",
       ],
       question:
-        "A team divides its model invoice by the number of accepted results. Which cost does this figure still leave out?",
+        "A team divides its model bill by the number of accepted results. Which cost does this figure still leave out?",
       right: 1,
       wrong: [
         {
           at: 0,
-          why: "The failed runs are on the invoice. When you divide the whole invoice by the accepted results, they stay in the sum.",
+          why: "The failed runs are on the bill. When you divide the whole bill by the accepted results, they stay in the sum.",
         },
         {
           at: 2,
-          why: "Each model call is on the invoice, whichever agent makes it. The figure already holds these calls.",
+          why: "Each model call is on the bill, whichever agent makes it. The figure already holds these calls.",
         },
       ],
     },
@@ -77,7 +77,7 @@ export default defineLesson({
         "The line ran for a month. The line took tickets and returned pull requests, and the invoice button is live.",
         {
           at: "bill",
-          text: "Then the invoice from the model provider arrives. It shows one number, and the number is larger than each guess of the team.",
+          text: "Then the bill from the model provider arrives. It shows one number, and the number is larger than each guess of the team.",
         },
         {
           at: "harness",
@@ -88,7 +88,7 @@ export default defineLesson({
         "A factory line changes tokens into results. At some time, a person asks what one accepted result costs.",
       chapter: "setup",
       id: "the-invoice-arrives",
-      label: "The invoice arrives",
+      label: "The bill arrives",
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "People" }),
         queue("runs", { at: [1, 1], label: "Runs", level: 0.6 }),
@@ -98,7 +98,7 @@ export default defineLesson({
         queue("bill", {
           at: [5, 1],
           highlight: true,
-          label: "Invoice",
+          label: "Bill",
           level: 0.9,
           note: "one number",
           tone: "red",
@@ -146,7 +146,7 @@ export default defineLesson({
         queue("bill", {
           at: [5, 1],
           highlight: true,
-          label: "Invoice",
+          label: "Bill",
           level: 1,
           note: "half as much again",
           tone: "red",
@@ -164,7 +164,7 @@ export default defineLesson({
         "Divide the total into six factors. The first three are requests, runs per request and turns per run. The last three are model calls per turn, tokens per call and the price of a token. The total is their product.",
         {
           at: "bill",
-          text: "The product is the invoice of the model provider, not the full cost of the factory. And the factors are not fully separate. Each turn sends the whole context again, so more turns also make each call larger. Measure each factor, and find its cause.",
+          text: "The product is the bill of the model provider, not the full cost of the factory. And the factors are not fully separate. Each turn sends the whole context again, so more turns also make each call larger. Measure each factor, and find its cause.",
         },
       ],
       callout:
@@ -176,22 +176,22 @@ export default defineLesson({
         goal: {
           found:
             "Tokens and price multiply: half and half give a quarter. Fewer turns save more than half, because each turn also sends the whole context again.",
-          reading: "a quarter of the invoice",
+          reading: "a quarter of the bill",
         },
         kind: "switches",
-        otherwise: "the full invoice",
+        otherwise: "the full bill",
         outcome: "You pay",
         prompt: "Make these factors half as large",
         rules: [
           {
             on: [0, 1, 2],
-            reading: "less than an eighth of the invoice",
+            reading: "less than an eighth of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.1,
                   note: "under an eighth",
                   tone: "green",
@@ -201,13 +201,13 @@ export default defineLesson({
           },
           {
             on: [0, 1],
-            reading: "less than a quarter of the invoice",
+            reading: "less than a quarter of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.2,
                   note: "under a quarter",
                   tone: "green",
@@ -217,13 +217,13 @@ export default defineLesson({
           },
           {
             on: [0, 2],
-            reading: "less than a quarter of the invoice",
+            reading: "less than a quarter of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.2,
                   note: "under a quarter",
                   tone: "green",
@@ -233,13 +233,13 @@ export default defineLesson({
           },
           {
             on: [1, 2],
-            reading: "a quarter of the invoice",
+            reading: "a quarter of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.25,
                   note: "a quarter",
                   tone: "green",
@@ -255,7 +255,7 @@ export default defineLesson({
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.4,
                   note: "under half",
                   tone: "amber",
@@ -265,13 +265,13 @@ export default defineLesson({
           },
           {
             on: [1],
-            reading: "half of the invoice",
+            reading: "half of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.5,
                   note: "half",
                   tone: "amber",
@@ -281,13 +281,13 @@ export default defineLesson({
           },
           {
             on: [2],
-            reading: "half of the invoice",
+            reading: "half of the bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 0.5,
                   note: "half",
                   tone: "amber",
@@ -296,13 +296,13 @@ export default defineLesson({
             },
           },
           {
-            reading: "the full invoice",
+            reading: "the full bill",
             scene: {
               put: [
                 queue("bill", {
                   at: [5, 1],
                   highlight: true,
-                  label: "Invoice",
+                  label: "Bill",
                   level: 1,
                   note: "full",
                   tone: "red",
@@ -363,7 +363,7 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "By factor. Requests, runs per request, turns per run, calls per turn, tokens per call and price multiply to the model invoice. Each factor has its own cause.",
+          "By factor. Requests, runs per request, turns per run, calls per turn, tokens per call and price multiply to the model bill. Each factor has its own cause.",
         options: [
           "By day: the spend of each day, from first to last",
           "By factor: requests, runs, turns, calls, tokens, price",
@@ -419,7 +419,7 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.8,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 1 }),
+        queue("bill", { at: [5, 1], label: "Bill", level: 1 }),
         link("start", "people", "runs", { label: "times" }),
         link("loop", "runs", "harness", { label: "times" }),
         link("call", "harness", "model", { label: "times" }),
@@ -577,7 +577,7 @@ export default defineLesson({
           "Tokens per call: how much context each call sends",
         ],
         question:
-          "You want a smaller invoice, and you can work on each of the six factors. Which factor must you not decrease?",
+          "You want a smaller bill, and you can work on each of the six factors. Which factor must you not decrease?",
         right: 0,
         wrong: [
           {
@@ -626,7 +626,7 @@ export default defineLesson({
         queue("bill", {
           note: "lower",
           at: [5, 1],
-          label: "Invoice",
+          label: "Bill",
           level: 0.5,
           tone: "green",
         }),
@@ -642,7 +642,7 @@ export default defineLesson({
       body: [
         {
           at: "others",
-          text: "Is the remainder too much? The team reads what other companies say that they spend. One reports a cost for each run. Another reports spend for each engineer for each day. A third reports tokens used each day.",
+          text: `Is the remainder too much? The team reads what other companies say that they spend. One reports ${fact("m08.cost-report-per-run")}. Another names ${fact("m08.cost-report-per-engineer-day")}. A report on a third counts ${fact("m08.cost-report-tokens-per-day")}.`,
         },
         "They count different things. Some pay for each token, and some pay a fixed fee. Their tickets differ in size. Each figure comes from the company itself, and we know of no independent benchmark.",
       ],
@@ -661,7 +661,7 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.35,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 0.5 }),
+        queue("bill", { at: [5, 1], label: "Bill", level: 0.5 }),
         queue("others", {
           at: [5, 0],
           highlight: true,
@@ -690,11 +690,11 @@ export default defineLesson({
         },
         {
           at: "readers",
-          text: "Give each reader a view of the same figures, with an owner for each part of the spend. And expect the bill to move. A provider can correct an invoice after the month closes.",
+          text: "Give each reader a view of the same figures, with an owner for each part of the spend. And expect the figure to move. The usage that you read during the month is an estimate until the provider sends the bill.",
         },
       ],
       callout:
-        "One cost has three readers: the engineer, the team lead and finance. Give each a view. Treat the bill of this month as an estimate.",
+        "One cost has three readers: the engineer, the team lead and finance. Give each a view. Treat the spend that you read during the month as an estimate.",
       chapter: "insight",
       id: "three-readers-of-one-cost",
       label: "Three readers of one cost",
@@ -711,7 +711,7 @@ export default defineLesson({
         queue("bill", {
           at: [5, 1],
           highlight: true,
-          label: "Invoice",
+          label: "Bill",
           level: 0.5,
           note: "can still change",
           tone: "amber",
@@ -941,7 +941,7 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.35,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 0.5 }),
+        queue("bill", { at: [5, 1], label: "Bill", level: 0.5 }),
         repository("merged", {
           at: [1, 2],
           highlight: true,
@@ -974,7 +974,7 @@ export default defineLesson({
         },
         {
           at: "people",
-          text: "The number also leaves things out. The model invoice does not show the hours of review by the engineer. It also does not show a merged change that a person must correct or reverse the next week.",
+          text: "The number also leaves things out. The model bill does not show the hours of review by the engineer. It also does not show a merged change that a person must correct or reverse the next week.",
         },
         "And a team can make the number look good: it merges faster and reads less.",
       ],
@@ -1003,7 +1003,7 @@ export default defineLesson({
               queue("bill", {
                 at: [5, 1],
                 highlight: true,
-                label: "Invoice",
+                label: "Bill",
                 note: "cheaper than before",
                 tone: "green",
               }),
@@ -1028,7 +1028,7 @@ export default defineLesson({
               queue("bill", {
                 at: [5, 1],
                 highlight: true,
-                label: "Invoice",
+                label: "Bill",
                 note: "same as before",
                 tone: "amber",
               }),
@@ -1053,7 +1053,7 @@ export default defineLesson({
               queue("bill", {
                 at: [5, 1],
                 highlight: true,
-                label: "Invoice",
+                label: "Bill",
                 note: "costlier than before",
                 tone: "red",
               }),
@@ -1100,7 +1100,7 @@ export default defineLesson({
         queue("bill", {
           note: "no review time",
           at: [5, 1],
-          label: "Invoice",
+          label: "Bill",
           level: 0.45,
         }),
         repository("merged", {
@@ -1226,7 +1226,7 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.35,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 0.45 }),
+        queue("bill", { at: [5, 1], label: "Bill", level: 0.45 }),
         repository("merged", { at: [1, 2], label: "Merged" }),
         queue("lost", { at: [2, 2], label: "Not merged", level: 0.6 }),
         link("start", "people", "runs", { label: "times" }),
@@ -1247,7 +1247,7 @@ export default defineLesson({
         },
         {
           at: "clerk",
-          text: "Then add the time of the clerk. She reads each match, and she reads the rejected ones too. Her time is on no model invoice, but the line cannot work without it.",
+          text: "Then add the time of the clerk. She reads each match, and she reads the rejected ones too. Her time is on no model bill, but the line cannot work without it.",
         },
         `Many people pay a fixed fee for each seat, and see the model cost only as a usage limit. One firm that measures engineering teams found that models were only ${fact("m08.ai-share-of-change")} of the cost of a merged change. Salaries were the rest.`,
       ],
@@ -1352,7 +1352,7 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The time of the clerk. Each minute of review costs, and it is on no model invoice.",
+          "The time of the clerk. Each minute of review costs, and it is on no model bill.",
         options: [
           "The tokens of each run, with a shorter context",
           "The time of the clerk who reviews each match",
@@ -1433,7 +1433,7 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.35,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 0.5 }),
+        queue("bill", { at: [5, 1], label: "Bill", level: 0.5 }),
         repository("merged", { at: [1, 2], label: "Merged" }),
         queue("lost", { at: [2, 2], label: "Not merged", level: 0.6 }),
         link("start", "people", "runs", { label: "times" }),

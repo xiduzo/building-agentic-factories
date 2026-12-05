@@ -37,7 +37,7 @@ export default defineLesson({
         },
       ],
       question:
-        "In real work, an agent pushed a change straight to the main branch. The instruction file forbids that. Where do you put the rule now?",
+        "An agent pushed a change straight to the main branch. The instruction file forbids that. Where do you put the rule now?",
       right: 2,
       wrong: [
         {
@@ -115,14 +115,14 @@ export default defineLesson({
         },
       ],
       callout:
-        "A rule that the model must remember is a rule that the model can forget.",
+        "A rule that only the model reads is a rule that the model can skip.",
       predict: {
         answer:
           "No part stops the agent. The rules were advice that the model read. The harness did not know them.",
         options: [
           "The harness, which loaded the rule at the start",
           "The model, which read the rule in the file",
-          "No part: the rule is advice, and the model forgot it",
+          "No part: the rule is advice, and the model skipped it",
         ],
         question:
           "Late in the long task, the agent changes four files and runs no test. Then it starts to change the tax file. Which part stops it?",
@@ -134,7 +134,7 @@ export default defineLesson({
           },
           {
             at: 1,
-            why: "The model read the rule at the start. Late in a long task, it no longer obeys it.",
+            why: "The model read the rule at the start. Late in a long task, it can skip the rule.",
           },
         ],
       },
@@ -163,7 +163,7 @@ export default defineLesson({
                 model("model", {
                   at: [2, 1],
                   highlight: true,
-                  note: "forgot the rule",
+                  note: "skipped the rule",
                 }),
               ],
             },
@@ -274,7 +274,7 @@ export default defineLesson({
       body: [
         {
           at: "hook",
-          text: "A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent wants to stop.",
+          text: "Many harnesses have hooks. A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent is about to stop.",
         },
         "A hook before a tool can refuse the request and tell the model why: it is a guardrail. A hook after an edit can run the tests: it is a check. A hook at the end can make the agent continue until the tests pass.",
         "Hooks work for documents too. A hook can refuse every edit in the folder Signed contracts. A hook after each edit of a campaign text can check the brand words.",
@@ -358,14 +358,14 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Before a tool runs, after a tool ran, and when the agent wants to stop. The harness passes those moments every time, so code at those moments always runs.",
+          "Before a tool runs, after a tool ran, and when the agent is about to stop. The harness passes those moments every time, so code at those moments always runs.",
         options: [
           "At the start of each task, when it loads the file",
           "At each moment that the model asks for the check",
           "Before and after each tool, and when the agent stops",
         ],
         question:
-          "The harness runs every tool. At which moments can it run a check of yours, so that the agent cannot forget the check?",
+          "The harness runs every tool. At which moments can it run a check of yours, so that the agent cannot skip the check?",
         right: 2,
         wrong: [
           {
@@ -374,7 +374,7 @@ export default defineLesson({
           },
           {
             at: 1,
-            why: "A check that waits for the model depends on the model. The model can forget to ask.",
+            why: "A check that waits for the model depends on the model. The model can skip the request.",
           },
         ],
       },
@@ -427,7 +427,7 @@ export default defineLesson({
         },
         {
           at: "edit",
-          text: "A test run now follows each edit, whether the model remembers it or not.",
+          text: "A test run now follows each edit, whether the model asks for it or not.",
         },
       ],
       callout:
@@ -501,7 +501,7 @@ export default defineLesson({
           { label: "Before: refuse tax file", on: false },
           { label: "After: run the tests", on: false },
         ],
-        task: "Late in a long task, the model forgets the two house rules. Try each hook alone. Find the setting where the agent can skip no rule.",
+        task: "Late in a long task, the model skips the two house rules. Try each hook alone. Find the setting where the agent can skip no rule.",
       },
       chapter: "solution",
       id: "the-checks-always-run",
@@ -571,7 +571,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "The tests show that the program works. They do not show that it is the program that you asked for.",
+            why: "No test knows who must get the discount. The tests show that the program works, not that it is the program that you asked for.",
           },
         ],
       },
@@ -623,9 +623,9 @@ export default defineLesson({
       body: [
         {
           at: "saved",
-          text: "Many harnesses keep checkpoints. Before the agent edits a file, the harness saves a copy. Each request that you type marks a point to which you can return. You rewind, and the twenty files are as they were.",
+          text: "Many harnesses keep checkpoints. Before the agent edits a file, the harness saves a copy. In some, each request that you type marks a point to which you can return. You rewind, and the twenty files are as they were.",
         },
-        "A checkpoint covers only the edit tool of the agent. A command can also delete files, and then the files often skip the bin. So before you give an agent a folder, activate version history or make a backup.",
+        "In several harnesses, a checkpoint covers only the edit tool of the agent. A command can also delete files, and then the files often skip the bin. So before you give an agent a folder, activate version history or make a backup.",
         {
           at: "mail",
           text: "And nothing that left the computer returns: a sent mail, a changed row in a database, a version that went live.",
@@ -845,13 +845,13 @@ export default defineLesson({
       body: [
         {
           at: "plan",
-          text: "It is better to catch the wrong idea before the first change. In plan mode, the harness lets the agent read and explore, and blocks its edits. The agent writes a plan: what it will change and why.",
+          text: "It is better to catch the wrong idea before the first change. Many harnesses have a plan mode. There, the harness lets the agent read and explore, and blocks its edits. The agent writes a plan: what it will change and why.",
         },
         {
           at: "you",
           text: "You read one page. It says: discount for all customers. You return it with one sentence. The agent changed nothing and sent nothing.",
         },
-        `A plan is a question that people do read. One maker counted that its users reject ${fact("m04.plans-rejected")} plans. Of single permission prompts, they reject ${fact("m04.prompts-rejected")}.`,
+        `People reject a plan more often than a prompt. One maker counted that its users reject ${fact("m04.plans-rejected")} plans. Of single permission prompts, they reject ${fact("m04.prompts-rejected")}.`,
       ],
       callout:
         "The cheapest moment to stop a wrong turn is before the first change.",
@@ -941,7 +941,7 @@ export default defineLesson({
         },
         {
           at: "saved",
-          text: `Checkpoints tempt you to let the agent try anything. They hold only for the edit tool. In ${fact("m04.files-deleted")}, a user reported that a desktop agent deleted folders with a command. Only a backup on a second computer returned the files.`,
+          text: `Checkpoints tempt you to let the agent try anything. Frequently they hold only for the edit tool. In ${fact("m04.files-deleted")}, a user reported that a desktop agent deleted folders with a command. Only a backup on a second computer returned the files.`,
         },
         {
           at: "plan",
@@ -959,7 +959,7 @@ export default defineLesson({
         kind: "choice",
         options: [
           {
-            label: "A forgotten house rule",
+            label: "A skipped house rule",
             reading: "a hook enforces it",
             scene: {
               put: [
@@ -1091,10 +1091,10 @@ export default defineLesson({
       body: [
         "A hook is code that the harness runs at a fixed moment. Before a tool, it is a guardrail. After an edit, it is a check. Put a rule in a hook when a break is costly and code can test it.",
         "A checkpoint lets you rewind the files that the edit tool changed. For the rest, keep version history or a backup before the agent starts. Nothing returns what left the computer.",
-        "Plan mode makes the agent propose before it acts. A plan is short, so you read it with care. There you catch a wrong idea.",
+        "Plan mode makes the agent propose before it acts. A plan is short, so you can read it with care. There you catch a wrong idea.",
       ],
       callout:
-        "Next: every harness part is a guess about the model, and the guess goes stale.",
+        "Next: which harness parts are guesses about the model, and how a guess goes stale.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

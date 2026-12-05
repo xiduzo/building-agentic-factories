@@ -113,4 +113,48 @@ export const FACTS_10 = {
       "about 55 percent on the weakest work and about 80 percent on the best work",
     volatility: "evergreen",
   },
+  "m10.dark-factory-rules": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://factory.strongdm.ai/",
+    },
+    value: "no person writes the code, and no person reviews it",
+    volatility: "evergreen",
+  },
+  "m10.dark-factory-guests": {
+    asOf: "2026-02",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "secondary",
+      url: "https://simonwillison.net/2026/Feb/7/software-factory/",
+    },
+    value: "a small group of invited guests",
+    volatility: "evergreen",
+  },
+  "m10.factory-built-itself": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "secondary",
+      url: "https://simonwillison.net/2026/Aug/4/steve-yegge/",
+    },
+    value: "used it only to build the factory itself",
+    volatility: "evergreen",
+  },
+  "m10.unread-code-months": {
+    asOf: "2026-08",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://www.youtube.com/watch?v=Ib5GBkD555M",
+    },
+    value: "three months",
+    volatility: "evergreen",
+  },
 } as const satisfies FactRegistry;

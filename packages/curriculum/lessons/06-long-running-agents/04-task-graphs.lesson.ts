@@ -46,7 +46,7 @@ export default defineLesson({
       options: [
         "When the plan is long, or several agents share it",
         "When the job matters, also for one agent and a short list",
-        "When agents forget their ticks, because it keeps each status true",
+        "When agents omit their ticks, because it keeps each status true",
       ],
       question:
         "When does a task graph earn its upkeep over a plain plan file?",
@@ -58,7 +58,7 @@ export default defineLesson({
         },
         {
           at: 2,
-          why: "A tracker does not keep a status true. An agent can forget to close a task as it forgets a tick.",
+          why: "A tracker does not keep a status true. An agent can leave a task open, as it can leave a line with no tick.",
         },
       ],
     },
@@ -102,11 +102,11 @@ export default defineLesson({
       body: [
         {
           at: "plan",
-          text: "The file grows to two hundred lines, because agents add what they find. One agent ticks a line, and then its window is full before the work passes its check. Another agent completes a line and forgets the tick.",
+          text: "The file grows to two hundred lines, because agents add what they find. One agent ticks a line, and then its window is full before the work passes its check. Another agent completes a line and does not tick it.",
         },
         {
           at: "a",
-          text: "Now the file says one thing and the repository says another. The next agent believes the file.",
+          text: "Now the file says one thing and the repository says another. The next agent relies on the file.",
         },
       ],
       callout:
@@ -117,7 +117,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "A tick without the work hides a gap. The next agent believes the file and skips the line. Nobody builds that line.",
+            "A tick without the work hides a gap. The next agent relies on the file and skips the line. Nobody builds that line.",
           reading: "skips a line that is not done",
         },
         kind: "choice",
@@ -143,7 +143,7 @@ export default defineLesson({
             spot: ["plan"],
           },
           {
-            label: "Builds, forgets the tick",
+            label: "Builds, does not tick",
             reading: "takes a line that is done",
             scene: {
               put: [
@@ -194,7 +194,7 @@ export default defineLesson({
         ],
         outcome: "The next agent",
         prompt: "The agent before",
-        task: "The next agent believes the file. Pick each case. Find the case in which nobody builds a line.",
+        task: "The next agent relies on the file. Pick each case. Find the case in which nobody builds a line.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -206,7 +206,7 @@ export default defineLesson({
           note: "wrong ticks",
           tone: "red",
         }),
-        agent("a", { at: [3, 0], label: "Agent A", note: "believes it" }),
+        agent("a", { at: [3, 0], label: "Agent A", note: "relies on it" }),
         repository("repo", {
           at: [4, 1],
           label: "Repository",

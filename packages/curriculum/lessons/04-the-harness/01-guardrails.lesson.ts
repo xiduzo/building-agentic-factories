@@ -77,7 +77,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The rule is in the instruction file. The model read it. The harness did not.",
+        "The rule is in the instruction file. The model read it. The harness only loaded it.",
       chapter: "setup",
       id: "a-rule-you-care-about",
       label: "A rule that is important to you",

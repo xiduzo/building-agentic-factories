@@ -25,6 +25,7 @@ export default defineLesson({
         "In a file that the earlier run wrote",
         "In a summary that the harness made by compaction",
         "In the repository, from the code that exists",
+        "In the context that the harness kept from the last run",
       ],
       partly: [
         {
@@ -39,6 +40,10 @@ export default defineLesson({
         {
           at: 1,
           why: "Compaction makes a summary inside one run. A fresh run starts with an empty context and gets no such summary.",
+        },
+        {
+          at: 3,
+          why: "The harness keeps no context between runs. A fresh run starts with an empty context, and the context of the last run is gone.",
         },
       ],
     },
@@ -75,11 +80,11 @@ export default defineLesson({
         },
         {
           at: "session",
-          text: `Widely used harnesses ${fact("m06.auto-compaction")}. For one sitting, that is enough. This job takes days, and the agent must run at night, with nobody present to start it again.`,
+          text: `Widely used harnesses ${fact("m06.auto-compaction")}. For one session with a person present, that is frequently enough. This job takes days, and the agent must run at night, with nobody present to start it again.`,
         },
       ],
       callout:
-        "A task that is large enough does not fit in one context window, or in one run.",
+        "A task that is large enough does not fit in one window, or in one run.",
       chapter: "setup",
       id: "bigger-than-one-window",
       label: "A task bigger than one window",
@@ -220,7 +225,7 @@ export default defineLesson({
         "A fresh run knows only what is in a file. So the first run writes the state of the job: what must work, and what is done.",
       chapter: "technique",
       id: "state-in-files",
-      label: "A fresh window knows only what a file holds",
+      label: "A fresh run knows only what a file holds",
       predict: {
         answer:
           "It builds nothing. It writes a list of everything that must work, each item marked not yet, and starts a progress note.",
@@ -230,7 +235,7 @@ export default defineLesson({
           "It builds the frame of all forty things, for later runs to fill",
         ],
         question:
-          "You start the job again. Each run will start with an empty context. What does the first run do?",
+          "You start the job again. Each run will start with an empty context. What must the first run do?",
         right: 1,
         wrong: [
           {
@@ -280,7 +285,7 @@ export default defineLesson({
       body: [
         {
           at: "session",
-          text: "Each later run does the same round. It reads the progress note and the must-work list. Then it tests that the earlier items still work.",
+          text: "Each later run follows the same steps. It reads the progress note and the must-work list. Then it tests that the earlier items still work.",
         },
         {
           at: "check",
@@ -557,8 +562,8 @@ export default defineLesson({
           at: "list",
           text: "At the end, forty items have a mark. Three do not work. The last runs read the code and changed those marks, but did not use the site. The rule against that is a written instruction, so it is advice.",
         },
-        "The round also has a cost. Each run reads the state again and tests old work again. The job used many more runs.",
-        "The need also changes. The vendor that published this recipe later ran a model as one long run, with compaction in place of the fresh starts. Test each part of the recipe again when the model changes.",
+        "These steps also have a cost. Each run reads the state again and tests old work again. The job used many more runs.",
+        `The need also changes. The model maker that published this recipe later ran a newer model ${fact("m06.recipe-one-run")}. Test each part of the recipe again when the model changes.`,
       ],
       callout:
         "The files hold the state. They do not prove it. Only a check that the agent cannot skip proves it.",
@@ -628,7 +633,7 @@ export default defineLesson({
     },
     {
       body: [
-        "For one sitting, automatic compaction is enough. Work that outlives a run is a chain of runs, and each run starts with an empty context. What is not in a file is lost.",
+        "For one session with a person present, automatic compaction is frequently enough. Work that outlives a run is a chain of runs, and each run starts with an empty context. What is not in a file is lost.",
         "Thus keep a must-work list and a progress note. Each run reads them, does one item, checks it, saves, updates the files and stops.",
         "The list decides when the job is done. A mark still needs a real check.",
       ],
@@ -659,7 +664,8 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why a task that outlives one window needs its state in files",
-  title: "A long task is a chain of fresh windows",
+  subtitle:
+    "Why a task that does not fit in one window needs its state in files",
+  title: "A long task is a chain of fresh contexts",
   volatility: "evergreen",
 });

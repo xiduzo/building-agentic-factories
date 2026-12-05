@@ -177,12 +177,14 @@ export default defineLesson({
         ],
         question:
           "Two agents overwrite the work of each other in one folder. You want all agents to work at the same time, on any file. What can you give each agent?",
-        right: 1,
-        wrong: [
+        partly: [
           {
             at: 0,
-            why: "A turn prevents the overwrite. But then one agent writes and the others wait, and you want all agents to work at the same time.",
+            why: "A turn does prevent the overwrite. But then one agent writes and the others wait, and you want all agents to work at the same time.",
           },
+        ],
+        right: 1,
+        wrong: [
           {
             at: 2,
             why: "A list keeps the agents apart. But here two changes need the same file, so one agent cannot do its work.",
@@ -380,11 +382,11 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "A person must decide. The repository joins changes to different lines, but it cannot choose between two changes to the same lines. The clash did not disappear. It moved.",
+          "Someone must decide. The repository joins changes to different lines, but it cannot choose between two changes to the same lines. The clash did not disappear. It moved.",
         options: [
           "The later change replaces the earlier one",
           "The repository joins the two versions",
-          "A person reads the versions and decides",
+          "Someone must read the versions and decide",
         ],
         question:
           "Two agents changed the same lines of the checkout page, each in its own worktree. Now the changes must join in one version. What happens?",
@@ -454,11 +456,11 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "No tool can choose here. You know that the sale matters more this month, so you set the price. A repository makes the same comparison for code, and it also stops where two copies changed the same thing.",
+          text: "A tool cannot know which change matters more. You know that the sale matters more this month, so you set the price. A repository makes the same comparison for code, and it also stops where two copies changed the same thing.",
         },
       ],
       callout:
-        "A copy for each agent protects the work while the agents write. Where two copies changed the same thing, the join still needs a person.",
+        "A copy for each agent protects the work while the agents write. Where two copies changed the same thing, the join still needs a decision.",
       chapter: "insight",
       id: "the-same-clash-in-a-workbook",
       label: "The same clash in a price workbook",
@@ -572,7 +574,7 @@ export default defineLesson({
         wrong: [
           {
             at: 2,
-            why: "A report says what the agent recalls, not each price that it changed. A comparison shows each change.",
+            why: "A report says what the agent wrote about its work, not each price that it changed. A comparison shows each change.",
           },
         ],
       },
@@ -616,7 +618,7 @@ export default defineLesson({
       body: [
         {
           at: "inbox",
-          text: "Three sessions now run at the same time. One session asks which payment types to allow. One is done and wants you to read its change. One has a conflict that you must settle.",
+          text: "Three sessions now run at the same time. A session is one live conversation with one agent. One session asks which payment types to allow. One is done and waits for you to read its change. One has a conflict that you must settle.",
         },
         {
           at: "you",
@@ -857,7 +859,7 @@ export default defineLesson({
       body: [
         "A worktree gives each agent its own working copy on its own branch. The agents do not overwrite the work of each other.",
         "The clash moves to the merge. Someone must still decide between changes to the same lines, or to the same price in a workbook.",
-        "The ceiling is the person. The accounts that exist name a few sessions at most. None of them is a controlled study.",
+        "The ceiling is the person. The account of one team names a few sessions at most. It is not a controlled study.",
       ],
       callout:
         "Next: if more writers bring more clashes, what can the extra agents do instead?",

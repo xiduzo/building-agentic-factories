@@ -51,15 +51,17 @@ export default defineLesson({
       ],
       question:
         "One report must read as one piece. You want to use more agents on it. Which work can you divide among them?",
+      partly: [
+        {
+          at: 2,
+          why: "A style guide does remove the choices that you thought of. But the writers make more choices that no guide names, and those can clash.",
+        },
+      ],
       right: 1,
       wrong: [
         {
           at: 0,
           why: "Each agent makes its own choices in its chapter and cannot see the choices of the others. The chapters do not clash as files, but they disagree.",
-        },
-        {
-          at: 2,
-          why: "A style guide removes only the choices that you thought of. The writers make more choices that no guide names.",
         },
       ],
     },
@@ -152,7 +154,7 @@ export default defineLesson({
         "Nobody told the agents how to write a date. Each agent made a sensible choice and continued. Each edit holds small choices like these, and nobody records most of them.",
         {
           at: "writer",
-          text: "Each agent has its own context window. It cannot see a choice that the other agent makes while both work.",
+          text: "Each agent has its own context. It cannot see a choice that the other agent makes while both work.",
         },
         "The same task text for both agents does not correct this. The agents make the choices after the task text ends.",
       ],
@@ -228,13 +230,13 @@ export default defineLesson({
           at: [2, 1],
           highlight: true,
           label: "Agent",
-          note: "own window",
+          note: "own context",
         }),
         agent("second", {
           at: [2, 2],
           highlight: true,
           label: "Agent",
-          note: "own window",
+          note: "own context",
         }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         check("tests", { at: [5, 1], label: "Booking test", tone: "red" }),
@@ -249,7 +251,7 @@ export default defineLesson({
       body: [
         {
           at: "writer",
-          text: "Keep all the writing in one agent. It builds the form and then the confirmation, in one context window. When it writes the confirmation, its own choice of date format is in its context.",
+          text: "Keep all the writing in one agent. It builds the form and then the confirmation, in one context. When it writes the confirmation, its own choice of date format is in its context.",
         },
         "You remove the second writer. The job takes longer on the clock.",
       ],
@@ -260,7 +262,7 @@ export default defineLesson({
       label: "One hand writes",
       predict: {
         answer:
-          "Let one agent do all the writing. Its earlier choices stay in its own context, so its later edits follow them.",
+          "Let one agent do all the writing. Its earlier choices stay in its own context, so its later edits can follow them.",
         options: [
           "Let one agent do all the writing",
           "Give the two agents a longer task text",
@@ -477,7 +479,7 @@ export default defineLesson({
       body: [
         {
           at: "writer",
-          text: "The writer sets the pace. Two readers do not make one writer faster, and each reader is one more context window to pay for.",
+          text: "The writer sets the pace. A reader can save the writer some search, but two readers do not make one writer two times faster. Each reader is one more context to pay for.",
         },
         {
           at: "review",
@@ -493,7 +495,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each reader is one more context window to pay for, and the writer is not faster. So add a reader only for knowledge or a fresh look.",
+            "In this example, each reader is one more context to pay for, and the writer does not write faster. So add a reader only for knowledge or a fresh look.",
           reading: 1,
         },
         kind: "dial",
@@ -555,10 +557,10 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The cost grows, and the pace stays. Each reader is one more context window to pay for. The one writer still writes each line, so it sets the pace.",
+          "The cost grows with each reader. Each reader is one more context to pay for. A reader can save the writer some search, but the one writer still writes each line.",
         options: [
           "The pace grows with each reader",
-          "The cost grows, and the pace stays",
+          "The cost grows with each reader",
           "The mistakes all come to light",
         ],
         question:
@@ -567,7 +569,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "A reader writes nothing. The one writer still writes each line, so more readers do not make the page arrive sooner.",
+            why: "A reader writes nothing. A reader can save the writer some search, but the one writer still writes each line. The pace does not grow with each reader.",
           },
           {
             at: 2,

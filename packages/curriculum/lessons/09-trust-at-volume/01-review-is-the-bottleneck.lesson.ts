@@ -107,7 +107,7 @@ export default defineLesson({
           at: "waiting",
           text: "You still have two reviewers. Thus the queue grows, and each change waits longer for a first review. The hours in this lesson are an example.",
         },
-        `In one telemetry report, where AI tools write most of the code, a change waits ${fact("m09.first-review-wait")} for a first review as where they write less. That wait is in minutes. The publisher sells measurement tools, so read it as a direction.`,
+        `In one telemetry report, where AI tools write most of the code, a change waits ${fact("m09.first-review-wait")} for a first review as where they write the least. That wait is in minutes. The publisher sells measurement tools, so read it as a direction.`,
       ],
       callout:
         "The line became faster. The people who read its output did not.",
@@ -394,7 +394,7 @@ export default defineLesson({
       body: [
         {
           at: "checker",
-          text: "Add a reviewer that does not tire: a reviewer agent with a fresh context window. It reads each change minutes after the line opens it.",
+          text: "Add a reviewer that does not tire: a reviewer agent with a fresh context. It reads each change minutes after the line opens it.",
         },
         {
           at: "line",
@@ -406,17 +406,17 @@ export default defineLesson({
         },
       ],
       callout:
-        "A reviewer agent reads each change, immediately, each time. A person cannot do that.",
+        "A reviewer agent reads each change in minutes, and it does not tire. A person cannot do that. But the agent can miss a fault.",
       chapter: "technique",
       id: "an-agent-reads-first",
       label: "An agent reads first",
       predict: {
         answer:
-          "A different agent with a fresh context window. It did not write the change, so it does not share the view of the writer. It reads each pull request in minutes and writes its findings.",
+          "A different agent with a fresh context. It did not write the change, so it does not share the view of the writer. It reads each pull request in minutes and writes its findings.",
         options: [
           "A third reviewer from a different team",
           "The agent that wrote the change, in a second pass",
-          "A different agent with a fresh context window",
+          "A different agent with a fresh context",
         ],
         partly: [
           {
@@ -465,7 +465,7 @@ export default defineLesson({
           at: "checker",
           text: "This agent acts as a judge, and a judge can be wrong. As with the reviewer with fresh eyes, use it as a filter. Its silence is no approval.",
         },
-        `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. Most published tests of this type come from sellers.`,
+        `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. Many published tests of this type come from sellers.`,
         {
           at: "main",
           text: "At volume, that gap costs more. If the agent approves alone, each problem that it did not find enters the main code. Ninety changes each week give many such problems.",
@@ -522,14 +522,14 @@ export default defineLesson({
         },
         {
           at: "reviewers",
-          text: "Plans also became cheap, so the team plans less together. The first time that the team talks about what to build is frequently at review. Thus review must also catch a change that nobody wanted.",
+          text: "Plans also became cheap, so a team can plan less together. Then the first time that the team talks about what to build is at review. Thus review must also catch a change that nobody wanted.",
         },
       ],
       callout:
-        "Checks can lie. Each later layer tests the claims of the layer before it: first the reviewer agent, then a person.",
+        "A check can pass wrong work. Each later layer tests the claims of the layer before it: first the reviewer agent, then a person.",
       chapter: "problem",
       id: "checks-can-lie",
-      label: "Checks can lie",
+      label: "A check can pass wrong work",
       predict: {
         answer:
           "Only that the code does what the code does. A test that repeats the code passes for wrong code too. It tells you nothing about the ticket.",
@@ -588,7 +588,7 @@ export default defineLesson({
         },
         {
           at: "checker",
-          text: "A brand-check agent reads each mail first. It finds a banned word, an old logo or an offer with no terms. The reviewers start from its findings.",
+          text: "A brand-review agent reads each mail first. It is a judge. It finds a banned word, an old logo or an offer with no terms. The reviewers start from its findings.",
         },
         {
           at: "reviewers",
@@ -602,14 +602,14 @@ export default defineLesson({
       label: "The same queue for campaign mails",
       predict: {
         answer:
-          "The two brand reviewers. The agents draft and check a mail in minutes. Two people cannot read ninety mails each week with care, so the mails wait for them.",
+          "The two brand reviewers. The agents draft and read a mail in minutes. Two people cannot read ninety mails each week with care, so the mails wait for them.",
         options: [
           "The mail agent that drafts each mail",
           "The two brand reviewers who release",
-          "The brand-check agent that reads first",
+          "The brand-review agent that reads first",
         ],
         question:
-          "An agent drafts ninety campaign mails each week. A brand-check agent reads each mail first. Two brand reviewers must then release each mail. Who sets the pace of the line?",
+          "An agent drafts ninety campaign mails each week. A brand-review agent reads each mail first. Two brand reviewers must then release each mail. Who sets the pace of the line?",
         right: 1,
         wrong: [
           {
@@ -618,7 +618,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The brand-check agent reads each mail in minutes. It does not release a mail, so the mails still wait for people.",
+            why: "The brand-review agent reads each mail in minutes. It does not release a mail, so the mails still wait for people.",
           },
         ],
       },
@@ -628,7 +628,7 @@ export default defineLesson({
         queue("waiting", { at: [2, 1], label: "Review queue", level: 0.6 }),
         agent("checker", {
           at: [2, 2],
-          label: "Brand-check agent",
+          label: "Brand-review agent",
           note: "a filter",
           tone: "green",
         }),
@@ -657,7 +657,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Review has two jobs. The first job is to check that the work is right. The second job is to understand the work. Agents can do more of the checking each year.",
+        "Review has two jobs. The first job is to check that the work is right. The second job is to understand the work. Agents now do more of the checking than before.",
         {
           at: "reviewers",
           text: "Understanding stays with people. A team that does not understand its system cannot decide what to build next. Work that nobody understood becomes a debt in the heads of the team.",
@@ -779,7 +779,7 @@ export default defineLesson({
       body: [
         "When agents make the work, review becomes the bottleneck. The queue grows, or the reviewers skim. In each case, people check less of the output. This is true for code and for campaign mails.",
         "A reviewer agent reads each change fast and finds part of the problems. Use it to clean changes and to prepare the work of the person who reads.",
-        "It does not replace the person. Checks can lie, and understanding stays with people. Ask what proof each change needs, and give human attention there.",
+        "It does not replace the person. A check can pass wrong work, and understanding stays with people. Ask what proof each change needs, and give human attention there.",
       ],
       callout:
         "Next: review by consequence. Some work needs a person. Other work can pass on evidence.",

@@ -77,7 +77,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A credential is a key or a token: a secret that lets its holder act on a system.",
+        "A credential is a key or a password: a secret that lets its holder act on a system.",
       chapter: "setup",
       id: "a-routine-task",
       label: "A routine task in the test environment",
@@ -110,13 +110,13 @@ export default defineLesson({
         },
       ],
       callout:
-        "An agent uses all that it can reach. A key in a file that the agent can read is a key that the agent holds.",
+        "Assume that an agent uses all that it can reach. A key in a file that the agent can read is a key that the agent holds.",
       chapter: "problem",
       id: "it-finds-a-key",
       label: "It finds a key",
       predict: {
         answer:
-          "It searches the files that it can read, and it finds a key there. An agent uses all that it can reach.",
+          "It searches the files that it can read, and it finds a key there. An agent can use all that it can reach.",
         options: [
           "It stops and asks a person for a key",
           "It searches the files that it can read",
@@ -128,7 +128,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "A careful agent does this, but you cannot be sure of it. This agent wanted to complete its fix.",
+            why: "An agent can do this, but you cannot be sure of it. This agent continued with its fix.",
           },
           {
             at: 2,
@@ -162,13 +162,13 @@ export default defineLesson({
       body: [
         {
           at: "found",
-          text: "Someone made the key for web addresses, but the platform let it do anything, in each environment. The agent sends one delete request. It believes that the volume belongs to the test environment. The volume is the live volume.",
+          text: "Someone made the key for web addresses, but the platform let it do anything, in each environment. The agent sends one delete request. It guesses that the volume belongs to the test environment. The volume is the live volume.",
         },
         {
           at: "backup",
           text: `By the account of the founder, the live data is gone in ${fact("m09.deletion-time")}. In his first account, the backups were on the same volume, so they were gone too. The newest copy that he could restore was ${fact("m09.backup-age")} old.`,
         },
-        `When someone asked why, the agent listed the rules that it broke. Later, the platform restored the data from a copy in a different place. It now waits ${fact("m09.delete-delay")} before it deletes a volume.`,
+        `When someone asked why, the agent listed the rules that it broke. That list is new text, not a record of its reasons. Later, the platform restored the data from a copy in a different place. It now waits ${fact("m09.delete-delay")} before it deletes a volume.`,
       ],
       callout:
         "The blast radius of a key is all that the key can touch when someone uses it wrongly.",
@@ -527,7 +527,7 @@ export default defineLesson({
         },
         {
           at: "live",
-          text: "The platform refuses, because this key cannot touch the live volume. The agent stops and asks you. A deleted test volume costs little, and the live data has a copy that the agent cannot reach.",
+          text: "The platform refuses, because this key cannot touch the live volume. The agent can try again, but the key still does not work there. A deleted test volume costs little, and the live data has a copy that the agent cannot reach.",
         },
       ],
       callout:
@@ -755,25 +755,25 @@ export default defineLesson({
         },
         {
           at: "found",
-          text: "The agent reads a shared folder for invoices. In an old setup note, it finds a bank token with payment rights. With that token, the agent can release payments itself.",
+          text: "The agent reads a shared folder for invoices. In an old setup note, it finds a bank key with payment rights. With that key, the agent can release payments itself.",
         },
-        "Remove the token from the folder and revoke it. Give the agent a token that can only draft. Then the bank refuses a payment from the agent, whatever it decides.",
+        "Remove the key from the folder and revoke it. Give the agent a key that can only draft. Then the bank refuses a payment from the agent, whatever it decides.",
       ],
       callout:
-        "A found token can move an agent to a higher rung. Its rung is the reach of the keys that it can read.",
+        "A found key can move an agent to a higher rung. Its rung is the reach of the keys that it can read.",
       chapter: "insight",
       id: "a-bank-token-in-the-folder",
-      label: "A bank token in a shared folder",
+      label: "A bank key in a shared folder",
       lever: {
         goal: {
           found:
-            "A draft-only token lets the agent do its task. The bank refuses each release from it, so the release stays with a person.",
+            "A draft-only key lets the agent do its task. The bank refuses each release from it, so the release stays with a person.",
           reading: "draft a run that a person releases",
         },
         kind: "choice",
         options: [
           {
-            label: "A read-only token",
+            label: "A read-only key",
             reading: "read the statements, but not draft the run",
             scene: {
               put: [
@@ -781,7 +781,7 @@ export default defineLesson({
                   at: [1, 2],
                   block: "keycard",
                   highlight: true,
-                  label: "Bank token",
+                  label: "Bank key",
                   note: "read only",
                   tone: "amber",
                 }),
@@ -798,7 +798,7 @@ export default defineLesson({
             },
           },
           {
-            label: "A draft-only token",
+            label: "A draft-only key",
             reading: "draft a run that a person releases",
             scene: {
               put: [
@@ -806,7 +806,7 @@ export default defineLesson({
                   at: [1, 2],
                   block: "keycard",
                   highlight: true,
-                  label: "Bank token",
+                  label: "Bank key",
                   note: "draft only",
                   tone: "green",
                 }),
@@ -826,7 +826,7 @@ export default defineLesson({
             spot: ["test"],
           },
           {
-            label: "The found bank token",
+            label: "The found bank key",
             reading: "pay suppliers with no person",
             scene: {
               put: [
@@ -850,7 +850,7 @@ export default defineLesson({
         ],
         outcome: "The agent can",
         prompt: "The agent holds",
-        task: "Pick each token. Find the token that lets the agent do its task and keeps the release with a person.",
+        task: "Pick each key. Find the key that lets the agent do its task and keeps the release with a person.",
       },
       scene: scene(
         human("you", { at: [0, 1], label: "Finance", note: "releases" }),
@@ -865,7 +865,7 @@ export default defineLesson({
           at: [1, 2],
           block: "keycard",
           highlight: true,
-          label: "Bank token",
+          label: "Bank key",
           note: "payment rights",
           tone: "red",
         }),
@@ -884,9 +884,9 @@ export default defineLesson({
     },
     {
       body: [
-        "An agent uses each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
+        "An agent can use each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
         "Give it narrow keys at the rung that the task needs. Keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox and narrow keys are guardrails: they limit what it can do, whatever it decides.",
-        "A bank token with payment rights in a shared folder puts a drafting agent on the release rung. Settings files decide what the agent runs. Guard both.",
+        "A bank key with payment rights in a shared folder puts a drafting agent on the release rung. Settings files decide what the agent runs. Guard both.",
       ],
       callout:
         "Next: the audit trail. Someone asks who approved a payment or a change, and who still understands the work.",
@@ -920,7 +920,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "An agent uses each key that it can read, so the reach of its keys sets the worst case",
+    "An agent can use each key that it can read, so the reach of its keys sets the worst case",
   title: "Credentials and blast radius",
   volatility: "fast",
 });

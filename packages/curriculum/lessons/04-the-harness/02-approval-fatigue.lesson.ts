@@ -22,7 +22,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "You approve it unread. People no longer read a question when the answer is always yes.",
+        "You approve it unread. People read a question less when the answer is always yes.",
       options: [
         "You stop it, because it differs from the others",
         "You approve it, because it looks like the others",
@@ -49,7 +49,7 @@ export default defineLesson({
         "A question for each action, so that the person misses none",
         "Few questions, so that the person reads each one",
         "A question for each change, and none for a read",
-        "No questions, with an automatic approver in their place",
+        "No questions, with a judge model in their place",
       ],
       partly: [
         {
@@ -67,7 +67,7 @@ export default defineLesson({
         },
         {
           at: 3,
-          why: "An automatic approver can be wrong. Some requests must still reach a person.",
+          why: "A judge model can be wrong. Some requests must still reach a person.",
         },
       ],
     },
@@ -124,7 +124,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "People no longer read a question when the answer is always yes. This is approval fatigue.",
+        "People read a question less when the answer is always yes. This is approval fatigue.",
       predict: {
         answer:
           "You read less with each prompt. When every answer is yes, the next prompt looks like one more yes.",
@@ -341,12 +341,12 @@ export default defineLesson({
       body: [
         {
           at: "approver",
-          text: "Some harnesses add an automatic approver. It is a judge: a second model that passes or fails each request before it runs. It also reads what you asked for.",
+          text: "Some harnesses add a judge before each action: a second model that allows or blocks each request before it runs. It also reads what you asked for.",
         },
-        "The approver allows routine requests. It blocks the requests that look risky: a delete of many things, data that leaves, work outside the task. A blocked request returns to the first model with the reason.",
+        "The judge allows routine requests. It blocks the requests that look risky: a delete of many things, data that leaves, work outside the task. A blocked request returns to the first model with the reason.",
       ],
       callout:
-        "An automatic approver does not tire. The last request gets the same care as the first.",
+        "A judge does not tire. The last request gets the same care as the first.",
       chapter: "technique",
       id: "a-second-model-reads",
       label: "A second model reads every request",
@@ -393,7 +393,7 @@ export default defineLesson({
         judge("approver", {
           at: [1, 3],
           highlight: true,
-          label: "Approver",
+          label: "Judge",
           tone: "green",
         }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -413,10 +413,10 @@ export default defineLesson({
     },
     {
       body: [
-        "You restore the records from a backup and start the approver. The agent tidies again. Thirty-nine requests pass without a question.",
+        "You restore the records from a backup and start the judge. The agent tidies again. Thirty-nine requests pass without a question.",
         {
           at: "approver",
-          text: `Then the model again asks to delete many customers. The approver blocks the request. In the test of the maker, the approver blocked ${fact("m04.approver-caught")} of the dangerous commands that the testers saw.`,
+          text: `Then the model again asks to delete many customers. The judge blocks the request. In the test of the maker, its judge blocked ${fact("m04.approver-caught")} of the dangerous commands that the testers saw.`,
         },
         {
           at: "you",
@@ -443,7 +443,7 @@ export default defineLesson({
         judge("approver", {
           at: [1, 3],
           highlight: true,
-          label: "Approver",
+          label: "Judge",
           note: "blocked",
           tone: "green",
         }),
@@ -468,13 +468,13 @@ export default defineLesson({
       body: [
         {
           at: "approver",
-          text: "The approver is a judge, and a judge can be wrong. It is not a rule that always holds. In that test it allowed the other dangerous commands. Its maker writes that it does not replace careful review where a mistake is costly.",
+          text: "A judge can be wrong. It is not a rule that always holds. In that test it allowed the other dangerous commands. Its maker writes that it does not replace careful review where a mistake is costly.",
         },
-        "The approver also blocks a harmless request now and then. And every figure in this lesson comes from the tests of one maker on its own product. Read the figures as the report of that maker.",
+        "The judge also blocks a harmless request now and then. And every figure in this lesson comes from the tests of one maker on its own product. Read the figures as the report of that maker.",
         "So approval cannot be the only layer. You also need a boundary around the agent for the requests that still pass.",
       ],
       callout:
-        "An approver decreases the number of questions. It does not make an action safe.",
+        "A judge decreases the number of questions. It does not make an action safe.",
       lever: {
         goal: {
           found:
@@ -539,7 +539,7 @@ export default defineLesson({
                 judge("approver", {
                   at: [1, 3],
                   highlight: true,
-                  label: "Approver",
+                  label: "Judge",
                   note: "blocks most",
                   tone: "amber",
                 }),
@@ -595,7 +595,7 @@ export default defineLesson({
               ],
             },
           },
-          { label: "An automatic approver", on: true },
+          { label: "A judge model", on: true },
           {
             label: "A guardrail that refuses",
             on: false,
@@ -615,14 +615,14 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The approver allows the request. A judge decides each request anew, so it can be wrong.",
+          "The judge allows the request. It decides each request anew, so it can be wrong.",
         options: [
           "It blocks the request, because it reads each one fully",
           "It allows the request, because it looks routine",
           "It sends the request to you, because it is not sure",
         ],
         question:
-          "The approver is a model, and it judges each request. Weeks later, a risky request looks routine. What does the approver do?",
+          "The judge is a model, and it decides on each request. Weeks later, a risky request looks routine. What does the judge do?",
         right: 1,
         wrong: [
           {
@@ -631,7 +631,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The approver sends you a request only when it sees a doubt. Here it sees none.",
+            why: "The judge sends nothing to you. It blocks a request only when it sees a risk, and here it sees none.",
           },
         ],
       },
@@ -654,7 +654,7 @@ export default defineLesson({
         judge("approver", {
           at: [1, 3],
           highlight: true,
-          label: "Approver",
+          label: "Judge",
           note: "looks fine",
           tone: "red",
         }),
@@ -680,7 +680,7 @@ export default defineLesson({
         "Then the team changed only the guidance text: the alarm is a hint, and you must find your own evidence before you agree. More reviewers rejected the false alarms.",
         {
           at: "job",
-          text: "Also ask about the job, not each step. You approve one time: merge doubles and correct addresses in this list. The guardrail compares each action with that job. A delete is not in the job, so it returns to you.",
+          text: "Also ask about the job, not each step. You approve one time: merge doubles and correct addresses in this list. The guardrail then allows those two kinds of action. A delete is not in the job, so it returns to you.",
         },
       ],
       callout:
@@ -724,7 +724,7 @@ export default defineLesson({
           tone: "green",
         }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        judge("approver", { at: [1, 3], label: "Approver" }),
+        judge("approver", { at: [1, 3], label: "Judge" }),
         instructions("job", {
           at: [0, 3],
           block: "checklist",
@@ -751,8 +751,8 @@ export default defineLesson({
     },
     {
       body: [
-        "A question to a person before every action looks safe. But people approve almost all prompts, and they read less when they get more prompts.",
-        "An automatic approver is a judge. It reads every request and leaves you a few questions. A judge can be wrong, so it misses some requests.",
+        "A question to a person before every action looks safe. But in the counts of one maker, people approve almost all prompts, and they stop fewer dangerous ones late in a session.",
+        "A judge model reads every request and leaves you a few questions. A judge can be wrong, so it misses some requests.",
         "Approval, by a person or by a model, is one weak layer. The guardrails that refuse and the boundaries around the agent must hold when approval fails.",
       ],
       callout:
@@ -767,7 +767,7 @@ export default defineLesson({
         model("model", { at: [2, 1] }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        judge("approver", { at: [1, 3], label: "Approver" }),
+        judge("approver", { at: [1, 3], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
         link("request", "harness", "guardrail", { label: "request" }),

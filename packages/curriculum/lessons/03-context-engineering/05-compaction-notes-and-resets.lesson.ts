@@ -303,7 +303,7 @@ export default defineLesson({
           at: "model",
           text: "Nothing warned you. The agent continues, reads the north figures and puts them in the report. For the agent nothing is wrong: the instruction is not in its context.",
         },
-        "The stakes can be higher. In one widely shared report, a user gave an email agent an early rule: do not delete. A large tool result started a compaction, the summary lost the rule, and the agent deleted the inbox.",
+        `The stakes can be higher. ${fact("m03.compaction-lost-rule")}, a user told a mail agent: do not act before I say so. The large inbox started a compaction. The summary lost that instruction, and the agent started to delete the mail.`,
       ],
       callout:
         "Compaction loses detail, and you see which detail only when you miss it.",
@@ -368,9 +368,9 @@ export default defineLesson({
         },
         {
           at: "file",
-          text: "A rule for every task goes in the instruction file. The harness reads that file again after a compaction, so no summary rewrites it. A line there can tell the agent to read the notes again.",
+          text: "A rule for every task goes in the instruction file. Many harnesses read that file again after a compaction, so no summary rewrites it. A line there can tell the agent to read the notes again.",
         },
-        "Notes have a price too. The agent must remember to write them, and a note that is not true any more misleads the agent.",
+        "Notes have a price too. Nothing forces the agent to write them, and a note that is not true any more misleads the agent.",
       ],
       callout:
         "A summary can remove a sentence in the chat. The agent reads a line in a file again as you wrote it.",
@@ -436,7 +436,7 @@ export default defineLesson({
           },
           {
             label: "A decision of today",
-            reading: "the notes of the agent",
+            reading: "the notes of the task",
             scene: {
               put: [
                 instructions("notes", {

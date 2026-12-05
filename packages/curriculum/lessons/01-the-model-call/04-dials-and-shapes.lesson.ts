@@ -26,6 +26,13 @@ export default defineLesson({
         "A stronger model with more effort",
         "A schema that the provider enforces",
         "A firmer instruction at the top of the prompt",
+        "Examples of a correct reply in the prompt",
+      ],
+      partly: [
+        {
+          at: 3,
+          why: "Examples help, and more replies fit. But examples are still a request, and the model can still write a reply that does not fit.",
+        },
       ],
       question:
         "A program reads the replies of a model. You ask for a fixed shape in the prompt, and most replies fit. Which change removes the most replies that do not fit?",
@@ -136,7 +143,7 @@ export default defineLesson({
       body: [
         {
           at: "effort",
-          text: "A call can carry settings together with its text. One setting is effort: how much work the model does on the whole reply. That includes its thinking and the text that it writes.",
+          text: "A call can carry settings together with its text. With many models, one setting is effort: how much work the model does on the whole reply. That includes its thinking and the text that it writes.",
         },
         {
           at: "model",
@@ -145,10 +152,10 @@ export default defineLesson({
         "Effort is a signal and not a hard limit. The model still decides how much a task needs.",
       ],
       callout:
-        "Effort is a dial on the call: less work for speed and a low price, more work for hard tasks.",
+        "Effort is a setting on the call: less work for speed and a low price, more work for hard tasks.",
       chapter: "technique",
       id: "the-effort-dial",
-      label: "The effort dial",
+      label: "The effort setting",
       predict: {
         answer:
           "Effort sets how much work the model does on the reply, thinking included. Low effort fits simple mails: each reply comes sooner and costs less.",
@@ -201,7 +208,7 @@ export default defineLesson({
         },
         {
           at: "effort",
-          text: "The top of the dial has a price too. The highest levels cost much more and frequently give little in return.",
+          text: "High effort has a price too. The highest levels cost much more and frequently give little in return.",
         },
         "No level is correct for each task. Try the levels on your own mails. Then use the lowest level that still sorts them well.",
       ],
@@ -348,13 +355,13 @@ export default defineLesson({
           text: "The call also names the model. A provider offers models of several sizes. A large model handles hard mails better. A small model answers sooner and costs less for each mail.",
         },
         `${fact("m01.model-choice-guide")} gives an order. First build with the strongest model, to see what is possible. Then try smaller models, one at a time, and measure each one on your own mails.`,
-        "Keep the smallest model that still does the work well. Use the effort dial on that model.",
+        "Keep the smallest model that still does the work well. Then set the effort on that model.",
       ],
       callout:
-        "The model is a dial too. Start with the strongest model to set a baseline. Then change to smaller models while the results stay good enough.",
+        "The model is a setting too. Start with the strongest model to set a baseline. Then change to smaller models while the results stay good enough.",
       chapter: "technique",
       id: "the-model-dial",
-      label: "The model dial",
+      label: "The model setting",
       lever: {
         goal: {
           found:
@@ -821,7 +828,7 @@ export default defineLesson({
     },
     {
       body: [
-        "The model and the effort are dials on the call. Start with the strongest model, then try smaller models. Use the smallest model and the lowest effort that still do your work well.",
+        "The model and the effort are settings on the call. Start with the strongest model, then try smaller models. Use the smallest model and the lowest effort that still do your work well.",
         "A schema limits what the model can write. Thus a program can almost always read the reply. The schema limits the shape, not the content. Give the shape an exit for unknown.",
         "A program can act on a reply in a fixed shape. A tool call is such a reply: the model asks for an action in a fixed shape.",
       ],
@@ -853,7 +860,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Three settings on a call: which model, how hard to think and what shape the answer has",
-  title: "Dials and shapes: model, effort and structured output",
+    "Three settings on a call: which model, how much effort and what shape the reply has",
+  title: "Settings and shapes: model, effort and structured output",
   volatility: "evergreen",
 });

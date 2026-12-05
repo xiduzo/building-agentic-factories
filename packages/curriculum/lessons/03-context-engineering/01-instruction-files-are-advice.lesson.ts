@@ -23,8 +23,8 @@ export default defineLesson({
         "The file is advice. The model usually follows it, but nothing in the file stops an action. A rule that must always hold needs a part that can stop the action.",
       options: [
         "The model reads the file as advice and can skip the rule",
-        "The harness loads the file only at the start of a session",
-        "A long task pushes the file out of the context window",
+        "The harness drops the file after the first call of a session",
+        "A long task pushes the file out of the context",
       ],
       question:
         "A rule must hold each time, with no exception. You put it at the top of a short instruction file. Why is that not enough?",
@@ -32,7 +32,7 @@ export default defineLesson({
       wrong: [
         {
           at: 1,
-          why: "The harness adds the file to every call, not only to the first one. The rule is there, and the model can still skip it.",
+          why: "The file stays in the context of every call, not only of the first one. The rule is there, and the model can still skip it.",
         },
         {
           at: 2,
@@ -239,7 +239,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "The model does not learn from your chats. It knows only what is in the context of the call.",
+            why: "Your chats do not change the model. Of your rules, it knows only what is in the context of the call.",
           },
           {
             at: 3,
@@ -754,10 +754,10 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The note loads at the start of the next session, as your own rules do. The model reads it as advice and follows it.",
+          "The note loads at the start of the next session, as your own rules do. The model reads it as advice and can follow it.",
         options: [
           "The harness keeps only the notes that you said",
-          "The note loads, and it steers the agent",
+          "The note loads, and it can steer the agent",
           "The note loads, but the model sees who wrote it",
         ],
         question:

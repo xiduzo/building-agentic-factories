@@ -49,7 +49,7 @@ export default defineLesson({
         "Something under the factory changed, such as the model version or a default setting. Run your set after each change under the factory, also a change that you did not make.",
       options: [
         "Random variation between runs of the model",
-        "A context window that fills in long sessions",
+        "A context that fills up in long sessions",
         "A change under the factory, such as a new model",
       ],
       question:
@@ -62,7 +62,7 @@ export default defineLesson({
         },
         {
           at: 1,
-          why: "Long sessions filled the context window before the drop too. This does not explain a change in time.",
+          why: "Long sessions filled the context before the drop too. This does not explain a change in time.",
         },
       ],
     },
@@ -105,12 +105,12 @@ export default defineLesson({
       body: [
         {
           at: "board",
-          text: `A model maker examined the problems of a known coding benchmark that its model failed again and again. In ${fact("m09.flawed-benchmark-tests")} of them, the tests or the descriptions had flaws. Many tests rejected correct work. Models could also repeat the reference answers from memory.`,
+          text: `One model maker examined problems of a known coding benchmark that models failed again and again. In ${fact("m09.flawed-benchmark-tests")} of them, the tests or the descriptions had flaws. Many tests rejected correct work. Models could also repeat reference answers from their training.`,
         },
         `The maker no longer reported that score, and recommended a newer benchmark. Months later it judged ${fact("m09.broken-benchmark-tasks")} of the newer tasks broken, and it withdrew its recommendation.`,
       ],
       callout:
-        "A public score can be wrong in two ways: the tasks are faulty, or the model saw the answers.",
+        "A public score can be wrong in two ways: the tasks are faulty, or the model saw the answers in its training.",
       chapter: "problem",
       id: "public-scores-did-not-hold",
       label: "The public scores did not hold",
@@ -123,7 +123,7 @@ export default defineLesson({
           "Tasks that are too hard for each model",
         ],
         question:
-          "A model fails the same problems of a known coding benchmark again and again. Its maker examines those problems. What does it find in many of them?",
+          "Models fail the same problems of a known coding benchmark again and again. One model maker examines those problems. What does it find in many of them?",
         right: 1,
         wrong: [
           {
@@ -328,10 +328,10 @@ export default defineLesson({
           at: "tasks",
           text: `One support team built its first own set. A model played the customer in each task. The first score was ${fact("m09.too-good-first-score")}. The model played a polite, patient customer, and real customers are frequently impatient.`,
         },
-        "The team trained the simulated customer on real messages. Then the set became useful. A very high first score frequently points to a weak test, not to a good agent.",
+        "The team then trained the simulated customer on real messages, and the set became useful. A very high first score can point to a weak test, not to a good agent.",
         {
           at: "grader",
-          text: "A grader can also be too narrow. Some checks fix one path to the answer, such as one exact tool call. A stronger model takes a different, valid path and fails. Grade the outcome, and keep fixed-path checks for regressions.",
+          text: "A grader can also be too narrow. Some checks fix one path to the answer, such as one exact tool call. A stronger model can take a different, valid path and fail. Grade the outcome, and keep fixed-path checks for regressions.",
         },
       ],
       callout:
@@ -527,7 +527,7 @@ export default defineLesson({
           text: "You switched, and your factory runs well for months. Then something under it changes: a new model version, a changed default setting or a shorter system prompt. Nobody changed your tasks.",
         },
         `One model maker made ${fact("m09.drift-changes")} to its harness and its system prompt. Users reported weaker work for ${fact("m09.drift-span")} before the maker found and repaired all the causes.`,
-        `At first, its own evals did not show the problem. Later tests found a drop of ${fact("m09.drift-eval-drop")} on one eval. That is small for one change, but together the changes made a larger drop.`,
+        `At first, its own evals did not show the problem. A broader set of evals later showed a drop of ${fact("m09.drift-eval-drop")} on one eval, for one change. Each change reached different users, so together they looked like one broad drop.`,
       ],
       callout:
         "Quality can drift when nobody touched your work. Run your set after each change under the factory, also a change that you did not make.",
@@ -548,7 +548,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "In this case, the evals of the maker did not show the problem at first. Each change made only a small drop.",
+            why: "In this case, the evals of the maker did not show the problem at first. Only a broader set of evals showed a drop later.",
           },
           {
             at: 2,
@@ -733,7 +733,7 @@ export default defineLesson({
       body: [
         {
           at: "rollout",
-          text: "Before a change to a prompt, a skill or a model goes live, run your set against the baseline. Then a guardrail gives the change only a small share of the live work, such as a tenth of the mails.",
+          text: "Before a change to a prompt, a skill or a model goes live, run your set against the baseline. Then the line gives the change only a small share of the live work, such as a tenth of the mails.",
         },
         {
           at: "users",

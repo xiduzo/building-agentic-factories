@@ -111,7 +111,7 @@ export default defineLesson({
       body: [
         {
           at: "other",
-          text: "A colleague uses another harness, for example the one in an office assistant or in a coding agent. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
+          text: "A colleague uses another harness, for example the one in an office app or in a coding agent. That harness describes and runs tools in its own way, so your three sets do not fit. She writes them again.",
         },
         "Three systems and two harnesses make six sets to write and maintain. The maker of the calendar system knows it best, but cannot write a set for every harness that exists.",
       ],
@@ -508,7 +508,7 @@ export default defineLesson({
     {
       body: [
         "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests from its maker, which you pick like a menu item.",
-        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also use the browser or the screen, with no connector. That is riskier, because no list of tools limits what they can do.`,
+        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also use the browser or the screen, with no connector. That is riskier: on a screen, the agent can do all that you can do there.`,
         {
           at: "other",
           text: "Your colleague adds the same three connectors to her harness.",
@@ -570,7 +570,7 @@ export default defineLesson({
           at: "model",
           text: "So the context is larger and each call costs more. The problem of the last lesson returns: among sixty tools that you did not shape, the model picks the wrong tool more often.",
         },
-        `The plain remedy: disable the connectors that a task does not need, before the session starts. A change to the tools during a session breaks the cache. ${fact("m02.lazy-tool-loading-default")} loads descriptions only when it needs them.`,
+        `The plain remedy: disable the connectors that a task does not need, before the session starts. A change to the tools during a session can break the cache. ${fact("m02.lazy-tool-loading-default")} loads descriptions only when it needs them.`,
       ],
       callout:
         "In a harness that loads all tools at the start, a connector that you do not use still fills the context of every call.",

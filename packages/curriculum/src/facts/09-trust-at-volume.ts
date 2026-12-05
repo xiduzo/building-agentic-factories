@@ -178,6 +178,17 @@ export const FACTS_09 = {
     value: "nearly six in ten",
     volatility: "evergreen",
   },
+  "m09.imitation-name": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://factory.strongdm.ai/",
+    },
+    value: "digital twins",
+    volatility: "fast",
+  },
   "m09.incidents-first-report": {
     asOf: "2026-04",
     reviewedAt: "2026-12-04",

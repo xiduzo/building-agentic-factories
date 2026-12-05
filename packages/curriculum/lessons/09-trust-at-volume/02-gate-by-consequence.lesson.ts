@@ -541,7 +541,7 @@ export default defineLesson({
         wrong: [
           {
             at: 0,
-            why: "The writer of a change wants the change to merge. It can label a risky change as low risk.",
+            why: "The writer of a change aims at a merge. It can label a risky change as low risk.",
           },
           {
             at: 1,
@@ -692,7 +692,7 @@ export default defineLesson({
       body: [
         {
           at: "evidence",
-          text: "Give each part of the evidence an owner. A check proves what a record can prove: the tests, the owner tags, the known readers of the data. It gives the same answer each time. Do not ask a model a yes-or-no fact.",
+          text: "Give each part of the evidence an owner. A check proves what a record can prove: the tests, the owner tags, the known readers of the data. It gives the same answer each time. Do not ask a model what a record can prove.",
         },
         {
           at: "judge",
@@ -707,14 +707,14 @@ export default defineLesson({
       label: "Three duties, three owners",
       predict: {
         answer:
-          "It stops. An average can hide a zero. Give each dimension its own minimum, and let a failed rule check stop the change alone.",
+          "It stops. An average can hide a zero. Give each dimension its own minimum, and let one failed dimension stop the change alone.",
         options: [
           "It passes: the average is above the minimum",
-          "It stops: a failed rule check stops it alone",
+          "It stops: one failed dimension stops it alone",
           "It passes if the reviewer agent finds nothing",
         ],
         question:
-          "A judge scores a change on four dimensions. The average is high, but the score for the rule check is zero. What happens to the change?",
+          "A judge scores a change on four dimensions. The average is high, but the score for one dimension, the refund rules, is zero. What happens to the change?",
         right: 1,
         wrong: [
           {
@@ -723,7 +723,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The silence of a reviewer agent is no approval. It does not repair a rule check that failed.",
+            why: "The silence of a reviewer agent is no approval. It does not repair a dimension that failed.",
           },
         ],
       },
@@ -765,8 +765,8 @@ export default defineLesson({
           at: "law",
           text: `For some work, the fast lane is closed, whatever the evidence. Segregation of duties applies to payments and postings: one party cannot prepare and approve. One audit firm warns that agents ${fact("m09.sod-collapse")}.`,
         },
-        `Text that informs the public on matters of public interest must say that it is AI text under ${fact("m09.ai-act-public-text")}. Review by a human editor removes that duty.`,
-        `Under the amended Act, hiring tools are high-risk from ${fact("m09.ai-act-hiring")}. Each such tool needs ${fact("m09.ai-act-oversight")}. As on the permission ladder of read, draft, change and release, a person keeps the release here. This is not legal advice.`,
+        `Text that informs the public on matters of public interest must say that it is AI text under ${fact("m09.ai-act-public-text")}. The duty ends when a person reviewed the text and someone holds editorial responsibility.`,
+        `Under the amended Act, AI tools for hiring get the high-risk rules from ${fact("m09.ai-act-hiring")}. Each such tool must allow ${fact("m09.ai-act-oversight")}. A person must be able to overrule it. This is not legal advice.`,
       ],
       callout:
         "Some work always goes to a person: controls or the law decide it, not your evidence.",
@@ -776,7 +776,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Only the spelling fix may pass with no person. The payment, the public text and the shortlist stay with a person, however good the evidence is.",
+            "Only the spelling fix may pass with no person. The payment and the shortlist stay with a person. The public text needs an editor or a label, however good the evidence is.",
           reading: "may merge on evidence",
         },
         kind: "choice",
@@ -999,7 +999,7 @@ export default defineLesson({
       body: [
         {
           at: "count",
-          text: `Two numbers warn you: more merges that nobody reviewed, together with more incidents for each merged change. One seller of measurement tools reported both. In its report, incidents for each change ${fact("m09.incidents-first-report")}. Its next report gave that rise as ${fact("m09.incidents-second-report")}.`,
+          text: `Two numbers warn you: more merges with no review, and more incidents for each change. One seller of measurement tools counted both. Incidents for each change ${fact("m09.incidents-first-report")} in one report. Its next report, with a different comparison, gave ${fact("m09.incidents-second-report")}.`,
         },
         `But in that next report, all incidents each month ${fact("m09.incidents-total-second-report")}. Neither report proves a cause. One company reports ${fact("m09.agent-approved-reverts")} changes that an agent approved. The pilot was small and not random.`,
         "So narrow the fast lane again, and count these numbers in your own factory.",
@@ -1058,11 +1058,11 @@ export default defineLesson({
           "That the agent became better at the work",
           "That the owner now reads less deeply",
           "That you need an independent sample",
+          "That you can widen the fast lane now",
         ],
         question:
           "The owner reads only the exceptions now. Each week, she overrides the agent less. What does the fall in overrides tell you?",
-        right: 2,
-        wrong: [
+        partly: [
           {
             at: 0,
             why: "This can be true. But an owner who reads less deeply also overrides less, and the number looks the same.",
@@ -1070,6 +1070,13 @@ export default defineLesson({
           {
             at: 1,
             why: "This can be true. But a better agent also needs fewer overrides, and the number looks the same.",
+          },
+        ],
+        right: 2,
+        wrong: [
+          {
+            at: 3,
+            why: "Fewer overrides alone are not evidence. A review that became shallow gives the same number.",
           },
         ],
       },
@@ -1115,7 +1122,7 @@ export default defineLesson({
     {
       body: [
         "Route work by what can go wrong and whether you can undo it. The higher the risk, the stronger the control: advice, then a judge, then a check or a guardrail, then a person.",
-        "Make actions undoable with history, a delay on deletes and a hold on payments. People own the routing rules, and a script applies them. Payments, public texts and hiring stay with a person.",
+        "Make actions undoable with history, a delay on deletes and a hold on payments. People own the routing rules, and a script applies them. Payments and hiring stay with a person, and a public text needs an editor or a label.",
         "Keep the fast lane narrow, and widen it only in stages. Count the merges without review and the incidents for each change, and read a sample.",
       ],
       callout:

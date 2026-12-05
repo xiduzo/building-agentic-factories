@@ -20,7 +20,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The command and the output of the check. A report says that the work is done, and the output shows it.",
+        "The command and the output of the check. A report says that the work is done. The output shows what the check found.",
       options: [
         "A list of its changes, with a reason for each",
         "A second report, after it tests the import again",
@@ -57,7 +57,7 @@ export default defineLesson({
         },
         {
           at: 2,
-          why: "The agent learns from the check only how to pass it. Your rules cover more than the check tests.",
+          why: "The check shows the agent only how to pass it. Your rules cover more than the check tests.",
         },
       ],
     },
@@ -69,7 +69,7 @@ export default defineLesson({
         "The agent has the spec and builds the discount codes for your shop. It stops and reports: done. You enter the three example orders by hand. The second total is wrong.",
         {
           at: "agent",
-          text: "You know this from the lesson on who says done. The model stops when the work looks done. The fix there was a stop rule: a program that the harness runs before the loop can end.",
+          text: "You know this from the lesson on who says done. The model can stop when the work looks done. The fix there was a stop rule: a program that the harness runs before the loop can end.",
         },
         {
           at: "you",
@@ -117,7 +117,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The stop rule runs in every run, whatever the agent chooses. The instruction file is advice: the agent runs the check when it remembers to.",
+            "The stop rule runs in every run, whatever the agent chooses. The instruction file is advice: the agent can skip the check.",
           reading: "the agent, before it can stop",
         },
         kind: "switches",
@@ -360,11 +360,11 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "Ask for the evidence: the command that the agent ran and the output of the check. It takes you a minute to read that output. For a run that you did not watch, it is all the proof you have.",
+          text: "Ask for the evidence: the command that the agent ran and the output of the check, as the harness recorded them. It takes you a minute to read that output. For a run that you did not watch, it is the best evidence you have.",
         },
       ],
       callout:
-        "A report says the work is done. The output of the check shows it. Ask for the output.",
+        "A report says the work is done. The output of the check shows what passed. Ask for the output.",
       chapter: "technique",
       id: "evidence-over-claims",
       label: "Ask for evidence, not for a claim",
@@ -413,7 +413,7 @@ export default defineLesson({
         },
         fault: "status",
         found:
-          "The status took its done from the words of the agent. The agent saw the message on the screen and believed it. Set the status from the record: is the email in the saved list? Then this bug stops the task.",
+          "The status took its done from the words of the agent. The agent saw the message on the screen and reported done. Set the status from the record: is the email in the saved list? Then this bug stops the task.",
         otherwise:
           "This part did not decide that the task was done. Find where the done came from.",
         task: "The form does not save. Such a bug can occur. Find the part that changed the bug into a false done.",
@@ -584,7 +584,7 @@ export default defineLesson({
       body: [
         {
           at: "agent",
-          text: "A finance team lets an agent write a report on a company. A model predicts words. It can invent a figure, add two figures wrong, or take a figure from the wrong year.",
+          text: "A finance team lets an agent write a report on a company. A model writes tokens that it picks from likely choices. It can invent a figure, add two figures wrong, or take a figure from the wrong year.",
         },
         {
           at: "facts",

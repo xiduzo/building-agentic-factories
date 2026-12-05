@@ -149,7 +149,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "In a tool call, the model writes the action that it wants. Nothing happens yet.",
+        "In a tool call, the model writes the action that it asks for. Nothing happens yet.",
       chapter: "insight",
       id: "text-can-be-a-request",
       label: "Text can be a request",

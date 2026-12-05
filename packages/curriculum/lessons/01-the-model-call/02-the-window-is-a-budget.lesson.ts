@@ -10,6 +10,7 @@ import {
   repository,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
+import { fact } from "../../src/facts.ts";
 
 export default defineLesson({
   difficulty: "beginner",
@@ -188,7 +189,7 @@ export default defineLesson({
           at: "model",
           text: "A model does not read like a person who underlines the important line. It weighs each part of the context against the question. More text gives more parts to weigh.",
         },
-        "Tests on many models show the same result: the task stays the same, the context grows, and the answers become less reliable. The budget is a picture of that result. It is not one known mechanism.",
+        `${fact("m01.context-length-tests")} show the same result: the task stays the same, the context grows, and the answers become less reliable. The budget is a picture of that result. It is not one known mechanism.`,
         {
           at: "input",
           text: "No error and no warning shows. The decrease is gradual, and it starts while the window still has room.",
@@ -201,23 +202,23 @@ export default defineLesson({
       label: "Attention is the budget",
       predict: {
         answer:
-          "A model gives the most weight to the start and the end of a long context, and the least to the middle.",
+          "In tests, many models give the most weight to the start and the end of a long context, and the least to the middle.",
         options: [
           "The two at the start",
           "The two in the middle",
           "The two at the end",
         ],
         question:
-          "In one long message you ask for four things in a row: a place, a date, a menu and a budget. The answer omits two of them. Which two does it omit most often?",
+          "You paste four long reports into one chat, one after the other. Then you ask for the main point of each report. The answer omits two reports. Which two does it omit most often?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "The start of a context gets much weight. A model does not lose the first text first.",
+            why: "The start of a long context frequently gets much weight. A model does not lose the first text first.",
           },
           {
             at: 2,
-            why: "The end of a context gets much weight, because it is nearest to the reply.",
+            why: "The end of a long context frequently gets much weight, because it is nearest to the reply.",
           },
         ],
       },
@@ -263,8 +264,8 @@ export default defineLesson({
           at: "brochures",
           text: "Each brochure tells about trains, roads and parking. That text has the same subject as your rule, but it does not answer your question. The name for such text is a distractor.",
         },
-        "Tests measured how the answers change when a context holds distractors.",
-        "Researchers do not agree on the cause. Some find that length alone does harm. Others find that the look-alike text does most of the harm.",
+        "The same tests measured how the answers change when a context holds distractors.",
+        "The tests do not give one cause. Length alone does harm. Look-alike text does more harm at the same length.",
       ],
       callout:
         "Text that looks like the answer, but is not the answer, takes attention from the correct part.",
@@ -651,7 +652,7 @@ export default defineLesson({
           "The model asks which days you rejected",
         ],
         question:
-          "On Tuesday you rejected some days. Your short brief does not hold them. You ask the model for a day. What can happen?",
+          "On Tuesday you rejected some days in the old chat. The short brief of your new chat does not hold them. You ask for a day. What can happen?",
         right: 1,
         wrong: [
           {

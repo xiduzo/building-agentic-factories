@@ -134,7 +134,7 @@ export default defineLesson({
           at: "cache",
           text: "The provider of the model can keep the work that it did on the start of a call. This store is a cache.",
         },
-        "When the next call starts with exactly the same text, the provider uses that work again and reads only the new text. The model gets the same text as before, so the cache does not change its answer.",
+        "When the next call starts with exactly the same text, the provider uses that work again and does new work only on the new text. The model gets the same text as before, so the cache does not change its answer.",
         "The first call fills the cache. Some providers charge more for that call, and more again for a cache that lasts longer.",
       ],
       callout:
@@ -203,7 +203,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "The model reads only the text after the start at full price: the chat so far and the new question. The reply also starts sooner.",
+          text: "You pay the full price only for the text after the start: the chat so far and the new question. The reply frequently starts sooner too.",
         },
         "The cache does not last. If nobody asks for some time, the cache expires and the next call fills it again.",
       ],
@@ -281,7 +281,7 @@ export default defineLesson({
         },
         {
           at: "cache",
-          text: "The provider stores the start at set points. A call matches up to the last stored point before the first difference. Now the first line is different on each call, so nothing matches. The model reads the handbook at full price again.",
+          text: "The provider stores the start at set points. A call matches up to the last stored point before the first difference. Now the first line is different on each call, so nothing matches. You pay the full price for the handbook again.",
         },
       ],
       callout:
@@ -362,7 +362,7 @@ export default defineLesson({
         partly: [
           {
             at: 0,
-            why: "The handbook then matches. But the chat so far comes after that line, so the model reads the chat at full price on each call.",
+            why: "The handbook then matches. But the chat so far comes after that line, so you pay the full price for the chat on each call.",
           },
         ],
         question:
@@ -412,13 +412,13 @@ export default defineLesson({
       body: [
         {
           at: "start",
-          text: "But now the cache affects how you work. Change one sentence in the handbook, and the model reads the next call at full price.",
+          text: "But now the cache affects how you work. Change one sentence in the handbook, and you pay the full price for the next call.",
         },
         {
           at: "app",
           text: "The last lesson said: omit what a call does not need. But when you remove old messages, the text before the newest messages changes. That breaks the match too.",
         },
-        "Thus a more focused context and a cheaper context work against each other. Each clean-up costs one full read. A change to the settings of a call or to its list of tools also breaks the match. Later lessons show both.",
+        "Thus a more focused context and a cheaper context work against each other. Each clean-up costs one call at full price. A change to the settings of a call or to its list of tools can also break the match. Later lessons show both.",
       ],
       callout:
         "A change to earlier text loses the cache from that point on. Change earlier text seldom, and only for a reason.",
@@ -549,7 +549,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: `Newer models choose by themselves when to think. ${fact("m01.prompt-ritual-advice")} says that such lines now make its models use more tokens. Two rules that contradict each other can also confuse a newer model.`,
+          text: `Many newer models choose by themselves when to think. ${fact("m01.prompt-ritual-advice")} says that such lines can make its newer models use more tokens. Two rules that contradict each other can also confuse a newer model.`,
         },
         "Thus remove the old lines. The edit breaks the cache one time, as the last step showed. A line that costs tokens and quality on every call is a good reason for that edit.",
       ],
@@ -611,7 +611,7 @@ export default defineLesson({
         "A cached start is cheaper. It is not shorter: it still fills the window.",
       ],
       callout:
-        "Next: three settings on a call. Which model answers, how hard it thinks, and what shape its answer has.",
+        "Next: three settings on a call. Which model answers, how much effort it uses, and what shape its reply has.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

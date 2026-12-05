@@ -113,16 +113,16 @@ export default defineLesson({
           "It builds the feature and lists its guesses for you",
         ],
         question:
-          "The agent has one line: add discount codes. The request does not give your rules for discounts. What does the agent do about the rules it does not know?",
+          "The agent has one line: add discount codes. The request does not give your rules for discounts. What does the agent most often do about the rules it does not know?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "Nothing in the request tells the agent to ask. It continues with the most probable rule.",
+            why: "An agent can ask, but nothing in the request tells it to. Most often it continues with the most probable rule.",
           },
           {
             at: 2,
-            why: "The report sounds sure in each line. The agent does not mark a guess unless you ask for that.",
+            why: "The report sounds sure in each line. The agent seldom marks a guess unless you ask for that.",
           },
         ],
       },
@@ -585,7 +585,7 @@ export default defineLesson({
         wrong: [
           {
             at: 2,
-            why: "A new run starts with a clean context. It remembers nothing of the interview.",
+            why: "A new run starts with a clean context. That context holds nothing of the interview.",
           },
         ],
       },
@@ -823,7 +823,7 @@ export default defineLesson({
           "It asks you which of the lines are important",
         ],
         question:
-          "The short spec helped. Now you write a spec of many pages, with each detail in it. What does the agent do with the long spec?",
+          "The short spec helped. Now you write a spec of many pages, with each detail in it. What does the agent most often do with the long spec?",
         right: 1,
         wrong: [
           {
@@ -832,7 +832,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The agent does not ask. It skips a line and does not tell you.",
+            why: "The agent seldom asks. Most often it skips a line and does not tell you.",
           },
         ],
       },

@@ -13,6 +13,17 @@ export const FACTS_01 = {
     value: "about a tenth of the normal input price, or less",
     volatility: "fast",
   },
+  "m01.context-length-tests": {
+    asOf: "2025-07",
+    reviewedAt: "2026-12-05",
+    source: {
+      read: "2026-12-05",
+      standing: "primary",
+      url: "https://research.trychroma.com/context-rot",
+    },
+    value: "Tests on many models",
+    volatility: "fast",
+  },
   "m01.model-choice-guide": {
     asOf: "2025-04",
     reviewedAt: "2026-12-04",
@@ -32,7 +43,7 @@ export const FACTS_01 = {
       standing: "primary",
       url: "https://www.youtube.com/watch?v=ys6YQ2yfBpM",
     },
-    value: "One model maker",
+    value: "An engineer at one model maker",
     volatility: "fast",
   },
 } as const satisfies FactRegistry;

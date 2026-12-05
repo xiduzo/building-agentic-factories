@@ -42,7 +42,7 @@ export default defineLesson({
     },
     {
       answer:
-        "Which of the three it is: documented practice, a claim of a vendor, or a guess. Unproven means that nobody showed that it works.",
+        "Which of the three it is: documented practice, a claim of a seller, or a guess. Unproven means that nobody showed that it works.",
       options: [
         "If it is practice, a claim or a guess",
         "If a large company stands behind it",
@@ -108,10 +108,10 @@ export default defineLesson({
       body: [
         {
           at: "cleaner",
-          text: "Write the few principles that the code must follow. Schedule agents that scan for departures from them and open small, focused fixes. Most fixes are quick to check and merge.",
+          text: "Write the few principles that the code must follow. Schedule agents that scan for departures from them and open small, focused fixes. Most fixes are quick to review.",
         },
-        "This is documented practice: one team describes it for its own repository. The team warns that it rests on heavy work on that repository, and may not transfer to yours.",
-        "The idea is not only for code. A cleanup agent can flag skills that nobody uses, templates that drifted from the brand, and duplicate files on a shared drive. A person merges or deletes.",
+        "This is documented practice: one team describes it for its own repository, and merges most such fixes automatically. The team warns that it rests on heavy work on that repository, and may not transfer to yours.",
+        "The idea is not only for code. A cleanup agent can flag skills that nobody uses, templates that drifted from the brand, and duplicate files on a shared drive. Let a person merge or delete.",
       ],
       callout:
         "Pay the debt in small amounts all the time, with agents that follow written principles.",
@@ -120,7 +120,7 @@ export default defineLesson({
       label: "Cleanup agents",
       predict: {
         answer:
-          "Agents. Scheduled agents look for departures from written principles and open small fixes. People check and merge the fixes.",
+          "Agents. Scheduled agents look for departures from written principles and open small fixes that are quick to review.",
         options: [
           "More people, who clean on more days",
           "Agents that clean on a schedule",
@@ -172,7 +172,7 @@ export default defineLesson({
           at: "factory",
           text: "An agent can also propose a change to the factory itself. It cannot make that change. Only a person applies it.",
         },
-        "One study describes this loop in use. Its author designed the factory, and one operator ran it.",
+        "One study describes this loop in use. Its author designed the factory, and one operator ran it. Its support that the rules prevent repeats is weak and self-reported.",
       ],
       callout:
         "Let the factory learn through written rules. Keep changes to the factory itself behind a person.",
@@ -392,7 +392,7 @@ export default defineLesson({
           },
         ],
         question:
-          "The same kind of failure occurs again in new tasks. How can the factory stop the repeat, when no person explains it each time?",
+          "The same kind of failure occurs again in new tasks. How can the factory make the repeat less likely, when no person explains it each time?",
         right: 1,
         wrong: [
           {
@@ -536,7 +536,7 @@ export default defineLesson({
       body: [
         {
           at: "checks",
-          text: `The checks that guard this loop had their own faults. The test harness of the factory found ${fact("m10.own-harness-found")}.`,
+          text: `The checks that guard this loop had their own faults. The own tests of the factory found ${fact("m10.own-harness-found")}.`,
         },
         {
           at: "outside",
@@ -550,19 +550,19 @@ export default defineLesson({
       id: "its-own-checks-miss",
       label: "The checks of the factory miss their own faults",
       predict: {
-        answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}.`,
+        answer: `The independent agent. The own tests of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}.`,
         options: [
-          "The own harness: it knows each part of the factory",
+          "Its own tests: they cover each part of the factory",
           "The independent agent: it starts from outside",
-          "The own harness, when it runs many more cases",
+          "Its own tests, when they run many more cases",
         ],
         question:
-          "The checks of the factory have faults. The factory tests them with its own harness. A second, independent agent also tests them. Which finds more of the faults?",
+          "The checks of the factory have faults. The factory tests them with tests of its own. A second, independent agent also tests them. Which finds more of the faults?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "A harness built inside the factory has the blind spots of the factory. It tests what its builders thought of.",
+            why: "Tests built inside the factory have the blind spots of the factory. They test what their builders thought of.",
           },
           {
             at: 2,
@@ -616,7 +616,7 @@ export default defineLesson({
         `Thus the loop is only as good as its judge. One team compared its judge with human reviews. Agreement was ${fact("m10.judge-agreement")}. The judge recognized good work well, and weak work badly.`,
         {
           at: "person",
-          text: "The team repaired the rubric, not only the model. A person still reviews each edit before it ships. This course found no controlled test that shows a gain from such a loop. Keep it under unproven.",
+          text: "The team repaired the rubric, not only the model. A person still reviews each edit before it ships. The team reported no measured gain for its users yet. Keep such a loop under unproven until you measure it against people.",
         },
       ],
       callout:
@@ -635,11 +635,11 @@ export default defineLesson({
         partly: [
           {
             at: 2,
-            why: "The rubric guides the judge. But the judge is a model and does not follow it exactly, so the agent learns what the judge rewards in fact.",
+            why: "The rubric guides the judge. But the judge is a model and does not follow it exactly, so the loop keeps what the judge rewards in fact.",
           },
         ],
         question:
-          "A loop tunes an agent to the scores of a model judge. Nobody compared the judge with people. What does the agent learn to make?",
+          "A loop tunes the prompt of an agent to the scores of a model judge. Nobody compared the judge with people. What does the tuned agent make?",
         right: 1,
         wrong: [
           {
@@ -697,7 +697,7 @@ export default defineLesson({
         },
         {
           at: "watcher",
-          text: "Amber is a claim of vendors: a factory that watches each stage of the work and improves when it observes itself. This course found no public test of such a loop.",
+          text: "Amber is a claim of sellers: a factory that watches each stage of the work and improves when it observes itself. This course found no public test of such a loop.",
         },
         {
           at: "chooser",
@@ -752,7 +752,7 @@ export default defineLesson({
         script("watcher", {
           at: [3, 0],
           label: "Watches itself",
-          note: "vendor claim",
+          note: "seller claim",
           tone: "amber",
         }),
         link("work", "person", "builder", { label: "work" }),
@@ -779,7 +779,7 @@ export default defineLesson({
           at: "chooser",
           text: "Some ladders of autonomy put it at the top. The system reads signals from use and decides what to build, inside a mission that people set.",
         },
-        "Nobody showed that such a system exists. Tests that could show this level are almost absent.",
+        "We found no public proof that such a system works. Tests that could show this level are almost absent.",
         {
           at: "person",
           text: "This course found no audited example. In the study of the rule loop, people still wrote what to build.",
@@ -844,7 +844,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Cleanup agents and a loop from failure to rule are real, in the reports of the few who operate them. Both keep a person who approves, and the load on that person grows.",
+        "Cleanup agents and a loop from failure to rule are real, in the reports of the few who operate them. The rule loop keeps a person who approves, and the load on that person grows.",
         "The checks of a factory miss their own faults, and an independent tester finds them. Rate a judge against people before a loop tunes to it. A factory that picks its own work is unproven.",
         "One thing held across the whole course. Work became cheap to make, and it stayed hard to prove. So put each rule where its risk needs it: advice, guardrail, check, judge or a person.",
       ],

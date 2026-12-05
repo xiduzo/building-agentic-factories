@@ -371,14 +371,14 @@ export default defineLesson({
         "Each check gives the same answer for the same work. A shared drive has fast checks too: a form that says at once which field is wrong and how to fix it.",
       ],
       callout:
-        "An agent improves when it tries and reads the result. A faster and steadier result lets more tries fit in a run.",
+        "An agent improves its work when it tries and reads the result. A faster and steadier result lets more tries fit in a run.",
       chapter: "technique",
       id: "fast-fixed-checks",
       label: "Fast, fixed checks",
       lever: {
         goal: {
           found:
-            "Twenty tries fit in the time of one full suite. The agent learns from each result, so a fast answer gives it many more chances to correct the change.",
+            "Twenty tries fit in the time of one full suite. Each result enters the context of the agent, so a fast answer gives it many more chances to correct the change.",
           reading: 20,
         },
         kind: "dial",
@@ -680,7 +680,7 @@ export default defineLesson({
           at: "newcomer",
           text: "Look at the list again: one command for setup, fast checks, rules that explain themselves and a short map. A new colleague needs each of them on the first day.",
         },
-        `Teams that describe such lines say the same. One team built these things for its engineers ${fact("m08.built-for-people")}, and the agents could use them directly. That team says that what is good for people is good for agents.`,
+        `Teams that describe such lines say the same. One team built its ready machines for its engineers ${fact("m08.built-for-people")}, and the agents could use them directly. That team says that what is good for people is good for agents.`,
       ],
       callout:
         "The things that help an agent find its way also help a person. The agent only shows the gap sooner.",
@@ -723,11 +723,11 @@ export default defineLesson({
         `The proof is thin. The reports come from the companies themselves. One company warns that its results do not apply to a different repository ${fact("m08.generalize-warning")}.`,
         {
           at: "repo",
-          text: `A ready repository still drifts. An agent copies the patterns that it finds, and this includes the poor patterns. One team first cleaned by hand, ${fact("m08.cleanup-day")}. Now cleanup agents run on a schedule, find drift and propose repairs.`,
+          text: `A ready repository still drifts. An agent tends to copy the patterns that it finds, and this includes the poor patterns. One team first cleaned by hand, ${fact("m08.cleanup-day")}. Now cleanup agents run on a schedule, find drift and propose repairs.`,
         },
       ],
       callout:
-        "A ready repository increases the share of runs that succeed. It does not keep the code healthy by itself.",
+        "By these accounts, a ready repository lets more runs succeed. It does not keep the code healthy by itself.",
       chapter: "trade-off",
       id: "work-that-does-not-finish",
       label: "Real work, and it does not finish",
@@ -769,7 +769,7 @@ export default defineLesson({
         "The same things help people. They cost regular work, and the evidence for them comes from the companies themselves.",
       ],
       callout:
-        "Next: the line runs, and the workspace is ready. Then the invoice for the model arrives. What does one accepted result cost?",
+        "Next: the line runs, and the workspace is ready. Then the bill for the model arrives. What does one accepted result cost?",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

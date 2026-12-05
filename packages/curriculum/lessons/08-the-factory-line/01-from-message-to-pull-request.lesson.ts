@@ -237,7 +237,7 @@ export default defineLesson({
         },
         {
           at: "machine",
-          text: "This is the sandbox from the lesson on sandboxes: a boundary that the system holds. Here the boundary is the whole machine, and it exists for one run only. Thus the agent needs no approval at each step.",
+          text: "This is the sandbox from the lesson on sandboxes: a boundary that the system holds. Here the boundary is the whole machine, and it exists for one run only. It reaches nothing important, so the agent needs no approval at each step.",
         },
       ],
       callout:
@@ -445,7 +445,7 @@ export default defineLesson({
           at: "ready",
           text: "Put a judge between the message and the machine: a small model that reads the request. It gives one of three outcomes. Wait: there is not enough evidence yet. Ask: a person must decide first. Act: start the run.",
         },
-        "Specific requests suit an agent: an error with its trace, a test that fails, a clear rule. A vague complaint does not. Code cannot test if a request is clear, and the judge can be wrong. So when the judge is not sure, it asks.",
+        "Specific requests suit an agent: an error with its trace, a test that fails, a clear rule. A vague complaint does not. Code cannot test if a request is clear, and the judge can be wrong. So its instructions say: when in doubt, ask.",
       ],
       callout:
         "Give an agent only a request that it can act on. With a vague request, the agent still changes something, but not always the right thing.",
@@ -518,7 +518,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A fresh machine is safe because it is empty. To fill it is slow.",
+        "A fresh machine holds nothing from an earlier run. That makes it safer, and slow to fill.",
       chapter: "problem",
       id: "every-run-starts-cold",
       label: "Every run starts cold",

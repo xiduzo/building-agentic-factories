@@ -71,10 +71,10 @@ export default defineLesson({
       body: [
         {
           at: "team",
-          text: "This time the brief removes the reader. A small team sets two rules: no person writes the code, and no person reads it. People write the spec and judge the behavior of the product.",
+          text: `This time the brief removes the reader. A small team sets two rules: ${fact("m10.dark-factory-rules")}. People write the spec and judge the behavior of the product.`,
         },
-        "This design is public. The team that operates it described it, and showed it to a small group of invited guests. Nobody from outside measured its quality. Remember that at each step.",
-        "This brief is software, where the rules allow it. As you saw with light or dark, the rules close the dark end for payments, hiring and public text.",
+        `This design is public. The team that operates it described it, and showed it to ${fact("m10.dark-factory-guests")}. We found no measurement of its quality from outside. Remember that at each step.`,
+        "This brief is software, where the rules allow it. As you saw with light or dark, controls and the law close the dark end for payments, hiring and public text.",
       ],
       callout:
         "If nobody reads, the other proof of the work must carry all the weight.",
@@ -152,7 +152,7 @@ export default defineLesson({
         "Months pass. Each change passes the scenarios. But the scenarios see the behavior of the product today. They do not see if you can still change the code tomorrow.",
         {
           at: "builder",
-          text: "Agents copy the patterns that they find, good or bad. Duplicates and odd structures collect. A line that writes reports does the same: each new report copies the layout and the errors of the last one.",
+          text: "Agents tend to copy the patterns that they find, good or bad. Duplicates and odd structures collect. A line that writes reports can do the same: each new report copies the layout and the errors of the last one.",
         },
         `As with the agent-ready workspace: one team that wrote no code by hand cleaned for ${fact("m08.cleanup-day")}, until that no longer scaled.`,
       ],
@@ -229,13 +229,13 @@ export default defineLesson({
       body: [
         {
           at: "factory",
-          text: "Agents can work on the factory and not on the product. Builders tell of factories, made for any project, that only built themselves.",
+          text: `Agents can work on the factory and not on the product. One builder tells that he made a factory for any project, and ${fact("m10.factory-built-itself")}.`,
         },
         {
           at: "builder",
-          text: "A new model can also break what worked with the old model. Then the agents adjust the factory again and again, and the real work does not start.",
+          text: "He also tells that a new model broke what worked with the old model. The agents adjusted the factory again and again, and the real work did not start.",
         },
-        "These are accounts of single builders about their own systems. Nobody measured how frequently this occurs.",
+        "This is the account of one builder about his own system. Nobody measured how frequently this occurs.",
       ],
       callout:
         "Measure a factory by the product that it ships. Treat a new model as a change that needs its own evals.",
@@ -319,8 +319,8 @@ export default defineLesson({
           at: "team",
           text: "A fault appears that no prompt fixes. A person must open code that nobody read for months, while users wait. The time saved on reading returns as slow repair.",
         },
-        "Reports say that one founder who no longer read the code found it easier to build again from nothing than to repair. We could not check his own words.",
-        "Other people who heard him speak tell that people had to debug the unread code by hand. It is a second-hand report.",
+        `One founder tells this of his own team. It stopped reading the code. Later a fault came that no prompt fixed. He had to read code that nobody read for ${fact("m10.unread-code-months")}, while the site was down.`,
+        "This is one account, by the founder himself. His team reads the code again now. Nobody from outside measured the damage.",
       ],
       callout:
         "Unread code is a debt. You pay it on the day the agents cannot fix their own work.",
@@ -435,11 +435,11 @@ export default defineLesson({
       body: [
         {
           at: "scenarios",
-          text: "Sort what you read. The builders themselves told about the two rules, the holdout scenarios, the score and the imitation services. Single builders told about cleanup and about factories that turned inward. That is first-hand.",
+          text: "Sort what you read. The builders themselves told about the two rules, the holdout scenarios, the score and the imitation services. Single builders told about cleanup, about a factory that turned inward and about the repair of unread code. All of that is first-hand.",
         },
         {
           at: "main",
-          text: "The debugging of unread code is second-hand. Nobody from outside measured the quality, the safety or the cost of a dark factory.",
+          text: "First-hand is not measured. Nobody from outside measured the quality, the safety or the cost of a dark factory.",
         },
         "This lesson joins accounts from several teams. No account shows one factory that had all of these problems.",
       ],
@@ -447,13 +447,13 @@ export default defineLesson({
         "Ask of each factory story: who measured this, and who tells it?",
       chapter: "insight",
       id: "what-is-documented",
-      label: "What the builders documented, and what is second-hand",
+      label: "What the builders told, and what nobody measured",
       scene: scene(
         human("team", {
           at: [0, 1],
           block: "team",
           label: "People",
-          note: "second-hand",
+          note: "one account",
           tone: "amber",
         }),
         instructions("spec", { at: [1, 1], label: "Spec", tone: "neutral" }),

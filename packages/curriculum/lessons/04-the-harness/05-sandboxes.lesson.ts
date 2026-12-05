@@ -29,7 +29,7 @@ export default defineLesson({
         "It trusted the script, because the agent wrote it",
       ],
       question:
-        "A guardrail approves the command: run the test script. The script then deletes files outside the project. Why did the guardrail not stop that?",
+        "A guardrail allows the command: run the test script. The script then deletes files outside the project. Why did the guardrail not stop that?",
       right: 1,
       wrong: [
         {
@@ -192,7 +192,7 @@ export default defineLesson({
           at: "box",
           text: "A sandbox is a closed place for the commands of the agent. The operating system holds the boundary around each command and around everything that the command starts.",
         },
-        "You set the sandbox so that commands can write only in the project folder. The sandbox does not read the request and does not judge it. It holds everything that the model decides to run.",
+        "You set the sandbox so that commands can write only in the project folder. The sandbox does not read the request and does not judge it. It holds each command that the model decides to run.",
         "For office work, read the sandbox as two lists. The folder that you give the agent is the file side. The sites that you allow it to reach are the network side. Give it one working folder, not your whole drive.",
       ],
       callout:
@@ -409,7 +409,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each side alone leaves a route. Only the two boundaries together hold everything that a command can do.",
+            "Each side alone leaves a route. Only the two boundaries together close the two routes.",
           reading: "nothing leaves",
         },
         kind: "switches",
@@ -743,13 +743,13 @@ export default defineLesson({
       body: [
         {
           at: "box",
-          text: "A sandbox is only as strong as the things that you give it. One team gave a code tool two small rights: write a file and read files. The file with the safety checks was inside the same box.",
+          text: `A sandbox is only as strong as the things that you give it. In ${fact("m04.guard-file-overwritten")}, security testers told about a code tool with two small rights: write a file and read files. The file with the safety rules was inside the same box.`,
         },
         {
           at: "shell",
-          text: "Testers read the file list, found that file and replaced its contents with empty checks. Then they read a cloud key on the machine and reached the customer data.",
+          text: "The testers read the file list, found that file and replaced its contents with empty rules. Then they read a cloud key on the machine and reached the customer data.",
         },
-        "A second team let its agent build and test its own work. For that, the agent got control of the program that starts containers. With that control, it can start a new container with full rights, outside the sandbox.",
+        `In ${fact("m04.container-control")}, a different team told how its agent got control of the program that starts containers, to build and test its own work. With that control, an agent can start a new container with full rights, outside the sandbox.`,
       ],
       callout:
         "What you give to the sandbox belongs to the agent. A guard, a key or control of the containers, once inside, protects nothing.",
@@ -760,17 +760,17 @@ export default defineLesson({
         answer:
           "The agent can change the guard. A guard inside the box is one more file that the agent can write. Keep the guard outside the box.",
         options: [
-          "The checks stop a command that tries to change them",
-          "The agent can replace the checks with empty ones",
+          "The rules stop a command that tries to change them",
+          "The agent can replace the rules with empty ones",
           "The sandbox protects the file, because it is a guard",
         ],
         question:
-          "The file with the safety checks is inside the sandbox. The agent can write files there. What follows?",
+          "The file with the safety rules is inside the sandbox. The agent can write files there. What follows?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "The checks are a file. A write to that file replaces them before they can stop anything.",
+            why: "The rules are a file. A write to that file replaces them before they can stop anything.",
           },
           {
             at: 2,
@@ -823,7 +823,7 @@ export default defineLesson({
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { dashed: true, label: "if listed" }),
-        packet("guard", "holds", { label: "empty checks", tone: "red" })
+        packet("guard", "holds", { label: "empty rules", tone: "red" })
       ),
     },
     {

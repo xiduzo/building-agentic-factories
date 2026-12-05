@@ -105,7 +105,7 @@ export default defineLesson({
       body: [
         {
           at: "suite",
-          text: "The group collects tasks with a clear goal and a result that a program can score.",
+          text: "The group collects tasks with a clear goal and a result that can get a score. Most are software tasks, and a program scores most of them.",
         },
         {
           at: "expert",
@@ -186,7 +186,7 @@ export default defineLesson({
           },
           {
             at: 2,
-            why: "The figure already comes from several tries for each task. And nothing here tells you which try is right.",
+            why: "The figure is the success rate of one try. A second try helps only when something tells you which try is right.",
           },
         ],
       },
@@ -343,7 +343,7 @@ export default defineLesson({
       body: [
         {
           at: "suite",
-          text: "The test tasks stand alone. Each task states its goal in full, and a program can score the result.",
+          text: "The test tasks stand alone. Each task states its goal in full, and most results get their score from a program.",
         },
         {
           at: "jobs",
@@ -534,6 +534,13 @@ export default defineLesson({
           "Run each job two times and keep the better result",
           "Cut each job into shorter pieces, each with a check",
           "Write a longer prompt with the full goal of each job",
+          "Give each job to a model with a longer horizon",
+        ],
+        partly: [
+          {
+            at: 3,
+            why: "A longer horizon does increase success at this length. But such a model is possibly not there yet. You can cut the jobs today, and each check shows which results are right.",
+          },
         ],
         question:
           "You need most jobs to succeed, not half of them. Each job is about as long as the horizon. What helps most?",
@@ -729,7 +736,7 @@ export default defineLesson({
         "In the report, the figure doubles in months. Use it for direction, give shorter jobs with checks to the agent, and count your own results.",
       ],
       callout:
-        "Next: a task too long for one context window, done as a chain of fresh windows.",
+        "Next: a task too long for one window, done as a chain of runs with fresh contexts.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

@@ -48,6 +48,7 @@ export default defineLesson({
         "When the agent reports that it checked the source",
         "When a judge reads the report and passes it",
         "When a person or a tool finds it in the source",
+        "When a second run of the agent gives the same figure",
       ],
       question:
         "A report from an agent quotes a figure and names a source. When is the figure more than a claim?",
@@ -60,6 +61,10 @@ export default defineLesson({
         {
           at: 1,
           why: "A judge that reads only the report cannot see the source.",
+        },
+        {
+          at: 3,
+          why: "A model can write the same wrong figure two times. The same figure in two runs is not proof. Only the source shows it.",
         },
       ],
     },
@@ -99,7 +104,7 @@ export default defineLesson({
           at: "judge",
           text: "You ask a second model to grade the draft from one to ten. A model that passes or fails work is a judge. It says seven. The next draft is very different, and it also gets a seven.",
         },
-        "A score hides the reason. Is a price wrong, or the tone? Nobody can say what makes a draft a seven and not a six. A judge that is not sure picks a number in the middle.",
+        "A score hides the reason. Is a price wrong, or the tone? Nobody can say what makes a draft a seven and not a six. The scores of a judge frequently collect around a few middle numbers.",
       ],
       callout:
         "A score from one to ten tells you how much the judge liked the work. It does not tell you what to fix.",
@@ -117,7 +122,7 @@ export default defineLesson({
         partly: [
           {
             at: 2,
-            why: "A judge that is not sure does pick a number in the middle. But a seven from a sure judge also does not say what to fix.",
+            why: "The scores of a judge do frequently collect in the middle when a draft is hard to grade. But a seven for a clear draft also does not say what to fix.",
           },
         ],
         question:
@@ -349,16 +354,16 @@ export default defineLesson({
       body: [
         {
           at: "judge",
-          text: "A judge has biases of its own. It prefers the first of two options, the answer that agrees with the asker and the longer answer. It is also kind to work from a model of its own family.",
+          text: "A judge has biases of its own. In tests, judges frequently preferred the first of two options, the answer that agrees with the asker and the longer answer. They were also kind to work from a model of their own family.",
         },
         `One team checked the decisions of its judge by hand. The judge was right ${fact("m05.judge.right-on-checked-steps")}.`,
         {
           at: "reviewer",
-          text: `One bank scored complaint summaries with a judge and with people: ${fact("m05.judge.bank-scores")}. The judge was generous, and its scores did not follow the scores of the people.`,
+          text: `One bank scored complaint cases with a judge and with people: ${fact("m05.judge.bank-scores")}. The judge was generous, and its scores did not follow the scores of the people.`,
         },
       ],
       callout:
-        "Test the judge too. Use a judge from another model family, and swap the order of options. Suspect a judge that agrees with people every time.",
+        "Test the judge too. Swap the order of options, and try a judge from another model family. Suspect a judge that passes almost all work.",
       chapter: "problem",
       id: "the-judge-has-biases",
       label: "The judge has biases of its own",
@@ -548,7 +553,7 @@ export default defineLesson({
       body: [
         {
           at: "past",
-          text: "You can also build a case from a known answer. Take a contract that legal signed. Remove one clause on purpose. The review agent must report that a clause is missing.",
+          text: "You can also build a case from a known answer. Take a contract that legal signed. Remove one clause on purpose. The contract-review agent must report that a clause is missing.",
         },
         {
           at: "tieout",
@@ -913,7 +918,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Most office work has no check: no code can test it. A judge can pass or fail it, but a score from one to ten does not say what to fix.",
+        "Much office work has no check: no code can test it. A judge can pass or fail it, but a score from one to ten does not say what to fix.",
         "Give the judge a rubric of yes-or-no items. A judge can be wrong, generous or fooled, so compare it with the labels of a person, and let a person read a sample. Where code can test a part, such as a total, use a check.",
         "A figure or a citation is a claim until someone opens the source. Plant known answers that a check can find.",
       ],
