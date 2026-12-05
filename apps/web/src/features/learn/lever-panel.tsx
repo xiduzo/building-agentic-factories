@@ -7,12 +7,12 @@ import type {
   Switches,
 } from "@factories/curriculum/schema";
 import { Label } from "@factories/ui/components/label";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@factories/ui/components/radio-group";
 import { Slider } from "@factories/ui/components/slider";
 import { Switch } from "@factories/ui/components/switch";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@factories/ui/components/toggle-group";
 import { cn } from "@factories/ui/lib/utils";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
@@ -209,6 +209,31 @@ function DialControl({
   );
 }
 
+/**
+ * One option of a choice: a full-width row, so a long label wraps inside its
+ * own row. The picked row stands solid, like a switch that is on.
+ */
+function ChoiceLine({
+  index,
+  label,
+}: {
+  readonly index: number;
+  readonly label: string;
+}) {
+  return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the radio is inside the label
+    <label className="has-data-checked:border-foreground bg-muted text-muted-foreground has-data-checked:bg-background has-data-checked:text-foreground has-focus-visible:ring-ring/50 flex min-w-0 cursor-pointer items-center gap-3 border px-3 py-2.5 transition-colors has-focus-visible:ring-3">
+      <RadioGroupItem
+        className="data-checked:border-signal data-checked:bg-signal"
+        value={index}
+      />
+      <span className="min-w-0 flex-1 text-sm leading-snug font-medium text-pretty">
+        {label}
+      </span>
+    </label>
+  );
+}
+
 /** A few options, of which the learner picks one. */
 function ChoiceControl({
   lever,
@@ -221,9 +246,8 @@ function ChoiceControl({
 }) {
   const [picked, setPicked] = useState(lever.start);
   const change = useCallback(
-    (next: readonly string[]) => {
-      const [value] = next;
-      const at = value === undefined ? undefined : Number(value);
+    (next: unknown) => {
+      const at = typeof next === "number" ? next : undefined;
       setPicked(at);
       onMove({ kind: "choice", picked: at });
     },
@@ -237,24 +261,16 @@ function ChoiceControl({
   return (
     <>
       <p className={PROMPT}>{lever.prompt}</p>
-      <ToggleGroup
+      <RadioGroup
         aria-label={lever.prompt}
-        className="w-full flex-wrap"
+        className="gap-2"
         onValueChange={change}
-        spacing={0}
-        value={picked === undefined ? [] : [String(picked)]}
-        variant="outline"
+        value={picked ?? null}
       >
         {lever.options.map((option, index) => (
-          <ToggleGroupItem
-            className="aria-pressed:bg-foreground aria-pressed:text-background h-auto min-h-10 flex-1 rounded-none py-2 whitespace-normal"
-            key={option.label}
-            value={String(index)}
-          >
-            {option.label}
-          </ToggleGroupItem>
+          <ChoiceLine index={index} key={option.label} label={option.label} />
         ))}
-      </ToggleGroup>
+      </RadioGroup>
       <Outcome lever={lever} shown={readChoice(lever, picked)} />
     </>
   );
