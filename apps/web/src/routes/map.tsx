@@ -208,15 +208,16 @@ function Legend() {
 
 function CourseMap() {
   return (
-    <main className="w-full pb-24">
-      <header className="border-foreground border-b">
+    <main className="w-full flex-1">
+      {/* Sticks under the site header (h-16 and its border). */}
+      <header className="border-foreground bg-background sticky top-[calc(4rem+1px)] z-10 border-b">
         <div className="mx-auto flex max-w-[820px] flex-wrap items-end justify-between gap-6 px-6 pt-12 pb-8">
           <h1 className="sr-only">The course</h1>
           <YourProgress modules={MODULES} />
           <Legend />
         </div>
       </header>
-      <div className="mx-auto max-w-[820px] px-6">
+      <div className="mx-auto max-w-[820px] px-6 pb-24">
         {LEVELS.map((level) => {
           const onLevel = MODULES.filter(
             (module) => module.level === level.number
@@ -227,7 +228,7 @@ function CourseMap() {
               key={level.number}
             >
               <h2 className="flex items-end gap-5">
-                <span className="font-display text-6xl leading-[0.85] font-bold">
+                <span className="font-display text-6xl leading-[0.85] font-bold slashed-zero tabular-nums">
                   <span className="sr-only">Level </span>
                   {level.number}
                 </span>

@@ -11,7 +11,6 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import Footer from "@/components/footer";
 import type { orpc } from "@/utils/orpc";
 import Header from "../components/header";
 import { THEME_SCRIPT } from "../components/theme-toggle";
@@ -55,10 +54,6 @@ function RootDocument() {
   const inLesson = useRouterState({
     select: (state) => state.matches.some((match) => match.routeId === LESSON),
   });
-  // The home page is one screen: the hero, with no footer under it.
-  const atHome = useRouterState({
-    select: (state) => state.location.pathname === "/",
-  });
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -70,10 +65,9 @@ function RootDocument() {
         ) : (
           <div className="flex min-h-svh flex-col">
             <Header />
-            <div className="flex-1">
+            <div className="flex min-h-0 flex-1 flex-col">
               <Outlet />
             </div>
-            {atHome ? null : <Footer />}
           </div>
         )}
         <Toaster richColors />

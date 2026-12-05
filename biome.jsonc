@@ -16,7 +16,10 @@
     {
       // Components installed from the shadcn registry. We take them as they
       // come, so an update stays a clean replacement.
-      "includes": ["packages/ui/src/components/**"],
+      "includes": [
+        "packages/ui/src/components/**",
+        "packages/ui/src/styles/typeset.css"
+      ],
       "linter": { "enabled": false }
     },
     {

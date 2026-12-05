@@ -2,10 +2,7 @@ import { Button } from "@factories/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ThemeToggle } from "./theme-toggle";
 
-const LINKS = [
-  { label: "Course", to: "/map" },
-  { label: "Practice", to: "/practice" },
-] as const;
+const LINKS = [{ label: "Course", to: "/map" }] as const;
 
 /**
  * The page header. It has the frame of every page, at most 1920px wide, so
@@ -41,15 +38,6 @@ export default function Header() {
               {label}
             </Button>
           ))}
-          <Button
-            className="text-muted-foreground"
-            nativeButton={false}
-            render={<Link to="/login" />}
-            size="sm"
-            variant="ghost"
-          >
-            Sign in
-          </Button>
           <ThemeToggle />
         </nav>
       </div>
