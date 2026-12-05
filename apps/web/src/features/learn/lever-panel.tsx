@@ -30,11 +30,7 @@ import {
   readSwitches,
   say,
 } from "./lever";
-
-const LABEL =
-  "text-signal font-mono text-[11px] font-bold uppercase tracking-wider";
-const PROMPT =
-  "font-display text-lg leading-snug font-bold tracking-tight text-pretty";
+import { LABEL, PROMPT } from "./words";
 
 /** What the learner does with each kind of lever. */
 const HINT: Readonly<Record<Lever["kind"], string>> = {

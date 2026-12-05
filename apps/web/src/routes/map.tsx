@@ -117,6 +117,21 @@ function ModuleList({ module }: { readonly module: Module }) {
           {module.title}
         </span>
       </h3>
+      <div className="grid gap-1.5 border-b py-3">
+        <p className={cn(LABEL, "tracking-wider uppercase")}>
+          After this module you can
+        </p>
+        <ul className="grid gap-1 text-sm text-pretty">
+          {module.outcomes.map((outcome) => (
+            <li className="flex gap-2" key={outcome}>
+              <span aria-hidden="true" className="text-muted-foreground">
+                –
+              </span>
+              {outcome}
+            </li>
+          ))}
+        </ul>
+      </div>
       <ItemGroup className="gap-0">
         {module.lessons.map((entry) => {
           const lesson = findLesson(entry.id);
