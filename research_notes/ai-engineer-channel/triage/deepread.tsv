@@ -1,0 +1,445 @@
+n	id	lessons	title	reason
+2	OU0iA4Xo3Xw	25,39	Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory	factory or pipeline production case
+3	Hs6nyeN5-bw	48,30	Fighting Slop — Ankit Jain, Aviator	review, verification or spec pattern
+5	hUCn9ZnXujQ	5,6	Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM	general pattern for mapped lessons
+9	L7hEflQAQeg	8	Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath	general pattern for mapped lessons
+10	TI9MiZJnFSg	new	Building World-Class GTM into an Agent — Mihail Eric, Monaco	new topic: Sales GTM agent
+12	cjiIvQqN5eI	36,34	Proactive Agent Engineering — Sydney Runkle, LangChain	general pattern for mapped lessons
+13	6zJIyE-Wy_8	53,48	I'm more productive, but I've never felt so tired. — Scott Tolinski, @syntaxfm	general pattern for mapped lessons
+17	K5_ST-kMrvY	4,47	Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean	general pattern for mapped lessons
+19	bFcob2p6u3A	new	Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI	new topic: Ambition when execution is free
+20	1S4hx3wgvBE	54,57	Stop Building Software Factories — Justin McCarthy, Diffusion	factory or pipeline production case
+21	wrfbI5eyLAI	41,37	1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic	general pattern for mapped lessons
+23	TvsF67C2F54	48,23	How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic	general pattern for mapped lessons
+24	SRhXgeNluIk	57,44	Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town	factory or pipeline production case
+25	-NFMsM2y0Vk	44,48	12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory	factory or pipeline production case
+26	JNexz3Tbiu8	46,44	Build the Workshop Before the Software Factory — Armin Ronacher, Earendil	factory or pipeline production case
+28	MDI81OaZAD4	new	How to build an agent that builds the culture — Zach Bruggeman, Ramp	new topic: Agent building company culture
+29	0LeT996Hz3E	44,47	Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp	general pattern for mapped lessons
+30	xRJMiaUoD_8	8,24	The Sweet Side of the Bitter Lesson — Thariq Shihipar, Independent	general pattern for mapped lessons
+35	IPh9YsWvDQk	23,39	New Ways of Working with Codex — Dominik Kundel & Charlie Guo, OpenAI	general pattern for mapped lessons
+38	O_zcc6Xl12g	48,30	All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI	general pattern for mapped lessons
+39	vlfCjWuv4es	12,13	Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic	general pattern for mapped lessons
+41	yzx4IuEh_tU	13,14	Your SKILL.md Is 70% Stuff the Model Already Knows - Nikolay Petrov, Intel	context engineering pattern
+43	D_4Rn6uLdQM	26,43	225,000 Lines of Tests, Written and Merged by Agents - Kush Agrawal, Duolingo	general pattern for mapped lessons
+45	iK9gmxXyBR0	new	Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline	new topic: Problems that survive AI coding
+46	hFNbPmzzcEs	8,44	Your Agent Doesn't Need an LLM for Every Decision - Raymond Weitekamp, OpenProse	general pattern for mapped lessons
+47	DxP5aW4VknQ	38,39,40	Your Sub-Agents Are a Distributed System. Treat Them Like One. - Girish Konda, Microsoft	multi-agent or long-running pattern
+48	fTUinMqA1XQ	37,40	Your Team's Agents Are All Shipping to the Same Code at Once - Patrick Debois, Tessl	general pattern for mapped lessons
+49	3Krz7Rdd4JI	39,10	Every Company Is Building Agents That Can't Work Together - Justin Schroeder, Standard Agents	general pattern for mapped lessons
+50	gbeuC0ud1p4	26,28	Your PR Says the Tests Passed. Prove It. - Stephen Chin & Cassandra Chin	general pattern for mapped lessons
+53	_NBx2NNOuA4	new	Give Your On-Call Its Own AI Teammate - Swaapnika Motapothula, Chinmay Gandhi & Vlad Tsvang, Meta	new topic: AI teammate for on-call
+56	ktbAVYsAxpk	45,56	The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey	failure story or breakage lesson
+57	MQiojLnK-E0	49,48	60% of Our Data PRs Now Merge With No Human Review - Chetas Joshi, Robinhood	review, verification or spec pattern
+58	yH7_SIIgI-Y	34,31	An Agent That Fixes Its Own Mistakes - Saloni Gandhi & Ziwei Guo, LinkedIn	failure story or breakage lesson
+61	BTtyguoPvBU	37,41	How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle	general pattern for mapped lessons
+65	WWIFiQi9U4w	22,18	The One Thing Every AI Agent Framework Agrees On - Mislav Ivanda, Daytona	security or trust pattern
+66	KdG9OSOtJOA	47,41	Why No One Agrees on What Their AI Tokens Cost - Pratyusha Duvvuri, Cisco	cost and context economics
+69	nKjPBAw_N_0	58,44	How to Build a Software Factory That Improves Itself - Zach Lloyd, Warp	factory or pipeline production case
+70	Enn9dVrRXAo	46,12	Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta	general pattern for mapped lessons
+73	Xw9utONfhIY	25,46	What Your Coding Agent Can't See in the Code - Tom Moor, Linear	context engineering pattern
+74	hX140a5klW0	48,40	AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber	general pattern for mapped lessons
+76	6TjFjHPjVH0	44,48	I Let Agents Refactor My Codebase for 3 Weeks. Then I Read the Code. — Keiji Kanazawa, Microsoft	review, verification or spec pattern
+81	BT1Mo-fD-g0	23,21	Your Coding Agent Can't Undo Its Own Mistakes - Tanmay Sah & Dolly Sah	failure story or breakage lesson
+83	_0SQh8a1Osk	22,9	Don't Vibe Code Your Agent Infrastructure - Akshat Bubna, Modal	general pattern for mapped lessons
+86	maitMe9HCvw	47,4	How to Get Frontier Coding Results at 70% Lower Cost - Nouha Dziri, Cohere	cost and context economics
+89	pz74r-4dGfQ	28,31	Your AI Agent Is Hiding Its Mistakes From You - Ben Holmes, Warp	failure story or breakage lesson
+90	ys6YQ2yfBpM	3,12	Your Old Prompts Are Making Claude Worse - Lance Martin, Anthropic	general pattern for mapped lessons
+92	y9Sg--RDtks	new	When we can do anything, do we still know what we want? — Ryo Lu	new topic: Knowing what we want
+93	EtZwTYahfek	10,12	7 Things Your AI Coworker Needs - Philipp Schmid, Google DeepMind	general pattern for mapped lessons
+97	YqJ4asgj1R8	52,20	Stop Giving Your AI Agents API Keys - Kim Maida, Keycard & Mason Egger, Temporal	general pattern for mapped lessons
+98	zLc8zeGeNaY	27,31	How Netflix Evaluates AI When There's No Right Answer - Cameron Wolfe, Netflix	eval or measurement evidence for lessons
+101	V2UqEUA8NjM	19,49	Stop Making Your Customers Click Approve - Emil Chetty, Wise	general pattern for mapped lessons
+105	-uBABM2AuFg	49,52	Don't Approve the AI Model. Approve the App - Doneyli De Jesus, Langfuse	general pattern for mapped lessons
+108	JGtkTjn4120	48,53	Why AI Makes You 100x Faster but Not Your Company - Mitchell Troyanovsky, Basis	general pattern for mapped lessons
+109	prGP0huECPo	3,47	Without Caching, Your AI Agent Costs 10x More - George Cameron, Artificial Analysis	cost and context economics
+111	XIHZpZtYCzo	22,45	Your AI Agents Shouldn't Care Where They Run - Nikhil Harithas, Factory	factory or pipeline production case
+115	JxNCuXkSWyQ	52,21	A Valid Key Let an AI Agent Delete Production - Sagar Batchu, Speakeasy	general pattern for mapped lessons
+116	-X3yXTwGs9A	48,30	AI Writes Code Faster Than Your Team Can Review It - Andrew Norrish, Sourcegraph	review, verification or spec pattern
+122	7WUzHIF32vA	27,51	If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com	failure story or breakage lesson
+123	LnQce-eHm8k	20,52	Your AI Agent Wants Your Data. Here's How to Lock It Down - Jeff Smith, Oracle	general pattern for mapped lessons
+124	1_lX0m64-aI	16,24	Everyone Has the Same AI Models. Here's What Sets Agents Apart - Richmond Alake, Oracle	general pattern for mapped lessons
+129	8vDzncmzxyg	12,16	Your AI Agent Starts Every Session Like a New Hire - Killian Carlsen-Phelan, Sonar	context engineering pattern
+133	wP3P89YB9fA	30,48	Catch the Bugs Your Code Review Misses - Killian Carlsen-Phelan & Taylor Luttrell-Williams, Sonar	review, verification or spec pattern
+136	mJ7q8CuVmbw	45,31	We Trust AI Agents That Break Every Day - Shy Ruparel, Temporal	failure story or breakage lesson
+138	AnsXWH2_EBU	48,40	How Anthropic Merges 30,000 Code Changes a Day - Manish Kapur, Sonar & Addy Osmani, Anthropic	general pattern for mapped lessons
+143	YIhvrvHtonk	24,31	We Kept Rebuilding Our AI Agent. Here's What Survived - Fuad Ali, Arize AI	general pattern for mapped lessons
+144	dAoOYFx7ZYw	22,9	Stop Giving Your Agent Tools. Give It a Sandbox - Mikyo King, Arize AI	security or trust pattern
+145	iniryju23Sk	45,49	What a $900M Bank Error Teaches Us About AI Agents - John Feminella, Two Sigma	general pattern for mapped lessons
+146	h8jgniNJcbQ	18,52	Why Are We Still Governing AI Agents Like Software? - Tim Tyler, Gravitee	general pattern for mapped lessons
+147	BgLdvF7Qkh8	52,20	300 Agents, 60 People: How We Secured Our Own AI Agents - Aiden Sochowski, Runlayer	general pattern for mapped lessons
+149	UGuNt2_Oz8s	31,58	Agents That Self Improve While You Sleep - Fuad Ali, Arize AI	general pattern for mapped lessons
+150	kRJjSOYqW0I	27,31	How to Test Your Agents on Real Tasks With Harbor - Xander Song, Arize AI	general pattern for mapped lessons
+151	4UtrRVtUN_g	30	How to Build an AI Code Review Agent - Daksh Gupta, Greptile	review, verification or spec pattern
+152	Y_p3y6zP5QE	39,36	Build Your Own Team of Managed Agents - Jack Wotherspoon, Google DeepMind	general pattern for mapped lessons
+154	gv4w23xYj-0	27,31	How to Write Your First AI Eval - SallyAnn DeLucia, Arize AI	eval or measurement evidence for lessons
+156	u_jvuCjuvEk	20,52	Can Your AI Analyst Keep a Secret? - Aaron Linsky, Bridgewater & Nikhil Benesch, turbopuffer	general pattern for mapped lessons
+158	dZgA6btnb_s	27,26	Do Not Let Models Invent Numbers - Vinoo Ganesh, Kepler	general pattern for mapped lessons
+160	kspZP5BgkEU	53	AI Writes the Code. So What's Left for Engineers? - Laurie Voss, Arize AI	general pattern for mapped lessons
+161	v5tm5EAzsAs	31,24	Your Agent Fix Just Broke Something Else - Sofia Jakovcevic, Arize AI	failure story or breakage lesson
+165	oP2WLFpMoDY	32,34	Inside Arca's Long-Horizon Agents That Run the Business - Aman Singh, Arca	multi-agent or long-running pattern
+166	5O6jLtoeKrg	20,52	Real AI Agent Attacks and What Would Have Stopped Them — Andrey Rybka, Bloomberg	general pattern for mapped lessons
+172	A3FL_zTQKU0	31,27	Don't Trust Your AI Agents. Test Them Like a Scientist — Stephanie Jarmak, Omni Analytics	security or trust pattern
+178	CFbnVpSsDFQ	new	The AI Content System Behind 200M Views — Sarah Chieng, Cerebras & Cova Lee, OpenAI	new topic: AI content system
+179	bU5gDVyu_28	46,48	Does Code Quality Still Matter? It Depends on This — Max Kanat-Alexander, Capital One	general pattern for mapped lessons
+182	YvQ4BVTWfHI	47,32	Is a Faster Model Actually Faster? Test the Whole Job — Morgan Suo, MiniMax	general pattern for mapped lessons
+188	_4Ph2dhmUFI	32,49	How to Know When an AI Agent Can Work Unsupervised — Evan Kormos, Coinbase	general pattern for mapped lessons
+189	7Y4sbZgBdnc	5,24	Is the Agent Harness Dead? — Jediah Katz, SpaceXAI	general pattern for mapped lessons
+194	-AOxpwVeIWw	new	Why AI Agents Still Won't Pay for Anything — Jan Curn, Apify	new topic: Agents and payments
+197	obfPzbapMIM	27,49	Evals for High-Stakes AI Agents — Doneyli De Jesus & Annabell Schäfer, Langfuse	eval or measurement evidence for lessons
+198	q4WC4TowkBo	7,26	Teach Your Agent to Prove It's Done — Nick Nisi & Zack Proser, WorkOS	general pattern for mapped lessons
+199	IavxrdVnwXM	20,52	An AI Agent Got Its User Banned From Resy — Keycard, JPMorgan Chase & AAuth	general pattern for mapped lessons
+200	SHMCGrNJJGc	27,31	How to Know If Your AI Agent Is Any Good: Evals With Phoenix & Claude — Laurie Voss, Arize AI	eval or measurement evidence for lessons
+201	Ti-BmGU1_mQ	47,41	The AI Bill Is Too Damn High: Tokenomics 101 — Eugene Cheah, Featherless AI	cost and context economics
+204	kiClTcJUnhc	37,41	Why One AI Agent Isn’t Enough (And How to Run 1,000) - CJ Avilla & Harrison Stall, Anthropic	general pattern for mapped lessons
+208	Wb2v9Phhnns	46,22	Your AI Isn’t the Problem. Your Infrastructure Is. — Jiachen Jiang, Coder	general pattern for mapped lessons
+213	gDRCpTMCqEU	new	What Technical Due Diligence Finds When the Deck Says “70% Automated” — Soukaïna Abelhad	new topic: Due diligence on automation claims
+219	dYh7TQkuYFE	29,30	I Believe Everything My Agents Tell Me: Three Levels of Review — Corey Gallon, Rexmore	review, verification or spec pattern
+224	ws9XcGGPBDk	20	Your Agent Is a Lethal Trifecta (And What to Do About It) — Kim Maida, Keycard	security or trust pattern
+227	FGftGOzfohc	5,34	Build a Research Agent with Claude Managed Agents (Part 2 of 4) — Anthropic	general pattern for mapped lessons
+229	qJtcEDc_WJU	34,36	Scheduled Agents, Dreaming and Q&A: Claude Managed Agents (Part 3 of 4) — Anthropic	general pattern for mapped lessons
+230	mBNVKkyfnE0	new	The Next Trillion Internet Users Still Don’t Have an Identity — Adi Singh, AgentMail	new topic: Identity for agents
+231	Uv0nAf_7tyU	5,22	Decoupling the Brain from the Hands: Claude Managed Agents (Part 1 of 4) — Anthropic	general pattern for mapped lessons
+236	iH_wV8BbS24	22	Sandboxes Aren't Optional: 4 Ways to Isolate Coding Agents — Robert Brennan, OpenHands	security or trust pattern
+237	EEt3ZSG4a1s	new	Hiring Employable Agents + Startup Battlefield Finals — Howie Liu, HyperAgent	new topic: Hiring agents like employees
+244	aV_vgUSatqs	9	Burn Your Flags: Interactive CLIs for Agents — Mark Lummus & Navinkumar Patil, PayPal	general pattern for mapped lessons
+249	_zUp6y9bDU8	13,31	Let Your Agent Cook: Using Skills to Evaluate and Improve Your App — Ankur Duggal, Arize AI	eval or measurement evidence for lessons
+256	-AKPRSYccJc	44,26	How to Build Quality Gates into Agentic Coding Workflows — Nnenna Ndukwe, Qodo AI	general pattern for mapped lessons
+257	fnuNVFgLjHA	31,58	Building Self-Learning Loops for Your Agent — Fuad Ali, Arize AI	general pattern for mapped lessons
+260	ojJXgXLUQFc	42,44	The SDLC You Build Yourself — Andy Wong, Andrei Bocan & Shane Wolf, Atlassian	general pattern for mapped lessons
+264	KhRjivBSwiw	15,16	The Data Context Layer for Agents — Yoni Michael & Brandon Callender, Typedef	context engineering pattern
+268	LJ2a9nX3vlo	15	RAG Needs a Map: Using GraphRAG to Retrieve Connected Context — Nyah Macklin, Neo4j	eval or measurement evidence for lessons
+276	b9UhZkKjX_A	39,10	From Your Laptop to the Pipeline: Scaling Custom Agents with GitHub Copilot	factory or pipeline production case
+277	abw_m-DRi1k	20	The Lethal Trifecta Is Already on Your Laptops — Michael Patterson, Coder	security or trust pattern
+280	cSz7aL2nl2U	15,16	Why Your Company Needs a Context Graph (and How to Build It) — Gil Feig, Merge	context engineering pattern
+281	6qkzlT962es	48,30	Generation Is Cheap, Review Is Expensive: How to Stop Shipping AI Slop — Gabriel Martinez, G2i	review, verification or spec pattern
+282	BIhiYL4U9_M	16	From Context to Memory: Your Agents Need a Real Memory Layer — Anders Swanson, Oracle	context engineering pattern
+283	3wj6sgbi1YA	9	Designing CLIs for Agents, Not Humans — Pedro Lopez, Airbyte	general pattern for mapped lessons
+284	9WiBJRO84yY	5,6	Building on the Codex Harness — Dominik Kundel, OpenAI	general pattern for mapped lessons
+285	E3KbFLAGD6A	25	Stop Prompting — Greg Pstrucha, Sentry	general pattern for mapped lessons
+287	Emo5FGGY-wM	45,7	Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab	failure story or breakage lesson
+293	jJQoVkd5yLg	9,10	Why We Deleted Our MCP Server and Rebuilt It — Abhi Arya, Reducto	general pattern for mapped lessons
+296	DrfyORO8RqA	2,16	Why Bigger Context Windows Won't Save Your Agent — Elizabeth Fuentes Leone, AWS	failure story or breakage lesson
+298	exiwa9QbQXI	42,43	The Software Factory: From Bug Report to Production Code — Davis Palmie, Factory	factory or pipeline production case
+299	toq-jyGLZDk	39,10	Why Your AI Agents Can't Talk to Each Other (Yet) — Vlad Luzin, BAND	general pattern for mapped lessons
+300	oWTEiYpxl80	22	Why AI Agents Should Have Their Own Sandbox — Philipp Schmid, Google DeepMind	security or trust pattern
+302	u-o0sW9nwmk	13,14	From 36% to 100%: How Self-Improving Agents Write Their Own Skills — Rafal Wilinski, Runlayer	context engineering pattern
+303	X4w2Pkz5tDY	15	Grep or Embeddings? Agentic Search Over Company Documents — George He, LlamaIndex	general pattern for mapped lessons
+305	eXA2tjRZIbY	18,24	The 6 Pillars of an Agentic Harness for Production — Varun Krovvidi, Resolve AI	general pattern for mapped lessons
+309	TeErpYBUIeM	31,58	The Self-Improving OSS Agent Stack — Marc Klingen, Langfuse	general pattern for mapped lessons
+310	X6l4lpA0_NY	44,55	Harness Engineering: How to Build a Software Factory — Dru Knox, Tessl	factory or pipeline production case
+311	FwiS44-xyYw	23,39	Cooking with Codex — Charlie Guo & Gabriel Chua, OpenAI	general pattern for mapped lessons
+316	xLxhT2ZI7UM	27,31	Your LLM Judge Is a Confident Liar: Building Better Verifiers — Browserbase	review, verification or spec pattern
+319	qZj7sqmidqA	27,51	From Vibes to Production: Evaluating and Shipping AI Agents That Work 101 — Laurie Voss, Arize AI	eval or measurement evidence for lessons
+323	fz6-NS7qpZc	22	How I Learned to Stop Worrying and Love the Sandbox — Matt Brockman, E2B	security or trust pattern
+324	NdrSPm6NCdk	27,51	Evals in AI: A Deep Dive — Tejas Kumar, IBM	eval or measurement evidence for lessons
+326	T3SS931wU0I	15	Agentic Search vs Vector Search for Coding Agents: We Ran the Eval — Braintrust	eval or measurement evidence for lessons
+331	jc3kbZkuHTo	36	The Human Is an Async API — Melanie Warrick, Temporal	general pattern for mapped lessons
+340	rTojoVotlD8	31,27	Your LLM App Returned 200 OK. It Was Still Wrong. — Marina Petzel, Datadog	failure story or breakage lesson
+341	OE_lLNCNfQo	22,23	YOLO Mode, Safely: MicroVM Sandboxes for Any Agent — Rowan Christmas, Docker	security or trust pattern
+342	y-OVWZD4j6U	32,49	The 5 Levels of Self-Driving Production — Eric Schwartz, Traversal	general pattern for mapped lessons
+345	5xi_S1f9sDU	27,45	Why 99% Accurate Browser Agents Still Fail — Derek Meegan, Browserbase	failure story or breakage lesson
+348	pAnLpiAG6Es	10,9	MCP Doesn't Suck. Your Agent Does. — Jan Čurn, Apify	general pattern for mapped lessons
+350	Se8jHLliLXE	53,48	The State of AI in Software Development: Data from 400+ Orgs — Justin Reock, DX	general pattern for mapped lessons
+352	_mi3alkqy4s	29,30	The Death of the Code Review: What the Data Actually Says — Laurie Voss, Arize AI	review, verification or spec pattern
+353	UOcHfR3_tys	39	Your Agents Are in Solitary Confinement: Why MCP & A2A Aren't Enough — Vlad Luzin, Band	general pattern for mapped lessons
+355	buHC7bQE1X4	24	Get Out of the Model's Way — Kevin Hou, Google Antigravity	general pattern for mapped lessons
+356	tUPPVhBBcoM	54,57	Software Engineering Is Becoming Factory Engineering — Zach Lloyd, Warp	factory or pipeline production case
+358	TRfzFJCJ7ZE	37,54	Orchestras, Not Factories: How the Fastest Builders Work — Charlie Holtz, Conductor	factory or pipeline production case
+360	HvboD89DyQ8	54,55	No, That's Not a Software Factory — Ryan Cooke, WorkOS	factory or pipeline production case
+361	vGCJ7diEtrw	54,55	What It Actually Takes to Build a Software Factory — Tereza Tížková, Factory	factory or pipeline production case
+362	YIVkERhy8xo	48,36	We're the bottleneck, but we don't have to be — Ido Salomon, AgentCraft	general pattern for mapped lessons
+363	TN3mj92oZ8I	58,44	Building Self-Improving Agent Software Factories — Suraj Gupta, Warp	factory or pipeline production case
+366	x4e5O9zN0TE	32,31	Long-Horizon Agents Need Experiments, Not Just Prompts — Erina Karati	multi-agent or long-running pattern
+370	7taOQBfjDyE	6,34	The Loop Is the Product — Roland Gavrilescu, Introspection	review, verification or spec pattern
+371	LlgiOCmFG_w	48,29	Fixing the PR Bottleneck — Matt Pocock, AIHero	general pattern for mapped lessons
+388	RQi7x-navxU	15	Building the Document Context Layer for AI Agents — Jerry Liu, LlamaIndex	context engineering pattern
+389	SQMCtZX3trg	13,14	The Dark Arts of Skill Engineering — Paul Bakaus, Renaissance Geek (Impeccable)	context engineering pattern
+399	xs-ob87TTzg	16,15	Total Recall: Agent Memory and Harness Engineering — Ignacio Martinez, Oracle	context engineering pattern
+401	r9OwPx_HoV0	15	Stop Chunking Like It's 2022 — Yuval Belfer, AI21 Labs	eval or measurement evidence for lessons
+405	O84lhGc1OOI	15,10	If we want them to do Knowledge Work, design them as Knowledge Agents — Benjamin Clavié, Mixedbread	eval or measurement evidence for lessons
+408	fZH97QHHYjY	15	The unreasonable effectiveness of BM25 for agentic search — Jo Kristian Bergum, Hornet.dev	general pattern for mapped lessons
+410	Zd5b40Jbp_k	36,19	Act, Confirm, or Stop? Smarter behavior for AI assistants, wearables & robots — Amit Desai, Roku	general pattern for mapped lessons
+413	vblnYHzBgS4	new	5 Voice Agent Failure Modes You'll Hit in Week One — Venky B, Plivo	new topic: Voice agent failure modes
+414	qStB9GbppMU	new	1 Trillion Phone Calls/yr, 10% Error rate: The Crisis in Voice AI — Sumanyu Sharma, Hamming AI	new topic: Voice AI error rates and testing
+419	fjF8EKnxKCU	13	Agents Without Code: Skills, YAML, and Filesystems Replaced Python — Philipp Schmid, Google DeepMind	context engineering pattern
+420	9dYcwOkpCE8	8	How We Solved Agent Building — Andrew Qu, Vercel	general pattern for mapped lessons
+421	jA_x7F8caHI	18,52	No Memory, No Harness: Why the Database Is the Last Line of Defense — Kay Malcolm, Oracle	context engineering pattern
+423	cI7zfqusmFU	45	Every step you take, every call you make: the reliable agent stack — Giselle van Dongen, Restate	general pattern for mapped lessons
+425	gxVZ_1tuuq4	18	Harness Engineering: Building the Production Cage for Powerful Domain Agents — Mike Chambers, AWS	general pattern for mapped lessons
+426	PXj0p_mW9nI	41,47	Tokens Should Have Jobs — Katelyn Lesse & Angela Jiang, Anthropic	cost and context economics
+428	O1FN4awNEtM	new	One Designer + AI. Hundreds of Deliverables. — Vincent Wendy, AI Engineer	new topic: Designer with agents makes deliverables
+437	XzJD1bvXKjs	13,2	How long can your skills be before your agent forgets what you told it? — Laurie Voss, Arize AI	context engineering pattern
+438	KcVkq5L-0f0	11,15	"Your agents lack context: Here's how to fix ""You're absolutely right!"" — Brandon Waselnuk, Unblocked"	context engineering pattern
+439	9wZpvF3QleU	13	500 Skills, Zero Fine-Tuning: LinkedIn's Playbook for AI Agents — Ajay Prakash, LinkedIn	context engineering pattern
+441	9R--1tg45Jg	24	Build-Time vs. Run-Time: Why Dev Tools Fail in Production — Averi Kitsch & Prerna Kakkar, Google	failure story or breakage lesson
+443	5Cxe5dv2Xlw	2	Why AI Agents Need Million-Token Context — Thomas Wolf & Olive Song, MiniMax	cost and context economics
+445	0uC6u0lJJl4	52,20	Your company brain will leak secrets: how we stopped it for big banks — Tanmai Gopal, PromptQL	general pattern for mapped lessons
+449	tE2z8-hqoLY	20,52	Beyond the Lethal Trifecta: Agentic Commerce on the Open Internet — David Levine, Kiduna Club	security or trust pattern
+451	ZyGMqdIpPoE	52,49	Agent Spending Without Controls — Rodrigo Coelho & Pranav Maheshwari, Edge & Node	general pattern for mapped lessons
+453	vGn6N4-bxBY	49,18	Your Agent Just Authorized What?! — Jay Mok & Ben Coumes, Paypal	general pattern for mapped lessons
+464	hD9-V56FNRI	45,40	AI Agents Are Just Distributed Systems Now — Salman Munaf, TikTok	general pattern for mapped lessons
+466	sM1iYgz93HI	24	The Half Life of Agent Infrastructure — Ben Kus, Box	general pattern for mapped lessons
+468	M05vON8i0aI	13,53	AI-Native Organisations Run on Skills: How to Structure and Scale Them — Imad Touil, QuantumBlack	context engineering pattern
+469	lRa9sPaMyy4	26	Your Code Has Bugs. Lean4 Has Proofs: Formal Verification for Engineers — Varun Pant, AWS	review, verification or spec pattern
+470	B0fjR3yaZFU	new	How do you diffuse AI into the real world? — Varun Shenoy, Long Lake	new topic: Diffusing AI into real world work
+472	pqlWNihgdjI	53	From AI-Assisted to AI-Native: Building a Frontier Development Team — Clare Liguori, AWS	general pattern for mapped lessons
+473	mJqwmmOx4WA	49,26	How to avoid disaster when vibe-coding a billing engine — Andrew Garvin, Stripe	general pattern for mapped lessons
+474	zrZ1amZBSPw	new	Productionizing LLM Gateways: Architecture, Tradeoffs and Hard Lessons — Kanish Manuja, Twilio	new topic: LLM gateway architecture
+476	EL123UNokkI	30	Building uReview, Uber’s Multi-Agent Code Review Engine — Will Bond & Ameya Ketkar, Uber	review, verification or spec pattern
+478	qdAkxLoYNI8	46	How to Generate Mergeable Code with a Context Engine — Peter Werry, Unblocked	context engineering pattern
+480	qqrk7CtkuIw	53	How Anthropic Builds: Lessons from Labs — Mike Krieger, Anthropic	general pattern for mapped lessons
+493	mMNkdYnIVC4	new	Einstein Arena: Harnessing Collective Agent Intelligence for Open Science — James Zou, Together AI	new topic: Collective agents for open science
+496	KHudyx5wW3U	8	Agent Frameworks Considered Harmful — Rémi Louf, .txt	general pattern for mapped lessons
+497	zCJtYuqwm7E	53,37	Coding Agents Don't Scale Themselves. Neither Do Your Teams. — Patrick Debois, Tessl	general pattern for mapped lessons
+499	0I6aoPSRzVc	new	What If Your Chip Design Team Moved Like a Single Body? — Abduallah Mohamed, AIDAChip	new topic: Chip design team with agents
+501	rbjWzZK2LU0	47,41	Give the Agent a Budget, Not a Token — Sachin Malhotra, Anthropic	cost and context economics
+502	HvMyYLTfvhg	11	Building Agents Is Trivial Now, Context Is the Next Frontier — Jeff Ng, Unblocked	context engineering pattern
+503	7GMKdpLsxwU	new	The Missing Layer: Design Taste in AI Agents — Hassan El Mghari, Together AI	new topic: Design taste in agents
+504	17-YSUHo6Lk	55,44,46	Building Blocks for Uber’s Software Factory— Uday Kiran Medisetty & Adam Huda, Uber	factory or pipeline production case
+507	FLUoowDJg4I	42	How I automate my own job at Hugging Face using agents — Niels Rogge, Hugging Face	general pattern for mapped lessons
+513	mav15aW9lLM	46	Why Your Enterprise Tech Stack Isn’t Ready for AI Agents — Christopher Lovejoy & Saul Howard	general pattern for mapped lessons
+518	AN65uc645mE	new	200 Million Patient Interactions Later — Vivek Muppalla, Hippocratic AI	new topic: Healthcare agent scale lessons
+522	u6q-byPWUuo	new	From Ambient Documentation to Clinical Intelligence — Chaitanya Asawa, Abridge	new topic: Clinical documentation AI
+533	WP3hjUXd918	11,15	Context Engineering in 2026 — Louis-François Bouchard, Omar Solano & Samridhi Vaid, Towards AI	context engineering pattern
+539	CTLa_p6iOiY	new	Computer Use at the Edge of the Statistical Precipice — Pierluca D'Oro, Programma Labs	new topic: Computer use reliability
+543	jHMiYtjoJfA	7,24	Designing Agents (The Floor Is the Frontier) — Ben Hylak, Raindrop	general pattern for mapped lessons
+549	R3-anFK1YM8	16,33	Memory Harnesses for Long-Running Research Agents — Stefania Druga, Sakana.ai	context engineering pattern
+552	K0X9QDRkIdg	33,42	Claude Managed Agents and Evolution of Agentic Surfaces — Gagan Bhat & Isabella Kai He, Anthropic	general pattern for mapped lessons
+555	shRR1e2HXMk	6	How Codex Works — Dominik Kundel, OpenAI	general pattern for mapped lessons
+556	OL7kfezynJM	37	Multiplayer agentic engineering — Arjun Singh, Superconductor	general pattern for mapped lessons
+557	03l29gJXpCE	26	Guide, Verify, Solve — Anirban Chatterjee, Sonar	review, verification or spec pattern
+559	vSx5IULvBns	36,42	Always-on agents run production without the on-call tax — Justin Smith, Resolve AI	general pattern for mapped lessons
+562	Z-c11pV_uvU	53	Anthropic's CCA Exam as a Field-Guide for Agentic Engineering — Frank Coyle, UC Berkeley	general pattern for mapped lessons
+568	RmS5s6Wbin4	22	Gadgets: Personal app vibe coding that is actually safe — Kenton Varda, Cloudflare	security or trust pattern
+571	s4r6nk5WsZw	36,45	MCP Tasks (async): Why Aren't Any Agents Supporting Them? — Cornelia Davis, Temporal	general pattern for mapped lessons
+573	ZFxh7sqbUZo	new	Teaching AI to Find Real Vulnerabilities — Prof. David Brumley, Bugcrowd	new topic: Finding real vulnerabilities with AI
+589	z0sh8HyTrDo	56,36	Your Finance Agent's Bottleneck Is You — Ramana Siddanth Emani, Auditoria AI	general pattern for mapped lessons
+594	Tt2kX2sgQio	26	How Kepler Built Verifiable AI for Financial Services — Vinoo Ganesh	review, verification or spec pattern
+597	KMR_RBoCa4M	50,51	SimulationMaxxing: How we ship agents 20× faster — Aman Gupta (Nubank) + Shreya Rajpal (Snowglobe)	general pattern for mapped lessons
+600	BInpv7lGp1o	24	The Model Was Right. The Harness Failed. — Vinoth Govindarajan, OpenAI	failure story or breakage lesson
+605	Byv311hdoHE	new	The Dirty Secret of Forward Deployed Engineering — Natalie Meurer, Sierra	new topic: Forward deployed engineering reality
+615	xIt_mTQp6mY	34	Loop Engineering from First Principles — Kyle Mistele, HumanLayer	general pattern for mapped lessons
+617	Ib5t2RLtxvM	50,31	From Agent Traces to Agent Simulations — Rustem Feyzkhanov, Snorkel AI	general pattern for mapped lessons
+619	31GUkCBD-Uc	51	Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber	eval or measurement evidence for lessons
+621	9HbzAWnKbo4	58	From Signal to PR: Anatomy of a Self-Improving Agent — Jason Lopatecki, Arize	general pattern for mapped lessons
+625	cO8qC6HBuBg	32	Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs	eval or measurement evidence for lessons
+629	Ib5GBkD555M	57	Why Software Factories Fail	failure story or breakage lesson
+632	u6jJcIFDLE4	8,39	Why We Killed Our Multi-Agent Pipeline — Subbiah Sethuraman and Abhilash Asokan, ZS Associates	factory or pipeline production case
+638	Btk8wDUVs74	new	From Systems of Record to Systems of Context — Omri Bruchim & Tomer Ast, monday.com	new topic: Systems of context
+643	9QebvrrY3KY	33	Claude for Long-Horizon Tasks — Lance Martin, Anthropic	multi-agent or long-running pattern
+645	8qWIPUia2O8	34	Every Harness Will Become A Claw — Sam Bhagwat, Mastra	general pattern for mapped lessons
+646	Cz4v1WHVyZc	new	HTML Is All Agents Need — James Russo, HeyGen	new topic: HTML as agent output
+648	X1kp-ABIIxQ	24	Your agent architecture has a half-life of 6 months — Dan Farrelly, CTO, Inngest	general pattern for mapped lessons
+651	yWS0udrIOc8	20,52	Agentic Security: Permissions, Provenance, and the Agent Supply Chain — Steve Yegge, Gas Town	security or trust pattern
+659	VrpEyglYgeU	26	In the Land of AI Agents, the Verifiers Are King — Tariq Shaukat, Sonar	review, verification or spec pattern
+663	B8l81jhvHbI	new	Enterprise Agents Have a Structure Problem - Ishita Daga, Tesla	new topic: Enterprise agents structure problem
+666	maTp79FD9gI	new	Agent Output Is Not UX: Rendering Layer Your LLM Pipeline Is Missing - Bala Ramdoss, Amazon Lens	new topic: Rendering agent output as UX
+675	XLEYtv3cMlw	new	Autonomous Agents for Scientific Tasks - Sina Shahandeh, Radicait	new topic: Agents for scientific tasks
+680	yv6xovSsB1U	new	Content Is Code - Matt Palmer, Conductor	new topic: Content treated as code
+683	bZISsg7H7DA	23	Your Agents Need a Save Button - Hamza Tahir, ZenML	general pattern for mapped lessons
+685	c35YoMdnI78	34	The Great Loops Debate — Dex Horthy, Geoff Huntley, Ian Livingstone, Greg Pstrucha, @insecure-agents	general pattern for mapped lessons
+688	1P1hJ36rxM0	new	"""Software engineering is not about writing code"" — Benoit Schillings, Google DeepMind VP of Research"	new topic: Engineering beyond writing code
+689	eBUyTS7SzV4	new	Every company should have a Brain — Garry Tan, Y Combinator	new topic: Company brain
+695	8G_1-3IO4ZQ	11	WTF Is the Context Layer? The Missing Infrastructure for Production Agents — Prukalpa Sankar	context engineering pattern
+696	0vphxNt4wyk	13,51	Don't Ship Skills Without Evals — Philipp Schmid, Google DeepMind	eval or measurement evidence for lessons
+699	-CnA2lGfymY	20,18	I've never seen anything scarier than an LLM with tool calls. — Erik Meijer aka @HeadinTheBox	general pattern for mapped lessons
+701	OqM67QG_Ikk	22	From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI	security or trust pattern
+704	7JgIS42mz7U	new	The AI bugpocalypse is here. Now what? - Jack Cable, Corridor	new topic: AI-found bugs flood
+705	EUsPvBeIx70	new	Semantic Blindness: 500,000 Sensors Confused an LLM - Raahul Singh & Vanč Levstik, Phaidra	new topic: Agent confusion over sensor data
+710	7P0elyLIxXo	7	What Does Done Even Mean? Agents and Paperclip's Liveness Model - Dotta, Paperclip	general pattern for mapped lessons
+712	vJukHCIv7Ck	26	Stop AI Agent Hallucinations: 5 Techniques + Production Patterns - Elizabeth Fuentes, AWS	general pattern for mapped lessons
+719	YZQsWVeN3rE	49	Design Patterns for AI Trust: Juries, Libraries, and Agent Tiers — Alex Bauer, Upside.tech	security or trust pattern
+725	iRcX54EO5g8	new	Your agent is blindfolded — Johan Lajili, Poolside AI	new topic: Agent lacking feedback
+727	HEFSExa0xl0	new	Teaching Coding Agents to do Spreadsheets - Nuno Campos, Witan Labs	new topic: Coding agents for spreadsheets
+729	BqZrTdgBaPw	new	Running a Chess YouTube Channel entirely by AI — Stephan Steinfurt, TNG	new topic: Fully AI-run channel
+733	qdZzND79mcg	new	Beyond the Harness: A Journey Towards Adaptative Engineering - Rajiv Chandegra, Annicha Labs	new topic: Adaptive engineering beyond harness
+735	2e9ANoOEn28	24	What if the harness mattered more than the model? - Aditya Bhargava, Etsy	general pattern for mapped lessons
+736	CDqzWpwkSls	19	Build AI Systems for Discernment, Not Approval - Angel Ortmann Lee, Duolingo	general pattern for mapped lessons
+737	CLttOU7n6sI	new	Respect The Process - Andrew Dumit, Watershed Technology Inc.	new topic: Process in AI work
+738	bRnoEpoK5m4	new	The Pipeline Is Dead - Iris ten Teije, Sky Valley Ambient Computing	new topic: Pipelines are dead
+739	UcYoMg-8-L8	new	500 people vibe-coded for 30 days. I was one of them. - Sanja Grbic, Automattic	new topic: Company vibe coding experiment
+740	Rx8f05JI_WA	32	SWE-Marathon: Evaluating Coding Agents at Billion-Token Scale - Rishi Desai, Abundant AI	eval or measurement evidence for lessons
+750	6bmM45jkMDY	new	You Can't Prompt the Room: The Last Skill AI Won't Replace - Balázs Horváth, VisualLabs	new topic: Human skills AI will not replace
+752	pSto5YaNGUo	new	The Agentic AI Engineer - Benedikt Sanftl, Mutagent	new topic: Agentic AI engineer role
+763	XovaGv4f39A	3	When All Context Matters: Extended Cache Augmented Generation - Luis Romero-Sevilla, Orbis	cost and context economics
+765	whue9_YquGA	55,57	Building an Autonomous Engineering Org - Angie Jones, Agentic AI Foundation	general pattern for mapped lessons
+767	IddXPepIAS4	25	Using Spec-Driven Development for Production Workflows - Erik Hanchett, AWS	review, verification or spec pattern
+774	ZRM_TfEZcIo	16	Turn 10,994 Notes Into Memory - Paul Iusztin, Decoding AI & Louis-François Bouchard, Towards AI	context engineering pattern
+776	jVjt-2g8NMY	2,16,33	A Genius With Amnesia - Victor Savkin, Nx	context engineering pattern
+778	3hXJI2q0Jz8	17,39	Recursive Coding Agents - Raymond Weitekamp, OpenProse	general pattern for mapped lessons
+780	ZD9-4fW2HhM	44,55	Build Systems, Not Code - Angie Jones, Agentic AI Foundation	general pattern for mapped lessons
+783	ObTPqBGsEbA	47,53,58	The Production AI Playbook: Deploying Agents at Enterprise Scale — Sandipan Bhaumik, Databricks	general pattern for mapped lessons
+792	zMiSRliEzv4	42,43	Self Driving Products: Product Signals to Pull Requests — Joshua Snyder, PostHog	general pattern for mapped lessons
+794	UM6sFg_jdlE	15	RAG is dead, right?? — Kuba Rogut, Turbopuffer	eval or measurement evidence for lessons
+798	EcqMYoIV57A	2,11,15	Why More Context Makes Your Agent Dumber and What to Do About It — Nupur Sharma, Qodo	context engineering pattern
+806	_B4Pv9ttFgY	9,10	Building Agent Interfaces: Lessons from Chrome DevTools (MCP) for Agents — Michael Hablich, Google	general pattern for mapped lessons
+807	pmoDeA3RBZY	54,57	Dark Factory: OpenClaw Ships Faster Than You Can Read the Diff — Vincent Koc, OpenClaw	factory or pipeline production case
+811	wcUJWP6WpGM	32,51	SWE-rebench: Lessons from Evaluating Coding Agents — Ibragim Badertdinov, Nebius	eval or measurement evidence for lessons
+814	504PvfXou5Y	25,53	BDD, ADR, PRD, WTF: Capturing Decisions for Humans and AI Alike — Michal Cichra, Safe Intelligence	general pattern for mapped lessons
+817	KA5kPbdkK2E	58	How Lovable self-improves every hour — Benjamin Verbeek, Lovable	general pattern for mapped lessons
+819	BM2JX9hqsVQ	22	What if the network was the sandbox? — Remy Guercio, Tailscale	security or trust pattern
+824	vy7o1g2iHY8	13,14	How I deleted 95% of my agent skills and got better results — Nick Nisi, WorkOS	context engineering pattern
+826	3_gYbhABcAE	6,8	Why (Senior) Engineers Struggle to Build AI Agents — Philipp Schmid, Google DeepMind	general pattern for mapped lessons
+831	AGkzpxMdPn8	47,53	Most Enterprise Agentic Projects Are Doomed, Here's Why — Jess Grogan-Avignon & Jack Wang, Accenture	failure story or breakage lesson
+835	FB-MLPhL9Ms	31,51	The maturity phases of running evals — Phil Hetzel, Braintrust	eval or measurement evidence for lessons
+838	BiG2ssibKGc	19,36	Stop babysitting your agents... — Brandon Waselnuk, Unblocked	general pattern for mapped lessons
+839	Ubwb6NzegyA	51	Agentic Evaluations at Scale, For Everybody — Nicholas Kang & Michael Aaron, Google DeepMind	eval or measurement evidence for lessons
+841	t4359sKBu4w	18,49	Bounded Autonomy: Between Free Will and Determinism — Angus J. McLean, Oliver	general pattern for mapped lessons
+842	7gujZrJ9L5I	37,41	How Google DeepMind Runs Agents at Scale — KP Sawhney & Ian Ballantyne, Google DeepMind	general pattern for mapped lessons
+846	5Sui_OnSRlY	37,40	The Missing Primitive for Agent Swarms — Lou Bichard, Ona	general pattern for mapped lessons
+855	vNCY9kXXyDQ	13,14	Skill issue: Lessons from skilling up coding agents to use Langfuse - Marc Klingen, Clickhouse	context engineering pattern
+862	mR-WAvEPRwE	33,34,35	Anthropic Workshop: Build Agents That Run for Hours — Ash Prabaker & Andrew Wilson	general pattern for mapped lessons
+863	C_GG5g38vLU	5,6,18	Harnesses in AI: A Deep Dive — Tejas Kumar, IBM	general pattern for mapped lessons
+869	VMemhtlsoNk	53,55	Agents Don't Do Standups: Building the Post-Engineer Engineering Org — Mike Spitz, PFF	general pattern for mapped lessons
+870	JT3OzDKrucU	10,13	Combine Skills and MCP to Close the Context Gap — Pedro Rodrigues, Supabase	context engineering pattern
+872	Xfl50508LZM	31,51	Ship Real Agents: Hands-On Evals for Agentic Applications — Laurie Voss, Arize	eval or measurement evidence for lessons
+874	vi-2nasppAg	33,45	Make your own event-sourced agent harness using stream processors — Jonas Templestein, Iterate	general pattern for mapped lessons
+877	VktrqzQgytY	44,45	CI/CD Is Dead, Agents Need Continuous Compute and Computers — Hugo Santos and Madison Faulkner	general pattern for mapped lessons
+878	wflNENRSUb4	5,22	Give Your Agent a Computer — Nico Albanese, Vercel	general pattern for mapped lessons
+885	esY99nYXxR4	16	How we solved Context Management in Agents — Sally-Ann Delucia	context engineering pattern
+892	ynJyIKwjonM	15	Agentic Search for Context Engineering — Leonie Monigatti, Elastic	context engineering pattern
+893	A48uhxfxbsM	51	Agent Optimization with Pydantic AI: GEPA, Evals, Feedback Loops — Samuel Colvin, Pydantic	eval or measurement evidence for lessons
+896	pFsfax19yOM	13,14	Full Walkthrough: Writing & Using Skills — Nick Nisi and Zack Proser	context engineering pattern
+897	ow1we5PzK-o	38,39	The Multi-Agent Architecture That Actually Ships — Luke Alvoeiro, Factory	factory or pipeline production case
+901	_QAVExf_1uw	12,16	Demand-Driven Context: A Methodology for Coherent Knowledge Bases Through Agent Failure	failure story or breakage lesson
+903	GmAQKINjv1E	13,14	Skill Issue: How We Used AI to Make Agents Actually Good at Supabase — Pedro Rodrigues, Supabase	context engineering pattern
+904	2TLXsxkz0zI	34	Ralph Loops: Build Dumb AI Loops That Ship — Chris Parsons, Cherrypick	general pattern for mapped lessons
+906	5ID22ACI7IM	11,15,48	Mergeable by default: Building the context engine to save time and tokens — Peter Werry, Unblocked	cost and context economics
+907	bSG9wUYaHWU	12,25	Context Is the New Code — Patrick Debois, Tessl	context engineering pattern
+910	W76woOYHlvY	29,48	Software Engineering Is Becoming Plan and Review — Louis Knight-Webb, Vibe Kanban	review, verification or spec pattern
+914	zepu8Kk6FBQ	new	Agents for Everything Else — swyx	new topic: Agents for non-coding work
+916	juoNbJiZUi0	28,30	LLM codegen fails and how to stop 'em — Danilo Campos, PostHog	failure story or breakage lesson
+917	WE_Gnowy3uw	13,14	Replacing 12K LoC with a 200 LoC Skill — David Gomes, Cursor	context engineering pattern
+921	rnDm57Py54A	54,55	Building your own software factory — Eric Zakariasson, Cursor	factory or pipeline production case
+925	0n3MKk7r60w	21,52	Scaling GitHub for your Agents — Sam Morrow, GitHub	general pattern for mapped lessons
+927	ClWD8OEYgp8	37,48	Collaborative AI Engineering: One Dev, Two Dozen Agents, Zero Alignment — Maggie Appleton, GitHub	general pattern for mapped lessons
+928	YBYUvGOuotE	10,15	MCP = Mega Context Problem - Matt Carey	context engineering pattern
+942	8txf05vVVl4	9,10	Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare	general pattern for mapped lessons
+943	v3Fr2JR47KA	10,15	The Future of MCP — David Soria Parra, Anthropic	general pattern for mapped lessons
+945	_Zcw_sVF6hU	19,48	The Friction is Your Judgment — Armin Ronacher & Cristina Poncela Cubeiro, Earendil	general pattern for mapped lessons
+947	am_oeAoUhew	46,54,55	Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI	general pattern for mapped lessons
+948	RjfbvDXpFls	18,24	Building pi in a World of Slop — Mario Zechner	general pattern for mapped lessons
+949	YZHPEkfy2kc	18	$1 AI Guardrails: The Unreasonable Effectiveness of Finetuned ModernBERTs – Diego Carpintero	general pattern for mapped lessons
+950	h403btjldDQ	53,54	Paperclip: Open Source Human Control Plane for AI Labor — Dotta Bippa	general pattern for mapped lessons
+952	X4dEHRzBLmc	27,51	Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI	eval or measurement evidence for lessons
+957	2czYyrTzILg	39,40	From Chaos to Choreography: Multi-Agent Orchestration Patterns That Actually Work — Sandipan Bhaumik	multi-agent or long-running pattern
+958	u0TOSBbAw7c	21	Cognitive Exhaust Fumes, or: Read-Only AI Is Underrated — Šimon Podhajský, Head of AI, Waypoint	general pattern for mapped lessons
+960	AHtGAgQ0Q_Q	22	Why, and how you need to sandbox AI-Generated Code? — Harshil Agrawal, Cloudflare	security or trust pattern
+964	BEKc4P87XKo	19,53	Agentic Engineering: Working With AI, Not Just Using It — Brendan O'Leary	general pattern for mapped lessons
+965	k1t2xyWMUdY	32	How METR measures Long Tasks and Experienced Open Source Dev Productivity - Joel Becker, METR	eval or measurement evidence for lessons
+966	VSdV-AdSlis	52	Identity for AI Agents - Patrick Riley & Carlos Galan, Auth0	general pattern for mapped lessons
+967	k8cnVCMYmNc	33,45	OpenAI + @Temporalio : Building Durable, Production Ready Agents - Cornelia Davis, Temporal	general pattern for mapped lessons
+968	96G7FLab8xc	9,10	Your MCP Server is Bad (and you should feel bad) - Jeremiah Lowin, Prefect	general pattern for mapped lessons
+969	HY_JyxAZsiE	25	Spec-Driven Development: Agentic Coding at FAANG Scale and Quality — Al Harris, Amazon Kiro	review, verification or spec pattern
+971	rcsliSIy_YU	37,39	Automating Large Scale Refactors with Parallel Agents - Robert Brennan, OpenHands	general pattern for mapped lessons
+972	SbcQYbrvAfI	27,51	Build a Prompt Learning Loop - SallyAnn DeLucia & Fuad Ali, Arize	general pattern for mapped lessons
+973	kmV-qg4uoNI	45	Building durable Agents with Workflow DevKit & AI SDK - Peter Wielander, Vercel	general pattern for mapped lessons
+974	TqC1qOfiVcQ	5,6,17	Claude Agent SDK [Full Workshop] — Thariq Shihipar, Anthropic	general pattern for mapped lessons
+977	Jty4s9-Jb78	2,16	Jack Morris: Stuffing Context is not Memory, Updating Weights is	context engineering pattern
+979	2HNSG990Ew8	51	Shipping AI That Works: An Evaluation Framework for PMs – Aman Khan, Arize	eval or measurement evidence for lessons
+980	RFKCzGlAU6Q	5,6,17	How Claude Code Works - Jared Zoneraich, PromptLayer	general pattern for mapped lessons
+981	RhfqQKe22ZA	32	Why Agent Hype can fall short of reality – Joel Becker, METR	general pattern for mapped lessons
+983	rT2Del5pwg4	46	Developer Experience in the Age of AI Coding Agents – Max Kanat-Alexander, Capital One	general pattern for mapped lessons
+986	ShuJ_CN6zr4	46	Making Codebases Agent Ready – Eno Reyes, Factory AI	factory or pipeline production case
+987	MLhAA9yguwM	33,34	The 3 Pillars of Autonomy – Michele Catasta, Replit	general pattern for mapped lessons
+989	eIoohUmYpGI	25,48	The Infinite Software Crisis – Jake Nations, Netflix	general pattern for mapped lessons
+999	Q81AzlA-VE8	47,53	What We Learned Deploying AI within Bloomberg’s Engineering Organization – Lei Zhang, Bloomberg	general pattern for mapped lessons
+1002	JV-wY5pxXLo	29,30	From Vibe Coding To Vibe Engineering – Kitze, Sizzy	general pattern for mapped lessons
+1005	SZStlIhyTCY	53	Moving away from Agile: What's Next – Martin Harrysson & Natasha Maniar, McKinsey & Company	general pattern for mapped lessons
+1006	I8fs4omN1no	6,9,18	Hard Won Lessons from Building Effective AI Coding Agents – Nik Pash, Cline	general pattern for mapped lessons
+1007	rgjF5o2Qjsc	48,30	The State of AI Code Quality: Hype vs Reality — Itamar Friedman, Qodo	general pattern for mapped lessons
+1012	CEvIs9y1uog	13,14	Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic	context engineering pattern
+1017	aqW68Is_Kj4	4,5,16	Katelyn Lesse – Evolving Claude APIs for Agents, Anthropic	general pattern for mapped lessons
+1018	rmvDxxNubIg	29,25,16	No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer	context engineering pattern
+1023	zMXKhhwiCIc	35,43	Backlog.md: Terminal Kanban Board for Managing Tasks with AI Agents — Alex Gavrilescu, Funstage	general pattern for mapped lessons
+1025	qLqttdO33UM	26,57	Vision: Zero Bugs — Johann Schleier-Smith, Temporal	general pattern for mapped lessons
+1028	flf_IKnFYnE	45	From Stateless Nightmares to Durable Agents — Samuel Colvin, Pydantic	general pattern for mapped lessons
+1033	NTBX-wxUhHs	2,3,16	Context Platform Engineering to Reduce Token Anxiety — Val Bercovici, WEKA	cost and context economics
+1035	JsKTQbT58BY	28,48	The Cure for the Vibe Coding Hangover — Corey J. Gallon, Rexmore	failure story or breakage lesson
+1036	5eJqXtevlXg	17	Hacking Subagents Into Codex CLI — Brian John, Betterup	general pattern for mapped lessons
+1041	a4BV0gGmXgA	31,51	Five hard earned lessons about Evals — Ankur Goyal, Braintrust	eval or measurement evidence for lessons
+1056	n991Yxo1aOI	26,30	Vibe Coding with Confidence — Itamar Friedman, Qodo	general pattern for mapped lessons
+1061	Dc3qOA9WOnE	25,28	Vibes won't cut it — Chris Kelly, Augment Code	general pattern for mapped lessons
+1067	8SUJEqQNClw	8	Agents vs Workflows: Why Not Both? — Sam Bhagwat, Mastra.ai	general pattern for mapped lessons
+1079	blmAkayzE8M	52	How to Secure Agents using OAuth — Jared Hanson (Keycard, Passport.js)	general pattern for mapped lessons
+1093	UG9IAdmi2Dg	43,39	Building the platform for agent coordination — Tom Moor, Linear	general pattern for mapped lessons
+1096	1izYWsokr9s	45	Scaling AI Agents Without Breaking Reliability — Preeti Somal, Temporal	failure story or breakage lesson
+1097	Fzb1a24hF-o	44,43	Ship Agents that Ship: A Hands-On Workshop - Kyle Penfound, Jeremy Adams, Dagger	factory or pipeline production case
+1107	iheWKg2Tkrk	42,46	Ship Production Software in Minutes, Not Months — Eno Reyes, Factory	factory or pipeline production case
+1108	x_1EumTaXeE	28,30	Beyond the Prototype: Using AI to Write High-Quality Code - Josh Albrecht, Imbue	general pattern for mapped lessons
+1109	o_hhkJtlbSs	6,19	Software Development Agents: What Works and What Doesn't - Robert Brennan, OpenHands	general pattern for mapped lessons
+1110	MI83buT_23o	37,42	Devin 2.0 and the Future of SWE - Scott Wu, Cognition	general pattern for mapped lessons
+1124	tbDDYKRFjhk	47,53	Does AI Actually Boost Developer Productivity? (100k Devs Study) - Yegor Denisov-Blanch, Stanford	general pattern for mapped lessons
+1127	kTnfJszFxCg	8,18	3 ingredients for building reliable enterprise agents - Harrison Chase, LangChain/LangGraph	general pattern for mapped lessons
+1130	sl3icG-IjHo	35,36	How to Build Planning Agents without losing control - Yogendra Miraje, Factset	general pattern for mapped lessons
+1131	j_TKDweOsYE	5,45	Building Agents (the hard parts!) - Rita Kozlov, Cloudflare	general pattern for mapped lessons
+1132	vW8wLsb3Nnc	47,53	POC to PROD: Hard Lessons from 200+ Enterprise GenAI Deployments - Randall Hunt, Caylent	general pattern for mapped lessons
+1152	fmZWvE7yDZo	19,36	UX Design Principles for Semi Autonomous Multi Agent Systems — Victor Dibia, Microsoft	multi-agent or long-running pattern
+1170	bmWZk9vTze0	5,10	MCP is all you need — Samuel Colvin, Pydantic	general pattern for mapped lessons
+1188	_BRhRh7mOX0	20	Prompt Engineering and AI Red Teaming — Sander Schulhoff, HackAPrompt/LearnPrompting	security or trust pattern
+1191	ZuiJjkbX0Og	1,2	How LLMs work for Web Devs: GPT in 600 lines of Vanilla JS - Ishan Anand	general pattern for mapped lessons
+1194	8rABwKRsec4	25	The New Code — Sean Grove, OpenAI	review, verification or spec pattern
+1195	L6_NiGIEXZQ	new	Production software keeps breaking and it will only get worse — Anish Agarwal, Traversal.ai	failure story or breakage lesson
+1202	Lue8K2jqfKk	6,23,34	Claude Code & the evolution of agentic coding — Boris Cherny, Anthropic	general pattern for mapped lessons
+1203	8kMaTybvDUw	6,8,12,36	12-Factor Agents: Patterns of reliable LLM applications — Dex Horthy, HumanLayer	general pattern for mapped lessons
+1210	9iN-cPnp7xg	26,31,51	[Evals Workshop] Mastering AI Evaluation: From Playground to Production	eval or measurement evidence for lessons
+1213	F_RyElT_gJk	53,46	The emerging skillset of wielding coding agents — Beyang Liu, Sourcegraph / Amp	context engineering pattern
+1217	bUBF5V6oDKw	22,18	Containing Agent Chaos — Solomon Hykes, Dagger	general pattern for mapped lessons
+1218	bk0TmxoZlUY	51,26	Evals 101 — Doug Guthrie, Braintrust	eval or measurement evidence for lessons
+1235	72XxWkd8Jrk	8,17,39	Effective agent design patterns in production — Laurie Voss, LlamaIndex	general pattern for mapped lessons
+1237	EAfP8pDs7h4	12,46	[Full Workshop] Vibe Coding at Scale: Customizing AI Assistants for Enterprise Environments	general pattern for mapped lessons
+1240	tHJSZ1-ZqcA	42,43	The Agent Awakens: Collaborative Development with Copilot - Christopher Harrison, GitHub	general pattern for mapped lessons
+1248	W2HVdB4Jbjs	16	Architecting Agent Memory: Principles, Patterns, and Best Practices — Richmond Alake, MongoDB	context engineering pattern
+1251	gsedOXz8FX4	16	Memory Masterclass: Make Your AI Agents Remember What They Do! — Mark Bain, AIUS	context engineering pattern
+1253	c5qJHr3DnT4	2,15	GraphRAG methods to create optimized LLM context windows for Retrieval — Jonathan Larson, Microsoft	eval or measurement evidence for lessons
+1258	KJ9eZYTWS1Y	45,34	Events are the Wrong Abstraction for Your AI Agents - Mason Egger, Temporal.io	failure story or breakage lesson
+1259	jvKf6zXrNO4	12,4	Prompt Engineering is Dead — Nir Gazit, Traceloop	general pattern for mapped lessons
+1265	jVGCulhBRZI	42,56	Building AI Agents that actually automate Knowledge Work - Jerry Liu, LlamaIndex	general pattern for mapped lessons
+1268	sn79oS4MZFI	56	Case Study + Deep Dive: Telemedicine Support Agents with LangGraph/MCP - Dan Mason	general pattern for mapped lessons
+1275	0NHCyq8bBcM	10	Remote MCPs: What we learned from shipping — John Welsh, Anthropic	general pattern for mapped lessons
+1276	x-8pBqWiTzk	10	MCP: Origins and Requests For Startups — Theodora Chu, Model Context Protocol PM, Anthropic	context engineering pattern
+1277	n6wHJDqlS1I	18,20	How to Build Trustworthy AI — Allie Howe	security or trust pattern
+1287	ZB7l4uxW3Yo	33,45	Breaking the Chain: Agent Continuations for Resumable AI Workflows - Greg Benson	failure story or breakage lesson
+1289	fcPUqxfrE6Y	6,8	Why the Best AI Agents Are Built Without Frameworks (Primitives over Frameworks) — Ahmad Awais, CHAI	general pattern for mapped lessons
+1294	wsFd22SL1s8	22	Arrakis: How To Build An AI Sandbox From Scratch - Abhishek Bhardwaj, OpenAI	security or trust pattern
+1297	u825uxb7LnA	2	The Coherence Trap: Why LLMs Feel Smart (But Aren’t Thinking) - Travis Frisinger	general pattern for mapped lessons
+1312	Th5e4h-oVmc	35,8	Real AI Agents Need Planning, Not Just Prompting - Yuval Belfer	general pattern for mapped lessons
+1331	KUEmEb71vzQ	5,9	Function Calling is All You Need — Full Workshop, with Ilan Bigio of OpenAI	general pattern for mapped lessons
+1335	VZzUhELgYk4	56,44	The Devops Engineer Who Never Sleeps — Diamond Bishop, Datadog	general pattern for mapped lessons
+1336	Iw_3cRf3lnM	34,58	Self Coding Agents — Colin Flaherty, Augment Code	general pattern for mapped lessons
+1340	E0k9Ppq6yXY	16,33	Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT	context engineering pattern
+1342	d5EltXhbcfA	31,51,6	Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil	eval or measurement evidence for lessons
+1348	zM9RYqCcioM	47,51	Finetuning: 500m AI agents in production with 2 engineers — Mustafa Ali & Kyle Corbitt	general pattern for mapped lessons
+1349	0vBKv9yAQi4	42,51	The Agent Development Life Cycle — Zack Reneau-Wedeen, Sierra	general pattern for mapped lessons
+1350	kPL-6-9MVyA	15,56	RAG Agents in Prod: 10 Lessons We Learned — Douwe Kiela, creator of RAG	general pattern for mapped lessons
+1351	MWTJIAwAAnk	56,48	Trust, but Verify: Knowledge Agents for Finance Workflows - Mike Conover	security or trust pattern
+1352	UXOLprPvr-0	42,47	Building AI Agents with Real ROI in the Enterprise SDLC: Bruno (Booking.com) & Beyang (Sourcegraph)	general pattern for mapped lessons
+1355	D7_ipDqhtwk	6,8,7	How We Build Effective Agents: Barry Zhang, Anthropic	general pattern for mapped lessons
+1356	b2GqTDWtg6s	39,56	Scaling Agents for Gen AI Products - Anju Kambadur, Bloomberg Head of AI Engineering	general pattern for mapped lessons
+1357	0ML7ZLMdcl4	53,46	AI Engineering at Jane Street - John Crepezzi	general pattern for mapped lessons
+1358	eJOjdjO45Sc	6,17,35	How Deep Research Works - Mukund Sridhar & Aarush Selvan, Google DeepMind	general pattern for mapped lessons
+1359	5N33E9tC400	6,8	Why Agent Engineering — swyx	general pattern for mapped lessons
+1360	-rsTkYgnNzM	6,9	Rethinking how we Scaffold AI Agents - Rahul Sengottuvelu, Ramp	general pattern for mapped lessons
+1362	bVNNvWq6dKo	6,53	How Windsurf writes 90% of your code with an Agentic IDE - Kevin Hou, Windsurf	general pattern for mapped lessons
+1365	kQmXtrmQ5Zg	10,9	Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic	context engineering pattern
+1366	U3MVU6JpocU	26,28	AI Agents, Meet Test Driven Development	general pattern for mapped lessons
+1381	zuMw0pkPXpU	5,9	Tool Calling Is Not Just Plumbing for AI Agents — Roy Derks	general pattern for mapped lessons
+1383	xzXdLRUyjUg	6	Lets Build An Agent from Scratch — Kam Lasater	general pattern for mapped lessons
+1444	jdeMJJ_oNYg	18,20	LLM Safeguards: Security Privacy Compliance Anti Hallucination: Daniel Whitenack	security or trust pattern
+1450	khcMErjUB8k	47,51	Real ROI: Lessons from Enterprises that have already succeeded with LLMs at Scale: Raza Habib	general pattern for mapped lessons
+1470	Ve-akpov78Q	42,46	Code Generation and Maintenance at Scale: Morgante Pell	general pattern for mapped lessons
+1472	aNmfvN6S_n4	4	No more bad outputs with structured generation: Remi Louf	general pattern for mapped lessons
+1474	ib-wTAvCZqg	8,26	Architecting and Testing Controllable Agents: Lance Martin	general pattern for mapped lessons
+1482	eLXF0VojuSs	51,27	How to Construct Domain Specific LLM Evaluation Systems: Hamel Husain and Emil Sedgh	eval or measurement evidence for lessons
+1496	hkhDdcM5V94	12,4	Building with Anthropic Claude: Prompt Workshop with Zack Witten	general pattern for mapped lessons
+1498	NamKkerrlnQ	1,2	Decoding the Decoder LLM without de code: Ishan Anand	general pattern for mapped lessons
+1499	Dc99-zTMyMg	39,55	Using agents to build an agent company: Joao Moura	general pattern for mapped lessons
+1501	DuZXbinJ4Uc	15	How Codeium Breaks Through the Ceiling for Retrieval: Kevin Hou	failure story or breakage lesson
+1508	qBHfQT3YtyY	51,53,12	Lessons From A Year Building With LLMs	general pattern for mapped lessons
+1512	T7NWjoD_OuY	42,34	The Making of Devin by Cognition AI: Scott Wu	general pattern for mapped lessons
+1520	9-vGxMoUM9Y	18,26	Trust, but Verify: Shreya Rajpal	security or trust pattern
+1524	TRjq7t2Ms5I	15	Building Production-Ready RAG Applications: Jerry Liu	general pattern for mapped lessons
+1527	UNKDAo8YNmg	4	Pragmatic AI with TypeChat: Daniel Rosenwasser	general pattern for mapped lessons
+1540	yj-wSRJwrrc	4	Pydantic is all you need: Jason Liu	general pattern for mapped lessons
+1548	6d60zVdcCV4	12,4	Principles for Prompt Engineering - Karina Nguyen (Claude Instant @ Anthropic)	general pattern for mapped lessons

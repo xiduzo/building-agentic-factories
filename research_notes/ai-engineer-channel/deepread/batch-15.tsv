@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1171	ExeD-8gFUMM	10	Full Spec MCP: Hidden Capabilities of the MCP spec — Harald Kirschner, Microsoft/VSCode	core talk, second pass
+1323	EyZiAp0pelw	10	Letting AI Interface with your App with MCP — Kent C Dodds	core talk, second pass
+444	xxfMT-bPEmU	10	From coding to Knowledge work agents — Karan Vaidya, Composio	core talk, second pass
+1288	tOou_GJ9Ddk	10,15	Are MCPs Overhyped? A Rant about MCPs — Henry Mao, Smithery	core talk, second pass
+1278	uFPAtKIN-FQ	10,39	Exposing Agents as MCP servers with mcp-agent: Sarmad Qadri	core talk, second pass
+11	CPFzXqnxIfk	10,52	Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix	core talk, second pass
+1262	0MqYA52iWQU	10,52	(possible dupe but better sound) What does Enterprise Ready MCP mean? — Tobin South, WorkOS	core talk, second pass
+923	EmhRyw6xeT0	10,52	One Login to Rule Them All: Cross-App Access for MCP — Garrett Galow, WorkOS	core talk, second pass
+1040	12v5S1n1eOY	10,53	Building an Agentic Platform — Ben Kus, CTO Box	core talk, second pass
+1260	jUv5WSPo9fk	11,16	The Eyes Are The (Context) Window to The Soul: How Windsurf Gets to Know You — Sam Fertig, Windsurf	core talk, second pass
+728	MpZzWMdmQCE	12	Your coding agent doesn't always follow your rules — Talha Sheikh, Checkout.com	core talk, second pass
+1380	Hp4MzVTXcKw	12,4	The Model Isn’t Wrong—You’re Just Bad at Prompting	core talk, second pass
+1119	Zniw5c9_jx8	12,46	Mentoring the Machine — Eric Hou, Augment Code	core talk, second pass
+1239	i1uPAN6uW4s	12,46	Vibe Coding at Scale: Customizing AI Assistants for Enterprise Environments - Harald Kirshner,	core talk, second pass
+598	7jjudsEhBtM	13	Skills are new features: Building Skill-Centric Harness — Yogendra Miraje, FactSet	core talk, second pass
+668	LC3-P7v3yoI	13,10	Skills are the New SDKs - Elvin Aghammadzada, DataRobot	core talk, second pass
+747	UNzCG3lw6O0	13,14	Building Great Agent Skills: The Missing Manual	core talk, second pass
+291	XPj3mIKEtI4	13,16	Turning Agent Memory Into Skills That Work — Will Lyon, Neo4j	core talk, second pass
+54	_7P580m4kPY	13,20	You Can't Tell What an Agent Skill Will Do by Reading It - Roey Ben Chaim, Zenity	core talk, second pass
+241	p7gaxmCUiIU	13,31	Hill-Climbing Skills: Improve Agents Without Changing the Model — Shubhankar Srivastava, Browserbase	core talk, second pass
+593	iKQ78wyJEXU	13,52	We Vetted 2000 AI Skills Before They Reached Developers — Lucas Palma, Nubank	core talk, second pass
+112	3Ad73Onx3Aw	15	Better Search Took This AI Agent From 36% to 98% Accuracy - Aamir Shakir, Mixedbread	core talk, second pass
+1246	W_CYk2ogcDI	15	RAG in 2025: State of the Art and the Road Forward — Tengyu Ma, MongoDB (acq. Voyage AI)	core talk, second pass
+1247	pIPtpBZ6TKk	15	The State of AI Powered Search and Retrieval — Frank Liu, MongoDB (prev Voyage AI)	core talk, second pass
+1316	2CXn-CByNoo	15	The RAG Stack We Landed On After 37 Fails - Jonathan Fernandes	core talk, second pass
+1382	ya_9_niq2as	15	Your LLM Ran Out of Knowledge — Now What?	core talk, second pass
+1402	_2tZaDs-w5s	15	RAG at scale: production ready GenAI apps with Azure AI Search	core talk, second pass
+1525	FDEmbYPgG-s	15	Retrieval Augmented Generation in the Wild: Anton Troynikov	core talk, second pass
+263	ksjwtQop4os	15	Vector Isn't Enough: Hybrid Search & Retrieval — Jeff Vestal & James Williams, Elastic	core talk, second pass
+269	spxoDAfh5ig	15	Beyond RAG: Build a Relational Context Engine from Scratch — Peter Werry, Unblocked	core talk, second pass

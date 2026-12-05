@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1139	TswQeKftnaw	30,48	AI powered entomology: Lessons from millions of AI code reviews — Tomas Reimers, Graphite	core talk, second pass
+354	474j-n1Ltxc	30,48	AI-Generated Code Is Already Competing With Human Code — Daksh Gupta, Greptile	core talk, second pass
+511	s-aixZYJG4c	30,48	The Last Human Code Review: Building Trust in AI-Generated Code — Itamar Friedman, Qodo	core talk, second pass
+1234	H6MrR5NbTZA	30,48,42	Don’t get one-shotted: Use AI to test, review, merge, and deploy code — Tomas Reimers, Graphite	core talk, second pass
+622	q2JrUKBMf0w	30,51	The Future of Evals: From LLM as a Judge to Agent as a Judge — Aparna Dhinakaran, Arize AI	core talk, second pass
+1052	jryZvCuA0Uc	31	How to look at your data — Jeff Huber (Chroma) + Jason Liu (567)	core talk, second pass
+1318	EnT4Wej5M5k	31	The Benchmarks Game: Why It's Rigged and How You Can (Really) Win - Darius Emrani	core talk, second pass
+541	CvRngaQZQ3Y	31	Improving Agents is a Data Mining Problem — Vivek Trivedy, LangChain	core talk, second pass
+660	wEc9aG7cRQc	31	Why Your Agent Disagrees With Itself (And What To Do About It) - Diane Lin, Datadog	core talk, second pass
+755	Lc8zRh9muoY	31	Your Agent Failed in Prod. Good Luck Reproducing It. - Tisha Chawla & Susheem Koul, Microsoft	core talk, second pass
+51	vg3JdjGuJwM	31,24	Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute	core talk, second pass
+16	DQwcuXgAIA0	31,27	Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo	core talk, second pass
+432	8KkibGU_DDY	31,47	Mousepower: agents that can’t be measured, can’t be managed. — Maximillian Piras, Yutori	core talk, second pass
+821	NuePCNMpWGc	31,48	Can LLMs generate Enterprise Quality Code? — Prasenjit Sarkar, Sonar	core talk, second pass
+1215	blrovBxxN9o	31,51	Turning Fails into Features: Zapier’s Hard-Won Eval Lessons — Rafal Willinski, Vitor Balocco, Zapier	core talk, second pass
+1232	xJXm4Wcw4m8	31,51	Taming Rogue AI Agents with Observability-Driven Evaluation — Jim Bennett, Galileo	core talk, second pass
+1373	y2Drx0SDZLo	31,51	Agent Evals: Finally, With The Map	core talk, second pass
+175	mMw3arwQsL0	31,51	1,368 AI Failures and What They Teach About Evals — Vishal Srivastava, New York Life & Tanmay Sah	core talk, second pass
+251	BOCjybvJYM4	31,51	Continuously Improving Agents with Langfuse — Annabell Schäfer & Lotte Verheyden, ClickHouse	core talk, second pass
+779	vljxQZfJ9wY	31,51	Production Evals For Agentic AI Systems - Nishant Gupta, Meta Superintelligence Labs	core talk, second pass
+810	iNkFlCiij0U	31,51	The Art & Science of Benchmarking Agents — Vincent Chen, Snorkel AI	core talk, second pass
+1281	Qvp9vw4jJQ8	31,58	Break It 'Til You Make It: Building the Self-Improving Stack for AI Agents - Aparna Dhinakaran	core talk, second pass
+777	UPwGaM2MKHY	33,45	The Log Is The Agent - Ishaan Sehgal, Omnara	core talk, second pass
+730	4kYl2_mqmnQ	37	I Run a Fleet of AI Agents Across Three Machines. Here's What Broke. - Kyle Jaejun Lee, KRAFTON	core talk, second pass
+852	VaS2h-dY1-4	37,39	Scaling Agents on Kubernetes with acpx and ACP — Onur Solmaz, OpenClaw	core talk, second pass
+1111	X4BwOu0GWb8	37,48	Your Coding Agent Just Got Cloned And Your Brain Isn't Ready - Rustin Banks, Google Jules	core talk, second pass
+1378	VTJHR7rQ2KI	4	Stop Guessing: Build Robust AI with Layered CoT	core talk, second pass
+1487	pZ4DIH2BVqg	4	Pydantic is STILL all you need: Jason Liu	core talk, second pass
+1439	7AYUCAuFYeA	4,12	Prompt Engineering Tactics: Dan Cleary	core talk, second pass
+40	cWrYEBlWpcY	4,51	Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean	core talk, second pass

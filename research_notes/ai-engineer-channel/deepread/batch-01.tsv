@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1381	zuMw0pkPXpU	5,9	Tool Calling Is Not Just Plumbing for AI Agents — Roy Derks	general pattern for mapped lessons
+370	7taOQBfjDyE	6,34	The Loop Is the Product — Roland Gavrilescu, Introspection	review, verification or spec pattern
+555	shRR1e2HXMk	6	How Codex Works — Dominik Kundel, OpenAI	general pattern for mapped lessons
+826	3_gYbhABcAE	6,8	Why (Senior) Engineers Struggle to Build AI Agents — Philipp Schmid, Google DeepMind	general pattern for mapped lessons
+1006	I8fs4omN1no	6,9,18	Hard Won Lessons from Building Effective AI Coding Agents – Nik Pash, Cline	general pattern for mapped lessons
+1109	o_hhkJtlbSs	6,19	Software Development Agents: What Works and What Doesn't - Robert Brennan, OpenHands	general pattern for mapped lessons
+1202	Lue8K2jqfKk	6,23,34	Claude Code & the evolution of agentic coding — Boris Cherny, Anthropic	general pattern for mapped lessons
+1203	8kMaTybvDUw	6,8,12,36	12-Factor Agents: Patterns of reliable LLM applications — Dex Horthy, HumanLayer	general pattern for mapped lessons
+1289	fcPUqxfrE6Y	6,8	Why the Best AI Agents Are Built Without Frameworks (Primitives over Frameworks) — Ahmad Awais, CHAI	general pattern for mapped lessons
+1355	D7_ipDqhtwk	6,8,7	How We Build Effective Agents: Barry Zhang, Anthropic	general pattern for mapped lessons
+1358	eJOjdjO45Sc	6,17,35	How Deep Research Works - Mukund Sridhar & Aarush Selvan, Google DeepMind	general pattern for mapped lessons
+1359	5N33E9tC400	6,8	Why Agent Engineering — swyx	general pattern for mapped lessons
+1360	-rsTkYgnNzM	6,9	Rethinking how we Scaffold AI Agents - Rahul Sengottuvelu, Ramp	general pattern for mapped lessons
+1362	bVNNvWq6dKo	6,53	How Windsurf writes 90% of your code with an Agentic IDE - Kevin Hou, Windsurf	general pattern for mapped lessons
+1383	xzXdLRUyjUg	6	Lets Build An Agent from Scratch — Kam Lasater	general pattern for mapped lessons
+198	q4WC4TowkBo	7,26	Teach Your Agent to Prove It's Done — Nick Nisi & Zack Proser, WorkOS	general pattern for mapped lessons
+543	jHMiYtjoJfA	7,24	Designing Agents (The Floor Is the Frontier) — Ben Hylak, Raindrop	general pattern for mapped lessons
+710	7P0elyLIxXo	7	What Does Done Even Mean? Agents and Paperclip's Liveness Model - Dotta, Paperclip	general pattern for mapped lessons
+9	L7hEflQAQeg	8	Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath	general pattern for mapped lessons
+30	xRJMiaUoD_8	8,24	The Sweet Side of the Bitter Lesson — Thariq Shihipar, Independent	general pattern for mapped lessons
+46	hFNbPmzzcEs	8,44	Your Agent Doesn't Need an LLM for Every Decision - Raymond Weitekamp, OpenProse	general pattern for mapped lessons
+420	9dYcwOkpCE8	8	How We Solved Agent Building — Andrew Qu, Vercel	general pattern for mapped lessons
+496	KHudyx5wW3U	8	Agent Frameworks Considered Harmful — Rémi Louf, .txt	general pattern for mapped lessons
+632	u6jJcIFDLE4	8,39	Why We Killed Our Multi-Agent Pipeline — Subbiah Sethuraman and Abhilash Asokan, ZS Associates	factory or pipeline production case
+1067	8SUJEqQNClw	8	Agents vs Workflows: Why Not Both? — Sam Bhagwat, Mastra.ai	general pattern for mapped lessons
+1127	kTnfJszFxCg	8,18	3 ingredients for building reliable enterprise agents - Harrison Chase, LangChain/LangGraph	general pattern for mapped lessons
+1235	72XxWkd8Jrk	8,17,39	Effective agent design patterns in production — Laurie Voss, LlamaIndex	general pattern for mapped lessons
+1474	ib-wTAvCZqg	8,26	Architecting and Testing Controllable Agents: Lance Martin	general pattern for mapped lessons
+244	aV_vgUSatqs	9	Burn Your Flags: Interactive CLIs for Agents — Mark Lummus & Navinkumar Patil, PayPal	general pattern for mapped lessons
+283	3wj6sgbi1YA	9	Designing CLIs for Agents, Not Humans — Pedro Lopez, Airbyte	general pattern for mapped lessons

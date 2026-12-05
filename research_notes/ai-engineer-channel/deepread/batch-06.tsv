@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+285	E3KbFLAGD6A	25	Stop Prompting — Greg Pstrucha, Sentry	general pattern for mapped lessons
+767	IddXPepIAS4	25	Using Spec-Driven Development for Production Workflows - Erik Hanchett, AWS	review, verification or spec pattern
+814	504PvfXou5Y	25,53	BDD, ADR, PRD, WTF: Capturing Decisions for Humans and AI Alike — Michal Cichra, Safe Intelligence	general pattern for mapped lessons
+969	HY_JyxAZsiE	25	Spec-Driven Development: Agentic Coding at FAANG Scale and Quality — Al Harris, Amazon Kiro	review, verification or spec pattern
+989	eIoohUmYpGI	25,48	The Infinite Software Crisis – Jake Nations, Netflix	general pattern for mapped lessons
+1061	Dc3qOA9WOnE	25,28	Vibes won't cut it — Chris Kelly, Augment Code	general pattern for mapped lessons
+1194	8rABwKRsec4	25	The New Code — Sean Grove, OpenAI	review, verification or spec pattern
+43	D_4Rn6uLdQM	26,43	225,000 Lines of Tests, Written and Merged by Agents - Kush Agrawal, Duolingo	general pattern for mapped lessons
+50	gbeuC0ud1p4	26,28	Your PR Says the Tests Passed. Prove It. - Stephen Chin & Cassandra Chin	general pattern for mapped lessons
+469	lRa9sPaMyy4	26	Your Code Has Bugs. Lean4 Has Proofs: Formal Verification for Engineers — Varun Pant, AWS	review, verification or spec pattern
+557	03l29gJXpCE	26	Guide, Verify, Solve — Anirban Chatterjee, Sonar	review, verification or spec pattern
+594	Tt2kX2sgQio	26	How Kepler Built Verifiable AI for Financial Services — Vinoo Ganesh	review, verification or spec pattern
+659	VrpEyglYgeU	26	In the Land of AI Agents, the Verifiers Are King — Tariq Shaukat, Sonar	review, verification or spec pattern
+712	vJukHCIv7Ck	26	Stop AI Agent Hallucinations: 5 Techniques + Production Patterns - Elizabeth Fuentes, AWS	general pattern for mapped lessons
+1025	qLqttdO33UM	26,57	Vision: Zero Bugs — Johann Schleier-Smith, Temporal	general pattern for mapped lessons
+1056	n991Yxo1aOI	26,30	Vibe Coding with Confidence — Itamar Friedman, Qodo	general pattern for mapped lessons
+1210	9iN-cPnp7xg	26,31,51	[Evals Workshop] Mastering AI Evaluation: From Playground to Production	eval or measurement evidence for lessons
+1366	U3MVU6JpocU	26,28	AI Agents, Meet Test Driven Development	general pattern for mapped lessons
+98	zLc8zeGeNaY	27,31	How Netflix Evaluates AI When There's No Right Answer - Cameron Wolfe, Netflix	eval or measurement evidence for lessons
+122	7WUzHIF32vA	27,51	If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com	failure story or breakage lesson
+150	kRJjSOYqW0I	27,31	How to Test Your Agents on Real Tasks With Harbor - Xander Song, Arize AI	general pattern for mapped lessons
+154	gv4w23xYj-0	27,31	How to Write Your First AI Eval - SallyAnn DeLucia, Arize AI	eval or measurement evidence for lessons
+158	dZgA6btnb_s	27,26	Do Not Let Models Invent Numbers - Vinoo Ganesh, Kepler	general pattern for mapped lessons
+197	obfPzbapMIM	27,49	Evals for High-Stakes AI Agents — Doneyli De Jesus & Annabell Schäfer, Langfuse	eval or measurement evidence for lessons
+200	SHMCGrNJJGc	27,31	How to Know If Your AI Agent Is Any Good: Evals With Phoenix & Claude — Laurie Voss, Arize AI	eval or measurement evidence for lessons
+316	xLxhT2ZI7UM	27,31	Your LLM Judge Is a Confident Liar: Building Better Verifiers — Browserbase	review, verification or spec pattern
+319	qZj7sqmidqA	27,51	From Vibes to Production: Evaluating and Shipping AI Agents That Work 101 — Laurie Voss, Arize AI	eval or measurement evidence for lessons
+324	NdrSPm6NCdk	27,51	Evals in AI: A Deep Dive — Tejas Kumar, IBM	eval or measurement evidence for lessons
+345	5xi_S1f9sDU	27,45	Why 99% Accurate Browser Agents Still Fail — Derek Meegan, Browserbase	failure story or breakage lesson
+952	X4dEHRzBLmc	27,51	Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI	eval or measurement evidence for lessons

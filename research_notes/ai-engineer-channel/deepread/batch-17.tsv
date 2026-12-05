@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+234	k72eLcYpVys	22	1,000 Agent Tasks in a Sandbox: What Breaks When LLMs Run Code — Kevin Orellana, AWS	core talk, second pass
+505	zaGyGgLW3SM	22	Unlock Agent Autonomy: The Runtime for AI-Native Systems — Tushar Jain, Docker	core talk, second pass
+849	F1DYkY1BlfM	22	Lobster Trap: OpenClaw in Containers from Local to K8s and Back — Sally Ann O'Malley, Red Hat	core talk, second pass
+289	NaOkR3VSfR4	22,18	Brains vs Hands: How to Run AI Agents Safely in Production — Viren Baraiya	core talk, second pass
+422	4lXks428C9o	22,18	We let an AI agent execute Bash and lived to talk about it — Sarah Sanders, PostHog	core talk, second pass
+532	MkRYPFIMCSA	22,18	Security Firewall for Agents — Ryan Dahl, Deno	core talk, second pass
+1081	w7IMuYsBNr8	22,20	OpenAI on Securing Code-Executing AI Agents — Fouad Matin (Codex, Agent Robustness)	core talk, second pass
+858	yUmS-F9IX90	24,53	Don't Build Slop (4 Levels of AI Agent Maturity) - Ara Khan, Cline	core talk, second pass
+42	0EnLxIbAvYk	25	Your Spec Has Bugs. Catch Them Before Your Agent Codes. - Rajath Mahendrappa Kotyal, AWS	core talk, second pass
+823	UQKg0td-Bf4	25,26	Spec-Driven Testing for Agents With A Brain the Size of A Planet — Steven Willmott, SafeIntelligence	core talk, second pass
+1060	g03m-WFEu1U	25,29	How to Improve your Vibe Coding — Ian Butler	core talk, second pass
+930	-QFHIoCo-Ko	25,29,43	Full Walkthrough: Workflow for AI Coding — Matt Pocock	core talk, second pass
+1263	WXy8Yy9xGss	26,27,51	CI in the Era of AI: From Unit Tests to Stochastic Evals — Nathan Sobo, Zed	core talk, second pass
+1295	wHhlvcQgi9M	26,31,51	7 Habits of Highly Effective Generative AI Evaluations - Justin Muller	core talk, second pass
+886	ON5LIT0M4do	26,34	Feedback Loops are All You Need — Mehedi Hassan, Granola	core talk, second pass
+1054	L8OoYeDI_ls	26,51	Evals Are Not Unit Tests — Ido Pesok, Vercel v0	core talk, second pass
+1059	-T6uZYYzkWw	26,51	Practical tactics to build reliable AI apps — Dmitry Kuchin, Multinear	core talk, second pass
+804	QuuIywMG4s8	26,51	Evals Are Broken, Use Them Anyway — Ara Khan, Cline	core talk, second pass
+8	Zo4hSRXD1Ww	26,6	Closing the Agentic Loop — Kent C. Dodds	core talk, second pass
+87	RdQCY_-SXbA	27,26	AI Can't Make Up a Number It Can't Look Up - Vinoo Ganesh, Kepler	core talk, second pass
+79	u7fsyrXsPBE	27,31	Claude Code Looked Right but Missed $800K - Natalia Connolly & Kevin Madura, AlixPartners	core talk, second pass
+1087	jxrGodnopHo	27,51	[Full Workshop] Building Metrics that actually work — David Karam, Pi Labs (fmr Google Search)	core talk, second pass
+1486	IIL2tE4n1Q0	27,51	Judging LLMs: Alex Volkov	core talk, second pass
+176	c_SPW__jF9w	27,51	How to Test AI Agents When No Benchmark Exists — Nathanael Weill, Air Canada	core talk, second pass
+253	YIxzNZDDy1A	27,51	From Zero to Leaderboard: Agent Evaluation — Wolfram Ravenwolf, Weights & Biases	core talk, second pass
+317	F0TNSmbo5hE	27,51	From Vibes to Production: Evaluating and Shipping AI Agents That Work 201 — Laurie Voss, Arize AI	core talk, second pass
+78	WJTQBENv0KI	27,51	How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp	core talk, second pass
+984	pP_dSNz_EdQ	27,51	The Unreasonable Effectiveness of Prompt Learning – Aparna Dhinakaran, Arize	core talk, second pass
+988	IoiHI7p12Ao	28,48	No More Slop – swyx	core talk, second pass
+1296	wAQK7O3WGEE	30,31	Agents reported thousands of bugs, how many were real? - Ian Butler and Nick Gregory	core talk, second pass

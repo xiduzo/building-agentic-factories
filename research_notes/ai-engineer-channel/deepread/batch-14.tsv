@@ -1,0 +1,25 @@
+n	id	lessons	title	reason
+539	CTLa_p6iOiY	new	Computer Use at the Edge of the Statistical Precipice — Pierluca D'Oro, Programma Labs	new topic: Computer use reliability
+573	ZFxh7sqbUZo	new	Teaching AI to Find Real Vulnerabilities — Prof. David Brumley, Bugcrowd	new topic: Finding real vulnerabilities with AI
+605	Byv311hdoHE	new	The Dirty Secret of Forward Deployed Engineering — Natalie Meurer, Sierra	new topic: Forward deployed engineering reality
+638	Btk8wDUVs74	new	From Systems of Record to Systems of Context — Omri Bruchim & Tomer Ast, monday.com	new topic: Systems of context
+646	Cz4v1WHVyZc	new	HTML Is All Agents Need — James Russo, HeyGen	new topic: HTML as agent output
+663	B8l81jhvHbI	new	Enterprise Agents Have a Structure Problem - Ishita Daga, Tesla	new topic: Enterprise agents structure problem
+666	maTp79FD9gI	new	Agent Output Is Not UX: Rendering Layer Your LLM Pipeline Is Missing - Bala Ramdoss, Amazon Lens	new topic: Rendering agent output as UX
+675	XLEYtv3cMlw	new	Autonomous Agents for Scientific Tasks - Sina Shahandeh, Radicait	new topic: Agents for scientific tasks
+680	yv6xovSsB1U	new	Content Is Code - Matt Palmer, Conductor	new topic: Content treated as code
+688	1P1hJ36rxM0	new	"""Software engineering is not about writing code"" — Benoit Schillings, Google DeepMind VP of Research"	new topic: Engineering beyond writing code
+689	eBUyTS7SzV4	new	Every company should have a Brain — Garry Tan, Y Combinator	new topic: Company brain
+704	7JgIS42mz7U	new	The AI bugpocalypse is here. Now what? - Jack Cable, Corridor	new topic: AI-found bugs flood
+705	EUsPvBeIx70	new	Semantic Blindness: 500,000 Sensors Confused an LLM - Raahul Singh & Vanč Levstik, Phaidra	new topic: Agent confusion over sensor data
+725	iRcX54EO5g8	new	Your agent is blindfolded — Johan Lajili, Poolside AI	new topic: Agent lacking feedback
+727	HEFSExa0xl0	new	Teaching Coding Agents to do Spreadsheets - Nuno Campos, Witan Labs	new topic: Coding agents for spreadsheets
+729	BqZrTdgBaPw	new	Running a Chess YouTube Channel entirely by AI — Stephan Steinfurt, TNG	new topic: Fully AI-run channel
+733	qdZzND79mcg	new	Beyond the Harness: A Journey Towards Adaptative Engineering - Rajiv Chandegra, Annicha Labs	new topic: Adaptive engineering beyond harness
+737	CLttOU7n6sI	new	Respect The Process - Andrew Dumit, Watershed Technology Inc.	new topic: Process in AI work
+738	bRnoEpoK5m4	new	The Pipeline Is Dead - Iris ten Teije, Sky Valley Ambient Computing	new topic: Pipelines are dead
+739	UcYoMg-8-L8	new	500 people vibe-coded for 30 days. I was one of them. - Sanja Grbic, Automattic	new topic: Company vibe coding experiment
+750	6bmM45jkMDY	new	You Can't Prompt the Room: The Last Skill AI Won't Replace - Balázs Horváth, VisualLabs	new topic: Human skills AI will not replace
+752	pSto5YaNGUo	new	The Agentic AI Engineer - Benedikt Sanftl, Mutagent	new topic: Agentic AI engineer role
+914	zepu8Kk6FBQ	new	Agents for Everything Else — swyx	new topic: Agents for non-coding work
+1195	L6_NiGIEXZQ	new	Production software keeps breaking and it will only get worse — Anish Agarwal, Traversal.ai	failure story or breakage lesson

@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1482	eLXF0VojuSs	51,27	How to Construct Domain Specific LLM Evaluation Systems: Hamel Husain and Emil Sedgh	eval or measurement evidence for lessons
+1508	qBHfQT3YtyY	51,53,12	Lessons From A Year Building With LLMs	general pattern for mapped lessons
+97	YqJ4asgj1R8	52,20	Stop Giving Your AI Agents API Keys - Kim Maida, Keycard & Mason Egger, Temporal	general pattern for mapped lessons
+115	JxNCuXkSWyQ	52,21	A Valid Key Let an AI Agent Delete Production - Sagar Batchu, Speakeasy	general pattern for mapped lessons
+147	BgLdvF7Qkh8	52,20	300 Agents, 60 People: How We Secured Our Own AI Agents - Aiden Sochowski, Runlayer	general pattern for mapped lessons
+445	0uC6u0lJJl4	52,20	Your company brain will leak secrets: how we stopped it for big banks — Tanmai Gopal, PromptQL	general pattern for mapped lessons
+451	ZyGMqdIpPoE	52,49	Agent Spending Without Controls — Rodrigo Coelho & Pranav Maheshwari, Edge & Node	general pattern for mapped lessons
+966	VSdV-AdSlis	52	Identity for AI Agents - Patrick Riley & Carlos Galan, Auth0	general pattern for mapped lessons
+1079	blmAkayzE8M	52	How to Secure Agents using OAuth — Jared Hanson (Keycard, Passport.js)	general pattern for mapped lessons
+13	6zJIyE-Wy_8	53,48	I'm more productive, but I've never felt so tired. — Scott Tolinski, @syntaxfm	general pattern for mapped lessons
+160	kspZP5BgkEU	53	AI Writes the Code. So What's Left for Engineers? - Laurie Voss, Arize AI	general pattern for mapped lessons
+350	Se8jHLliLXE	53,48	The State of AI in Software Development: Data from 400+ Orgs — Justin Reock, DX	general pattern for mapped lessons
+472	pqlWNihgdjI	53	From AI-Assisted to AI-Native: Building a Frontier Development Team — Clare Liguori, AWS	general pattern for mapped lessons
+480	qqrk7CtkuIw	53	How Anthropic Builds: Lessons from Labs — Mike Krieger, Anthropic	general pattern for mapped lessons
+497	zCJtYuqwm7E	53,37	Coding Agents Don't Scale Themselves. Neither Do Your Teams. — Patrick Debois, Tessl	general pattern for mapped lessons
+562	Z-c11pV_uvU	53	Anthropic's CCA Exam as a Field-Guide for Agentic Engineering — Frank Coyle, UC Berkeley	general pattern for mapped lessons
+869	VMemhtlsoNk	53,55	Agents Don't Do Standups: Building the Post-Engineer Engineering Org — Mike Spitz, PFF	general pattern for mapped lessons
+950	h403btjldDQ	53,54	Paperclip: Open Source Human Control Plane for AI Labor — Dotta Bippa	general pattern for mapped lessons
+1005	SZStlIhyTCY	53	Moving away from Agile: What's Next – Martin Harrysson & Natasha Maniar, McKinsey & Company	general pattern for mapped lessons
+1213	F_RyElT_gJk	53,46	The emerging skillset of wielding coding agents — Beyang Liu, Sourcegraph / Amp	context engineering pattern
+1357	0ML7ZLMdcl4	53,46	AI Engineering at Jane Street - John Crepezzi	general pattern for mapped lessons
+20	1S4hx3wgvBE	54,57	Stop Building Software Factories — Justin McCarthy, Diffusion	factory or pipeline production case
+356	tUPPVhBBcoM	54,57	Software Engineering Is Becoming Factory Engineering — Zach Lloyd, Warp	factory or pipeline production case
+360	HvboD89DyQ8	54,55	No, That's Not a Software Factory — Ryan Cooke, WorkOS	factory or pipeline production case
+361	vGCJ7diEtrw	54,55	What It Actually Takes to Build a Software Factory — Tereza Tížková, Factory	factory or pipeline production case
+807	pmoDeA3RBZY	54,57	Dark Factory: OpenClaw Ships Faster Than You Can Read the Diff — Vincent Koc, OpenClaw	factory or pipeline production case
+921	rnDm57Py54A	54,55	Building your own software factory — Eric Zakariasson, Cursor	factory or pipeline production case
+504	17-YSUHo6Lk	55,44,46	Building Blocks for Uber’s Software Factory— Uday Kiran Medisetty & Adam Huda, Uber	factory or pipeline production case
+765	whue9_YquGA	55,57	Building an Autonomous Engineering Org - Angie Jones, Agentic AI Foundation	general pattern for mapped lessons
+589	z0sh8HyTrDo	56,36	Your Finance Agent's Bottleneck Is You — Ramana Siddanth Emani, Auditoria AI	general pattern for mapped lessons

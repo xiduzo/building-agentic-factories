@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1188	_BRhRh7mOX0	20	Prompt Engineering and AI Red Teaming — Sander Schulhoff, HackAPrompt/LearnPrompting	security or trust pattern
+925	0n3MKk7r60w	21,52	Scaling GitHub for your Agents — Sam Morrow, GitHub	general pattern for mapped lessons
+958	u0TOSBbAw7c	21	Cognitive Exhaust Fumes, or: Read-Only AI Is Underrated — Šimon Podhajský, Head of AI, Waypoint	general pattern for mapped lessons
+65	WWIFiQi9U4w	22,18	The One Thing Every AI Agent Framework Agrees On - Mislav Ivanda, Daytona	security or trust pattern
+83	_0SQh8a1Osk	22,9	Don't Vibe Code Your Agent Infrastructure - Akshat Bubna, Modal	general pattern for mapped lessons
+111	XIHZpZtYCzo	22,45	Your AI Agents Shouldn't Care Where They Run - Nikhil Harithas, Factory	factory or pipeline production case
+144	dAoOYFx7ZYw	22,9	Stop Giving Your Agent Tools. Give It a Sandbox - Mikyo King, Arize AI	security or trust pattern
+236	iH_wV8BbS24	22	Sandboxes Aren't Optional: 4 Ways to Isolate Coding Agents — Robert Brennan, OpenHands	security or trust pattern
+300	oWTEiYpxl80	22	Why AI Agents Should Have Their Own Sandbox — Philipp Schmid, Google DeepMind	security or trust pattern
+323	fz6-NS7qpZc	22	How I Learned to Stop Worrying and Love the Sandbox — Matt Brockman, E2B	security or trust pattern
+341	OE_lLNCNfQo	22,23	YOLO Mode, Safely: MicroVM Sandboxes for Any Agent — Rowan Christmas, Docker	security or trust pattern
+568	RmS5s6Wbin4	22	Gadgets: Personal app vibe coding that is actually safe — Kenton Varda, Cloudflare	security or trust pattern
+701	OqM67QG_Ikk	22	From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI	security or trust pattern
+819	BM2JX9hqsVQ	22	What if the network was the sandbox? — Remy Guercio, Tailscale	security or trust pattern
+960	AHtGAgQ0Q_Q	22	Why, and how you need to sandbox AI-Generated Code? — Harshil Agrawal, Cloudflare	security or trust pattern
+1217	bUBF5V6oDKw	22,18	Containing Agent Chaos — Solomon Hykes, Dagger	general pattern for mapped lessons
+1294	wsFd22SL1s8	22	Arrakis: How To Build An AI Sandbox From Scratch - Abhishek Bhardwaj, OpenAI	security or trust pattern
+35	IPh9YsWvDQk	23,39	New Ways of Working with Codex — Dominik Kundel & Charlie Guo, OpenAI	general pattern for mapped lessons
+81	BT1Mo-fD-g0	23,21	Your Coding Agent Can't Undo Its Own Mistakes - Tanmay Sah & Dolly Sah	failure story or breakage lesson
+311	FwiS44-xyYw	23,39	Cooking with Codex — Charlie Guo & Gabriel Chua, OpenAI	general pattern for mapped lessons
+683	bZISsg7H7DA	23	Your Agents Need a Save Button - Hamza Tahir, ZenML	general pattern for mapped lessons
+143	YIhvrvHtonk	24,31	We Kept Rebuilding Our AI Agent. Here's What Survived - Fuad Ali, Arize AI	general pattern for mapped lessons
+355	buHC7bQE1X4	24	Get Out of the Model's Way — Kevin Hou, Google Antigravity	general pattern for mapped lessons
+441	9R--1tg45Jg	24	Build-Time vs. Run-Time: Why Dev Tools Fail in Production — Averi Kitsch & Prerna Kakkar, Google	failure story or breakage lesson
+466	sM1iYgz93HI	24	The Half Life of Agent Infrastructure — Ben Kus, Box	general pattern for mapped lessons
+600	BInpv7lGp1o	24	The Model Was Right. The Harness Failed. — Vinoth Govindarajan, OpenAI	failure story or breakage lesson
+648	X1kp-ABIIxQ	24	Your agent architecture has a half-life of 6 months — Dan Farrelly, CTO, Inngest	general pattern for mapped lessons
+735	2e9ANoOEn28	24	What if the harness mattered more than the model? - Aditya Bhargava, Etsy	general pattern for mapped lessons
+2	OU0iA4Xo3Xw	25,39	Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory	factory or pipeline production case
+73	Xw9utONfhIY	25,46	What Your Coding Agent Can't See in the Code - Tom Moor, Linear	context engineering pattern

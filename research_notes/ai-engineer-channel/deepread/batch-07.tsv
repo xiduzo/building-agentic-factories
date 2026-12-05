@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+972	SbcQYbrvAfI	27,51	Build a Prompt Learning Loop - SallyAnn DeLucia & Fuad Ali, Arize	general pattern for mapped lessons
+89	pz74r-4dGfQ	28,31	Your AI Agent Is Hiding Its Mistakes From You - Ben Holmes, Warp	failure story or breakage lesson
+916	juoNbJiZUi0	28,30	LLM codegen fails and how to stop 'em — Danilo Campos, PostHog	failure story or breakage lesson
+1035	JsKTQbT58BY	28,48	The Cure for the Vibe Coding Hangover — Corey J. Gallon, Rexmore	failure story or breakage lesson
+1108	x_1EumTaXeE	28,30	Beyond the Prototype: Using AI to Write High-Quality Code - Josh Albrecht, Imbue	general pattern for mapped lessons
+219	dYh7TQkuYFE	29,30	I Believe Everything My Agents Tell Me: Three Levels of Review — Corey Gallon, Rexmore	review, verification or spec pattern
+352	_mi3alkqy4s	29,30	The Death of the Code Review: What the Data Actually Says — Laurie Voss, Arize AI	review, verification or spec pattern
+910	W76woOYHlvY	29,48	Software Engineering Is Becoming Plan and Review — Louis Knight-Webb, Vibe Kanban	review, verification or spec pattern
+1002	JV-wY5pxXLo	29,30	From Vibe Coding To Vibe Engineering – Kitze, Sizzy	general pattern for mapped lessons
+1018	rmvDxxNubIg	29,25,16	No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer	context engineering pattern
+133	wP3P89YB9fA	30,48	Catch the Bugs Your Code Review Misses - Killian Carlsen-Phelan & Taylor Luttrell-Williams, Sonar	review, verification or spec pattern
+151	4UtrRVtUN_g	30	How to Build an AI Code Review Agent - Daksh Gupta, Greptile	review, verification or spec pattern
+476	EL123UNokkI	30	Building uReview, Uber’s Multi-Agent Code Review Engine — Will Bond & Ameya Ketkar, Uber	review, verification or spec pattern
+149	UGuNt2_Oz8s	31,58	Agents That Self Improve While You Sleep - Fuad Ali, Arize AI	general pattern for mapped lessons
+161	v5tm5EAzsAs	31,24	Your Agent Fix Just Broke Something Else - Sofia Jakovcevic, Arize AI	failure story or breakage lesson
+172	A3FL_zTQKU0	31,27	Don't Trust Your AI Agents. Test Them Like a Scientist — Stephanie Jarmak, Omni Analytics	security or trust pattern
+257	fnuNVFgLjHA	31,58	Building Self-Learning Loops for Your Agent — Fuad Ali, Arize AI	general pattern for mapped lessons
+309	TeErpYBUIeM	31,58	The Self-Improving OSS Agent Stack — Marc Klingen, Langfuse	general pattern for mapped lessons
+340	rTojoVotlD8	31,27	Your LLM App Returned 200 OK. It Was Still Wrong. — Marina Petzel, Datadog	failure story or breakage lesson
+835	FB-MLPhL9Ms	31,51	The maturity phases of running evals — Phil Hetzel, Braintrust	eval or measurement evidence for lessons
+872	Xfl50508LZM	31,51	Ship Real Agents: Hands-On Evals for Agentic Applications — Laurie Voss, Arize	eval or measurement evidence for lessons
+1041	a4BV0gGmXgA	31,51	Five hard earned lessons about Evals — Ankur Goyal, Braintrust	eval or measurement evidence for lessons
+1342	d5EltXhbcfA	31,51,6	Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil	eval or measurement evidence for lessons
+165	oP2WLFpMoDY	32,34	Inside Arca's Long-Horizon Agents That Run the Business - Aman Singh, Arca	multi-agent or long-running pattern
+188	_4Ph2dhmUFI	32,49	How to Know When an AI Agent Can Work Unsupervised — Evan Kormos, Coinbase	general pattern for mapped lessons
+342	y-OVWZD4j6U	32,49	The 5 Levels of Self-Driving Production — Eric Schwartz, Traversal	general pattern for mapped lessons
+366	x4e5O9zN0TE	32,31	Long-Horizon Agents Need Experiments, Not Just Prompts — Erina Karati	multi-agent or long-running pattern
+625	cO8qC6HBuBg	32	Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs	eval or measurement evidence for lessons
+740	Rx8f05JI_WA	32	SWE-Marathon: Evaluating Coding Agents at Billion-Token Scale - Rishi Desai, Abundant AI	eval or measurement evidence for lessons
+811	wcUJWP6WpGM	32,51	SWE-rebench: Lessons from Evaluating Coding Agents — Ibragim Badertdinov, Nebius	eval or measurement evidence for lessons

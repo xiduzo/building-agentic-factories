@@ -1,0 +1,388 @@
+n	id	tier	lessons	topic
+1162	liG97YXaTSA	C	-	Reasoning model training data recipes
+1163	C13jiFWNuo8	C	-	Photo editing product under the hood
+1164	EY4O9M6AsWI	C	-	Scaling video generation product launch
+1165	_FKeSzM9fPc	C	-	ComfyUI image workflow workshop
+1166	huQPkrwVWwc	C	-	Design principles for AI products
+1167	0F8mnGPUycY	C	-	Curiosity talk, image generation
+1168	RkVILz06y08	B	10	MCP servers in Copilot agent mode
+1169	blW-lSd5CYQ	B	10,15	Agentic economy built on MCP
+1170	bmWZk9vTze0	A	5,10	MCP as the tool layer
+1171	ExeD-8gFUMM	A	10	Lesser-known MCP spec capabilities
+1172	HOYLZ7IVgJo	B	new	Shipping enterprise voice agent fast
+1173	P370D8Kmlkw	C	-	State of generative media models
+1174	LxQsQ3vZDqo	C	-	Adapting Gemini for video recommendations
+1175	PjaVHm_3Ljg	C	-	LLMs for search at Instacart
+1176	AbZ4IYGbfpQ	C	-	Single model for recommendations
+1177	U0S6CfzAY5c	C	-	LLM ranking and recommendation at LinkedIn
+1178	XdAWgO11zuk	C	-	LLM lessons in Pinterest recommendations
+1179	3XmFPwjG8pg	C	-	Interactive reasoning benchmark ARC-AGI-3
+1180	QluDzKVfp6A	C	-	RL training for coding models
+1181	2vlCqD6igVA	C	-	Recommendation and search with LLMs
+1182	W3khHzajE04	B	31	How benchmarks shape AI progress
+1183	K-iYKDMFKhE	B	53	Small AI teams with large impact
+1184	q8zoXAbmJdI	B	53	Small startup team serving millions
+1185	Qw9P1zvCupE	B	53	Tiny team building AI company
+1186	gcseUQJ6Gbg	C	-	Open models for apps with millions of users
+1187	s8RM8uYxkoY	B	53	Scaling product fast with tiny team
+1188	_BRhRh7mOX0	A	20	Prompt injection and AI red teaming
+1189	1MVh05GDydE	C	-	Product strategy for AI startups
+1190	AXMdSqdoGHM	C	-	Escrow automation with stablecoin and AI
+1191	ZuiJjkbX0Og	A	1,2	How LLMs work, GPT in JavaScript
+1192	FWlRHPZWyHE	B	8,44	Pipelines and agents in TypeScript workshop
+1193	zK9lYrLbjSg	C	-	Gemini 2.5 model family overview
+1194	8rABwKRsec4	A	25	Specs as the new code
+1195	L6_NiGIEXZQ	A	new	Production software failures and AI incident diagnosis
+1196	8EQo4J2BWKw	C	-	Gemini deep thinking model
+1197	wE1ZCmCLP5g	C	-	Gemini progress and roadmap
+1198	YpY83-kA7Bo	B	31	LLM progress in 2025 illustrated
+1199	sRpqPgKeXNk	C	-	AI frontier trends and model benchmarks
+1200	PbHm2qKnu10	C	-	RL training of agentic reasoners
+1201	P_uhFGH4J9Y	C	-	NLP case study in word games
+1202	Lue8K2jqfKk	A	6,23,34	Claude Code and evolution of agentic coding
+1203	8kMaTybvDUw	A	6,8,12,36	12-Factor Agents: reliable LLM patterns
+1204	FCi4jT86gSw	A	9,10,15	MCP shortcomings in practice
+1205	BS92RdBvI90	C	-	Open-source humanoid robot
+1206	1__V4KTv_Gw	B	53	Product vision versus AI operations gap
+1207	pQz-PgA1eJw	C	-	Lean startup with AI
+1208	yASxPZ-tZe0	A	40,45	Taming chaos with many agents
+1209	gmTHs5T_YAE	C	-	Inference optimization for voice models
+1210	9iN-cPnp7xg	A	26,31,51	Evals workshop playground to production
+1211	J-9EbJBxcbg	B	15	Intro to GraphRAG
+1212	FZoMSupg37E	A	52	Securing agents with open standards
+1213	F_RyElT_gJk	A	53,46	Skillset for wielding coding agents
+1214	px2e2OOS2Sk	A	52	Agent identity and access
+1215	blrovBxxN9o	A	31,51	Zapier eval lessons from failures
+1216	iXhba366fQc	B	new	Building voice agents with OpenAI
+1217	bUBF5V6oDKw	A	22,18	Containing agent chaos with containers
+1218	bk0TmxoZlUY	A	51,26	Evals 101
+1219	jJ45Yz1lJao	A	51	Why evals matter
+1220	spvXj9tnWAQ	A	51	Scalable LLM evaluation pipelines
+1221	6NIr_cYPglk	A	15,46	Deep context in legacy code
+1222	knH3fmGAteQ	C	-	Serving voice AI at scale
+1223	HT4l0DeP69I	A	18,45	Production-ready agents on AWS
+1224	Q3NreEAdKMc	B	6	Open-source agent SDK intro
+1225	ROfHHJmumcc	B	11	Secure tailored AI with own data
+1226	6YdPI9YbjbI	A	51,31	Building world-class AI products with evals
+1227	tzRvcTEapzo	C	-	Mixture of agents with fast inference
+1228	lArgRvBV3tQ	B	15	Production agents without RAG pipelines
+1229	fWY1FQwpWkY	C	-	Real-time workflows with Gemini Live
+1230	ujt0da9Z29Q	C	-	Real-time conversational video
+1231	YrUBFXa1KUY	C	-	Vector search benchmarking
+1232	xJXm4Wcw4m8	A	31,51	Observability-driven evaluation of rogue agents
+1233	d9rsC6_VLoA	A	52,22,18	Agent fleet architecture security
+1234	H6MrR5NbTZA	A	30,48,42	AI test, review, merge, deploy code
+1235	72XxWkd8Jrk	A	8,17,39	Agent design patterns in production
+1236	l614N5W60ls	C	-	On-device AI runtime
+1237	EAfP8pDs7h4	A	12,46	Customizing AI assistants for enterprise
+1238	C1NivhYS1sI	A	42,44	AI-powered DevOps in organizations
+1239	i1uPAN6uW4s	A	12,46	Vibe coding at scale for enterprise
+1240	tHJSZ1-ZqcA	A	42,43	Collaborating with Copilot coding agent
+1241	JhJKgRAmfIU	A	20	AI red teaming agent
+1242	G1hhmz6mXT0	A	42,53	Agents in software dev workflow
+1243	J4vPq2i0QzE	A	51,31	Agent evals with evaluation SDK
+1244	N4vCBM5YbN0	B	6	Building agents with agent service
+1245	DeFF3J8T5Pk	C	-	LLM inference engine speed
+1246	W_CYk2ogcDI	A	15	State of RAG and retrieval
+1247	pIPtpBZ6TKk	A	15	State of AI search and retrieval
+1248	W2HVdB4Jbjs	A	16	Agent memory architecture and patterns
+1249	640KMYtxCeI	B	15	Multimodal agents from scratch
+1250	CbiR9xS2skQ	B	15	Ontologies as agent playbook
+1251	gsedOXz8FX4	A	16	Agent memory masterclass
+1252	GGxAQVbwBL4	B	15	Graph analytics for retrieval
+1253	c5qJHr3DnT4	A	2,15	GraphRAG for context windows
+1254	CzM3cW6FdBs	B	15	Agentic GraphRAG retrieval
+1255	1C3sZbaxOmw	B	47	Pricing and repricing AI products
+1256	1nOTQsfe1RU	B	15	Agentic semantic layer for data
+1257	vRFqbEzzDsI	B	6	Managed agents and inference platform
+1258	KJ9eZYTWS1Y	A	45,34	Durable execution for long-running agents
+1259	jvKf6zXrNO4	A	12,4	Prompt engineering is dead
+1260	jUv5WSPo9fk	A	11,16	Coding assistant context awareness
+1261	W_5tzQY-hVs	B	53	Engineering flow with agentic IDE
+1262	0MqYA52iWQU	A	10,52	Enterprise-ready MCP (dup of 0MqYA52iWQU)
+1263	WXy8Yy9xGss	A	26,27,51	CI with stochastic evals
+1264	84Vtz2IL1Ug	C	-	OpenRouter stories and model routing
+1265	jVGCulhBRZI	A	42,56	Agents automating knowledge work
+1266	JfaLQqfXqPA	C	-	Fine-tuning with OpenAI
+1267	JVuNPL5QO8Q	A	6,53	Agentic IDE doing everything
+1268	sn79oS4MZFI	A	56	Telemedicine support agents case study
+1269	hlcAZ2lX_ZI	C	-	Video generation model for developers
+1270	wFTVEDYVJT0	B	10	Browser agents with Nova Act and MCP
+1271	YRGjll7uu5w	B	10	Web browser as agent tool
+1272	PHBGhUKAM-w	A	52,10	Protected MCP servers and auth
+1273	Lcqat4iP_lE	B	10,31	MCP observability
+1274	Zz4QjZsYWK0	C	-	Geopolitics of AI infrastructure
+1275	0NHCyq8bBcM	A	10	Remote MCP shipping lessons
+1276	x-8pBqWiTzk	A	10	MCP origins and roadmap
+1277	n6wHJDqlS1I	A	18,20	Building trustworthy AI
+1278	uFPAtKIN-FQ	A	10,39	Exposing agents as MCP servers
+1279	utxVvGJ4bcg	B	53	Developer workflow with Q Developer
+1280	lp0pswT_FEI	A	9,15	Tools that think for themselves
+1281	Qvp9vw4jJQ8	A	31,58	Self-improving stack for agents
+1282	J3oJqan2Gv8	B	10	Skeptical view of MCP
+1283	5s6Q-y42ZZA	B	53	Future of programming work
+1284	3YRrBFeQ1aw	C	-	Why one product beat DevTool pivots
+1285	2Jom-4Brg6Q	B	25	Documents as natural language code
+1286	9u6xvcNJaxc	A	42,53	Four patterns of AI-native development
+1287	ZB7l4uxW3Yo	A	33,45	Resumable agent workflows with continuations
+1288	tOou_GJ9Ddk	A	10,15	Are MCPs overhyped
+1289	fcPUqxfrE6Y	A	6,8	Agents with primitives, not frameworks
+1290	A0PxE39xaMc	C	-	Confidential AI cloud hardware
+1291	9mzfioh1Zag	B	56	Grounded reasoning for cloud architecture
+1292	0ZPAvzhpGjw	A	53,55	The agent-native company
+1293	y9YQc9a3gNw	B	new	Voice-first copilot overlay design
+1294	wsFd22SL1s8	A	22	Building an AI sandbox from scratch
+1295	wHhlvcQgi9M	A	26,31,51	Habits of effective AI evaluations
+1296	wAQK7O3WGEE	A	30,31	Agent bug reports, how many real
+1297	u825uxb7LnA	A	2	Why LLMs seem smart but are not
+1298	tYCu_57jzL8	B	15	Trimming GraphRAG complexity
+1299	sXXl3YMU7ZI	A	56,9	Reliable support agents with Effect
+1300	pSqpC7fFLZA	B	53	Robots and the future of jobs
+1301	nnktgWtfJHE	C	-	Blender MCP creative tools
+1302	d7ds6m7fbqg	A	53	Agentic enterprise for executives
+1303	aDj9sY2RoG8	C	-	Speech transcription accuracy
+1304	_-oIuRH4oGA	A	45,10	How agents broke app infrastructure
+1305	Ywl4LsvHKzU	A	15,51	RAG evaluation problems and fixes
+1306	UcW_s4BmuD0	B	6	Agents SDK serverless demo
+1307	RVN9HWKmkNU	B	31	Agent evaluation via MCP
+1308	Nqb7JTx0Pqo	C	-	MCP agent fine-tuning workshop
+1309	HIGpxVjGFBw	C	-	Founder journey from PM to AI startup
+1310	Ghc-qalQFLw	C	-	Nutrition app anecdotes
+1311	bbq0b_FpYEY	C	-	Rust for AGI
+1312	Th5e4h-oVmc	A	35,8	Agents need planning, not just prompts
+1313	Djv8Sp11UjI	B	10	State of browser agents
+1314	CXsbjcrf_5g	C	-	Text-to-speech fine-tuning workshop
+1315	8D_VdU6DBhI	B	27	AI simulation of users for design
+1316	2CXn-CByNoo	A	15	RAG stack lessons after many failures
+1317	0uj9lMI-sIo	C	-	Deep learning compilers
+1318	EnT4Wej5M5k	A	31	Benchmarks are rigged
+1319	DjUIecgpYAo	B	47	Building AI in house versus buying
+1320	Bf71xMwd-Y0	B	47	Prompt tax and staying at frontier
+1321	eD_6jP1fkKs	C	-	AI potential in Africa
+1322	dvft0Gp9sEE	B	56	Analyzing sales calls with AI
+1323	EyZiAp0pelw	A	10	Letting AI interface with apps via MCP
+1324	y6L5RkEqQ8g	C	-	Chat interface redesign
+1325	6lTxD_oUjXQ	A	51,47	Data flywheels for agents
+1326	1cQlnfwmIdU	B	27,51	RAG evaluation without golden answers
+1327	0tVu-V3_fFw	B	new	Designing AI to scale human thought
+1328	b0xlsQ_6wUQ	C	-	Qwen generalist agent model
+1329	1XvN5EBDnDw	B	36	Agents that co-create with humans
+1330	3j1dHivahFQ	C	-	Building AI data center
+1331	KUEmEb71vzQ	A	5,9	Function calling workshop
+1332	OC04sP_QgTI	A	51,31	Evaluation frameworks for agents
+1333	xq9sz5MksVI	A	8,44,56	Gaps in workflow automation
+1334	pPvoLjYj_mY	B	27	Evaluating LLMs for finance
+1335	VZzUhELgYk4	A	56,44	Autonomous DevOps agent
+1336	Iw_3cRf3lnM	A	34,58	Self-coding agents
+1337	kDlqpN1JyIw	B	6	AI SDK masterclass with deep research
+1338	BWqB6aatreE	C	-	Frontier lab panel discussion
+1339	G7aSH6N7qY4	A	18,20	AI security and safety
+1340	E0k9Ppq6yXY	A	16,33	Stateful agents with memory workshop
+1341	2p2ErKRELHM	B	new	Voice agent engineering for phone calls
+1342	d5EltXhbcfA	A	31,51,6	Building and evaluating AI agents
+1343	n9rjuBuShko	B	46	Building a GenAI platform at LinkedIn
+1344	q_ixa5EW8DY	B	53	Building AI teams
+1345	ySYLsoAhXmg	B	53	Next generation of AI engineers
+1346	89aQ7T6cMwA	A	53,31,51	How to fail at AI strategy
+1347	VhPfM_aGBVc	B	53	Anthropic in the enterprise
+1348	zM9RYqCcioM	A	47,51	Fine-tuned agents at huge scale, few engineers
+1349	0vBKv9yAQi4	A	42,51	Agent development life cycle
+1350	kPL-6-9MVyA	A	15,56	RAG agents in production lessons
+1351	MWTJIAwAAnk	A	56,48	Verifying knowledge agents for finance
+1352	UXOLprPvr-0	A	42,47	Agents with ROI in enterprise SDLC
+1353	OpVkWc3YnFc	B	15	Knowledge graphs for enterprise GenAI
+1354	jMoAaZP_Kkw	B	22	Personal local private agents
+1355	D7_ipDqhtwk	A	6,8,7	How to build effective agents
+1356	b2GqTDWtg6s	A	39,56	Scaling agents for GenAI products
+1357	0ML7ZLMdcl4	A	53,46	AI engineering at a trading firm
+1358	eJOjdjO45Sc	A	6,17,35	How deep research agents work
+1359	5N33E9tC400	A	6,8	Why agent engineering
+1360	-rsTkYgnNzM	A	6,9	Rethinking agent scaffolding
+1361	HS5a8VIKsvA	C	-	AI frontier investment overview
+1362	bVNNvWq6dKo	A	6,53	Agentic IDE writes most code
+1363	JIsgyk0Paic	C	-	Reinforcement learning for agents
+1364	joHR2pmxDQE	B	53	Advice for building agents, VP level
+1365	kQmXtrmQ5Zg	A	10,9	Building agents with MCP workshop
+1366	U3MVU6JpocU	A	26,28	Test-driven development with agents
+1367	wJwTlvb_TSo	C	-	Uses of open models
+1368	r0AG44qYKsI	B	44	Video editing with an AI agent
+1369	pzmbleiOfCM	B	new	Voice agents: good, bad, ugly
+1370	In7K-4JZKR4	A	47	AI agent pricing in 2025
+1371	2cEGQEllBGc	B	new	Proactive AI, not just chatbots
+1372	kjSGc7uwDo8	B	10	Web agents for long-tail knowledge work
+1373	y2Drx0SDZLo	A	31,51	Agent evals map
+1374	cZ5ZJy19KMo	A	51,49	Mission-critical evals on medical decisions
+1375	3jwClx0Ft2E	A	51,31	Why evals are meaningless and fixes
+1376	KVgbERRPU4M	B	31	OpenTelemetry-based LLM observability
+1377	_pBfv1rbLBU	A	52,22	Agents inside the security boundary
+1378	VTJHR7rQ2KI	A	4	Layered chain-of-thought for robust AI
+1379	UOsOfLnAX3Y	B	6	Academic literature on improving agents
+1380	Hp4MzVTXcKw	A	12,4	Prompting skill versus model errors
+1381	zuMw0pkPXpU	A	5,9	Tool calling beyond plumbing
+1382	ya_9_niq2as	A	15	When the model lacks knowledge
+1383	xzXdLRUyjUg	A	6	Build an agent from scratch
+1384	62U6FLUCPWs	B	15,47	Hidden costs of own RAG stack
+1385	OD13PiXw60o	A	8,39	Multi-agent systems with state machines
+1386	R2VfIjuWhgw	A	54,56	Which jobs to automate with LLMs
+1387	MExbNNG_VcI	A	53	Agents are not engineers: anthropomorphism
+1388	FpJ9dPe1qYQ	A	53,42	Reverse Conway's law and agents
+1389	EUHx5ooJHuQ	A	53	How coding agents change development
+1390	ro5HkZvzfiQ	A	8,26	Engineering principles for robust LLM apps
+1391	YYcNm2RexnY	A	56,51	Lessons from building GenAI applications
+1392	4J8-D0sgU9A	A	6,56	Enterprise LLM agents that work
+1393	7MiFIhlkBoE	A	6,26	Building agents that actually work
+1394	qeDPKbWjsuk	C	-	Cloud platform developer experience keynote
+1395	D6v5rlqUIc8	B	6	Agent is not a buzzword
+1396	lG_8rgQqxfc	B	new	Agent personality and attitude
+1397	IAdZxqjZ45U	B	4	DSPy optimization in insurance
+1398	ePMvfa8vgL8	C	-	Open model inference serving
+1399	1B9i7FBsRVQ	B	36	Claude plays Minecraft
+1400	ckLXb15BnM8	A	20,52	Adversarial path to personal assistants
+1401	of-SV35YqvY	C	-	Training an expert finance LLM
+1402	_2tZaDs-w5s	A	15	RAG at scale on Azure
+1403	tQTB4MU_z8w	C	-	MoE training networking
+1404	gFyBdBm0AGo	C	-	System design for frontier models hardware
+1405	CoaL4JZKsWI	C	-	AI music generation
+1406	heYmh_lsX5s	B	new	Voice for AI agents
+1407	dRQHikOrH2A	C	-	Fast voice bot latency
+1408	Xmkl27AM2VQ	C	-	Gemma model advancements
+1409	zHYQZFy0UVk	C	-	Fine-tuning many Llama models
+1410	-hYqt8M9u_M	B	47	Maturity curve, skip fine-tuning
+1411	idDnpGqJd80	B	new	Phone-calling AI assistant workshop
+1412	2Wtq2GvUicw	B	51	LLM quality optimization bootcamp
+1413	GVbPiq3Pet0	A	20,52	Security around machine learning systems
+1414	utTqdQpe39A	B	20	AI security platform at GitHub
+1415	n0qemluQDtQ	B	8	Agentic workflows on Vertex AI
+1416	LJa1SjCkYas	C	-	Training infrastructure on Azure
+1417	2Ey275TX4ZU	B	15	RAG with document database
+1418	1oySeF37SZc	B	new	GitHub Next explorations
+1419	z_Xh2MzqKDM	C	-	Fast Llama inference on custom hardware
+1420	sKiTUuEV1rw	B	42	Copilot workshop
+1421	k0VIgKAUkP4	A	22	Secure code interpreter sandbox workshop
+1422	x8HbIJh2wpQ	C	-	Modular AI API launch
+1423	uhoPM-ABuV0	B	42	GitHub Copilot overview
+1424	T60Tj25J4Zw	B	15,51	Evaluating a RAG retail copilot
+1425	nbZzSC5A6hs	A	51,31	Building LLM evals that work
+1426	gL9kfxt6uo0	C	-	Model catalog on Azure
+1427	a0WvaMRZ9hc	C	-	AI app templates
+1428	YcOrV-TLNyQ	B	39	Multi-agent innovations in Azure
+1429	R3hTescenDw	B	54	Which jobs can be replaced
+1430	NjNEdjDvKu8	C	-	Custom copilots with Azure Studio
+1431	Ju9PeKEKb24	B	10	Opening economy to agents launch
+1432	8RbTZl7bs5U	B	15	RAG failure reasons launch pitch
+1433	wWRRs2zBr5I	A	53,42	Rise of the AI software engineer
+1434	pj_hKFhnJCw	A	51	Evaluating a model for your use case
+1435	pijYURicI1Y	B	15	Hybrid context query for grounding
+1436	fiXjTif1nS4	A	51	Best practices evaluating LLM apps
+1437	PNjMwdCo_YM	C	-	Evals and synthetic data launch pitch
+1438	LksXn4CLC0g	C	-	No-code fine-tuning
+1439	7AYUCAuFYeA	A	4,12	Prompt engineering tactics
+1440	3E7VAZaTG9M	B	56	AI in education, Khanmigo case
+1441	u3NofYYstaY	C	-	Vendor pitch for AI VPs
+1442	9tvJ_GYJA-o	B	47	LLM inference optimization and cost
+1443	IbJ40EwaNlM	B	47	Technical debt in LLM deployment
+1444	jdeMJJ_oNYg	A	18,20	LLM safeguards and compliance
+1445	AVjrkXGnF2M	A	18,22	Safe agent use of powerful tools
+1446	mpzktdYTcdE	B	27	Evaluating AI values
+1447	IxXMKT2FDRk	B	53	Hiring AI engineering team
+1448	KJsUHnwSvTY	B	15	RAG for VPs of AI
+1449	5qNXdLbEdew	B	46	AI platform engineering
+1450	khcMErjUB8k	A	47,51	Real ROI from enterprise LLMs
+1451	gWLVu9OGvBg	B	49	Stakes of AI changing production code
+1452	0oTlgBfzNJ0	A	51,47	ROI of AI via eval framework
+1453	kwnCvA9l-TY	B	56	Trust and safety at scale
+1454	prttz9_1XDc	A	42,44	Quality and security in CI
+1455	OrtBEBLMXdM	A	51,31	Iterating on LLM apps at scale
+1456	AUuktOQPWYg	C	-	Mistral model internals
+1457	Up6WVA07QdE	A	53	Why most devs do not use code AI
+1458	Yyg_BoeB2LU	C	-	Efficient AI practices
+1459	T7sxvrJLJ14	C	-	Tiny vision model internals
+1460	DId2KP8Ykz4	A	15,51	RAG optimization driven by evaluation
+1461	fOtTHWeU6B8	A	51	Zapier building AI features with evals
+1462	42q8OmAF_Gw	A	53,56	Deploying GenAI to enterprises
+1463	2DyHW23L6Cs	B	15	Knowledge graphs and GraphRAG
+1464	eDr0m6R7fI4	C	-	AI engineering community talk
+1465	U9DPRZ0lSIQ	C	-	State space models research
+1466	apZXpgU_klw	B	53	Second-order effects of AI
+1467	IRp7lvBlbHs	B	56	Building an AI research agent
+1468	qpmZID27t98	C	-	Multimodal education
+1469	uiq95JYpBGY	A	51	Productionizing GenAI from top teams
+1470	Ve-akpov78Q	A	42,46	Code generation and maintenance at scale
+1471	i2vBaFzCEJw	C	-	Training dataset development
+1472	aNmfvN6S_n4	A	4	Structured generation for reliable outputs
+1473	himhGiWJXjo	B	10	Real-time data connectivity for AI
+1474	ib-wTAvCZqg	A	8,26	Architecting and testing controllable agents
+1475	gADhNzFjGeI	C	-	Fast inference hardware
+1476	C1CXwRYbwuQ	C	-	Faster open model inference
+1477	JbyictbPFV0	C	-	Accidental AI platform
+1478	7_WhRAuP2Wg	B	new	Swarm of real-time voice bots
+1479	5nOLb27hQ5w	B	new	Designing for multimodal input and output
+1480	uLrOI65XbDw	C	-	Fine-tuning and merging LLMs
+1481	gbM7k3NauNI	C	-	LLMs for scientific discovery
+1482	eLXF0VojuSs	A	51,27	Domain-specific LLM evaluation systems
+1483	Lko9lTGD_9U	C	-	TensorRT inference serving
+1484	ksgLoPxEQzM	C	-	Llama on custom hardware
+1485	cS6M6Jec0lU	C	-	Extended mind transformers
+1486	IIL2tE4n1Q0	A	27,51	Judging LLMs with LLMs
+1487	pZ4DIH2BVqg	A	4	Structured output with Pydantic
+1488	-zzP0EUsZz4	C	-	Distributed inference nodes
+1489	knDDGYHnnSI	B	15	GraphRAG knowledge graphs and RAG
+1490	vNssL4u5jb8	B	5,9	Open weights tool use models
+1491	R7xlYs5p0yA	C	-	Deploying AI API from git
+1492	8k848OeLc9E	C	-	Platform launch pitch
+1493	L0kBWyziFlc	B	56	Autonomous agents in construction
+1494	zwItokY087U	A	53	LLMs for the working programmer
+1495	bjNYEc908oQ	A	6,18,46	Building reliable agentic systems
+1496	hkhDdcM5V94	A	12,4	Claude prompt workshop
+1497	1t-9-s1brcg	C	-	AI app templates
+1498	NamKkerrlnQ	A	1,2	How decoder LLMs work
+1499	Dc99-zTMyMg	A	39,55	Using agents to build agent company
+1500	EuC1GWhQdKE	C	-	Vendor news and roadmap
+1501	DuZXbinJ4Uc	A	15	Retrieval for coding agents
+1502	xhQfRSueFZI	C	-	Enterprise agent launch pitch
+1503	pRM_P6UfdIc	C	-	Low-level LLM technicals
+1504	TKmfBnW0mQA	C	-	Fixing bugs in open models
+1505	nZEaxaKmTG0	B	53	Copilots everywhere conversation
+1506	7TnkqfX84gI	C	-	Compiler and GPU programming
+1507	90Ir4TMMbS0	B	53	Developer to AI engineer
+1508	qBHfQT3YtyY	A	51,53,12	Lessons from a year building with LLMs
+1509	eTTMUWP5B0s	B	31	Open challenges for AI engineering
+1510	-mRi-B3t6fA	C	-	Local CPU inference
+1511	zeAyuLc_f3Q	B	42	Future of knowledge assistants
+1512	T7NWjoD_OuY	A	42,34	How a software engineer agent is made
+1513	yJHw33cVeHo	C	-	Multimodality with OpenAI models
+1514	jpKCIVlS9wM	B	53	Code AI maturity model
+1515	a0NwFm5NxGo	C	-	Career path to AI engineer
+1516	_KFbT6eph5A	C	-	AI infinite game
+1517	atwSCxWFVMg	C	-	Generating web apps with GPT
+1518	KnndhPSVF3E	C	-	Multimodal apps with TypeScript library
+1519	AjLVoAu-u-Q	B	31	Open questions for AI engineering
+1520	9-vGxMoUM9Y	A	18,26	Trust but verify LLM outputs
+1521	MwqUYRQloGw	C	-	Running LLMs locally
+1522	MarPORTD8vo	C	-	Weekend AI projects
+1523	OimPoLxioYg	C	-	Viral CLIP app lessons
+1524	TRjq7t2Ms5I	A	15	Production-ready RAG applications
+1525	FDEmbYPgG-s	A	15	RAG in the wild
+1526	cXPYtkosXG4	C	-	Domain adaptation fine-tuning
+1527	UNKDAo8YNmg	A	4	Typed LLM outputs with TypeChat
+1528	qpPgCA664xw	B	new	Reactive AI apps
+1529	zl4EdALzktU	B	51	AI engineering 201 overview
+1530	oJz4wveQ4oM	A	42,48	Moving fast with AI code safely
+1531	yLa3i3rAdEE	B	53	AI evolution at GitHub
+1532	bDQn1w0idXs	B	53	AI pivot stories
+1533	N7lJY5IKVLE	C	-	Inference workshop
+1534	YvobVu1l7GI	C	-	Embeddings internals
+1535	C0ZUdFg-iTo	B	1	AI engineering 101 workshop
+1536	MDxEXKkxf2Q	C	-	Vector database in Postgres
+1537	PAy_GHUAICw	B	new	Ladder of abstraction in interfaces
+1538	ieWT6X2Yh_g	B	new	Intelligent interface design
+1539	LzeC1AQ-U5o	A	51,15,12	Building blocks for LLM systems
+1540	yj-wSRJwrrc	A	4	Structured output with Pydantic
+1541	cwjs1WAG9CM	A	6,8	Context-aware reasoning apps with LangChain
+1542	bNZV9s3_u44	C	-	Multimodal model demo
+1543	lFMKXnpbhpQ	A	6,53	Age of the agent
+1544	ZYoZSU58m_Y	B	53	Future of work with agents
+1545	ju73sWVtvU0	C	-	Platform vision keynote
+1546	qaJXBMwUkoE	B	53	The 1000x AI engineer
+1547	dQmseZ6kz8w	C	-	Network announcement
+1548	6d60zVdcCV4	A	12,4	Principles for prompt engineering

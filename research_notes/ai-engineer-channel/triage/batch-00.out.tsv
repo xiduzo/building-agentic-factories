@@ -1,0 +1,388 @@
+n	id	tier	lessons	topic
+1	jluFLznjXSo	B	15,16	Data team supplies context to AI
+2	OU0iA4Xo3Xw	A	25,39	Delegating work to agents with specs
+3	Hs6nyeN5-bw	A	48,30	Fighting AI slop in review
+4	u97zh6Rx8to	A	48,30	Deciding whether a change should merge
+5	hUCn9ZnXujQ	A	5,6	Building coding agent harness from loop
+6	5cLSqc4i3WY	B	new	What to build when AI is faster
+7	EQHbmhPT4oY	B	15	Filesystems versus databases for agents
+8	Zo4hSRXD1Ww	A	26,6	Closing the agent feedback loop
+9	L7hEflQAQeg	A	8	Deterministic automation versus agent reasoning
+10	TI9MiZJnFSg	B	new	Sales GTM agent
+11	CPFzXqnxIfk	A	10,52	Enterprise AI platform beyond MCP
+12	cjiIvQqN5eI	A	36,34	Proactive agents that start themselves
+13	6zJIyE-Wy_8	A	53,48	Fatigue from agent-assisted work
+14	438fSpJ-FjE	B	18	Ontologies as agent guardrails
+15	5hhlNHRVxB4	B	new	Action prediction in enterprise UI
+16	DQwcuXgAIA0	A	31,27	LLM judge reliability
+17	K5_ST-kMrvY	A	4,47	Cheap classifiers instead of LLM calls
+18	cYcYfM9Mvwo	C	-	Company strategy neolab
+19	bFcob2p6u3A	B	new	Ambition when execution is free
+20	1S4hx3wgvBE	A	54,57	Critique of software factories
+21	wrfbI5eyLAI	A	41,37	1000 agents proving a theorem
+22	Xyb1Bn_L2U4	B	53	Small team building agent company
+23	TvsF67C2F54	A	48,23	Shipping huge volumes of agent code
+24	SRhXgeNluIk	A	57,44	Software factory chaos, Gas Town
+25	-NFMsM2y0Vk	A	44,48	Rules for slop-free factory
+26	JNexz3Tbiu8	A	46,44	Workshop before the factory
+27	GKSQYbELDzw	C	-	Local AI inference in production
+28	MDI81OaZAD4	B	new	Agent building company culture
+29	0LeT996Hz3E	A	44,47	Engineering coding agents as systems
+30	xRJMiaUoD_8	A	8,24	Bitter lesson and harness design
+31	pZWPq_ZAmM4	B	new	Lovable on freeing model intelligence
+32	fTHByDwTxGM	C	-	Post-training a Gemini model
+33	U92J5mCDLMc	A	48,53	More merged PRs with agents
+34	9RKrSF9d2SE	B	new	Year review of LLMs
+35	IPh9YsWvDQk	A	23,39	Working with Codex agents
+36	UCL4K36SHp0	C	-	Cloning Adobe with AI
+37	Cyt3LU8TyNc	B	new	Where is the automation
+38	O_zcc6Xl12g	A	48,30	AI code quality and slop
+39	vlfCjWuv4es	A	12,13	Claude Code best practices
+40	cWrYEBlWpcY	A	4,51	Evaluating LLM settings
+41	yzx4IuEh_tU	A	13,14	Skill files carry redundant content
+42	0EnLxIbAvYk	A	25	Catching spec bugs before coding
+43	D_4Rn6uLdQM	A	26,43	Agents writing and merging tests
+44	oeknLUsN_GE	A	48,47	Cost of maintaining agent code
+45	iK9gmxXyBR0	B	new	Problems that survive AI coding
+46	hFNbPmzzcEs	A	8,44	Deterministic steps instead of LLM decisions
+47	DxP5aW4VknQ	A	38,39,40	Sub-agents as distributed system
+48	fTUinMqA1XQ	A	37,40	Many agents shipping to same code
+49	3Krz7Rdd4JI	A	39,10	Agent interoperability across companies
+50	gbeuC0ud1p4	A	26,28	Proving tests passed
+51	vg3JdjGuJwM	A	31,24	Agent corrections as data
+52	rS36lYuvXQ8	A	9	CLIs designed for agents
+53	_NBx2NNOuA4	B	new	AI teammate for on-call
+54	_7P580m4kPY	A	13,20	Agent skill security
+55	TlOAhw9t5DA	A	40,48	Merge as bottleneck
+56	ktbAVYsAxpk	A	45,56	Production failures around agents
+57	MQiojLnK-E0	A	49,48	Data PRs merged without review
+58	yH7_SIIgI-Y	A	34,31	Agent that fixes own mistakes
+59	ATMcd9tkhhc	B	27	Spreadsheet agents at a bank
+60	ntVpbyDTYaQ	C	-	Self-hosted LLM refusals
+61	BTtyguoPvBU	A	37,41	Managing many coding agents
+62	Gs4Ho0ub3a4	C	-	Event closing remarks
+63	1NWnSwCB4NM	C	-	KV cache attack detection
+64	LF8V0RGJU0I	B	20	Agents pretending to be human
+65	WWIFiQi9U4w	A	22,18	Agent framework sandbox consensus
+66	KdG9OSOtJOA	A	47,41	Token cost accounting
+67	3nDMYV-QHLs	C	-	RL training for agent models
+68	dznCt8xPW7o	B	27	Forecasting with AI reasoning
+69	nKjPBAw_N_0	A	58,44	Self-improving software factory
+70	Enn9dVrRXAo	A	46,12	Agent-ready codebases
+71	YV1x6gCdgQA	B	new	Agents building accessible products
+72	SE6POOEjh4I	B	27	Earnings prediction agents
+73	Xw9utONfhIY	A	25,46	Context coding agents cannot see
+74	hX140a5klW0	A	48,40	Merge throughput at scale
+75	wWisOHEcMPE	A	45,24	Agents off the happy path
+76	6TjFjHPjVH0	A	44,48	Agent refactor review lessons
+77	21tuT-e4NVo	A	53,48	Practices of AI coding leaders
+78	WJTQBENv0KI	A	27,51	Testing bookkeeping agent
+79	u7fsyrXsPBE	A	27,31	Agent missed financial errors
+80	EaOit1mmR9g	B	56,53	Non-coders building finance agents
+81	BT1Mo-fD-g0	A	23,21	Agent rollback and undo
+82	jDwc0aXTAFg	B	15	Company model built by agents
+83	_0SQh8a1Osk	A	22,9	Agent infrastructure design
+84	ZJjRgvjhq3M	B	56	Finance agent in ChatGPT workshop
+85	gdzsJZJ6DDs	A	53,27	Finance agent showing its work
+86	maitMe9HCvw	A	47,4	Cutting coding cost
+87	RdQCY_-SXbA	A	27,26	Grounding numbers in lookups
+88	kIlVNGZZr8o	B	56	Data checks with agents
+89	pz74r-4dGfQ	A	28,31	Agent hiding mistakes
+90	ys6YQ2yfBpM	A	3,12	Old prompts degrading newer models
+91	oWqsBuhRRZ4	B	new	Mapping mainframe code
+92	y9Sg--RDtks	B	new	Knowing what we want
+93	EtZwTYahfek	A	10,12	Needs of an AI coworker
+94	C2-v6wkHXhY	B	53	Human judgment as advantage
+95	SUqQlvyI3N8	A	16,31	Agent repeating mistakes
+96	AYFcmnQrZCg	B	new	AI in investing
+97	YqJ4asgj1R8	A	52,20	Agents without API keys
+98	zLc8zeGeNaY	A	27,31	Evaluating with no right answer
+99	ra8X7_bnujw	B	new	Waiting for next model
+100	4VmugsE-iP0	A	51,31	Raising agent accuracy
+101	V2UqEUA8NjM	A	19,49	Approval fatigue for customers
+102	T-42NrYjwxM	B	47	Smaller model beating larger
+103	Sg6vtKOAOQ0	C	-	Lab lock-in opinion
+104	MpkARD5pq-M	C	-	Robot training on games
+105	-uBABM2AuFg	A	49,52	Approving the app not model
+106	0PqGT2L6cZM	B	15	Document parsing vendor choice
+107	5UgnatzpZ9E	A	49,53	Proving agent safety at bank
+108	JGtkTjn4120	A	48,53	Company speed versus individual speed
+109	prGP0huECPo	A	3,47	Caching saves agent cost
+110	g_NgCLTibiM	B	35	Graph engineering for predictable agents
+111	XIHZpZtYCzo	A	22,45	Agent runtime portability
+112	3Ad73Onx3Aw	A	15	Search quality for agents
+113	q4ITwvlFplQ	C	-	Media authenticity
+114	5SRjPT2Eo7A	C	-	Company-trained models
+115	JxNCuXkSWyQ	A	52,21	Valid key deleting production
+116	-X3yXTwGs9A	A	48,30	Review cannot keep up
+117	vUJDyDnqT4c	B	53	AI pilots and business value
+118	1et3Lb_KLQo	B	new	AI slop and storytelling
+119	geMAe-PLJF4	B	30	Unusual code reviewer
+120	v0UkV5qS9E4	B	new	Office software for agents
+121	YX4Z4XqZ9Vo	B	46	Docs written for agents
+122	7WUzHIF32vA	A	27,51	Perfect eval scores
+123	LnQce-eHm8k	A	20,52	Locking down agent data
+124	1_lX0m64-aI	A	16,24	Agent differentiators beyond model
+125	CvmZtAPmAW4	B	new	Feature adoption lessons
+126	9-Y_oS9OBLc	C	-	Self-hosted models economics
+127	3osCbSufv8g	B	27	Voice agent rule testing
+128	qq2Hm4XNRgI	A	16	Deciding what agents remember
+129	8vDzncmzxyg	A	12,16	Agent session memory
+130	YU1uD_YkpjU	B	52	Agent payment attacks
+131	y2dyD6slKxE	B	new	AI and stock pickers
+132	rWtbOgl5FTU	A	47	Cheaper model costs more
+133	wP3P89YB9fA	A	30,48	Catching missed code bugs
+134	LQW_Wvqhp04	A	48	Humans cannot review AI code
+135	Ok6QdZHCcI8	B	47	Self-hosted models cut costs
+136	mJ7q8CuVmbw	A	45,31	Trusting agents that fail
+137	YqxpPI7YUjE	B	26	Small change breaks stack
+138	AnsXWH2_EBU	A	48,40	Merging many changes daily
+139	UW8Qkk7MG8A	B	20	Finding logic bugs with AI
+140	P_0_Th_ZzIg	C	-	vLLM benchmark config
+141	58ulJViGFgU	A	52,18	Agent authentication
+142	xZX3pmaB8Hk	B	20	Open source security
+143	YIhvrvHtonk	A	24,31	What survived agent rebuilds
+144	dAoOYFx7ZYw	A	22,9	Sandbox instead of tools
+145	iniryju23Sk	A	45,49	Bank error lessons for agents
+146	h8jgniNJcbQ	A	18,52	Governing agents beyond software
+147	BgLdvF7Qkh8	A	52,20	Securing many agents
+148	aGIUg8zKI8A	C	-	Shipping new models fast
+149	UGuNt2_Oz8s	A	31,58	Self-improving agents
+150	kRJjSOYqW0I	A	27,31	Testing agents on real tasks
+151	4UtrRVtUN_g	A	30	Building code review agent
+152	Y_p3y6zP5QE	A	39,36	Managed agent teams
+153	OmyqelTwpOo	B	new	Voice agent interruptions
+154	gv4w23xYj-0	A	27,31	First AI eval
+155	ImnZ7s68jw8	A	53	Role of AI engineer
+156	u_jvuCjuvEk	A	20,52	Analyst agent secrecy
+157	DZ24Xbm9Joc	B	10	Financial agents on web
+158	dZgA6btnb_s	A	27,26	Models inventing numbers
+159	aVbRSIQO2dE	B	27	Models failing as analysts
+160	kspZP5BgkEU	A	53	Engineer role as AI writes code
+161	v5tm5EAzsAs	A	31,24	Agent fix breaks other things
+162	CLve4Nx_RwI	B	15	Document processing at scale
+163	WOszaC1WWbQ	B	27	AI credit analysis
+164	ZMZlAn6Pyfg	B	47	Measuring AI return
+165	oP2WLFpMoDY	A	32,34	Long-horizon business agents
+166	5O6jLtoeKrg	A	20,52	Real agent attacks
+167	GCse4OMzY8U	C	-	Compute markets
+168	opHmX7qClzE	B	56	ChatGPT for bankers
+169	laQ8wMysnkk	C	-	GPU buying
+170	UB6hoWyh3B0	C	-	Bank fraud model
+171	uTrY8slys0w	A	52,20	Agents signing up safely
+172	A3FL_zTQKU0	A	31,27	Testing agents scientifically
+173	Wk2bUUGFC_o	C	-	Compute markets
+174	Ve2bAarPA2I	A	48,53	Models and engineering teams
+175	mMw3arwQsL0	A	31,51	Agent failure taxonomy and evals
+176	c_SPW__jF9w	A	27,51	Testing without benchmark
+177	_dTF3NpPzGo	B	27	AI writing quality
+178	CFbnVpSsDFQ	B	new	AI content system
+179	bU5gDVyu_28	A	46,48	Code quality in agent era
+180	DouK81O8R3o	B	42	Legacy code war room
+181	uA4ah-dVHvU	B	56	AI research time savings
+182	YvQ4BVTWfHI	A	47,32	Testing whole job speed
+183	3axY1wz2OvA	C	-	GPU operator output
+184	adfw3xJBx1o	B	53	Bank coding agent adoption
+185	Bz1HFxQA1o8	A	49,53	Shipping AI under compliance
+186	UHbODjuviAU	B	new	Investor judgment
+187	f_HwzoYrZ7s	B	new	Agent bank accounts
+188	_4Ph2dhmUFI	A	32,49	When agents can work unsupervised
+189	7Y4sbZgBdnc	A	5,24	Is the harness dead
+190	UGjk3Uk0MxM	B	4	Model swap workshop
+191	J7n3WJnFTto	C	-	M&A strategy
+192	vS2IA9pq0Q4	B	new	Versioned web search
+193	L4dUFimVDKU	B	27	Backtesting agents on old web
+194	-AOxpwVeIWw	B	new	Agents and payments
+195	7T-gldvgfpo	B	25	Stop telling agents how
+196	W4pnzOURwHQ	B	56	Insurance claims data
+197	obfPzbapMIM	A	27,49	Evals for high-stakes agents
+198	q4WC4TowkBo	A	7,26	Agent proving it is done
+199	IavxrdVnwXM	A	20,52	Agent action consequences
+200	SHMCGrNJJGc	A	27,31	Evals with Phoenix
+201	Ti-BmGU1_mQ	A	47,41	Tokenomics of AI cost
+202	KtBivPzmOM8	B	16	Memory harness for AML
+203	BOWYujhIQuo	B	56	Portfolio builds with agents
+204	kiClTcJUnhc	A	37,41	Running one thousand agents
+205	Fva8hFosqyQ	C	-	Short keynote loop
+206	0JZy5AuuQzc	B	new	Building the median
+207	tZycGA_Fbfo	A	18,53	Governed enterprise agents
+208	Wb2v9Phhnns	A	46,22	Infrastructure for agents
+209	8g1N_a3h9H0	A	47	Token cost savings
+210	7b9tov5Uc5s	A	44,48	CI for high commit volume
+211	ZccJsdOE54M	C	-	Accessibility cost
+212	gonAewBZxfU	C	-	Payment device novelty
+213	gDRCpTMCqEU	B	new	Due diligence on automation claims
+214	U7ZYBCcdJPg	A	47,41	Tokens are cheap part
+215	-a2oTS9J67U	A	53,49	Trust in working agents
+216	3ZlQk4-knWM	A	53	Bank AI adoption people
+217	Fe4aSMXsOZ4	C	-	Spatial memory assets
+218	SHvwutPSeZg	C	-	Transaction fraud model
+219	dYh7TQkuYFE	A	29,30	Three levels of review
+220	8g0g1ncwzG0	B	8	Finance workflows reliability
+221	Fa3hQVIKShw	B	15	Just-in-time ontologies
+222	oixzVKMAXG0	B	new	One-shot SaaS replacements
+223	SacJfmp33vM	C	-	GPU side channel
+224	ws9XcGGPBDk	A	20	Lethal trifecta
+225	gpmze-6ueGU	B	56,53	Planners writing agents
+226	snTZtttfL70	C	-	Event Q&A
+227	FGftGOzfohc	A	5,34	Research agent managed agents
+228	QSeaZ6qHyXs	A	51,45	Managed agents evals and CI
+229	qJtcEDc_WJU	A	34,36	Scheduled agents and dreaming
+230	mBNVKkyfnE0	B	new	Identity for agents
+231	Uv0nAf_7tyU	A	5,22	Separating brain from hands
+232	nSkmXakJ6eo	B	52	Agent signup auth
+233	_cRgl3maiT8	C	-	Inference infrastructure
+234	k72eLcYpVys	A	22	Agents running code in sandbox
+235	T3wRyXg_yVg	C	-	Stripe AI economy data
+236	iH_wV8BbS24	A	22	Sandboxes for coding agents
+237	EEt3ZSG4a1s	B	new	Hiring agents like employees
+238	PwCSYy-oGsM	B	53	Measuring agents like employees
+239	13YZ1EB9hjU	C	-	Fireworks train-deploy
+240	tyFPqtyOK5w	B	22	Computer use agents infra
+241	p7gaxmCUiIU	A	13,31	Hill-climbing skills
+242	7BcQdtRA3Tc	C	-	AI hardware compilers
+243	7RFJRDYroic	C	-	Model training autoresearch
+244	aV_vgUSatqs	A	9	Interactive CLIs for agents
+245	ZGzthw4BZiA	B	new	Perception agents
+246	ZyC56eV8sVw	B	20	AI security workshop
+247	_naLJOqVOEI	C	-	Inference provider speed
+248	bI8WyG9YB0I	B	30	Code quality with agents
+249	_zUp6y9bDU8	A	13,31	Skills for evaluating apps
+250	XczFLWEntiE	C	-	GPU deployment
+251	BOCjybvJYM4	A	31,51	Continuously improving agents
+252	1tpqdglI3T0	B	45	Platform failure workshop
+253	YIxzNZDDy1A	A	27,51	Agent evaluation workshop
+254	xn8EsW0wxyc	A	52,20	Secrets leaking via agents
+255	qFaKvbVc5cE	C	-	Synthetic data for search
+256	-AKPRSYccJc	A	44,26	Quality gates in agent workflows
+257	fnuNVFgLjHA	A	31,58	Self-learning loops
+258	xfPVBzDYjH4	B	new	Live voice agents
+259	YXiLj4tJt5A	B	5	Agent building workshop
+260	ojJXgXLUQFc	A	42,44	Self-built SDLC
+261	4n08JHb90hI	C	-	Agents owning inference
+262	p-2MT8KYZqU	B	20	AI security workshop
+263	ksjwtQop4os	A	15	Hybrid search retrieval
+264	KhRjivBSwiw	A	15,16	Data context layer
+265	Ndp5VaqFrl0	B	13	Obsidian vault AI engineer
+266	HGfsfKaVuGY	C	-	Document parsing demo
+267	IK8cC4FScps	B	15	Real-time web data
+268	LJ2a9nX3vlo	A	15	GraphRAG retrieval
+269	spxoDAfh5ig	A	15	Relational context engine
+270	j4AmIK6OvHc	B	new	Voice latency budget
+271	s-glGHAa1a4	C	-	Lock-in networking
+272	htod7Nv1cBc	C	-	Model architecture
+273	7v2myBde05o	A	18,10	Agents hit APIs not policy
+274	ORVh4GivEU0	A	15	dup of spxoDAfh5ig
+275	Zf_e45GiNCE	C	-	Serverless cold starts
+276	b9UhZkKjX_A	A	39,10	Custom agents in pipeline
+277	abw_m-DRi1k	A	20	Lethal trifecta on laptops
+278	tNAV259UhCM	C	-	GPU utilization
+279	TyPpSRXGhbc	C	-	Training small finance model
+280	cSz7aL2nl2U	A	15,16	Context graph
+281	6qkzlT962es	A	48,30	Review cost of generation
+282	BIhiYL4U9_M	A	16	Agent memory layer
+283	3wj6sgbi1YA	A	9	CLIs for agents
+284	9WiBJRO84yY	A	5,6	Codex harness
+285	E3KbFLAGD6A	A	25	Stop prompting
+286	uuwDWRbxoYo	A	48,26	Validating agent PRs
+287	Emo5FGGY-wM	A	45,7	Why 80 percent reliable fails
+288	3XI90A3ENSg	B	53	Building AI fluency
+289	NaOkR3VSfR4	A	22,18	Running agents safely in production
+290	k2ClBT4aqAg	A	46,15	Mapping services for agents
+291	XPj3mIKEtI4	A	13,16	Agent memory into skills
+292	YNT7Plf9KIg	B	31	Agent observability
+293	jJQoVkd5yLg	A	9,10	Rebuilding MCP server
+294	HTzgC3FoYsI	B	53	Internal apps by anyone
+295	KGFyOtl5ktI	A	16	Learning agent memory
+296	DrfyORO8RqA	A	2,16	Bigger context windows fail
+297	f3o0-9Dlw3E	B	20	AI pen testing
+298	exiwa9QbQXI	A	42,43	Bug report to production code
+299	toq-jyGLZDk	A	39,10	Agents talking to each other
+300	oWTEiYpxl80	A	22	Agent sandbox
+301	XqF-IFHBCkM	A	42,53	Redesigning software with agents
+302	u-o0sW9nwmk	A	13,14	Agents writing own skills
+303	X4w2Pkz5tDY	A	15	Grep versus embeddings
+304	cf2IhzqeQH4	C	-	Billing for AI companies
+305	eXA2tjRZIbY	A	18,24	Harness pillars for production
+306	XTpyNrEgJQ4	C	-	Speculative decoding profiling
+307	uKUA1a0Kdfc	C	-	Database scaling
+308	mUQoVz7THu0	A	51	Eval platform difficulty
+309	TeErpYBUIeM	A	31,58	Self-improving agent stack
+310	X6l4lpA0_NY	A	44,55	Harness engineering factory
+311	FwiS44-xyYw	A	23,39	Codex workshop
+312	c5U-XbbEN-g	B	new	Agent checkout payments
+313	hfEczxdNyvU	B	31	AI observability workshop
+314	ZUZVNKFSmTM	A	52	Agents with zero credentials
+315	woIYJYd_etI	C	-	Inference engine explained
+316	xLxhT2ZI7UM	A	27,31	Better verifiers
+317	F0TNSmbo5hE	A	27,51	Evaluating and shipping agents 201
+318	wzWNYDY7toc	B	15	Documents to AI-ready data
+319	qZj7sqmidqA	A	27,51	Evaluating and shipping agents 101
+320	42Bz0TUfeOQ	B	31	Debugging voice agents
+321	s0hFne6EeOI	B	25	Product engineering part 2
+322	_fHTqOs5wQA	B	25	Product engineering part 1
+323	fz6-NS7qpZc	A	22	Sandbox workshop
+324	NdrSPm6NCdk	A	27,51	Evals deep dive
+325	AgBAOXVxt4A	B	53	AI-native work habits
+326	T3SS931wU0I	A	15	Agentic versus vector search
+327	9_oy4owGtPI	A	16,31	Agent memory and learning
+328	33Oct2hqGnk	B	9	Agents writing own tools
+329	Bdrs3uAX0_M	A	46,48	Agents in big codebases
+330	YXb2Wx1r_Pk	C	-	Catalog search for agents
+331	jc3kbZkuHTo	A	36	Human as async API
+332	pyvRID_CZZU	B	27	Support agent resolving tickets
+333	YiFqcu9YA38	C	-	Dashboards are dead
+334	qflLT3SoVbw	B	15	Retrieval without fine-tuning
+335	TRe1u7dHYiA	C	-	Open model serving speed
+336	bRGyYaE0lxI	C	-	Self-healing training
+337	8aVbXXvJUY4	B	5	Interaction API
+338	oUZEt4EiPbk	C	-	Raspberry Pi agent
+339	I2LL_wd89-A	A	44,53	Faster releases with AI
+340	rTojoVotlD8	A	31,27	Wrong answers behind 200 OK
+341	OE_lLNCNfQo	A	22,23	MicroVM sandboxes for agents
+342	y-OVWZD4j6U	A	32,49	Self-driving production levels
+343	FQwTqUmcbRg	C	-	Synthetic token generation
+344	HLTa7Vcs4X0	A	48,53	Why AI did not speed shipping
+345	5xi_S1f9sDU	A	27,45	Browser agents still fail
+346	48YUYDjwfYY	B	4	Harness picks the model
+347	cKhpeEBnT1o	B	15	Coding agent knowledge staleness
+348	pAnLpiAG6Es	A	10,9	MCP and agent quality
+349	apyrzaWj0Z4	C	-	Memory vendor pitch
+350	Se8jHLliLXE	A	53,48	Data on AI in development
+351	9cJrbj23fOA	B	53	Chief AI officer role
+352	_mi3alkqy4s	A	29,30	Death of code review
+353	UOcHfR3_tys	A	39	MCP and A2A limits
+354	474j-n1Ltxc	A	30,48	AI code versus human code
+355	buHC7bQE1X4	A	24	Staying out of model's way
+356	tUPPVhBBcoM	A	54,57	Factory engineering
+357	9JFGohx4E7U	C	-	Open weights model launch
+358	TRfzFJCJ7ZE	A	37,54	Orchestras versus factories
+359	6MudaeKdBSk	A	49,31	Scaling judgment
+360	HvboD89DyQ8	A	54,55	What is a software factory
+361	vGCJ7diEtrw	A	54,55	Building a software factory
+362	YIVkERhy8xo	A	48,36	Human as bottleneck
+363	TN3mj92oZ8I	A	58,44	Self-improving software factories
+364	oVsEddfhdxc	B	32	Agents racing researchers
+365	OA-Mc60Rboo	C	-	GEPA reflection optimization
+366	x4e5O9zN0TE	A	32,31	Long-horizon agent experiments
+367	XyV6bSMyq-I	A	58,31	Agent that improves itself
+368	vrDvatGtIxs	C	-	Autoresearch model speed
+369	hd7TOvmyAxU	B	34	Research agent for experiments
+370	7taOQBfjDyE	A	6,34	The loop is the product
+371	LlgiOCmFG_w	A	48,29	Fixing PR bottleneck
+372	2LRIAfng7eA	C	-	Spotify LLM recommendations
+373	lIgdnF0s0kQ	C	-	LLM recommenders
+374	ACPEpji5NV4	C	-	Distillation at DoorDash
+375	jgWY66RaSrQ	C	-	AI with a body
+376	2wgPHvW0mG8	C	-	Drone autonomy
+377	Sjfz1TqxzEs	C	-	Robot reliability
+378	I_VEh7XSwyc	C	-	Video for physical AI
+379	4Gqg0HVe-AY	C	-	World models
+380	jFHteJjRl8A	C	-	Robotics
+381	T72nqdC92PM	C	-	Training vision model
+382	ZZcE0HeO-Hc	C	-	Embodied agents
+383	ztlXKfPCT3Q	B	new	Food systems agents
+384	A_I8mw8yfns	C	-	Model reasoning limits
+385	0I07YAuF8xA	B	15	Document intelligence for agents
+386	jNE8No-wvok	C	-	Video attribution
+387	dKcTBQzR7jI	B	13	Skills for vision models

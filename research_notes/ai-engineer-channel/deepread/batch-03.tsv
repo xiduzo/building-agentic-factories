@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+437	XzJD1bvXKjs	13,2	How long can your skills be before your agent forgets what you told it? — Laurie Voss, Arize AI	context engineering pattern
+439	9wZpvF3QleU	13	500 Skills, Zero Fine-Tuning: LinkedIn's Playbook for AI Agents — Ajay Prakash, LinkedIn	context engineering pattern
+468	M05vON8i0aI	13,53	AI-Native Organisations Run on Skills: How to Structure and Scale Them — Imad Touil, QuantumBlack	context engineering pattern
+696	0vphxNt4wyk	13,51	Don't Ship Skills Without Evals — Philipp Schmid, Google DeepMind	eval or measurement evidence for lessons
+824	vy7o1g2iHY8	13,14	How I deleted 95% of my agent skills and got better results — Nick Nisi, WorkOS	context engineering pattern
+855	vNCY9kXXyDQ	13,14	Skill issue: Lessons from skilling up coding agents to use Langfuse - Marc Klingen, Clickhouse	context engineering pattern
+896	pFsfax19yOM	13,14	Full Walkthrough: Writing & Using Skills — Nick Nisi and Zack Proser	context engineering pattern
+903	GmAQKINjv1E	13,14	Skill Issue: How We Used AI to Make Agents Actually Good at Supabase — Pedro Rodrigues, Supabase	context engineering pattern
+917	WE_Gnowy3uw	13,14	Replacing 12K LoC with a 200 LoC Skill — David Gomes, Cursor	context engineering pattern
+1012	CEvIs9y1uog	13,14	Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic	context engineering pattern
+264	KhRjivBSwiw	15,16	The Data Context Layer for Agents — Yoni Michael & Brandon Callender, Typedef	context engineering pattern
+268	LJ2a9nX3vlo	15	RAG Needs a Map: Using GraphRAG to Retrieve Connected Context — Nyah Macklin, Neo4j	eval or measurement evidence for lessons
+280	cSz7aL2nl2U	15,16	Why Your Company Needs a Context Graph (and How to Build It) — Gil Feig, Merge	context engineering pattern
+303	X4w2Pkz5tDY	15	Grep or Embeddings? Agentic Search Over Company Documents — George He, LlamaIndex	general pattern for mapped lessons
+326	T3SS931wU0I	15	Agentic Search vs Vector Search for Coding Agents: We Ran the Eval — Braintrust	eval or measurement evidence for lessons
+388	RQi7x-navxU	15	Building the Document Context Layer for AI Agents — Jerry Liu, LlamaIndex	context engineering pattern
+401	r9OwPx_HoV0	15	Stop Chunking Like It's 2022 — Yuval Belfer, AI21 Labs	eval or measurement evidence for lessons
+405	O84lhGc1OOI	15,10	If we want them to do Knowledge Work, design them as Knowledge Agents — Benjamin Clavié, Mixedbread	eval or measurement evidence for lessons
+408	fZH97QHHYjY	15	The unreasonable effectiveness of BM25 for agentic search — Jo Kristian Bergum, Hornet.dev	general pattern for mapped lessons
+794	UM6sFg_jdlE	15	RAG is dead, right?? — Kuba Rogut, Turbopuffer	eval or measurement evidence for lessons
+892	ynJyIKwjonM	15	Agentic Search for Context Engineering — Leonie Monigatti, Elastic	context engineering pattern
+1350	kPL-6-9MVyA	15,56	RAG Agents in Prod: 10 Lessons We Learned — Douwe Kiela, creator of RAG	general pattern for mapped lessons
+1501	DuZXbinJ4Uc	15	How Codeium Breaks Through the Ceiling for Retrieval: Kevin Hou	failure story or breakage lesson
+1524	TRjq7t2Ms5I	15	Building Production-Ready RAG Applications: Jerry Liu	general pattern for mapped lessons
+124	1_lX0m64-aI	16,24	Everyone Has the Same AI Models. Here's What Sets Agents Apart - Richmond Alake, Oracle	general pattern for mapped lessons
+282	BIhiYL4U9_M	16	From Context to Memory: Your Agents Need a Real Memory Layer — Anders Swanson, Oracle	context engineering pattern
+399	xs-ob87TTzg	16,15	Total Recall: Agent Memory and Harness Engineering — Ignacio Martinez, Oracle	context engineering pattern
+549	R3-anFK1YM8	16,33	Memory Harnesses for Long-Running Research Agents — Stefania Druga, Sakana.ai	context engineering pattern
+774	ZRM_TfEZcIo	16	Turn 10,994 Notes Into Memory - Paul Iusztin, Decoding AI & Louis-François Bouchard, Towards AI	context engineering pattern
+885	esY99nYXxR4	16	How we solved Context Management in Agents — Sally-Ann Delucia	context engineering pattern

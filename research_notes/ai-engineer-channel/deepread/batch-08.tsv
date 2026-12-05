@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+965	k1t2xyWMUdY	32	How METR measures Long Tasks and Experienced Open Source Dev Productivity - Joel Becker, METR	eval or measurement evidence for lessons
+981	RhfqQKe22ZA	32	Why Agent Hype can fall short of reality – Joel Becker, METR	general pattern for mapped lessons
+552	K0X9QDRkIdg	33,42	Claude Managed Agents and Evolution of Agentic Surfaces — Gagan Bhat & Isabella Kai He, Anthropic	general pattern for mapped lessons
+643	9QebvrrY3KY	33	Claude for Long-Horizon Tasks — Lance Martin, Anthropic	multi-agent or long-running pattern
+862	mR-WAvEPRwE	33,34,35	Anthropic Workshop: Build Agents That Run for Hours — Ash Prabaker & Andrew Wilson	general pattern for mapped lessons
+874	vi-2nasppAg	33,45	Make your own event-sourced agent harness using stream processors — Jonas Templestein, Iterate	general pattern for mapped lessons
+967	k8cnVCMYmNc	33,45	OpenAI + @Temporalio : Building Durable, Production Ready Agents - Cornelia Davis, Temporal	general pattern for mapped lessons
+987	MLhAA9yguwM	33,34	The 3 Pillars of Autonomy – Michele Catasta, Replit	general pattern for mapped lessons
+1287	ZB7l4uxW3Yo	33,45	Breaking the Chain: Agent Continuations for Resumable AI Workflows - Greg Benson	failure story or breakage lesson
+58	yH7_SIIgI-Y	34,31	An Agent That Fixes Its Own Mistakes - Saloni Gandhi & Ziwei Guo, LinkedIn	failure story or breakage lesson
+229	qJtcEDc_WJU	34,36	Scheduled Agents, Dreaming and Q&A: Claude Managed Agents (Part 3 of 4) — Anthropic	general pattern for mapped lessons
+615	xIt_mTQp6mY	34	Loop Engineering from First Principles — Kyle Mistele, HumanLayer	general pattern for mapped lessons
+645	8qWIPUia2O8	34	Every Harness Will Become A Claw — Sam Bhagwat, Mastra	general pattern for mapped lessons
+685	c35YoMdnI78	34	The Great Loops Debate — Dex Horthy, Geoff Huntley, Ian Livingstone, Greg Pstrucha, @insecure-agents	general pattern for mapped lessons
+904	2TLXsxkz0zI	34	Ralph Loops: Build Dumb AI Loops That Ship — Chris Parsons, Cherrypick	general pattern for mapped lessons
+1336	Iw_3cRf3lnM	34,58	Self Coding Agents — Colin Flaherty, Augment Code	general pattern for mapped lessons
+1023	zMXKhhwiCIc	35,43	Backlog.md: Terminal Kanban Board for Managing Tasks with AI Agents — Alex Gavrilescu, Funstage	general pattern for mapped lessons
+1130	sl3icG-IjHo	35,36	How to Build Planning Agents without losing control - Yogendra Miraje, Factset	general pattern for mapped lessons
+1312	Th5e4h-oVmc	35,8	Real AI Agents Need Planning, Not Just Prompting - Yuval Belfer	general pattern for mapped lessons
+12	cjiIvQqN5eI	36,34	Proactive Agent Engineering — Sydney Runkle, LangChain	general pattern for mapped lessons
+331	jc3kbZkuHTo	36	The Human Is an Async API — Melanie Warrick, Temporal	general pattern for mapped lessons
+410	Zd5b40Jbp_k	36,19	Act, Confirm, or Stop? Smarter behavior for AI assistants, wearables & robots — Amit Desai, Roku	general pattern for mapped lessons
+559	vSx5IULvBns	36,42	Always-on agents run production without the on-call tax — Justin Smith, Resolve AI	general pattern for mapped lessons
+571	s4r6nk5WsZw	36,45	MCP Tasks (async): Why Aren't Any Agents Supporting Them? — Cornelia Davis, Temporal	general pattern for mapped lessons
+48	fTUinMqA1XQ	37,40	Your Team's Agents Are All Shipping to the Same Code at Once - Patrick Debois, Tessl	general pattern for mapped lessons
+61	BTtyguoPvBU	37,41	How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle	general pattern for mapped lessons
+204	kiClTcJUnhc	37,41	Why One AI Agent Isn’t Enough (And How to Run 1,000) - CJ Avilla & Harrison Stall, Anthropic	general pattern for mapped lessons
+358	TRfzFJCJ7ZE	37,54	Orchestras, Not Factories: How the Fastest Builders Work — Charlie Holtz, Conductor	factory or pipeline production case
+556	OL7kfezynJM	37	Multiplayer agentic engineering — Arjun Singh, Superconductor	general pattern for mapped lessons
+842	7gujZrJ9L5I	37,41	How Google DeepMind Runs Agents at Scale — KP Sawhney & Ian Ballantyne, Google DeepMind	general pattern for mapped lessons

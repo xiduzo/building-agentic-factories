@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+846	5Sui_OnSRlY	37,40	The Missing Primitive for Agent Swarms — Lou Bichard, Ona	general pattern for mapped lessons
+927	ClWD8OEYgp8	37,48	Collaborative AI Engineering: One Dev, Two Dozen Agents, Zero Alignment — Maggie Appleton, GitHub	general pattern for mapped lessons
+971	rcsliSIy_YU	37,39	Automating Large Scale Refactors with Parallel Agents - Robert Brennan, OpenHands	general pattern for mapped lessons
+1110	MI83buT_23o	37,42	Devin 2.0 and the Future of SWE - Scott Wu, Cognition	general pattern for mapped lessons
+47	DxP5aW4VknQ	38,39,40	Your Sub-Agents Are a Distributed System. Treat Them Like One. - Girish Konda, Microsoft	multi-agent or long-running pattern
+897	ow1we5PzK-o	38,39	The Multi-Agent Architecture That Actually Ships — Luke Alvoeiro, Factory	factory or pipeline production case
+49	3Krz7Rdd4JI	39,10	Every Company Is Building Agents That Can't Work Together - Justin Schroeder, Standard Agents	general pattern for mapped lessons
+152	Y_p3y6zP5QE	39,36	Build Your Own Team of Managed Agents - Jack Wotherspoon, Google DeepMind	general pattern for mapped lessons
+276	b9UhZkKjX_A	39,10	From Your Laptop to the Pipeline: Scaling Custom Agents with GitHub Copilot	factory or pipeline production case
+299	toq-jyGLZDk	39,10	Why Your AI Agents Can't Talk to Each Other (Yet) — Vlad Luzin, BAND	general pattern for mapped lessons
+353	UOcHfR3_tys	39	Your Agents Are in Solitary Confinement: Why MCP & A2A Aren't Enough — Vlad Luzin, Band	general pattern for mapped lessons
+957	2czYyrTzILg	39,40	From Chaos to Choreography: Multi-Agent Orchestration Patterns That Actually Work — Sandipan Bhaumik	multi-agent or long-running pattern
+1356	b2GqTDWtg6s	39,56	Scaling Agents for Gen AI Products - Anju Kambadur, Bloomberg Head of AI Engineering	general pattern for mapped lessons
+1499	Dc99-zTMyMg	39,55	Using agents to build an agent company: Joao Moura	general pattern for mapped lessons
+21	wrfbI5eyLAI	41,37	1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic	general pattern for mapped lessons
+426	PXj0p_mW9nI	41,47	Tokens Should Have Jobs — Katelyn Lesse & Angela Jiang, Anthropic	cost and context economics
+260	ojJXgXLUQFc	42,44	The SDLC You Build Yourself — Andy Wong, Andrei Bocan & Shane Wolf, Atlassian	general pattern for mapped lessons
+298	exiwa9QbQXI	42,43	The Software Factory: From Bug Report to Production Code — Davis Palmie, Factory	factory or pipeline production case
+507	FLUoowDJg4I	42	How I automate my own job at Hugging Face using agents — Niels Rogge, Hugging Face	general pattern for mapped lessons
+792	zMiSRliEzv4	42,43	Self Driving Products: Product Signals to Pull Requests — Joshua Snyder, PostHog	general pattern for mapped lessons
+1107	iheWKg2Tkrk	42,46	Ship Production Software in Minutes, Not Months — Eno Reyes, Factory	factory or pipeline production case
+1240	tHJSZ1-ZqcA	42,43	The Agent Awakens: Collaborative Development with Copilot - Christopher Harrison, GitHub	general pattern for mapped lessons
+1265	jVGCulhBRZI	42,56	Building AI Agents that actually automate Knowledge Work - Jerry Liu, LlamaIndex	general pattern for mapped lessons
+1349	0vBKv9yAQi4	42,51	The Agent Development Life Cycle — Zack Reneau-Wedeen, Sierra	general pattern for mapped lessons
+1352	UXOLprPvr-0	42,47	Building AI Agents with Real ROI in the Enterprise SDLC: Bruno (Booking.com) & Beyang (Sourcegraph)	general pattern for mapped lessons
+1470	Ve-akpov78Q	42,46	Code Generation and Maintenance at Scale: Morgante Pell	general pattern for mapped lessons
+1512	T7NWjoD_OuY	42,34	The Making of Devin by Cognition AI: Scott Wu	general pattern for mapped lessons
+1093	UG9IAdmi2Dg	43,39	Building the platform for agent coordination — Tom Moor, Linear	general pattern for mapped lessons
+25	-NFMsM2y0Vk	44,48	12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory	factory or pipeline production case
+29	0LeT996Hz3E	44,47	Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp	general pattern for mapped lessons

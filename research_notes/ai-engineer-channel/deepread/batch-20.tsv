@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+465	dSg0pu8d6qg	47,48	From Tokenmaxxing to Trusted Throughput — Mingsheng Hong, Ironclad	core talk, second pass
+1008	JvosMkuNxF8	47,53	Can you prove AI ROI in Software Eng? (Stanford 120k Devs Study) – Yegor Denisov-Blanch, Stanford	core talk, second pass
+775	4uFVSLgD2Q4	47,53	Agents in Production: How OpenGov Built and Scaled OG Assist - Gabe De Mesa, OpenGov	core talk, second pass
+134	LQW_Wvqhp04	48	Why Humans Can't Keep Up With AI-Written Code - Tariq Shaukat, Sonar	core talk, second pass
+531	YgEv7IQzGdM	48	How to Kill the Code Review — Ankit Jain, Aviator	core talk, second pass
+708	TJPInBjhE4Q	48	ReviewDebt: a practical framework for scoring every pull request — Sachin Gupta, Ebay	core talk, second pass
+720	WkBPX-oDMnA	48	Understanding is the new bottleneck — Geoffrey Litt, Notion	core talk, second pass
+721	ZpK5PWX2YRM	48	Should AI Engineers Still Read Code in 2026? The Z/L Continuum — Alex Volkov, ThursdAI	core talk, second pass
+286	uuwDWRbxoYo	48,26	AI Writes More PRs. Who Validates Them? — Ali-Reza Adl-Tabatabai, Sonar	core talk, second pass
+4	u97zh6Rx8to	48,30	Should This Merge? — Itamar Friedman, Qodo	core talk, second pass
+44	oeknLUsN_GE	48,47	Agents Made Code Free. Maintaining It Didn't Get Cheaper. - Dmitry Buykin, Maersk	core talk, second pass
+174	Ve2bAarPA2I	48,53	Better AI Models Won't Fix Your Engineering Team — Nicholas Arcolano, Jellyfish	core talk, second pass
+33	U92J5mCDLMc	48,53	40x More Merged PRs With 2.7x the Engineers — Walden Yan, CPO, Cognition	core talk, second pass
+344	HLTa7Vcs4X0	48,53	Why AI Didn't Actually Make You Ship Faster — Gabriel Spencer-Harper, Meticulous	core talk, second pass
+558	Kz4QJmNrVXU	48,53	Velocity Sickness: What Happens When Your Whole Team Gets 10x Faster — Matt Dailey, Ref.	core talk, second pass
+789	so9l_MwS2yg	48,53	Your Attention Is the Bottleneck, Not Your Agents — Zack Proser, WorkOS	core talk, second pass
+682	zU4EagB311U	49	Agents Need Feature Flags - Sachin Gupta	core talk, second pass
+359	6MudaeKdBSk	49,31	Scale the Judgment, Not the Model — Andrew Orobator, Reddit	core talk, second pass
+107	5UgnatzpZ9E	49,53	Building the AI Agent Is Easy. Proving It's Safe Isn't - Jonathan Osborne, NatWest	core talk, second pass
+1135	kDEvo2__Ijg	49,53	From Copilot to Colleague: Trustworthy Agents for High-Stakes - Joel Hron, CTO Thomson Reuters	core talk, second pass
+185	Bz1HFxQA1o8	49,53	Shipping AI Into 5 Major Banks Without a 12-Month Compliance Wait — Al Chen, Cisco	core talk, second pass
+1016	wVl6ZjELpBk	5,6	Future-Proof Coding Agents – Bill Chen & Brian Fioca, OpenAI	core talk, second pass
+1050	MC55hdWLq4o	51	The Future of Evals - Ankur Goyal, Braintrust	core talk, second pass
+1082	wRJD0inpmjU	51	Evaluating AI Search: A Practical Framework for Augmented AI Systems — Quotient AI + Tavily	core talk, second pass
+1113	o_LRtAomJCs	51	Human seeded Evals — Samuel Colvin, Pydantic	core talk, second pass
+1141	coKKKKh8Vns	51	How to run Evals at Scale: Thinking beyond Accuracy or Similarity — Muktesh Mishra, Adobe	core talk, second pass
+1219	jJ45Yz1lJao	51	Why should anyone care about Evals? — Manu Goyal, Braintrust	core talk, second pass
+1220	spvXj9tnWAQ	51	Engineering Better Evals: Scalable LLM Evaluation Pipelines That Work — Dat Ngo, Aman Khan, Arize	core talk, second pass
+1434	pj_hKFhnJCw	51	How to evaluate a model for your use case: Emmanuel Turlay	core talk, second pass
+1436	fiXjTif1nS4	51	Best Practices for Evaluating Large Language Model Applications with llmeval: Niklas Nielsen	core talk, second pass

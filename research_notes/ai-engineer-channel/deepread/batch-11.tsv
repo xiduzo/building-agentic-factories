@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+783	ObTPqBGsEbA	47,53,58	The Production AI Playbook: Deploying Agents at Enterprise Scale — Sandipan Bhaumik, Databricks	general pattern for mapped lessons
+831	AGkzpxMdPn8	47,53	Most Enterprise Agentic Projects Are Doomed, Here's Why — Jess Grogan-Avignon & Jack Wang, Accenture	failure story or breakage lesson
+999	Q81AzlA-VE8	47,53	What We Learned Deploying AI within Bloomberg’s Engineering Organization – Lei Zhang, Bloomberg	general pattern for mapped lessons
+1124	tbDDYKRFjhk	47,53	Does AI Actually Boost Developer Productivity? (100k Devs Study) - Yegor Denisov-Blanch, Stanford	general pattern for mapped lessons
+1132	vW8wLsb3Nnc	47,53	POC to PROD: Hard Lessons from 200+ Enterprise GenAI Deployments - Randall Hunt, Caylent	general pattern for mapped lessons
+1348	zM9RYqCcioM	47,51	Finetuning: 500m AI agents in production with 2 engineers — Mustafa Ali & Kyle Corbitt	general pattern for mapped lessons
+1450	khcMErjUB8k	47,51	Real ROI: Lessons from Enterprises that have already succeeded with LLMs at Scale: Raza Habib	general pattern for mapped lessons
+3	Hs6nyeN5-bw	48,30	Fighting Slop — Ankit Jain, Aviator	review, verification or spec pattern
+23	TvsF67C2F54	48,23	How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic	general pattern for mapped lessons
+38	O_zcc6Xl12g	48,30	All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI	general pattern for mapped lessons
+74	hX140a5klW0	48,40	AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber	general pattern for mapped lessons
+108	JGtkTjn4120	48,53	Why AI Makes You 100x Faster but Not Your Company - Mitchell Troyanovsky, Basis	general pattern for mapped lessons
+116	-X3yXTwGs9A	48,30	AI Writes Code Faster Than Your Team Can Review It - Andrew Norrish, Sourcegraph	review, verification or spec pattern
+138	AnsXWH2_EBU	48,40	How Anthropic Merges 30,000 Code Changes a Day - Manish Kapur, Sonar & Addy Osmani, Anthropic	general pattern for mapped lessons
+281	6qkzlT962es	48,30	Generation Is Cheap, Review Is Expensive: How to Stop Shipping AI Slop — Gabriel Martinez, G2i	review, verification or spec pattern
+362	YIVkERhy8xo	48,36	We're the bottleneck, but we don't have to be — Ido Salomon, AgentCraft	general pattern for mapped lessons
+371	LlgiOCmFG_w	48,29	Fixing the PR Bottleneck — Matt Pocock, AIHero	general pattern for mapped lessons
+1007	rgjF5o2Qjsc	48,30	The State of AI Code Quality: Hype vs Reality — Itamar Friedman, Qodo	general pattern for mapped lessons
+57	MQiojLnK-E0	49,48	60% of Our Data PRs Now Merge With No Human Review - Chetas Joshi, Robinhood	review, verification or spec pattern
+105	-uBABM2AuFg	49,52	Don't Approve the AI Model. Approve the App - Doneyli De Jesus, Langfuse	general pattern for mapped lessons
+453	vGn6N4-bxBY	49,18	Your Agent Just Authorized What?! — Jay Mok & Ben Coumes, Paypal	general pattern for mapped lessons
+473	mJqwmmOx4WA	49,26	How to avoid disaster when vibe-coding a billing engine — Andrew Garvin, Stripe	general pattern for mapped lessons
+719	YZQsWVeN3rE	49	Design Patterns for AI Trust: Juries, Libraries, and Agent Tiers — Alex Bauer, Upside.tech	security or trust pattern
+597	KMR_RBoCa4M	50,51	SimulationMaxxing: How we ship agents 20× faster — Aman Gupta (Nubank) + Shreya Rajpal (Snowglobe)	general pattern for mapped lessons
+617	Ib5t2RLtxvM	50,31	From Agent Traces to Agent Simulations — Rustem Feyzkhanov, Snorkel AI	general pattern for mapped lessons
+619	31GUkCBD-Uc	51	Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber	eval or measurement evidence for lessons
+839	Ubwb6NzegyA	51	Agentic Evaluations at Scale, For Everybody — Nicholas Kang & Michael Aaron, Google DeepMind	eval or measurement evidence for lessons
+893	A48uhxfxbsM	51	Agent Optimization with Pydantic AI: GEPA, Evals, Feedback Loops — Samuel Colvin, Pydantic	eval or measurement evidence for lessons
+979	2HNSG990Ew8	51	Shipping AI That Works: An Evaluation Framework for PMs – Aman Khan, Arize	eval or measurement evidence for lessons
+1218	bk0TmxoZlUY	51,26	Evals 101 — Doug Guthrie, Braintrust	eval or measurement evidence for lessons

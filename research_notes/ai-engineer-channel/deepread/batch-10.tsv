@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+76	6TjFjHPjVH0	44,48	I Let Agents Refactor My Codebase for 3 Weeks. Then I Read the Code. — Keiji Kanazawa, Microsoft	review, verification or spec pattern
+256	-AKPRSYccJc	44,26	How to Build Quality Gates into Agentic Coding Workflows — Nnenna Ndukwe, Qodo AI	general pattern for mapped lessons
+310	X6l4lpA0_NY	44,55	Harness Engineering: How to Build a Software Factory — Dru Knox, Tessl	factory or pipeline production case
+780	ZD9-4fW2HhM	44,55	Build Systems, Not Code - Angie Jones, Agentic AI Foundation	general pattern for mapped lessons
+877	VktrqzQgytY	44,45	CI/CD Is Dead, Agents Need Continuous Compute and Computers — Hugo Santos and Madison Faulkner	general pattern for mapped lessons
+1097	Fzb1a24hF-o	44,43	Ship Agents that Ship: A Hands-On Workshop - Kyle Penfound, Jeremy Adams, Dagger	factory or pipeline production case
+56	ktbAVYsAxpk	45,56	The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey	failure story or breakage lesson
+136	mJ7q8CuVmbw	45,31	We Trust AI Agents That Break Every Day - Shy Ruparel, Temporal	failure story or breakage lesson
+145	iniryju23Sk	45,49	What a $900M Bank Error Teaches Us About AI Agents - John Feminella, Two Sigma	general pattern for mapped lessons
+287	Emo5FGGY-wM	45,7	Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab	failure story or breakage lesson
+423	cI7zfqusmFU	45	Every step you take, every call you make: the reliable agent stack — Giselle van Dongen, Restate	general pattern for mapped lessons
+464	hD9-V56FNRI	45,40	AI Agents Are Just Distributed Systems Now — Salman Munaf, TikTok	general pattern for mapped lessons
+973	kmV-qg4uoNI	45	Building durable Agents with Workflow DevKit & AI SDK - Peter Wielander, Vercel	general pattern for mapped lessons
+1028	flf_IKnFYnE	45	From Stateless Nightmares to Durable Agents — Samuel Colvin, Pydantic	general pattern for mapped lessons
+1096	1izYWsokr9s	45	Scaling AI Agents Without Breaking Reliability — Preeti Somal, Temporal	failure story or breakage lesson
+1258	KJ9eZYTWS1Y	45,34	Events are the Wrong Abstraction for Your AI Agents - Mason Egger, Temporal.io	failure story or breakage lesson
+26	JNexz3Tbiu8	46,44	Build the Workshop Before the Software Factory — Armin Ronacher, Earendil	factory or pipeline production case
+70	Enn9dVrRXAo	46,12	Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta	general pattern for mapped lessons
+179	bU5gDVyu_28	46,48	Does Code Quality Still Matter? It Depends on This — Max Kanat-Alexander, Capital One	general pattern for mapped lessons
+208	Wb2v9Phhnns	46,22	Your AI Isn’t the Problem. Your Infrastructure Is. — Jiachen Jiang, Coder	general pattern for mapped lessons
+478	qdAkxLoYNI8	46	How to Generate Mergeable Code with a Context Engine — Peter Werry, Unblocked	context engineering pattern
+513	mav15aW9lLM	46	Why Your Enterprise Tech Stack Isn’t Ready for AI Agents — Christopher Lovejoy & Saul Howard	general pattern for mapped lessons
+947	am_oeAoUhew	46,54,55	Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI	general pattern for mapped lessons
+983	rT2Del5pwg4	46	Developer Experience in the Age of AI Coding Agents – Max Kanat-Alexander, Capital One	general pattern for mapped lessons
+986	ShuJ_CN6zr4	46	Making Codebases Agent Ready – Eno Reyes, Factory AI	factory or pipeline production case
+66	KdG9OSOtJOA	47,41	Why No One Agrees on What Their AI Tokens Cost - Pratyusha Duvvuri, Cisco	cost and context economics
+86	maitMe9HCvw	47,4	How to Get Frontier Coding Results at 70% Lower Cost - Nouha Dziri, Cohere	cost and context economics
+182	YvQ4BVTWfHI	47,32	Is a Faster Model Actually Faster? Test the Whole Job — Morgan Suo, MiniMax	general pattern for mapped lessons
+201	Ti-BmGU1_mQ	47,41	The AI Bill Is Too Damn High: Tokenomics 101 — Eugene Cheah, Featherless AI	cost and context economics
+501	rbjWzZK2LU0	47,41	Give the Agent a Budget, Not a Token — Sachin Malhotra, Anthropic	cost and context economics

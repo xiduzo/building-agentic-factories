@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+274	ORVh4GivEU0	15	Beyond RAG: A Relational Context Engine That Cuts Token Burn — Unblocked	core talk, second pass
+734	1IdzkRVmWAA	15	How we taught agents to use good retrieval - Hanna Lichtenberg, Mixedbread AI	core talk, second pass
+813	zKk7sDMGDEQ	15	Benchmarking semantic code retrieval on Claude Code — Kuba Rogut, Turbopuffer	core talk, second pass
+1221	6NIr_cYPglk	15,46	To the moon! Navigating deep context in legacy code with Augment Agent — Forrest Brazeal, Matt Ball	core talk, second pass
+758	dRmWYHuIJxM	15,47	We Cut 94% of AI Coding Tokens With a Local Code Index - Rajkumar Sakthivel, Tesco	core talk, second pass
+1305	Ywl4LsvHKzU	15,51	RAG Evaluation Is Broken! Here's Why (And How to Fix It) - Yuval Belfer and Niv Granot	core talk, second pass
+1460	DId2KP8Ykz4	15,51	Navigating RAG Optimization with an Evaluation Driven Compass: Atita Arora and Deanna Emery	core talk, second pass
+1147	T5IMo5ntyhA	16	Stop Using RAG as Memory — Daniel Chalef, Zep	core talk, second pass
+128	qq2Hm4XNRgI	16	How to Decide What Your AI Agent Should Remember - Wojciech Pluta, Oracle	core talk, second pass
+295	KGFyOtl5ktI	16	Giving AI Agents Memory That Learns — Jake Broekhuizen, LangChain	core talk, second pass
+542	5ZGyKWjQDr0	16	Lessons from Studying Every Memory System — Shlok Khemani, Independent	core talk, second pass
+327	9_oy4owGtPI	16,31	Agent Memory Is Solved. Agent Learning Isn't. — Karthik Ranganathan, Yugabyte	core talk, second pass
+95	SUqQlvyI3N8	16,31	Your AI Agent Keeps Making the Same Mistakes - Sparsh Jain, CentralAgent AI	core talk, second pass
+521	YXEqC05WEI0	18	Guardrails First: Engineering Member-Facing Health AI — Rashi Agrawal, Hinge Health	core talk, second pass
+650	1EZdpEhwmNc	18	Through the AI Fog: The Architectural Decision Agentic Security Depends On — Manoj Nair, Snyk	core talk, second pass
+652	cgimkNGNjvU	18	Agentic Development Security — Ezra Tanzer, Snyk	core talk, second pass
+273	7v2myBde05o	18,10	AI Agents Don't Read Your Policy Docs. They Hit Your APIs — Gravitee	core talk, second pass
+1339	G7aSH6N7qY4	18,20	AI + Security & Safety — Don Bosco Durai	core talk, second pass
+1445	AVjrkXGnF2M	18,22	Cooking with fire without burning down the kitchen: Dominik Kundel	core talk, second pass
+1223	HT4l0DeP69I	18,45	Ship it! Building Production Ready Agents — Mike Chambers, AWS	core talk, second pass
+1015	TnSGx36Ly0Q	18,52	Government Agents: AI Agents Meet Tough Regulations — Mark Myshatyn, Los Alamos National Lab	core talk, second pass
+207	tZycGA_Fbfo	18,53	Paving the Road to Production: Governed Enterprise AI Agents — Harish Gaggar, Credit Karma	core talk, second pass
+843	W-SX_srBa3Y	19,53	Let's Talk About FOMAT: Fear of Missing Agent Time — Michael Richman, Cmd+Ctrl	core talk, second pass
+1241	JhJKgRAmfIU	20	AI Red Teaming Agent: Azure AI Foundry — Nagkumar Arkalgud & Keiji Kanazawa, Microsoft	core talk, second pass
+1045	OMGPvW8TBHc	20,31	Fuzzing in the GenAI Era — Leonard Tang, Haize Labs	core talk, second pass
+1080	kv-QAuKWllQ	20,52	How we hacked YC Spring 2025 batch’s AI agents — Rene Brandel, Casco	core talk, second pass
+1400	ckLXb15BnM8	20,52	The Adversarial Path to the Personal Assistant: Sumit Agarwal	core talk, second pass
+1413	GVbPiq3Pet0	20,52	Building security around ML: Dr. Andrew Davis	core talk, second pass
+961	BurJvbqFr4c	20,52	Your Insecure MCP Server Won't Survive Production — Tun Shwe, Lenses	core talk, second pass
+1421	k0VIgKAUkP4	22	[Full Workshop] How to add secure code interpreting in your AI app: Vasek Mlejnsky	core talk, second pass

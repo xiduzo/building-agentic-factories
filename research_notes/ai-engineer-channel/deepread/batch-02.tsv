@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+293	jJQoVkd5yLg	9,10	Why We Deleted Our MCP Server and Rebuilt It — Abhi Arya, Reducto	general pattern for mapped lessons
+806	_B4Pv9ttFgY	9,10	Building Agent Interfaces: Lessons from Chrome DevTools (MCP) for Agents — Michael Hablich, Google	general pattern for mapped lessons
+942	8txf05vVVl4	9,10	Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare	general pattern for mapped lessons
+968	96G7FLab8xc	9,10	Your MCP Server is Bad (and you should feel bad) - Jeremiah Lowin, Prefect	general pattern for mapped lessons
+93	EtZwTYahfek	10,12	7 Things Your AI Coworker Needs - Philipp Schmid, Google DeepMind	general pattern for mapped lessons
+348	pAnLpiAG6Es	10,9	MCP Doesn't Suck. Your Agent Does. — Jan Čurn, Apify	general pattern for mapped lessons
+870	JT3OzDKrucU	10,13	Combine Skills and MCP to Close the Context Gap — Pedro Rodrigues, Supabase	context engineering pattern
+928	YBYUvGOuotE	10,15	MCP = Mega Context Problem - Matt Carey	context engineering pattern
+943	v3Fr2JR47KA	10,15	The Future of MCP — David Soria Parra, Anthropic	general pattern for mapped lessons
+1275	0NHCyq8bBcM	10	Remote MCPs: What we learned from shipping — John Welsh, Anthropic	general pattern for mapped lessons
+1276	x-8pBqWiTzk	10	MCP: Origins and Requests For Startups — Theodora Chu, Model Context Protocol PM, Anthropic	context engineering pattern
+1365	kQmXtrmQ5Zg	10,9	Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic	context engineering pattern
+438	KcVkq5L-0f0	11,15	"Your agents lack context: Here's how to fix ""You're absolutely right!"" — Brandon Waselnuk, Unblocked"	context engineering pattern
+502	HvMyYLTfvhg	11	Building Agents Is Trivial Now, Context Is the Next Frontier — Jeff Ng, Unblocked	context engineering pattern
+533	WP3hjUXd918	11,15	Context Engineering in 2026 — Louis-François Bouchard, Omar Solano & Samridhi Vaid, Towards AI	context engineering pattern
+695	8G_1-3IO4ZQ	11	WTF Is the Context Layer? The Missing Infrastructure for Production Agents — Prukalpa Sankar	context engineering pattern
+906	5ID22ACI7IM	11,15,48	Mergeable by default: Building the context engine to save time and tokens — Peter Werry, Unblocked	cost and context economics
+39	vlfCjWuv4es	12,13	Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic	general pattern for mapped lessons
+129	8vDzncmzxyg	12,16	Your AI Agent Starts Every Session Like a New Hire - Killian Carlsen-Phelan, Sonar	context engineering pattern
+901	_QAVExf_1uw	12,16	Demand-Driven Context: A Methodology for Coherent Knowledge Bases Through Agent Failure	failure story or breakage lesson
+907	bSG9wUYaHWU	12,25	Context Is the New Code — Patrick Debois, Tessl	context engineering pattern
+1237	EAfP8pDs7h4	12,46	[Full Workshop] Vibe Coding at Scale: Customizing AI Assistants for Enterprise Environments	general pattern for mapped lessons
+1259	jvKf6zXrNO4	12,4	Prompt Engineering is Dead — Nir Gazit, Traceloop	general pattern for mapped lessons
+1496	hkhDdcM5V94	12,4	Building with Anthropic Claude: Prompt Workshop with Zack Witten	general pattern for mapped lessons
+1548	6d60zVdcCV4	12,4	Principles for Prompt Engineering - Karina Nguyen (Claude Instant @ Anthropic)	general pattern for mapped lessons
+41	yzx4IuEh_tU	13,14	Your SKILL.md Is 70% Stuff the Model Already Knows - Nikolay Petrov, Intel	context engineering pattern
+249	_zUp6y9bDU8	13,31	Let Your Agent Cook: Using Skills to Evaluate and Improve Your App — Ankur Duggal, Arize AI	eval or measurement evidence for lessons
+302	u-o0sW9nwmk	13,14	From 36% to 100%: How Self-Improving Agents Write Their Own Skills — Rafal Wilinski, Runlayer	context engineering pattern
+389	SQMCtZX3trg	13,14	The Dark Arts of Skill Engineering — Paul Bakaus, Renaissance Geek (Impeccable)	context engineering pattern
+419	fjF8EKnxKCU	13	Agents Without Code: Skills, YAML, and Filesystems Replaced Python — Philipp Schmid, Google DeepMind	context engineering pattern

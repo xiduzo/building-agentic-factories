@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1248	W2HVdB4Jbjs	16	Architecting Agent Memory: Principles, Patterns, and Best Practices — Richmond Alake, MongoDB	context engineering pattern
+1251	gsedOXz8FX4	16	Memory Masterclass: Make Your AI Agents Remember What They Do! — Mark Bain, AIUS	context engineering pattern
+1340	E0k9Ppq6yXY	16,33	Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT	context engineering pattern
+778	3hXJI2q0Jz8	17,39	Recursive Coding Agents - Raymond Weitekamp, OpenProse	general pattern for mapped lessons
+1036	5eJqXtevlXg	17	Hacking Subagents Into Codex CLI — Brian John, Betterup	general pattern for mapped lessons
+146	h8jgniNJcbQ	18,52	Why Are We Still Governing AI Agents Like Software? - Tim Tyler, Gravitee	general pattern for mapped lessons
+305	eXA2tjRZIbY	18,24	The 6 Pillars of an Agentic Harness for Production — Varun Krovvidi, Resolve AI	general pattern for mapped lessons
+421	jA_x7F8caHI	18,52	No Memory, No Harness: Why the Database Is the Last Line of Defense — Kay Malcolm, Oracle	context engineering pattern
+425	gxVZ_1tuuq4	18	Harness Engineering: Building the Production Cage for Powerful Domain Agents — Mike Chambers, AWS	general pattern for mapped lessons
+841	t4359sKBu4w	18,49	Bounded Autonomy: Between Free Will and Determinism — Angus J. McLean, Oliver	general pattern for mapped lessons
+948	RjfbvDXpFls	18,24	Building pi in a World of Slop — Mario Zechner	general pattern for mapped lessons
+949	YZHPEkfy2kc	18	$1 AI Guardrails: The Unreasonable Effectiveness of Finetuned ModernBERTs – Diego Carpintero	general pattern for mapped lessons
+1277	n6wHJDqlS1I	18,20	How to Build Trustworthy AI — Allie Howe	security or trust pattern
+1444	jdeMJJ_oNYg	18,20	LLM Safeguards: Security Privacy Compliance Anti Hallucination: Daniel Whitenack	security or trust pattern
+1520	9-vGxMoUM9Y	18,26	Trust, but Verify: Shreya Rajpal	security or trust pattern
+101	V2UqEUA8NjM	19,49	Stop Making Your Customers Click Approve - Emil Chetty, Wise	general pattern for mapped lessons
+736	CDqzWpwkSls	19	Build AI Systems for Discernment, Not Approval - Angel Ortmann Lee, Duolingo	general pattern for mapped lessons
+838	BiG2ssibKGc	19,36	Stop babysitting your agents... — Brandon Waselnuk, Unblocked	general pattern for mapped lessons
+945	_Zcw_sVF6hU	19,48	The Friction is Your Judgment — Armin Ronacher & Cristina Poncela Cubeiro, Earendil	general pattern for mapped lessons
+964	BEKc4P87XKo	19,53	Agentic Engineering: Working With AI, Not Just Using It — Brendan O'Leary	general pattern for mapped lessons
+1152	fmZWvE7yDZo	19,36	UX Design Principles for Semi Autonomous Multi Agent Systems — Victor Dibia, Microsoft	multi-agent or long-running pattern
+123	LnQce-eHm8k	20,52	Your AI Agent Wants Your Data. Here's How to Lock It Down - Jeff Smith, Oracle	general pattern for mapped lessons
+156	u_jvuCjuvEk	20,52	Can Your AI Analyst Keep a Secret? - Aaron Linsky, Bridgewater & Nikhil Benesch, turbopuffer	general pattern for mapped lessons
+166	5O6jLtoeKrg	20,52	Real AI Agent Attacks and What Would Have Stopped Them — Andrey Rybka, Bloomberg	general pattern for mapped lessons
+199	IavxrdVnwXM	20,52	An AI Agent Got Its User Banned From Resy — Keycard, JPMorgan Chase & AAuth	general pattern for mapped lessons
+224	ws9XcGGPBDk	20	Your Agent Is a Lethal Trifecta (And What to Do About It) — Kim Maida, Keycard	security or trust pattern
+277	abw_m-DRi1k	20	The Lethal Trifecta Is Already on Your Laptops — Michael Patterson, Coder	security or trust pattern
+449	tE2z8-hqoLY	20,52	Beyond the Lethal Trifecta: Agentic Commerce on the Open Internet — David Levine, Kiduna Club	security or trust pattern
+651	yWS0udrIOc8	20,52	Agentic Security: Permissions, Provenance, and the Agent Supply Chain — Steve Yegge, Gas Town	security or trust pattern
+699	-CnA2lGfymY	20,18	I've never seen anything scarier than an LLM with tool calls. — Erik Meijer aka @HeadinTheBox	general pattern for mapped lessons

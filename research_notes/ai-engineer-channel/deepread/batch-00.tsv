@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1191	ZuiJjkbX0Og	1,2	How LLMs work for Web Devs: GPT in 600 lines of Vanilla JS - Ishan Anand	general pattern for mapped lessons
+1498	NamKkerrlnQ	1,2	Decoding the Decoder LLM without de code: Ishan Anand	general pattern for mapped lessons
+296	DrfyORO8RqA	2,16	Why Bigger Context Windows Won't Save Your Agent — Elizabeth Fuentes Leone, AWS	failure story or breakage lesson
+443	5Cxe5dv2Xlw	2	Why AI Agents Need Million-Token Context — Thomas Wolf & Olive Song, MiniMax	cost and context economics
+776	jVjt-2g8NMY	2,16,33	A Genius With Amnesia - Victor Savkin, Nx	context engineering pattern
+798	EcqMYoIV57A	2,11,15	Why More Context Makes Your Agent Dumber and What to Do About It — Nupur Sharma, Qodo	context engineering pattern
+977	Jty4s9-Jb78	2,16	Jack Morris: Stuffing Context is not Memory, Updating Weights is	context engineering pattern
+1033	NTBX-wxUhHs	2,3,16	Context Platform Engineering to Reduce Token Anxiety — Val Bercovici, WEKA	cost and context economics
+1253	c5qJHr3DnT4	2,15	GraphRAG methods to create optimized LLM context windows for Retrieval — Jonathan Larson, Microsoft	eval or measurement evidence for lessons
+1297	u825uxb7LnA	2	The Coherence Trap: Why LLMs Feel Smart (But Aren’t Thinking) - Travis Frisinger	general pattern for mapped lessons
+90	ys6YQ2yfBpM	3,12	Your Old Prompts Are Making Claude Worse - Lance Martin, Anthropic	general pattern for mapped lessons
+109	prGP0huECPo	3,47	Without Caching, Your AI Agent Costs 10x More - George Cameron, Artificial Analysis	cost and context economics
+763	XovaGv4f39A	3	When All Context Matters: Extended Cache Augmented Generation - Luis Romero-Sevilla, Orbis	cost and context economics
+17	K5_ST-kMrvY	4,47	Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean	general pattern for mapped lessons
+1017	aqW68Is_Kj4	4,5,16	Katelyn Lesse – Evolving Claude APIs for Agents, Anthropic	general pattern for mapped lessons
+1472	aNmfvN6S_n4	4	No more bad outputs with structured generation: Remi Louf	general pattern for mapped lessons
+1527	UNKDAo8YNmg	4	Pragmatic AI with TypeChat: Daniel Rosenwasser	general pattern for mapped lessons
+1540	yj-wSRJwrrc	4	Pydantic is all you need: Jason Liu	general pattern for mapped lessons
+5	hUCn9ZnXujQ	5,6	Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM	general pattern for mapped lessons
+189	7Y4sbZgBdnc	5,24	Is the Agent Harness Dead? — Jediah Katz, SpaceXAI	general pattern for mapped lessons
+227	FGftGOzfohc	5,34	Build a Research Agent with Claude Managed Agents (Part 2 of 4) — Anthropic	general pattern for mapped lessons
+231	Uv0nAf_7tyU	5,22	Decoupling the Brain from the Hands: Claude Managed Agents (Part 1 of 4) — Anthropic	general pattern for mapped lessons
+284	9WiBJRO84yY	5,6	Building on the Codex Harness — Dominik Kundel, OpenAI	general pattern for mapped lessons
+863	C_GG5g38vLU	5,6,18	Harnesses in AI: A Deep Dive — Tejas Kumar, IBM	general pattern for mapped lessons
+878	wflNENRSUb4	5,22	Give Your Agent a Computer — Nico Albanese, Vercel	general pattern for mapped lessons
+974	TqC1qOfiVcQ	5,6,17	Claude Agent SDK [Full Workshop] — Thariq Shihipar, Anthropic	general pattern for mapped lessons
+980	RFKCzGlAU6Q	5,6,17	How Claude Code Works - Jared Zoneraich, PromptLayer	general pattern for mapped lessons
+1131	j_TKDweOsYE	5,45	Building Agents (the hard parts!) - Rita Kozlov, Cloudflare	general pattern for mapped lessons
+1170	bmWZk9vTze0	5,10	MCP is all you need — Samuel Colvin, Pydantic	general pattern for mapped lessons
+1331	KUEmEb71vzQ	5,9	Function Calling is All You Need — Full Workshop, with Ilan Bigio of OpenAI	general pattern for mapped lessons

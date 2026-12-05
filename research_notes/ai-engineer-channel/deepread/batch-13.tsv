@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1268	sn79oS4MZFI	56	Case Study + Deep Dive: Telemedicine Support Agents with LangGraph/MCP - Dan Mason	general pattern for mapped lessons
+1335	VZzUhELgYk4	56,44	The Devops Engineer Who Never Sleeps — Diamond Bishop, Datadog	general pattern for mapped lessons
+1351	MWTJIAwAAnk	56,48	Trust, but Verify: Knowledge Agents for Finance Workflows - Mike Conover	security or trust pattern
+24	SRhXgeNluIk	57,44	Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town	factory or pipeline production case
+629	Ib5GBkD555M	57	Why Software Factories Fail	failure story or breakage lesson
+69	nKjPBAw_N_0	58,44	How to Build a Software Factory That Improves Itself - Zach Lloyd, Warp	factory or pipeline production case
+363	TN3mj92oZ8I	58,44	Building Self-Improving Agent Software Factories — Suraj Gupta, Warp	factory or pipeline production case
+621	9HbzAWnKbo4	58	From Signal to PR: Anatomy of a Self-Improving Agent — Jason Lopatecki, Arize	general pattern for mapped lessons
+817	KA5kPbdkK2E	58	How Lovable self-improves every hour — Benjamin Verbeek, Lovable	general pattern for mapped lessons
+10	TI9MiZJnFSg	new	Building World-Class GTM into an Agent — Mihail Eric, Monaco	new topic: Sales GTM agent
+19	bFcob2p6u3A	new	Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI	new topic: Ambition when execution is free
+28	MDI81OaZAD4	new	How to build an agent that builds the culture — Zach Bruggeman, Ramp	new topic: Agent building company culture
+45	iK9gmxXyBR0	new	Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline	new topic: Problems that survive AI coding
+53	_NBx2NNOuA4	new	Give Your On-Call Its Own AI Teammate - Swaapnika Motapothula, Chinmay Gandhi & Vlad Tsvang, Meta	new topic: AI teammate for on-call
+92	y9Sg--RDtks	new	When we can do anything, do we still know what we want? — Ryo Lu	new topic: Knowing what we want
+178	CFbnVpSsDFQ	new	The AI Content System Behind 200M Views — Sarah Chieng, Cerebras & Cova Lee, OpenAI	new topic: AI content system
+194	-AOxpwVeIWw	new	Why AI Agents Still Won't Pay for Anything — Jan Curn, Apify	new topic: Agents and payments
+213	gDRCpTMCqEU	new	What Technical Due Diligence Finds When the Deck Says “70% Automated” — Soukaïna Abelhad	new topic: Due diligence on automation claims
+230	mBNVKkyfnE0	new	The Next Trillion Internet Users Still Don’t Have an Identity — Adi Singh, AgentMail	new topic: Identity for agents
+237	EEt3ZSG4a1s	new	Hiring Employable Agents + Startup Battlefield Finals — Howie Liu, HyperAgent	new topic: Hiring agents like employees
+413	vblnYHzBgS4	new	5 Voice Agent Failure Modes You'll Hit in Week One — Venky B, Plivo	new topic: Voice agent failure modes
+414	qStB9GbppMU	new	1 Trillion Phone Calls/yr, 10% Error rate: The Crisis in Voice AI — Sumanyu Sharma, Hamming AI	new topic: Voice AI error rates and testing
+428	O1FN4awNEtM	new	One Designer + AI. Hundreds of Deliverables. — Vincent Wendy, AI Engineer	new topic: Designer with agents makes deliverables
+470	B0fjR3yaZFU	new	How do you diffuse AI into the real world? — Varun Shenoy, Long Lake	new topic: Diffusing AI into real world work
+474	zrZ1amZBSPw	new	Productionizing LLM Gateways: Architecture, Tradeoffs and Hard Lessons — Kanish Manuja, Twilio	new topic: LLM gateway architecture
+493	mMNkdYnIVC4	new	Einstein Arena: Harnessing Collective Agent Intelligence for Open Science — James Zou, Together AI	new topic: Collective agents for open science
+499	0I6aoPSRzVc	new	What If Your Chip Design Team Moved Like a Single Body? — Abduallah Mohamed, AIDAChip	new topic: Chip design team with agents
+503	7GMKdpLsxwU	new	The Missing Layer: Design Taste in AI Agents — Hassan El Mghari, Together AI	new topic: Design taste in agents
+518	AN65uc645mE	new	200 Million Patient Interactions Later — Vivek Muppalla, Hippocratic AI	new topic: Healthcare agent scale lessons
+522	u6q-byPWUuo	new	From Ambient Documentation to Clinical Intelligence — Chaitanya Asawa, Abridge	new topic: Clinical documentation AI

@@ -1,0 +1,1548 @@
+1	jluFLznjXSo	27	UPDATED: The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran
+2	OU0iA4Xo3Xw	61	Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory
+3	Hs6nyeN5-bw	23	Fighting Slop — Ankit Jain, Aviator
+4	u97zh6Rx8to	11	Should This Merge? — Itamar Friedman, Qodo
+5	hUCn9ZnXujQ	61	Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM
+6	5cLSqc4i3WY	17	What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs
+7	EQHbmhPT4oY	26	From Filesystems to Databases — Joe Zein, Soal Labs
+8	Zo4hSRXD1Ww	62	Closing the Agentic Loop — Kent C. Dodds
+9	L7hEflQAQeg	15	Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath
+10	TI9MiZJnFSg	29	Building World-Class GTM into an Agent — Mihail Eric, Monaco
+11	CPFzXqnxIfk	27	Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix
+12	cjiIvQqN5eI	29	Proactive Agent Engineering — Sydney Runkle, LangChain
+13	6zJIyE-Wy_8	26	"I'm more productive, but I've never felt so tired." — Scott Tolinski, @syntaxfm
+14	438fSpJ-FjE	26	Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley
+15	5hhlNHRVxB4	12	Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday
+16	DQwcuXgAIA0	11	Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo
+17	K5_ST-kMrvY	16	Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean
+18	cYcYfM9Mvwo	20	Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare
+19	bFcob2p6u3A	19	Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI
+20	1S4hx3wgvBE	18	Stop Building Software Factories — Justin McCarthy, Diffusion
+21	wrfbI5eyLAI	18	1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic
+22	Xyb1Bn_L2U4	18	How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp
+23	TvsF67C2F54	22	How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic
+24	SRhXgeNluIk	21	Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town
+25	-NFMsM2y0Vk	20	12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory
+26	JNexz3Tbiu8	19	Build the Workshop Before the Software Factory — Armin Ronacher, Earendil
+27	GKSQYbELDzw	56	What Runs Where? Local AI in Production — Ahmad Osman, Osmantic
+28	MDI81OaZAD4	14	How to build an agent that builds the culture — Zach Bruggeman, Ramp
+29	0LeT996Hz3E	18	Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp
+30	xRJMiaUoD_8	19	The Sweet Side of the Bitter Lesson — Thariq Shihipar, Independent
+31	pZWPq_ZAmM4	22	What it takes to set intelligence free — Fabian Hedin, CTO, Lovable
+32	fTHByDwTxGM	17	Post-Training Gemini 4 for Real Engineering Work — Melvin Johnson, Google DeepMind
+33	U92J5mCDLMc	14	40x More Merged PRs With 2.7x the Engineers — Walden Yan, CPO, Cognition
+34	9RKrSF9d2SE	19	2026 in LLMs — Simon Willison
+35	IPh9YsWvDQk	58	New Ways of Working with Codex — Dominik Kundel & Charlie Guo, OpenAI
+36	UCL4K36SHp0	19	How I cloned Adobe with AI — Brandon Thomas, ArtCraft
+37	Cyt3LU8TyNc	23	"Where is all the automation?" — Diogo Almeida, TypeSafe AI
+38	O_zcc6Xl12g	17	All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI
+39	vlfCjWuv4es	17	Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic
+40	cWrYEBlWpcY	5	Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean
+41	yzx4IuEh_tU	14	Your SKILL.md Is 70% Stuff the Model Already Knows - Nikolay Petrov, Intel
+42	0EnLxIbAvYk	7	Your Spec Has Bugs. Catch Them Before Your Agent Codes. - Rajath Mahendrappa Kotyal, AWS
+43	D_4Rn6uLdQM	12	225,000 Lines of Tests, Written and Merged by Agents - Kush Agrawal, Duolingo
+44	oeknLUsN_GE	18	Agents Made Code Free. Maintaining It Didn't Get Cheaper. - Dmitry Buykin, Maersk
+45	iK9gmxXyBR0	26	Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline
+46	hFNbPmzzcEs	51	Your Agent Doesn't Need an LLM for Every Decision - Raymond Weitekamp, OpenProse
+47	DxP5aW4VknQ	23	Your Sub-Agents Are a Distributed System. Treat Them Like One. - Girish Konda, Microsoft
+48	fTUinMqA1XQ	22	Your Team's Agents Are All Shipping to the Same Code at Once - Patrick Debois, Tessl
+49	3Krz7Rdd4JI	34	Every Company Is Building Agents That Can't Work Together - Justin Schroeder, Standard Agents
+50	gbeuC0ud1p4	23	Your PR Says the Tests Passed. Prove It. - Stephen Chin & Cassandra Chin
+51	vg3JdjGuJwM	12	Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute
+52	rS36lYuvXQ8	12	Your Agent Hates Your CLI - Ayush Bhardwaj, Allos AI
+53	_NBx2NNOuA4	15	Give Your On-Call Its Own AI Teammate - Swaapnika Motapothula, Chinmay Gandhi & Vlad Tsvang, Meta
+54	_7P580m4kPY	14	You Can't Tell What an Agent Skill Will Do by Reading It - Roey Ben Chaim, Zenity
+55	TlOAhw9t5DA	20	Merge Is the Bottleneck - Prasanna Sankar, Vorflux
+56	ktbAVYsAxpk	12	The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey
+57	MQiojLnK-E0	28	60% of Our Data PRs Now Merge With No Human Review - Chetas Joshi, Robinhood
+58	yH7_SIIgI-Y	38	An Agent That Fixes Its Own Mistakes - Saloni Gandhi & Ziwei Guo, LinkedIn
+59	ATMcd9tkhhc	110	Stop Chatting With Spreadsheets — Francesco Galletta & Felippe Felisola Caso, Monzo
+60	ntVpbyDTYaQ	52	Your Self-Hosted LLM Needs to Say No - Harshul Jain & Parv Khatri, Audible & SAP
+61	BTtyguoPvBU	15	How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle
+62	Gs4Ho0ub3a4	3	AI Engineer NYC 2026 Closing Remarks - Ksenia Se, Turing Post & swyx, AI Engineer
+63	1NWnSwCB4NM	7	Your KV Cache Can Spot Attacks on Your AI Agents - Ari Azarafrooz, Intrinsec AI
+64	LF8V0RGJU0I	17	Will AI Agents Pretend to Be Human to Get Past a Check? - Maty Bohacek, Stanford
+65	WWIFiQi9U4w	15	The One Thing Every AI Agent Framework Agrees On - Mislav Ivanda, Daytona
+66	KdG9OSOtJOA	18	Why No One Agrees on What Their AI Tokens Cost - Pratyusha Duvvuri, Cisco
+67	3nDMYV-QHLs	20	Training Your Own Agent Models With RL Is Now Practical - Jason Mancuso, Modal
+68	dznCt8xPW7o	15	Right Answer, Wrong Reasons: AI Forecasts Costco - Hassan El Mghari & Omar El Mghari, Together AI
+69	nKjPBAw_N_0	22	How to Build a Software Factory That Improves Itself - Zach Lloyd, Warp
+70	Enn9dVrRXAo	19	Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta
+71	YV1x6gCdgQA	14	Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS
+72	SE6POOEjh4I	15	Can AI Agents Beat Wall Street at Predicting Earnings? - Ashwin Paranjape, Samaya AI
+73	Xw9utONfhIY	21	What Your Coding Agent Can't See in the Code - Tom Moor, Linear
+74	hX140a5klW0	27	AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber
+75	wWisOHEcMPE	19	Engineering Agency out of the Happy Path — Matthew Jewkes, Standard Cybernetics
+76	6TjFjHPjVH0	19	I Let Agents Refactor My Codebase for 3 Weeks. Then I Read the Code. — Keiji Kanazawa, Microsoft
+77	21tuT-e4NVo	20	What AI Coding Leaders Do Differently - Martin Harrysson, Shilpa Khatana & Prakhar Dixit, McKinsey
+78	WJTQBENv0KI	18	How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp
+79	u7fsyrXsPBE	18	Claude Code Looked Right but Missed $800K - Natalia Connolly & Kevin Madura, AlixPartners
+80	EaOit1mmR9g	16	How Financial Planners With Zero Coding Experience Built Their Own Agents - Matt Ragone, Range
+81	BT1Mo-fD-g0	16	Your Coding Agent Can't Undo Its Own Mistakes - Tanmay Sah & Dolly Sah
+82	jDwc0aXTAFg	18	Your Company Has No Model of Itself. Agents Can Build One - Joao Wenzel, Citadel Securities
+83	_0SQh8a1Osk	17	Don't Vibe Code Your Agent Infrastructure - Akshat Bubna, Modal
+84	ZJjRgvjhq3M	110	Build Your Own Finance Agent Inside ChatGPT - Stefano Fabbri & Oliver Steffmann, OpenAI
+85	gdzsJZJ6DDs	13	Your Financial Agent Needs to Show Its Work - Anirudh Veeraragavan, Fieldguide
+86	maitMe9HCvw	31	How to Get Frontier Coding Results at 70% Lower Cost - Nouha Dziri, Cohere
+87	RdQCY_-SXbA	18	AI Can't Make Up a Number It Can't Look Up - Vinoo Ganesh, Kepler
+88	kIlVNGZZr8o	19	How Agents Cut Hour-Long Data Checks to 5 Minutes - Amol Kapoor & Clifford Ressel, Nori Agentic
+89	pz74r-4dGfQ	19	Your AI Agent Is Hiding Its Mistakes From You - Ben Holmes, Warp
+90	ys6YQ2yfBpM	64	Your Old Prompts Are Making Claude Worse - Lance Martin, Anthropic
+91	oWqsBuhRRZ4	19	How We Mapped a 35-Million-Line Mainframe in 4 Days - Stephen Chin, Neo4j & Neeraj Deshmukh, Blitzy
+92	y9Sg--RDtks	23	When we can do anything, do we still know what we want? — Ryo Lu
+93	EtZwTYahfek	17	7 Things Your AI Coworker Needs - Philipp Schmid, Google DeepMind
+94	C2-v6wkHXhY	18	Your AI Isn't the Advantage. Your Judgment Is - Sid Pednekar
+95	SUqQlvyI3N8	14	Your AI Agent Keeps Making the Same Mistakes - Sparsh Jain, CentralAgent AI
+96	AYFcmnQrZCg	14	AI Agents Will Upend Investing Even More Than Coding - Frank Long, Coatue
+97	YqJ4asgj1R8	52	Stop Giving Your AI Agents API Keys - Kim Maida, Keycard & Mason Egger, Temporal
+98	zLc8zeGeNaY	17	How Netflix Evaluates AI When There's No Right Answer - Cameron Wolfe, Netflix
+99	ra8X7_bnujw	20	Why Waiting for the Next AI Model Can Pay Off - John Stecher, Blackstone & Scott Worland, Norm AI
+100	4VmugsE-iP0	13	How We Took an AI Agent From 41% to 97% Accurate - Milind Sunil Shah, Brainbase Labs
+101	V2UqEUA8NjM	15	Stop Making Your Customers Click Approve - Emil Chetty, Wise
+102	T-42NrYjwxM	14	Our Smaller Model Beat Opus on Finance Tasks - Alexander Shevchenko, Ramp
+103	Sg6vtKOAOQ0	15	AI Labs Will Trap You or Replace You - Dillon Rolnick, Nous Research
+104	MpkARD5pq-M	18	Robots Will Be Trained on Video Games - Pim de Witte, General Intuition
+105	-uBABM2AuFg	19	Don't Approve the AI Model. Approve the App - Doneyli De Jesus, Langfuse
+106	0PqGT2L6cZM	19	Why Datasite Stopped Building Its Own Parsing - Adit Abraham, Reducto & Raj Bakhru, Datasite
+107	5UgnatzpZ9E	18	Building the AI Agent Is Easy. Proving It's Safe Isn't - Jonathan Osborne, NatWest
+108	JGtkTjn4120	19	Why AI Makes You 100x Faster but Not Your Company - Mitchell Troyanovsky, Basis
+109	prGP0huECPo	19	Without Caching, Your AI Agent Costs 10x More - George Cameron, Artificial Analysis
+110	g_NgCLTibiM	20	Make Your AI Agents Predictable With Graph Engineering - Zachary Blumenfeld, Neo4j
+111	XIHZpZtYCzo	17	Your AI Agents Shouldn't Care Where They Run - Nikhil Harithas, Factory
+112	3Ad73Onx3Aw	16	Better Search Took This AI Agent From 36% to 98% Accuracy - Aamir Shakir, Mixedbread
+113	q4ITwvlFplQ	16	You Can't Tell What's Real Anymore. Here's What Comes Next - Cristóbal Valenzuela, Runway
+114	5SRjPT2Eo7A	19	Your Company Should Train Its Own AI Models - Will Brown, Prime Intellect
+115	JxNCuXkSWyQ	20	A Valid Key Let an AI Agent Delete Production - Sagar Batchu, Speakeasy
+116	-X3yXTwGs9A	18	AI Writes Code Faster Than Your Team Can Review It - Andrew Norrish, Sourcegraph
+117	vUJDyDnqT4c	15	Your AI Pilots Won't Move the P&L. Here's What Will - Adam Nahari, Apollo
+118	1et3Lb_KLQo	18	I Don't Fear AI Slop. I Fear Untold Stories - Zack Proser, WorkOS
+119	geMAe-PLJF4	16	I Made a Fruit Fly Review My Code - Nick Nisi, WorkOS
+120	v0UkV5qS9E4	15	Why We Rebuilt Microsoft Office From Scratch for AI Agents - Yijia Liang, Compound AI
+121	YX4Z4XqZ9Vo	18	Most of Your Docs Readers Are Now AI Agents - Hahnbee Lee, Mintlify & Lincoln Murr, Coinbase
+122	7WUzHIF32vA	18	If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com
+123	LnQce-eHm8k	21	Your AI Agent Wants Your Data. Here's How to Lock It Down - Jeff Smith, Oracle
+124	1_lX0m64-aI	25	Everyone Has the Same AI Models. Here's What Sets Agents Apart - Richmond Alake, Oracle
+125	CvmZtAPmAW4	14	78% Wanted This AI Feature. Almost Nobody Used It - Supriya Subudhi, Bumble
+126	9-Y_oS9OBLc	18	When Running Your Own AI Models Beats Paying for APIs - Steven Latré, imec
+127	3osCbSufv8g	17	Voice AI Where One Wrong Question Breaks the Rules - Shiv Indap, Upstart & Brooke Hopkins, Coval
+128	qq2Hm4XNRgI	19	How to Decide What Your AI Agent Should Remember - Wojciech Pluta, Oracle
+129	8vDzncmzxyg	17	Your AI Agent Starts Every Session Like a New Hire - Killian Carlsen-Phelan, Sonar
+130	YU1uD_YkpjU	16	Your Agent Just Paid for Nothing: 6 Attacks on x402 Payments - Ishween Kaur, SoFi
+131	y2dyD6slKxE	18	Why AI Won't Replace Stock Pickers - Jack Woodruff, Candlestick & Vinoo Ganesh, Kepler
+132	rWtbOgl5FTU	15	The Cheaper AI Model That Costs You More - Rayan Krishnan, Vals AI
+133	wP3P89YB9fA	38	Catch the Bugs Your Code Review Misses - Killian Carlsen-Phelan & Taylor Luttrell-Williams, Sonar
+134	LQW_Wvqhp04	16	Why Humans Can't Keep Up With AI-Written Code - Tariq Shaukat, Sonar
+135	Ok6QdZHCcI8	11	How Revolut Cut AI Coding Costs 90% With Self-Hosted Open Models - David Abitbol, Revolut
+136	mJ7q8CuVmbw	21	We Trust AI Agents That Break Every Day - Shy Ruparel, Temporal
+137	YqxpPI7YUjE	14	Why a One-Line Change Can Break Your Whole Stack - Cole Gannaway, Qodo
+138	AnsXWH2_EBU	18	How Anthropic Merges 30,000 Code Changes a Day - Manish Kapur, Sonar & Addy Osmani, Anthropic
+139	UW8Qkk7MG8A	14	AI That Hunts Logic Bugs Before Attackers Do - Taylor Luttrell-Williams, Sonar
+140	P_0_Th_ZzIg	16	Stop Guessing Your vLLM Config: Benchmarking LLMs on Runpod - Chris Vela, Runpod
+141	58ulJViGFgU	18	Who Is Making This Request? Agent Auth 101 - Kamil Potrec, Keycard
+142	xZX3pmaB8Hk	21	Exploits Now Beat Patches: Open Source Security in the AI Era - Patrick Smyth, Chainguard
+143	YIhvrvHtonk	20	We Kept Rebuilding Our AI Agent. Here's What Survived - Fuad Ali, Arize AI
+144	dAoOYFx7ZYw	14	Stop Giving Your Agent Tools. Give It a Sandbox - Mikyo King, Arize AI
+145	iniryju23Sk	18	What a $900M Bank Error Teaches Us About AI Agents - John Feminella, Two Sigma
+146	h8jgniNJcbQ	18	Why Are We Still Governing AI Agents Like Software? - Tim Tyler, Gravitee
+147	BgLdvF7Qkh8	16	300 Agents, 60 People: How We Secured Our Own AI Agents - Aiden Sochowski, Runlayer
+148	aGIUg8zKI8A	23	How a Trading Firm Ships New AI Models the Same Day - Noyan Tokgozoglu, Optiver
+149	UGuNt2_Oz8s	53	Agents That Self Improve While You Sleep - Fuad Ali, Arize AI
+150	kRJjSOYqW0I	56	How to Test Your Agents on Real Tasks With Harbor - Xander Song, Arize AI
+151	4UtrRVtUN_g	18	How to Build an AI Code Review Agent - Daksh Gupta, Greptile
+152	Y_p3y6zP5QE	19	Build Your Own Team of Managed Agents - Jack Wotherspoon, Google DeepMind
+153	OmyqelTwpOo	20	How to Build Voice Agents That Don't Fall Apart When You Interrupt - Jesse Hall, LiveKit
+154	gv4w23xYj-0	35	How to Write Your First AI Eval - SallyAnn DeLucia, Arize AI
+155	ImnZ7s68jw8	15	What Does an AI Engineer Do Now? - Aparna Dhinakaran, Arize AI
+156	u_jvuCjuvEk	17	Can Your AI Analyst Keep a Secret? - Aaron Linsky, Bridgewater & Nikhil Benesch, turbopuffer
+157	DZ24Xbm9Joc	19	How to Build Financial Agents That Work Across the Web - Jay Sahnan & Arik Bird, Browserbase
+158	dZgA6btnb_s	20	Do Not Let Models Invent Numbers - Vinoo Ganesh, Kepler
+159	aVbRSIQO2dE	18	Why Frontier Models Fail as Buy-Side Analysts - Janie Gu, Google DeepMind & Suyeol Yun, LinqAlpha
+160	kspZP5BgkEU	27	AI Writes the Code. So What's Left for Engineers? - Laurie Voss, Arize AI
+161	v5tm5EAzsAs	19	Your Agent Fix Just Broke Something Else - Sofia Jakovcevic, Arize AI
+162	CLve4Nx_RwI	16	How Bridgewater Turned 100 Million Documents Into an Edge - Sam Green & Aaron Linsky, Bridgewater
+163	WOszaC1WWbQ	14	Can AI Understand a Distressed Credit? - Harneet Kaur, Axim Intelligence
+164	ZMZlAn6Pyfg	18	Proving Alpha: How a Hedge Fund Measures AI's ROI - Hari Kumar, Contour Asset Management
+165	oP2WLFpMoDY	13	Inside Arca's Long-Horizon Agents That Run the Business - Aman Singh, Arca
+166	5O6jLtoeKrg	15	Real AI Agent Attacks and What Would Have Stopped Them — Andrey Rybka, Bloomberg
+167	GCse4OMzY8U	20	Why Compute Still Trades in Group Chats — Affaan Mustafa & Alejandro Soumah Fernandez, Jump Trading
+168	opHmX7qClzE	18	How OpenAI Built ChatGPT for Bankers and Analysts — Joseph Kim, OpenAI
+169	laQ8wMysnkk	18	Buying GPUs Should Work Like Buying Stocks — Carmen Li, Compute Exchange
+170	UB6hoWyh3B0	17	A Bank Trained Its Own Foundation Model to Catch Fraud — Freddy Lecue, Wells Fargo
+171	uTrY8slys0w	18	How to Let AI Agents Sign Up for Your App Safely — Isabelle Williams, WorkOS
+172	A3FL_zTQKU0	17	Don't Trust Your AI Agents. Test Them Like a Scientist — Stephanie Jarmak, Omni Analytics
+173	Wk2bUUGFC_o	17	Why AI Startups Will Disappear Without Compute Markets — Evan Conrad, San Francisco Compute
+174	Ve2bAarPA2I	16	Better AI Models Won't Fix Your Engineering Team — Nicholas Arcolano, Jellyfish
+175	mMw3arwQsL0	20	1,368 AI Failures and What They Teach About Evals — Vishal Srivastava, New York Life & Tanmay Sah
+176	c_SPW__jF9w	19	How to Test AI Agents When No Benchmark Exists — Nathanael Weill, Air Canada
+177	_dTF3NpPzGo	19	Why AI Writing Still Reads Like Slop — Louis-François Bouchard, Towards AI
+178	CFbnVpSsDFQ	53	The AI Content System Behind 200M Views — Sarah Chieng, Cerebras & Cova Lee, OpenAI
+179	bU5gDVyu_28	16	Does Code Quality Still Matter? It Depends on This — Max Kanat-Alexander, Capital One
+180	DouK81O8R3o	18	One Day, $1,000 in Tokens: An AI War Room for Legacy Code — Ford Prior, GEICO
+181	uA4ah-dVHvU	15	AI Cut Our Research Time From 7 Days to 15 Minutes — Gareth Yoder, Vanguard
+182	YvQ4BVTWfHI	17	Is a Faster Model Actually Faster? Test the Whole Job — Morgan Suo, MiniMax
+183	3axY1wz2OvA	17	Same GPU, 50% More Output: Why the Operator Matters — Oliver Kennon, SemiAnalysis
+184	adfw3xJBx1o	15	A Bank Built Its Own Coding Agent. It Took Off — Felippe Felisola Caso & Francesco Galletta, Monzo
+185	Bz1HFxQA1o8	17	Shipping AI Into 5 Major Banks Without a 12-Month Compliance Wait — Al Chen, Cisco
+186	UHbODjuviAU	16	The Investor's Edge Lives in Their Head — Anekha Sokhal, Moshi
+187	f_HwzoYrZ7s	16	Why AI Agents Will Need Their Own Bank Accounts — Lincoln Murr, Coinbase
+188	_4Ph2dhmUFI	17	How to Know When an AI Agent Can Work Unsupervised — Evan Kormos, Coinbase
+189	7Y4sbZgBdnc	18	Is the Agent Harness Dead? — Jediah Katz, SpaceXAI
+190	UGjk3Uk0MxM	51	The Model Swap Workshop: GPT-5.5 vs Kimi vs DeepSeek vs Mistral — Pamela Fox, Microsoft
+191	J7n3WJnFTto	18	Buy, Build, Deploy: Using M&A to Drive AI Transformation — Prathik Naidu, Long Lake
+192	vS2IA9pq0Q4	19	Version-Controlled Search: The Web as It Was — Ryan Ahern, Exa
+193	L4dUFimVDKU	26	Backtest Your Agent Against Yesterday's Web — Ryan Ahern, Exa
+194	-AOxpwVeIWw	20	Why AI Agents Still Won't Pay for Anything — Jan Curn, Apify
+195	7T-gldvgfpo	49	Stop Telling Agents How
+196	W4pnzOURwHQ	44	Insurance Claims Are AI's Messiest Data Problem — Denys Linkov, Wisedocs
+197	obfPzbapMIM	53	Evals for High-Stakes AI Agents — Doneyli De Jesus & Annabell Schäfer, Langfuse
+198	q4WC4TowkBo	61	Teach Your Agent to Prove It's Done — Nick Nisi & Zack Proser, WorkOS
+199	IavxrdVnwXM	43	An AI Agent Got Its User Banned From Resy — Keycard, JPMorgan Chase & AAuth
+200	SHMCGrNJJGc	116	How to Know If Your AI Agent Is Any Good: Evals With Phoenix & Claude — Laurie Voss, Arize AI
+201	Ti-BmGU1_mQ	55	The AI Bill Is Too Damn High: Tokenomics 101 — Eugene Cheah, Featherless AI
+202	KtBivPzmOM8	51	Memory-Aware Agent Harnesses for Anti-Money Laundering — Nacho Martinez, Oracle
+203	BOWYujhIQuo	18	AI Agents Cut 3-Day Portfolio Builds to Minutes — Jack McDonald, Apollo & Michael Manapat, Rowspace
+204	kiClTcJUnhc	101	Why One AI Agent Isn’t Enough (And How to Run 1,000) - CJ Avilla & Harrison Stall, Anthropic
+205	Fva8hFosqyQ	7	The Highest Loop — swyx
+206	0JZy5AuuQzc	36	I Spent Two Years Building the Median — Hariprasad Sudharshan
+207	tZycGA_Fbfo	29	Paving the Road to Production: Governed Enterprise AI Agents — Harish Gaggar, Credit Karma
+208	Wb2v9Phhnns	31	Your AI Isn’t the Problem. Your Infrastructure Is. — Jiachen Jiang, Coder
+209	8g1N_a3h9H0	11	How to Actually Tokenmaxx and Save Millions — Alvin Pane, OutRival
+210	7b9tov5Uc5s	19	Rebuilding CI for AI-Scale Commit Volume — Gautam Korlam, Sonar
+211	ZccJsdOE54M	10	The Cost of Accessibility in AI — Jemima Abu, CAIS
+212	gonAewBZxfU	25	Your Fridge Is a Valid Payment Device — Eleonora Drykina & Nina Žižakić, In The Pocket
+213	gDRCpTMCqEU	6	What Technical Due Diligence Finds When the Deck Says “70% Automated” — Soukaïna Abelhad
+214	U7ZYBCcdJPg	17	Tokens Are the Cheap Part — Steve Jamison, Jellyfish
+215	-a2oTS9J67U	15	The Agent Works. Does Anyone Trust It? — Michele Grant, Leading at Scale
+216	3ZlQk4-knWM	15	Deploying AI Inside a Bank Is Not an Engineering Problem — Paden Gayle, Applied AI Engineers
+217	Fe4aSMXsOZ4	10	Every Building Is a Balance Sheet: Spatial Memory for Real-World Assets — Jordi Spranger, Spranic
+218	SHvwutPSeZg	20	Judge a Transaction by the Company It Keeps — Somya Rai & MD Sharique, EXL
+219	dYh7TQkuYFE	12	I Believe Everything My Agents Tell Me: Three Levels of Review — Corey Gallon, Rexmore
+220	8g0g1ncwzG0	15	Reliable, Smart Workflows for Finance, Wealth and Insurance — Karthic Rao, Perpetual
+221	Fa3hQVIKShw	21	Just-in-Time Ontologies: What Cheap Intelligence Means for Data — Hrishi Olickel, Southbridge AI
+222	oixzVKMAXG0	13	Please… Enough with the Sloppy, One-Shot SaaS Replacements — Mahmoud Abdelwahab, Railway
+223	SacJfmp33vM	13	Your GPU Neighbor Can Hear Your Model — Branislav Brzak, Stealthium
+224	ws9XcGGPBDk	25	Your Agent Is a Lethal Trifecta (And What to Do About It) — Kim Maida, Keycard
+225	gpmze-6ueGU	8	We Let Our Financial Planners Write the Agents — Matthew Ragone, Range
+226	snTZtttfL70	58	Building AIE: Open Q&A and Feedback Session with swyx
+227	FGftGOzfohc	35	Build a Research Agent with Claude Managed Agents (Part 2 of 4) — Anthropic
+228	QSeaZ6qHyXs	18	Claude Managed Agents Q&A: Evals, CI/CD and Multi-Tenancy (Part 4 of 4) — Anthropic
+229	qJtcEDc_WJU	26	Scheduled Agents, Dreaming and Q&A: Claude Managed Agents (Part 3 of 4) — Anthropic
+230	mBNVKkyfnE0	17	The Next Trillion Internet Users Still Don’t Have an Identity — Adi Singh, AgentMail
+231	Uv0nAf_7tyU	17	Decoupling the Brain from the Hands: Claude Managed Agents (Part 1 of 4) — Anthropic
+232	nSkmXakJ6eo	21	Auth for Agents: Let AI Sign Up for Your Product with auth.md — Michael Grinich, WorkOS
+233	_cRgl3maiT8	22	How Inference Keeps Up with Our Insatiable Need for Tokens — Cerebras & Gimlet Labs
+234	k72eLcYpVys	15	1,000 Agent Tasks in a Sandbox: What Breaks When LLMs Run Code — Kevin Orellana, AWS
+235	T3wRyXg_yVg	20	Inside the AI Economy: What Stripe's Data Reveals — Nilofer Rajpurkar, Stripe
+236	iH_wV8BbS24	14	Sandboxes Aren't Optional: 4 Ways to Isolate Coding Agents — Robert Brennan, OpenHands
+237	EEt3ZSG4a1s	47	Hiring Employable Agents + Startup Battlefield Finals — Howie Liu, HyperAgent
+238	PwCSYy-oGsM	22	Containment Is Lying to You: Measuring AI Agents Like Employees — Druid AI
+239	13YZ1EB9hjU	19	Stop Renting Intelligence: The Train-to-Deploy Loop for Specialized AI — Fireworks AI
+240	tyFPqtyOK5w	72	The Autonomous Computer: Infrastructure for Computer Use Agents — Ang Li, Simular
+241	p7gaxmCUiIU	51	Hill-Climbing Skills: Improve Agents Without Changing the Model — Shubhankar Srivastava, Browserbase
+242	7BcQdtRA3Tc	17	Taming the AI Hardware Cambrian Explosion — Abdul Dakkak, Modular
+243	7RFJRDYroic	34	Parameter Golf with AutoResearch — Vayum Arora, Zhengyao Jiang, Dixing Xu & Dhruv Srikanth, Weco AI
+244	aV_vgUSatqs	53	Burn Your Flags: Interactive CLIs for Agents — Mark Lummus & Navinkumar Patil, PayPal
+245	ZGzthw4BZiA	55	Build with Perception Agents — Emile Baizel & Shruti Arora, Amazon AGI Lab
+246	ZyC56eV8sVw	117	AI Security Engineer Foundations + Certificate — Javier Garza, Snyk
+247	_naLJOqVOEI	13	Same Model, Different Speed: Why Your Inference Provider Matters — FriendliAI
+248	bI8WyG9YB0I	41	SonarQube + OpenAI: Agentic Development — Killian Carlsen-Phelan, Sonar
+249	_zUp6y9bDU8	36	Let Your Agent Cook: Using Skills to Evaluate and Improve Your App — Ankur Duggal, Arize AI
+250	XczFLWEntiE	14	AI Apps in a Flash: Ship to GPUs Without Docker — Dean Quiñanola, Runpod
+251	BOCjybvJYM4	44	Continuously Improving Agents with Langfuse — Annabell Schäfer & Lotte Verheyden, ClickHouse
+252	1tpqdglI3T0	52	Build a Platform and Watch It Burn — Michael Forrester, Accenture & Whitney Lee, Datadog
+253	YIxzNZDDy1A	52	From Zero to Leaderboard: Agent Evaluation — Wolfram Ravenwolf, Weights & Biases
+254	xn8EsW0wxyc	15	How Secrets Leak Through AI Agents (and How to Stop It) — Venice AI
+255	qFaKvbVc5cE	55	Teaching Agents to Search with NVIDIA Data Designer — Dhruv Nathawani, NVIDIA
+256	-AKPRSYccJc	57	How to Build Quality Gates into Agentic Coding Workflows — Nnenna Ndukwe, Qodo AI
+257	fnuNVFgLjHA	38	Building Self-Learning Loops for Your Agent — Fuad Ali, Arize AI
+258	xfPVBzDYjH4	20	Can Your Agent Hear You Now? Building Live Voice Agents with Gemini — Thor Schaeff
+259	YXiLj4tJt5A	59	Agent Speedrun — Elizabeth Fuentes Leone & Sandhya Subramani, AWS
+260	ojJXgXLUQFc	57	The SDLC You Build Yourself — Andy Wong, Andrei Bocan & Shane Wolf, Atlassian
+261	4n08JHb90hI	110	Agents That Own Their Inference — Du'an Lightfoot & Khaja Omer, Akamai Technologies
+262	p-2MT8KYZqU	120	AI Security Engineer Foundations + Certificate — Micah Silverman, Snyk
+263	ksjwtQop4os	76	Vector Isn't Enough: Hybrid Search & Retrieval — Jeff Vestal & James Williams, Elastic
+264	KhRjivBSwiw	106	The Data Context Layer for Agents — Yoni Michael & Brandon Callender, Typedef
+265	Ndp5VaqFrl0	47	Turning My Obsidian Vault Into a Local AI Engineer — Filip Makraduli, Superlinked
+266	HGfsfKaVuGY	29	Parsing the Epstein Files for JMail — Palak Agarwal & Omar Alhait, Reducto
+267	IK8cC4FScps	27	Building AI Agents with Real-Time Web Data — Yohan Raju, Bright Data
+268	LJ2a9nX3vlo	52	RAG Needs a Map: Using GraphRAG to Retrieve Connected Context — Nyah Macklin, Neo4j
+269	spxoDAfh5ig	38	Beyond RAG: Build a Relational Context Engine from Scratch — Peter Werry, Unblocked
+270	j4AmIK6OvHc	17	Latency Is a Budget. Humanlike Is the Goal. — Jesse Hall, LiveKit
+271	s-glGHAa1a4	19	An AI Future Without the Lock-In — Remy Guercio, Tailscale
+272	htod7Nv1cBc	15	How MiniMax M3 Was Built: Sparse Attention and Native Multimodality — Olive Song
+273	7v2myBde05o	17	AI Agents Don't Read Your Policy Docs. They Hit Your APIs — Gravitee
+274	ORVh4GivEU0	19	Beyond RAG: A Relational Context Engine That Cuts Token Burn — Unblocked
+275	Zf_e45GiNCE	22	Zero Cold Starts: Serverless AI Agents on Akamai Functions — Thorsten Hans
+276	b9UhZkKjX_A	19	From Your Laptop to the Pipeline: Scaling Custom Agents with GitHub Copilot
+277	abw_m-DRi1k	20	The Lethal Trifecta Is Already on Your Laptops — Michael Patterson, Coder
+278	tNAV259UhCM	17	From 15% to 90% GPU Utilization: Fix the Data Pipeline, Not the Model
+279	TyPpSRXGhbc	17	Small Models, Big Results: Training a Finance Agent for Under $500 — Charles Dickens, Snorkel AI
+280	cSz7aL2nl2U	15	Why Your Company Needs a Context Graph (and How to Build It) — Gil Feig, Merge
+281	6qkzlT962es	17	Generation Is Cheap, Review Is Expensive: How to Stop Shipping AI Slop — Gabriel Martinez, G2i
+282	BIhiYL4U9_M	18	From Context to Memory: Your Agents Need a Real Memory Layer — Anders Swanson, Oracle
+283	3wj6sgbi1YA	18	Designing CLIs for Agents, Not Humans — Pedro Lopez, Airbyte
+284	9WiBJRO84yY	18	Building on the Codex Harness — Dominik Kundel, OpenAI
+285	E3KbFLAGD6A	15	Stop Prompting — Greg Pstrucha, Sentry
+286	uuwDWRbxoYo	11	AI Writes More PRs. Who Validates Them? — Ali-Reza Adl-Tabatabai, Sonar
+287	Emo5FGGY-wM	17	Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab
+288	3XI90A3ENSg	15	How a Remote Company Builds AI Fluency — Em Shreve, Automattic
+289	NaOkR3VSfR4	16	Brains vs Hands: How to Run AI Agents Safely in Production — Viren Baraiya
+290	k2ClBT4aqAg	17	We Mapped 115 Microservices for Our Coding Agents — Kamalakannan Nandagopal, Postman
+291	XPj3mIKEtI4	18	Turning Agent Memory Into Skills That Work — Will Lyon, Neo4j
+292	YNT7Plf9KIg	15	Your AI Agent Has No Nervous System — Matt Gibiec, Dynatrace
+293	jJQoVkd5yLg	16	Why We Deleted Our MCP Server and Rebuilt It — Abhi Arya, Reducto
+294	HTzgC3FoYsI	17	Let Anyone at Your Company Ship Internal Apps with AI — Garrett Galow, WorkOS
+295	KGFyOtl5ktI	16	Giving AI Agents Memory That Learns — Jake Broekhuizen, LangChain
+296	DrfyORO8RqA	15	Why Bigger Context Windows Won't Save Your Agent — Elizabeth Fuentes Leone, AWS
+297	f3o0-9Dlw3E	19	AI Hackers Are Faster Than Your Pen Test — Eli Cohen, Snyk
+298	exiwa9QbQXI	18	The Software Factory: From Bug Report to Production Code — Davis Palmie, Factory
+299	toq-jyGLZDk	17	Why Your AI Agents Can't Talk to Each Other (Yet) — Vlad Luzin, BAND
+300	oWTEiYpxl80	20	Why AI Agents Should Have Their Own Sandbox — Philipp Schmid, Google DeepMind
+301	XqF-IFHBCkM	19	Redesigning How Software Gets Built With AI Agents — Sonar & McKinsey Panel
+302	u-o0sW9nwmk	18	From 36% to 100%: How Self-Improving Agents Write Their Own Skills — Rafal Wilinski, Runlayer
+303	X4w2Pkz5tDY	23	Grep or Embeddings? Agentic Search Over Company Documents — George He, LlamaIndex
+304	cf2IhzqeQH4	20	Every AI Company Is Accidentally Building a Bank — Dor Sasson, Stigg
+305	eXA2tjRZIbY	21	The 6 Pillars of an Agentic Harness for Production — Varun Krovvidi, Resolve AI
+306	XTpyNrEgJQ4	15	Is Speculative Decoding Worth It? Profiling vLLM on NVIDIA Blackwell — Akamai
+307	uKUA1a0Kdfc	19	Move Fast and Don't Break Things: Scaling Databases for the AI Era — PlanetScale
+308	mUQoVz7THu0	17	Why Building an Eval Platform Is Harder Than It Looks — Braintrust
+309	TeErpYBUIeM	17	The Self-Improving OSS Agent Stack — Marc Klingen, Langfuse
+310	X6l4lpA0_NY	20	Harness Engineering: How to Build a Software Factory — Dru Knox, Tessl
+311	FwiS44-xyYw	67	Cooking with Codex — Charlie Guo & Gabriel Chua, OpenAI
+312	c5U-XbbEN-g	14	How AI Agents Pay: Checkout in ChatGPT and Google AI Mode — Sam Parsons, PayPal
+313	hfEczxdNyvU	111	Advanced Workshop: Mastering AI Observability — Doug Guthrie, Braintrust
+314	ZUZVNKFSmTM	18	How Many Credentials Should Your AI Agent Have? Zero. — Jim Clark, Docker
+315	woIYJYd_etI	59	What Is an Inference Engine, Anyway? — Charles Frye, Modal
+316	xLxhT2ZI7UM	21	Your LLM Judge Is a Confident Liar: Building Better Verifiers — Browserbase
+317	F0TNSmbo5hE	42	From Vibes to Production: Evaluating and Shipping AI Agents That Work 201 — Laurie Voss, Arize AI
+318	wzWNYDY7toc	21	From Raw Documents to AI-Ready Data — Leo Platzer & Jeff Koss
+319	qZj7sqmidqA	111	From Vibes to Production: Evaluating and Shipping AI Agents That Work 101 — Laurie Voss, Arize AI
+320	42Bz0TUfeOQ	18	The Transcript Looked Fine. The Call Wasn't. — Debugging Voice Agents, Arize
+321	s0hFne6EeOI	52	Build the Right Thing: Product Engineering (Part 2) — Kent C. Dodds, EpicProduct.engineer
+322	_fHTqOs5wQA	55	Build the Right Thing: Product Engineering (Part 1) — Kent C. Dodds, EpicProduct.engineer
+323	fz6-NS7qpZc	59	How I Learned to Stop Worrying and Love the Sandbox — Matt Brockman, E2B
+324	NdrSPm6NCdk	59	Evals in AI: A Deep Dive — Tejas Kumar, IBM
+325	AgBAOXVxt4A	61	Lifestyles of the AI-Native — Nick Nisi & Zack Proser, WorkOS
+326	T3SS931wU0I	18	Agentic Search vs Vector Search for Coding Agents: We Ran the Eval — Braintrust
+327	9_oy4owGtPI	20	Agent Memory Is Solved. Agent Learning Isn't. — Karthik Ranganathan, Yugabyte
+328	33Oct2hqGnk	20	Agents That Write Their Own Tools at Runtime — Sandhya Subramani, AWS
+329	Bdrs3uAX0_M	12	AI Coding Agents Are Breaking Big Codebases — Dan Adler, Sourcegraph
+330	YXb2Wx1r_Pk	16	Keyword Search Is Dying. Is Your Catalog Ready for AI Agents? — PayPal
+331	jc3kbZkuHTo	19	The Human Is an Async API — Melanie Warrick, Temporal
+332	pyvRID_CZZU	16	We Built an AI Support Agent That Resolves 80% of Tickets — AssemblyAI
+333	YiFqcu9YA38	10	Dashboards Are Dead — Sarah Simionescu, Composio
+334	qflLT3SoVbw	20	Stop Fine-Tuning to Fix Retrieval Problems — Anant Srivastava
+335	TRe1u7dHYiA	20	What Makes Open Models Fast in Production — Sujee Maniyam, Nebius
+336	bRGyYaE0lxI	16	GPU Died. Training Didn't: Self-Healing Training at Scale — Crusoe
+337	8aVbXXvJUY4	17	An Interaction Is All You Need — Ivan Leo, Google DeepMind
+338	oUZEt4EiPbk	20	I Built a Personal AI Agent on a Raspberry Pi — Jeremy Adams, Neo4j
+339	I2LL_wd89-A	19	How VS Code Went from Monthly to Weekly Releases with AI — Harald Kirschner
+340	rTojoVotlD8	18	Your LLM App Returned 200 OK. It Was Still Wrong. — Marina Petzel, Datadog
+341	OE_lLNCNfQo	11	YOLO Mode, Safely: MicroVM Sandboxes for Any Agent — Rowan Christmas, Docker
+342	y-OVWZD4j6U	18	The 5 Levels of Self-Driving Production — Eric Schwartz, Traversal
+343	FQwTqUmcbRg	20	Lessons from Generating 12 Trillion Synthetic Tokens — Bogdan Gaza, DatologyAI
+344	HLTa7Vcs4X0	11	Why AI Didn't Actually Make You Ship Faster — Gabriel Spencer-Harper, Meticulous
+345	5xi_S1f9sDU	16	Why 99% Accurate Browser Agents Still Fail — Derek Meegan, Browserbase
+346	48YUYDjwfYY	18	Stop Rationing Tokens: Let the Harness Pick the Model — Kimchi by Cast AI
+347	cKhpeEBnT1o	12	Your Coding Agent Is 6 Months Out of Date — Jakub Hojsan, Exa
+348	pAnLpiAG6Es	18	MCP Doesn't Suck. Your Agent Does. — Jan Čurn, Apify
+349	apyrzaWj0Z4	15	Stop Renting Your AI's Memory — Dylan Couzon, Qdrant
+350	Se8jHLliLXE	19	The State of AI in Software Development: Data from 400+ Orgs — Justin Reock, DX
+351	9cJrbj23fOA	22	The Chief AI Officer: Scientist, Architect, Coach — Rania Khalaf, WSO2
+352	_mi3alkqy4s	24	The Death of the Code Review: What the Data Actually Says — Laurie Voss, Arize AI
+353	UOcHfR3_tys	17	Your Agents Are in Solitary Confinement: Why MCP & A2A Aren't Enough — Vlad Luzin, Band
+354	474j-n1Ltxc	12	AI-Generated Code Is Already Competing With Human Code — Daksh Gupta, Greptile
+355	buHC7bQE1X4	19	Get Out of the Model's Way — Kevin Hou, Google Antigravity
+356	tUPPVhBBcoM	20	Software Engineering Is Becoming Factory Engineering — Zach Lloyd, Warp
+357	9JFGohx4E7U	13	GLM-5.2: Open Weights, Near-Frontier Intelligence — Zixuan Li, Z.ai
+358	TRfzFJCJ7ZE	17	Orchestras, Not Factories: How the Fastest Builders Work — Charlie Holtz, Conductor
+359	6MudaeKdBSk	19	Scale the Judgment, Not the Model — Andrew Orobator, Reddit
+360	HvboD89DyQ8	19	No, That's Not a Software Factory — Ryan Cooke, WorkOS
+361	vGCJ7diEtrw	22	What It Actually Takes to Build a Software Factory — Tereza Tížková, Factory
+362	YIVkERhy8xo	14	We're the bottleneck, but we don't have to be — Ido Salomon, AgentCraft
+363	TN3mj92oZ8I	12	Building Self-Improving Agent Software Factories — Suraj Gupta, Warp
+364	oVsEddfhdxc	19	We Let Claude Code and Codex Race Human Researchers — Elie Bakouch, Prime Intellect
+365	OA-Mc60Rboo	21	Beating RL With Reflection: GEPA and Optimize Anything — Lakshya A. Agrawal, GEPA
+366	x4e5O9zN0TE	21	Long-Horizon Agents Need Experiments, Not Just Prompts — Erina Karati
+367	XyV6bSMyq-I	17	How We Built an Agent That Improves Itself — Zubin Aysola, Weights & Biases
+368	vrDvatGtIxs	7	Autoresearch Made Our Models 3x Faster — Tejas Bhakta, Morph
+369	hd7TOvmyAxU	21	An AI Research Agent That Runs Your Experiments — Tim Sweeney, Weights & Biases
+370	7taOQBfjDyE	18	The Loop Is the Product — Roland Gavrilescu, Introspection
+371	LlgiOCmFG_w	22	Fixing the PR Bottleneck — Matt Pocock, AIHero
+372	2LRIAfng7eA	19	Teaching LLMs to Speak Spotify — Yves Raimond & Jacqueline Wood, Spotify
+373	lIgdnF0s0kQ	18	Why LLM Recommenders Will Be AI's Biggest Consumer App — Devansh Tandon, Meta
+374	ACPEpji5NV4	22	Distill the LLM, Don't Serve It: Search & Personalization at DoorDash — Raghav Saboo, DoorDash
+375	jgWY66RaSrQ	20	I Gave an AI a Body — Cyrus Clarke, MIT Media Lab
+376	2wgPHvW0mG8	20	One Operator, Many Drones: Inside Skydio's Autonomy Stack — Suchet Bargoti, Skydio
+377	Sjfz1TqxzEs	26	Robot Demos Are Easy. Reliability Is Hard — Jason Ma, Dyna Robotics
+378	I_VEh7XSwyc	16	Physical AI's Next Bottleneck Is Finding the Right Video — Rafael Levi, Bright Data
+379	4Gqg0HVe-AY	51	World Models Need Causality, Not Pretty Pixels — Christopher Manning, Moonlake AI
+380	jFHteJjRl8A	28	Robotics Has Been Stuck for 70 Years — Deepak Pathak, Skild AI
+381	T72nqdC92PM	21	From Scratch to SOTA: Training a 3B State-Space Vision Model — Krishna Prasad Srinivasan, Sarvam
+382	ZZcE0HeO-Hc	20	From VLM/VLA's to Embodied Agents — Armen Aghajanyan, Perceptron AI
+383	ztlXKfPCT3Q	18	You’re Not Thinking Big Enough: Rebuilding Food Systems with AI Agents — Cody Menefee, Firecrawl
+384	A_I8mw8yfns	18	The Best Models Still Reason Like Toddlers — Andrew Dai, Elorian
+385	0I07YAuF8xA	22	From Ingestion to Agents: How AI Teams Build on Document Intelligence — Adit Abraham, Reducto
+386	jNE8No-wvok	21	Modality Misalignment and Originality Attribution in Short-Form Video — Aditya Gautam, Meta
+387	dKcTBQzR7jI	19	Skill issue: stop deploying vision language models, use them with Skills — Merve Noyan, Hugging Face
+388	RQi7x-navxU	21	Building the Document Context Layer for AI Agents — Jerry Liu, LlamaIndex
+389	SQMCtZX3trg	64	The Dark Arts of Skill Engineering — Paul Bakaus, Renaissance Geek (Impeccable)
+390	c1hGBoWw20A	17	Weight Folding, CUDA Streams, and the Bug That Made My Model Speak Backwards — Filip Makraduli
+391	btxG75rNJC4	18	Two Bugs That Hid in Plain Sight: A vLLM Debugging Detective Story — Asaf Gardin & Yuval Belfer
+392	Hvb2LfMH58c	14	The Frontier AI Inference Cloud for Agents — Byung-Gon (Gon) Chun, FriendliAI
+393	g4SsanB0gMc	25	Large clusters for small models — Daniel Svonava, Superlinked
+394	75ckHC2LU_0	19	What's New in Inference Engineering — Philip Kiely, Baseten
+395	cQQbJqvZkpo	15	Vertical Mobility: Inference from MVP to Trillion-Parameter Workloads — Sitanshu Gupta, CoreWeave
+396	l1-D89bAuOA	16	Are LLM Performance Benchmarks Reliable? — Ashok Chandrasekar & Jason Kramberger, Google
+397	sOB3HSiG8vo	18	Routing LLM Inference in Production: From Engine Signals to Policy — Qianru Lao & Lu Zhang, OpenAI
+398	7c9FSUVcXR0	19	Operating Distributed Inference Systems at Scale — Nishant Gupta & Naman Ahuja, Meta
+399	xs-ob87TTzg	60	Total Recall: Agent Memory and Harness Engineering — Ignacio Martinez, Oracle
+400	eZ8WWZzoaR0	18	Homa: The End of TCP for AI Clusters — John Ousterhout, Stanford
+401	r9OwPx_HoV0	18	Stop Chunking Like It's 2022 — Yuval Belfer, AI21 Labs
+402	iJVxxxHM_Oc	9	Where RL Will Take Search — Maximilian-David Rumpf, SID.ai
+403	V-isu4eTHgw	20	Connect AI to Billions of Legal Documents — Simon Eskildsen, turbopuffer & Jacob Lauritzen, Legora
+404	_gvamfT8H-w	18	Your Agreements Are a Database You Can't Query — Hiral Shah, Docusign & Sean Sodha, NVIDIA
+405	O84lhGc1OOI	17	If we want them to do Knowledge Work, design them as Knowledge Agents — Benjamin Clavié, Mixedbread
+406	waI44NP1abk	20	Rebuilding the web for agents — Liad Yosef, MCP Apps
+407	59AA5kIoqjA	17	The Search Engine for the Agentic Web — Will Bryk, Exa
+408	fZH97QHHYjY	18	The unreasonable effectiveness of BM25 for agentic search — Jo Kristian Bergum, Hornet.dev
+409	IN-rb-9WmiY	19	Pinecone 2.0 — Edo Liberty, Pinecone
+410	Zd5b40Jbp_k	20	Act, Confirm, or Stop? Smarter behavior for AI assistants, wearables & robots — Amit Desai, Roku
+411	IDNfAZVKvPE	15	"My name is... my name is...": A Linguistic Map for Voice Agents — Midam Kim, ServiceNow
+412	MBHOH1NmDqc	13	Realtime Voice Agents with Frontier Intelligence — Bohan Li, EliseAI
+413	vblnYHzBgS4	26	5 Voice Agent Failure Modes You'll Hit in Week One — Venky B, Plivo
+414	qStB9GbppMU	16	1 Trillion Phone Calls/yr, 10% Error rate: The Crisis in Voice AI — Sumanyu Sharma, Hamming AI
+415	xLUQOqjudtA	15	Tolan: Voice-First AI Companion — Paula Dozsa, Tolan
+416	a8EcVumh71E	19	Your Voice Agent is Just a Walkie Talkie — Neil Zeghidour, Gradium
+417	OpY6MmZFeHo	15	Voice Agents Can Just Do Things — Charlie Guo, OpenAI
+418	18Um2VjMM_g	16	Speech-to-Speech Model Research at Google DeepMind — Valeria Wu Fon & Tom Ouyang, Google DeepMind
+419	fjF8EKnxKCU	18	Agents Without Code: Skills, YAML, and Filesystems Replaced Python — Philipp Schmid, Google DeepMind
+420	9dYcwOkpCE8	17	How We Solved Agent Building — Andrew Qu, Vercel
+421	jA_x7F8caHI	21	No Memory, No Harness: Why the Database Is the Last Line of Defense — Kay Malcolm, Oracle
+422	4lXks428C9o	21	We let an AI agent execute Bash and lived to talk about it — Sarah Sanders, PostHog
+423	cI7zfqusmFU	20	Every step you take, every call you make: the reliable agent stack — Giselle van Dongen, Restate
+424	hOWU0KPUp1k	17	Loophole: Adversarial Agents To Stress Test Your Morality — Brendan Rappazzo, Morgan Stanley
+425	gxVZ_1tuuq4	20	Harness Engineering: Building the Production Cage for Powerful Domain Agents — Mike Chambers, AWS
+426	PXj0p_mW9nI	13	Tokens Should Have Jobs — Katelyn Lesse & Angela Jiang, Anthropic
+427	H7vFrcNWXzs	19	Building ambitious software — Jonathan Kelley, Dioxus Labs & Cognition
+428	O1FN4awNEtM	16	One Designer + AI. Hundreds of Deliverables. — Vincent Wendy, AI Engineer
+429	Krzs8GeiWTc	17	Generative UI... in Python? — Jeremiah Lowin, Prefect
+430	sDMGWK4wZ_w	15	Training Taste — Thais Castello Branco, Taste Labs
+431	v42opQpCy60	15	Design at the Speed of Adjectives — Paul Bakaus, Renaissance Geek, Inc.
+432	8KkibGU_DDY	20	Mousepower: agents that can’t be measured, can’t be managed. — Maximillian Piras, Yutori
+433	NW-jwOVr32w	18	The Design-Code Roundtrip That Isn't — Jonathan Gordon, ReWeaver AI
+434	XWcXwnysmpY	18	The Spatial Harness: Bringing Agents to the Canvas — Max Drake, tldraw
+435	YkNulwcc5jk	11	ACP: The Universal Remote Control for AI Agents — Alex Hancock, Block
+436	lbaXnx0KLA8	15	MCP Apps: Give the Model Data, Give the User a UI — Dustin Mihalik, Indeed
+437	XzJD1bvXKjs	22	How long can your skills be before your agent forgets what you told it? — Laurie Voss, Arize AI
+438	KcVkq5L-0f0	14	Your agents lack context: Here's how to fix "You're absolutely right!" — Brandon Waselnuk, Unblocked
+439	9wZpvF3QleU	20	500 Skills, Zero Fine-Tuning: LinkedIn's Playbook for AI Agents — Ajay Prakash, LinkedIn
+440	xo68uCibfm8	20	It’s Tokens All The Way Down: How RLMs are Different — Kevin Madura, AlixPartners
+441	9R--1tg45Jg	20	Build-Time vs. Run-Time: Why Dev Tools Fail in Production — Averi Kitsch & Prerna Kakkar, Google
+442	y2W4FNAuPEA	88	Deep dive on LLM Inference at Scale — Harshul Jain, Audible & Tanmay Sah, Independent AI Researcher
+443	5Cxe5dv2Xlw	20	Why AI Agents Need Million-Token Context — Thomas Wolf & Olive Song, MiniMax
+444	xxfMT-bPEmU	20	From coding to Knowledge work agents — Karan Vaidya, Composio
+445	0uC6u0lJJl4	26	Your company brain will leak secrets: how we stopped it for big banks — Tanmai Gopal, PromptQL
+446	REascnFlq_8	21	Agents' next frontier: agent-to-agent and network effects — Jean-Denis Greze, Town
+447	wCIYViPd4SU	21	Tethered: Our Agents Are Us — Shu Fang, Two Sigma
+448	Qr15lGAGKpo	15	Everyone Gets A Software Company — Benjamin Guo, Zo Computer
+449	tE2z8-hqoLY	21	Beyond the Lethal Trifecta: Agentic Commerce on the Open Internet — David Levine, Kiduna Club
+450	QrMcNe2jjt8	23	The End of the Static Screen: Architecting Intent-Driven UX — Gus Iwanaga, commercetools
+451	ZyGMqdIpPoE	20	Agent Spending Without Controls — Rodrigo Coelho & Pranav Maheshwari, Edge & Node
+452	h6mi88VrPtQ	20	x402 isn’t good (yet) — Jan Curn, Apify
+453	vGn6N4-bxBY	16	Your Agent Just Authorized What?! — Jay Mok & Ben Coumes, Paypal
+454	qTZirYu9pr0	20	When AI Agents Pay and Sellers Monetize: Building x402 Apps on AWS — Anil Nadiminti, AWS
+455	xKzU_3riL6s	20	Why Your AI Agent Needs a Wallet: USDC and Nanopayments — Harshal Bhangale, Circle
+456	AhQpRalYlyg	21	Multimodal Collaborative Agents for Next-Gen Commerce — Nidhi Kaushik Vyas, Google DeepMind
+457	A-zeQiYkmXk	19	Teaching agents to pay — Anna Spysz, Stripe
+458	KLDdXOw6jIc	56	SOTA Generative Media Panel — Dumitru Erhan, Shane Gu & Nicole Brichtova, Google DeepMind
+459	S6aSoQ6_u5A	17	Tell the Robot What You Want — Sandhya Subramani, AWS
+460	1KOdiGgMtpY	19	The Signal Layer: What to Build When Anything Can Be Built — Lena Hall, Akamai
+461	dQ-_i1tZiws	12	Tribal Dungeons of Global Shipping: AI Agents at Global Scale — Dmitry Buykin, Maersk
+462	jebp4V0vh30	20	Agentic Sites: Building Hyper Personalized Websites — Carlos Sanchez, Adobe
+463	32nrHU6zHU8	19	Agents Are Where Microservices Were in 2015 — Roberto Milev & Uday Kanagala, Navan
+464	hD9-V56FNRI	19	AI Agents Are Just Distributed Systems Now — Salman Munaf, TikTok
+465	dSg0pu8d6qg	23	From Tokenmaxxing to Trusted Throughput — Mingsheng Hong, Ironclad
+466	sM1iYgz93HI	19	The Half Life of Agent Infrastructure — Ben Kus, Box
+467	7A65O-0lvKE	18	Which AI startups actually land enterprise contracts? — Brian Lewis, Millennium
+468	M05vON8i0aI	20	AI-Native Organisations Run on Skills: How to Structure and Scale Them — Imad Touil, QuantumBlack
+469	lRa9sPaMyy4	10	Your Code Has Bugs. Lean4 Has Proofs: Formal Verification for Engineers — Varun Pant, AWS
+470	B0fjR3yaZFU	17	How do you diffuse AI into the real world? — Varun Shenoy, Long Lake
+471	5Bn0xro2ol8	17	How to Get Your Org to Adopt Coding Agents (Without Shipping Garbage) — Eyal Blum, Figma
+472	pqlWNihgdjI	20	From AI-Assisted to AI-Native: Building a Frontier Development Team — Clare Liguori, AWS
+473	mJqwmmOx4WA	17	How to avoid disaster when vibe-coding a billing engine — Andrew Garvin, Stripe
+474	zrZ1amZBSPw	16	Productionizing LLM Gateways: Architecture, Tradeoffs and Hard Lessons — Kanish Manuja, Twilio
+475	bMjlRrWjdT0	16	AI Evals for Cross-Functional Teams — Nachiket Paranjape & Swaroop Chitlur Haridas, DoorDash
+476	EL123UNokkI	15	Building uReview, Uber’s Multi-Agent Code Review Engine — Will Bond & Ameya Ketkar, Uber
+477	ZIYYsAzaLlA	16	Building the Engine While Flying the Plane: Launching the Figma MCP Server — Jesse Lumarie, Figma
+478	qdAkxLoYNI8	18	How to Generate Mergeable Code with a Context Engine — Peter Werry, Unblocked
+479	pOvWgX7IJsc	30	Can LLMs Write Fast Multi-GPU Kernels? — Simran Arora, Together AI
+480	qqrk7CtkuIw	26	How Anthropic Builds: Lessons from Labs — Mike Krieger, Anthropic
+481	G7cgLjZtmMU	20	The Agentic Commerce Stack — Ahnaf Prio, Best Buy
+482	YXowceUKYJI	21	KV Cache-Aware Routing and P/D Disaggregation on Kubernetes — Yuchen Fama & Ashish Kamra, Red Hat
+483	Lrw0jqBNaw0	18	The Death of Developer Advocates — Stephanie Jarmak, Sourcegraph
+484	Qw_tC68KKes	19	How AI Agents Let GTM Teams Scale — Justin Joyce, Cloudflare
+485	6pbQgnJ9Voc	18	Knowledge Systems: The New GTM Stack — Jeffrey Wang, Exa
+486	V_5bn4q-vAI	16	How We Got LLMs to Recommend Our Open Source Library — Christopher Burns, Inth
+487	DrTdD-ttjCY	20	Building GTM AI Agents: Lessons from Deploying to 6,000 Users — Sait Izmit, Snowflake
+488	VjEP0xqTUI0	19	The Building Blocks of GTM Orchestration — Arman Vaziri, Ramp
+489	L4I7WgiEquo	21	AI in GTM at Notion — Flora Liu
+490	UhCY231d0FQ	19	GTM Engineering: The Technical Bits — Everett Berry, Clay
+491	wdTRsfw0KG0	19	Reverse-Engineering the AI Buyer — Aliisa Rosenthal, Acrew Capital
+492	XsvUhpnHepE	15	The Missing Layer in Agentic AI — Giedrius Šteimantas, Oxylabs
+493	mMNkdYnIVC4	16	Einstein Arena: Harnessing Collective Agent Intelligence for Open Science — James Zou, Together AI
+494	L173Z8DpaJg	20	The Agent Behind the Curtain: Building the Oz Cloud Agent Platform — Safia Abdalla, Warp
+495	yqF6XhzbWBk	19	Inside 847 Production Clinical AI Notes — Sebastian Fox, Composo
+496	KHudyx5wW3U	20	Agent Frameworks Considered Harmful — Rémi Louf, .txt
+497	zCJtYuqwm7E	22	Coding Agents Don't Scale Themselves. Neither Do Your Teams. — Patrick Debois, Tessl
+498	FvxY8oPoI8o	15	Preferences Over Benchmarks: Model Routing — Archana Kamath & Tyler Gillam, DigitalOcean
+499	0I6aoPSRzVc	16	What If Your Chip Design Team Moved Like a Single Body? — Abduallah Mohamed, AIDAChip
+500	GJX19pNhmSw	21	FinOps for AI Agents: Who Spent All the Tokens? — Tisha Chawla & Susheem Koul, Microsoft
+501	rbjWzZK2LU0	19	Give the Agent a Budget, Not a Token — Sachin Malhotra, Anthropic
+502	HvMyYLTfvhg	13	Building Agents Is Trivial Now, Context Is the Next Frontier — Jeff Ng, Unblocked
+503	7GMKdpLsxwU	14	The Missing Layer: Design Taste in AI Agents — Hassan El Mghari, Together AI
+504	17-YSUHo6Lk	18	Building Blocks for Uber’s Software Factory— Uday Kiran Medisetty & Adam Huda, Uber
+505	zaGyGgLW3SM	22	Unlock Agent Autonomy: The Runtime for AI-Native Systems — Tushar Jain, Docker
+506	4loPnxvWWhg	16	Your Fine-Tuned Model Is Tech Debt: A 50x ROI House of Cards — Dan Bjornn, Lease End
+507	FLUoowDJg4I	20	How I automate my own job at Hugging Face using agents — Niels Rogge, Hugging Face
+508	_ehJyfHg1Vk	20	The Era of Compound Engineering — Kieran Klaassen, Every/Cora
+509	q-WOjZhOMCA	16	IT Admin for the AI Workforce — Sarthak Aggarwal, Decawork
+510	bdHaOXZOhcM	18	Prototyping as Leadership: How a CTO Ships with AI Agents — Hursh Agrawal, The Browser Company
+511	s-aixZYJG4c	18	The Last Human Code Review: Building Trust in AI-Generated Code — Itamar Friedman, Qodo
+512	nxokqOq1imY	24	Your Agent Evolved. Your Evals Didn't. — Ameya Bhatawdekar, Braintrust
+513	mav15aW9lLM	19	Why Your Enterprise Tech Stack Isn’t Ready for AI Agents — Christopher Lovejoy & Saul Howard
+514	XAsb7MIAzm8	16	Don’t be data poor — Anuj Iravane, Anterior
+515	WJRdLNhrsLQ	17	How to build an AI-Native Health Company — Dan Feng, Maven Clinic
+516	Yphdry8ttAQ	20	Trading Desks to Clinical Trials: Parallels in Applied Vertical AI — Ayush Bhardwaj, Allos AI
+517	UyyOoJmuATU	20	Healthcare’s Agent Bytecode: X12 as the Harness for AI Agents — Vasant Kearney, Onlay
+518	AN65uc645mE	20	200 Million Patient Interactions Later — Vivek Muppalla, Hippocratic AI
+519	yoONZwV2smc	16	AI is the World’s largest Relationship Therapist — Clay Cockrell & Tony Fabrikant, CoupleWork AI
+520	McknwOzbmyg	19	Shipping AI to a Million Patients Without an A/B Test — Jared Joselowitz, Ufonia
+521	YXEqC05WEI0	21	Guardrails First: Engineering Member-Facing Health AI — Rashi Agrawal, Hinge Health
+522	u6q-byPWUuo	21	From Ambient Documentation to Clinical Intelligence — Chaitanya Asawa, Abridge
+523	5dCAmSDOAjI	17	The Next Medium: Why Real-Time Interactive Video Changes Everything — Ahmed Ahres, Reactor
+524	byn9PURoBNY	16	Infra behind Krea 2: How to train and serve at scale — Gabriel Jorge Menezes, Krea.ai
+525	Xln-On3syJk	8	Generative Video at the Speed of Light — Keegan McCallum, uRun
+526	z1dqv74SpUs	26	Voice agents with Realtime Video — Sidney Primas, LemonSlice
+527	E_Txocq-Lrw	18	While my guitar gently speaks — Todd Fisher, Philo Ventures
+528	VBCDhRrvlYo	19	The Next Game Engine Won't Have a Manual — Arturo Nunez, Nereu
+529	pPj_tjlvYjA	12	Building an Agentic Video Editor for Mass Consumer — Ekaterina Deyneka, Reelful
+530	-tviRdpmHvs	21	Training Krea 2: What matters in generative model training — Sangwu Lee, Krea.ai
+531	YgEv7IQzGdM	16	How to Kill the Code Review — Ankit Jain, Aviator
+532	MkRYPFIMCSA	19	Security Firewall for Agents — Ryan Dahl, Deno
+533	WP3hjUXd918	63	Context Engineering in 2026 — Louis-François Bouchard, Omar Solano & Samridhi Vaid, Towards AI
+534	1UmZHb_E_SM	19	How Web Data Infrastructure Powers the Next Generation of AI — Patricija Žemaitytė, Oxylabs
+535	Ot4OPrPH4xY	22	The Rise of CaaS: Context-as-a-Service for Agentic AI — Omer Primor, Bright Data
+536	Cc0_nyxROBA	17	From RL to IRL — Gaurav Mishra, Amazon AGI Lab
+537	26RtyAm9y_Q	21	The Dark Arts of Web Automation: Teaching Agents to Use Websites Like Humans — Corey Gallon, Rexmore
+538	GqoNrUz8hEU	18	Bringing agents onto the world wide web — Paul Klein IV, Browserbase
+539	CTLa_p6iOiY	17	Computer Use at the Edge of the Statistical Precipice — Pierluca D'Oro, Programma Labs
+540	Ki980nV0__0	21	Computer-use models will agentify the web, not APIs — Dhruv Batra, Yutori
+541	CvRngaQZQ3Y	20	Improving Agents is a Data Mining Problem — Vivek Trivedy, LangChain
+542	5ZGyKWjQDr0	19	Lessons from Studying Every Memory System — Shlok Khemani, Independent
+543	jHMiYtjoJfA	19	Designing Agents (The Floor Is the Frontier) — Ben Hylak, Raindrop
+544	ZTA0GwpAUak	19	Bringing Continual Learning into Enterprises — Samuel Denton, Applied Compute
+545	I3bpdgFJCUY	21	LLM Knowledge Bases: a practical guide — Ben Holmes, Warp
+546	XEd_SRVHBgU	20	Adaption Labs: Gradient-Free Continual Learning — Sara Hooker, Adaption
+547	I6aiEf3aEFQ	19	Intelligence + Continual Learning = Expertise — Yu Su, NeoCognition
+548	WiqDvX6isc4	19	Scaling Compute on Context — Jack Morris, Engram
+549	R3-anFK1YM8	13	Memory Harnesses for Long-Running Research Agents — Stefania Druga, Sakana.ai
+550	zL1kLftVTlo	23	Scaling up Continual Learning — Ronak Malde, Trajectory
+551	iqloyWCGYQQ	20	Beyond Static Intelligence: Evaluating Continual Learning — Parth Asawa, UC Berkeley
+552	K0X9QDRkIdg	31	Claude Managed Agents and Evolution of Agentic Surfaces — Gagan Bhat & Isabella Kai He, Anthropic
+553	aeTb5BdmTTc	16	Agents, codebases, and teams — Aditya Khandelwal, Amazon AGI Lab
+554	maRzp4kImJ4	19	Taking Reinforcement Learning Cross Datacenter — Nan Jiang, Modal
+555	shRR1e2HXMk	20	How Codex Works — Dominik Kundel, OpenAI
+556	OL7kfezynJM	18	Multiplayer agentic engineering — Arjun Singh, Superconductor
+557	03l29gJXpCE	22	Guide, Verify, Solve — Anirban Chatterjee, Sonar
+558	Kz4QJmNrVXU	20	Velocity Sickness: What Happens When Your Whole Team Gets 10x Faster — Matt Dailey, Ref.
+559	vSx5IULvBns	24	Always-on agents run production without the on-call tax — Justin Smith, Resolve AI
+560	iQ5xldZ9StU	21	Realtime multiplayer, automation, and you! — Idan Gazit, GitHub
+561	7vn4WpqNpck	18	Benchmarking Coding Agents on New vs Legacy Codebases — Denys Linkov, Wisedocs
+562	Z-c11pV_uvU	20	Anthropic's CCA Exam as a Field-Guide for Agentic Engineering — Frank Coyle, UC Berkeley
+563	LZuWZRze3MU	21	The New Primitives: Building AI Native Software — Kwindla Kramer, Daily
+564	CoEIs6Xm8m8	17	Open Source Is Dead. Long Live Open Source. — Saoud Rizwan, Cline
+565	FWMJQDH3iK0	43	Local Models: Trust, Control, Optimization — Carter Abdallah, NVIDIA
+566	J4_jCrTxMkk	46	Compression at the Edge — NVIDIA, Unsloth, HuggingFace, Ollama
+567	QHBjufYK8TA	48	The State of Model Routing — NVIDIA, Cognition, OpenRouter
+568	RmS5s6Wbin4	18	Gadgets: Personal app vibe coding that is actually safe — Kenton Varda, Cloudflare
+569	jQDXzEVHMSE	56	Building Turbopuffer: Gergely Orosz (@pragmaticengineer ) × Simon Eskildsen (CEO)
+570	-jY2T2PiJBE	18	MCP Apps: Extending the Frontier — Ido Salomon & Liad Yosef
+571	s4r6nk5WsZw	23	MCP Tasks (async): Why Aren't Any Agents Supporting Them? — Cornelia Davis, Temporal
+572	-npY6XjM8CQ	17	When Will The Benchmaxxing Plague End? — Nick Heiner, Surge AI
+573	ZFxh7sqbUZo	27	Teaching AI to Find Real Vulnerabilities — Prof. David Brumley, Bugcrowd
+574	2aS7aKoXn64	21	Rethinking Environments for Long-Horizon Work — Rayan Garg, Theta Software
+575	cJ0EOzey--o	18	Jev CEO: I made ChatGPT, now I'm building what's next
+576	_PdK6x7PQNM	19	Data Quality Is the Compute Multiplier — Ari Morcos, DatologyAI
+577	k35LeKZEhiE	18	Learning on the Job: The Future of Post-Training — Raymond Feng, Applied Compute
+578	ewtOo0scUh0	19	Data and Environment Curation for Post-Training LLMs — Mahesh Sathiamoorthy, Bespoke Labs
+579	2bvtay8wGYI	18	Scaling to Long Horizons — Ross Taylor & Chengxi Taylor, General Reasoning
+580	zkX03APVj0M	16	Emulated: The Data for Fully Autonomous Software Engineers and Companies — Joseph Wang
+581	xbPriQWXtWM	17	The Base Model Is Dead — Varun Singh, Arcee AI
+582	3ZMUiFaQ3qg	17	Verifiable Environments for AI in Biology — Kenny Workman, LatchBio
+583	lCBf9slCanI	16	Ending AI Slop — Thais Castello Branco, Taste Labs
+584	jWq-aZIU0kM	12	Benchmarks: The Good, the Bad, and the Ugly — Ali Khial, G2i
+585	AQv3qRCG6Gw	19	Reinforcement Learning without Verifiable Rewards — Will Brown, Prime Intellect
+586	AVMr9PMINyo	20	Agents at Scale: Inside MiniMax's Model and the Infrastructure Behind It — Dan Fu and Olive Song
+587	AMiyLItEtLA	21	fighting slop with slop — Vaibhav Gupta, Boundary
+588	pWXUkLP9uWM	20	First Steps Toward Automated AI Research — Richard Socher, CEO Recursive AI
+589	z0sh8HyTrDo	13	Your Finance Agent's Bottleneck Is You — Ramana Siddanth Emani, Auditoria AI
+590	tJFjeMBKbIY	24	Build for the Memo, Not the Demo — Shawn Chan, China Resources Holdings
+591	o6U_2vd967Y	21	Let's integrate AI Agents in Event-Sourced Systems — Divakar Kumar, FlyersSoft
+592	s67bE2Ur3bY	19	Wearing the Agent: From Group Chats to Glasses — Sai Krishna Rallabandi
+593	iKQ78wyJEXU	16	We Vetted 2000 AI Skills Before They Reached Developers — Lucas Palma, Nubank
+594	Tt2kX2sgQio	22	How Kepler Built Verifiable AI for Financial Services — Vinoo Ganesh
+595	YnNF55QV0zs	21	Persona Engineering: A Field Guide to AI Synthetic Personas — Ishan Anand, InsightSciences.ai
+596	Owb8g3yDyzo	19	Why Off-the-Shelf AI Doesn't Understand Money — Udi Menkes, Intuit
+597	KMR_RBoCa4M	16	SimulationMaxxing: How we ship agents 20× faster — Aman Gupta (Nubank) + Shreya Rajpal (Snowglobe)
+598	7jjudsEhBtM	17	Skills are new features: Building Skill-Centric Harness — Yogendra Miraje, FactSet
+599	kiqubc5b5Yo	20	Morgan Stanley's ALPHALAB: Multi-Agent Research Across Optimization Domains — Brendan Rappazzo
+600	BInpv7lGp1o	18	The Model Was Right. The Harness Failed. — Vinoth Govindarajan, OpenAI
+601	wpOA-UXynoM	21	How Forward Deployed Engineering is done at Factory — Eno Reyes
+602	l0FLhNqBOic	20	AI tools for Forward Deployed Engineering — Vasuman Moza, Varick Agents
+603	RVxym6mmIns	17	How Forward Deployed Engineering is done at Cognition — Jia Wu
+604	ITMXwI6QL6A	14	How Forward Deployed Engineering is done at Ramp — Leo Mehr
+605	Byv311hdoHE	16	The Dirty Secret of Forward Deployed Engineering — Natalie Meurer, Sierra
+606	7wu2hsRfvV0	18	How Forward Deployed Engineering is done at Decagon — Sunny Rekhi
+607	1OMHGsUZiqA	22	How Forward Deployed Engineering is done at Kepler — Vinoo Ganesh
+608	KwhgfwOSToQ	17	Forward Deployed Engineering 101 — Kevin Bai, Anthropic, ex Palantir & Rippling Founding FDE
+609	lyL5QhgIOxc	21	Serving 2 Million Models Without Melting: Scaling the Hugging Face Hub — Arek Borucki, Hugging Face
+610	CgsWxRUY5Eo	33	AI Agents for Performance: Ship Faster, Pay Less — Rajat Shah, Netflix
+611	Yk87oUPVaxU	17	DeepSWE: A Contamination-Resistant Coding Benchmark — James Shi, Datacurve
+612	ZyIoTOAbRfs	18	State of Data — Sean Cai, Independent / State of Data
+613	KhYifX22yhE	17	The Messy Reality of Scale: Synthetic Data and Pre-Training — Marah Abdin & Robert McHardy, poolside
+614	O72p-rBb2bA	21	Evals-Driven Development for a Mental Health AI Coach — Akele Reed & Dave Revere, SonderMind
+615	xIt_mTQp6mY	17	Loop Engineering from First Principles — Kyle Mistele, HumanLayer
+616	hacEQHHhu2Q	21	Why Large? Tiny LMs & Agents on Edge/Robotics — Cormac Brick, Google
+617	Ib5t2RLtxvM	20	From Agent Traces to Agent Simulations — Rustem Feyzkhanov, Snorkel AI
+618	b_PmGocP4rc	23	Evaling Video Slop — Maor Bril, Character.ai
+619	31GUkCBD-Uc	21	Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber
+620	xyL2Ltkh-SA	19	How Evals and Prompts Shape Agent Behavior — Preetika Bhateja & Daniel Bump, YouTube Ads
+621	9HbzAWnKbo4	20	From Signal to PR: Anatomy of a Self-Improving Agent — Jason Lopatecki, Arize
+622	q2JrUKBMf0w	6	The Future of Evals: From LLM as a Judge to Agent as a Judge — Aparna Dhinakaran, Arize AI
+623	jRCpXUjz4CI	21	Everything Is a Rollout — Alex Shaw + Ryan Marten, Terminal-Bench, Harbor, Laude Institute
+624	il1c1a2FufU	75	Full Workshop: Setting Yourself Up for Success —Jason Liu, OpenAI Codex
+625	cO8qC6HBuBg	18	Vending-Bench: Long-Horizon Agent Evals — Lukas Petersson, Andon Labs
+626	O-CBZ3JtRvo	17	Training Frontier Models to Out-Think Hackers — Uri Rolls, Arithmetic & Thom Wolf, Hugging Face
+627	GgLQ02aO-hs	17	The Unreasonable Effectiveness of Separating the Task from the Model — Maxime Rivest & Isaac Miller
+628	-I5W5QVAT8E	23	Notion's Token Town — Sarah Sachs, Notion
+629	Ib5GBkD555M	19	Why Software Factories Fail
+630	2JX6JYyQG4Y	21	Perception Agents — Antje Barth, Amazon AGI Lab
+631	kRkcNOsRyYg	119	AI on Your Lakehouse: Context Comes in Shapes, Not Queries — Zach Blumenfeld, Neo4j
+632	u6jJcIFDLE4	15	Why We Killed Our Multi-Agent Pipeline — Subbiah Sethuraman and Abhilash Asokan, ZS Associates
+633	H7puB0RwJMM	20	Citation Needed: Provenance for LLM-Built Knowledge Graphs — Daniel Chalef, Zep AI
+634	418t26CVz-w	18	Local Agentic Theory For Mobile Games — Shafik Quoraishee & Joanne Song, The New York Times
+635	mOf-PP4mVjA	20	Video Has No Memory. Here's How We Built One. — James Le, TwelveLabs
+636	Sir59K8ZDPU	21	Why Agentic Systems Need Ontologies — Frank Coyle, UC Berkeley
+637	u1yaOeEX4e8	19	Learned Execution Graphs for Anomaly Detection & Drift in APIs — Ritvik Pandya, JP Morgan Chase
+638	Btk8wDUVs74	15	From Systems of Record to Systems of Context — Omri Bruchim & Tomer Ast, monday.com
+639	jt1Pbr_n6oU	20	Your Moat Is Your Data Model — Mike Phipps, Gates Foundation
+640	khVX_BUnEwU	17	Active Graph Agent Runtime (BabyAGI 4) — Yohei Nakajima, Untapped Capital
+641	Q0VkgCyNVUg	20	CrabRAG: Why Automated Assistants Need Graph Memory, Not More Tokens — Stephen Chin, Neo4j
+642	VGN22pPpb-8	11	Thinner Agents on a Smarter Substrate: The Ontology-based Semantic Layer — Emil Eifrem, Neo4j
+643	9QebvrrY3KY	25	Claude for Long-Horizon Tasks — Lance Martin, Anthropic
+644	JvKO40CFq-s	40	Full Workshop: Better Auth — Paola Estefania, Better Auth
+645	8qWIPUia2O8	15	Every Harness Will Become A Claw — Sam Bhagwat, Mastra
+646	Cz4v1WHVyZc	15	HTML Is All Agents Need — James Russo, HeyGen
+647	RGe6EjucbzI	19	"The biggest challenge in your stack? Evals, Evals, Evals" - 2026 State of AI Engineering results
+648	X1kp-ABIIxQ	19	Your agent architecture has a half-life of 6 months — Dan Farrelly, CTO, Inngest
+649	XV2oYi7kojc	18	The Desktop Frontier — Ahmad Osman, Osmantic
+650	1EZdpEhwmNc	23	Through the AI Fog: The Architectural Decision Agentic Security Depends On — Manoj Nair, Snyk
+651	yWS0udrIOc8	22	Agentic Security: Permissions, Provenance, and the Agent Supply Chain — Steve Yegge, Gas Town
+652	cgimkNGNjvU	27	Agentic Development Security — Ezra Tanzer, Snyk
+653	XjI-AR4pt7Y	20	Your LLM Stack Is a 2008 Database With Better Marketing — Lovina Dmello, NVIDIA
+654	LqLoYksJ6do	21	We Gave an Agent Production Code Access and Then Tried to Sleep at Night — Moritz Johner, Form3
+655	IvE8n-ylFYY	15	Privacy-Preserving Intelligence — Steve Korshakov, Bee (acq. Amazon)
+656	I3znWC3MEXM	23	It's 10pm. Do You Know Where Your Agents Are? — Kim Maida, Keycard
+657	2xJoimgoqBg	4	Security Track Intro — Randall Degges, Snyk
+658	1lgFGaHoGq8	21	AI’s Jurassic Park Period — Aaron Stanley, dbt Labs
+659	VrpEyglYgeU	18	In the Land of AI Agents, the Verifiers Are King — Tariq Shaukat, Sonar
+660	wEc9aG7cRQc	25	Why Your Agent Disagrees With Itself (And What To Do About It) - Diane Lin, Datadog
+661	m24UKZomm7k	6	Don't Let the LLM Drive - Ornella Bahidika & Joel Allou, Microsoft
+662	fnLBmfsI_Fg	5	Your Voice Agent Doesn't Need a Frontier Model - Joel Allou & Ornella Bahidika, Microsoft
+663	B8l81jhvHbI	12	Enterprise Agents Have a Structure Problem - Ishita Daga, Tesla
+664	bUJgirn4_yc	27	When Agents Meet Physical Data: The Other Physics of Agent Harnesses - Dmitry Petrov, DataChain
+665	ltv-L5oMPIs	26	Build the AI GTM Agent That Knows the Buyer - Dr. Sajjan Kanukolanu, Position2 (Position Squared)
+666	maTp79FD9gI	14	Agent Output Is Not UX: Rendering Layer Your LLM Pipeline Is Missing - Bala Ramdoss, Amazon Lens
+667	hMlLw1LeIK8	32	Designing Voice Agents for Real Conversations - Chintan Agrawal & Daniel Wirjo, AWS
+668	LC3-P7v3yoI	26	Skills are the New SDKs - Elvin Aghammadzada, DataRobot
+669	0RNNfxpdbQk	11	Medic for Apache Spark - First Aid for Failing Jobs - Drasko Profirovic, Pinterest
+670	_cVfz88_j7A	16	Can Oncology Workflows Run Without Human Touch? - Anant Shankhdhar, Risa Labs
+671	-561cZmir5Q	16	From Tokens to Cells: Foundation Models for Single-Cell Biology - Akram Baharlouei, Altos Labs
+672	lMCxVorb9wM	12	You Didn't Ship a Bug. You Just Wrote It for a Human. - Ravi Madabhushi, Scalekit
+673	JJGbw4ggaFs	22	From Blind Spots to Merged PRs: Continuous Agentic Performance Optimization - May Walter, Hud
+674	3z2uT5aDx_Y	37	Build Evals That Actually Matter - Nick Ung & Akshay Sharma, Lyft
+675	XLEYtv3cMlw	19	Autonomous Agents for Scientific Tasks - Sina Shahandeh, Radicait
+676	3ySF0I5iE_0	14	A Practitioner's Guide to Graphs - Tim Ainge, Good Collective
+677	L3RuP_q8Bwc	35	The UX of AI: Making AI-Powered Apps Your Users Don't Hate - Kathryn Grayson Nanz, Progress Software
+678	eAXxdtNlK04	17	Stop Burning Tokens: Why self-improvement needs domain expertise first - Annabell Schäfer, Langfuse
+679	Bck7ABCZRZI	7	Stop Renting Your Cognitive Infrastructure - Thiyagarajan Maruthavanan, Kalmantic Labs
+680	yv6xovSsB1U	10	Content Is Code - Matt Palmer, Conductor
+681	Fu45geO3zX8	19	Agents Need Receipts, Not More Tool Calls - Armanas Povilionis, Alithea Bio
+682	zU4EagB311U	19	Agents Need Feature Flags - Sachin Gupta
+683	bZISsg7H7DA	17	Your Agents Need a Save Button - Hamza Tahir, ZenML
+684	imFedndyXYQ	21	Using LLMs to Secure Source Code — Eugene Yan, Anthropic
+685	c35YoMdnI78	60	The Great Loops Debate — Dex Horthy, Geoff Huntley, Ian Livingstone, Greg Pstrucha, @insecure-agents
+686	uIiA6DquRiE	140	Special Topics in Kernels, RL, Reward Hacking in Agents — Daniel Han, Unsloth
+687	RGSFUqzqErE	17	On AI and Knowledge — Pablo Castro, Distinguished Engineer & CVP for AI Knowledge, Microsoft
+688	1P1hJ36rxM0	20	"Software engineering is not about writing code" — Benoit Schillings, Google DeepMind VP of Research
+689	eBUyTS7SzV4	21	Every company should have a Brain — Garry Tan, Y Combinator
+690	Z2Erdirpudo	16	Imagination Engineering: "Live in the future and then build what's missing."
+691	iCj_ATyThvc	16	How Autoresearch is changing ML research — Zhengyao Jiang, Weco
+692	ZSQb5fzRFPw	16	Computer-Use 2.0: Agents Just Got Multi-Cursor — Francesco Bonacci, Cua
+693	q4Tr-DknG2M	20	Recursive Model Improvement — Lee Robinson, Cursor, SpaceXAI
+694	uU5Gv2h8-9g	51	Claude Fable, Claude Tag, and Anthropic's Culture — Cat Wu & Thariq Shihipar ft Simon Willison
+695	8G_1-3IO4ZQ	20	WTF Is the Context Layer? The Missing Infrastructure for Production Agents — Prukalpa Sankar
+696	0vphxNt4wyk	21	Don't Ship Skills Without Evals — Philipp Schmid, Google DeepMind
+697	APqXGyCoGW4	20	Forward Deployed Engineering at Cursor — Pauline Brunet
+698	n97BCfyFIvw	18	"The engineer of the future is the person who chooses what is worth doing." — Addy Osmani, Anthropic
+699	-CnA2lGfymY	21	"I've never seen anything scarier than an LLM with tool calls." — Erik Meijer aka @HeadinTheBox
+700	O3FEoMYvUf8	23	Stop Evaluating Models Like It's the 50s - Alejandro Vidal, Mindmakers
+701	OqM67QG_Ikk	44	From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI
+702	V-EDrhIhHzQ	46	Modern Post-Training: A Deep Dive  — Will Brown, Prime Intellect
+703	8oyalrfwgjw	17	RLM: Recursive Language Models for Large Codebases - Shashi, Superagentic AI
+704	7JgIS42mz7U	19	The AI bugpocalypse is here. Now what? - Jack Cable, Corridor
+705	EUsPvBeIx70	16	Semantic Blindness: 500,000 Sensors Confused an LLM - Raahul Singh & Vanč Levstik, Phaidra
+706	sum9DgexFRQ	12	The Agentic Web and the Bazaar Era of AI - Ramesh Raskar, MIT Media Lab
+707	UlFB6efYN5Q	14	A Song of Types and Agents - Roberto Stagi, Ratel
+708	TJPInBjhE4Q	25	ReviewDebt: a practical framework for scoring every pull request — Sachin Gupta, Ebay
+709	5192csoTkVo	9	remobi.app: Don't change your terminal workflow for mobile
+710	7P0elyLIxXo	7	What Does Done Even Mean? Agents and Paperclip's Liveness Model - Dotta, Paperclip
+711	xg1zNlzw7Jk	17	Claws Out: Securing and Building with OpenClaw - Nick Taylor, Pomerium
+712	vJukHCIv7Ck	55	Stop AI Agent Hallucinations: 5 Techniques + Production Patterns - Elizabeth Fuentes, AWS
+713	jtzh-GBXBWc	9	The Factory That Dreams: 39 AI Agents, No Framework - Rushabh Doshi, Machinecraft
+714	RGiXcVxSD3s	15	Chat and citations won't save your vertical AI - Atul Ramachandran, Filed Inc
+715	KB41dTlX1Uc	44	State of the Union: Why Local, Why Now — NVIDIA, Osmantic, Roboflow, EXO Labs, @matthew_berman
+716	WLXxTaPagA8	10	Every Solo Agent Builder Eventually Reinvents a Worse Version of CI/CD - Sumaiya Shrabony
+717	9arM9b7JgOo	15	Develop at Idea Velocity - Jeffrey Lee-Chan, Snapchat
+718	GdvKNwMcfd0	23	From Writing Code to Designing Systems: How the Developer Role is Changing — Chris Noring, Microsoft
+719	YZQsWVeN3rE	17	Design Patterns for AI Trust: Juries, Libraries, and Agent Tiers — Alex Bauer, Upside.tech
+720	WkBPX-oDMnA	19	Understanding is the new bottleneck — Geoffrey Litt, Notion
+721	ZpK5PWX2YRM	21	Should AI Engineers Still Read Code in 2026? The Z/L Continuum — Alex Volkov, ThursdAI
+722	pMggiOb18tc	25	The Golden Age of AI Engineering — Alexander Embiricos & Romain Huet & Peter Steinberger, OpenAI
+723	xUnRQ9vLXxo	16	Everything we knew about software has changed — Theo Browne, @t3dotgg ​
+724	grdoOC1BT1s	18	Think You Can Build a Game with AI? Think Again! - Danielle An & David Hoe, Meta
+725	iRcX54EO5g8	9	Your agent is blindfolded — Johan Lajili, Poolside AI
+726	HsxQICTLF84	18	Building an ACP-Compatible Agent Live — Bennet Fenner, Zed
+727	HEFSExa0xl0	19	Teaching Coding Agents to do Spreadsheets - Nuno Campos, Witan Labs
+728	MpZzWMdmQCE	10	Your coding agent doesn't always follow your rules — Talha Sheikh, Checkout.com
+729	BqZrTdgBaPw	16	Running a Chess YouTube Channel entirely by AI — Stephan Steinfurt, TNG
+730	4kYl2_mqmnQ	9	I Run a Fleet of AI Agents Across Three Machines. Here's What Broke. - Kyle Jaejun Lee, KRAFTON
+731	IQkVMvXQKLY	13	Your LLM Deception Monitor Is Broken. The Fix Is in the Training Data - Sachin Kumar, LexisNexis
+732	G6IlDzj8OjA	12	GTM Is You - Victoria Melnikova, Evil Martians
+733	qdZzND79mcg	37	Beyond the Harness: A Journey Towards Adaptative Engineering - Rajiv Chandegra, Annicha Labs
+734	1IdzkRVmWAA	14	How we taught agents to use good retrieval - Hanna Lichtenberg, Mixedbread AI
+735	2e9ANoOEn28	32	What if the harness mattered more than the model? - Aditya Bhargava, Etsy
+736	CDqzWpwkSls	25	Build AI Systems for Discernment, Not Approval - Angel Ortmann Lee, Duolingo
+737	CLttOU7n6sI	16	Respect The Process - Andrew Dumit, Watershed Technology Inc.
+738	bRnoEpoK5m4	19	The Pipeline Is Dead - Iris ten Teije, Sky Valley Ambient Computing
+739	UcYoMg-8-L8	17	500 people vibe-coded for 30 days. I was one of them. - Sanja Grbic, Automattic
+740	Rx8f05JI_WA	12	SWE-Marathon: Evaluating Coding Agents at Billion-Token Scale - Rishi Desai, Abundant AI
+741	9fubhllmsBU	19	Field Guide to Fable — Thariq Shihipar, Anthropic
+742	kZsf_Sfm7RU	19	The Missing Layer After Launch - Raphael Kalandadze, Wandero AI
+743	2IxD9OB3XuQ	22	Continual Learning for AI Agents: From Failures to Durable Improvements - Soheil Feizi, RELAI
+744	sAOBXCDiDOs	28	MCP Apps: Primitives, discovery, and the Future of Software - Pietro Zullo, Manufact, Inc
+745	d_Ftrl3vfV0	6	Your AI Product Will Fail Unless You Can Explain It - Veronica Hylak, Hey AI
+746	hVJOnuhFmTA	20	The Prompt Is Still a Punch Card - Ted Johnson, JoinIn AI
+747	UNzCG3lw6O0	20	Building Great Agent Skills: The Missing Manual
+748	fWXJM-J0ZB8	30	Frontier results, on device - RL Nabors, Arize
+749	spNAUEgq_A8	30	The Future Is Domain-Specific Agents - Justin Schroeder, StandardAgents
+750	6bmM45jkMDY	15	You Can't Prompt the Room: The Last Skill AI Won't Replace - Balázs Horváth, VisualLabs
+751	APh1Vx0oLmQ	7	Deterministic Infra for Non-Deterministic AI Agents - Nishant Gupta, Meta Superintelligence Labs
+752	pSto5YaNGUo	34	The Agentic AI Engineer - Benedikt Sanftl, Mutagent
+753	DqtmZE6Hl0g	17	The Prompt is the Platform - Dominik Tornow, Resonate HQ
+754	LrGCT7G_rU8	14	Using RL Agent to Detect and Remediate ETL Pipeline Failures - Anna Marie Benzon
+755	Lc8zRh9muoY	14	Your Agent Failed in Prod. Good Luck Reproducing It. - Tisha Chawla & Susheem Koul, Microsoft
+756	65X0pQ6Lmbg	13	Voice In, Visuals Out: The Agony and the Ecstasy - Allen Pike, Forestwalk Labs
+757	Iwe_RY-fYgI	19	AI-Driven Multi-Document Correlation for Financial Compliance - Varsha Shah, Independent
+758	dRmWYHuIJxM	10	We Cut 94% of AI Coding Tokens With a Local Code Index - Rajkumar Sakthivel, Tesco
+759	uiP88SpCi1Q	5	Your Agent Is Wasting Tokens and You Don't Know It - Erik Hanchett, AWS
+760	akk6KRlcwW4	24	OpenClaw in Your Hand: Building a Physical AI Terminal - Lech Kalinowski, Callstack
+761	Akm1sqvWG4A	45	Bypassing the Multimodal Tax: Hybrid RAG, SQL RRF & UI Telemetry - Abed Matini, Ogilvy
+762	T0HhO4YtTfE	28	AI System Design: From Idea to Production - Apoorva Joshi, MongoDB
+763	XovaGv4f39A	5	When All Context Matters: Extended Cache Augmented Generation - Luis Romero-Sevilla, Orbis
+764	OXMMN-XbxwA	14	Research to Reality: Bringing Frontier ML Research to Production - Vaidas Razgaitis, Higharc
+765	whue9_YquGA	17	Building an Autonomous Engineering Org - Angie Jones, Agentic AI Foundation
+766	JRTAtZ5iBkU	7	HTML is All You Need (for Agents to Make Graphics) - Amol Kapoor, Nori
+767	IddXPepIAS4	17	Using Spec-Driven Development for Production Workflows - Erik Hanchett, AWS
+768	Jx4ZFEAq6bY	15	User Signal Dies at the Retrieval Boundary - Sonam Pankaj, StarlightSearch
+769	-x5GEVnkuRw	20	Structuring the Unstructured - Cedric Clyburn, Red Hat
+770	aHhB3sjGjkI	30	Agents Building Agents - Alfonso Graziano, Nearform
+771	JnubYCYunk8	4	Browser Agents Don't Need Better Models. They Need Better Eyes. - Kushan Raj, Sarvam AI
+772	vh2VGuQ3zhY	28	The 100-Tool Agent Is a Trap - Sohail Shaikh & Ankush Rastogi, Prosodica
+773	ij-AU9dpJjc	20	Stop Writing Tone Instructions. Layer Them. - Isadora Martin-Dye, Isadora & Co
+774	ZRM_TfEZcIo	39	Turn 10,994 Notes Into Memory - Paul Iusztin, Decoding AI & Louis-François Bouchard, Towards AI
+775	4uFVSLgD2Q4	18	Agents in Production: How OpenGov Built and Scaled OG Assist - Gabe De Mesa, OpenGov
+776	jVjt-2g8NMY	20	A Genius With Amnesia - Victor Savkin, Nx
+777	UPwGaM2MKHY	15	The Log Is The Agent - Ishaan Sehgal, Omnara
+778	3hXJI2q0Jz8	23	Recursive Coding Agents - Raymond Weitekamp, OpenProse
+779	vljxQZfJ9wY	8	Production Evals For Agentic AI Systems - Nishant Gupta, Meta Superintelligence Labs
+780	ZD9-4fW2HhM	19	Build Systems, Not Code - Angie Jones, Agentic AI Foundation
+781	IJXjTLPzvAU	58	The Miranda Hypothesis: How Hamilton Poisoned Persona Evals - Jacob E. Thomas, Results Gen
+782	0S8xe9ftGTM	17	6 Things to Know about AIE World's Fair 2026
+783	ObTPqBGsEbA	37	The Production AI Playbook: Deploying Agents at Enterprise Scale — Sandipan Bhaumik, Databricks
+784	btxGmN8RvNU	15	Your Agent's Biggest Lie: "I Searched the Web" — Rafael Levi, Bright Data
+785	gHs5ZiY80PM	18	You Might Not Need 50 Diffusion Steps — Ziv Ilan, Nvidia
+786	c-2eEv2ou7Y	20	Why MCP and ChatGPT Apps Use Double Iframes — Frédéric Barthelet, Alpic
+787	iUWwcG-C8OU	19	Why Can't Anyone Answer Questions About the Business? — Garrett Galow, WorkOS
+788	ghJmWQCIHRM	21	The agent-ready web: Simplify user actions with WebMCP — Tara Agyemang, Google
+789	so9l_MwS2yg	25	Your Attention Is the Bottleneck, Not Your Agents — Zack Proser, WorkOS
+790	TNwJ1LMiENk	20	Stop Making Models Bigger, Make Them Behave — Kobie Crawford, Snorkel
+791	SS-A8sE7hkw	20	Sovereign Escape Velocity: Ownership w Open Models — Gus Martins, & Ian Ballantyne, Google DeepMind
+792	zMiSRliEzv4	15	Self Driving Products: Product Signals to Pull Requests — Joshua Snyder, PostHog
+793	zDGHt0LB-dA	20	GPU Cloud Deployment Without Leaving Your IDE — Audry Hsu, RunPod
+794	UM6sFg_jdlE	11	RAG is dead, right?? — Kuba Rogut, Turbopuffer
+795	Bc6Ojl2XS1w	19	From Transcription to Live Music: Gemini's Audio Stack — Thor Schaeff, Google DeepMind
+796	gUMwt4-5kn0	1	2026 AI Engineer Vibe Reel
+797	TUnPNY4E2fw	15	Road to 5 Million Tokens: Breaking Barriers in Long Context Training — Max Ryabinin, Together AI
+798	EcqMYoIV57A	26	Why More Context Makes Your Agent Dumber and What to Do About It — Nupur Sharma, Qodo
+799	SKDJo2CopRs	24	Why Eval++ Is the Next Great Compute Primitive — Sunil Pai & Matt Carey, Cloudflare
+800	JsCCrBF7F1g	16	LLM Observability, Evaluation, Experimentation Platform — Dat Ngo, Arize
+801	ILdE7FaAjVA	13	Under 5 minutes to a deployed LLM endpoint — Audry Hsu, RunPod
+802	zTZ0qunQXnM	25	From MCP to Scale: Pipelines That Build Themselves — Rafael Levi, Bright Data
+803	_xIwFcnHqp4	16	Building Interactive UIs in VS Code with MCP Apps — Marlene Mhangami & Liam Hampton, GitHub
+804	QuuIywMG4s8	19	Evals Are Broken, Use Them Anyway — Ara Khan, Cline
+805	KLSuFPj2ld0	18	Building safe Payment Infrastructure for the autonomous economy — Steve Kaliski, Stripe
+806	_B4Pv9ttFgY	22	Building Agent Interfaces: Lessons from Chrome DevTools (MCP) for Agents — Michael Hablich, Google
+807	pmoDeA3RBZY	16	Dark Factory: OpenClaw Ships Faster Than You Can Read the Diff — Vincent Koc, OpenClaw
+808	mFLlVpnGpds	25	Beyond Transcription: Building Voice AI That Understands Conversations — Hervé Bredin, pyannoteAI
+809	r305-aQTaU0	28	Text Diffusion — Brendan O’Donoghue, Google DeepMind
+810	iNkFlCiij0U	23	The Art & Science of Benchmarking Agents — Vincent Chen, Snorkel AI
+811	wcUJWP6WpGM	16	SWE-rebench: Lessons from Evaluating Coding Agents — Ibragim Badertdinov, Nebius
+812	hCMrEfPG2Yg	16	Beyond Components: Designing Generative UI for MCP Apps — Ruben Casas, Postman
+813	zKk7sDMGDEQ	16	Benchmarking semantic code retrieval on Claude Code — Kuba Rogut, Turbopuffer
+814	504PvfXou5Y	12	BDD, ADR, PRD, WTF: Capturing Decisions for Humans and AI Alike — Michal Cichra, Safe Intelligence
+815	HvZXAOZ3iv8	12	What Lies Beneath the API — Benjamin Cowen, Modal
+816	YYH0DMQr30A	20	Task Fidelity Scaling Laws — Kobie Crawdord, Snorkel
+817	KA5kPbdkK2E	19	How Lovable self-improves every hour — Benjamin Verbeek, Lovable
+818	hqHC6Z_lXyo	19	20 days of compute vs 7 hours: rethinking what state-of-the-art means — Bertrand Charpentier, Pruna
+819	BM2JX9hqsVQ	24	What if the network was the sandbox? — Remy Guercio, Tailscale
+820	u-rJwPPU3QA	33	How to talk to statues — Joe Reeve, ElevenLabs
+821	NuePCNMpWGc	15	Can LLMs generate Enterprise Quality Code? — Prasenjit Sarkar, Sonar
+822	N7b1PJc7SFc	24	Engineering voice agents: Latency, quality, and scale — Rishabh Bhargava, Together AI
+823	UQKg0td-Bf4	13	Spec-Driven Testing for Agents With A Brain the Size of A Planet — Steven Willmott, SafeIntelligence
+824	vy7o1g2iHY8	17	How I deleted 95% of my agent skills and got better results — Nick Nisi, WorkOS
+825	phchDt63qAA	10	How We Built Zeta2: Training an Edit Prediction Model in Production — Ben Kunkle, Zed
+826	3_gYbhABcAE	10	Why (Senior) Engineers Struggle to Build AI Agents — Philipp Schmid, Google DeepMind
+827	0jeZfjJMfmo	21	Reachy Mini: the $300 open source robot you can actually hack — Andres Marafioti, Hugging Face
+828	B9h9ovW5H9U	20	Why your agents need decision traces, not just documents — Zach Blumenfeld, Neo4j
+829	V-L0INGTEOg	20	Reverse engineering a Viking VOIP phone protocol with Claude Code — Boris Starkov, Eleven Labs
+830	XBaznoTRDFI	20	How agent o11y differs from traditional o11y — Phil Hetzel, Braintrust
+831	AGkzpxMdPn8	20	Most Enterprise Agentic Projects Are Doomed, Here's Why — Jess Grogan-Avignon & Jack Wang, Accenture
+832	abvQEhvRI_c	16	Context Graphs for Explainable, Decision-Aware AI Agents — Andreas Kollegger & Zaid Zaim, Neo4j
+833	li0SaBt9RDM	17	The AI Skill I Rely On Daily — Priscila Andre de Oliveira, Sentry
+834	ugUeZ8-b-u0	16	Why Rust is the Ideal Language for Vibe-Coding — Daniel Szoke, Sentry
+835	FB-MLPhL9Ms	18	The maturity phases of running evals — Phil Hetzel, Braintrust
+836	ESbWpPT_9-o	105	Run Frontier AI at Home — Alex Cheema, EXO Labs
+837	7CrPrHgoEYk	10	What the Best Agents Share — Mardu Swanepoel, Flinn AI
+838	BiG2ssibKGc	18	Stop babysitting your agents... — Brandon Waselnuk, Unblocked
+839	Ubwb6NzegyA	20	Agentic Evaluations at Scale, For Everybody — Nicholas Kang & Michael Aaron, Google DeepMind
+840	NKwIX3CiRgU	18	Does GenAI "belong" to data scientists? — Phil Hetzel, Braintrust
+841	t4359sKBu4w	16	Bounded Autonomy: Between Free Will and Determinism — Angus J. McLean, Oliver
+842	7gujZrJ9L5I	25	How Google DeepMind Runs Agents at Scale — KP Sawhney & Ian Ballantyne, Google DeepMind
+843	W-SX_srBa3Y	16	Let's Talk About FOMAT: Fear of Missing Agent Time — Michael Richman, Cmd+Ctrl
+844	WRBNDpUhsJQ	15	Scaling the Next Paradigm of Heterogeneous Intelligence — Adrian Bertagnoli, Callosum
+845	LMbeDEQO6QM	23	Introducing WebMCP: Agents in the Browser — RL Nabors
+846	5Sui_OnSRlY	18	The Missing Primitive for Agent Swarms — Lou Bichard, Ona
+847	ns9f1fjLD7Y	114	Prompt to Pipeline: Building with Google's Gen Media Stack — Paige & Guillaume, Google DeepMind
+848	TeGsFFNqRLA	18	Fast Models Need Slow Developers — Sarah Chieng, Cerebras
+849	F1DYkY1BlfM	21	Lobster Trap: OpenClaw in Containers from Local to K8s and Back — Sally Ann O'Malley, Red Hat
+850	owH1f0N-keY	19	Gemini Nano on device — Florina Muntenescu & Oli Gaymond, Google DeepMind
+851	dyHpnnlkTc8	17	Cooking with Agents in VS Code — Liam Hampton, Microsoft
+852	VaS2h-dY1-4	19	Scaling Agents on Kubernetes with acpx and ACP — Onur Solmaz, OpenClaw
+853	JomVvNDjGb8	18	Your Coding Agent Should Do AI System Engineering — Ben Burtenshaw, Hugging Face
+854	GIRpQEfYf3U	16	Any-to-Any: Building Native Multimodal Agents - Patrick Löber, Google DeepMind
+855	vNCY9kXXyDQ	24	Skill issue: Lessons from skilling up coding agents to use Langfuse - Marc Klingen, Clickhouse
+856	-TiET_K-E_g	21	From 46% to 90%: Fine-Tuning Tiny LLMs for On-Device Agents — Cormac Brick, Google
+857	x2bH0RKPgdc	19	What Breaks When You Build AI Under Sovereignty Constraints - Bilge Yücel, deepset GmbH
+858	yUmS-F9IX90	18	Don't Build Slop (4 Levels of AI Agent Maturity) - Ara Khan, Cline
+859	5YSJEP0HWzM	20	Personalization in the Era of LLMs - Shivam Verma, Spotify
+860	ObNKGf9YR0g	28	Rewiring the State — Eoin Mulgrew, No. 10 (Downing Street)
+861	BcWFc3H7Khg	77	Let's go Bananas with GenMedia — Guillaume Vernade, Google DeepMind
+862	mR-WAvEPRwE	75	Anthropic Workshop: Build Agents That Run for Hours — Ash Prabaker & Andrew Wilson
+863	C_GG5g38vLU	20	Harnesses in AI: A Deep Dive — Tejas Kumar, IBM
+864	L2r6vLlLgs8	17	Fighting AI with AI — Lawrence Jones, Incident
+865	YNJvm7t3yq8	18	Why Your AI UX Is Broken (and It's Not the Model's Fault) — Mike Christensen, Ably
+866	FWEInOtngmM	19	Beyond Code Coverage: Functionality Testing with Playwright MCP — Marlene Mhangami, Microsoft
+867	kfSDc2eVLo4	24	How to Leverage Domain Expertise — Chris Lovejoy, Notius Labs
+868	eW_vxrjvERk	17	Connecting the Dots with Context Graphs — Stephen Chin, Neo4j
+869	VMemhtlsoNk	17	Agents Don't Do Standups: Building the Post-Engineer Engineering Org — Mike Spitz, PFF
+870	JT3OzDKrucU	18	Combine Skills and MCP to Close the Context Gap — Pedro Rodrigues, Supabase
+871	4_VQBbs2iQA	21	How Building with AI Can Double the Throughput of Your Engineering Team — Brian Scanlan, Intercom
+872	Xfl50508LZM	124	Ship Real Agents: Hands-On Evals for Agentic Applications — Laurie Voss, Arize
+873	iOXM3zE-2dk	80	Mind the Gap (In your Agent Observability) — Amy Boyd & Nitya Narasimhan, Microsoft
+874	vi-2nasppAg	64	Make your own event-sourced agent harness using stream processors — Jonas Templestein, Iterate
+875	OV56RddyFuU	19	Self-Training Agents: Hermes Agent, HF Traces, Skills, MCP & Finetuning  — Merve Noyan, Hugging Face
+876	FlzpEGHNVKQ	18	Building a Chess Coach — Anant Dole and Asbjorn Steinskog, Take Take Take
+877	VktrqzQgytY	18	CI/CD Is Dead, Agents Need Continuous Compute and Computers — Hugo Santos and Madison Faulkner
+878	wflNENRSUb4	68	Give Your Agent a Computer — Nico Albanese, Vercel
+879	X6NShR2ccOg	18	Lessons from Trillion Token Deployments at Fortune 500s — Alessandro Cappelli, Adaptive ML
+880	4VhbYlfC7Gs	15	Malleable Evals: Why Are We Evaluating Adaptive Systems with Static Tests? — Vincent Koc, OpenClaw
+881	vAIDdLKB6-w	20	A Piece of Pi: Embedding The OpenClaw Coding Agent In Your Product — Matthias Luebken, Tavon
+882	ohKt066uFhg	19	Viktor: AI Coworker That Lives in Slack — Fryderyk Wiatrowski
+883	zTLJNHj0DeQ	23	Why MLX — Prince Canuma, Neywa Labs
+884	svCnShDvgQg	16	Two Roads to Durable Agents: Replay vs. Snapshot — Eric Allam, CEO, Trigger.dev
+885	esY99nYXxR4	16	How we solved Context Management in Agents — Sally-Ann Delucia
+886	ON5LIT0M4do	10	Feedback Loops are All You Need — Mehedi Hassan, Granola
+887	3jGAU2sbAyY	22	Why TTS Models Now Look Like LLMs — Samuel Humeau, Mistral
+888	P_RI1kCkRbo	19	Voice AI: when is the "Her" moment? — Neil Zeghidour, CEO, Gradium AI
+889	DCZZ3AJKzuc	8	Give Your Chat Agent a Voice — Luke Harries, Head of Growth, ElevenLabs
+890	VhfAVA3BG2I	17	How Transformers Finally Ate Vision – Isaac Robinson, Roboflow
+891	x8Yb4RidLgM	22	FLUX, Open Research, and the Future of Visual AI — Stephen Batifol, Black Forest Labs
+892	ynJyIKwjonM	63	Agentic Search for Context Engineering — Leonie Monigatti, Elastic
+893	A48uhxfxbsM	80	Agent Optimization with Pydantic AI: GEPA, Evals, Feedback Loops — Samuel Colvin, Pydantic
+894	Wmp2Tku2PrI	103	Vibe Engineering Effect Apps — Michael Arnaldi, Effectful
+895	-aM2EDTiaMs	50	Everything You Need To Know About Agent Observability — Danny Gollapalli & Zubin Koticha, Raindrop
+896	pFsfax19yOM	81	Full Walkthrough: Writing & Using Skills — Nick Nisi and Zack Proser
+897	ow1we5PzK-o	18	The Multi-Agent Architecture That Actually Ships — Luke Alvoeiro, Factory
+898	o-zkvb0iFDQ	22	MCP UI: Extending the frontier — Liad Yosef and Ido Salomon, MCP Apps
+899	qdh_x-uRs9g	18	The Small Model Infrastructure Nobody Built (So We Did) — Filip Makraduli, Superlinked
+900	Lm8BLHkxiAo	23	Accelerating AI on Edge — Chintan Parikh and Weiyi Wang, Google DeepMind
+901	_QAVExf_1uw	68	Demand-Driven Context: A Methodology for Coherent Knowledge Bases Through Agent Failure
+902	UsB70Tf5zcE	81	Training an LLM from Scratch, Locally — Angelos Perivolaropoulos, ElevenLabs
+903	GmAQKINjv1E	78	Skill Issue: How We Used AI to Make Agents Actually Good at Supabase — Pedro Rodrigues, Supabase
+904	2TLXsxkz0zI	108	Ralph Loops: Build Dumb AI Loops That Ship — Chris Parsons, Cherrypick
+905	BKWpYIWvAo4	80	TLMs: Tiny LLMs and Agents on Edge Devices with LiteRT-LM — Cormac Brick, Google
+906	5ID22ACI7IM	101	Mergeable by default: Building the context engine to save time and tokens — Peter Werry, Unblocked
+907	bSG9wUYaHWU	27	Context Is the New Code — Patrick Debois, Tessl
+908	tDArkCqjA-c	79	Human-in-the-Loop Automation with n8n — Liam McGarrigle
+909	sJ2jc7leKBk	19	I Gave an AI Agent the Keys to My Life (Here's What Happened) — Radek Sienkiewicz (@velvetshark-com)
+910	W76woOYHlvY	20	Software Engineering Is Becoming Plan and Review — Louis Knight-Webb, Vibe Kanban
+911	CrqPcIZOOXA	24	Mastering AI Pricing — Mayank Pant, Stripe
+912	sPUjIBH5Cwg	19	Agents on the Canvas in tldraw — Steve Ruiz, tldraw
+913	ZdheJTfLu-s	98	Shipping complex AI applications — Braintrust & Trainline
+914	zepu8Kk6FBQ	14	Agents for Everything Else — swyx
+915	cVzf49yg0D8	107	Building Conversational Agents — Thor Schaeff and Philipp Schmid, Google DeepMind
+916	juoNbJiZUi0	19	LLM codegen fails and how to stop 'em — Danilo Campos, PostHog
+917	WE_Gnowy3uw	19	Replacing 12K LoC with a 200 LoC Skill — David Gomes, Cursor
+918	MhHEGMFCEB0	61	OpenAI Codex Masterclass  — Vaibhav Srivastav & Katia Gil Guzman
+919	G_bHFmEAarM	63	Build & deploy AI-powered apps — Paige Bailey, Google DeepMind
+920	fLUtUkqYHnQ	20	Everything I Learned Training Frontier Small Models — Maxime Labonne, Liquid AI
+921	rnDm57Py54A	83	Building your own software factory — Eric Zakariasson, Cursor
+922	_fQ7Z_Wfouk	25	Why building eval platforms is hard — Phil Hetzel, Braintrust
+923	EmhRyw6xeT0	23	One Login to Rule Them All: Cross-App Access for MCP — Garrett Galow, WorkOS
+924	_A367W_qvc8	19	Gemma 4 Deep Dive — Cassidy Hardin, Researcher, Google DeepMind
+925	0n3MKk7r60w	20	Scaling GitHub for your Agents — Sam Morrow, GitHub
+926	CD6R4Wf3jnY	17	Gateways are All You Need — Karan Sampath, Anthropic
+927	ClWD8OEYgp8	17	Collaborative AI Engineering: One Dev, Two Dozen Agents, Zero Alignment — Maggie Appleton, GitHub
+928	YBYUvGOuotE	22	MCP = Mega Context Problem - Matt Carey
+929	kR64LOqBBCU	11	AgentCraft: Putting the Orc in Orchestration — Ido Salomon
+930	-QFHIoCo-Ko	96	Full Walkthrough: Workflow for AI Coding — Matt Pocock
+931	R7A8rX-09Zw	20	What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench
+932	v4F1gFy-hqg	18	"Software Fundamentals Matter More Than Ever" — Matt Pocock
+933	4fntwuOoedA	20	The End of Apps — Kitze, Sizzy.co
+934	XNtkiQJ49Ps	14	Agents need more than a chat - Jacob Lauritzen, CTO Legora
+935	xOP1PM8fwnk	40	Building Generative Image & Video models at Scale - Sander Dieleman, Google DeepMind
+936	CS5Cmz5FssI	26	How AI is changing Software Engineering: A Conversation with Gergely Orosz, @The Pragmatic Engineer
+937	wjk0ulMAkbc	29	Taste & Craft: A Conversation with Tuomas Artman, CTO Linear & Gergely Orosz, @The Pragmatic Engineer
+938	a2muGkT4WD4	10	Running LLMs on your iPhone: 40 tok/s Gemma 4 with MLX — Adrien Grondin, Locally AI
+939	mYSRn6PC1mc	117	Full Workshop: Build Your Own Deep Research Agents - Louis-François Bouchard, Paul Iusztin, Samridhi
+940	_gVFUEdhCyI	15	Gemma, DeepMind's Family of Open Models — Omar Sanseviero, Google DeepMind
+941	XKup1pj-34M	18	The New Application Layer - Malte Ubl, CTO Vercel
+942	8txf05vVVl4	19	Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare
+943	v3Fr2JR47KA	18	The Future of MCP — David Soria Parra, Anthropic
+944	zZsTVBXcbow	20	How Google DeepMind is researching the next Frontier of AI for Gemini — Raia Hadsell, VP of Research
+945	_Zcw_sVF6hU	18	The Friction is Your Judgment — Armin Ronacher & Cristina Poncela Cubeiro, Earendil
+946	zgNvts_2TUE	44	State of the Claw — Peter Steinberger
+947	am_oeAoUhew	46	Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI
+948	RjfbvDXpFls	18	Building pi in a World of Slop — Mario Zechner
+949	YZHPEkfy2kc	43	$1 AI Guardrails: The Unreasonable Effectiveness of Finetuned ModernBERTs – Diego Carpintero
+950	h403btjldDQ	24	Paperclip: Open Source Human Control Plane for AI Labor — Dotta Bippa
+951	VXfRt_H-V08	22	One Registry to Rule them All - Sonny Merla, Mauro Luchetti, & Mattia Redaelli, Quantyca
+952	X4dEHRzBLmc	40	Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI
+953	XZ0boOjtbNo	52	AI Didn’t Kill the Web, It Moved in! — Olivier Leplus (AWS) & Yohan Lasorsa (Microsoft)
+954	c5-kx2bwoCk	10	Running LLMs locally: Practical LLM Performance on DGX Spark — Mozhgan Kabiri chimeh, NVIDIA
+955	IEF842ZEU5A	22	Contact Center Voice AI: Low-Latency Intelligence Extraction from Messy Audio Streams — Dippu Singh
+956	4TxOBhDRRCM	15	OpenRAG: An open-source stack for RAG — Phil Nash
+957	2czYyrTzILg	26	From Chaos to Choreography: Multi-Agent Orchestration Patterns That Actually Work — Sandipan Bhaumik
+958	u0TOSBbAw7c	11	Cognitive Exhaust Fumes, or: Read-Only AI Is Underrated — Šimon Podhajský, Head of AI, Waypoint
+959	cCRO3ChaYhM	21	Platforms for Humans and Machines: Engineering for the Age of Agents — Juan Herreros Elorza
+960	AHtGAgQ0Q_Q	38	Why, and how you need to sandbox AI-Generated Code? — Harshil Agrawal, Cloudflare
+961	BurJvbqFr4c	24	Your Insecure MCP Server Won't Survive Production — Tun Shwe, Lenses
+962	71V3fTaUp2Q	40	Let LLMs Wander: Engineering RL Environments — Stefano Fiorucci
+963	U00AOI1eJUE	40	Bending a Public MCP Server Without Breaking It — Nimrod Hauser, Baz
+964	BEKc4P87XKo	27	Agentic Engineering: Working With AI, Not Just Using It — Brendan O'Leary
+965	k1t2xyWMUdY	75	How METR measures Long Tasks and Experienced Open Source Dev Productivity - Joel Becker, METR
+966	VSdV-AdSlis	82	Identity for AI Agents - Patrick Riley & Carlos Galan, Auth0
+967	k8cnVCMYmNc	78	OpenAI + @Temporalio : Building Durable, Production Ready Agents - Cornelia Davis, Temporal
+968	96G7FLab8xc	54	Your MCP Server is Bad (and you should feel bad) - Jeremiah Lowin, Prefect
+969	HY_JyxAZsiE	63	Spec-Driven Development: Agentic Coding at FAANG Scale and Quality — Al Harris, Amazon Kiro
+970	-cKUW6n8hBU	73	DSPy: The End of Prompt Engineering - Kevin Madura, AlixPartners
+971	rcsliSIy_YU	76	Automating Large Scale Refactors with Parallel Agents - Robert Brennan, OpenHands
+972	SbcQYbrvAfI	52	Build a Prompt Learning Loop - SallyAnn DeLucia & Fuad Ali, Arize
+973	kmV-qg4uoNI	69	Building durable Agents with Workflow DevKit & AI SDK - Peter Wielander, Vercel
+974	TqC1qOfiVcQ	112	Claude Agent SDK [Full Workshop] — Thariq Shihipar, Anthropic
+975	mdEh4lBO_R0	4	Welcome to AIE CODE - Jed Borovik, Google DeepMind
+976	xz0-brt56L8	81	Building Intelligent Research Agents with Manus - Ivan Leo, Manus AI (now Meta Superintelligence)
+977	Jty4s9-Jb78	62	Jack Morris: Stuffing Context is not Memory, Updating Weights is
+978	OGCG_QkCcZo	15	AGI: The Path Forward – Jason Warner & Eiso Kant, Poolside
+979	2HNSG990Ew8	86	Shipping AI That Works: An Evaluation Framework for PMs – Aman Khan, Arize
+980	RFKCzGlAU6Q	65	How Claude Code Works - Jared Zoneraich, PromptLayer
+981	RhfqQKe22ZA	21	Why Agent Hype can fall short of reality – Joel Becker, METR
+982	LU9KgcZDRfY	22	Small Bets, Big Impact Building GenBI at a Fortune 100 – Asaf Bord, Northwestern Mutual
+983	rT2Del5pwg4	18	Developer Experience in the Age of AI Coding Agents – Max Kanat-Alexander, Capital One
+984	pP_dSNz_EdQ	10	The Unreasonable Effectiveness of Prompt Learning – Aparna Dhinakaran, Arize
+985	gvIAkmZUEZY	18	Amp Code: Next Generation AI Coding – Beyang Liu, Amp Code
+986	ShuJ_CN6zr4	15	Making Codebases Agent Ready – Eno Reyes, Factory AI
+987	MLhAA9yguwM	24	The 3 Pillars of Autonomy – Michele Catasta, Replit
+988	IoiHI7p12Ao	9	No More Slop – swyx
+989	eIoohUmYpGI	18	The Infinite Software Crisis – Jake Nations, Netflix
+990	o4scJaQgnFA	17	From Arc to Dia: Lessons learned building AI Browsers – Samir Mody, The Browser Company of New York
+991	PmZDupFP3UM	18	Leadership in AI Assisted Engineering – Justin Reock, DX (acq. Atlassian)
+992	4mRekpZpBZs	14	Paying Engineers like Salespeople – Arman Hezarkhani, Tenex
+993	RQ5Jt8zDBp8	3	Welcome to AIE LEAD - Alex Lieberman, Tenex
+994	MGzymaYBiss	17	Dispatch from the Future: building an AI-native Company – Dan Shipper, Every, AI & I
+995	ehQFj6VmuI8	18	AI Consulting in Practice – NLW, Superintelligent, @AIDailyBrief⁩
+996	sYgE4ppDFOQ	16	Code World Model: Building World Models for Computation – Jacob Kahn, FAIR Meta
+997	6guQG_tGt0o	19	AI Kernel Generation: What's working, what's not, what's next – Natalie Serrino, Gimlet Labs
+998	RmJ4rTLV_x4	16	Your Support Team Should Ship Code – Lisa Orr, Zapier
+999	Q81AzlA-VE8	18	What We Learned Deploying AI within Bloomberg’s Engineering Organization – Lei Zhang, Bloomberg
+1000	fgkXEIbZpGc	17	Building in the Gemini Era – Kat Kampf & Ammaar Reshi, Google DeepMind
+1001	tHN44yJoeS8	18	Coding Evals: From Code Snippets to Codebases – Naman Jain, Cursor
+1002	JV-wY5pxXLo	25	From Vibe Coding To Vibe Engineering – Kitze, Sizzy
+1003	lY1iFbDPRlw	13	Minimax M2: Building the #1 Open Model – Olive Song, MiniMax
+1004	v3u8xc0zLec	16	Proactive Agents – Kath Korevec, Google Labs
+1005	SZStlIhyTCY	21	Moving away from Agile: What's Next – Martin Harrysson & Natasha Maniar, McKinsey & Company
+1006	I8fs4omN1no	14	Hard Won Lessons from Building Effective AI Coding Agents – Nik Pash, Cline
+1007	rgjF5o2Qjsc	21	The State of AI Code Quality: Hype vs Reality — Itamar Friedman, Qodo
+1008	JvosMkuNxF8	16	Can you prove AI ROI in Software Eng? (Stanford 120k Devs Study) – Yegor Denisov-Blanch, Stanford
+1009	p1CmPZ2j6Lk	16	Agent Reinforcement Fine Tuning – Will Hang & Cathy Zhou, OpenAI
+1010	_IzZWeuTx7I	18	RL Environments at Scale – Will Brown, Prime Intellect
+1011	o15AaYl7Wu0	20	Efficient Reinforcement Learning – Rhythm Garg & Linden Li, Applied Compute
+1012	CEvIs9y1uog	16	Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic
+1013	7Dtu2bilcFs	24	2026: The Year The IDE Died — Steve Yegge & Gene Kim, Authors, Vibe Coding
+1014	hwCmfThIiS4	83	VoiceVision RAG - Integrating Visual Document Intelligence with Voice Response — Suman Debnath, AWS
+1015	TnSGx36Ly0Q	16	Government Agents: AI Agents Meet Tough Regulations — Mark Myshatyn, Los Alamos National Lab
+1016	wVl6ZjELpBk	17	Future-Proof Coding Agents – Bill Chen & Brian Fioca, OpenAI
+1017	aqW68Is_Kj4	13	Katelyn Lesse – Evolving Claude APIs for Agents, Anthropic
+1018	rmvDxxNubIg	20	No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer
+1019	HN-F-OQe6j0	25	Defying Gravity - Kevin Hou, Google DeepMind
+1020	fL1iJHtl51Q	15	Building Cursor Composer – Lee Robinson, Cursor
+1021	xAfp-znTRx8	65	Music from AIE Code Summit - Instrumentals
+1022	zfvEMNmVlNY	17	The Unbearable Lightness of Agent Optimization — Alberto Romero, Jointly
+1023	zMXKhhwiCIc	14	Backlog.md: Terminal Kanban Board for Managing Tasks with AI Agents — Alex Gavrilescu, Funstage
+1024	qqXdLf3wy1E	17	Agents are Robots Too: What Self-Driving Taught Me About Building Agents — Jesse Hu, Abundant
+1025	qLqttdO33UM	36	Vision: Zero Bugs — Johann Schleier-Smith, Temporal
+1026	q2nHsJVy4FE	17	Compilers in the Age of LLMs — Yusuf Olokoba, Muna
+1027	kWOQS3XPZ10	20	Developing Taste in Coding Agents: Applied Meta Neuro-Symbolic RL — Ahmad Awais, CommandCode
+1028	flf_IKnFYnE	22	From Stateless Nightmares to Durable Agents — Samuel Colvin, Pydantic
+1029	fh9LgKXBGnQ	5	Enterprise Deep Research: The Next Killer App for Enterprise AI — Ofer Mendelevitch, Vectara
+1030	WqZq8L-v9pA	17	What Data from 20m Pull Requests Reveal About AI Transformation — Nick Arcolano, Jellyfish
+1031	QRWdapxMdSY	27	AI Copilots for Tech Architecture: The Highest-ROI Use Case You’re Not Building — Boris B., Catio
+1032	Q5IVm_CxN2w	18	Infra that fixes itself, thanks to coding agents — Mahmoud Abdelwahab, Railway
+1033	NTBX-wxUhHs	23	Context Platform Engineering to Reduce Token Anxiety — Val Bercovici, WEKA
+1034	LLuKshphGOE	26	Context Engineering: Connecting the Dots with Graphs — Stephen Chin, Neo4j
+1035	JsKTQbT58BY	57	The Cure for the Vibe Coding Hangover — Corey J. Gallon, Rexmore
+1036	5eJqXtevlXg	13	Hacking Subagents Into Codex CLI — Brian John, Betterup
+1037	o3gmwzo-Mik	16	AI changes *Nothing* — Dax Raad, OpenCode
+1038	m6MF1OR_9kM	19	Z.ai GLM 4.6: What We Learned From 100 Million Open Source Downloads — Yuxuan Zhang, Z.ai
+1039	bCGbuyv8PMk	12	Rishabh Garg, Tesla Optimus — Challenges in High Performance Robotics Systems
+1040	12v5S1n1eOY	19	Building an Agentic Platform — Ben Kus, CTO Box
+1041	a4BV0gGmXgA	19	Five hard earned lessons about Evals — Ankur Goyal, Braintrust
+1042	h5ItAJuB3Fc	16	Perceptual Evaluations: Evals for Aesthetics — Diego Rodriguez, Krea.ai
+1043	08mH36_NVos	18	How BlackRock Builds Custom Knowledge Apps at Scale — Vaibhav Page & Infant Vasanth, BlackRock
+1044	CiMVKnX-CNI	15	Form factors for your new AI coworkers — Craig Wattrus, Flatfile
+1045	OMGPvW8TBHc	19	Fuzzing in the GenAI Era — Leonard Tang, Haize Labs
+1046	m0dxZ-NDKHo	18	Multi Agent AI and Network Knowledge Graphs for Change — Ola Mabadeje, Cisco
+1047	9AQOvT8LnMI	18	Wisdom-Driven Knowledge Augmented Generation at Scale - Chin Keong Lam, Patho AI
+1048	L8-5ezsoI5A	22	The Next Unicorns: 7 Top AI startups from the HF0 Residency
+1049	avWhreBUYF0	41	#define AI Engineer - Greg Brockman, OpenAI (ft. Jensen Huang)
+1050	MC55hdWLq4o	5	The Future of Evals - Ankur Goyal, Braintrust
+1051	IHkyFhU6JEY	13	Designing AI-Intensive Applications - swyx
+1052	jryZvCuA0Uc	19	How to look at your data — Jeff Huber (Chroma) + Jason Liu (567)
+1053	qdmxApz3EJI	19	On Engineering AI Systems that Endure The Bitter Lesson - Omar Khattab, DSPy & Databricks
+1054	L8OoYeDI_ls	15	Evals Are Not Unit Tests — Ido Pesok, Vercel v0
+1055	CQGuvf6gSrM	19	2025 is the Year of Evals! Just like 2024, and 2023, and … — John Dickerson, CEO Mozilla AI
+1056	n991Yxo1aOI	20	Vibe Coding with Confidence — Itamar Friedman, Qodo
+1057	nxuTVd7v7dg	69	Full Workshop: Realtime Voice AI — Mark Backman, Daily
+1058	IQc05eCvNYE	17	Vision AI in 2025 — Peter Robicheaux, Roboflow
+1059	-T6uZYYzkWw	14	Practical tactics to build reliable AI apps — Dmitry Kuchin, Multinear
+1060	g03m-WFEu1U	7	How to Improve your Vibe Coding — Ian Butler
+1061	Dc3qOA9WOnE	15	Vibes won't cut it — Chris Kelly, Augment Code
+1062	eOxOzcw70f0	79	Real World Development with GitHub Copilot and VS Code — Harald Kirschner, Christopher Harrison
+1063	WJjInLeaJjo	19	Building Agents at Cloud Scale — Antje Barth, AWS
+1064	3MZS5gNElZM	23	State of Startups and AI 2025 - Sarah Guo, Conviction
+1065	Dj0b_cEBHBI	19	Useful General Intelligence — Danielle Perszyk, Amazon AGI
+1066	mQ7_Zje7WKE	12	The 2025 AI Engineering Report — Barr Yaron, Amplify
+1067	8SUJEqQNClw	15	Agents vs Workflows: Why Not Both? — Sam Bhagwat, Mastra.ai
+1068	M6Vbaig1TsM	14	Why We Don’t Need More Data Centers - Dr. Jasper Zhang, Hyperbolic
+1069	2goSS66XRBk	19	Infrastructure for the Singularity — Jesse Han, Morph
+1070	Y2qc0UhDSnc	20	Hacking the Inference Pareto Frontier - Kyle Kranen, NVIDIA
+1071	IA4lZjh9sTs	26	Pipecat Cloud: Enterprise Voice Agents Built On Open Source - Kwindla Hultman Kramer, Daily
+1072	MPtCBaZn84A	61	[Full Workshop] Building Conversational AI Agents - Thor Schaeff, ElevenLabs
+1073	kDczF4wBh8s	19	From Self-driving to Autonomous Voice Agents — Brooke Hopkins, Coval
+1074	E71YtNbCFXY	16	Your realtime AI is ngmi — Sean DuBois (OpenAI), Kwindla Kramer (Daily)
+1075	1v9zBiZKlIY	27	Why ChatGPT Keeps Interrupting You — Dr. Tom Shapland, LiveKit
+1076	rD23-VZZHOo	16	Serving Voice AI at $1/hr: Open-source, LoRAs, Latency, Load Balancing - Neil Dwyer, Gabber
+1077	Gi4V8viBGYQ	20	How to defend your sites from AI bots — David Mytton, Arcjet
+1078	CCsWZ5bJlO8	20	The Unofficial Guide to Apple’s Private Cloud Compute - Jmo, CONFSEC
+1079	blmAkayzE8M	18	How to Secure Agents using OAuth — Jared Hanson (Keycard, Passport.js)
+1080	kv-QAuKWllQ	17	How we hacked YC Spring 2025 batch’s AI agents — Rene Brandel, Casco
+1081	w7IMuYsBNr8	14	OpenAI on Securing Code-Executing AI Agents — Fouad Matin (Codex, Agent Robustness)
+1082	wRJD0inpmjU	20	Evaluating AI Search: A Practical Framework for Augmented AI Systems — Quotient AI + Tavily
+1083	W1MiZChnkfA	16	Scaling Enterprise-Grade RAG: Lessons from Legal Frontier - Calvin Qi (Harvey), Chang She (Lance)
+1084	KWmkMV0FNwQ	22	Building Alice’s Brain: an AI Sales Rep that Learns Like a Human - Sherwood & Satwik, 11x
+1085	w9u11ioHGA0	20	Layering every technique in RAG, one query at a time - David Karam, Pi Labs (fmr. Google Search)
+1086	xnXqpUW_Kp8	18	Building a Smarter AI Agent with Neural RAG - Will Bryk, Exa.ai
+1087	jxrGodnopHo	40	[Full Workshop] Building Metrics that actually work — David Karam, Pi Labs (fmr Google Search)
+1088	MRM7oA3JsFs	19	Make your LLM app a Domain Expert: How to Build an Expert System — Christopher Lovejoy, Anterior
+1089	PthmdT92qNg	19	Shipping Products When You Don't Know What they Can Do — Ben Stein, Teammates
+1090	mHzJhXppwUA	16	Shipping something to someone always wins — Kenneth Auchenberg (ex. Stripe, VSCode)
+1091	xzJdSi2Tsqw	18	Why your product needs an AI product manager, and why it should be you — James Lowe, i.AI
+1092	yG5d5UaGz1M	25	Everything is ugly, so go build something that isn't — Raiza Martin, Huxe (ex NotebookLM)
+1093	UG9IAdmi2Dg	19	Building the platform for agent coordination — Tom Moor, Linear
+1094	mWKYvT9Lc50	17	What Is a Humanoid Foundation Model? An Introduction to GR00T N1 - Annika & Aastha
+1095	wNH3q9pqn0U	18	Real-time Experiments with an AI Co-Scientist - Stefania Druga, fmr. Google Deepmind
+1096	1izYWsokr9s	15	Scaling AI Agents Without Breaking Reliability — Preeti Somal, Temporal
+1097	Fzb1a24hF-o	81	Ship Agents that Ship: A Hands-On Workshop - Kyle Penfound, Jeremy Adams, Dagger
+1098	YYNXFsUutbM	34	The AI Engineer’s Guide to Raising VC — Dani Grant (Jam), Chelcie Taylor (Notable)
+1099	89NuzmKokIk	32	Strategies for LLM Evals (GuideLLM, lm-eval-harness, OpenAI Evals Workshop) — Taylor Jordan Smith
+1100	6AVMHZPjpTQ	21	Why you should care about AI interpretability - Mark Bissell, Goodfire AI
+1101	4Xe_iMYxBQc	108	Information Retrieval from the Ground Up - Philipp Krenn, Elastic
+1102	Ahtaha9fEM0	43	Introduction to LLM serving with SGLang - Philip Kiely and Yineng Zhang, Baseten
+1103	iS9YFW28XyM	17	Waymo's EMMA: Teaching Cars to Think - Jyh Jing Hwang, Waymo
+1104	cGLa8DsOYdk	18	Robotics: why now? - Quan Vuong and Jost Tobias Springberg, Physical Intelligence
+1105	wXVvfFMTyzY	83	A2A & MCP Workshop: Automating Business Processes with LLMs — Damien Murphy, Bench
+1106	DdaAABdAqZY	59	Piloting agents in GitHub Copilot - Christopher Harrison, Microsoft
+1107	iheWKg2Tkrk	16	Ship Production Software in Minutes, Not Months — Eno Reyes, Factory
+1108	x_1EumTaXeE	17	Beyond the Prototype: Using AI to Write High-Quality Code - Josh Albrecht, Imbue
+1109	o_hhkJtlbSs	16	Software Development Agents: What Works and What Doesn't - Robert Brennan, OpenHands
+1110	MI83buT_23o	16	Devin 2.0 and the Future of SWE - Scott Wu, Cognition
+1111	X4BwOu0GWb8	13	Your Coding Agent Just Got Cloned And Your Brain Isn't Ready - Rustin Banks, Google Jules
+1112	9k3xPh-40mo	53	Latent Space Paper Club: AIEWF Special Edition (Test of Time, DeepSeek R1/V3) — VIbhu Sapra
+1113	o_LRtAomJCs	12	Human seeded Evals — Samuel Colvin, Pydantic
+1114	eSvXbb2EBYc	18	Building AI Products That Actually Work — Ben Hylak (Raindrop), Sid Bendre (Oleve)
+1115	C3geUfBR2js	18	Rise of the AI Architect — Clay Bavor, Cofounder, Sierra w/ Alessio Fanelli
+1116	TquUsN1QsWs	18	AI That Pays: Lessons from Revenue Cycle — Nathan Wan, Ensemble Health
+1117	SbUxRluVRwk	17	Structuring a modern AI team — Denys Linkov, Wisedocs
+1118	3WV1vT0B0cg	16	The Rise of Open Models in the Enterprise — Amir Haghighat, Baseten
+1119	Zniw5c9_jx8	19	Mentoring the Machine — Eric Hou, Augment Code
+1120	R30col3UPUg	15	Building Applications with AI Agents — Michael Albada, Microsoft
+1121	e9sLVMN76qU	15	AX is the only Experience that Matters - Ivan Burazin, Daytona
+1122	hxFpUcvWPcU	19	How to build Enterprise Aware Agents - Chau Tran, Glean
+1123	6WQYLQB0odc	18	Monetizing AI — Alvaro Morales, Orb
+1124	tbDDYKRFjhk	18	Does AI Actually Boost Developer Productivity? (100k Devs Study) - Yegor Denisov-Blanch, Stanford
+1125	Lqq_LcBaJCc	16	How agents will unlock the $500B promise of AI - Donald Hruska, Retool
+1126	_zl_zimMRak	18	How Intuit uses LLMs to explain taxes to millions of taxpayers - Jaspreet Singh, Intuit
+1127	kTnfJszFxCg	20	3 ingredients for building reliable enterprise agents - Harrison Chase, LangChain/LangGraph
+1128	3YGRcgZJ3yc	19	From Hype to Habit: How We’re Building an AI-First SaaS Company—While Still Shipping the Roadmap
+1129	zlZz0mDF2eg	19	Machines of Buying and Selling Grace - Adam Behrens, New Generation
+1130	sl3icG-IjHo	15	How to Build Planning Agents without losing control - Yogendra Miraje, Factset
+1131	j_TKDweOsYE	21	Building Agents (the hard parts!) - Rita Kozlov, Cloudflare
+1132	vW8wLsb3Nnc	19	POC to PROD: Hard Lessons from 200+ Enterprise GenAI Deployments - Randall Hunt, Caylent
+1133	CB-4NKDYnRs	18	Build Dynamic Products, and Stop the AI Sideshow — Eliza Cabrera (Workday) + Jeremy Silva (Freeplay)
+1134	Wv1tAxKYLeE	17	The Billable Hour is Dead; Long Live the Billable Hour — Kevin Madura + Mo Bhasin, Alix Partners
+1135	kDEvo2__Ijg	19	From Copilot to Colleague: Trustworthy Agents for High-Stakes - Joel Hron, CTO Thomson Reuters
+1136	Zqu0VaJw3vo	6	How to Hire AI Engineers when EVERYONE is cheating with AI — Beth Glenfield, DevDay
+1137	5rMc-moNVx0	6	Stateful environments for vertical agents — Josh Purtell, Synth Labs
+1138	Kcka7rzcxLk	9	Books reimagined: AI to create new experiences for things you know — Lukasz Gandecki, TheBrain.pro
+1139	TswQeKftnaw	10	AI powered entomology: Lessons from millions of AI code reviews — Tomas Reimers, Graphite
+1140	6Tpm4m1YxHk	19	Critical AI Inference your CIO can Trust — Sahil Yadav, Hariharan Ganesan, Telemetrak
+1141	coKKKKh8Vns	9	How to run Evals at Scale: Thinking beyond Accuracy or Similarity — Muktesh Mishra, Adobe
+1142	wt8gzWR6auQ	11	Continuous Profiling for GPUs — Matthias Loibl, Polar Signals
+1143	ypyvj_56sBU	4	Top Ten Challenges to Reach AGI — Stephen Chin, Andreas Kollegger
+1144	XNneh6-eyPg	19	Practical GraphRAG: Making LLMs smarter with Knowledge Graphs — Michael, Jesus, and Stephen, Neo4j
+1145	yYxr6LdXNWM	19	Knowledge Graphs in Litigation Agents — Tom Smoker, WhyHow
+1146	XlAIgmi_Vow	15	When Vectors Break Down: Graph-Based RAG for Dense Enterprise Knowledge - Sam Julien, Writer
+1147	T5IMo5ntyhA	7	Stop Using RAG as Memory — Daniel Chalef, Zep
+1148	-tgQa8Fzf80	20	HybridRAG: A Fusion of Graph and Vector Retrieval  - Mitesh Patel, NVIDIA
+1149	1C2TdPkj6aQ	18	tldraw.computer - Steve Ruiz, tldraw
+1150	aopgVJBQC0o	16	Excalidraw: AI and Human Whiteboarding Partnership - Christopher Chedeau
+1151	BZtD0yYAgCQ	14	The Bitter Layout or: How I Learned to Love the Model Picker — Maximillian Piras, Yutori
+1152	fmZWvE7yDZo	20	UX Design Principles for Semi Autonomous Multi Agent Systems — Victor Dibia, Microsoft
+1153	AvVoJBxgSQk	15	Agentic GraphRAG: AI’s Logical Edge — Stephen Chin, Neo4j
+1154	D4Dswf-__RM	20	CIAM for AI: Authn/Authz for Agents — Michael Grinich, CEO of WorkOS
+1155	7e7eVtcygCM	20	Good design hasn’t changed with AI — John Pham, SF Compute
+1156	-OXiljTJxQU	17	Building Effective Voice Agents — Toki Sherbakov + Anoop Kotha, OpenAI
+1157	y-UGrYbJsJk	19	What every AI engineer needs to know about GPUs — Charles Frye, Modal
+1158	MBWGiWJDlSo	18	Robots as professional Chefs - Nikhil Abraham, CloudChef
+1159	OkEGJ5G3foU	162	[Full Workshop] Reinforcement Learning, Kernels, Reasoning, Quantization & Agents — Daniel Han
+1160	jQcsVk0KWiQ	19	A Taxonomy for Next-gen Reasoning — Nathan Lambert, Allen Institute (AI2) & Interconnects.ai
+1161	gEDl9C8s_-4	19	How to Train Your Agent: Building Reliable Agents with RL — Kyle Corbitt, OpenPipe
+1162	liG97YXaTSA	19	OpenThoughts: Data Recipes for Reasoning Models — Ryan Marten, Bespoke Labs
+1163	C13jiFWNuo8	20	Google Photos Magic Editor: GenAI Under the Hood of a Billion-User App - Kelvin Ma, Google Photos
+1164	EY4O9M6AsWI	19	Dream Machine: Scaling to 1m users in 4 days — Keegan McCallum, Luma AI
+1165	_FKeSzM9fPc	51	ComfyUI Full Workshop — first workshop from ComfyAnonymous himself!
+1166	huQPkrwVWwc	19	Design like Karpathy is watching — Zeke Sikelianos, Replicate
+1167	0F8mnGPUycY	18	On Curiosity — Sharif Shameem, Lexica
+1168	RkVILz06y08	14	Real world MCPs in GitHub Copilot Agent Mode — Jon Peck, Microsoft
+1169	blW-lSd5CYQ	18	The rise of the agentic economy on the shoulders of MCP — Jan Curn, Apify
+1170	bmWZk9vTze0	15	MCP is all you need — Samuel Colvin, Pydantic
+1171	ExeD-8gFUMM	14	Full Spec MCP: Hidden Capabilities of the MCP spec — Harald Kirschner, Microsoft/VSCode
+1172	HOYLZ7IVgJo	17	Shipping an Enterprise Voice AI Agent in 100 Days - Peter Bar, Intercom Fin
+1173	P370D8Kmlkw	17	The State of Generative Media - Gorkem Yurtseven, FAL
+1174	LxQsQ3vZDqo	22	Teaching Gemini to Speak YouTube: Adapting LLMs for Video Recommendations to 2B+DAU - Devansh Tandon
+1175	PjaVHm_3Ljg	21	Transforming search and discovery using LLMs — Tejaswi & Vinesh, Instacart
+1176	AbZ4IYGbfpQ	22	Netflix's Big Bet: One model to rule recommendations: Yesu Feng, Netflix
+1177	U0S6CfzAY5c	22	360Brew: LLM-based Personalized Ranking and Recommendation - Hamed and Maziar, LinkedIn AI
+1178	XdAWgO11zuk	18	What We Learned from Using LLMs in Pinterest — Mukuntha Narayanan, Han Wang, Pinterest
+1179	3XmFPwjG8pg	18	Measuring AGI: Interactive Reasoning Benchmarks for ARC-AGI-3 — Greg Kamradt, ARC Prize Foundation
+1180	QluDzKVfp6A	19	RL for Autonomous Coding — Aakanksha Chowdhery, Reflection.ai
+1181	2vlCqD6igVA	20	Recsys Keynote: Improving Recommendation Systems & Search in the Age of LLMs - Eugene Yan, Amazon
+1182	W3khHzajE04	15	Benchmarks Are Memes: How What We Measure Shapes AI—and Us - Alex Duffy, Every.to
+1183	K-iYKDMFKhE	17	Small AI Teams with Huge Impact — Vik Paruchuri, Datalab
+1184	q8zoXAbmJdI	18	Rethinking Team Building: how a 30-person Startup serves 50 Million Users — Grant Lee, Gamma
+1185	Qw9P1zvCupE	12	Building a 10 person unicorn - Max Brodeur-Urbas, Gumloop
+1186	gcseUQJ6Gbg	18	Using OSS models to build AI apps with millions of users — Hassan El Mghari
+1187	s8RM8uYxkoY	17	Bolt.new: How we scaled $0-20m ARR in 60 days, with 15 people — Eric Simons, Bolt
+1188	_BRhRh7mOX0	121	Prompt Engineering and AI Red Teaming — Sander Schulhoff, HackAPrompt/LearnPrompting
+1189	1MVh05GDydE	14	Survive the AI Knife Fight: Building Products That Win — Brian Balfour, Reforge
+1190	AXMdSqdoGHM	58	Automating Escrow with USDC and AI - Corey Cooper, Circle
+1191	ZuiJjkbX0Og	101	How LLMs work for Web Devs: GPT in 600 lines of Vanilla JS - Ishan Anand
+1192	FWlRHPZWyHE	111	[Workshop] AI Pipelines and Agents in Pure TypeScript with Mastra.ai — Nick Nisi, Zack Proser
+1193	zK9lYrLbjSg	104	AI Engineering with the Google Gemini 2.5 Model Family - Philipp Schmid, Google DeepMind
+1194	8rABwKRsec4	21	The New Code — Sean Grove, OpenAI
+1195	L6_NiGIEXZQ	18	Production software keeps breaking and it will only get worse — Anish Agarwal, Traversal.ai
+1196	8EQo4J2BWKw	18	Thinking Deeper in Gemini — Jack Rae, Google DeepMind
+1197	wE1ZCmCLP5g	11	A year of Gemini progress + what comes next — Logan Kilpatrick, Google DeepMind
+1198	YpY83-kA7Bo	18	2025 in LLMs so far, illustrated by Pelicans on Bicycles — Simon Willison
+1199	sRpqPgKeXNk	17	Trends Across the AI Frontier — George Cameron, ArtificialAnalysis.ai
+1200	PbHm2qKnu10	19	Training Agentic Reasoners — Will Brown, Prime Intellect
+1201	P_uhFGH4J9Y	18	New York Times' Connections: A Case Study on NLP in Word Games — Shafik Quoraishee, NYT Games
+1202	Lue8K2jqfKk	18	Claude Code & the evolution of agentic coding — Boris Cherny, Anthropic
+1203	8kMaTybvDUw	17	12-Factor Agents: Patterns of reliable LLM applications — Dex Horthy, HumanLayer
+1204	FCi4jT86gSw	16	MCP Is Not Good Yet — David Cramer, Sentry
+1205	BS92RdBvI90	19	Your Personal Open-Source Humanoid Robot for $8,999 — JX Mo, K-Scale Labs
+1206	1__V4KTv_Gw	12	The Build-Operate Divide: Bridging Product Vision and AI Operational Reality
+1207	pQz-PgA1eJw	13	The New Lean Startup — Sid Bendre, Oleve
+1208	yASxPZ-tZe0	14	Conquering Agent Chaos — Rick Blalock, Agentuity
+1209	gmTHs5T_YAE	15	Optimizing inference for voice models in production - Philip Kiely, Baseten
+1210	9iN-cPnp7xg	85	[Evals Workshop] Mastering AI Evaluation: From Playground to Production
+1211	J-9EbJBxcbg	78	Intro to GraphRAG — Zach Blumenfeld
+1212	FZoMSupg37E	18	Securing Agents with Open Standards — Bobby Tiernay and Kam Sween, Auth0
+1213	F_RyElT_gJk	35	The emerging skillset of wielding coding agents — Beyang Liu, Sourcegraph / Amp
+1214	px2e2OOS2Sk	14	Agents, Access, and the Future of Machine Identity — Nick Nisi (WorkOS) + Lizzie Siegle (Cloudflare)
+1215	blrovBxxN9o	16	Turning Fails into Features: Zapier’s Hard-Won Eval Lessons — Rafal Willinski, Vitor Balocco, Zapier
+1216	iXhba366fQc	85	Building voice agents with OpenAI — Dominik Kundel, OpenAI
+1217	bUBF5V6oDKw	23	Containing Agent Chaos — Solomon Hykes, Dagger
+1218	bk0TmxoZlUY	48	Evals 101 — Doug Guthrie, Braintrust
+1219	jJ45Yz1lJao	5	Why should anyone care about Evals? — Manu Goyal, Braintrust
+1220	spvXj9tnWAQ	24	Engineering Better Evals: Scalable LLM Evaluation Pipelines That Work — Dat Ngo, Aman Khan, Arize
+1221	6NIr_cYPglk	15	To the moon! Navigating deep context in legacy code with Augment Agent — Forrest Brazeal, Matt Ball
+1222	knH3fmGAteQ	17	Serving Voice AI at Scale — Arjun Desai (Cartesia) & Rohit Talluri (AWS)
+1223	HT4l0DeP69I	19	Ship it! Building Production Ready Agents — Mike Chambers, AWS
+1224	Q3NreEAdKMc	14	Introducing Strands Agents, an Open Source AI Agents SDK — Suman Debnath, AWS
+1225	ROfHHJmumcc	20	Data is Your Differentiator: Building Secure and Tailored AI Systems — Mani Khanuja, AWS
+1226	6YdPI9YbjbI	103	How to build world-class AI products — Sarah Sachs (AI lead @ Notion) &  Carlos Esteban (Braintrust)
+1227	tzRvcTEapzo	53	From Mixture of Experts to Mixture of Agents with Super Fast Inference - Daniel Kim & Daria Soboleva
+1228	lArgRvBV3tQ	75	Forget RAG Pipelines—Build Production Ready Agents in 15 Mins: Nina Lopatina, Rajiv Shah, Contextual
+1229	fWY1FQwpWkY	21	Milliseconds to Magic: Real‑Time Workflows using the Gemini Live API and Pipecat
+1230	ujt0da9Z29Q	18	Realtime Conversational Video with Pipecat and Tavus — Chad Bailey and Brian Johnson, Daily & Tavus
+1231	YrUBFXa1KUY	14	Vector Search Benchmark[eting] - Philipp Krenn, Elastic
+1232	xJXm4Wcw4m8	16	Taming Rogue AI Agents with Observability-Driven Evaluation — Jim Bennett, Galileo
+1233	d9rsC6_VLoA	13	Building agent fleet architectures your CISO doesn't hate — Lou Bichard, Gitpod
+1234	H6MrR5NbTZA	5	Don’t get one-shotted: Use AI to test, review, merge, and deploy code — Tomas Reimers, Graphite
+1235	72XxWkd8Jrk	15	Effective agent design patterns in production — Laurie Voss, LlamaIndex
+1236	l614N5W60ls	22	Foundry Local: Cutting-Edge AI experiences on device with ONNX Runtime/Olive — Emma Ning, Microsoft
+1237	EAfP8pDs7h4	80	[Full Workshop] Vibe Coding at Scale: Customizing AI Assistants for Enterprise Environments
+1238	C1NivhYS1sI	22	Unlocking AI Powered DevOps Within Your Organization — Jon Peck, GitHub
+1239	i1uPAN6uW4s	15	Vibe Coding at Scale: Customizing AI Assistants for Enterprise Environments - Harald Kirshner,
+1240	tHJSZ1-ZqcA	64	The Agent Awakens: Collaborative Development with Copilot - Christopher Harrison, GitHub
+1241	JhJKgRAmfIU	19	AI Red Teaming Agent: Azure AI Foundry — Nagkumar Arkalgud & Keiji Kanazawa, Microsoft
+1242	G1hhmz6mXT0	64	Collaborating with Agents in your Software Dev Workflow - Jon Peck & Christopher Harrison, Microsoft
+1243	J4vPq2i0QzE	20	Agentic Excellence: Mastering AI Agent Evals w/ Azure AI Evaluation SDK — Cedric Vidal, Microsoft
+1244	N4vCBM5YbN0	114	Building Code First AI Agents with Azure AI Agent Service — Cedric Vidal, Microsoft
+1245	DeFF3J8T5Pk	16	How fast are LLM inference engines anyway? — Charles Frye, Modal
+1246	W_CYk2ogcDI	18	RAG in 2025: State of the Art and the Road Forward — Tengyu Ma, MongoDB (acq. Voyage AI)
+1247	pIPtpBZ6TKk	12	The State of AI Powered Search and Retrieval — Frank Liu, MongoDB (prev Voyage AI)
+1248	W2HVdB4Jbjs	17	Architecting Agent Memory: Principles, Patterns, and Best Practices — Richmond Alake, MongoDB
+1249	640KMYtxCeI	36	Building Multimodal AI Agents From Scratch — Apoorva Joshi, MongoDB
+1250	CbiR9xS2skQ	13	Why Your Agent’s Brain Needs a Playbook: Practical Wins from Using Ontologies - Jesús Barrasa, Neo4j
+1251	gsedOXz8FX4	51	Memory Masterclass: Make Your AI Agents Remember What They Do! — Mark Bain, AIUS
+1252	GGxAQVbwBL4	101	Graph Intelligence: Enhance Reasoning and Retrieval Using Graph Analytics - Alison & Andreas, Neo4j
+1253	c5qJHr3DnT4	15	GraphRAG methods to create optimized LLM context windows for Retrieval — Jonathan Larson, Microsoft
+1254	CzM3cW6FdBs	15	Agentic GraphRAG: Simplifying Retrieval Across Structured & Unstructured Data — Zach Blumenfeld
+1255	1C3sZbaxOmw	15	Revenue Engineering: How to Price (and Reprice) Your AI Product — Kshitij Grover, Orb
+1256	1nOTQsfe1RU	17	"Data readiness" is a Myth: Reliable AI with an Agentic Semantic Layer — Anushrut Gupta, PromptQL
+1257	vRFqbEzzDsI	52	Building Agentic Applications w/ Heroku Managed Inference and Agents — Julián Duque & Anush Dsouza
+1258	KJ9eZYTWS1Y	14	Events are the Wrong Abstraction for Your AI Agents - Mason Egger, Temporal.io
+1259	jvKf6zXrNO4	14	Prompt Engineering is Dead — Nir Gazit, Traceloop
+1260	jUv5WSPo9fk	13	The Eyes Are The (Context) Window to The Soul: How Windsurf Gets to Know You — Sam Fertig, Windsurf
+1261	W_5tzQY-hVs	15	Mastering Engineering Flow with Windsurf - Eashan Sinha, Windsurf
+1262	0MqYA52iWQU	13	(possible dupe but better sound) What does Enterprise Ready MCP mean? — Tobin South, WorkOS
+1263	WXy8Yy9xGss	14	CI in the Era of AI: From Unit Tests to Stochastic Evals — Nathan Sobo, Zed
+1264	84Vtz2IL1Ug	18	Fun stories from building OpenRouter and where all this is going - Alex Atallah, OpenRouter
+1265	jVGCulhBRZI	17	Building AI Agents that actually automate Knowledge Work - Jerry Liu, LlamaIndex
+1266	JfaLQqfXqPA	106	RFT, DPO, SFT: Fine-tuning with OpenAI — Ilan Bigio, OpenAI
+1267	JVuNPL5QO8Q	16	Windsurf everywhere, doing everything, all at once - Kevin Hou, Windsurf
+1268	sn79oS4MZFI	116	Case Study + Deep Dive: Telemedicine Support Agents with LangGraph/MCP - Dan Mason
+1269	hlcAZ2lX_ZI	20	Veo 3 for Developers — Paige Bailey, Google DeepMind
+1270	wFTVEDYVJT0	86	Building Agents with Amazon Nova Act and MCP - Du'An Lightfoot, Amazon (Full Workshop)
+1271	YRGjll7uu5w	17	The Web Browser Is All You Need - Paul Klein IV, Browserbase
+1272	PHBGhUKAM-w	20	Building Protected MCP Servers — Den Delimarsky and Julia Kasper, MCP Steering Committee & Microsoft
+1273	Lcqat4iP_lE	16	The State of MCP observability: Observable.tools — Alex Volkov and Benjamin Eckel, W&B and Dylibso
+1274	Zz4QjZsYWK0	18	The Geopolitics of AI Infrastructure - Dylan Patel, SemiAnalysis
+1275	0NHCyq8bBcM	15	Remote MCPs: What we learned from shipping — John Welsh, Anthropic
+1276	x-8pBqWiTzk	17	MCP: Origins and Requests For Startups — Theodora Chu, Model Context Protocol PM, Anthropic
+1277	n6wHJDqlS1I	24	How to Build Trustworthy AI — Allie Howe
+1278	uFPAtKIN-FQ	18	Exposing Agents as MCP servers with mcp-agent: Sarmad Qadri
+1279	utxVvGJ4bcg	13	Supercharging developer workflow with Amazon Q Developer - Vikash Agrawal
+1280	lp0pswT_FEI	6	Just do it. (let your tools think for themselves) - Robert Chandler
+1281	Qvp9vw4jJQ8	14	Break It 'Til You Make It: Building the Self-Improving Stack for AI Agents - Aparna Dhinakaran
+1282	J3oJqan2Gv8	28	MCPs are Boring (or: Why we are losing the Sparkle of LLMs) - Manuel Odendahl
+1283	5s6Q-y42ZZA	27	The Many Ends of Programming - Ray Myers
+1284	3YRrBFeQ1aw	5	Why Bolt.new Won and Most DevTools AI Pivots Failed - Victoria Melnikova
+1285	2Jom-4Brg6Q	10	Beyond Conversation: Why Documents Transform Natural Language into Code - Filip Kozera
+1286	9u6xvcNJaxc	14	The 4 Patterns of AI Native Development — Patrick Debois
+1287	ZB7l4uxW3Yo	27	Breaking the Chain: Agent Continuations for Resumable AI Workflows - Greg Benson
+1288	tOou_GJ9Ddk	7	Are MCPs Overhyped? A Rant about MCPs — Henry Mao, Smithery
+1289	fcPUqxfrE6Y	27	Why the Best AI Agents Are Built Without Frameworks (Primitives over Frameworks) — Ahmad Awais, CHAI
+1290	A0PxE39xaMc	43	GPU-less, Trust-less, Limit-less: Reimagining the Confidential AI Cloud - Mike Bursell
+1291	9mzfioh1Zag	26	Grounded Reasoning Systems for Cloud Architecture - Iman Makaremi
+1292	0ZPAvzhpGjw	20	The Agent Native Company — Rick Blalock, Agentuity
+1293	y9YQc9a3gNw	16	The Voice-First AI Overlay: Designing Conversational Co-Pilots - Gregory Bruss
+1294	wsFd22SL1s8	40	Arrakis: How To Build An AI Sandbox From Scratch - Abhishek Bhardwaj, OpenAI
+1295	wHhlvcQgi9M	25	7 Habits of Highly Effective Generative AI Evaluations - Justin Muller
+1296	wAQK7O3WGEE	18	Agents reported thousands of bugs, how many were real? - Ian Butler and Nick Gregory
+1297	u825uxb7LnA	20	The Coherence Trap: Why LLMs Feel Smart (But Aren’t Thinking) - Travis Frisinger
+1298	tYCu_57jzL8	32	The Knowledge Graph Mullet: Trimming GraphRAG Complexity - William Lyon
+1299	sXXl3YMU7ZI	7	Building Reliable Support Agents Using the Effect Typescript Library - Michael Fester
+1300	pSqpC7fFLZA	8	The Robots are coming for your job, and that's okay - Elmer Thomas and Maria Bermudez
+1301	nnktgWtfJHE	16	Blender MCP and The Future Of Creative Tools - Siddharth Ahuja
+1302	d7ds6m7fbqg	28	Agentic Enterprise - What your CEO must know about AI -  Hubert Misztela
+1303	aDj9sY2RoG8	16	The End of Awkward AI Transcriptions - Travis Bartley and Myungjong Kim
+1304	_-oIuRH4oGA	13	How agents broke app-level infrastructure - Evan Boyle
+1305	Ywl4LsvHKzU	10	RAG Evaluation Is Broken! Here's Why (And How to Fix It) - Yuval Belfer and Niv Granot
+1306	UcW_s4BmuD0	17	The Demo I Wish I'd Had: OpenAI's Agents SDK... serverless! - Brook Riggio
+1307	RVN9HWKmkNU	14	Will Agent evaluation via MCP Stabilize Agent Networks? - Ari Heljakka
+1308	Nqb7JTx0Pqo	35	MCP Agent Fine tuning Workshop - Ronan McGovern
+1309	HIGpxVjGFBw	11	From PM at Stripe to Building an AI startup, a recent founder's journey - Mounir Mouawad
+1310	Ghc-qalQFLw	9	My AI Thinks I'm Eating My Feelings (and Other Nutritional Insights) - Rami Alhamad
+1311	bbq0b_FpYEY	29	Rust is the language of the AGI - Michael Yuan
+1312	Th5e4h-oVmc	7	Real AI Agents Need Planning, Not Just Prompting - Yuval Belfer
+1313	Djv8Sp11UjI	21	The Current State of Browser Agents - Jerry Wu and Wyatt Marshall
+1314	CXsbjcrf_5g	34	Text-to-Speech Data Preparation and Fine-tuning Workshop - Ronan McGovern
+1315	8D_VdU6DBhI	12	Invisible Users, Invisible Interfaces: Accelerating Design Iteration with AI Simulation - Alex Liss
+1316	2CXn-CByNoo	18	The RAG Stack We Landed On After 37 Fails - Jonathan Fernandes
+1317	0uj9lMI-sIo	24	Luminal - Search-Based Deep Learning Compilers - Joe Fioti
+1318	EnT4Wej5M5k	11	The Benchmarks Game: Why It's Rigged and How You Can (Really) Win - Darius Emrani
+1319	DjUIecgpYAo	10	Stop Ordering AI Takeout  A Cookbook for Winning When You Build In House - Jan Siml
+1320	Bf71xMwd-Y0	25	Buy Now, Maybe Pay Later: Dealing with Prompt-Tax While Staying at the Frontier - Andrew Thomspson
+1321	eD_6jP1fkKs	26	Unlocking Africa's Potential with AI — Thabang Ledwaba
+1322	dvft0Gp9sEE	9	Analyzing 10,000 Sales Calls With AI In 2 Weeks — Charlie Guo
+1323	EyZiAp0pelw	19	Letting AI Interface with your App with MCP — Kent C Dodds
+1324	y6L5RkEqQ8g	5	ChatGPT is poorly designed. So I fixed it
+1325	6lTxD_oUjXQ	16	Effective AI Agents Need Data Flywheels, Not The Next Biggest LLM –  Sylendran Arunagiri, NVIDIA
+1326	1cQlnfwmIdU	5	open-rag-eval: RAG Evaluation without "golden" answers — Ofer Mendelevitch, Vectara
+1327	0tVu-V3_fFw	12	Designing AI To Scale Human Thought — Jun Yu Tan, Tusk
+1328	b0xlsQ_6wUQ	25	The Future of Qwen: A Generalist Agent Model — Junyang Lin, Alibaba Qwen
+1329	1XvN5EBDnDw	24	Creating Agents that Co-Create — Karina Nguyen, OpenAI
+1330	3j1dHivahFQ	23	How to Build Your Own AI Data Center in 2025 — Paul Gilbert, Arista Networks
+1331	KUEmEb71vzQ	102	Function Calling is All You Need — Full Workshop, with Ilan Bigio of OpenAI
+1332	OC04sP_QgTI	15	Ensure AI Agents Work: Evaluation Frameworks for Scaling Success — Aparna Dhinkaran, CEO Arize
+1333	xq9sz5MksVI	14	The missing pieces of workflow automation — Shirsha Chaudhuri, Thomson Reuters Labs
+1334	pPvoLjYj_mY	12	Evaluating Domain Specific LLMs for Real World Finance — Waseem Alshikh, Writer
+1335	VZzUhELgYk4	16	The Devops Engineer Who Never Sleeps — Diamond Bishop, Datadog
+1336	Iw_3cRf3lnM	17	Self Coding Agents — Colin Flaherty, Augment Code
+1337	kDlqpN1JyIw	59	Vercel AI SDK Masterclass: From Fundamentals to Deep Research
+1338	BWqB6aatreE	22	Frontier Feud: Anthropic, Google DeepMind, Meta FAIR, Thinking Machines — Barr Yaron, Amplify
+1339	G7aSH6N7qY4	18	AI + Security & Safety — Don Bosco Durai
+1340	E0k9Ppq6yXY	79	Stateful Agents — Full Workshop with Charles Packer of Letta and MemGPT
+1341	2p2ErKRELHM	19	Voice Agent Engineering — Nik Caryotakis, SuperDial
+1342	d5EltXhbcfA	20	Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil
+1343	n9rjuBuShko	17	Building LinkedIn's GenAI Platform — Xiaofeng Wang
+1344	q_ixa5EW8DY	20	Insights on Building AI Teams — Heath Black, SignalFire
+1345	ySYLsoAhXmg	21	AI Engineers: The Next Generation — Stefania Druga, Google Gemini
+1346	89aQ7T6cMwA	17	How to Fail at AI Strategy: Hamel Husain & Greg Ceccarelli
+1347	VhPfM_aGBVc	20	Anthropic in the Enterprise — Alexander Bricken & Joe Bayley
+1348	zM9RYqCcioM	18	Finetuning: 500m AI agents in production with 2 engineers — Mustafa Ali & Kyle Corbitt
+1349	0vBKv9yAQi4	18	The Agent Development Life Cycle — Zack Reneau-Wedeen, Sierra
+1350	kPL-6-9MVyA	16	RAG Agents in Prod: 10 Lessons We Learned — Douwe Kiela, creator of RAG
+1351	MWTJIAwAAnk	21	Trust, but Verify: Knowledge Agents for Finance Workflows - Mike Conover
+1352	UXOLprPvr-0	20	Building AI Agents with Real ROI in the Enterprise SDLC: Bruno (Booking.com) & Beyang (Sourcegraph)
+1353	OpVkWc3YnFc	20	Anchoring Enterprise GenAI with Knowledge Graphs: Jonathan Lowe (Pfizer), Stephen Chin (Neo4j)
+1354	jMoAaZP_Kkw	20	Personal, Local, Private AI Agents: Soumith Chintala
+1355	D7_ipDqhtwk	15	How We Build Effective Agents: Barry Zhang, Anthropic
+1356	b2GqTDWtg6s	19	Scaling Agents for Gen AI Products - Anju Kambadur, Bloomberg Head of AI Engineering
+1357	0ML7ZLMdcl4	16	AI Engineering at Jane Street - John Crepezzi
+1358	eJOjdjO45Sc	15	How Deep Research Works - Mukund Sridhar & Aarush Selvan, Google DeepMind
+1359	5N33E9tC400	11	Why Agent Engineering — swyx
+1360	-rsTkYgnNzM	16	Rethinking how we Scaffold AI Agents - Rahul Sengottuvelu, Ramp
+1361	HS5a8VIKsvA	17	Navigating AI’s Frontier in 2025 - Grace Isford, Lux Capital
+1362	bVNNvWq6dKo	20	How Windsurf writes 90% of your code with an Agentic IDE - Kevin Hou, Windsurf
+1363	JIsgyk0Paic	18	Reinforcement Learning for Agents - Will Brown, ML Researcher at Morgan Stanley
+1364	joHR2pmxDQE	16	OpenAI for VP's of AI + Advice for Building Agents
+1365	kQmXtrmQ5Zg	104	Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic
+1366	U3MVU6JpocU	29	AI Agents, Meet Test Driven Development
+1367	wJwTlvb_TSo	28	WTF do people use Open Models for??
+1368	r0AG44qYKsI	5	This video was edited with AI agent. But how?
+1369	pzmbleiOfCM	18	Voice Agents: the good, the bad, and the ugly
+1370	In7K-4JZKR4	20	The Price of Intelligence - AI Agent Pricing in 2025
+1371	2cEGQEllBGc	5	Don't just slap on a chatbot: building AI that works before you ask
+1372	kjSGc7uwDo8	17	Beyond APIs: How AI Web Agents Are Automating the "Long Tail" of Knowledge Work
+1373	y2Drx0SDZLo	13	Agent Evals: Finally, With The Map
+1374	cZ5ZJy19KMo	12	Mission-Critical Evals at Scale (Learnings from 100k medical decisions)
+1375	3jwClx0Ft2E	18	Your Evals Are Meaningless (And Here’s How to Fix Them)
+1376	KVgbERRPU4M	9	OpenLLMetry is all you need
+1377	_pBfv1rbLBU	7	Privacy First Enterprise AI: Building AI Agents that Never Leave Your Security Boundary
+1378	VTJHR7rQ2KI	10	Stop Guessing: Build Robust AI with Layered CoT
+1379	UOsOfLnAX3Y	39	How to Improve Your Agents: Academic Lit Review
+1380	Hp4MzVTXcKw	8	The Model Isn’t Wrong—You’re Just Bad at Prompting
+1381	zuMw0pkPXpU	25	Tool Calling Is Not Just Plumbing for AI Agents — Roy Derks
+1382	ya_9_niq2as	12	Your LLM Ran Out of Knowledge — Now What?
+1383	xzXdLRUyjUg	19	Lets Build An Agent from Scratch — Kam Lasater
+1384	62U6FLUCPWs	15	The Hidden Costs of Building Your Own RAG Stack — Ofer Vectara
+1385	OD13PiXw60o	17	Building Multi agent Systems with Finite State Machines
+1386	R2VfIjuWhgw	11	Where AI is superhuman: The right jobs to automate with LLMs
+1387	MExbNNG_VcI	20	Your AI Agent Isn't an Engineer: The Art of Thoughtful Anthropomorphism
+1388	FpJ9dPe1qYQ	28	Reverse Conway's law and GenAI: How agents will take over the organisation - Patrick Debois
+1389	EUHx5ooJHuQ	8	How Coding Agents change Software Development Forever - Hailong Zhang
+1390	ro5HkZvzfiQ	26	The LLM Triangle: Engineering Principles for Robust AI Applications - Almog Baku:
+1391	YYcNm2RexnY	33	Lessons from building GenAI based applications — Juan Peredo
+1392	4J8-D0sgU9A	18	Cohere: Building enterprise LLM agents that work (Shaan Desai)
+1393	7MiFIhlkBoE	17	Patrick Dougherty: How to Build AI Agents that Actually Work
+1394	qeDPKbWjsuk	21	Keynote: The AI developer experience doesn't have to suck – why and how we built Modal
+1395	D6v5rlqUIc8	28	Keynote: Why people think "agent" is a buzzword but it isn't
+1396	lG_8rgQqxfc	18	Personality Driven Development: Exploring the Frontier of Agents with Attitude
+1397	IAdZxqjZ45U	19	Optimizing LLMs in Insurance with DSPy: Jeronim Morina
+1398	ePMvfa8vgL8	18	Customized, production ready inference with open source models: Dmytro (Dima) Dzhulgakov
+1399	1B9i7FBsRVQ	18	Claude plays Minecraft!
+1400	ckLXb15BnM8	18	The Adversarial Path to the Personal Assistant: Sumit Agarwal
+1401	of-SV35YqvY	16	Training Albatross  An Expert Finance LLM: Leo Pekelis
+1402	_2tZaDs-w5s	21	RAG at scale: production ready GenAI apps with Azure AI Search
+1403	tQTB4MU_z8w	17	Accelerating Mixture of Experts Training With Rail Optimized InfiniBand Networking in Crusoe Cloud
+1404	gFyBdBm0AGo	18	System Design for Next-Gen Frontier Models — Dylan Patel, SemiAnalysis
+1405	CoaL4JZKsWI	54	AI Music Generation, From Prompt to Production: Phlo Young
+1406	heYmh_lsX5s	13	Giving a Voice to AI Agents: Scott Stephenson, CEO, Deepgram
+1407	dRQHikOrH2A	20	How to build the world's fastest voice bot: Kwindla Hultman Kramer
+1408	Xmkl27AM2VQ	16	Unveiling the latest Gemma model advancements: Kathleen Kenealy
+1409	zHYQZFy0UVk	6	Fine tune 20 Llama Models in 5 Minutes: Santosh Radha
+1410	-hYqt8M9u_M	18	The GenAI Maturity Curve or  You Probably Don't Need Fine Tuning: Kyle Corbitt
+1411	idDnpGqJd80	50	Building an AI assistant that makes phone calls [Convex Workshop]
+1412	2Wtq2GvUicw	53	LLM Quality Optimization Bootcamp: Thierry Moreau and Pedro Torruella
+1413	GVbPiq3Pet0	25	Building security around ML: Dr. Andrew Davis
+1414	utTqdQpe39A	23	GitHub's AI Powered Security Platform: Sarah Khalife
+1415	n0qemluQDtQ	18	Agentic Workflows on Vertex AI: Rukma Sen
+1416	LJa1SjCkYas	20	Insights from Snorkel AI running Azure AI Infrastructure: Humza Iqbal and Lachlan Ainley
+1417	2Ey275TX4ZU	13	RAG and the MongoDB Document Model: Ben Flast
+1418	1oySeF37SZc	18	GitHub Next Explorations: Rahul Pandita
+1419	z_Xh2MzqKDM	60	[Full Workshop] Llama 3 at 1,000 tok/s on the SambaNova AI Platform
+1420	sKiTUuEV1rw	79	[Full Workshop from Microsoft] Github Copilot - The World's Most Widely Adopted AI Developer Tool
+1421	k0VIgKAUkP4	108	[Full Workshop] How to add secure code interpreting in your AI app: Vasek Mlejnsky
+1422	x8HbIJh2wpQ	5	Substrate Launch: the API for modular AI
+1423	uhoPM-ABuV0	29	GitHub Copilot: The World's Most Widely Adopted AI Developer Tool
+1424	T60Tj25J4Zw	117	Build, Evaluate and Deploy a RAG-Based Retail Copilot with Azure AI: Cedric Vidal and David Smith
+1425	nbZzSC5A6hs	18	Lessons from the Trenches: Building LLM Evals That Work IRL: Aparna Dhinkaran
+1426	gL9kfxt6uo0	23	Accelerate your AI journey with Azure AI model catalog: Sharmila Chokalingam
+1427	a0WvaMRZ9hc	63	AI Templates: Gabriela and Aishwarya
+1428	YcOrV-TLNyQ	28	Multi model multimodal and multi agent innovations in Azure AI: Cedric Vidal
+1429	R3hTescenDw	19	Which Jobs Can Be Replaced Today:  Fryderyk Wiatrowski and Peter Albert
+1430	NjNEdjDvKu8	24	Creating and scaling your own custom copilots with Azure AI Studio: Hanchi Wang
+1431	Ju9PeKEKb24	5	Ionic Launch: Opening the economy to AI agents
+1432	8RbTZl7bs5U	6	EyeLevel Launch: Your RAG is Tripping, Here's the Real Reason Why
+1433	wWRRs2zBr5I	3	The Rise of the AI Software Engineer: Jesse Han
+1434	pj_hKFhnJCw	7	How to evaluate a model for your use case: Emmanuel Turlay
+1435	pijYURicI1Y	11	Building efficient hybrid context query for LLM grounding: Simrat Hanspal
+1436	fiXjTif1nS4	9	Best Practices for Evaluating Large Language Model Applications with llmeval: Niklas Nielsen
+1437	PNjMwdCo_YM	5	BotDojo Launch: Enhancing AI Assistants with Evaluations and Synthetic Data
+1438	LksXn4CLC0g	9	No-code fine-tuning: Mark Hennings
+1439	7AYUCAuFYeA	5	Prompt Engineering Tactics: Dan Cleary
+1440	3E7VAZaTG9M	22	Scaling AI in Education: A Khanmigo case study: Shawn Jansepar
+1441	u3NofYYstaY	16	Cohere for VPs of AI: Vivek Muppalla
+1442	9tvJ_GYJA-o	33	Mastering LLM Inference Optimization From Theory to Cost Effective Deployment: Mark Moyou
+1443	IbJ40EwaNlM	16	Navigating Challenges and Technical Debt in LLMs Deployment: Ahmed Menshawy
+1444	jdeMJJ_oNYg	34	LLM Safeguards: Security Privacy Compliance Anti Hallucination: Daniel Whitenack
+1445	AVjrkXGnF2M	20	Cooking with fire without burning down the kitchen: Dominik Kundel
+1446	mpzktdYTcdE	28	E-Values Evaluating the Values of AI: Sheila Gulati and Nischal Nadhamuni
+1447	IxXMKT2FDRk	29	Hiring & Building an AI Engineering Team: Dr. Bryan Bischof
+1448	KJsUHnwSvTY	26	RAG for VPs of AI: Jerry Liu
+1449	5qNXdLbEdew	28	AI Platform Engineering: Patrick Debois
+1450	khcMErjUB8k	20	Real ROI: Lessons from Enterprises that have already succeeded with LLMs at Scale: Raza Habib
+1451	gWLVu9OGvBg	23	Understanding AI Stakes to Break Production Code: Philip Rathle
+1452	0oTlgBfzNJ0	25	The ROI of AI: Why you need Eval Framework - Beyang Liu
+1453	kwnCvA9l-TY	14	AI Frontiers in Trust and Safety  Combatting Multifaceted Harm on Tinder at Scale: Vibhor Kumar
+1454	prttz9_1XDc	18	Enhancing Quality and Security in CI: Gunjan Patel
+1455	OrtBEBLMXdM	18	Iterating on LLM apps at scale  Learnings from Discord: Ian Webster
+1456	AUuktOQPWYg	18	Decoding Mistral AI's Large Language Models: Devendra Chaplot
+1457	Up6WVA07QdE	18	The AI emperor has no DAUs  why most devs still don't use code AI: Quinn Slack
+1458	Yyg_BoeB2LU	17	A Practical Guide to Efficient AI: Shelby Heinecke
+1459	T7sxvrJLJ14	19	Moondream: how does a tiny vision model slap so hard? — Vikhyat Korrapati
+1460	DId2KP8Ykz4	18	Navigating RAG Optimization with an Evaluation Driven Compass: Atita Arora and Deanna Emery
+1461	fOtTHWeU6B8	14	How Zapier Builds AI Products and Features with the Help of Braintrust: Ankur Goyal & Olmo Maldonado
+1462	42q8OmAF_Gw	21	What It Actually Takes to Deploy GenAI Applications to Enterprises: Arjun Bansal and Trey Doig
+1463	2DyHW23L6Cs	99	Knowledge Graphs & GraphRAG: Techniques for Building Effective GenAI Applications: Zach Blumenthal
+1464	eDr0m6R7fI4	10	AI Engineering Without Borders — swyx
+1465	U9DPRZ0lSIQ	14	State Space Models for Realtime Multimodal Intelligence: Karan Goel
+1466	apZXpgU_klw	21	Second Order Effects of AI: Cheng Lou
+1467	IRp7lvBlbHs	27	Build an AI Research Agent: Apoorva Joshi
+1468	qpmZID27t98	20	The Multimodal Future of Education: Stefania Druga
+1469	uiq95JYpBGY	22	Productionizing GenAI Models – Lessons from the world's best AI teams: Lukas Biewald
+1470	Ve-akpov78Q	18	Code Generation and Maintenance at Scale: Morgante Pell
+1471	i2vBaFzCEJw	16	The Hierarchy of Needs for Training Dataset Development: Chang She and Noah Shpak
+1472	aNmfvN6S_n4	15	No more bad outputs with structured generation: Remi Louf
+1473	himhGiWJXjo	7	Realtime Data Connectivity for AI: Tanmai Gopal
+1474	ib-wTAvCZqg	141	Architecting and Testing Controllable Agents: Lance Martin
+1475	gADhNzFjGeI	20	Breaking AI's 1-GHz Barrier: Sunny Madra (Groq)
+1476	C1CXwRYbwuQ	18	Making Open Models 10x faster and better for Modern Application Innovation: Dmytro (Dima) Dzhulgakov
+1477	JbyictbPFV0	5	We accidentally made an AI platform: Jamie Turner
+1478	7_WhRAuP2Wg	67	Building and Scaling an AI Agent Swarm of low latency real time voice bots: Damien Murphy
+1479	5nOLb27hQ5w	20	The era of unbounded products: Designing for Multimodal IO: Ben Hylak
+1480	uLrOI65XbDw	17	Everything you need to know about Fine-tuning and Merging LLMs: Maxime Labonne
+1481	gbM7k3NauNI	20	LLM Scientific Reasoning: How to Make AI Capable of Nobel Prize Discoveries: Hubert Misztela
+1482	eLXF0VojuSs	18	How to Construct Domain Specific LLM Evaluation Systems: Hamel Husain and Emil Sedgh
+1483	Lko9lTGD_9U	100	From model weights to API endpoint with TensorRT LLM: Philip Kiely and Pankaj Gupta
+1484	ksgLoPxEQzM	54	Build enterprise generative AI apps using Llama 3 at 1,000 tokens/s on the SambaNova AI platform
+1485	cS6M6Jec0lU	16	Going beyond RAG: Extended Mind Transformers - Phoebe Klett
+1486	IIL2tE4n1Q0	18	Judging LLMs: Alex Volkov
+1487	pZ4DIH2BVqg	15	Pydantic is STILL all you need: Jason Liu
+1488	-zzP0EUsZz4	5	Hyperspace  More Nodes Is All You Need: Nicolas Schlaepfer
+1489	knDDGYHnnSI	19	GraphRAG: The Marriage of Knowledge Graphs and RAG: Emil Eifrem
+1490	vNssL4u5jb8	15	Building State of the Art Open Weights Tool Use: The Command R Family: Sandra Kublik
+1491	R7xlYs5p0yA	45	Git push get an AI API: Ryan Fox-Tyler
+1492	8k848OeLc9E	5	Hypermode Launch: Kevin Van Gundy
+1493	L0kBWyziFlc	5	Disrupting the $15 Trillion Construction Industry with Autonomous Agents: Dr. Sarah Buchner
+1494	zwItokY087U	74	10x Development: LLMs For the working Programmer - Manuel Odendahl
+1495	bjNYEc908oQ	18	Building Reliable Agentic Systems: Eno Reyes
+1496	hkhDdcM5V94	94	Building with Anthropic Claude: Prompt Workshop with Zack Witten
+1497	1t-9-s1brcg	89	Running AI Application in Minutes w/ AI Templates: Gabriela de Queiroz, Pamela Fox, Harald Kirschner
+1498	NamKkerrlnQ	17	Decoding the Decoder LLM without de code: Ishan Anand
+1499	Dc99-zTMyMg	13	Using agents to build an agent company: Joao Moura
+1500	EuC1GWhQdKE	13	What's new from Anthropic and what's next: Alex Albert
+1501	DuZXbinJ4Uc	18	How Codeium Breaks Through the Ceiling for Retrieval: Kevin Hou
+1502	xhQfRSueFZI	5	Emergence Launch: AI Agents and the future enterprise: Dr. Satya Nitta
+1503	pRM_P6UfdIc	172	Low Level Technicals of LLMs: Daniel Han
+1504	TKmfBnW0mQA	17	Fixing bugs in Gemma, Llama, & Phi 3: Daniel Han
+1505	nZEaxaKmTG0	18	Copilots Everywhere: Thomas Dohmke and Eugene Yan
+1506	7TnkqfX84gI	18	Unlocking Developer Productivity across CPU and GPU with MAX: Chris Lattner
+1507	90Ir4TMMbS0	19	From Software Developer to AI Engineer: Antje Barth
+1508	qBHfQT3YtyY	35	Lessons From A Year Building With LLMs
+1509	eTTMUWP5B0s	18	Open Challenges for AI Engineering: Simon Willison
+1510	-mRi-B3t6fA	17	Llamafile: bringing AI to the masses with fast CPU inference: Stephen Hood and Justine Tunney
+1511	zeAyuLc_f3Q	16	The Future of Knowledge Assistants: Jerry Liu
+1512	T7NWjoD_OuY	20	The Making of Devin by Cognition AI: Scott Wu
+1513	yJHw33cVeHo	23	From Text to Vision to Voice Exploring Multimodality with Open AI: Romain Huet
+1514	jpKCIVlS9wM	7	The Code AI Maturity Model and What It Means For You: Ado Kukic
+1515	a0NwFm5NxGo	10	How to Become an AI Engineer from a Fullstack Background - Reid Mayo
+1516	_KFbT6eph5A	11	Using AI to Build an Infinite Game: Jeff Schomay
+1517	atwSCxWFVMg	9	GPT Web App Generator - 10,000 apps created in a month: Matija Sosic
+1518	KnndhPSVF3E	7	Storyteller: Building Multi-modal Apps with TS & ModelFusion - Lars Grammel, PhD
+1519	AjLVoAu-u-Q	24	Open Questions for AI Engineering: Simon Willison
+1520	9-vGxMoUM9Y	19	Trust, but Verify: Shreya Rajpal
+1521	MwqUYRQloGw	17	Harnessing the Power of LLMs Locally: Mithun Hunsur
+1522	MarPORTD8vo	21	The Weekend AI Engineer: Hassan El Mghari
+1523	OimPoLxioYg	15	120k players in a week: Lessons from the first viral CLIP app: Joseph Nelson
+1524	TRjq7t2Ms5I	18	Building Production-Ready RAG Applications: Jerry Liu
+1525	FDEmbYPgG-s	12	Retrieval Augmented Generation in the Wild: Anton Troynikov
+1526	cXPYtkosXG4	25	Domain adaptation and fine-tuning for domain-specific LLMs: Abi Aryan
+1527	UNKDAo8YNmg	18	Pragmatic AI with TypeChat: Daniel Rosenwasser
+1528	qpPgCA664xw	17	Building Reactive AI Apps: Matt Welsh
+1529	zl4EdALzktU	56	AI Engineering 201: The Rest of the Owl
+1530	oJz4wveQ4oM	13	Move Fast Break Nothing: Dedy Kredo
+1531	yLa3i3rAdEE	19	The AI Evolution: Mario Rodriguez, GitHub
+1532	bDQn1w0idXs	35	The AI Pivot: With Chris White of Prefect & Bryan Bischof of Hex
+1533	N7lJY5IKVLE	103	[Workshop] AI Engineering 201: Inference
+1534	YvobVu1l7GI	18	The Hidden Life of Embeddings: Linus Lee
+1535	C0ZUdFg-iTo	182	[Workshop] AI Engineering 101
+1536	MDxEXKkxf2Q	16	Supabase Vector: The Postgres Vector database: Paul Copplestone
+1537	PAy_GHUAICw	16	Climbing the Ladder of Abstraction: Amelia Wattenberger
+1538	ieWT6X2Yh_g	18	The Intelligent Interface: Sam Whitmore & Jason Yuan of New Computer
+1539	LzeC1AQ-U5o	17	Building Blocks for LLM Systems & Products: Eugene Yan
+1540	yj-wSRJwrrc	17	Pydantic is all you need: Jason Liu
+1541	cwjs1WAG9CM	18	Building Context-Aware Reasoning Applications with LangChain and LangSmith: Harrison Chase
+1542	bNZV9s3_u44	18	See, Hear, Speak, Draw: Logan Kilpatrick & Simón Fishman
+1543	lFMKXnpbhpQ	14	The Age of the Agent: Flo Crivello
+1544	ZYoZSU58m_Y	12	The Future of Work: Toran Bruce Richards, Silen Naihin et al
+1545	ju73sWVtvU0	25	Building AI For All: Amjad Masad & Michele Catasta
+1546	qaJXBMwUkoE	9	The 1,000x AI Engineer: Swyx
+1547	dQmseZ6kz8w	7	Announcing the AI Engineer Network: Benjamin Dunphy
+1548	6d60zVdcCV4	55	Principles for Prompt Engineering - Karina Nguyen (Claude Instant @ Anthropic)

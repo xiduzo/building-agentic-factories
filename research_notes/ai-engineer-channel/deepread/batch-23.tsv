@@ -1,0 +1,23 @@
+n	id	lessons	title	reason
+1299	sXXl3YMU7ZI	56,9	Building Reliable Support Agents Using the Effect Typescript Library - Michael Fester	core talk, second pass
+713	jtzh-GBXBWc	57	The Factory That Dreams: 39 AI Agents, No Framework - Rushabh Doshi, Machinecraft	core talk, second pass
+367	XyV6bSMyq-I	58,31	How We Built an Agent That Improves Itself — Zubin Aysola, Weights & Biases	core talk, second pass
+1495	bjNYEc908oQ	6,18,46	Building Reliable Agentic Systems: Eno Reyes	core talk, second pass
+1024	qqXdLf3wy1E	6,24	Agents are Robots Too: What Self-Driving Taught Me About Building Agents — Jesse Hu, Abundant	core talk, second pass
+837	7CrPrHgoEYk	6,24	What the Best Agents Share — Mardu Swanepoel, Flinn AI	core talk, second pass
+1393	7MiFIhlkBoE	6,26	Patrick Dougherty: How to Build AI Agents that Actually Work	core talk, second pass
+1267	JVuNPL5QO8Q	6,53	Windsurf everywhere, doing everything, all at once - Kevin Hou, Windsurf	core talk, second pass
+1543	lFMKXnpbhpQ	6,53	The Age of the Agent: Flo Crivello	core talk, second pass
+1392	4J8-D0sgU9A	6,56	Cohere: Building enterprise LLM agents that work (Shaan Desai)	core talk, second pass
+1120	R30col3UPUg	6,8	Building Applications with AI Agents — Michael Albada, Microsoft	core talk, second pass
+1541	cwjs1WAG9CM	6,8	Building Context-Aware Reasoning Applications with LangChain and LangSmith: Harrison Chase	core talk, second pass
+463	32nrHU6zHU8	8	Agents Are Where Microservices Were in 2015 — Roberto Milev & Uday Kanagala, Navan	core talk, second pass
+661	m24UKZomm7k	8	Don't Let the LLM Drive - Ornella Bahidika & Joel Allou, Microsoft	core talk, second pass
+1390	ro5HkZvzfiQ	8,26	The LLM Triangle: Engineering Principles for Robust AI Applications - Almog Baku:	core talk, second pass
+1385	OD13PiXw60o	8,39	Building Multi agent Systems with Finite State Machines	core talk, second pass
+1333	xq9sz5MksVI	8,44,56	The missing pieces of workflow automation — Shirsha Chaudhuri, Thomson Reuters Labs	core talk, second pass
+52	rS36lYuvXQ8	9	Your Agent Hates Your CLI - Ayush Bhardwaj, Allos AI	core talk, second pass
+772	vh2VGuQ3zhY	9	The 100-Tool Agent Is a Trap - Sohail Shaikh & Ankush Rastogi, Prosodica	core talk, second pass
+1204	FCi4jT86gSw	9,10,15	MCP Is Not Good Yet — David Cramer, Sentry	core talk, second pass
+1280	lp0pswT_FEI	9,15	Just do it. (let your tools think for themselves) - Robert Chandler	core talk, second pass
+784	btxGmN8RvNU	9,24,31	"Your Agent's Biggest Lie: ""I Searched the Web"" — Rafael Levi, Bright Data"	core talk, second pass

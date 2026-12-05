@@ -1,0 +1,31 @@
+n	id	lessons	title	reason
+1461	fOtTHWeU6B8	51	How Zapier Builds AI Products and Features with the Help of Braintrust: Ankur Goyal & Olmo Maldonado	core talk, second pass
+1469	uiq95JYpBGY	51	Productionizing GenAI Models – Lessons from the world's best AI teams: Lukas Biewald	core talk, second pass
+308	mUQoVz7THu0	51	Why Building an Eval Platform Is Harder Than It Looks — Braintrust	core talk, second pass
+475	bMjlRrWjdT0	51	AI Evals for Cross-Functional Teams — Nachiket Paranjape & Swaroop Chitlur Haridas, DoorDash	core talk, second pass
+512	nxokqOq1imY	51	Your Agent Evolved. Your Evals Didn't. — Ameya Bhatawdekar, Braintrust	core talk, second pass
+614	O72p-rBb2bA	51	Evals-Driven Development for a Mental Health AI Coach — Akele Reed & Dave Revere, SonderMind	core talk, second pass
+674	3z2uT5aDx_Y	51	Build Evals That Actually Matter - Nick Ung & Akshay Sharma, Lyft	core talk, second pass
+880	4VhbYlfC7Gs	51	Malleable Evals: Why Are We Evaluating Adaptive Systems with Static Tests? — Vincent Koc, OpenClaw	core talk, second pass
+1539	LzeC1AQ-U5o	51,15,12	Building Blocks for LLM Systems & Products: Eugene Yan	core talk, second pass
+100	4VmugsE-iP0	51,31	How We Took an AI Agent From 41% to 97% Accurate - Milind Sunil Shah, Brainbase Labs	core talk, second pass
+1226	6YdPI9YbjbI	51,31	How to build world-class AI products — Sarah Sachs (AI lead @ Notion) &  Carlos Esteban (Braintrust)	core talk, second pass
+1243	J4vPq2i0QzE	51,31	Agentic Excellence: Mastering AI Agent Evals w/ Azure AI Evaluation SDK — Cedric Vidal, Microsoft	core talk, second pass
+1332	OC04sP_QgTI	51,31	Ensure AI Agents Work: Evaluation Frameworks for Scaling Success — Aparna Dhinkaran, CEO Arize	core talk, second pass
+1375	3jwClx0Ft2E	51,31	Your Evals Are Meaningless (And Here’s How to Fix Them)	core talk, second pass
+1425	nbZzSC5A6hs	51,31	Lessons from the Trenches: Building LLM Evals That Work IRL: Aparna Dhinkaran	core talk, second pass
+1455	OrtBEBLMXdM	51,31	Iterating on LLM apps at scale  Learnings from Discord: Ian Webster	core talk, second pass
+228	QSeaZ6qHyXs	51,45	Claude Managed Agents Q&A: Evals, CI/CD and Multi-Tenancy (Part 4 of 4) — Anthropic	core talk, second pass
+1325	6lTxD_oUjXQ	51,47	Effective AI Agents Need Data Flywheels, Not The Next Biggest LLM –  Sylendran Arunagiri, NVIDIA	core talk, second pass
+1452	0oTlgBfzNJ0	51,47	The ROI of AI: Why you need Eval Framework - Beyang Liu	core talk, second pass
+1374	cZ5ZJy19KMo	51,49	Mission-Critical Evals at Scale (Learnings from 100k medical decisions)	core talk, second pass
+1154	D4Dswf-__RM	52	CIAM for AI: Authn/Authz for Agents — Michael Grinich, CEO of WorkOS	core talk, second pass
+1212	FZoMSupg37E	52	Securing Agents with Open Standards — Bobby Tiernay and Kam Sween, Auth0	core talk, second pass
+1214	px2e2OOS2Sk	52	Agents, Access, and the Future of Machine Identity — Nick Nisi (WorkOS) + Lizzie Siegle (Cloudflare)	core talk, second pass
+314	ZUZVNKFSmTM	52	How Many Credentials Should Your AI Agent Have? Zero. — Jim Clark, Docker	core talk, second pass
+654	LqLoYksJ6do	52	We Gave an Agent Production Code Access and Then Tried to Sleep at Night — Moritz Johner, Form3	core talk, second pass
+1272	PHBGhUKAM-w	52,10	Building Protected MCP Servers — Den Delimarsky and Julia Kasper, MCP Steering Committee & Microsoft	core talk, second pass
+141	58ulJViGFgU	52,18	Who Is Making This Request? Agent Auth 101 - Kamil Potrec, Keycard	core talk, second pass
+171	uTrY8slys0w	52,20	How to Let AI Agents Sign Up for Your App Safely — Isabelle Williams, WorkOS	core talk, second pass
+254	xn8EsW0wxyc	52,20	How Secrets Leak Through AI Agents (and How to Stop It) — Venice AI	core talk, second pass
+1377	_pBfv1rbLBU	52,22	Privacy First Enterprise AI: Building AI Agents that Never Leave Your Security Boundary	core talk, second pass
