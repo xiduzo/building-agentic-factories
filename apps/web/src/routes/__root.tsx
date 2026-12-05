@@ -16,6 +16,10 @@ import Header from "../components/header";
 import { THEME_SCRIPT } from "../components/theme-toggle";
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?url suffix at build time
 import appCss from "../index.css?url";
+
+/** Where the course is served: "/" locally, the repository path on Pages. */
+const BASE = import.meta.env.BASE_URL;
+
 export interface RouterAppContext {
   orpc: typeof orpc;
   queryClient: QueryClient;
@@ -34,8 +38,26 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       {
         title: "Building Agentic Factories",
       },
+      {
+        name: "description",
+        content:
+          "A free, visual course on how work gets built by agents, from one model call to a whole factory.",
+      },
+      { name: "theme-color", content: "#ffffff" },
+      { property: "og:title", content: "Building Agentic Factories" },
+      { property: "og:image", content: `${BASE}og.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "icon", href: `${BASE}favicon.svg`, type: "image/svg+xml" },
+      {
+        rel: "icon",
+        href: `${BASE}favicon-32.png`,
+        sizes: "32x32",
+        type: "image/png",
+      },
+      { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png` },
+      { rel: "manifest", href: `${BASE}site.webmanifest` },
       {
         rel: "stylesheet",
         href: appCss,

@@ -41,6 +41,7 @@
   --color-done: var(--done);
   --color-ink: var(--foreground);
   --color-panel: var(--panel);
+  --color-brand: var(--brand);
 }
 
 :root {
@@ -63,6 +64,10 @@
   --input: #1a1a1a;
   --ring: #2f7fc1;
   --panel: #f7f8fa;
+  /* The mark only: a block with one face lit. Never a state colour. */
+  --brand: #e8501e;
+  --brand-top: #eceef1;
+  --brand-side: #1a1a1a;
   --signal: #2f7fc1;
   --signal-tint: #dce9f7;
   --signal-front: #c6daf0;
@@ -125,6 +130,9 @@
   --input: #eceef1;
   --ring: #6aa8e8;
   --panel: #161a1f;
+  --brand: #e8501e;
+  --brand-top: #eceef1;
+  --brand-side: #5a5f66;
   --signal: #6aa8e8;
   --signal-tint: #1b3350;
   --signal-front: #162a43;

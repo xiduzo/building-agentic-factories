@@ -1,0 +1,22 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+  <title>Building Agentic Factories</title>
+  <style>
+  .top {
+    fill: #eceef1;
+  }
+  .side {
+    fill: #1a1a1a;
+  }
+  .lit {
+    fill: #e8501e;
+  }
+  @media (prefers-color-scheme: dark) {
+    .side {
+      fill: #5a5f66;
+    }
+  }
+  </style>
+  <path class="top" d="M48 0l48 24-48 24-48-24z" />
+  <path class="side" d="M0 24l48 24v48l-48-24z" />
+  <path class="lit" d="M48 48l48-24v48l-48 24z" />
+</svg>

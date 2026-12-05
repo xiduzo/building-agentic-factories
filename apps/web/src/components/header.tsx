@@ -1,5 +1,6 @@
 import { Button } from "@factories/ui/components/button";
 import { Link } from "@tanstack/react-router";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [{ label: "Course", to: "/map" }] as const;
@@ -14,11 +15,10 @@ export default function Header() {
       <div className="max-w-page mx-auto flex h-16 w-full items-center gap-6 px-6 sm:px-12 2xl:px-24">
         <Link
           aria-label="Building agentic factories, home"
-          className="flex-none font-mono text-xs tracking-wide"
+          className="flex-none"
           to="/"
         >
-          <span className="hidden sm:inline">building agentic factories</span>
-          <span className="sm:hidden">baf</span>
+          <Logo />
         </Link>
         <nav
           aria-label="Main"
