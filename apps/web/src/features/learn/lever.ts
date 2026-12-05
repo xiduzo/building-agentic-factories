@@ -8,6 +8,9 @@ import type {
   Switches,
 } from "@factories/curriculum/schema";
 import { LEVER_TOKENS } from "@factories/curriculum/schema";
+import type { SceneChange } from "@factories/scene/build";
+import { alter } from "@factories/scene/build";
+import type { Scene } from "@factories/scene/model";
 
 /**
  * A lever: the control of a step that the learner works. This file works
@@ -129,3 +132,162 @@ export const say = (shown: Shown, unit: string | undefined): string =>
 /** The sentence of a dial, in pieces, with the number to drag filled in. */
 export const fillValue = (template: string, value: number): Piece[] =>
   fill(template, { rest: 0, share: 0, sum: 0, value });
+
+/** Where the learner put a lever. */
+export type LeverState =
+  | { readonly kind: "cut"; readonly value: number }
+  | { readonly kind: "dial"; readonly value: number }
+  | { readonly kind: "choice"; readonly picked: number | undefined }
+  | { readonly kind: "switches"; readonly on: readonly boolean[] };
+
+/** Where a lever stands when its step opens. */
+export const openState = (lever: Lever): LeverState => {
+  switch (lever.kind) {
+    case "cut":
+    case "dial":
+      return { kind: lever.kind, value: lever.start };
+    case "choice":
+      return { kind: "choice", picked: lever.start };
+    case "switches":
+      return { kind: "switches", on: lever.switches.map((item) => item.on) };
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/** The change of the last step of a dragged lever that the value reached. */
+const reachedScene = (scenes: Cut["scenes"], value: number): SceneChange[] => {
+  const passed = (scenes ?? []).filter((item) => value >= item.from);
+  const last = passed.at(-1);
+  return last === undefined ? [] : [last];
+};
+
+/** How full the followed part is: a share of the largest reading. */
+const levelOf = (lever: Cut | Dial, value: number): number => {
+  if (lever.kind === "cut") {
+    const cut = clampCut(lever, value);
+    return (lever.bars[cut - 1] ?? 0) / Math.max(...lever.bars);
+  }
+  const at = clampDial(lever, value);
+  const numbers = lever.readings.filter(
+    (item): item is number => typeof item === "number"
+  );
+  const shown = readDial(lever, at);
+  if (numbers.length === lever.readings.length && typeof shown === "number") {
+    const most = Math.max(...numbers.map(Math.abs));
+    return most === 0 ? 0 : Math.abs(shown) / most;
+  }
+  return (at - lever.min) / (lever.readings.length - 1);
+};
+
+/** The note of the followed part, with the numbers of the lever filled in. */
+const noteOf = (lever: Cut | Dial, template: string, value: number): string =>
+  fill(
+    template,
+    lever.kind === "cut"
+      ? readLever(lever, value)
+      : { rest: 0, share: 0, sum: 0, value: clampDial(lever, value) }
+  )
+    .map((piece) => piece.text)
+    .join("");
+
+const followed = (base: Scene, lever: Cut | Dial, value: number): Scene => {
+  const { follow } = lever;
+  if (follow === undefined) {
+    return base;
+  }
+  const level = Math.min(1, Math.max(0, levelOf(lever, value)));
+  return {
+    ...base,
+    nodes: base.nodes.map((node) =>
+      node.id === follow.part
+        ? {
+            ...node,
+            level,
+            note:
+              follow.note === undefined
+                ? node.note
+                : noteOf(lever, follow.note, value),
+          }
+        : node
+    ),
+  };
+};
+
+const switchedOn = (lever: Switches, on: readonly boolean[]): SceneChange[] => {
+  const changes: SceneChange[] = lever.switches.flatMap((item, at) =>
+    on[at] === true && item.scene !== undefined ? [item.scene] : []
+  );
+  const rule = lever.rules.find(
+    (item) =>
+      (item.on ?? []).every((at) => on[at] === true) &&
+      (item.off ?? []).every((at) => on[at] !== true)
+  );
+  return rule?.scene === undefined ? changes : [...changes, rule.scene];
+};
+
+/**
+ * The scene of a step with its lever where the learner put it. The step's
+ * own scene is the figure with no change made; the lever only adds to it.
+ */
+export const leverScene = (
+  base: Scene,
+  lever: Lever,
+  state: LeverState
+): Scene => {
+  if (lever.kind === "cut" && state.kind === "cut") {
+    return followed(
+      alter(base, ...reachedScene(lever.scenes, state.value)),
+      lever,
+      state.value
+    );
+  }
+  if (lever.kind === "dial" && state.kind === "dial") {
+    return followed(
+      alter(base, ...reachedScene(lever.scenes, state.value)),
+      lever,
+      state.value
+    );
+  }
+  if (lever.kind === "choice" && state.kind === "choice") {
+    const option =
+      state.picked === undefined ? undefined : lever.options[state.picked];
+    return option?.scene === undefined ? base : alter(base, option.scene);
+  }
+  if (lever.kind === "switches" && state.kind === "switches") {
+    return alter(base, ...switchedOn(lever, state.on));
+  }
+  return base;
+};
+
+/** Every change a lever can make, alone: for framing the figure. */
+const changesOf = (lever: Lever): SceneChange[] => {
+  switch (lever.kind) {
+    case "cut":
+    case "dial":
+      return lever.scenes ?? [];
+    case "choice":
+      return lever.options.flatMap((option) =>
+        option.scene === undefined ? [] : [option.scene]
+      );
+    case "switches":
+      return [...lever.switches, ...lever.rules].flatMap((item) =>
+        item.scene === undefined ? [] : [item.scene]
+      );
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/**
+ * The scenes a step can show: its own, and one for each change its lever
+ * can make. The figure frames them all, so a part a lever puts in fits.
+ */
+export const reachOf = (base: Scene, lever: Lever | undefined): Scene[] =>
+  lever === undefined
+    ? [base]
+    : [base, ...changesOf(lever).map((item) => alter(base, item))];

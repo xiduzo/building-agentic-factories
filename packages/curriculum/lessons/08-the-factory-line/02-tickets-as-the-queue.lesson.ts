@@ -59,7 +59,6 @@ export default defineLesson({
       ],
       callout:
         "The limit is the same as with worktrees. Here it has a new cost: a question that nobody sees stops a run.",
-      changed: [],
       chapter: "setup",
       id: "attention-runs-out",
       label: "Too many sessions to follow",
@@ -77,7 +76,7 @@ export default defineLesson({
           at: [3, 0],
           highlight: true,
           label: "Agent",
-          note: "waits for answer",
+          note: "waits for an answer",
           tone: "red",
         }),
         agent("a2", { at: [3, 1], label: "Agent" }),
@@ -107,11 +106,6 @@ export default defineLesson({
       ],
       callout:
         "The unit of work becomes the ticket. Sessions still exist, but no person must follow one.",
-      changed: [
-        "A tracker holds the tickets",
-        "An orchestrator gives each ticket an agent",
-        "The engineer follows no session",
-      ],
       chapter: "technique",
       id: "the-ticket-is-the-unit",
       label: "The ticket is the unit of work",
@@ -143,7 +137,11 @@ export default defineLesson({
         agent("a1", { at: [3, 0], label: "Agent", note: "invoice button" }),
         agent("a2", { at: [3, 1], label: "Agent" }),
         agent("a3", { at: [3, 2], label: "Agent" }),
-        human("engineer", { at: [4, 1], label: "Engineer" }),
+        human("engineer", {
+          note: "no session",
+          at: [4, 1],
+          label: "Engineer",
+        }),
         repository("code", { at: [5, 1], label: "Shared code" }),
         link("file", "you", "tracker", { label: "ticket" }),
         link("poll", "tracker", "orchestrator", { label: "reads" }),
@@ -167,10 +165,6 @@ export default defineLesson({
       ],
       callout:
         "Put the state of the work where everyone already looks. The status in the tracker tells people and programs the same thing.",
-      changed: [
-        "The invoice ticket is in progress",
-        "The status drives the orchestrator",
-      ],
       chapter: "insight",
       id: "the-status-is-the-state-machine",
       label: "The status is the state machine",
@@ -185,19 +179,119 @@ export default defineLesson({
           {
             label: "To do",
             reading: "the orchestrator gives the ticket an agent",
+            scene: {
+              put: [
+                queue("tracker", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Tracker",
+                  level: 0.6,
+                  note: "to do",
+                }),
+                script("orchestrator", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Orchestrator",
+                  note: "gives an agent",
+                }),
+                agent("a1", {
+                  at: [3, 0],
+                  highlight: false,
+                  label: "Agent",
+                  note: "waits for an agent",
+                }),
+                packet("start", "d1", { label: "invoice button" }),
+              ],
+            },
             spot: ["orchestrator"],
           },
           {
             label: "In progress",
             reading: "the agent works on the ticket",
+            scene: {
+              put: [
+                queue("tracker", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Tracker",
+                  level: 0.6,
+                  note: "in progress",
+                }),
+                agent("a1", {
+                  at: [3, 0],
+                  highlight: true,
+                  label: "Agent",
+                  note: "works",
+                }),
+              ],
+            },
             spot: ["a1"],
           },
           {
             label: "Human review",
             reading: "a person judges the result",
+            scene: {
+              put: [
+                queue("tracker", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Tracker",
+                  level: 0.6,
+                  note: "human review",
+                  tone: "amber",
+                }),
+                agent("a1", {
+                  at: [3, 0],
+                  highlight: false,
+                  label: "Agent",
+                  note: "done",
+                }),
+                human("engineer", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "judges",
+                  tone: "amber",
+                }),
+                link("handoff", "a1", "engineer", { label: "pull request" }),
+                packet("pr", "handoff", { label: "with evidence" }),
+              ],
+            },
             spot: ["engineer"],
           },
-          { label: "Done", reading: "nobody acts: the work is complete" },
+          {
+            label: "Done",
+            reading: "nobody acts: the work is complete",
+            scene: {
+              put: [
+                queue("tracker", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Tracker",
+                  level: 0.6,
+                  note: "done",
+                  tone: "green",
+                }),
+                agent("a1", {
+                  at: [3, 0],
+                  highlight: false,
+                  label: "Agent",
+                  note: "done",
+                  tone: "green",
+                }),
+                repository("code", {
+                  at: [5, 1],
+                  label: "Shared code",
+                  note: "merged",
+                  tone: "green",
+                }),
+                link("merge", "a1", "code", {
+                  highlight: true,
+                  label: "merges",
+                }),
+              ],
+            },
+          },
         ],
         outcome: "What happens next",
         prompt: "The status of the ticket is",
@@ -240,7 +334,7 @@ export default defineLesson({
       body: [
         {
           at: "a1",
-          text: "Go back to the question about old orders. In a session, it waited on a screen that nobody read. A ticket run has no person who reads its screen.",
+          text: "Return to the question about old orders. In a session, it waited on a screen that nobody read. A ticket run has no person who reads its screen.",
         },
         {
           at: "tracker",
@@ -253,11 +347,6 @@ export default defineLesson({
       ],
       callout:
         "A question is a status. The tracker shows who must answer, and the run waits without a person who watches it.",
-      changed: [
-        "The agent writes its question on the ticket",
-        "The ticket waits for a person",
-        "Your answer restarts the run",
-      ],
       chapter: "solution",
       id: "a-question-is-a-status",
       label: "A question becomes a status",
@@ -325,10 +414,6 @@ export default defineLesson({
       ],
       callout:
         "People write the ticket, answer its questions and judge the result. Between those points, the work moves without them.",
-      changed: [
-        "The invoice ticket waits in human review",
-        "The engineer acts one time, on the result",
-      ],
       chapter: "solution",
       id: "people-act-at-fixed-points",
       label: "People act at fixed points",
@@ -386,7 +471,7 @@ export default defineLesson({
           at: "a2",
           text: "You can no longer steer. In a session, the engineer could say: not like that. A ticket runs to the end first. A vague ticket gives a wrong result, and you learn this at review.",
         },
-        "The answer is to repair the start of the run: the ticket, the instruction file or a skill. A correction by hand on each result does not last. Unclear work that needs judgement still fits a session better.",
+        "The answer is to repair the start of the run: the ticket, the instruction file or a skill. A correction by hand on each result does not last. Unclear work that needs judgment still fits a session better.",
         {
           at: "engineer",
           text: "Tickets are also cheap to write. More tickets arrive, and the results collect at human review.",
@@ -394,10 +479,6 @@ export default defineLesson({
       ],
       callout:
         "Tickets remove the limit on sessions. They move the wait to the points where people still act.",
-      changed: [
-        "A vague ticket gave a wrong result",
-        "Results collect at human review",
-      ],
       chapter: "trade-off",
       id: "no-steering-on-the-way",
       label: "No steering on the way",
@@ -412,6 +493,64 @@ export default defineLesson({
         outcome: "New results that wait at the end of each day",
         prompt: "You write {{value}} tickets each day.",
         readings: [0, 0, 0, 0, 1, 2, 3, 4],
+        follow: { part: "tracker" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              queue("tracker", {
+                at: [1, 1],
+                label: "Tracker",
+                note: "nothing waits",
+                tone: "green",
+              }),
+              human("engineer", {
+                at: [4, 1],
+                highlight: true,
+                label: "Engineer",
+                note: "same pace",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              queue("tracker", {
+                at: [1, 1],
+                label: "Tracker",
+                note: "results wait",
+                tone: "amber",
+              }),
+              human("engineer", {
+                at: [4, 1],
+                highlight: true,
+                label: "Engineer",
+                note: "too slow",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 7,
+            put: [
+              queue("tracker", {
+                at: [1, 1],
+                label: "Tracker",
+                note: "queue grows",
+                tone: "red",
+              }),
+              human("engineer", {
+                at: [4, 1],
+                highlight: true,
+                label: "Engineer",
+                note: "far behind",
+                tone: "red",
+              }),
+              human("you", { at: [0, 1], note: "more tickets" }),
+            ],
+          },
+        ],
         start: 8,
         task: "The numbers are an example. The engineer reviews four results each day. Find the largest number of tickets that leaves no result in the queue.",
       },
@@ -447,7 +586,7 @@ export default defineLesson({
           at: [4, 1],
           highlight: true,
           label: "Engineer",
-          note: "nine waiting",
+          note: "nine wait",
           tone: "red",
         }),
         repository("code", { at: [5, 1], label: "Shared code" }),
@@ -483,11 +622,6 @@ export default defineLesson({
       ],
       callout:
         "Any work that arrives as separate items can be a queue of tickets: invoices, candidates, requests for a change.",
-      changed: [
-        "A shared inbox of supplier invoices",
-        "Each invoice becomes a ticket",
-        "The clerk reads only the tickets that need her",
-      ],
       chapter: "insight",
       id: "a-queue-of-invoices",
       label: "The same queue for supplier invoices",
@@ -502,16 +636,76 @@ export default defineLesson({
           {
             label: "Invoice matches order",
             reading: "human review: a clerk approves the payment",
+            scene: {
+              put: [
+                agent("a2", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Agent",
+                  note: "match",
+                  tone: "green",
+                }),
+                link("handoff", "a2", "clerk", {
+                  highlight: true,
+                  label: "match",
+                }),
+                packet("matched", "handoff", { label: "to approve" }),
+              ],
+            },
             spot: ["clerk"],
           },
           {
             label: "Price differs from order",
             reading: "waiting for a person: the question is on the ticket",
+            scene: {
+              put: [
+                queue("tracker", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Invoice tickets",
+                  level: 0.6,
+                  note: "waiting for a person",
+                  tone: "amber",
+                }),
+                agent("a1", {
+                  at: [3, 0],
+                  highlight: true,
+                  label: "Agent",
+                  note: "price differs",
+                  tone: "amber",
+                }),
+                link("question", "a1", "tracker", {
+                  highlight: true,
+                  label: "question",
+                }),
+                packet("asks", "question", {
+                  label: "which price?",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["tracker"],
           },
           {
             label: "Clerk approves",
             reading: "done: the invoice goes to the payment run",
+            scene: {
+              put: [
+                repository("ledger", {
+                  at: [5, 1],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Ledger",
+                  note: "payment run",
+                  tone: "green",
+                }),
+                link("post", "clerk", "ledger", {
+                  highlight: true,
+                  label: "approves",
+                }),
+                packet("paid", "post", { label: "approved", tone: "green" }),
+              ],
+            },
             spot: ["ledger"],
           },
         ],
@@ -568,7 +762,6 @@ export default defineLesson({
       ],
       callout:
         "Next: in one run, the agent uses turns to format and to push. Fixed steps take this work from the agent.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

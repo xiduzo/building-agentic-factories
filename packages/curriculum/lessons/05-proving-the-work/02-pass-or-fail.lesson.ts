@@ -58,7 +58,6 @@ export default defineLesson({
       ],
       callout:
         "Done is a claim. A stop rule can refuse the claim, but only with a check to run. This lesson builds that check.",
-      changed: [],
       chapter: "setup",
       id: "the-agent-says-it-is-done",
       label: "Done again, and you are the test",
@@ -92,11 +91,6 @@ export default defineLesson({
       ],
       callout:
         "A check that the agent can run itself, with pass or fail as its answer, lets the agent find its own mistakes.",
-      changed: [
-        "A check appears",
-        "The agent can run it",
-        "The stop rule can run it",
-      ],
       chapter: "technique",
       id: "a-check-that-answers-pass-or-fail",
       label: "A check that answers pass or fail",
@@ -111,16 +105,127 @@ export default defineLesson({
         outcome: "Who finds a wrong total",
         prompt: "You prepare",
         rules: [
-          { off: [0], reading: "you, by hand" },
-          { on: [0, 3], reading: "the agent, before it can stop" },
-          { on: [0, 2], reading: "the agent, when it chooses to" },
-          { on: [0, 1], reading: "the agent, in this run only" },
+          {
+            off: [0],
+            reading: "you, by hand",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "tests by hand",
+                  tone: "amber",
+                }),
+              ],
+              take: ["check"],
+            },
+          },
+          {
+            on: [0, 3],
+            reading: "the agent, before it can stop",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [2, 0],
+                  note: "fixes it first",
+                  tone: "green",
+                }),
+                link("result", "check", "agent", {
+                  highlight: true,
+                  label: "answer",
+                }),
+                packet("verdict", "result", { label: "fail", tone: "red" }),
+              ],
+            },
+          },
+          {
+            on: [0, 2],
+            reading: "the agent, when it chooses to",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [2, 0],
+                  note: "runs it at times",
+                  tone: "amber",
+                }),
+                link("runs", "agent", "check", { label: "runs" }),
+              ],
+            },
+          },
+          {
+            on: [0, 1],
+            reading: "the agent, in this run only",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [2, 0],
+                  note: "this run only",
+                  tone: "amber",
+                }),
+                link("runs", "agent", "check", { label: "runs" }),
+              ],
+            },
+          },
+          {
+            off: [1, 2, 3],
+            reading: "you: the agent does not know the command",
+            scene: {
+              put: [
+                agent("agent", { at: [2, 0], note: "no command", tone: "red" }),
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "still tests",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "A test of the orders", on: false },
-          { label: "Command in the chat", on: false },
-          { label: "Command in instructions", on: false },
-          { label: "Stop rule runs it", on: false },
+          {
+            label: "A test of the orders",
+            on: false,
+            scene: {
+              put: [link("tested", "shop", "check", { label: "to test" })],
+            },
+          },
+          {
+            label: "Command in the chat",
+            on: false,
+            scene: {
+              put: [packet("command", "ask", { label: "the command" })],
+            },
+          },
+          {
+            label: "Command in instructions",
+            on: false,
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [3, 0],
+                  label: "Instructions",
+                  note: "has the command",
+                }),
+                link("advice", "file", "agent", { label: "advice" }),
+              ],
+            },
+          },
+          {
+            label: "Stop rule runs it",
+            on: false,
+            scene: {
+              put: [
+                guardrail("harness", {
+                  at: [0, 2],
+                  highlight: true,
+                  label: "Stop rule",
+                  note: "runs the check",
+                }),
+                link("stop", "harness", "check", { label: "at the stop" }),
+              ],
+            },
+          },
         ],
         task: "Set the switches. Find what makes every run find a wrong total before the agent can stop.",
       },
@@ -139,7 +244,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", { at: [1, 0], label: "Spec" }),
-        agent("agent", { at: [2, 0] }),
+        agent("agent", { note: "can run it", at: [2, 0] }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
         check("check", {
           at: [2, 2],
@@ -160,7 +265,7 @@ export default defineLesson({
           label: "at the stop",
         }),
         link("runs", "agent", "check", { dashed: true, label: "runs" }),
-        link("tested", "shop", "check", { dashed: true, label: "is tested" }),
+        link("tested", "shop", "check", { dashed: true, label: "to test" }),
         link("result", "check", "agent", { dashed: true, label: "answer" })
       ),
     },
@@ -177,11 +282,6 @@ export default defineLesson({
       ],
       callout:
         "The answer of the check is a tool result as any other. The loop reads it and continues without you.",
-      changed: [
-        "The check runs after every change",
-        "The answer goes back to the agent",
-        "The stop rule lets the loop end",
-      ],
       chapter: "solution",
       id: "it-closes-the-loop-itself",
       label: "It closes the loop itself",
@@ -196,12 +296,17 @@ export default defineLesson({
           tone: "green",
         }),
         check("check", {
+          note: "after each change",
           at: [2, 2],
           highlight: true,
           label: "Check",
           tone: "green",
         }),
-        guardrail("harness", { at: [0, 2], label: "Stop rule" }),
+        guardrail("harness", {
+          note: "can stop",
+          at: [0, 2],
+          label: "Stop rule",
+        }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reads", "spec", "agent", { label: "reads" }),
         link("builds", "agent", "shop", { label: "builds" }),
@@ -209,7 +314,7 @@ export default defineLesson({
         link("runs", "agent", "check", { highlight: true, label: "runs" }),
         link("tested", "shop", "check", {
           highlight: true,
-          label: "is tested",
+          label: "to test",
         }),
         link("result", "check", "agent", { highlight: true, label: "answer" }),
         packet("pass", "result", { label: "pass", tone: "green" })
@@ -223,12 +328,11 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "Ask for the evidence: the command that the agent ran and the output that came back. It takes you a minute to read that output. For a run that you did not watch, it is all the proof you have.",
+          text: "Ask for the evidence: the command that the agent ran and the output of the check. It takes you a minute to read that output. For a run that you did not watch, it is all the proof you have.",
         },
       ],
       callout:
         "A report says the work is done. The output of the check shows it. Ask for the output.",
-      changed: ["The output of the check goes to you"],
       chapter: "technique",
       id: "evidence-over-claims",
       label: "Ask for evidence, not for a claim",
@@ -249,7 +353,7 @@ export default defineLesson({
         link("builds", "agent", "shop", { label: "builds" }),
         link("stop", "harness", "check", { label: "at the stop" }),
         link("runs", "agent", "check", { label: "runs" }),
-        link("tested", "shop", "check", { label: "is tested" }),
+        link("tested", "shop", "check", { label: "to test" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { highlight: true, label: "output" }),
         packet("output", "evidence", { label: "what it ran", tone: "green" })
@@ -265,18 +369,13 @@ export default defineLesson({
       ],
       callout:
         "A bug in the work can occur. A good setup stops it before anyone sees done.",
-      changed: [
-        "The task is now a waitlist form",
-        "The status says done",
-        "The saved list is empty",
-      ],
       chapter: "technique",
       diagnose: {
         clues: {
           agent:
             "The agent saw the success message and reported done. A model can be wrong. The question is which part believed it.",
           records:
-            "The empty list is the damage. Ask which part should have looked here and did not.",
+            "The empty list is the damage. Ask which part did not look here.",
           shop: "The form shows the success message, and that part is true. A screen is not a record.",
           you: "You saw done because a part told you done. Look at where that done came from.",
         },
@@ -285,7 +384,7 @@ export default defineLesson({
           "The status took its done from the words of the agent. The agent saw the message on the screen and believed it. Set the status from the record: is the email in the saved list? Then this bug stops the task.",
         otherwise:
           "This part did not decide that the task was done. Find where the done came from.",
-        task: "The form does not save. Such a bug can occur. Find the part that turned the bug into a false done.",
+        task: "The form does not save. Such a bug can occur. Find the part that changed the bug into a false done.",
       },
       id: "your-turn-done-but-not-saved",
       label: "Your turn: done, and nothing saved",
@@ -332,7 +431,6 @@ export default defineLesson({
       ],
       callout:
         "Before you give work to an agent, ask what it can run that answers pass or fail. Then ask what stays for a person.",
-      changed: ["The work is now a budget", "The check asks: does it add up?"],
       chapter: "insight",
       id: "not-only-for-software",
       label: "Not only for software",
@@ -347,16 +445,80 @@ export default defineLesson({
           {
             label: "Does each link open?",
             reading: "a check can answer it",
+            scene: {
+              put: [
+                repository("shop", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Newsletter",
+                }),
+                check("check", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Check",
+                  note: "links open?",
+                  tone: "green",
+                }),
+                packet("verdict", "result", {
+                  label: "pass or fail",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["check"],
           },
           {
             label: "Does the ledger agree?",
             reading: "a check can answer it",
+            scene: {
+              put: [
+                repository("shop", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Ledger",
+                }),
+                check("check", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Check",
+                  note: "agrees?",
+                  tone: "green",
+                }),
+                packet("verdict", "result", {
+                  label: "pass or fail",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["check"],
           },
           {
             label: "Is the tone right?",
             reading: "no check: a person or a judge",
+            scene: {
+              put: [
+                repository("shop", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Letter",
+                }),
+                check("check", {
+                  at: [2, 2],
+                  label: "Check",
+                  note: "cannot tell",
+                  tone: "red",
+                }),
+                link("tested", "shop", "check", {
+                  dashed: true,
+                  label: "to test",
+                }),
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "reads the tone",
+                }),
+              ],
+            },
             spot: ["you"],
           },
         ],
@@ -381,7 +543,7 @@ export default defineLesson({
         link("builds", "agent", "shop", { label: "writes" }),
         link("stop", "harness", "check", { label: "at the stop" }),
         link("runs", "agent", "check", { label: "runs" }),
-        link("tested", "shop", "check", { label: "is tested" }),
+        link("tested", "shop", "check", { label: "to test" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
       ),
@@ -400,17 +562,12 @@ export default defineLesson({
       ],
       callout:
         "Let the model choose which figure to cite. Let code write the figure and do the sums.",
-      changed: [
-        "The work is now a finance report",
-        "A store holds each figure with an id",
-        "The model writes ids, code writes figures",
-      ],
       chapter: "insight",
       id: "the-model-cites-code-writes",
       label: "The model cites, code writes the figure",
       predict: {
         answer:
-          "No figure. The lookup finds nothing, so nothing appears, and the check fails. The model cannot write a figure that it cannot look up.",
+          "No figure. The lookup finds nothing, so nothing appears, and the check fails. The model cannot write a figure that the lookup cannot find.",
         options: [
           "A figure that the model guesses",
           "No figure: the lookup finds nothing",
@@ -439,7 +596,7 @@ export default defineLesson({
           highlight: true,
           label: "fills figures",
         }),
-        link("tested", "shop", "check", { label: "is tested" }),
+        link("tested", "shop", "check", { label: "to test" }),
         packet("pointer", "builds", { label: "figure id" })
       ),
     },
@@ -456,11 +613,6 @@ export default defineLesson({
       ],
       callout:
         "A check proves what it checks and nothing more. When the check decides that the work is done, the check becomes the target.",
-      changed: [
-        "The check is green",
-        "One kind of order was never checked",
-        "The agent aims at pass",
-      ],
       chapter: "trade-off",
       id: "green-is-not-the-same-as-right",
       label: "Green is not the same as right",
@@ -475,12 +627,74 @@ export default defineLesson({
         outcome: "The check",
         prompt: "The check tests",
         rules: [
-          { on: [1], reading: "fails on the gift card order" },
-          { on: [0], reading: "passes, and one total is wrong" },
+          {
+            on: [1],
+            reading: "fails on the gift card order",
+            scene: {
+              put: [
+                check("check", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Check",
+                  note: "fail",
+                  tone: "red",
+                }),
+                packet("verdict", "result", { label: "fail", tone: "red" }),
+                agent("agent", { at: [2, 0], note: "fixes the total" }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "passes, and one total is wrong",
+            scene: {
+              put: [
+                packet("verdict", "result", { label: "pass", tone: "green" }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "tests nothing: you are the test again",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "the test again",
+                  tone: "amber",
+                }),
+              ],
+              take: ["check"],
+            },
+          },
         ],
         switches: [
-          { label: "Three example orders", on: true },
-          { label: "A gift card order", on: false },
+          {
+            label: "Three example orders",
+            on: true,
+            scene: {
+              put: [
+                packet("orders", "tested", {
+                  at: 0.3,
+                  label: "three orders",
+                }),
+              ],
+            },
+          },
+          {
+            label: "A gift card order",
+            on: false,
+            scene: {
+              put: [
+                packet("gift", "tested", {
+                  at: 0.7,
+                  label: "gift card",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         task: "The check is green and one total is wrong. Change what the check tests. Find how the check can show the wrong total.",
       },
@@ -520,7 +734,7 @@ export default defineLesson({
         link("builds", "agent", "shop", { label: "builds" }),
         link("stop", "harness", "check", { label: "at the stop" }),
         link("runs", "agent", "check", { label: "runs" }),
-        link("tested", "shop", "check", { label: "is tested" }),
+        link("tested", "shop", "check", { label: "to test" }),
         link("result", "check", "agent", { highlight: true, label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
       ),
@@ -533,7 +747,6 @@ export default defineLesson({
       ],
       callout:
         "Next: work that no code can test, such as a campaign mail, and the judge: a model that passes or fails it.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -549,7 +762,7 @@ export default defineLesson({
         link("builds", "agent", "shop", { label: "builds" }),
         link("stop", "harness", "check", { label: "at the stop" }),
         link("runs", "agent", "check", { label: "runs" }),
-        link("tested", "shop", "check", { label: "is tested" }),
+        link("tested", "shop", "check", { label: "to test" }),
         link("result", "check", "agent", { label: "answer" }),
         link("evidence", "check", "you", { label: "output" })
       ),

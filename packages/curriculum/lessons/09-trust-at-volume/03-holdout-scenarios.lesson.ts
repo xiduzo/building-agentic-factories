@@ -57,12 +57,11 @@ export default defineLesson({
       ],
       callout:
         "When nobody reads the code, only the tests stand between a change and your customers.",
-      changed: [],
       chapter: "setup",
       id: "tests-are-the-evidence",
       label: "The tests are the evidence",
       scene: scene(
-        human("you", { at: [0, 1], note: "not reading" }),
+        human("you", { at: [0, 1], note: "does not read" }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         repository("repo", {
           at: [2, 1],
@@ -88,16 +87,11 @@ export default defineLesson({
       ],
       callout:
         "When the builder can see its check, a pass tells you little. At volume, nobody looks behind the pass.",
-      changed: [
-        "The builder aims its code at the test",
-        "The tests pass",
-        "The feature does not work",
-      ],
       chapter: "problem",
       id: "green-and-wrong",
       label: "Green, and wrong",
       scene: scene(
-        human("you", { at: [0, 1], note: "not reading" }),
+        human("you", { at: [0, 1], note: "does not read" }),
         agent("builder", {
           at: [1, 1],
           highlight: true,
@@ -140,10 +134,6 @@ export default defineLesson({
       ],
       callout:
         "A holdout scenario is a test case that the builder never saw. It cannot aim at it.",
-      changed: [
-        "You keep the scenarios outside the repository",
-        "The builder has no link to them",
-      ],
       chapter: "technique",
       id: "scenarios-out-of-sight",
       label: "Scenarios out of sight",
@@ -187,10 +177,6 @@ export default defineLesson({
       ],
       callout:
         "The judge reports the share of runs that satisfy the user. It does not give a pass or a fail.",
-      changed: [
-        "A judge plays the scenarios against the software",
-        "It reports a share of satisfied runs",
-      ],
       chapter: "technique",
       id: "a-share-not-a-yes",
       label: "A judge gives a share, not a yes",
@@ -250,18 +236,13 @@ export default defineLesson({
       ],
       callout:
         "An imitation service lets you test at a volume that the real service refuses.",
-      changed: [
-        "Imitation services replace the real services",
-        "The software calls the imitation services",
-        "The builder repairs the feature",
-      ],
       chapter: "solution",
       id: "imitation-services",
       label: "Imitation services",
       lever: {
         goal: {
           found:
-            "The imitation services accept as many runs as the judge wants. The judge can also practise failures there that are dangerous to cause on the real services. A failed payment test on the real service is a real payment.",
+            "The imitation services accept as many runs as the judge wants. The judge can also test failures there that are dangerous to cause on the real services. A failed payment test on the real service is a real payment.",
           reading: "the imitation services only",
         },
         kind: "choice",
@@ -269,16 +250,67 @@ export default defineLesson({
           {
             label: "Some runs",
             reading: "the real services or the imitation services",
+            scene: {
+              put: [
+                packet("runs", "calls", { label: "some runs" }),
+                tool("real", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Real services",
+                  note: "allows some",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["real", "copies"],
           },
           {
             label: "Thousands of runs",
             reading: "the imitation services only",
+            scene: {
+              put: [
+                packet("runs", "calls", { label: "thousands", tone: "green" }),
+                tool("real", {
+                  at: [5, 2],
+                  label: "Real services",
+                  note: "refuses",
+                  tone: "red",
+                }),
+                sandbox("copies", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Imitation services",
+                  note: "accepts all",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["copies"],
           },
           {
             label: "A failed payment",
             reading: "the imitation services only",
+            scene: {
+              put: [
+                packet("runs", "calls", {
+                  label: "failed payment",
+                  tone: "green",
+                }),
+                tool("real", {
+                  at: [5, 2],
+                  label: "Real services",
+                  note: "real money",
+                  tone: "red",
+                }),
+                sandbox("copies", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Imitation services",
+                  note: "costs nothing",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["copies"],
           },
         ],
@@ -330,11 +362,6 @@ export default defineLesson({
       ],
       callout:
         "You moved the trust to the scenarios, the judge and the imitation services. A person must still check all three.",
-      changed: [
-        "The judge scores too high",
-        "The imitation differs from the real service",
-        "You check a sample by hand",
-      ],
       chapter: "trade-off",
       id: "generous-judge-unmeasured-copy",
       label: "A generous judge, an unmeasured imitation",
@@ -355,10 +382,70 @@ export default defineLesson({
             reading: "the imitation services can still differ, unseen",
           },
           { on: [1], reading: "the judge can still be generous, unseen" },
+          {
+            off: [0, 1],
+            reading: "a high score that nobody checked",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "trusts it",
+                }),
+                judge("judge", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Judge",
+                  note: "unchecked",
+                  tone: "red",
+                }),
+                sandbox("copies", {
+                  at: [4, 2],
+                  label: "Imitation services",
+                  note: "unchecked",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Check sample verdicts", on: false },
-          { label: "Use the real services", on: false },
+          {
+            label: "Check sample verdicts",
+            on: false,
+            scene: {
+              put: [
+                judge("judge", {
+                  at: [4, 1],
+                  label: "Judge",
+                  note: "checked",
+                  tone: "green",
+                }),
+                link("stories", "scenarios", "judge", {
+                  highlight: true,
+                  label: "plays",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Use the real services",
+            on: false,
+            scene: {
+              put: [
+                sandbox("copies", {
+                  at: [4, 2],
+                  label: "Imitation services",
+                  note: "compared",
+                  tone: "green",
+                }),
+                link("mirror", "real", "copies", {
+                  highlight: true,
+                  label: "compared",
+                }),
+              ],
+            },
+          },
         ],
         task: "Set the two checks on and off. Find the setting that covers the judge and the imitation services.",
       },
@@ -416,11 +503,6 @@ export default defineLesson({
       ],
       callout:
         "Known answers that the agent never saw, and a ledger that is not the real one: the same holdout, outside software.",
-      changed: [
-        "A matching agent replaces the builder",
-        "Known answers stay out of its view",
-        "A test ledger replaces the live ledger",
-      ],
       chapter: "insight",
       id: "known-answer-invoices",
       label: "Known answers for a finance line",
@@ -481,7 +563,6 @@ export default defineLesson({
       ],
       callout:
         "Next: evals for your own factory. A small set of tasks tells you if a change made the factory better.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

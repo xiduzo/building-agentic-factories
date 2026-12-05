@@ -235,7 +235,6 @@ export default defineLesson({
       label: "One call, one answer",
       body: ["The model answers once and stops."],
       callout: "Nothing here can read a file.",
-      changed: [],
       scene: scene(
         human("you", { at: [0, 0] }),
         model("model", { at: [1, 0] }),
@@ -272,8 +271,21 @@ The real example is
   agrees with the switches gives the reading). A lever can hold a `task`
   (what to find out) and a `goal` (the reading to find, and what to say
   then). The player reads the lever (`features/learn/lever.ts`); the lesson
-  holds no formula. A lever does not change the scene. An
-  option of a choice can put parts of the figure in the spot.
+  holds no formula. An option of a choice can put parts of the figure in
+  the spot.
+- A lever changes the figure, so the learner sees what the control leads
+  to. A state of a lever holds a scene change: `put` (parts built with the
+  kit, each in the place of the part with the same id) and `take` (ids to
+  take out; a node takes its links, a link its packets). A choice option, a
+  switch (while on) and a rule (while it gives the reading) can each hold
+  one in `scene`. A dial or a cut holds `scenes`, each from a value on, and
+  can `follow` a node: its level follows the number, its note may hold the
+  tokens of the lever. The step's own scene is the figure with no change;
+  the player makes the changes of the lever's open position when the step
+  opens (`leverScene` in `features/learn/lever.ts`, `alter` in
+  `packages/scene/src/build.ts`), and the engine derives the transition
+  between two positions as between two steps. The curriculum test checks
+  that every change leaves a sound scene.
 - A prediction can hold `options` and the place of the `right` one. Then
   the learner picks an option to see the answer.
 - A step may hold an `explain`: a `question` that the learner answers in
@@ -297,13 +309,8 @@ The real example is
   it. The course map shows them.
 - A paragraph of `body` is a text, or a note: `{ at, text }`, where `at` is
   the id of a part of the scene. The player gives the note and the part the
-  same number. When a step has notes, the numbers in the figure belong to
-  them and not to the lines of `changed`.
-- The player works out "what changed" for the figure. It compares the scene
-  of a step with the scene before it (`features/learn/changes.ts`). A line
-  of `changed` that names a part by its label points at that part, and the
-  figure shows the number of the line; any other line points at every part
-  that changed.
+  same number. The notes, and the short `note` on a part in the figure,
+  tell what a step changed; there is no separate list of changes.
 - While a prediction is open, the player shows only the question, and the
   figure stays one step back. The answer plays the change.
 - Product names, prices and commands do not go in `body`. They go in the
@@ -475,7 +482,7 @@ no code, no drawing and not its look.
 | Pattern                                                 | Here                                              |
 | ------------------------------------------------------- | ------------------------------------------------- |
 | lesson = data, step = full scene, engine derives motion | the same idea, our own engine                     |
-| typed chapters, one callout, "what changed"             | the same idea, in our schema                      |
+| typed chapters, one callout                             | the same idea, in our schema                      |
 | fixes that cause the next problem                       | the rule for every module's storyline             |
 | one page with `#/lesson/step`                           | real, prerendered addresses                       |
 | a fixed canvas scaled to fit                            | a responsive layout                               |

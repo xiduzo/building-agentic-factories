@@ -1,4 +1,4 @@
-import type { Scene } from "@factories/scene/model";
+import type { Part, Scene } from "@factories/scene/model";
 import { z } from "zod";
 
 export const CHAPTERS = [
@@ -17,7 +17,6 @@ export const VOLATILITIES = ["evergreen", "fast"] as const;
 
 const MAX_LABEL = 60;
 const MAX_PARAGRAPHS = 3;
-const MAX_CHANGES = 4;
 const MIN_STEPS = 3;
 const MAX_BARS = 40;
 const MAX_OPTIONS = 4;
@@ -38,6 +37,35 @@ const isScene = (value: unknown): value is Scene =>
   "nodes" in value &&
   "links" in value &&
   "packets" in value;
+
+const isPart = (value: unknown): value is Part =>
+  typeof value === "object" &&
+  value !== null &&
+  "id" in value &&
+  "type" in value;
+
+/**
+ * What a state of a lever changes in the figure: parts to put in, each in
+ * the place of the part with the same id, and ids of parts to take out.
+ * Build the parts with the kit, as in a scene.
+ */
+export const sceneChangeSchema = z.object({
+  put: z.array(z.custom<Part>(isPart, "a part built with the kit")).optional(),
+  take: z.array(id).optional(),
+});
+
+/**
+ * How the figure follows a lever that drags a number. `scenes` holds
+ * changes from a value on: the last whose `from` the value reached is made.
+ * `follow` names a node whose level follows the number, with a note that
+ * may hold the tokens of the lever.
+ */
+const dragged = {
+  follow: z.object({ note: z.string().min(1).optional(), part: id }).optional(),
+  scenes: z
+    .array(sceneChangeSchema.extend({ from: z.number().int() }))
+    .optional(),
+};
 
 /** A value a lever shows: a number, or a few words. */
 const reading = z.union([z.number(), z.string().min(1)]);
@@ -123,6 +151,7 @@ const guidance = {
 const cutSchema = z.object({
   /** The height of each bar, in order. */
   bars: z.array(z.number().positive()).min(2).max(MAX_BARS),
+  ...dragged,
   kind: z.literal("cut"),
   /** What the bars show, as the title of the chart. */
   label: z.string().min(1),
@@ -143,6 +172,7 @@ const cutSchema = z.object({
  */
 const dialSchema = z.object({
   ...guidance,
+  ...dragged,
   kind: z.literal("dial"),
   /** The value that the first reading belongs to. */
   min: z.number().int(),
@@ -166,6 +196,8 @@ const choiceSchema = z.object({
       z.object({
         label: z.string().min(1).max(MAX_OPTION_LABEL),
         reading,
+        /** What the figure changes while this option is picked. */
+        scene: sceneChangeSchema.optional(),
         /** The ids of the parts of the figure that this option is about. */
         spot: z.array(id).optional(),
       })
@@ -198,6 +230,8 @@ const switchesSchema = z.object({
         /** The places of the switches that must be on. */
         on: z.array(place).optional(),
         reading,
+        /** What the figure changes while this rule gives the reading. */
+        scene: sceneChangeSchema.optional(),
       })
     )
     .min(1),
@@ -207,6 +241,8 @@ const switchesSchema = z.object({
         label: z.string().min(1).max(MAX_OPTION_LABEL),
         /** Whether the switch is on when the step opens. */
         on: z.boolean(),
+        /** What the figure changes while the switch is on. */
+        scene: sceneChangeSchema.optional(),
       })
     )
     .min(2)
@@ -233,8 +269,6 @@ export const paragraphSchema = z.union([
 export const stepSchema = z.object({
   body: z.array(paragraphSchema).min(1).max(MAX_PARAGRAPHS),
   callout: z.string().min(1),
-  /** What is different from the step before, as short phrases. */
-  changed: z.array(z.string().min(1)).max(MAX_CHANGES),
   chapter: z.enum(CHAPTERS),
   /** A fault for the learner to find in the figure of this step. */
   diagnose: diagnosisSchema.optional(),
@@ -272,6 +306,7 @@ export type Dial = z.infer<typeof dialSchema>;
 export type Choice = z.infer<typeof choiceSchema>;
 export type Switches = z.infer<typeof switchesSchema>;
 export type Lever = z.infer<typeof leverSchema>;
+export type LeverSceneChange = z.infer<typeof sceneChangeSchema>;
 export type LeverReading = z.infer<typeof reading>;
 export type Paragraph = z.infer<typeof paragraphSchema>;
 export type LeverToken = (typeof LEVER_TOKENS)[number];

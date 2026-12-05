@@ -51,7 +51,6 @@ export default defineLesson({
         },
       ],
       callout: "Everything that the agent runs, runs as you.",
-      changed: [],
       chapter: "setup",
       id: "a-command-runs-as-you",
       label: "A command runs as you",
@@ -95,11 +94,6 @@ export default defineLesson({
       ],
       callout:
         "A guardrail matches the request. It does not see what a program does after it starts.",
-      changed: [
-        "The model asks to run a script",
-        "The script reads your keys",
-        "The keys go out",
-      ],
       predict: {
         answer:
           "The guardrail lets the request pass. It matches the request against its rules, and the request names only the script.",
@@ -133,6 +127,7 @@ export default defineLesson({
           label: "Project folder",
         }),
         repository("keys", {
+          note: "read",
           at: [3, 3],
           block: "keycard",
           highlight: true,
@@ -153,17 +148,13 @@ export default defineLesson({
       body: [
         {
           at: "box",
-          text: "A sandbox is a closed place for the agent's commands. The operating system holds the boundary around each command and around everything that the command starts.",
+          text: "A sandbox is a closed place for the commands of the agent. The operating system holds the boundary around each command and around everything that the command starts.",
         },
         "You set the sandbox so that commands can write only in the project folder. The sandbox does not read the request and does not judge it. It holds everything that the model decides to run.",
         "For office work, read the sandbox as two lists. The folder that you give the agent is the file side. The sites that you allow it to reach are the network side. Give it one working folder, not your whole drive.",
       ],
       callout:
         "A guardrail acts on what the model asks for. A sandbox limits what can happen.",
-      changed: [
-        "Commands now run inside a sandbox",
-        "Commands can write only in the project folder",
-      ],
       chapter: "technique",
       id: "a-boundary-the-system-holds",
       label: "A boundary that the operating system holds",
@@ -225,7 +216,6 @@ export default defineLesson({
       ],
       callout:
         "A sandbox protects only the sides that you closed. Check what a command can read before you trust the sandbox.",
-      changed: ["The script still reads your keys", "The keys still go out"],
       predict: {
         answer:
           "The script reads the keys and sends them. You closed only the write side. Reads and the network are still open.",
@@ -301,11 +291,6 @@ export default defineLesson({
       ],
       callout:
         "A sandbox needs a file boundary and a network boundary. Set both.",
-      changed: [
-        "The sandbox denies reads of the keys",
-        "A doorkeeper stands before the network",
-        "Nothing goes out",
-      ],
       chapter: "solution",
       id: "two-boundaries",
       label: "Two boundaries: files and network",
@@ -352,32 +337,113 @@ export default defineLesson({
     },
     {
       body: [
-        "Close only the file side, and a command can still send everything that it can read. The customer list in your project folder goes out through the open network.",
+        "Close only the file side, and a command can still send everything that it can read. The customer list in your project folder leaves through the open network.",
         "Close only the network side, and a command can change a file that runs later, outside the sandbox. The file that your computer runs at each login is such a file. That file then has the open network.",
       ],
       callout:
         "Open reads leak when the network is open. A closed network fails when a command can write outside the project.",
-      changed: ["Nothing new in the drawing. Look at the two closed sides."],
       lever: {
         goal: {
           found:
             "Each side alone leaves a route. Only the two boundaries together hold everything that a command can do.",
-          reading: "nothing goes out",
+          reading: "nothing leaves",
         },
         kind: "switches",
-        otherwise: "the keys go out now",
+        otherwise: "the keys leave now",
         outcome: "The result",
         prompt: "Sides of the sandbox",
         rules: [
-          { on: [0, 1], reading: "nothing goes out" },
-          { on: [0], reading: "the customer list goes out" },
-          { on: [1], reading: "a changed file sends the keys later" },
+          {
+            on: [0, 1],
+            reading: "nothing leaves",
+            scene: {
+              put: [
+                sandbox("box", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Sandbox",
+                  note: "both sides closed",
+                  tone: "green",
+                }),
+                packet("leak", "knock", { label: "refused", tone: "green" }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "the customer list leaves",
+            scene: {
+              put: [
+                guardrail("door", {
+                  at: [3, 1],
+                  label: "Doorkeeper",
+                  note: "open",
+                  tone: "red",
+                }),
+                link("allowed", "door", "net", {
+                  highlight: true,
+                  label: "sends",
+                }),
+                packet("leak", "allowed", {
+                  label: "customer list",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "a changed file sends the keys later",
+            scene: {
+              put: [
+                repository("login", {
+                  at: [2, 3],
+                  block: "page",
+                  highlight: true,
+                  label: "Login file",
+                  note: "runs later",
+                  tone: "red",
+                }),
+                link("outside", "shell", "login", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("leak", "outside", {
+                  label: "changed file",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "the keys leave now",
+            scene: {
+              put: [
+                guardrail("door", {
+                  at: [3, 1],
+                  label: "Doorkeeper",
+                  note: "open",
+                  tone: "red",
+                }),
+                link("peek", "shell", "keys", {
+                  highlight: true,
+                  label: "reads",
+                }),
+                link("allowed", "door", "net", {
+                  highlight: true,
+                  label: "sends",
+                }),
+                packet("leak", "allowed", { label: "your keys", tone: "red" }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Close the file side", on: false },
           { label: "Close the network side", on: false },
         ],
-        task: "The two sides start open. Close one side, then only the other side. Find the setting where nothing goes out.",
+        task: "The two sides start open. Close one side, then only the other side. Find the setting where nothing leaves.",
       },
       predict: {
         answer:
@@ -387,7 +453,7 @@ export default defineLesson({
           "Yes, through the open network",
         ],
         question:
-          "Assume that you close only the file side. Commands read and write only the project folder, and the network is open. Your customer list is in the project folder. Can it go out?",
+          "Assume that you close only the file side. Commands read and write only the project folder, and the network is open. Your customer list is in the project folder. Can it leave?",
         right: 1,
       },
       chapter: "insight",
@@ -463,16 +529,61 @@ export default defineLesson({
           {
             label: "A site that stores files",
             reading: "a way out for your data",
+            scene: {
+              put: [
+                guardrail("door", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Doorkeeper",
+                  note: "file site listed",
+                  tone: "red",
+                }),
+                packet("through", "allowed", {
+                  label: "your data",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["door"],
           },
           {
             label: "Run outside the sandbox",
             reading: "all your rights again",
+            scene: {
+              put: [
+                sandbox("box", {
+                  at: [1, 2],
+                  label: "Sandbox",
+                  note: "bypassed",
+                  tone: "red",
+                }),
+                link("peek", "shell", "keys", {
+                  highlight: true,
+                  label: "reads",
+                }),
+                packet("through", "peek", { label: "your keys", tone: "red" }),
+              ],
+            },
             spot: ["box"],
           },
           {
             label: "One exact address",
             reading: "a small hole",
+            scene: {
+              put: [
+                guardrail("door", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Doorkeeper",
+                  note: "one address",
+                  tone: "green",
+                }),
+                packet("through", "allowed", {
+                  label: "library",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["door"],
           },
         ],
@@ -489,17 +600,12 @@ export default defineLesson({
           "The sandbox asks you",
         ],
         question:
-          "The two sides are closed. For honest work, the agent needs a library from an address that is not on the list. What happens?",
+          "You closed the two sides. For honest work, the agent needs a library from an address that is not on the list. What happens?",
         right: 0,
       },
-      changed: [
-        "Three honest commands fail",
-        "You allow a broad address",
-        "That address is a way out",
-      ],
       chapter: "trade-off",
       id: "what-stops-working",
-      label: "What stops working",
+      label: "What no longer works",
       scene: scene(
         human("you", { at: [0, 1], note: "adds exceptions" }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -552,23 +658,19 @@ export default defineLesson({
       body: [
         {
           at: "box",
-          text: "A sandbox is only as strong as what you put into it. One team gave a code tool two small rights: write a file and read files. The file with the safety checks was inside the same box.",
+          text: "A sandbox is only as strong as the things that you give it. One team gave a code tool two small rights: write a file and read files. The file with the safety checks was inside the same box.",
         },
         {
           at: "shell",
-          text: "Testers read the file list, found that file and wrote empty checks over it. Then they read a cloud key on the machine and reached the customer data.",
+          text: "Testers read the file list, found that file and replaced its contents with empty checks. Then they read a cloud key on the machine and reached the customer data.",
         },
         "A second team let its agent build and test its own work. For that, the agent got control of the program that starts containers. With that control, it can start a new container with full rights, outside the sandbox.",
       ],
       callout:
-        "What you hand into the sandbox belongs to the agent. A guard, a key or control of the containers, once inside, protects nothing.",
-      changed: [
-        "The guard file is inside the sandbox",
-        "The agent controls the container program",
-      ],
+        "What you give to the sandbox belongs to the agent. A guard, a key or control of the containers, once inside, protects nothing.",
       chapter: "problem",
       id: "what-you-hand-in",
-      label: "What you hand in, the agent holds",
+      label: "The agent holds what you give the sandbox",
       predict: {
         answer:
           "The agent can change the guard. A guard inside the box is one more file that the agent can write. Keep the guard outside the box.",
@@ -641,34 +743,68 @@ export default defineLesson({
         },
         {
           at: "door",
-          text: "A request with the fake key goes to the doorkeeper. It compares the address with its list, puts in the real key and sends the request on. A script that steals the fake key gets nothing of value.",
+          text: "A request with the fake key goes to the doorkeeper. It compares the address with its list, adds the real key and sends the request to the address. A script that steals the fake key gets nothing of value.",
         },
       ],
       callout:
         "Keep the real key outside the sandbox. What is not in the box cannot leak, on any step of the ladder.",
-      changed: [
-        "The sandbox holds a fake key",
-        "The real key waits at the doorkeeper",
-      ],
       chapter: "solution",
       id: "the-real-key-waits-outside",
       label: "The real key waits outside",
       lever: {
         goal: {
           found:
-            "The fake key lets honest calls work through the doorkeeper. A script that steals it gets nothing, because the real key never enters the box.",
+            "The fake key lets honest calls pass the doorkeeper. A script that steals it gets nothing, because the real key never enters the box.",
           reading: "calls work, nothing to steal",
         },
         kind: "choice",
         options: [
           {
             label: "The real key",
-            reading: "a script can send it out",
+            reading: "a script can send it",
+            scene: {
+              put: [
+                tool("shell", {
+                  at: [2, 2],
+                  block: "terminal",
+                  highlight: true,
+                  label: "Commands",
+                  note: "real key",
+                  tone: "red",
+                }),
+                guardrail("door", {
+                  at: [3, 1],
+                  label: "Doorkeeper",
+                  note: "passes it",
+                  tone: "amber",
+                }),
+                packet("swap", "allowed", { label: "real key", tone: "red" }),
+              ],
+              take: ["realkey"],
+            },
             spot: ["shell"],
           },
           {
             label: "No key",
             reading: "honest calls fail",
+            scene: {
+              put: [
+                tool("shell", {
+                  at: [2, 2],
+                  block: "terminal",
+                  highlight: true,
+                  label: "Commands",
+                  note: "no key",
+                  tone: "amber",
+                }),
+                link("allowed", "door", "net", {
+                  dashed: true,
+                  label: "if listed",
+                }),
+                packet("swap", "knock", { label: "refused", tone: "amber" }),
+              ],
+              take: ["realkey"],
+            },
             spot: ["shell"],
           },
           {
@@ -739,12 +875,11 @@ export default defineLesson({
     {
       body: [
         "A command runs with your rights, and a guardrail sees only the request. A sandbox is a boundary that the operating system holds around everything that runs.",
-        "A sandbox needs two sides: the files that commands can read and write, and the addresses that they can reach. Open reads expose your secrets. An open network lets the secrets out.",
+        "A sandbox needs two sides: the files that commands can read and write, and the addresses that they can reach. Open reads expose your secrets. An open network lets the secrets leave.",
         "Inside a good sandbox, the agent must ask you less. The price is that honest work fails until you allow it, and each exception weakens the sandbox.",
       ],
       callout:
-        "Next: code that the harness runs at fixed moments, a way to go back, and a plan before the work.",
-      changed: [],
+        "Next: code that the harness runs at fixed moments, a way to undo work, and a plan before the work.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

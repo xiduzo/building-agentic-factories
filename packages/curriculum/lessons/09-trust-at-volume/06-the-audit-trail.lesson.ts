@@ -25,7 +25,7 @@ export default defineLesson({
         "A named person who is answerable",
       ],
       question:
-        "One agent wrote a change, and a second agent approved it. An auditor asks who answers for it. What is missing?",
+        "One agent wrote a change, and a second agent approved it. An auditor asks who answers for it. What does the record lack?",
       right: 2,
     },
     {
@@ -41,7 +41,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "Last month, the supplier payment run went out. An agent prepared it, a second agent approved it, and one payment went to a wrong account. Today an auditor comes. An auditor checks that you control how money and systems change.",
+        "Last month, the bank paid the supplier payment run. An agent prepared it, a second agent approved it, and one payment went to a wrong account. Today an auditor comes. An auditor checks that you control how money and systems change.",
         {
           at: "auditor",
           text: "She asks one question about that payment: who approved it? Your software line has the same question about a refund change that a reviewer agent approved.",
@@ -49,7 +49,6 @@ export default defineLesson({
       ],
       callout:
         "At some time, someone outside the team asks who answers for a payment or a change.",
-      changed: [],
       chapter: "setup",
       id: "who-approved-this",
       label: "Who approved this payment?",
@@ -78,17 +77,12 @@ export default defineLesson({
         },
         {
           at: "checker",
-          text: "A second agent approved the run, and the bank file went out automatically. Someone set that lane to approve with no person, and the record does not say who.",
+          text: "A second agent approved the run, and the line sent the bank file automatically. Someone set that lane to approve with no person, and the record does not say who.",
         },
         "So the honest answer is: nobody. The two agents run on the account of your team. The name of no person is on this payment. The refund change has the same gap.",
       ],
       callout:
         "An approval by an agent names no person who can answer for the work.",
-      changed: [
-        "The record shows that an agent prepared it",
-        "An agent approved it",
-        "No person is on the record",
-      ],
       chapter: "problem",
       id: "an-agent-approved-an-agent",
       label: "An agent approved an agent",
@@ -97,7 +91,7 @@ export default defineLesson({
           "Nobody. The record names two agents on the account of the team, and no person.",
         options: ["The approver agent", "The full finance team", "Nobody"],
         question:
-          "An agent prepared the payment. A second agent approved it, and the bank file went out automatically. The auditor asks which person approved the payment. What is the honest answer?",
+          "An agent prepared the payment. A second agent approved it, and the line sent the bank file automatically. The auditor asks which person approved the payment. What is the honest answer?",
         right: 2,
       },
       scene: scene(
@@ -137,7 +131,6 @@ export default defineLesson({
         `One audit firm warns that agents ${fact("m09.sod-collapse")}, more so when they share one model. This is not legal advice. Ask your own auditor.`,
       ],
       callout: "A second look counts when a second party gives it.",
-      changed: ["Nothing new in the drawing: both agents have one owner"],
       chapter: "insight",
       id: "one-party-not-two",
       label: "Two agents, one party",
@@ -152,14 +145,79 @@ export default defineLesson({
           {
             label: "The builder itself",
             reading: "one party",
+            scene: {
+              put: [
+                agent("builder", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Payment agent",
+                  note: "checks itself",
+                  tone: "red",
+                }),
+                link("self", "builder", "main", {
+                  highlight: true,
+                  label: "approves",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "one party",
+                  tone: "red",
+                }),
+              ],
+              take: ["checker"],
+            },
             spot: ["builder"],
           },
           {
             label: "Second agent, same team",
             reading: "one party",
+            scene: {
+              put: [
+                agent("checker", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Approver agent",
+                  note: "same owner",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "one party",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["checker"],
           },
-          { label: "A second person", reading: "two parties" },
+          {
+            label: "A second person",
+            reading: "two parties",
+            scene: {
+              put: [
+                human("second", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Second person",
+                  tone: "green",
+                }),
+                link("second-look", "second", "main", {
+                  highlight: true,
+                  label: "approves",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "two parties",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         outcome: "By published commentary",
         prompt: "The second look comes from",
@@ -197,16 +255,12 @@ export default defineLesson({
       ],
       callout:
         "An audit trail records the request, the writer, the evidence, the approver and the way back.",
-      changed: [
-        "Each step writes to a trail",
-        "The trail records who or what wrote each part",
-      ],
       chapter: "technique",
       id: "write-the-trail",
       label: "Write the trail as the work happens",
       predict: {
         answer:
-          "Record the request, who or what wrote the work, and the evidence that it is right. Record who approved it or which written rule let it through, and how to undo it. Record these items when they occur.",
+          "Record the request, who or what wrote the work, and the evidence that it is right. Record who approved it or which written rule passed it, and how to undo it. Record these items when they occur.",
         question:
           "The auditor can ask the same question a year later. What must you record about each payment or change so that the question has an answer then?",
       },
@@ -249,11 +303,6 @@ export default defineLesson({
       ],
       callout:
         "Four controls: rules for each item and its state, steps that you can run again, citations with a version, and checked reference data.",
-      changed: [
-        "The trail records each step as a chain",
-        "Each citation names a version",
-        "The agent cannot change approved rows",
-      ],
       chapter: "technique",
       id: "four-controls",
       label: "Four controls an auditor can follow",
@@ -271,13 +320,110 @@ export default defineLesson({
           {
             off: [0],
             reading: "an answer changes under the reviewer",
+            scene: {
+              put: [
+                repository("trail", {
+                  at: [2, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Audit trail",
+                  note: "rows change",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "cannot follow",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [1],
             reading: "nobody can find the step that changed",
+            scene: {
+              put: [
+                repository("trail", {
+                  at: [2, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Audit trail",
+                  note: "no rerun",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "cannot follow",
+                  tone: "red",
+                }),
+              ],
+            },
           },
-          { off: [2], reading: "a wrong answer has no source" },
-          { off: [3], reading: "the score flatters the agent" },
+          {
+            off: [2],
+            reading: "a wrong answer has no source",
+            scene: {
+              put: [
+                repository("trail", {
+                  at: [2, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Audit trail",
+                  note: "no source",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "cannot follow",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [3],
+            reading: "the score flatters the agent",
+            scene: {
+              put: [
+                repository("trail", {
+                  at: [2, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Audit trail",
+                  note: "old answers",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "cannot follow",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 1, 2, 3],
+            reading: "the auditor can follow each decision",
+            scene: {
+              put: [
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "can follow",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Rules per item, state", on: true },
@@ -320,7 +466,7 @@ export default defineLesson({
       body: [
         {
           at: "owner",
-          text: "The controller reads each payment run and approves it herself before the bank file goes out.",
+          text: "The controller reads each payment run and approves it herself before the line sends the bank file.",
         },
         {
           at: "auditor",
@@ -330,17 +476,13 @@ export default defineLesson({
       ],
       callout:
         "Agents can do the work. A named person stays answerable for it.",
-      changed: [
-        "The controller approves each payment run",
-        "The auditor reads the trail",
-      ],
       chapter: "solution",
       id: "a-name-on-every-lane",
       label: "A name on every lane",
       lever: {
         goal: {
           found:
-            "Put a name on each lane. For the fast lane, a named person owns the routing rules. That person answers for each item that the rules let through.",
+            "Put a name on each lane. For the fast lane, a named person owns the routing rules. That person answers for each item that the rules pass.",
           reading: "each item has a person who answers for it",
         },
         kind: "switches",
@@ -351,16 +493,99 @@ export default defineLesson({
           {
             on: [0, 1],
             reading: "each item has a person who answers for it",
+            scene: {
+              put: [
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "has an answer",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             on: [0],
             reading: "nobody answers for work in the fast lane",
+            scene: {
+              put: [
+                packet("orphan", "merge", { label: "no owner", tone: "red" }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "half an answer",
+                  tone: "amber",
+                }),
+              ],
+            },
           },
-          { on: [1], reading: "nobody answers for a payment run" },
+          {
+            on: [1],
+            reading: "nobody answers for a payment run",
+            scene: {
+              put: [
+                repository("main", {
+                  at: [3, 1],
+                  label: "Payment run",
+                  note: "no approver",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "half an answer",
+                  tone: "amber",
+                }),
+              ],
+              take: ["owner"],
+            },
+          },
+          {
+            reading: "no item has a person who answers for it",
+            scene: {
+              put: [
+                packet("orphan", "merge", { label: "no owner", tone: "red" }),
+                repository("main", {
+                  at: [3, 1],
+                  label: "Payment run",
+                  note: "no approver",
+                  tone: "red",
+                }),
+                human("auditor", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Auditor",
+                  note: "no answer",
+                  tone: "red",
+                }),
+              ],
+              take: ["owner"],
+            },
+          },
         ],
         switches: [
           { label: "For the high-risk lane", on: true },
-          { label: "For the fast lane", on: false },
+          {
+            label: "For the fast lane",
+            on: false,
+            scene: {
+              put: [
+                human("rules-owner", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Rules owner",
+                  tone: "green",
+                }),
+                link("answer", "rules-owner", "main", {
+                  highlight: true,
+                  label: "answers",
+                }),
+              ],
+            },
+          },
         ],
         task: "Nobody reads the work in the fast lane. Set the owners on and off. Find the setting in which each item has a person who answers for it.",
       },
@@ -400,16 +625,11 @@ export default defineLesson({
           at: "owner",
           text: "Your software line writes the same trail. But a trail tells who approved, not who understands. The refund code fails at night, and nobody on the team can explain it. Nobody read it for months.",
         },
-        `One small trial is related, but it measured learning, not loss. Junior engineers learned a new library with or without an assistant, and then did a quiz. The assistant group scored lower: ${fact("m09.quiz-scores")}.`,
+        `One small trial gives a related result, but it measured learning, not loss. Junior engineers learned a new library with or without an assistant, and then did a quiz. The assistant group scored lower: ${fact("m09.quiz-scores")}.`,
         "Those who asked the assistant to explain did much better than those who only delegated. It was one short task with a chat assistant, so read it as a hint.",
       ],
       callout:
         "Reading kept people in touch with the code. One trial suggests that you learn less when an assistant does the work. Nobody measured how fast understanding fades.",
-      changed: [
-        "The view moves to the software line",
-        "The refund code fails again",
-        "Nobody on the team can explain it",
-      ],
       chapter: "problem",
       id: "nobody-can-explain-it",
       label: "Nobody can explain the code",
@@ -471,12 +691,7 @@ export default defineLesson({
         "Nobody measured which of these habits keep understanding alive.",
       ],
       callout:
-        "Understanding costs speed. You give some speed, or you run code that nobody can explain.",
-      changed: [
-        "The builder writes the intent",
-        "The owner reads it and asks for an explanation",
-        "Fewer changes merge",
-      ],
+        "Understanding costs speed. You accept less speed, or you run code that nobody can explain.",
       chapter: "trade-off",
       id: "understanding-costs-speed",
       label: "Understanding costs speed",
@@ -491,10 +706,50 @@ export default defineLesson({
           {
             label: "Skips the intent",
             reading: "eighty merges each week, and nobody can explain",
+            scene: {
+              put: [
+                link("explain", "builder", "owner", {
+                  dashed: true,
+                  label: "explains",
+                }),
+                human("owner", {
+                  at: [2, 0],
+                  label: "Named owner",
+                  note: "skips it",
+                  tone: "red",
+                }),
+                repository("main", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Main code",
+                  note: "nobody can explain",
+                  tone: "red",
+                }),
+              ],
+              take: ["why"],
+            },
           },
           {
             label: "Reads the intent",
             reading: "sixty merges each week, and two people can explain",
+            scene: {
+              put: [
+                human("owner", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Named owner",
+                  note: "reads the intent",
+                  tone: "green",
+                }),
+                repository("main", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Main code",
+                  note: "two can explain",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["owner"],
           },
         ],
@@ -547,10 +802,6 @@ export default defineLesson({
       ],
       callout:
         "A finished answer is not a finished decision. Make the agent list the choices that nobody asked it to make.",
-      changed: [
-        "The builder lists its assumptions",
-        "The owner decides each one",
-      ],
       chapter: "insight",
       id: "decisions-nobody-made",
       label: "The decisions that nobody made",
@@ -602,12 +853,11 @@ export default defineLesson({
     {
       body: [
         "Record each payment and change when it occurs: the request, the writer, the evidence, the approver and the way back. Give each lane a named owner.",
-        "An agent that approves the work of an agent adds a judge, and a judge can be wrong. It does not add a second party. One company got its auditors to accept agent approval, but only under a rule with an owner.",
+        "An agent that approves the work of an agent adds a judge, and a judge can be wrong. It does not add a second party. The auditors of one company accepted agent approval, but only under a rule with an owner.",
         "A trail tells you who approved the work. Understanding needs people who still read intent, and some of the work itself.",
       ],
       callout:
         "Next: light or dark. You choose how much of the output of the factory you read.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

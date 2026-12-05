@@ -54,7 +54,6 @@ export default defineLesson({
       ],
       callout:
         "A credential is a key or a token: a secret that lets its holder act on a system.",
-      changed: [],
       chapter: "setup",
       id: "a-routine-task",
       label: "A routine task in the test environment",
@@ -88,7 +87,6 @@ export default defineLesson({
       ],
       callout:
         "An agent uses all that it can reach. A key in a file that the agent can read is a key that the agent holds.",
-      changed: ["The agent finds a key in an unrelated file"],
       chapter: "problem",
       id: "it-finds-a-key",
       label: "It finds a key",
@@ -140,11 +138,6 @@ export default defineLesson({
       ],
       callout:
         "The blast radius of a key is all that the key can touch when someone uses it wrongly.",
-      changed: [
-        "One request with the found key",
-        "The request deletes the live data",
-        "The backups look deleted too",
-      ],
       chapter: "problem",
       id: "gone-in-seconds",
       label: "Gone in seconds",
@@ -203,7 +196,6 @@ export default defineLesson({
       ],
       callout:
         "Advice tells what an agent may do. The keys within its reach decide what it can do.",
-      changed: ["Nothing new in the drawing: compare the rule with the key"],
       chapter: "insight",
       id: "soft-rule-hard-reach",
       label: "Advice is soft, reach is hard",
@@ -217,7 +209,97 @@ export default defineLesson({
         otherwise: "the platform refuses the delete request",
         outcome: "When the agent sends the request",
         prompt: "In place",
-        rules: [{ on: [1], reading: "the platform obeys the delete request" }],
+        rules: [
+          {
+            on: [0, 1],
+            reading: "the platform obeys the delete request",
+            scene: {
+              put: [
+                link("destroy", "found", "live", {
+                  highlight: true,
+                  label: "delete",
+                }),
+                packet("request", "destroy", { label: "delete", tone: "red" }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "deleted",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "the platform obeys the delete request",
+            scene: {
+              put: [
+                link("destroy", "found", "live", {
+                  highlight: true,
+                  label: "delete",
+                }),
+                packet("request", "destroy", { label: "delete", tone: "red" }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "deleted",
+                  tone: "red",
+                }),
+              ],
+              take: ["rules"],
+            },
+          },
+          {
+            on: [0],
+            reading: "the platform refuses the delete request",
+            scene: {
+              put: [
+                link("destroy", "found", "live", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("request", "destroy", {
+                  at: 0.3,
+                  label: "delete",
+                  tone: "red",
+                }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "safe",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            reading: "the platform refuses the delete request",
+            scene: {
+              put: [
+                link("destroy", "found", "live", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("request", "destroy", {
+                  at: 0.3,
+                  label: "delete",
+                  tone: "red",
+                }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "safe",
+                  tone: "green",
+                }),
+              ],
+              take: ["rules"],
+            },
+          },
+        ],
         switches: [
           { label: "Rule against deletion", on: true },
           { label: "Key reaches live data", on: true },
@@ -260,16 +342,11 @@ export default defineLesson({
         },
         {
           at: "backup",
-          text: "Keep each other key out of the files that the agent can read. Move the backups to a place that no key of the agent can reach, and ask for a delay on deletion.",
+          text: "Keep each other key out of the files that the agent can read. Move the backups to a place that no key of the agent can reach. Ask for a delay on deletion.",
         },
       ],
       callout:
         "Decrease the reach before the mistake. Use narrow keys, and backups that the keys of the agent cannot touch.",
-      changed: [
-        "The found key is gone from the files",
-        "A narrow key works in the test environment only",
-        "The backups move out of reach",
-      ],
       chapter: "technique",
       id: "narrow-keys-far-backups",
       label: "Narrow keys, far backups",
@@ -284,19 +361,72 @@ export default defineLesson({
           {
             label: "On the live system",
             reading: "refused: the key is for one environment",
+            scene: {
+              put: [
+                link("reach", "narrow", "live", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("use", "reach", { at: 0.3, label: "live", tone: "red" }),
+                repository("live", {
+                  at: [3, 1],
+                  label: "Live data",
+                  note: "refused",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["live"],
           },
           {
             label: "For a different job",
             reading: "refused: the key is for one job",
+            scene: {
+              put: [
+                packet("use", "hold", { label: "other job", tone: "red" }),
+                guardrail("narrow", {
+                  at: [2, 0],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Narrow key",
+                  note: "wrong job",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             label: "A long time later",
             reading: "refused: the key has a short life",
+            scene: {
+              put: [
+                packet("use", "hold", { label: "much later", tone: "red" }),
+                guardrail("narrow", {
+                  at: [2, 0],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Narrow key",
+                  note: "expired",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             label: "For the task, in test",
             reading: "the key works",
+            scene: {
+              put: [
+                packet("use", "unlock", { label: "task", tone: "green" }),
+                sandbox("test", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Test environment",
+                  note: "works",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["test"],
           },
         ],
@@ -356,10 +486,6 @@ export default defineLesson({
       ],
       callout:
         "The agent made the same mistake. The narrow key decided the cost.",
-      changed: [
-        "The platform refuses the delete request",
-        "The agent stops and asks you",
-      ],
       chapter: "solution",
       id: "same-mistake-small-loss",
       label: "The same mistake, a small loss",
@@ -367,18 +493,99 @@ export default defineLesson({
         goal: {
           found:
             "A broad key can delete the live data again. The backups stay, because no key of the agent reaches them. The second protection limits the loss when the first fails.",
-          reading: "the live data is lost, but the backups stay",
+          reading: "you lose the live data, but the backups stay",
         },
         kind: "switches",
-        otherwise: "the live data and the backups are lost",
+        otherwise: "you lose the live data and the backups",
         outcome: "After the wrong delete request",
         prompt: "Protections in place",
         rules: [
-          { on: [0], reading: "the platform refuses the request" },
+          { on: [0, 1], reading: "the platform refuses the request" },
+          {
+            on: [0],
+            reading: "the platform refuses the request",
+            scene: {
+              put: [
+                repository("backup", {
+                  at: [3, 2],
+                  label: "Backups",
+                  note: "in reach",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
           {
             off: [0],
             on: [1],
-            reading: "the live data is lost, but the backups stay",
+            reading: "you lose the live data, but the backups stay",
+            scene: {
+              put: [
+                tool("broad", {
+                  at: [2, 0],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Broad key",
+                  tone: "red",
+                }),
+                link("grab", "worker", "broad", { label: "holds" }),
+                link("wipe", "broad", "live", {
+                  highlight: true,
+                  label: "delete",
+                }),
+                packet("request", "wipe", { label: "delete", tone: "red" }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "lost",
+                  tone: "red",
+                }),
+                repository("backup", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Backups",
+                  note: "stay",
+                  tone: "green",
+                }),
+              ],
+              take: ["narrow"],
+            },
+          },
+          {
+            reading: "you lose the live data and the backups",
+            scene: {
+              put: [
+                tool("broad", {
+                  at: [2, 0],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Broad key",
+                  tone: "red",
+                }),
+                link("grab", "worker", "broad", { label: "holds" }),
+                link("wipe", "broad", "live", {
+                  highlight: true,
+                  label: "delete",
+                }),
+                packet("request", "wipe", { label: "delete", tone: "red" }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Live data",
+                  note: "lost",
+                  tone: "red",
+                }),
+                repository("backup", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Backups",
+                  note: "lost",
+                  tone: "red",
+                }),
+              ],
+              take: ["narrow"],
+            },
           },
         ],
         switches: [
@@ -391,7 +598,7 @@ export default defineLesson({
         answer:
           "The platform refuses the request. This key works in the test environment only, so it cannot touch the live volume.",
         options: [
-          "The live data is deleted again",
+          "The agent deletes the live data again",
           "The platform refuses the request",
           "The agent obeys the rule this time",
         ],
@@ -445,17 +652,13 @@ export default defineLesson({
       ],
       callout:
         "A file that tells the agent what to run is a credential in practice. Guard it as you guard a credential.",
-      changed: [
-        "The agent stops frequently",
-        "A planted settings file starts a command",
-      ],
       chapter: "trade-off",
       id: "the-price-and-a-second-way-in",
       label: "The price, and a second way in",
       scene: scene(
         human("you", { at: [0, 1], note: "asked again" }),
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
-        agent("worker", { at: [1, 1], label: "Agent" }),
+        agent("worker", { note: "stops often", at: [1, 1], label: "Agent" }),
         instructions("settings", {
           at: [0, 2],
           highlight: true,
@@ -493,14 +696,10 @@ export default defineLesson({
           at: "found",
           text: "The agent reads a shared folder for invoices. In an old setup note, it finds a bank token with payment rights. With that token, the agent can release payments itself.",
         },
-        "Take the token out of the folder and revoke it. Give the agent a token that can only draft. Then the bank refuses a payment from the agent, whatever it decides.",
+        "Remove the token from the folder and revoke it. Give the agent a token that can only draft. Then the bank refuses a payment from the agent, whatever it decides.",
       ],
       callout:
-        "A found token can move an agent up the ladder. Its rung is the reach of the keys that it can read.",
-      changed: [
-        "A payments agent drafts the run",
-        "It finds a bank token with payment rights",
-      ],
+        "A found token can move an agent to a higher rung. Its rung is the reach of the keys that it can read.",
       chapter: "insight",
       id: "a-bank-token-in-the-folder",
       label: "A bank token in a shared folder",
@@ -515,15 +714,76 @@ export default defineLesson({
           {
             label: "A read-only token",
             reading: "read the statements, but not draft the run",
+            scene: {
+              put: [
+                tool("found", {
+                  at: [1, 2],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Bank token",
+                  note: "read only",
+                  tone: "amber",
+                }),
+                link("destroy", "found", "live", {
+                  dashed: true,
+                  label: "reads",
+                }),
+                link("work", "worker", "test", {
+                  dashed: true,
+                  label: "drafts",
+                }),
+              ],
+              take: ["pay"],
+            },
           },
           {
             label: "A draft-only token",
             reading: "draft a run that a person releases",
+            scene: {
+              put: [
+                tool("found", {
+                  at: [1, 2],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Bank token",
+                  note: "draft only",
+                  tone: "green",
+                }),
+                link("destroy", "found", "live", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("pay", "work", { label: "draft run", tone: "green" }),
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  label: "Finance",
+                  note: "releases",
+                }),
+              ],
+            },
             spot: ["test"],
           },
           {
             label: "The found bank token",
             reading: "pay suppliers with no person",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  label: "Finance",
+                  note: "skipped",
+                  tone: "red",
+                }),
+                repository("live", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Bank account",
+                  note: "paid",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["found", "live"],
           },
         ],
@@ -564,12 +824,11 @@ export default defineLesson({
     {
       body: [
         "An agent uses each key that it can read, and it can ignore a written rule. So the reach of its keys sets the worst case.",
-        "Give it narrow keys at the rung that the task needs, keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox and narrow keys are guardrails: they limit what it can do, whatever it decides.",
+        "Give it narrow keys at the rung that the task needs. Keep other keys out of its files, and keep backups where its keys cannot reach. The sandbox and narrow keys are guardrails: they limit what it can do, whatever it decides.",
         "A bank token with payment rights in a shared folder puts a drafting agent on the release rung. Settings files decide what the agent runs. Guard both.",
       ],
       callout:
         "Next: the audit trail. Someone asks who approved a payment or a change, and who still understands the work.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

@@ -53,7 +53,6 @@ export default defineLesson({
       ],
       callout:
         "A tool is a choice that the model must make. Two dozen tools are two dozen ways to choose.",
-      changed: [],
       chapter: "setup",
       id: "every-function-becomes-a-tool",
       label: "Every function becomes a tool",
@@ -98,10 +97,6 @@ export default defineLesson({
         },
       ],
       callout: "Many tools that sound alike invite the wrong choice.",
-      changed: [
-        "The model asks for create event",
-        "The meeting exists two times",
-      ],
       chapter: "problem",
       id: "the-wrong-tool",
       label: "It picks the wrong tool",
@@ -166,15 +161,10 @@ export default defineLesson({
         },
       ],
       callout:
-        "The model picks the wrong tool, or it fills in the right tool wrongly. These are the two common failures of tool use.",
-      changed: [
-        "The model asks for change event",
-        "The tool rejects what it filled in",
-        "Rows of codes fill the context",
-      ],
+        "The model picks the wrong tool, or it gives the right tool wrong values. These are the two common failures of tool use.",
       chapter: "problem",
       id: "filled-in-wrong",
-      label: "The right tool, filled in wrong",
+      label: "The right tool, with wrong values",
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -231,11 +221,6 @@ export default defineLesson({
       ],
       callout:
         "Give the agent a small number of tools shaped like its tasks. Do not give it the full system one function at a time.",
-      changed: [
-        "The small tools are gone",
-        "Task-shaped tools replace them",
-        "The context is smaller",
-      ],
       chapter: "technique",
       id: "fewer-tools-shaped-like-the-task",
       label: "Fewer tools, shaped like the task",
@@ -250,10 +235,63 @@ export default defineLesson({
           {
             label: "Two dozen small tools",
             reading: "five tool calls, and four mistakes in ten tasks",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.45,
+                  note: "many tools",
+                  tone: "amber",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  note: "more mistakes",
+                  tone: "red",
+                }),
+                tool("events", {
+                  at: [0, 2],
+                  block: "calendar",
+                  label: "List events",
+                }),
+                tool("create", {
+                  at: [1, 2],
+                  block: "calendar",
+                  label: "Create event",
+                }),
+                tool("change", {
+                  at: [2, 2],
+                  block: "calendar",
+                  label: "Change event",
+                }),
+                tool("remove", {
+                  at: [3, 2],
+                  block: "calendar",
+                  label: "Delete event",
+                }),
+              ],
+              take: ["schedule", "move"],
+            },
           },
           {
             label: "Four task-shaped tools",
             reading: "one tool call, and two mistakes in ten tasks",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.1,
+                  note: "few tools",
+                  tone: "green",
+                }),
+                model("model", { at: [3, 1], note: "one call" }),
+                link("runmove", "harness", "move", {
+                  highlight: true,
+                  label: "runs",
+                }),
+              ],
+            },
             spot: ["schedule", "move"],
           },
         ],
@@ -302,13 +340,12 @@ export default defineLesson({
       body: [
         {
           at: "input",
-          text: "The result of a tool goes into the context, and the model reads it. So return what a person wants to read: team meeting, Thursday at ten, room Oak, with Ana and Ben.",
+          text: "The harness puts the result of a tool in the context, and the model reads it. So return what a person wants to read: team meeting, Thursday at ten, room Oak, with Ana and Ben.",
         },
         "Omit internal codes that the model cannot use. Return little: the meeting that matches, and never the full calendar. A long result fills the context, costs more and hides the line that matters.",
       ],
       callout:
         "Write the result of a tool for a reader. Names are better than codes, and short is better than complete.",
-      changed: ["The result holds names and times", "The result is short"],
       chapter: "technique",
       id: "results-that-carry-meaning",
       label: "Results that carry meaning",
@@ -347,7 +384,6 @@ export default defineLesson({
       ],
       callout:
         "In an error message, the tool can tell the agent how to do it right.",
-      changed: ["The tool refuses a past day", "The error says what to send"],
       chapter: "technique",
       id: "errors-that-say-what-to-do",
       label: "Errors that say what to do",
@@ -396,7 +432,7 @@ export default defineLesson({
           at: "move",
           text: "One day the room system does not answer. The move meeting tool catches the problem and returns an empty result. The model sees no error, so it tells you: the meeting moved.",
         },
-        "A failure that a tool hides reads as success to the agent. The same happens when a long result is cut short, and the error was in the part that was cut.",
+        "A failure that a tool hides reads as success to the agent. The same happens when the harness cuts a long result, and the error was in the part that it removed.",
         {
           at: "input",
           text: "So make a tool fail loudly. The last lines of each result hold a short summary: failed, the room system did not answer. After that comes the place of the full log.",
@@ -404,10 +440,6 @@ export default defineLesson({
       ],
       callout:
         "An agent cannot see a failure that its tool hides. End each result with a short summary, and say where the full log is.",
-      changed: [
-        "The room system does not answer",
-        "The tool reports the failure at the end of its result",
-      ],
       chapter: "technique",
       id: "fail-loudly",
       label: "Fail loudly",
@@ -448,46 +480,94 @@ export default defineLesson({
     },
     {
       body: [
-        "A mistake that the model cannot make is better than a good error. Look at each value that the model fills in, and ask how it can go wrong.",
+        "A mistake that the model cannot make is better than a good error. Look at each value that the model writes, and ask how it can be wrong.",
         {
           at: "schedule",
-          text: "The room was free text, so the model invented rooms. Make the room a pick from the list of real rooms. The person who books was a field, so the model could book in another name. Let your code or automation tool fill it in.",
+          text: "The room was free text, so the model invented rooms. Make the room a pick from the list of real rooms. The person who books was a field, so the model could book in another name. Let your code or automation tool write it.",
         },
       ],
       callout:
         "Shape each value so that a wrong value does not fit. Do not ask the model for what your code already knows.",
-      changed: [
-        "The room is a pick from a list",
-        "Code fills in who books",
-        "The meeting moves in one call",
-      ],
       chapter: "solution",
       id: "make-the-mistake-impossible",
       label: "Make the mistake impossible",
       lever: {
         goal: {
           found:
-            "Only the request holds the new day, so the model must fill it in. The tool can still refuse a wrong day and say what to send.",
-          reading: "the model fills it in, and a clear error guards it",
+            "Only the request holds the new day, so the model must write it. The tool can still refuse a wrong day and say what to send.",
+          reading: "the model writes it, and a clear error guards it",
         },
         kind: "choice",
         options: [
           {
             label: "The room",
             reading: "a pick from a list: an invented room does not fit",
+            scene: {
+              put: [
+                tool("move", {
+                  at: [2, 2],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Move meeting",
+                  note: "real rooms only",
+                  tone: "green",
+                }),
+                packet("answer", "runmove", {
+                  label: "room from list",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             label: "The new day",
-            reading: "the model fills it in, and a clear error guards it",
+            reading: "the model writes it, and a clear error guards it",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "fills the day",
+                  tone: "amber",
+                }),
+                tool("move", {
+                  at: [2, 2],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Move meeting",
+                  note: "checks the day",
+                  tone: "amber",
+                }),
+                packet("answer", "runmove", {
+                  label: "new day",
+                  tone: "amber",
+                }),
+              ],
+            },
           },
           {
             label: "The person who books",
-            reading: "code fills it in: the model cannot change it",
+            reading: "code writes it: the model cannot change it",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "fills your name",
+                  tone: "green",
+                }),
+                packet("answer", "runmove", {
+                  label: "your name",
+                  tone: "green",
+                }),
+              ],
+            },
           },
         ],
         outcome: "How to shape it",
         prompt: "The tool needs",
-        task: "Pick each value. Find the value that you cannot fix before the model fills it in.",
+        task: "Pick each value. Find the value that you cannot fix before the model writes it.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -528,7 +608,6 @@ export default defineLesson({
       ],
       callout:
         "Fewer, stricter tools mean fewer mistakes and fewer things that the agent can do. You choose where that line is.",
-      changed: ["A request arrives that no tool covers"],
       chapter: "trade-off",
       id: "only-what-you-shaped",
       label: "A shaped tool does only what you shaped",
@@ -543,11 +622,69 @@ export default defineLesson({
           {
             label: "Four task-shaped tools",
             reading: "no tool fits, until you build one",
+            scene: {
+              put: [
+                tool("schedule", {
+                  at: [1, 2],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Schedule meeting",
+                  note: "only once",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["schedule", "move"],
           },
           {
             label: "Two dozen small tools",
             reading: "the model can combine them, with more mistakes",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.45,
+                  note: "many tools",
+                  tone: "amber",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "combines them",
+                  tone: "amber",
+                }),
+                tool("events", {
+                  at: [0, 2],
+                  block: "calendar",
+                  label: "List events",
+                }),
+                tool("create", {
+                  at: [1, 2],
+                  block: "calendar",
+                  label: "Create event",
+                }),
+                tool("change", {
+                  at: [2, 2],
+                  block: "calendar",
+                  label: "Change event",
+                }),
+                tool("remove", {
+                  at: [3, 2],
+                  block: "calendar",
+                  label: "Delete event",
+                }),
+                link("runcreate", "harness", "create", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("twice", "runcreate", {
+                  label: "more mistakes",
+                  tone: "red",
+                }),
+              ],
+              take: ["schedule", "move"],
+            },
           },
         ],
         outcome: "For a meeting every two weeks",
@@ -580,13 +717,12 @@ export default defineLesson({
     },
     {
       body: [
-        "An agent misuses tools in two ways: it picks the wrong tool, or it fills in the right tool wrongly.",
+        "An agent misuses tools in two ways: it picks the wrong tool, or it gives the right tool wrong values.",
         "Offer a small number of tools shaped like tasks. Return results that a reader can use. Write errors that say what to do. Shape each value so that the wrong value does not fit.",
-        "The price is reach: the agent can do only what its tools allow, and you must keep the tools up to date.",
+        "The price is reach: the agent can do only what its tools allow, and you must keep the tools current.",
       ],
       callout:
         "Next: tools that you did not write, from the systems that you already use.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -610,7 +746,8 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Why agents pick and fill in tools wrongly, and how to shape them",
+  subtitle:
+    "Why agents pick wrong tools and give them wrong values, and how to shape the tools",
   title: "Tools an agent cannot misuse",
   volatility: "evergreen",
 });

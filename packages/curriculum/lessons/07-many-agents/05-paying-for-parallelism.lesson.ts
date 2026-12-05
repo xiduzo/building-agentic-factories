@@ -21,7 +21,7 @@ export default defineLesson({
         "It grows with each agent. Each extra agent costs a full window. Ask what a usable result costs.",
       options: [
         "It stays about the same",
-        "It goes down, because the job ends sooner",
+        "It decreases, because the job ends sooner",
         "It grows with each agent, because each reads its own copy of the context",
       ],
       question:
@@ -45,7 +45,6 @@ export default defineLesson({
         "Then the bill arrives. You put it next to an earlier job that one agent did alone.",
       ],
       callout: "So far you counted time and mistakes. Now count tokens.",
-      changed: [],
       chapter: "setup",
       id: "the-team-did-the-job",
       label: "The team did the job",
@@ -76,14 +75,10 @@ export default defineLesson({
           at: "strong",
           text: `One builder ran the same request with one agent, then with a planner, a builder and a reviewer. The team cost ${fact("m07.harness-cost-multiple")} as much. But the team ran for hours, not minutes, and did much more work.`,
         },
-        `Another report compares with a plain chat. One agent used ${fact("m07.agent-token-multiple")} the tokens of a chat, and a team used ${fact("m03.multi-agent-tokens")}. So for the same work, each agent adds roughly one more agent of cost. Both reports come from the model maker.`,
+        `Another report compares agents with a plain chat. One agent used ${fact("m07.agent-token-multiple")} the tokens of a chat, and a team used ${fact("m03.multi-agent-tokens")}. So for the same work, each agent adds roughly one more agent of cost. Both reports come from the model maker.`,
       ],
       callout:
         "Each agent reads its own copy of the world, so the cost grows with each agent. A longer run costs more again.",
-      changed: [
-        "Every agent sends its own full context",
-        "The bill grows with the team",
-      ],
       chapter: "problem",
       id: "every-agent-pays-for-its-window",
       label: "Every agent pays for its own window",
@@ -98,6 +93,92 @@ export default defineLesson({
         outcome: "Cost against one agent",
         prompt: "Run the job with {{value}} agents.",
         readings: [1, 2, 3, 4, 5, 6],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "cost: one",
+                tone: "green",
+              }),
+            ],
+            take: ["h1", "h2", "h3"],
+          },
+          {
+            from: 2,
+            put: [
+              human("you", { at: [0, 1], highlight: true, note: "cost: two" }),
+            ],
+            take: ["h2", "h3"],
+          },
+          {
+            from: 3,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "cost: three",
+              }),
+            ],
+            take: ["h3"],
+          },
+          {
+            from: 4,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "cost: four",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "cost: five",
+                tone: "red",
+              }),
+              agent("h4", { at: [3, 0], label: "Worker" }),
+              link("d-4", "lead", "h4", { label: "task" }),
+              link("s-4", "h4", "strong", {
+                highlight: true,
+                label: "runs on",
+              }),
+              packet("in-4", "s-4", { label: "all of it", tone: "red" }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "cost: six",
+                tone: "red",
+              }),
+              agent("h4", { at: [3, 0], label: "Worker" }),
+              link("d-4", "lead", "h4", { label: "task" }),
+              link("s-4", "h4", "strong", {
+                highlight: true,
+                label: "runs on",
+              }),
+              packet("in-4", "s-4", { label: "all of it", tone: "red" }),
+              agent("h5", { at: [3, 2], label: "Worker" }),
+              link("d-5", "lead", "h5", { label: "task" }),
+              link("s-5", "h5", "strong", {
+                highlight: true,
+                label: "runs on",
+              }),
+              packet("in-5", "s-5", { label: "all of it", tone: "red" }),
+            ],
+          },
+        ],
         start: 4,
         task: "The numbers are an example. Make the team as large as you can. Then make it as small as you can. Look at the cost each time.",
         unit: "×",
@@ -139,11 +220,6 @@ export default defineLesson({
       ],
       callout:
         "More agents on one model do not bring more allowance. They share one.",
-      changed: [
-        "A rate limit stands before the model",
-        "The allowance is used up",
-        "All agents wait",
-      ],
       chapter: "problem",
       id: "the-limit-is-shared",
       label: "The limit is shared",
@@ -161,15 +237,15 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        agent("lead", { at: [1, 1], label: "Lead", note: "waiting" }),
-        agent("h1", { at: [2, 0], label: "Worker", note: "waiting" }),
-        agent("h2", { at: [2, 2], label: "Worker", note: "waiting" }),
-        agent("h3", { at: [2, 3], label: "Reviewer", note: "waiting" }),
+        agent("lead", { at: [1, 1], label: "Lead", note: "waits" }),
+        agent("h1", { at: [2, 0], label: "Worker", note: "waits" }),
+        agent("h2", { at: [2, 2], label: "Worker", note: "waits" }),
+        agent("h3", { at: [2, 3], label: "Reviewer", note: "waits" }),
         guardrail("limit", {
           at: [3, 1],
           highlight: true,
           label: "Rate limit",
-          note: "used up",
+          note: "empty",
           tone: "red",
         }),
         model("strong", { at: [4, 1], label: "Strongest model" }),
@@ -196,35 +272,66 @@ export default defineLesson({
           at: "lead",
           text: "A lookup, a log to read or a narrow question seldom needs the strongest model. So the lead keeps the strongest model, and the helpers get a cheaper one.",
         },
-        "Each model has its own rate limit. So the helpers also stop using the allowance of the lead, and fewer agents stall.",
+        "Each model has its own rate limit. So the helpers no longer use the allowance of the lead, and fewer agents stall.",
       ],
       callout:
         "Match the model to the task. Pay for the strongest only where the hard thinking happens.",
-      changed: [
-        "A cheaper model appears",
-        "The helpers call the cheaper model",
-        "Only the lead stays on the strongest",
-      ],
       chapter: "technique",
       id: "a-cheaper-model-for-helpers",
       label: "A cheaper model for the helpers",
       lever: {
         goal: {
           found:
-            "A plan needs judgement, and nobody checks it before the work starts. Keep the strongest model there.",
+            "A plan needs judgment, and nobody checks it before the work starts. Keep the strongest model there.",
           reading: "the strongest model",
         },
         kind: "choice",
         options: [
           {
-            label: "Look up a name",
+            label: "Find a name",
             reading: "a cheaper model",
+            scene: {
+              put: [
+                packet("small", "through-cheap", {
+                  label: "a name",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["cheap"],
           },
-          { label: "Read a log", reading: "a cheaper model", spot: ["cheap"] },
+          {
+            label: "Read a log",
+            reading: "a cheaper model",
+            scene: {
+              put: [
+                packet("small", "through-cheap", {
+                  label: "a log",
+                  tone: "green",
+                }),
+              ],
+            },
+            spot: ["cheap"],
+          },
           {
             label: "Plan the rebuild",
             reading: "the strongest model",
+            scene: {
+              put: [
+                model("strong", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Strongest model",
+                  note: "needs judgment",
+                }),
+                link("through", "limit", "strong", {
+                  highlight: true,
+                  label: "the lead",
+                }),
+                packet("plan", "through", { label: "the plan", tone: "amber" }),
+              ],
+              take: ["small"],
+            },
             spot: ["strong"],
           },
         ],
@@ -242,7 +349,7 @@ export default defineLesson({
         ],
         right: 1,
         question:
-          "Every helper runs on the strongest model. Their tasks are narrow: look this up, check that. Where could you save without touching the lead?",
+          "Every helper runs on the strongest model. Their tasks are narrow: find this, check that. Where could you save without touching the lead?",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -283,13 +390,9 @@ export default defineLesson({
           at: "h1",
           text: "The saving has a price. A weaker model makes more mistakes. The lead reads the report of a helper, not its work. Thus a mistake can pass and nobody sees it.",
         },
-        "So give a cheaper model narrow tasks with a result that you can check. Keep the judgement with the strong model.",
+        "So give a cheaper model narrow tasks with a result that you can check. Keep the judgment with the strong model.",
       ],
       callout: "A cheap model is cheap only if someone catches its mistakes.",
-      changed: [
-        "A helper on the cheaper model reports a mistake",
-        "The lead builds on it",
-      ],
       chapter: "trade-off",
       id: "a-weak-helper",
       label: "A weak helper hides its mistakes",
@@ -307,7 +410,12 @@ export default defineLesson({
         agent("h3", { at: [2, 3], label: "Reviewer" }),
         guardrail("limit", { at: [3, 1], label: "Rate limit" }),
         model("strong", { at: [4, 1], label: "Strongest model" }),
-        model("cheap", { at: [4, 2], label: "Cheaper model", tone: "amber" }),
+        model("cheap", {
+          note: "a mistake",
+          at: [4, 2],
+          label: "Cheaper model",
+          tone: "amber",
+        }),
         link("ask", "you", "lead", { label: "the job" }),
         link("back-1", "h1", "lead", { highlight: true, label: "report" }),
         link("d-2", "lead", "h2", { label: "task" }),
@@ -329,13 +437,12 @@ export default defineLesson({
         },
         {
           at: "h3",
-          text: "So give each token a job. Some tokens do the work. Some advise the worker before its next step. Some grade the result against a list of criteria, and send it back until it passes.",
+          text: "So give each token a job. Some tokens do the work. Some advise the worker before its next step. Some grade the result against a list of criteria, and return it until it passes.",
         },
         "Compare two setups only at the same budget. A larger budget makes each setup look better.",
       ],
       callout:
         "The lead sets the ceiling, and the workers set the price. Give each part of the budget a job: do the work, advise, or grade.",
-      changed: ["The lead stays strong", "One helper advises, one grades"],
       chapter: "technique",
       id: "tokens-with-jobs",
       label: "A strong lead, and tokens with jobs",
@@ -399,10 +506,9 @@ export default defineLesson({
       ],
       callout:
         "Each extra agent costs a full window. Test again with each new model whether you still need it.",
-      changed: ["One worker is removed", "The team still does the job"],
       chapter: "technique",
       id: "take-parts-away",
-      label: "Take parts away",
+      label: "Remove parts",
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("lead", { at: [1, 1], label: "Lead" }),
@@ -435,9 +541,6 @@ export default defineLesson({
       ],
       callout:
         "Ask what a usable result costs. Then ask whether the task is worth that much.",
-      changed: [
-        "Nothing new in the drawing: look at what you get for the bill",
-      ],
       chapter: "insight",
       id: "the-cost-of-a-good-result",
       label: "Count the cost of a good result",
@@ -449,18 +552,73 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "A small fix", reading: "one agent is enough" },
+          {
+            label: "A small fix",
+            reading: "one agent is enough",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "one agent",
+                  tone: "green",
+                }),
+                agent("lead", { at: [1, 1], label: "Lead", note: "small fix" }),
+              ],
+              take: ["h1", "h3"],
+            },
+          },
           {
             label: "Many supplier summaries",
             reading: "a team can be worth its cost",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "worth it",
+                  tone: "green",
+                }),
+                packet("piece-1", "d-1", { label: "a summary", tone: "green" }),
+                packet("piece-3", "d-3", { label: "a summary", tone: "green" }),
+              ],
+            },
           },
           {
             label: "One long, linked change",
             reading: "one agent is enough",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "one agent",
+                  tone: "green",
+                }),
+                agent("lead", {
+                  at: [1, 1],
+                  label: "Lead",
+                  note: "linked change",
+                }),
+              ],
+              take: ["h1", "h3"],
+            },
           },
           {
             label: "A wide, split rebuild",
             reading: "a team can be worth its cost",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "worth it",
+                  tone: "green",
+                }),
+                packet("piece-1", "d-1", { label: "own piece", tone: "green" }),
+                packet("piece-3", "d-3", { label: "own piece", tone: "green" }),
+              ],
+            },
           },
         ],
         outcome: "Who does it",
@@ -488,12 +646,11 @@ export default defineLesson({
     {
       body: [
         "Each agent pays for its own window, so a team costs a multiple of one agent. All agents share one rate limit.",
-        "Cheaper models for narrow helper tasks cut the bill, as long as their results are checked.",
+        "Cheaper models for narrow helper tasks cut the bill, if something checks their results.",
         "Remove agents when a better model no longer needs them. Judge the cost per usable result.",
       ],
       callout:
-        "Next: from a request to a proposed change, with nobody watching the agent.",
-      changed: [],
+        "Next: from a request to a proposed change, while nobody watches the agent.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

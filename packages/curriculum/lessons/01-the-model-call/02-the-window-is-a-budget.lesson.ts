@@ -31,7 +31,7 @@ export default defineLesson({
     },
     {
       answer:
-        "Text that looks like the answer but is not the answer. It pulls the model away from the correct part.",
+        "Text that looks like the answer but is not the answer. It takes the attention of the model from the correct part.",
       options: [
         "Text that is clearly about a different subject",
         "Text that looks like the answer but is not the answer",
@@ -56,7 +56,6 @@ export default defineLesson({
       ],
       callout:
         "The window is the space that holds the context of a call. Much of it is still free.",
-      changed: [],
       chapter: "setup",
       id: "one-long-chat",
       label: "One long chat",
@@ -97,11 +96,6 @@ export default defineLesson({
       ],
       callout:
         "Your rule is in the context. The model read it. The window had room. The answer is still wrong.",
-      changed: [
-        "Three brochures are in the context",
-        "The window is a third full",
-        "The answer breaks your rule",
-      ],
       chapter: "problem",
       id: "it-misses-the-rule",
       label: "It misses your rule with room left",
@@ -171,7 +165,6 @@ export default defineLesson({
       ],
       callout:
         "The window has a size. The attention of the model is the smaller budget, and each part of the context uses some of it.",
-      changed: ["Nothing new in the drawing: look at how much the model reads"],
       chapter: "insight",
       id: "attention-is-the-budget",
       label: "Attention is the budget",
@@ -184,7 +177,7 @@ export default defineLesson({
           "None, because the window has room",
         ],
         question:
-          "In one long message you ask for four things in a row: a place, a date, a menu and a budget. The answer leaves out two of them. Which two does it most often leave out?",
+          "In one long message you ask for four things in a row: a place, a date, a menu and a budget. The answer omits two of them. Which two does it omit most often?",
         right: 1,
       },
       scene: scene(
@@ -233,8 +226,7 @@ export default defineLesson({
         "Researchers do not agree on the cause. Some find that length alone does harm. Others find that the look-alike text does most of the harm.",
       ],
       callout:
-        "Text that looks like the answer, but is not the answer, pulls the model away from the correct part.",
-      changed: ["The brochures compete with your rule"],
+        "Text that looks like the answer, but is not the answer, takes attention from the correct part.",
       chapter: "problem",
       id: "look-alikes",
       label: "Look-alike text does harm",
@@ -246,15 +238,69 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "No distractor", reading: "not harmed by distractors" },
+          {
+            label: "No distractor",
+            reading: "not harmed by distractors",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.05,
+                }),
+                model("model", { at: [3, 1], note: "by train", tone: "green" }),
+              ],
+              take: ["brochures"],
+            },
+          },
           {
             label: "One distractor",
             reading: "worse than with none",
+            scene: {
+              put: [
+                repository("brochures", {
+                  at: [2, 2],
+                  block: "sheets",
+                  highlight: true,
+                  label: "Brochures",
+                  note: "one look-alike",
+                  tone: "amber",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.14,
+                }),
+                model("model", {
+                  at: [3, 1],
+                  note: "less sure",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["brochures"],
           },
           {
             label: "Four distractors",
             reading: "worse than with one",
+            scene: {
+              put: [
+                repository("brochures", {
+                  at: [2, 2],
+                  block: "sheets",
+                  highlight: true,
+                  label: "Brochures",
+                  note: "four look-alikes",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.45,
+                }),
+                model("model", { at: [3, 1], note: "by car", tone: "red" }),
+              ],
+            },
             spot: ["brochures"],
           },
         ],
@@ -309,25 +355,20 @@ export default defineLesson({
         },
         {
           at: "brochures",
-          text: "The brochures of the places that you dropped stay out.",
+          text: "The brochures of the places that you dropped are not in the call.",
         },
       ],
       callout:
-        "For each part of the context, ask: does this call need it? If not, leave it out.",
-      changed: [
-        "A short brief replaces the long history",
-        "The brochures stay out",
-        "The window is almost empty",
-      ],
+        "For each part of the context, ask: does this call need it? If not, remove it.",
       chapter: "technique",
       id: "send-less",
       label: "Send less, and send what matters",
       predict: {
         answer:
-          "Send less. Leave out what this question does not need. Then your rule competes with less text. A larger window does not help, because the window already had room.",
+          "Send less. Omit what this question does not need. Then your rule competes with less text. A larger window does not help, because the window already had room.",
         options: [
           "Use a larger window",
-          "Leave out what the question does not need",
+          "Omit what the question does not need",
           "Add more detail about each place",
         ],
         question:
@@ -359,7 +400,7 @@ export default defineLesson({
           at: [2, 2],
           block: "sheets",
           label: "Brochures",
-          note: "left out",
+          note: "omitted",
           tone: "neutral",
         }),
         link("ask", "you", "app", { label: "ask" }),
@@ -382,7 +423,6 @@ export default defineLesson({
       ],
       callout:
         "The model did not become smarter. It had less to read, so the correct part had more weight.",
-      changed: ["The answer follows your rule"],
       chapter: "solution",
       id: "the-focused-call",
       label: "The focused call gives the right answer",
@@ -411,7 +451,7 @@ export default defineLesson({
           at: [2, 2],
           block: "sheets",
           label: "Brochures",
-          note: "left out",
+          note: "omitted",
           tone: "neutral",
         }),
         link("ask", "you", "app", { label: "ask" }),
@@ -432,7 +472,7 @@ export default defineLesson({
       body: [
         {
           at: "dates",
-          text: "But now someone must choose the content of the call. You left out the days that you ruled out on Tuesday. The model proposes one of those days.",
+          text: "But now someone must choose the content of the call. You omitted the days that you rejected on Tuesday. The model proposes one of those days.",
         },
         "This is the first lesson again: the model did not see what is not in the call. Too little text fails as surely as too much.",
         {
@@ -441,18 +481,14 @@ export default defineLesson({
         },
       ],
       callout:
-        "To leave text out helps attention, but you can drop the one thing that was important. Choose with care.",
-      changed: [
-        "The days that you ruled out are not in the call",
-        "The model proposes a day that you ruled out",
-      ],
+        "To omit text helps attention, but you can drop the one thing that was important. Choose with care.",
       chapter: "trade-off",
       id: "someone-has-to-choose",
       label: "Someone must choose",
       lever: {
         goal: {
           found:
-            "The call needs your rule and the ruled-out days. The dropped brochures stay out, because they only compete with your rule.",
+            "The call needs your rule and the rejected days. The dropped brochures are not in the call, because they only compete with your rule.",
           reading: "has all that this question needs",
         },
         kind: "switches",
@@ -460,14 +496,91 @@ export default defineLesson({
         outcome: "The model",
         prompt: "The brief holds",
         rules: [
-          { off: [0], reading: "does not know your rule" },
-          { on: [1], reading: "can miss your rule again" },
-          { off: [2], reading: "can propose a ruled-out day" },
+          {
+            off: [0],
+            reading: "does not know your rule",
+            scene: {
+              put: [
+                instructions("rule", {
+                  at: [2, 0],
+                  label: "Your rule",
+                  note: "omitted",
+                  tone: "red",
+                }),
+                link("holds", "rule", "input", {
+                  dashed: true,
+                  label: "not in",
+                }),
+                model("model", { at: [3, 1], note: "no rule", tone: "red" }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "can miss your rule again",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "by car", tone: "red" }),
+              ],
+            },
+          },
+          { off: [2], reading: "can propose a rejected day" },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "has all that this question needs",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  note: "right day",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Your rule", on: true },
-          { label: "The dropped brochures", on: false },
-          { label: "The ruled-out days", on: false },
+          {
+            label: "The dropped brochures",
+            on: false,
+            scene: {
+              put: [
+                repository("brochures", {
+                  at: [2, 2],
+                  block: "sheets",
+                  label: "Brochures",
+                  note: "back in",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.34,
+                }),
+                link("fills", "brochures", "input", {
+                  highlight: true,
+                  label: "are in",
+                }),
+              ],
+            },
+          },
+          {
+            label: "The rejected days",
+            on: false,
+            scene: {
+              put: [
+                instructions("dates", {
+                  at: [3, 2],
+                  label: "Rejected days",
+                  note: "in the brief",
+                  tone: "green",
+                }),
+                link("lost", "dates", "input", { label: "is in" }),
+              ],
+            },
+          },
         ],
         task: "Change the content of the brief. Find the content that gives the model all that this question needs, and no more.",
       },
@@ -480,7 +593,7 @@ export default defineLesson({
           "The model reads the old chat",
         ],
         question:
-          "On Tuesday you ruled out some days. Your short brief does not hold them. You ask the model for a day. What can happen?",
+          "On Tuesday you rejected some days. Your short brief does not hold them. You ask the model for a day. What can happen?",
         right: 1,
       },
       scene: scene(
@@ -502,14 +615,14 @@ export default defineLesson({
           at: [2, 2],
           block: "sheets",
           label: "Brochures",
-          note: "left out",
+          note: "omitted",
           tone: "neutral",
         }),
         instructions("dates", {
           at: [3, 2],
           highlight: true,
-          label: "Ruled-out days",
-          note: "left out",
+          label: "Rejected days",
+          note: "omitted",
           tone: "red",
         }),
         link("ask", "you", "app", { label: "ask" }),
@@ -529,12 +642,11 @@ export default defineLesson({
     {
       body: [
         "A larger window does not give a better answer. Answers become less reliable as the context grows, long before the window is full.",
-        "Text that looks like the answer does harm. Send what the call needs and leave out the rest.",
-        "The model cannot use what you leave out. To choose the context is the real work.",
+        "Text that looks like the answer does harm. Send what the call needs and omit the rest.",
+        "The model cannot use what you omit. To choose the context is the real work.",
       ],
       callout:
         "Next: each call still reads the same start again. See what that costs, and how to pay less for it.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -557,13 +669,13 @@ export default defineLesson({
           at: [2, 2],
           block: "sheets",
           label: "Brochures",
-          note: "left out",
+          note: "omitted",
           tone: "neutral",
         }),
         instructions("dates", {
           at: [3, 2],
-          label: "Ruled-out days",
-          note: "left out",
+          label: "Rejected days",
+          note: "omitted",
           tone: "neutral",
         }),
         link("ask", "you", "app", { label: "ask" }),

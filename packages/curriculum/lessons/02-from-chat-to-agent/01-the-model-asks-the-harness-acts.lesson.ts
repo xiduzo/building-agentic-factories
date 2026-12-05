@@ -18,7 +18,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The harness. The model wrote a request for the action. The harness ran it and gave the result back.",
+        "The harness. The model wrote a request for the action. The harness ran it and returned the result.",
       options: [
         "The model",
         "The booking system by itself",
@@ -52,8 +52,7 @@ export default defineLesson({
         },
         "Some models also read images or sound, and some make them. This course uses text. The rule is the same for all of them: the model produces output, and it does not act.",
       ],
-      callout: "A model writes text. It does not open, look up or send.",
-      changed: [],
+      callout: "A model writes text. It does not open, search or send.",
       chapter: "setup",
       id: "a-question-about-tomorrow",
       label: "A question about tomorrow",
@@ -78,15 +77,14 @@ export default defineLesson({
       ],
       callout:
         "Ask a model for something it cannot see, and you can get a confident guess.",
-      changed: ["The model answers without the calendar"],
       chapter: "problem",
       id: "a-confident-guess",
       label: "A confident guess",
       predict: {
         answer:
-          "It can write a reply that sounds right. Many models say that they cannot see your calendar, but you cannot count on that. A model writes likely text, and a guess is likely text too.",
+          "It can write a reply that sounds right. Many models say that they cannot see your calendar, but you cannot trust that. A model writes likely text, and a guess is likely text too.",
         options: [
-          "It always says it cannot see",
+          "It always says that it cannot see",
           "It can write a reply that sounds right",
           "It opens the calendar and reads it",
         ],
@@ -102,7 +100,7 @@ export default defineLesson({
         link("ask", "you", "chat", { label: "ask" }),
         link("call", "chat", "model", { label: "call" }),
         link("reply", "model", "chat", { label: "reply" }),
-        packet("message", "reply", { at: 0.3, label: "made up", tone: "red" })
+        packet("message", "reply", { at: 0.3, label: "invented", tone: "red" })
       ),
     },
     {
@@ -113,15 +111,11 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "Now the model can reply with a request in place of an answer: look up tomorrow in the calendar. The reply is still only text.",
+          text: "Now the model can reply with a request in place of an answer: read tomorrow in the calendar. The reply is still only text.",
         },
       ],
       callout:
         "In a tool call, the model writes the action that it wants. Nothing happens yet.",
-      changed: [
-        "The call describes the calendar tool",
-        "The model replies with a request",
-      ],
       chapter: "insight",
       id: "text-can-be-a-request",
       label: "Text can be a request",
@@ -129,11 +123,16 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         app("chat", { at: [1, 1], label: "Chat app" }),
         model("model", { at: [3, 1], note: "asks" }),
-        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("calendar", {
+          note: "described",
+          at: [1, 0],
+          block: "calendar",
+          label: "Calendar",
+        }),
         link("ask", "you", "chat", { label: "ask" }),
         link("call", "chat", "model", { highlight: true, label: "call" }),
         link("reply", "model", "chat", { label: "reply" }),
-        packet("message", "reply", { at: 0.3, label: "look up" })
+        packet("message", "reply", { at: 0.3, label: "read calendar" })
       ),
     },
     {
@@ -148,10 +147,6 @@ export default defineLesson({
         },
       ],
       callout: "The model asks. The harness acts.",
-      changed: [
-        "The app is now a harness",
-        "The harness runs the calendar tool",
-      ],
       chapter: "technique",
       id: "the-harness-acts",
       label: "The harness acts",
@@ -200,17 +195,13 @@ export default defineLesson({
       ],
       callout:
         "The model did not touch the calendar. It read the result that the harness returned.",
-      changed: [
-        "A second call holds the result",
-        "The answer comes from the calendar",
-      ],
       chapter: "solution",
       id: "the-result-goes-back",
-      label: "The result goes back in",
+      label: "The result returns to the model",
       lever: {
         goal: {
           found:
-            "You need all three. The call describes the tool, the harness runs the request, and the result goes back to the model.",
+            "You need all three. The call describes the tool, the harness runs the request, and the harness returns the result to the model.",
           reading: "your real day",
         },
         kind: "switches",
@@ -223,13 +214,69 @@ export default defineLesson({
             off: [2],
             on: [0, 1],
             reading: "a result that the model does not see",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  note: "does not see",
+                  tone: "red",
+                }),
+                packet("message", "run", {
+                  at: 0.8,
+                  label: "result",
+                  tone: "amber",
+                }),
+              ],
+            },
           },
-          { off: [1], on: [0], reading: "a request that nobody runs" },
+          {
+            off: [1],
+            on: [0],
+            reading: "a request that nobody runs",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "asks" }),
+                tool("calendar", {
+                  at: [1, 0],
+                  block: "calendar",
+                  label: "Calendar",
+                  note: "not opened",
+                }),
+                link("run", "app", "calendar", { dashed: true, label: "runs" }),
+                packet("message", "reply", {
+                  at: 0.3,
+                  label: "read calendar",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            reading: "a confident guess",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "guesses", tone: "red" }),
+                tool("calendar", {
+                  at: [1, 0],
+                  block: "calendar",
+                  label: "Calendar",
+                  note: "unknown",
+                }),
+                link("run", "app", "calendar", { dashed: true, label: "runs" }),
+                packet("message", "reply", {
+                  at: 0.3,
+                  label: "invented",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Call describes the tool", on: false },
           { label: "Harness runs requests", on: false },
-          { label: "Result goes back", on: false },
+          { label: "Result returns", on: false },
         ],
         task: "Set the switches. Find the parts that you need before the answer comes from your calendar.",
       },
@@ -237,7 +284,12 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         harness("app", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], highlight: true, note: "reads it" }),
-        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("calendar", {
+          note: "answers",
+          at: [1, 0],
+          block: "calendar",
+          label: "Calendar",
+        }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "model", { label: "call" }),
         link("reply", "model", "app", { label: "reply" }),
@@ -255,10 +307,6 @@ export default defineLesson({
       ],
       callout:
         "Tools that read return data. Tools that act change the world. Use different rules for them.",
-      changed: [
-        "A second tool sends mail",
-        "The harness decides whether to run it",
-      ],
       chapter: "trade-off",
       id: "tools-that-act",
       label: "Tools that act",
@@ -273,16 +321,71 @@ export default defineLesson({
           {
             label: "Send a mail",
             reading: "something outside changes",
+            scene: {
+              put: [
+                link("send", "app", "mail", {
+                  highlight: true,
+                  label: "runs?",
+                }),
+                packet("request", "send", {
+                  label: "sends mail",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["mail"],
           },
           {
             label: "Read the calendar",
             reading: "nothing outside changes",
+            scene: {
+              put: [
+                tool("calendar", {
+                  at: [1, 0],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Calendar",
+                  note: "only reads",
+                  tone: "green",
+                }),
+                tool("mail", {
+                  at: [1, 2],
+                  block: "envelope",
+                  label: "Mail",
+                  tone: "red",
+                }),
+                link("run", "app", "calendar", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("request", "run", { label: "data", tone: "green" }),
+              ],
+            },
             spot: ["calendar"],
           },
           {
             label: "Pay a bill",
             reading: "something outside changes",
+            scene: {
+              put: [
+                tool("mail", {
+                  at: [1, 2],
+                  block: "envelope",
+                  label: "Mail",
+                  tone: "red",
+                }),
+                tool("bill", {
+                  at: [2, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Payment",
+                  note: "pays money",
+                  tone: "red",
+                }),
+                link("pay", "app", "bill", { highlight: true, label: "runs?" }),
+                packet("request", "pay", { label: "pay", tone: "red" }),
+              ],
+            },
           },
         ],
         outcome: "If the harness runs it",
@@ -294,12 +397,12 @@ export default defineLesson({
           "The harness. A request is only text until the harness runs it, so the harness can also refuse.",
         options: ["The model", "The harness", "The mail tool"],
         question:
-          "The model writes a request to send a mail. Which part decides whether the mail goes out?",
+          "The model writes a request to send a mail. Which part decides if the mail leaves?",
         right: 1,
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("app", { at: [1, 1], label: "Harness" }),
+        harness("app", { note: "decides", at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("mail", {
@@ -323,7 +426,6 @@ export default defineLesson({
         "A model with tools is not yet an agent. The harness also needs a loop. The harness runs every tool, so it is the place where rules can hold.",
       ],
       callout: "Next: what happens when one request is not enough.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

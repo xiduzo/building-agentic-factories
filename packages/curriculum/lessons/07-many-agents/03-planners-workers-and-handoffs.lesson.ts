@@ -18,7 +18,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The handoff carries only what was written. A good handoff says what was done, what was not done, and what is not sure.",
+        "The handoff carries only what the sender wrote. A good handoff says what the sender did, what it did not do, and what it is not sure about.",
       options: [
         "The handoff carried only what the planner wrote, not what the planner knew",
         "The worker ignored the message",
@@ -37,7 +37,7 @@ export default defineLesson({
         "For a wide job of separate pieces, with a strong check",
       ],
       question:
-        "When is a planner with several writing workers worth its cost?",
+        "When is a planner with several workers that write worth its cost?",
       right: 2,
     },
   ],
@@ -51,7 +51,6 @@ export default defineLesson({
       ],
       callout:
         "One writer is the safe default. A job of truly separate pieces is the case for more writers.",
-      changed: [],
       chapter: "setup",
       id: "a-job-too-wide",
       label: "A job too wide for one writer",
@@ -77,16 +76,11 @@ export default defineLesson({
         },
         {
           at: "wc",
-          text: "When a worker finishes, it sends a written result back to the planner. This transfer of work in writing is a handoff.",
+          text: "When a worker finishes, it returns a written result to the planner. This transfer of work in writing is a handoff.",
         },
       ],
       callout:
         "The planner holds the whole picture. A worker holds one piece and nothing else.",
-      changed: [
-        "The first agent becomes the planner",
-        "Three workers each get a brief",
-        "A result goes back to the planner",
-      ],
       chapter: "technique",
       id: "a-planner-and-workers",
       label: "A planner and isolated workers",
@@ -130,12 +124,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A handoff carries only what the sender wrote. What the sender knew and did not write is lost.",
-      changed: [
-        "Thin briefs go to the workers",
-        "A thin result comes back",
-        "Pages come back wrong",
-      ],
+        "A handoff carries only what the sender wrote. The handoff loses what the sender knew and did not write.",
       chapter: "problem",
       id: "the-handoff-loses-things",
       label: "The handoff loses things",
@@ -145,7 +134,7 @@ export default defineLesson({
         options: [
           "Each worker asks the planner",
           "Each worker guesses in its own way",
-          "Each worker reads the planner's window",
+          "Each worker reads the window of the planner",
         ],
         question:
           "The planner knows that each price must show tax. Its brief is one line: rebuild this page in the new design. What do the workers do about tax?",
@@ -195,10 +184,6 @@ export default defineLesson({
       ],
       callout:
         "A good handoff says what the sender did, what it did not do, and what it is not sure about.",
-      changed: [
-        "Briefs say what done means",
-        "The result carries the doubt of the worker",
-      ],
       chapter: "technique",
       id: "write-both-directions-down",
       label: "Put both directions in writing",
@@ -216,16 +201,67 @@ export default defineLesson({
           {
             off: [0, 1],
             reading: "guessed pages, and no word about the broken price",
+            scene: {
+              put: [
+                packet("task-a", "brief-a", { label: "one line", tone: "red" }),
+                packet("task-b", "brief-b", { label: "one line", tone: "red" }),
+                packet("task-c", "brief-c", { label: "one line", tone: "red" }),
+                packet("result-c", "hand-c", { label: "done", tone: "red" }),
+              ],
+            },
           },
           {
             off: [1],
             on: [0],
             reading: "right pages, and no word about the broken price",
+            scene: {
+              put: [
+                packet("result-c", "hand-c", { label: "done", tone: "red" }),
+                repository("repo", {
+                  at: [5, 1],
+                  label: "Repository",
+                  note: "broken price",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [0],
             on: [1],
             reading: "guessed pages, and a report of the broken price",
+            scene: {
+              put: [
+                packet("task-a", "brief-a", { label: "one line", tone: "red" }),
+                packet("task-b", "brief-b", { label: "one line", tone: "red" }),
+                packet("task-c", "brief-c", { label: "one line", tone: "red" }),
+                agent("planner", {
+                  at: [1, 1],
+                  label: "Planner",
+                  note: "new task",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 1],
+            reading: "right pages, and the broken price becomes a task",
+            scene: {
+              put: [
+                agent("planner", {
+                  at: [1, 1],
+                  label: "Planner",
+                  note: "new task",
+                  tone: "green",
+                }),
+                repository("repo", {
+                  at: [5, 1],
+                  label: "Repository",
+                  note: "right pages",
+                  tone: "green",
+                }),
+              ],
+            },
           },
         ],
         switches: [
@@ -288,11 +324,6 @@ export default defineLesson({
       ],
       callout:
         "Workers that read the same notes are not independent, so their agreement proves nothing. A note names its source. A handoff names its end state.",
-      changed: [
-        "The workers share a notes file",
-        "One guess goes into the notes",
-        "Three pages use the guess",
-      ],
       chapter: "problem",
       id: "a-guess-read-as-a-fact",
       label: "A guess in shared notes reads as a fact",
@@ -360,11 +391,6 @@ export default defineLesson({
       ],
       callout:
         "Workers who see the same failure all try to repair it. Parallel work becomes one crowd.",
-      changed: [
-        "One shared part breaks",
-        "The check fails for each worker",
-        "All three workers repair the same thing",
-      ],
       chapter: "problem",
       id: "everyone-on-the-same-fault",
       label: "Every worker on the same fault",
@@ -379,6 +405,129 @@ export default defineLesson({
         outcome: "Repairs of the header that go to waste",
         prompt: "Run the job with {{value}} workers.",
         readings: [0, 1, 2, 3, 4, 5],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "one repair",
+                tone: "green",
+              }),
+              agent("wa", {
+                at: [3, 0],
+                label: "Worker",
+                note: "fixes header",
+              }),
+            ],
+            take: ["wb", "wc"],
+          },
+          {
+            from: 2,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "one wasted",
+                tone: "amber",
+              }),
+            ],
+            take: ["wc"],
+          },
+          {
+            from: 3,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "two wasted",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "three wasted",
+                tone: "red",
+              }),
+              agent("wd", {
+                at: [3, 3],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-d", "wd", "check", { highlight: true }),
+              packet("fix-d", "work-d", { label: "header", tone: "red" }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "four wasted",
+                tone: "red",
+              }),
+              agent("wd", {
+                at: [3, 3],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-d", "wd", "check", { highlight: true }),
+              packet("fix-d", "work-d", { label: "header", tone: "red" }),
+              agent("we", {
+                at: [2, 0],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-e", "we", "check", { highlight: true }),
+              packet("fix-e", "work-e", { label: "header", tone: "red" }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              check("check", {
+                at: [4, 1],
+                highlight: true,
+                label: "Site check",
+                note: "five wasted",
+                tone: "red",
+              }),
+              agent("wd", {
+                at: [3, 3],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-d", "wd", "check", { highlight: true }),
+              packet("fix-d", "work-d", { label: "header", tone: "red" }),
+              agent("we", {
+                at: [2, 0],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-e", "we", "check", { highlight: true }),
+              packet("fix-e", "work-e", { label: "header", tone: "red" }),
+              agent("wf", {
+                at: [2, 2],
+                label: "Worker",
+                note: "fixes header",
+              }),
+              link("work-f", "wf", "check", { highlight: true }),
+              packet("fix-f", "work-f", { label: "header", tone: "red" }),
+            ],
+          },
+        ],
         start: 3,
         task: "The numbers are an example. Each worker sees the same error. Make the team as large as you can, and find what more workers do to the header.",
       },
@@ -441,10 +590,6 @@ export default defineLesson({
       ],
       callout:
         "Give each worker a failure that belongs to it alone, and the workers separate again.",
-      changed: [
-        "A known-good version joins the check",
-        "Each worker sees only its own failures",
-      ],
       chapter: "solution",
       id: "something-that-scatters-them",
       label: "Something that scatters them",
@@ -488,15 +633,11 @@ export default defineLesson({
         },
         {
           at: "reviewer",
-          text: "The same report says that an agent that reviews is often mild about the work of an agent. It judges, and it can be wrong. The fixed points to test in the contract go into the site check, which gives the same answer each time.",
+          text: "The same report says that an agent that reviews is often mild about the work of an agent. It judges, and it can be wrong. The contract puts the fixed points to test in the site check, which gives the same answer each time.",
         },
       ],
       callout:
-        "Worker and reviewer must agree what done means before the work, not argue about it after the work.",
-      changed: [
-        "A reviewer agent joins",
-        "Worker and reviewer agree a contract before the work starts",
-      ],
+        "The worker and the reviewer must agree what done means before the work, not argue about it after the work.",
       chapter: "technique",
       id: "agree-on-done-first",
       label: "Agree on done before the work",
@@ -558,7 +699,6 @@ export default defineLesson({
       ],
       callout:
         "A planner with workers is worth its cost on wide jobs with separate pieces and a strong check. For other jobs, one writer is cheaper and safer.",
-      changed: ["The mistakes of the planner go to each worker"],
       chapter: "trade-off",
       id: "what-the-tree-costs",
       label: "What the tree costs",
@@ -576,20 +716,119 @@ export default defineLesson({
           {
             off: [0],
             reading: "one writer: the layers cost too much for a small job",
+            scene: {
+              put: [
+                agent("planner", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Planner",
+                  note: "costs too much",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [1],
             reading: "one writer: the decisions of the workers clash",
+            scene: {
+              put: [
+                agent("planner", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Planner",
+                  note: "use one writer",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [5, 1],
+                  label: "Repository",
+                  note: "clash",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [2],
             reading: "one writer: nothing catches a wrong page",
+            scene: {
+              put: [
+                agent("planner", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Planner",
+                  note: "use one writer",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [5, 1],
+                  label: "Repository",
+                  note: "wrong page",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 1, 2],
+            reading: "a planner with workers",
+            scene: {
+              put: [
+                agent("planner", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Planner",
+                  note: "worth it",
+                  tone: "green",
+                }),
+                repository("repo", {
+                  at: [5, 1],
+                  label: "Repository",
+                  note: "right pages",
+                  tone: "green",
+                }),
+              ],
+            },
           },
         ],
         switches: [
           { label: "The job is wide", on: true },
-          { label: "The pieces are separate", on: false },
-          { label: "The check is strong", on: false },
+          {
+            label: "The pieces are separate",
+            on: false,
+            scene: {
+              put: [
+                packet("task-a", "brief-a", {
+                  label: "own piece",
+                  tone: "green",
+                }),
+                packet("task-b", "brief-b", {
+                  label: "own piece",
+                  tone: "green",
+                }),
+                packet("task-c", "brief-c", {
+                  label: "own piece",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "The check is strong",
+            on: false,
+            scene: {
+              put: [
+                check("check", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Site check",
+                  note: "strong",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Set the three switches. Find the only job that you give to a planner with workers. Read why each other job goes to one writer.",
       },
@@ -632,13 +871,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A planner divides a wide job. Isolated workers each do one piece and send a written result back to the planner.",
+        "A planner divides a wide job. Isolated workers each do one piece and return a written result to the planner.",
         "A handoff loses what the sender does not write, so briefs and results must say more than done. Workers crowd onto a shared failure unless the check gives each worker its own.",
-        "Worker and reviewer agree on done first. Each layer costs tokens and time.",
+        "The worker and the reviewer agree on done first. Each layer costs tokens and time.",
       ],
       callout:
-        "Next: when many agents share one repository, how do they stay clear of each other?",
-      changed: [],
+        "Next: when many agents share one repository, how do they avoid clashes?",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

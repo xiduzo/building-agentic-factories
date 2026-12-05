@@ -21,7 +21,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "It goes stale, and it can miss an exact name or number. Retrieval is quick, but it shows the store as it was when the index was made.",
+        "It goes stale, and it can miss an exact name or number. Retrieval is quick, but it shows the store as it was when a program made the index.",
       options: [
         "It goes stale, and a search by meaning can miss an exact name",
         "It fills the context with the full archive",
@@ -33,7 +33,7 @@ export default defineLesson({
     },
     {
       answer:
-        "The few lines that each task needs. Loading at the start is wrong for a library. Find the rest at the moment the task needs it.",
+        "The few lines that each task needs. Eager loading is wrong for a library. Find the rest at the moment that the task needs it.",
       options: [
         "The full library, to be safe",
         "Nothing at all",
@@ -52,11 +52,10 @@ export default defineLesson({
           at: "library",
           text: "A colleague asks: how many days of leave do I get for a move? One paragraph on one page holds the answer.",
         },
-        "A finance team with years of contracts and invoices has the same problem. So has a developer with a large codebase. The answer is small, and the store is large.",
+        "A finance team with years of contracts and invoices has the same problem. A developer with a large codebase has it too. The answer is small, and the store is large.",
       ],
       callout:
         "The work is to get the right page into the context, and not the rest of the library.",
-      changed: [],
       chapter: "setup",
       id: "one-answer-in-a-library",
       label: "One answer in a large library",
@@ -95,7 +94,6 @@ export default defineLesson({
       ],
       callout:
         "Eager is right for the few lines that every task needs. It is wrong for a library.",
-      changed: ["All of the library goes into the context"],
       chapter: "problem",
       id: "load-it-all",
       label: "Load it all: eager",
@@ -150,16 +148,12 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "With each question, the harness looks up the passages closest to the question. It puts only those few passages into the context, and then calls the model.",
+          text: "With each question, the harness finds the passages closest to the question. It puts only those few passages into the context, and then calls the model.",
         },
         "This is retrieval. The search happens before the model reads, and the model answers in one call.",
       ],
       callout:
         "Retrieval: an index made in advance gives the context a few close passages, not the whole library.",
-      changed: [
-        "An index of passages, made in advance",
-        "A few passages go into the context",
-      ],
       chapter: "technique",
       id: "retrieval",
       label: "Retrieval: an index made in advance",
@@ -205,14 +199,10 @@ export default defineLesson({
           at: "library",
           text: "A search by meaning can also miss exact words. Finance asks for one invoice number. Many passages are about invoices, and the passage with that number is not among the closest.",
         },
-        "The passages were cut before any question existed. A short passage loses the text around it, and a long passage blurs its meaning. The harness also chooses the passages one time, so the model gets no second look.",
+        "The program cut the passages before any question existed. A short passage loses the text around it, and a long passage blurs its meaning. The harness also chooses the passages one time, so the model gets no second look.",
       ],
       callout:
         "An index goes stale, and a search by meaning can miss an exact name or number.",
-      changed: [
-        "The policy changed after the index was made",
-        "The index returns the old rule",
-      ],
       chapter: "trade-off",
       id: "what-an-index-misses",
       label: "What an index misses",
@@ -227,11 +217,50 @@ export default defineLesson({
           {
             label: "Leave after a move",
             reading: "a close passage: right",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.12,
+                }),
+                model("model", { at: [3, 1], note: "right rule" }),
+                repository("index", {
+                  at: [3, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Index",
+                  note: "close match",
+                  tone: "green",
+                }),
+                packet("few", "passages", {
+                  label: "leave rule",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["index"],
           },
           {
             label: "One invoice number",
             reading: "many near passages: missed",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "no number" }),
+                repository("index", {
+                  at: [3, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Index",
+                  note: "near by meaning",
+                  tone: "red",
+                }),
+                packet("few", "passages", {
+                  label: "other invoices",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["index"],
           },
           {
@@ -253,7 +282,7 @@ export default defineLesson({
           "That it does not know",
         ],
         question:
-          "The leave policy changed on Monday. The index was made last month. What does the agent answer?",
+          "The leave policy changed on Monday. The index is from last month. What does the agent answer?",
         right: 1,
       },
       scene: scene(
@@ -299,20 +328,16 @@ export default defineLesson({
       body: [
         {
           at: "tools",
-          text: "Or give the agent tools to look for itself: list the folders, search for words, open a file, read a part of it. The agent keeps names of files, not their text, until it needs the text.",
+          text: "Or give the agent tools to search for itself: list the folders, search for words, open a file, read a part of it. The agent keeps names of files, not their text, until it needs the text.",
         },
         {
           at: "library",
           text: "Finance asks for one invoice number. The agent searches for the exact number, opens the one invoice and reads it. In a codebase it searches for a name, opens the file and reads the lines near it.",
         },
-        "This is agentic search. It is lazy: each piece comes into the context just in time, and the agent reads the files as they are now.",
+        "This is agentic search. It is lazy: each piece enters the context just in time, and the agent reads the files as they are now.",
       ],
       callout:
         "Agentic search lets the model choose what to read, one look at a time. Nothing goes stale, because it reads the store as it is now.",
-      changed: [
-        "The agent has search tools",
-        "It opens only the files that it needs",
-      ],
       chapter: "technique",
       id: "agentic-search",
       label: "Agentic search: look when needed",
@@ -375,13 +400,12 @@ export default defineLesson({
         },
         {
           at: "tools",
-          text: "The agent can search with the wrong words. It looks for refunds, the policy says credit notes, and the search returns nothing. Or it opens many files to be safe, and fills the context.",
+          text: "The agent can search with the wrong words. It searches for refunds, the policy says credit notes, and the search returns nothing. Or it opens many files to be safe, and fills the context.",
         },
         "Guidance helps: a short map of the store in the instruction file, and file names that say what a file holds.",
       ],
       callout:
         "Search when needed is slower than a look in an index, and it finds only what the words of the agent match.",
-      changed: ["The agent makes many calls", "One search finds nothing"],
       chapter: "trade-off",
       id: "what-looking-costs",
       predict: {
@@ -395,7 +419,7 @@ export default defineLesson({
           "One team gave two agents the same hunts for faults in code. One agent searched an index by meaning. The other agent searched the files for words. Both found the same share of faults. Which agent cost more?",
         right: 0,
       },
-      label: "What looking costs",
+      label: "What a search costs",
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -446,16 +470,12 @@ export default defineLesson({
         },
         {
           at: "library",
-          text: "The deciding rule is in an old memo: a move abroad gives extra days. The agent never opened it. Doctors who read scans know this trap. After the first finding, the eye stops looking.",
+          text: "The deciding rule is in an old memo: a move abroad gives extra days. The agent never opened it. Doctors who read scans know this trap. After the eye finds one fault, it stops the search.",
         },
         "Give the agent a list of the places to check for each kind of question. Tell it to check all of them before it answers, and to name the places that it checked.",
       ],
       callout:
-        "The first likely hit wins. An agent that finds a plausible answer stops looking, and the deciding fact stays unread.",
-      changed: [
-        "The agent stops at the first page",
-        "The memo with the rule stays unread",
-      ],
+        "The first likely hit wins. An agent that finds a plausible answer stops the search, and the deciding fact stays unread.",
       chapter: "trade-off",
       id: "the-first-hit-wins",
       label: "The first likely hit wins",
@@ -515,26 +535,22 @@ export default defineLesson({
     },
     {
       body: [
-        "As with connectors, each tool description fills every call and makes the choice harder. Tools can load lazily too: keep the descriptions out until the model looks for them.",
+        "As with connectors, each tool description fills every call and makes the choice harder. Tools can load lazily too: keep the descriptions out of the context until the model searches for them.",
         {
           at: "shelf",
-          text: `The harness keeps the descriptions on a shelf, and the model gets one tool to search it. One maker of models reports, from its own tests, that its model picked the right tool in ${fact("m03.tool-search-before")} with every description loaded, and in ${fact("m03.tool-search-after")} with search.`,
+          text: `The harness keeps the descriptions on a shelf, and the model gets one tool to search it. One maker of models tested this. With every description loaded, its model picked the right tool in ${fact("m03.tool-search-before")}. With search, it picked the right tool in ${fact("m03.tool-search-after")}.`,
         },
         "A command-line program works the same way: the agent asks for its help text only when it needs the program.",
       ],
       callout:
         "Tool search is search when needed, for tools. Keep in the context only the few tools that every task needs.",
-      changed: [
-        "Tool descriptions are on a shelf",
-        "The model searches the shelf",
-      ],
       chapter: "technique",
       id: "tools-load-late",
       label: "Tools can load late too",
       lever: {
         goal: {
           found:
-            "Every task of this agent looks up a policy. A search before each use adds a call and gives nothing, so that tool stays in the context.",
+            "Every task of this agent needs a policy. A search before each use adds a call and gives nothing, so that tool stays in the context.",
           reading: "load it at the start",
         },
         kind: "choice",
@@ -542,16 +558,43 @@ export default defineLesson({
           {
             label: "Book a meeting room",
             reading: "load it when needed",
+            scene: {
+              put: [
+                packet("tool", "lazy", { label: "room tool", tone: "green" }),
+              ],
+            },
             spot: ["shelf"],
           },
           {
             label: "Search the library",
             reading: "load it at the start",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "uses it often" }),
+                tool("tools", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Search tools",
+                  note: "always loaded",
+                  tone: "green",
+                }),
+                link("run", "harness", "tools", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("tool", "run", { label: "every task", tone: "green" }),
+              ],
+            },
             spot: ["tools"],
           },
           {
             label: "Share a file",
             reading: "load it when needed",
+            scene: {
+              put: [
+                packet("tool", "lazy", { label: "share tool", tone: "green" }),
+              ],
+            },
             spot: ["shelf"],
           },
         ],
@@ -572,7 +615,7 @@ export default defineLesson({
           tone: "green",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
-        model("model", { at: [3, 1] }),
+        model("model", { note: "searches", at: [3, 1] }),
         tool("tools", { at: [1, 2], label: "Search tools" }),
         repository("library", {
           at: [2, 2],
@@ -619,7 +662,6 @@ export default defineLesson({
       ],
       callout:
         "Most agents mix the ways: a small eager start, an index for the large store that seldom changes, and search for the rest.",
-      changed: ["Each store gets the way that fits it"],
       chapter: "solution",
       id: "mix-them",
       label: "Mix the three ways",
@@ -634,16 +676,65 @@ export default defineLesson({
           {
             label: "Rules for every task",
             reading: "load it at the start",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "at the start",
+                  tone: "green",
+                }),
+                packet("pick", "load", { label: "the rules", tone: "green" }),
+              ],
+            },
             spot: ["file"],
           },
           {
             label: "A large policy library",
             reading: "an index, made in advance",
+            scene: {
+              put: [
+                repository("index", {
+                  at: [3, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Index",
+                  note: "made in advance",
+                  tone: "green",
+                }),
+                link("passages", "index", "input", {
+                  highlight: true,
+                  label: "passages",
+                }),
+                packet("pick", "passages", { label: "policy", tone: "green" }),
+              ],
+            },
             spot: ["index"],
           },
           {
             label: "A codebase that changes",
             reading: "search when needed",
+            scene: {
+              put: [
+                repository("index", {
+                  at: [3, 2],
+                  block: "ledger",
+                  label: "Index",
+                  note: "soon stale",
+                  tone: "red",
+                }),
+                link("opened", "library", "input", {
+                  dashed: true,
+                  highlight: true,
+                  label: "what it opened",
+                }),
+                packet("pick", "opened", {
+                  label: "code as it is",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["tools"],
           },
         ],
@@ -711,13 +802,12 @@ export default defineLesson({
     },
     {
       body: [
-        "There are three ways to get the right text into the context. Load it at the start, look it up in an index made in advance, or let the agent search when it needs something.",
+        "There are three ways to get the right text into the context. Load it at the start, find it in an index made in advance, or let the agent search when it needs something.",
         "Eager loading fills the window. An index goes stale and misses exact words. Search costs calls, and it depends on the words that the agent tries.",
         "Mix them: the rules and a map at the start, an index for a large store that seldom changes, search for the rest. Tools can load late too.",
       ],
       callout:
-        "Next: a long session fills the window anyway. What to clear, what to summarise and when to start again.",
-      changed: [],
+        "Next: a long session fills the window anyway. What to clear, what to summarize and when to start again.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

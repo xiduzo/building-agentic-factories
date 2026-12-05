@@ -20,7 +20,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "In a file. A fresh run knows only what is written. So each run updates the state before it stops.",
+        "In a file. A fresh run knows only what a file holds. So each run updates the state before it stops.",
       options: [
         "In a file that the earlier run wrote",
         "In the memory of the model",
@@ -49,7 +49,7 @@ export default defineLesson({
         "The last lesson cut long jobs into short pieces. Some jobs are long in another way. A dance school wants a booking site, and forty things must work, from sign-up to payment. You give the job to an agent.",
         {
           at: "input",
-          text: "The agent reads files, runs checks and reads the results. All of that goes into the context. The window is full long before forty things work.",
+          text: "The agent reads files, runs checks and reads the results. All of that enters the context. The window is full long before forty things work.",
         },
         {
           at: "session",
@@ -58,7 +58,6 @@ export default defineLesson({
       ],
       callout:
         "A task that is large enough does not fit in one context window, or in one run.",
-      changed: [],
       chapter: "setup",
       id: "bigger-than-one-window",
       label: "A task bigger than one window",
@@ -87,11 +86,6 @@ export default defineLesson({
       ],
       callout:
         "A run that stops in the middle leaves work that the next run cannot read.",
-      changed: [
-        "The window is full",
-        "Half-built pieces are in the repository",
-        "A new run starts empty",
-      ],
       chapter: "problem",
       id: "everything-at-once",
       label: "It tries to build everything at once",
@@ -145,7 +139,6 @@ export default defineLesson({
       ],
       callout:
         "An agent that sees progress, and has no list of the open work, tends to call the job done.",
-      changed: ["A later run reports done", "Twelve things do not work"],
       chapter: "problem",
       id: "done-too-early",
       label: "A later run says it is done",
@@ -188,19 +181,14 @@ export default defineLesson({
         },
         {
           at: "note",
-          text: "It also starts a progress note and makes a first save point. Later runs can go back to that save point.",
+          text: "It also starts a progress note and makes a first save point. Later runs can return to that save point.",
         },
       ],
       callout:
         "A fresh run knows only what is in a file. So the first run writes the state of the job: what must work, and what is done.",
-      changed: [
-        "A must-work list appears",
-        "A progress note appears",
-        "The first run only prepares",
-      ],
       chapter: "technique",
       id: "state-in-files",
-      label: "A fresh window knows only what is written",
+      label: "A fresh window knows only what a file holds",
       predict: {
         answer:
           "Nothing. It writes a list of everything that must work, each item marked not yet, and starts a progress note. Each later run reads those files first and builds one item.",
@@ -258,16 +246,11 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "It saves the work, writes in the progress note what it did, and stops. The window never comes near full.",
+          text: "It saves the work, writes in the progress note what it did, and stops. The window never fills.",
         },
       ],
       callout:
         "Start fresh, do one item, check it, save it, update the state, stop.",
-      changed: [
-        "A check stands before the repository",
-        "One item goes through in each run",
-        "The context stays small",
-      ],
       chapter: "technique",
       id: "one-unit-per-session",
       label: "One item for each run",
@@ -286,6 +269,58 @@ export default defineLesson({
           "about two thirds, and the run saves and stops",
           "full, and the run stops in the middle",
           "full, and the run stops in the middle",
+        ],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              contextWindow("input", {
+                at: [2, 0],
+                label: "Context",
+                level: 0.35,
+                note: "one third",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              contextWindow("input", {
+                at: [2, 0],
+                label: "Context",
+                level: 0.65,
+                note: "two thirds",
+                tone: "amber",
+              }),
+              agent("session", {
+                at: [2, 1],
+                label: "Agent",
+                note: "two items",
+              }),
+              packet("unit", "try", { label: "two items", tone: "amber" }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              contextWindow("input", {
+                at: [2, 0],
+                label: "Context",
+                level: 1,
+                note: "full",
+                tone: "red",
+              }),
+              agent("session", {
+                at: [2, 1],
+                label: "Agent",
+                note: "stops midway",
+                tone: "red",
+              }),
+              packet("unit", "try", { label: "half built", tone: "red" }),
+              link("save", "check", "repo", { dashed: true, label: "saves" }),
+            ],
+          },
         ],
         start: 1,
         task: "The numbers are an example. Give a run more items. Find the number of items that stops a run in the middle.",
@@ -338,7 +373,6 @@ export default defineLesson({
       ],
       callout:
         "Let a list decide when the task is done, not the agent that runs at that moment.",
-      changed: ["Thirty items have a mark", "All thirty work"],
       chapter: "solution",
       id: "the-list-says-done",
       label: "The list says when it is done",
@@ -356,20 +390,75 @@ export default defineLesson({
           {
             on: [1],
             reading: "the agent",
+            scene: {
+              put: [
+                instructions("list", {
+                  at: [2, 2],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Must-work list",
+                  note: "items removed",
+                  tone: "red",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "decides done",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             on: [2],
             reading: "the agent",
+            scene: {
+              put: [
+                instructions("list", {
+                  at: [2, 2],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Must-work list",
+                  note: "items reworded",
+                  tone: "red",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "decides done",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             on: [0],
             reading: "the list",
+          },
+          {
+            off: [0],
+            reading: "nobody, because no mark can change",
+            scene: {
+              put: [
+                instructions("list", {
+                  at: [2, 2],
+                  block: "checklist",
+                  label: "Must-work list",
+                  note: "never changes",
+                  tone: "amber",
+                }),
+                agent("session", { at: [2, 1], label: "Agent", note: "stuck" }),
+              ],
+            },
           },
         ],
         switches: [
           {
             label: "Change a mark",
             on: true,
+            scene: {
+              put: [link("mark", "session", "list", { label: "marks" })],
+            },
           },
           {
             label: "Remove an item",
@@ -431,11 +520,6 @@ export default defineLesson({
       ],
       callout:
         "The files hold the state. They do not prove it. Only a check that the agent cannot skip proves it.",
-      changed: [
-        "All forty items have a mark",
-        "Three marks skipped the check",
-        "The job used many more runs",
-      ],
       chapter: "trade-off",
       id: "a-mark-needs-a-check",
       label: "A mark is only as good as its check",
@@ -498,7 +582,6 @@ export default defineLesson({
       ],
       callout:
         "Next: you still start each run by hand. A small loop, or a schedule, can do that for you.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

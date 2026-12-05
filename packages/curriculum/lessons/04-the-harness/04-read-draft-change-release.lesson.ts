@@ -51,7 +51,6 @@ export default defineLesson({
       ],
       callout:
         "To prepare and to finish are two different powers. Before you start an agent, ask which of the two it holds.",
-      changed: [],
       chapter: "setup",
       id: "prepare-or-finish",
       label: "Prepare the work, or finish it",
@@ -98,32 +97,77 @@ export default defineLesson({
       ],
       callout:
         "Each rung up needs more trust, because a mistake there costs more and is harder to undo.",
-      changed: ["The four actions become four rungs"],
       chapter: "technique",
       id: "four-rungs",
       label: "Four rungs: read, draft, change, release",
       lever: {
         goal: {
           found:
-            "A scheduled send goes to every customer at the set time, and nobody can call it back. To schedule a send is to release it.",
+            "A scheduled send goes to every customer at the set time, and nobody can cancel it. To schedule a send is to release it.",
           reading: "release",
         },
         kind: "choice",
         options: [
-          { label: "Reads bank statements", reading: "read", spot: ["read"] },
+          {
+            label: "Reads bank statements",
+            reading: "read",
+            scene: {
+              put: [
+                link("r-read", "harness", "read", {
+                  highlight: true,
+                  label: "reads",
+                }),
+                packet("act", "r-read", { label: "statements", tone: "green" }),
+              ],
+            },
+            spot: ["read"],
+          },
           {
             label: "Prepares a payment run",
             reading: "draft",
+            scene: {
+              put: [
+                link("r-draft", "harness", "draft", {
+                  highlight: true,
+                  label: "writes",
+                }),
+                packet("act", "r-draft", {
+                  label: "payment run",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["draft"],
           },
           {
             label: "Fixes a shared sheet",
             reading: "change",
+            scene: {
+              put: [
+                link("r-change", "harness", "change", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("act", "r-change", {
+                  label: "sheet edit",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["change"],
           },
           {
             label: "Schedules a campaign",
             reading: "release",
+            scene: {
+              put: [
+                link("r-release", "harness", "release", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("act", "r-release", { label: "campaign", tone: "red" }),
+              ],
+            },
             spot: ["release"],
           },
         ],
@@ -186,7 +230,6 @@ export default defineLesson({
       ],
       callout:
         "The keys and tools that the agent holds decide its rung. A line in the instruction file does not.",
-      changed: ["The agent holds a bank key", "The agent releases the run"],
       chapter: "problem",
       id: "the-key-decides",
       label: "The file says draft, the key says release",
@@ -219,6 +262,7 @@ export default defineLesson({
         repository("draft", { at: [2, 2], block: "page", label: "Draft" }),
         tool("change", { at: [2, 1], block: "filebox", label: "Change" }),
         tool("release", {
+          note: "used",
           at: [2, 0],
           block: "envelope",
           highlight: true,
@@ -247,16 +291,11 @@ export default defineLesson({
         },
         {
           at: "draft",
-          text: "The urgent mail comes again. The agent prepares the run, and the run waits as a draft. The bank refuses a release with this key.",
+          text: "The urgent mail arrives again. The agent prepares the run, and the run waits as a draft. The bank refuses a release with this key.",
         },
       ],
       callout:
         "Give each agent the keys and tools for its rung, and nothing above it.",
-      changed: [
-        "The key can only prepare payments",
-        "The release tool is gone",
-        "The run waits as a draft",
-      ],
       chapter: "solution",
       id: "a-key-for-the-rung",
       label: "Give the agent the key for its rung",
@@ -271,10 +310,104 @@ export default defineLesson({
         outcome: "The highest rung it can reach",
         prompt: "Abilities of the agent",
         rules: [
-          { on: [3], reading: "release" },
-          { on: [2], reading: "change" },
+          {
+            on: [3],
+            reading: "release",
+            scene: {
+              put: [
+                repository("keys", {
+                  at: [0, 2],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Keys",
+                  note: "can approve",
+                  tone: "red",
+                }),
+                tool("release", {
+                  at: [2, 0],
+                  block: "envelope",
+                  highlight: true,
+                  label: "Release",
+                  note: "used",
+                  tone: "red",
+                }),
+                link("r-release", "harness", "release", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("run", "r-release", {
+                  label: "payment run",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [2],
+            reading: "change",
+            scene: {
+              put: [
+                repository("keys", {
+                  at: [0, 2],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Keys",
+                  note: "prepare, edit",
+                  tone: "amber",
+                }),
+                tool("change", {
+                  at: [2, 1],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Change",
+                  note: "not needed",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
           { on: [1], reading: "draft" },
-          { on: [0], reading: "read" },
+          {
+            on: [0],
+            reading: "read",
+            scene: {
+              put: [
+                repository("keys", {
+                  at: [0, 2],
+                  block: "keycard",
+                  highlight: true,
+                  label: "Keys",
+                  note: "read only",
+                  tone: "amber",
+                }),
+                repository("draft", {
+                  at: [2, 2],
+                  block: "page",
+                  label: "Draft",
+                  note: "no run",
+                  tone: "red",
+                }),
+              ],
+              take: ["r-draft"],
+            },
+          },
+          {
+            off: [0, 1, 2, 3],
+            reading: "none",
+            scene: {
+              put: [
+                repository("keys", {
+                  at: [0, 2],
+                  block: "keycard",
+                  label: "Keys",
+                  note: "no keys",
+                  tone: "neutral",
+                }),
+                model("model", { at: [1, 0], note: "cannot act" }),
+              ],
+              take: ["r-read", "r-draft"],
+            },
+          },
         ],
         switches: [
           { label: "Read the ledger", on: true },
@@ -282,7 +415,7 @@ export default defineLesson({
           { label: "Edit the shared sheet", on: true },
           { label: "Approve payments", on: true },
         ],
-        task: "The agent must prepare the payment run. Switch off what it does not need. Find the lowest rung at which it can still do the work.",
+        task: "The agent must prepare the payment run. Remove each ability that it does not need. Find the lowest rung at which it can still do the work.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -337,7 +470,6 @@ export default defineLesson({
       ],
       callout:
         "The one who prepares does not release. This holds for agents as it holds for people.",
-      changed: ["An approver reviews each draft", "Only the approver releases"],
       chapter: "insight",
       id: "prepare-is-not-release",
       label: "The one who prepares does not release",
@@ -400,45 +532,96 @@ export default defineLesson({
           at: "record",
           text: "An agent earns a higher rung the way a new colleague does: with a record. Count its drafts, the drafts that the approver accepted without change, and the mistakes that the approver found.",
         },
-        "Move up one rung at a time, and first only for small cases. For example, let the agent correct supplier addresses in the shared sheet, where version history can undo an edit.",
-        "When the record gets worse, move the agent down again. Some releases stay with a person whatever the record shows, such as a payment under a control that needs two people.",
+        "Let the agent climb one rung at a time, and first only for small cases. For example, let the agent correct supplier addresses in the shared sheet, where version history can undo an edit.",
+        "When the record gets worse, lower the rung of the agent again. Some releases stay with a person whatever the record shows, such as a payment under a control that needs two people.",
       ],
       callout:
-        "Autonomy follows evidence. The agent moves up a rung when its record shows that it can carry that rung.",
-      changed: [
-        "The approver keeps a record",
-        "The agent may change small things",
-      ],
+        "Autonomy follows evidence. The agent climbs a rung when its record shows that it can carry that rung.",
       chapter: "solution",
       id: "earned-autonomy",
       label: "Earn the next rung with a record",
       lever: {
         goal: {
           found:
-            "Only the record of the agent in your own work is evidence. Move up one rung, and first only for small cases.",
-          reading: "move up one rung, for small cases",
+            "Only the record of the agent in your own work is evidence. Climb one rung, and first only for small cases.",
+          reading: "climb one rung, for small cases",
         },
         kind: "choice",
         options: [
-          { label: "A good feeling", reading: "stay at draft" },
-          { label: "A promise of the vendor", reading: "stay at draft" },
+          {
+            label: "A good feeling",
+            reading: "stay at draft",
+            scene: {
+              put: [
+                repository("record", {
+                  at: [3, 2],
+                  block: "ledger",
+                  label: "Record",
+                  note: "no evidence",
+                  tone: "neutral",
+                }),
+                tool("change", {
+                  at: [2, 1],
+                  block: "filebox",
+                  label: "Change",
+                  note: "not yet",
+                  tone: "neutral",
+                }),
+                link("r-change", "harness", "change", {
+                  dashed: true,
+                  label: "changes",
+                }),
+              ],
+            },
+          },
+          {
+            label: "A promise of the vendor",
+            reading: "stay at draft",
+            scene: {
+              put: [
+                repository("record", {
+                  at: [3, 2],
+                  block: "ledger",
+                  label: "Record",
+                  note: "not your work",
+                  tone: "amber",
+                }),
+                tool("change", {
+                  at: [2, 1],
+                  block: "filebox",
+                  label: "Change",
+                  note: "not yet",
+                  tone: "neutral",
+                }),
+                link("r-change", "harness", "change", {
+                  dashed: true,
+                  label: "changes",
+                }),
+              ],
+            },
+          },
           {
             label: "A record of drafts",
-            reading: "move up one rung, for small cases",
+            reading: "climb one rung, for small cases",
+            scene: {
+              put: [
+                packet("evidence", "log", { label: "accepted", tone: "green" }),
+              ],
+            },
             spot: ["record"],
           },
         ],
         outcome: "Your decision",
         prompt: "As evidence, you have",
-        task: "Pick each kind of evidence. Find the evidence that lets the agent move up a rung.",
+        task: "Pick each kind of evidence. Find the evidence that lets the agent climb a rung.",
       },
       predict: {
         answer:
-          "Let it change small things. Move up one rung, and first only for small cases. The release of payments stays with a person.",
+          "Let it change small things. Climb one rung, and first only for small cases. The release of payments stays with a person.",
         options: [
           "Let it release payments",
           "Let it change small things",
-          "Move it down to read",
+          "Lower it to read",
         ],
         question:
           "For months, the approver accepted the drafts of the agent without change. What do you do next?",
@@ -501,11 +684,10 @@ export default defineLesson({
           at: "draft",
           text: "The drafts wait in a queue, and the work moves at the speed of one person. A rung that is too low wastes the agent.",
         },
-        "Keep the low rung where a mistake costs much or cannot be undone: a payment, a letter that ends a contract, a send to every customer. Let the agent change what version history can undo.",
+        "Keep the low rung where a mistake costs much or you cannot undo it. Examples are a payment, a letter that ends a contract and a send to every customer. Let the agent change what version history can undo.",
       ],
       callout:
         "A low rung is safe and slow. Keep it for the releases that you cannot undo.",
-      changed: ["Drafts wait for the approver", "The approver reads less"],
       chapter: "trade-off",
       id: "a-low-rung-is-slow",
       label: "A low rung is safe and slow",
@@ -559,10 +741,9 @@ export default defineLesson({
       body: [
         "An agent can stand on four rungs: read, draft, change and release. Each rung up needs more trust, because a mistake there costs more and is harder to undo.",
         "The keys and tools that the agent holds set its rung. They act before the action, as a guardrail does. The instruction file is advice. The one who prepares the work does not release it.",
-        "An agent moves up one rung at a time, for small cases first, and only on evidence from its record. Keep the low rung for what you cannot undo.",
+        "An agent climbs one rung at a time, for small cases first, and only on evidence from its record. Keep the low rung for what you cannot undo.",
       ],
       callout: "Next: a closed place for what the agent runs.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

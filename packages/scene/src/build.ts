@@ -72,3 +72,46 @@ export const check = (input: Scene): string[] => {
   }
   return problems;
 };
+
+/**
+ * A change that a lever makes to the scene of its step: parts to put in,
+ * each in the place of the part with the same id, and ids of parts to take
+ * out. A node that goes takes its links with it, and a link its packets.
+ */
+export interface SceneChange {
+  readonly put?: readonly Part[];
+  readonly take?: readonly string[];
+}
+
+const putInto = <T extends { readonly id: string }>(
+  parts: readonly T[],
+  put: readonly T[]
+): T[] => {
+  const byId = new Map(put.map((part) => [part.id, part]));
+  const kept = parts.map((part) => byId.get(part.id) ?? part);
+  const known = new Set(parts.map((part) => part.id));
+  return [...kept, ...put.filter((part) => !known.has(part.id))];
+};
+
+/** The scene with each change made in turn. Pure. */
+export const alter = (base: Scene, ...changes: readonly SceneChange[]): Scene =>
+  changes.reduce<Scene>((current, item) => {
+    const put = scene(...(item.put ?? []));
+    const taken = new Set(item.take ?? []);
+    const nodes = putInto(current.nodes, put.nodes).filter(
+      (part) => !taken.has(part.id)
+    );
+    const links = putInto(current.links, put.links).filter(
+      (part) =>
+        !(taken.has(part.id) || taken.has(part.from) || taken.has(part.to))
+    );
+    const gone = new Set(
+      current.links
+        .filter((part) => !links.some((kept) => kept.id === part.id))
+        .map((part) => part.id)
+    );
+    const packets = putInto(current.packets, put.packets).filter(
+      (part) => !(taken.has(part.id) || gone.has(part.on))
+    );
+    return { links, nodes, packets };
+  }, base);

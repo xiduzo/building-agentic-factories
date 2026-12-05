@@ -57,7 +57,6 @@ export default defineLesson({
       ],
       callout:
         "When most runs fail the same way, look at what they share. They share the workspace. For a finance team, that is often a shared drive.",
-      changed: [],
       chapter: "setup",
       id: "count-how-runs-end",
       label: "Count how the runs end",
@@ -83,7 +82,7 @@ export default defineLesson({
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" }),
         link("review", "checks", "reviewer", { label: "pull request" }),
         link("stuck", "setup", "blocked", { label: "ends as" }),
@@ -103,10 +102,6 @@ export default defineLesson({
       ],
       callout:
         "A new colleague can ask a person. An unattended agent cannot get that answer at all.",
-      changed: [
-        "Setup fails on the fresh machine",
-        "The invoice run ends blocked",
-      ],
       chapter: "problem",
       id: "the-machine-cannot-start-the-shop",
       label: "Blocked: the shop does not start",
@@ -126,6 +121,7 @@ export default defineLesson({
         check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("blocked", {
+          note: "invoice run",
           at: [5, 2],
           highlight: true,
           label: "Blocked",
@@ -135,7 +131,7 @@ export default defineLesson({
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
-        link("start", "repo", "setup", { highlight: true, label: "set up" }),
+        link("start", "repo", "setup", { highlight: true, label: "prepares" }),
         link("check", "repo", "checks", { dashed: true, label: "checked by" }),
         link("review", "checks", "reviewer", {
           dashed: true,
@@ -156,16 +152,15 @@ export default defineLesson({
         },
         {
           at: "machine",
-          text: "The same command works on a fresh machine, in the checks and on the laptop of a new colleague. The warm pool runs it before a request arrives. Which secrets a run may get comes back in the lesson on credentials.",
+          text: "The same command works on a fresh machine, in the checks and on the laptop of a new colleague. The warm pool runs it before a request arrives. A later lesson, on credentials, shows which secrets a run may get.",
         },
         "A shared drive has the same need. A template folder holds the folders, forms and price list that each new job starts with. An agent, or a new colleague, copies it and starts work.",
       ],
       callout:
         "One command, kept in the repository, must change an empty machine into a machine that works.",
-      changed: ["Setup is one command", "The run does not end blocked"],
       chapter: "solution",
       id: "one-command-to-set-up",
-      label: "One command to set up",
+      label: "One command for the setup",
       lever: {
         goal: {
           found:
@@ -177,16 +172,111 @@ export default defineLesson({
         outcome: "On a fresh machine",
         prompt: "The setup",
         rules: [
-          { on: [1], reading: "blocked: nobody gives the password" },
+          {
+            on: [1],
+            reading: "blocked: nobody gives the password",
+            scene: {
+              put: [
+                station("setup", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Setup",
+                  note: "needs a password",
+                  tone: "red",
+                }),
+                queue("blocked", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Blocked",
+                  level: 0.5,
+                  note: "invoice run",
+                  tone: "red",
+                }),
+                link("stuck", "setup", "blocked", {
+                  highlight: true,
+                  label: "ends as",
+                }),
+                machine("machine", {
+                  at: [2, 1],
+                  label: "Machine",
+                  note: "no shop",
+                }),
+                packet("stop", "stuck", { label: "no password", tone: "red" }),
+              ],
+            },
+          },
           {
             off: [1],
             on: [0],
             reading: "the shop starts, and the run can work",
+            scene: {
+              put: [
+                machine("machine", {
+                  at: [2, 1],
+                  label: "Machine",
+                  note: "shop runs",
+                  tone: "green",
+                }),
+                packet("go", "start", { label: "one command", tone: "green" }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "blocked: the steps by hand fail",
+            scene: {
+              put: [
+                station("setup", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Setup",
+                  note: "steps by hand",
+                  tone: "red",
+                }),
+                queue("blocked", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Blocked",
+                  level: 0.5,
+                  note: "invoice run",
+                  tone: "red",
+                }),
+                link("stuck", "setup", "blocked", {
+                  highlight: true,
+                  label: "ends as",
+                }),
+                machine("machine", {
+                  at: [2, 1],
+                  label: "Machine",
+                  note: "no shop",
+                }),
+                packet("stop", "stuck", {
+                  label: "a step failed",
+                  tone: "red",
+                }),
+              ],
+            },
           },
         ],
         switches: [
           { label: "Is one command", on: false },
-          { label: "Password from a person", on: true },
+          {
+            label: "Password from a person",
+            on: true,
+            scene: {
+              put: [
+                human("colleague", {
+                  at: [2, 2],
+                  label: "Colleague",
+                  note: "not here",
+                }),
+                link("asks", "setup", "colleague", {
+                  dashed: true,
+                  label: "password?",
+                }),
+              ],
+            },
+          },
         ],
         task: "The switches start as in the blocked run. Change one switch at a time. Find if one change is sufficient.",
       },
@@ -221,11 +311,16 @@ export default defineLesson({
         }),
         check("checks", { at: [4, 1], label: "Checks" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
-        queue("blocked", { at: [5, 2], label: "Blocked", level: 0.1 }),
+        queue("blocked", {
+          note: "empty",
+          at: [5, 2],
+          label: "Blocked",
+          level: 0.1,
+        }),
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
-        link("start", "repo", "setup", { highlight: true, label: "set up" }),
+        link("start", "repo", "setup", { highlight: true, label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" }),
         link("review", "checks", "reviewer", { label: "pull request" }),
         link("stuck", "setup", "blocked", { dashed: true, label: "ends as" })
@@ -245,10 +340,6 @@ export default defineLesson({
       ],
       callout:
         "An agent improves when it tries and reads the result. A faster and steadier result lets more tries fit in a run.",
-      changed: [
-        "Fast checks answer in seconds",
-        "The slow suite runs one time",
-      ],
       chapter: "technique",
       id: "fast-fixed-checks",
       label: "Fast, fixed checks",
@@ -263,6 +354,53 @@ export default defineLesson({
         outcome: "Tries that fit in forty minutes",
         prompt: "One round of checks takes {{value}} minutes.",
         readings: [40, 20, 13, 10, 8, 6, 5, 5],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Checks",
+                note: "fast answer",
+                tone: "green",
+              }),
+              agent("agent", { at: [1, 1], note: "tries often" }),
+              packet("answer", "check", { label: "many tries", tone: "green" }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Checks",
+                note: "slower answer",
+                tone: "amber",
+              }),
+              agent("agent", { at: [1, 1], note: "tries less" }),
+              packet("answer", "check", {
+                label: "fewer tries",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Checks",
+                note: "slow answer",
+                tone: "red",
+              }),
+              agent("agent", { at: [1, 1], note: "few tries" }),
+              packet("answer", "check", { label: "few tries", tone: "red" }),
+            ],
+          },
+        ],
         start: 8,
         task: "The numbers are an example. The full suite takes forty minutes. Find how many tries fit in that time when one round takes two minutes.",
       },
@@ -297,7 +435,7 @@ export default defineLesson({
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", {
           highlight: true,
           label: "checked by",
@@ -324,10 +462,6 @@ export default defineLesson({
       ],
       callout:
         "A rule in a head shows at review. A rule as a check shows in seconds, and its message can say the repair.",
-      changed: [
-        "The rule of the team is now a check",
-        "Its error message tells the agent what to do",
-      ],
       chapter: "technique",
       id: "rules-as-checks",
       label: "A rule as a check that says how to fix it",
@@ -342,14 +476,53 @@ export default defineLesson({
           {
             label: "Only that it failed",
             reading: "the agent must guess the rule",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [1, 1],
+                  highlight: true,
+                  note: "guesses",
+                  tone: "red",
+                }),
+                packet("fixit", "message", { label: "failed", tone: "red" }),
+              ],
+            },
           },
           {
             label: "What the rule is",
             reading: "the agent knows the rule and must find the repair",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [1, 1],
+                  highlight: true,
+                  note: "looks for a repair",
+                  tone: "amber",
+                }),
+                packet("fixit", "message", {
+                  label: "no database reads",
+                  tone: "amber",
+                }),
+              ],
+            },
           },
           {
             label: "The rule and the repair",
             reading: "the agent repairs the page in its next turn",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [1, 1],
+                  highlight: true,
+                  note: "repairs it",
+                  tone: "green",
+                }),
+                packet("fixit", "message", {
+                  label: "use the order service",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["checks", "agent"],
           },
         ],
@@ -387,7 +560,7 @@ export default defineLesson({
         link("ticket", "tracker", "agent", { label: "ticket" }),
         link("works", "agent", "machine", { label: "works in" }),
         link("uses", "machine", "repo", { label: "copy of" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" }),
         link("message", "checks", "agent", {
           highlight: true,
@@ -409,15 +582,11 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "A check confirms that each pointer still leads to a document. On a shared drive, the map is an index page or a short README at the top: what each folder holds, and where the templates are.",
+          text: "A check confirms that each pointer still leads to a document. On a shared drive, the map is an index page or a short README at the top. It says what each folder holds and where the templates are.",
         },
       ],
       callout:
         "Keep the instruction file short: a map. Put the detail in the documents that it points to.",
-      changed: [
-        "The instruction file is short",
-        "It points to deeper documents",
-      ],
       chapter: "technique",
       id: "a-short-map",
       label: "A short map that points to deeper documents",
@@ -446,7 +615,7 @@ export default defineLesson({
         link("uses", "machine", "repo", { label: "copy of" }),
         link("map", "file", "agent", { label: "reads first" }),
         link("points", "file", "docs", { highlight: true, label: "points to" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" }),
         link("review", "checks", "reviewer", { label: "pull request" })
       ),
@@ -461,7 +630,6 @@ export default defineLesson({
       ],
       callout:
         "The things that help an agent find its way also help a person. The agent only shows the gap sooner.",
-      changed: ["A new colleague uses the same setup, checks and map"],
       chapter: "insight",
       id: "what-helps-agents-helps-people",
       label: "What helps agents also helps people",
@@ -484,7 +652,7 @@ export default defineLesson({
         link("uses", "machine", "repo", { label: "copy of" }),
         link("map", "file", "agent", { label: "reads first" }),
         link("points", "file", "docs", { label: "points to" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("same", "newcomer", "setup", {
           highlight: true,
           label: "same command",
@@ -506,10 +674,6 @@ export default defineLesson({
       ],
       callout:
         "A ready repository increases the share of runs that succeed. It does not keep the code healthy by itself.",
-      changed: [
-        "Poor patterns spread from run to run",
-        "The repository needs regular cleaning",
-      ],
       chapter: "trade-off",
       id: "work-that-does-not-finish",
       label: "Real work, and it does not finish",
@@ -529,7 +693,7 @@ export default defineLesson({
         instructions("docs", {
           at: [4, 0],
           label: "Deeper documents",
-          note: "going stale",
+          note: "becomes stale",
           tone: "amber",
         }),
         station("setup", { at: [3, 2], label: "Setup", note: "one command" }),
@@ -539,7 +703,7 @@ export default defineLesson({
         link("uses", "machine", "repo", { highlight: true, label: "copy of" }),
         link("map", "file", "agent", { label: "reads first" }),
         link("points", "file", "docs", { label: "points to" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" }),
         packet("copy", "uses", { label: "a poor pattern", tone: "amber" })
       ),
@@ -552,7 +716,6 @@ export default defineLesson({
       ],
       callout:
         "Next: the line runs, and the workspace is ready. Then the invoice for the model arrives. What does one accepted result cost?",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -571,7 +734,7 @@ export default defineLesson({
         link("uses", "machine", "repo", { label: "copy of" }),
         link("map", "file", "agent", { label: "reads first" }),
         link("points", "file", "docs", { label: "points to" }),
-        link("start", "repo", "setup", { label: "set up" }),
+        link("start", "repo", "setup", { label: "prepares" }),
         link("check", "repo", "checks", { label: "checked by" })
       ),
     },

@@ -46,14 +46,13 @@ export default defineLesson({
     {
       body: [
         "Every Friday you ask your agent for the update to a client. Every Friday you first explain the same things.",
-        "Take the figures from the project sheet. Start with the changes. Leave out the internal notes. Use one page only. After you say these things, the agent does the task well.",
+        "Take the figures from the project sheet. Start with the changes. Do not include the internal notes. Use one page only. After you say these things, the agent does the task well.",
       ],
       callout:
         "A procedure that you explain again and again is a skill that nobody wrote yet.",
-      changed: [],
       chapter: "setup",
       id: "the-task-you-keep-explaining",
-      label: "The task you keep explaining",
+      label: "The task that you explain again and again",
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -72,23 +71,22 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "One Friday you are in a hurry, and you do not say the part about internal notes. The agent does what seems likely, and a note for your team goes into the draft.",
+          text: "One Friday you are in a hurry, and you do not say the part about internal notes. The agent does what seems likely, and the draft contains a note for your team.",
         },
         "A colleague asks the agent for the same update and gets a different result. The procedure exists only when you type it.",
         {
           at: "file",
-          text: "The instruction file is the wrong place for the procedure. Every call would carry the Friday steps, also on each other day.",
+          text: "The instruction file is the wrong place for the procedure. Every call would carry the Friday steps, also on the other days.",
         },
       ],
       callout:
         "Know-how that is in one head fails when that person forgets a line.",
-      changed: ["You forget one step", "The agent guesses"],
       chapter: "problem",
       id: "it-lives-in-your-head",
       label: "It lives in your head",
       predict: {
         answer:
-          "The agent does what seems likely. It keeps nothing from last Friday, and it cannot know that you left a step out.",
+          "The agent does what seems likely. It keeps nothing from last Friday, and it cannot know that you did not give a step.",
         options: [
           "It asks you about internal notes",
           "It does what seems likely",
@@ -131,10 +129,6 @@ export default defineLesson({
       ],
       callout:
         "Write the tests before the skill. Then you know what the skill must fix, and you see when it works.",
-      changed: [
-        "A set of tests: asks, near misses, one check",
-        "The tests run with no skill",
-      ],
       chapter: "technique",
       id: "write-the-tests-first",
       label: "Write the tests first",
@@ -149,15 +143,111 @@ export default defineLesson({
         outcome: "The set of tests",
         prompt: "In your tests",
         rules: [
-          { on: [0, 1, 2], reading: "tests both sides and the result" },
-          { off: [1], reading: "misses a skill that loads too often" },
-          { off: [0], reading: "misses a skill that never loads" },
-          { off: [2], reading: "misses a bad update" },
+          {
+            on: [0, 1, 2],
+            reading: "tests both sides and the result",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "all sides",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            reading: "misses a skill that loads too often",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "no near misses",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            reading: "misses a skill that never loads",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "no load asks",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [2],
+            reading: "misses a bad update",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "no result check",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Asks that must load", on: true },
-          { label: "Near misses", on: false },
-          { label: "A check of the result", on: true },
+          {
+            label: "Asks that must load",
+            on: true,
+            scene: {
+              put: [
+                packet("load-ask", "try", {
+                  at: 0.2,
+                  label: "must load",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Near misses",
+            on: false,
+            scene: {
+              put: [
+                packet("near-miss", "try", {
+                  at: 0.5,
+                  label: "must not load",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "A check of the result",
+            on: true,
+            scene: {
+              put: [
+                packet("result-check", "try", {
+                  at: 0.8,
+                  label: "result check",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Each switch is one kind of test. Find the set that catches each way in which the skill can fail.",
       },
@@ -206,7 +296,7 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "Leave out the things that the agent does right without help. It can write a clear sentence. It cannot know which sheet holds your figures, or that internal notes stay inside.",
+          text: "Do not write the things that the agent does right without help. It can write a clear sentence. It cannot know which sheet holds your figures, or that internal notes stay inside.",
         },
         {
           at: "skill",
@@ -215,10 +305,9 @@ export default defineLesson({
       ],
       callout:
         "Write only the things that the agent cannot know. Each extra line uses room when the skill loads.",
-      changed: ["A new skill holds the steps"],
       chapter: "technique",
       id: "write-down-what-you-said",
-      label: "Write the steps down from what you said",
+      label: "Write the steps from what you said",
       lever: {
         goal: {
           found:
@@ -234,16 +323,95 @@ export default defineLesson({
             off: [2],
             on: [0, 1],
             reading: "short, and the agent guesses no step",
+            scene: {
+              put: [
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "short",
+                  tone: "green",
+                }),
+                model("model", { at: [3, 1], note: "guesses none" }),
+              ],
+            },
           },
           {
             on: [0, 1, 2],
             reading: "complete, with a line that the agent did not need",
+            scene: {
+              put: [
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "one extra line",
+                  tone: "amber",
+                }),
+                model("model", { at: [3, 1], note: "guesses none" }),
+              ],
+            },
+          },
+          {
+            reading: "the agent must guess a step",
+            scene: {
+              put: [
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "a step missing",
+                  tone: "red",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "guesses",
+                  tone: "red",
+                }),
+              ],
+            },
           },
         ],
         switches: [
-          { label: "Figures: project sheet", on: false },
-          { label: "Leave out internal notes", on: false },
-          { label: "Write full sentences", on: true },
+          {
+            label: "Figures: project sheet",
+            on: false,
+            scene: {
+              put: [
+                packet("sheet-line", "call", {
+                  at: 0.2,
+                  label: "project sheet",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "No internal notes",
+            on: false,
+            scene: {
+              put: [
+                packet("notes-line", "call", {
+                  at: 0.5,
+                  label: "no notes",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Write full sentences",
+            on: true,
+            scene: {
+              put: [
+                packet("prose-line", "call", {
+                  at: 0.8,
+                  label: "full sentences",
+                }),
+              ],
+            },
+          },
         ],
         task: "Each switch is one line in the body. Find the shortest body that leaves the agent no step to guess.",
       },
@@ -298,11 +466,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Describe the task and the moment, in the words of the person who asks. Put the main use first: a harness with many skills can cut the line short.",
-      changed: [
-        "The description names the task and the moment",
-        "All the tests pass",
-      ],
+        "Describe the task and the moment, in the words of the person who asks. Put the main use first: a harness with many skills can shorten the line.",
       chapter: "solution",
       id: "say-what-and-when",
       label: "Say what it does and when to use it",
@@ -317,21 +481,44 @@ export default defineLesson({
           {
             label: "A client update",
             reading: "a match, and the body loads",
+            scene: { put: [packet("task", "ask", { label: "client update" })] },
             spot: ["skill", "input"],
           },
           {
             label: "The Friday mail",
             reading: "a match, and the body loads",
+            scene: { put: [packet("task", "ask", { label: "Friday mail" })] },
             spot: ["skill", "input"],
           },
           {
             label: "A contract mail",
             reading: "no match, and the skill stays quiet",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.1,
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "stays quiet",
+                }),
+                link("line", "skill", "input", {
+                  dashed: true,
+                  label: "loads",
+                }),
+                packet("task", "ask", { label: "contract mail" }),
+              ],
+              take: ["body"],
+            },
             spot: ["model"],
           },
           {
             label: "A status note",
             reading: "a match, and the body loads",
+            scene: { put: [packet("task", "ask", { label: "status note" })] },
             spot: ["skill", "input"],
           },
         ],
@@ -396,11 +583,6 @@ export default defineLesson({
       ],
       callout:
         "Test a description from both sides: the skill must load at the right moment, and stay quiet at the wrong moment.",
-      changed: [
-        "The description covers any client writing",
-        "A contract mail loads the skill",
-        "Its steps steer the wrong task",
-      ],
       chapter: "trade-off",
       id: "too-broad",
       label: "Too broad: it loads for everything",
@@ -415,6 +597,30 @@ export default defineLesson({
           {
             label: "Helps with documents",
             reading: "loads for neither",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "load asks fail",
+                  tone: "red",
+                }),
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "vague line",
+                  tone: "red",
+                }),
+                link("line", "skill", "input", {
+                  dashed: true,
+                  label: "loads",
+                }),
+              ],
+              take: ["body"],
+            },
             spot: ["skill"],
           },
           {
@@ -425,6 +631,31 @@ export default defineLesson({
           {
             label: "Updates, not contracts",
             reading: "loads for the update only",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "all pass",
+                  tone: "green",
+                }),
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "updates only",
+                  tone: "green",
+                }),
+                model("model", { at: [3, 1], note: "stays quiet" }),
+                link("line", "skill", "input", {
+                  dashed: true,
+                  label: "loads",
+                }),
+              ],
+              take: ["body"],
+            },
             spot: ["skill"],
           },
         ],
@@ -434,7 +665,7 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The skill loads, because a contract mail is writing for a client. Then the steps for the weekly update steer a task that they do not fit.",
+          "The skill loads, because a contract mail is also a text for a client. Then the steps for the weekly update steer a task that they do not fit.",
         options: [
           "The skill loads and steers the wrong task",
           "The skill stays quiet",
@@ -492,14 +723,10 @@ export default defineLesson({
           at: "tests",
           text: "Run the tests after each change, to the description or to the body. A fix for one ask can break a different one.",
         },
-        "When a real ask fails, add it to the tests. A colleague asks for the weekly client summary, and the skill stays quiet. That ask goes into the tests, and then you fix the description.",
+        "When a real ask fails, add it to the tests. A colleague asks for the weekly client summary, and the skill stays quiet. You add that ask to the tests, and then you fix the description.",
       ],
       callout:
         "The tests are part of the skill. Keep them next to it, and run them after every change.",
-      changed: [
-        "The rare parts are in a file next to the body",
-        "A real ask that failed is now a test",
-      ],
       chapter: "insight",
       id: "change-then-test-again",
       label: "Change it, then run the tests again",
@@ -514,16 +741,54 @@ export default defineLesson({
           {
             label: "Fix it in the chat",
             reading: "fixed today, lost next Friday",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "again Friday",
+                }),
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  label: "Test cases",
+                  note: "no new ask",
+                }),
+                packet("fix", "ask", { label: "a fix", tone: "red" }),
+              ],
+            },
             spot: ["model"],
           },
           {
             label: "Add the ask to the tests",
             reading: "each later change must pass it",
+            scene: {
+              put: [packet("fix", "try", { label: "new ask", tone: "green" })],
+            },
             spot: ["tests"],
           },
           {
             label: "Write the skill again",
             reading: "new failures in other asks",
+            scene: {
+              put: [
+                instructions("tests", {
+                  at: [0, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Test cases",
+                  note: "old asks fail",
+                  tone: "red",
+                }),
+                instructions("skill", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Update skill",
+                  note: "all new",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["skill"],
           },
         ],
@@ -573,8 +838,7 @@ export default defineLesson({
         "Run the tests after every change. When a real ask fails, add it to the tests.",
       ],
       callout:
-        "Next: finding the right text at the moment the task needs it, with search, retrieval and tools that load late.",
-      changed: [],
+        "Next: find the right text at the moment that the task needs it, with search, retrieval and tools that load late.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -604,6 +868,6 @@ export default defineLesson({
   ],
   subtitle:
     "From a procedure in your head to a skill that loads at the right moment",
-  title: "Writing a skill from a task you keep explaining",
+  title: "A skill for the task that you always explain",
   volatility: "evergreen",
 });

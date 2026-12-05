@@ -24,7 +24,7 @@ export default defineLesson({
       options: [
         "The sub-agent is a stronger model",
         "The sub-agent costs nothing",
-        "The pages stay in the context of the sub-agent, and only the answer comes back",
+        "The pages stay in the context of the sub-agent, and only the answer returns",
       ],
       question:
         "An agent must read forty long pages to answer one small question. Why give the reading to a sub-agent?",
@@ -51,7 +51,6 @@ export default defineLesson({
         "Now it needs one thing: what did similar projects cost? The answer is somewhere in a folder with hundreds of old project files.",
       ],
       callout: "A small question can need a very large quantity of reading.",
-      changed: [],
       chapter: "setup",
       id: "one-question-a-big-search",
       label: "One question, a big search",
@@ -82,20 +81,15 @@ export default defineLesson({
       body: [
         {
           at: "input",
-          text: "The agent opens file after file. Each page that it reads goes into the context and stays there. The harness sends the page again with each later call.",
+          text: "The agent opens file after file. Each page that it reads enters the context and stays there. The harness sends the page again with each later call.",
         },
         {
           at: "model",
-          text: "The agent finds the costs. But the window is now almost full of old project files, and your brief is a small part of it. The next paragraphs of the proposal drift away from the wishes of the client.",
+          text: "The agent finds the costs. But the window is now almost full of old project files, and your brief is a small part of it. The next paragraphs of the proposal no longer follow the wishes of the client.",
         },
       ],
       callout:
-        "The agent needed the pages one time. You pay for them for the rest of the session, and they get in the way.",
-      changed: [
-        "The agent reads the full folder",
-        "Every page goes into the main context",
-        "Your brief is a small part of the context",
-      ],
+        "The agent needed the pages one time. You pay for them for the rest of the session, and they distract the model.",
       chapter: "problem",
       id: "the-search-floods-the-input",
       label: "The search floods the context",
@@ -138,16 +132,12 @@ export default defineLesson({
       ],
       callout:
         "A sub-agent is an agent that a different agent starts, with its own context.",
-      changed: [
-        "A sub-agent starts with an empty context",
-        "The main agent sends it a task",
-      ],
       chapter: "technique",
       id: "give-the-search-its-own-input",
       label: "Give the search its own context",
       predict: {
         answer:
-          "In a second agent with its own context. It reads the pages there and sends back only the answer.",
+          "In a second agent with its own context. It reads the pages there and returns only the answer.",
         options: [
           "In a second agent with its own context",
           "In this context, with a summary after it",
@@ -202,7 +192,7 @@ export default defineLesson({
         },
         {
           at: "sub",
-          text: "After the search, the sub-agent writes a short summary: three projects and the cost of each. Only the summary goes into the main context. The context of the sub-agent stays on its side.",
+          text: "After the search, the sub-agent writes a short summary: three projects and the cost of each. Only the summary enters the main context. The context of the sub-agent stays on its side.",
         },
         {
           at: "input",
@@ -211,14 +201,9 @@ export default defineLesson({
       ],
       callout:
         "The sub-agent works as a firewall: the bulk stays on its side, and only the answer crosses.",
-      changed: [
-        "The context of the sub-agent fills",
-        "A short summary comes back",
-        "The main context stays small",
-      ],
       chapter: "solution",
       id: "only-the-answer-comes-back",
-      label: "Only the answer comes back",
+      label: "Only the answer returns",
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -269,17 +254,13 @@ export default defineLesson({
       ],
       callout:
         "The sub-agent knows the task message, and often the instruction file. A thing that is not in them does not exist for the sub-agent.",
-      changed: [
-        "The task message left out a condition",
-        "The answer is tidy and wrong",
-      ],
       chapter: "trade-off",
       id: "it-knows-only-what-it-was-told",
-      label: "It knows only what it was told",
+      label: "It knows only what the task message says",
       lever: {
         goal: {
           found:
-            "The sub-agent knows only the task message. Write the message as for a stranger: the goal, the conditions and what to send back.",
+            "The sub-agent knows only the task message. Write the message as for a stranger: the goal, the conditions and what to return.",
           reading: "the right projects, in the form that you need",
         },
         kind: "switches",
@@ -287,14 +268,129 @@ export default defineLesson({
         outcome: "The sub-agent returns",
         prompt: "The task message holds",
         rules: [
-          { off: [0], reading: "nothing useful: it does not know the goal" },
-          { off: [1], reading: "older projects, in a tidy summary" },
-          { off: [2], reading: "the right projects, in a form that it chose" },
+          {
+            off: [0],
+            reading: "nothing useful: it does not know the goal",
+            scene: {
+              put: [
+                agent("sub", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Sub-agent",
+                  note: "no goal",
+                  tone: "red",
+                }),
+                packet("answer", "back", {
+                  label: "nothing useful",
+                  tone: "red",
+                }),
+              ],
+              take: ["task"],
+            },
+          },
+          {
+            off: [1],
+            reading: "older projects, in a tidy summary",
+            scene: {
+              put: [
+                packet("answer", "back", {
+                  label: "older projects",
+                  tone: "red",
+                }),
+              ],
+              take: ["task"],
+            },
+          },
+          {
+            off: [2],
+            reading: "the right projects, in a form that it chose",
+            scene: {
+              put: [
+                contextWindow("subinput", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Its context",
+                  level: 0.85,
+                  note: "has the condition",
+                }),
+                agent("sub", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Sub-agent",
+                  note: "picks a form",
+                }),
+                packet("answer", "back", { label: "own form", tone: "amber" }),
+              ],
+              take: ["task"],
+            },
+          },
+          {
+            reading: "the right projects, in the form that you need",
+            scene: {
+              put: [
+                contextWindow("subinput", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Its context",
+                  level: 0.85,
+                  note: "has the condition",
+                  tone: "green",
+                }),
+                agent("sub", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Sub-agent",
+                  note: "knows the goal",
+                }),
+                packet("answer", "back", {
+                  label: "right projects",
+                  tone: "green",
+                }),
+              ],
+              take: ["task"],
+            },
+          },
         ],
         switches: [
-          { label: "The goal: find the costs", on: true },
-          { label: "Only after price change", on: false },
-          { label: "What to send back", on: true },
+          {
+            label: "The goal: find the costs",
+            on: true,
+            scene: {
+              put: [
+                packet("goal-part", "brief", {
+                  at: 0.2,
+                  label: "goal",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Only after price change",
+            on: false,
+            scene: {
+              put: [
+                packet("date-part", "brief", {
+                  at: 0.5,
+                  label: "after price change",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "What to return",
+            on: true,
+            scene: {
+              put: [
+                packet("form-part", "brief", {
+                  at: 0.8,
+                  label: "return",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Each switch is one part of the task message. Find what the message must hold before the answer fits your question.",
       },
@@ -359,11 +455,11 @@ export default defineLesson({
       body: [
         {
           at: "sub",
-          text: "You correct the task message and run the search again. The right projects come back. But a summary is a choice, and the sub-agent does not know what you need next.",
+          text: "You correct the task message and run the search again. The sub-agent returns the right projects. But a summary is a choice, and the sub-agent does not know what you need next.",
         },
         {
           at: "subinput",
-          text: "The summary gives the totals. It leaves out a remark in one file: that price did not include travel.",
+          text: "The summary gives the totals. It drops a remark in one file: that price did not include travel.",
         },
         {
           at: "input",
@@ -371,11 +467,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A summary is short because it leaves things out. From the outside you cannot see which things.",
-      changed: [
-        "The task message is complete",
-        "The summary leaves out a remark",
-      ],
+        "A summary is short because it drops things. From the outside you cannot see which things.",
       chapter: "trade-off",
       id: "the-summary-can-lose-what-mattered",
       label: "The summary can lose what mattered",
@@ -390,8 +482,39 @@ export default defineLesson({
         outcome: "Spent in total",
         prompt: "A sub-agent runs the search {{value}} times.",
         readings: [40_000, 235_000, 430_000, 625_000],
+        follow: { note: "{{value}} full reads", part: "subinput" },
+        scenes: [
+          {
+            from: 0,
+            put: [
+              agent("sub", { at: [3, 2], label: "Sub-agent", note: "not run" }),
+              link("back", "sub", "input", { dashed: true, label: "summary" }),
+            ],
+            take: ["answer"],
+          },
+          { from: 1 },
+          {
+            from: 2,
+            put: [
+              agent("sub", {
+                at: [3, 2],
+                highlight: true,
+                label: "Sub-agent",
+                note: "starts empty",
+              }),
+              tool("docs", {
+                at: [2, 3],
+                block: "filebox",
+                highlight: true,
+                label: "Project files",
+                note: "read again",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 2,
-        task: "The numbers are an example. Each run is a full search by a new sub-agent. Run the search one more time, then go back to no search. Look at the total each time.",
+        task: "The numbers are an example. Each run is a full search by a new sub-agent. Run the search one more time, then return to no search. Look at the total each time.",
         unit: "tokens",
       },
       predict: {
@@ -403,7 +526,7 @@ export default defineLesson({
           "Yes, it reads the summary again",
         ],
         question:
-          "The sub-agent returns a short summary with the totals. One file held a remark that the summary left out. Can the main agent ask about that remark?",
+          "The sub-agent returns a short summary with the totals. One file held a remark that the summary dropped. Can the main agent ask about that remark?",
         right: 1,
       },
       scene: scene(
@@ -449,12 +572,11 @@ export default defineLesson({
           at: "subinput",
           text: "The main context stayed small, but the reading still happened and you paid for it. The sub-agent also had to find its way first, and the main agent knew part of that way already.",
         },
-        `So the total goes up, and sometimes the wait too. One maker reports ${fact("m03.multi-agent-tokens")} the tokens of a chat for its system with sub-agents. A smaller model for the sub-agent can cut the cost.`,
+        `So the total grows, and sometimes the wait too. One maker reports ${fact("m03.multi-agent-tokens")} the tokens of a chat for its system with sub-agents. A smaller model for the sub-agent can cut the cost.`,
         "With the same model, a sub-agent gives a clean context, not a better answer. It pays when the reading is large and the answer is small: a search, a pile of logs. It does not pay when the job needs the full conversation.",
       ],
       callout:
-        "Use a sub-agent to keep bulk out, when a short answer is all that you need back.",
-      changed: ["Nothing new in the drawing: count both contexts"],
+        "Use a sub-agent to keep bulk out of the context, when you need only a short answer.",
       chapter: "trade-off",
       id: "more-tokens-in-total",
       label: "More tokens in total",
@@ -469,16 +591,79 @@ export default defineLesson({
           {
             label: "Find a date in old mail",
             reading: "a sub-agent: much reading, a short answer",
+            scene: {
+              put: [
+                agent("sub", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Sub-agent",
+                  note: "reads much",
+                }),
+                tool("docs", {
+                  at: [2, 3],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Project files",
+                  note: "old mail",
+                }),
+                packet("answer", "back", { label: "one date", tone: "green" }),
+              ],
+            },
             spot: ["sub", "subinput"],
           },
           {
             label: "Improve the draft",
             reading: "the main agent: the job needs the full conversation",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Main context",
+                  level: 0.24,
+                  note: "brief and draft",
+                  tone: "green",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "has it all",
+                }),
+                link("brief", "harness", "subinput", {
+                  dashed: true,
+                  label: "task",
+                }),
+                agent("sub", {
+                  at: [3, 2],
+                  label: "Sub-agent",
+                  note: "starts empty",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["model", "input"],
           },
           {
             label: "Find an error in logs",
             reading: "a sub-agent: much reading, a short answer",
+            scene: {
+              put: [
+                agent("sub", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Sub-agent",
+                  note: "reads much",
+                }),
+                tool("docs", {
+                  at: [2, 3],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Project files",
+                  note: "pile of logs",
+                }),
+                packet("answer", "back", { label: "one error", tone: "green" }),
+              ],
+            },
             spot: ["sub", "subinput"],
           },
         ],
@@ -525,12 +710,11 @@ export default defineLesson({
     {
       body: [
         "A large search fills the context with material that you need one time. A sub-agent does that work in its own context and returns a short summary.",
-        "The price: the sub-agent knows little more than its task message, its summary can drop important things, and the total number of tokens goes up.",
-        "Write the task message as for a stranger: the goal, the conditions and what to send back.",
+        "The price: the sub-agent knows little more than its task message, its summary can drop important things, and the total number of tokens increases.",
+        "Write the task message as for a stranger: the goal, the conditions and what to return.",
       ],
       callout:
         "Next: the harness gets guardrails. Until now your rules were advice that the model could skip. A guardrail is a rule that the harness applies before an action.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

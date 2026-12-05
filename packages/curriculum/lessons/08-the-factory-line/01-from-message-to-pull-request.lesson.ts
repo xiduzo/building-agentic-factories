@@ -58,7 +58,6 @@ export default defineLesson({
       ],
       callout:
         "At this point, each run needs a person to start it and a laptop to host it.",
-      changed: [],
       chapter: "setup",
       id: "a-request-in-the-chat",
       label: "A request in the team chat",
@@ -95,11 +94,6 @@ export default defineLesson({
       ],
       callout:
         "A run on a laptop stops when the laptop stops. It can also reach everything that the owner of the laptop can reach.",
-      changed: [
-        "The engineer watches and answers questions",
-        "The laptop is busy",
-        "New requests wait in the chat",
-      ],
       chapter: "problem",
       id: "the-laptop-is-the-limit",
       label: "The laptop is the limit",
@@ -114,17 +108,70 @@ export default defineLesson({
         outcome: "The run",
         prompt: "During the run",
         rules: [
-          { off: [0], reading: "stops" },
-          { off: [1], on: [0], reading: "waits at the next risky step" },
+          {
+            off: [0],
+            reading: "stops",
+            scene: {
+              put: [
+                machine("laptop", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Her laptop",
+                  note: "closed",
+                  tone: "red",
+                }),
+                agent("agent", { at: [4, 1], note: "stopped", tone: "red" }),
+                link("hosts", "laptop", "agent", {
+                  dashed: true,
+                  label: "runs",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            on: [0],
+            reading: "waits at the next risky step",
+            scene: {
+              put: [
+                human("engineer", {
+                  at: [2, 2],
+                  label: "Engineer",
+                  note: "away",
+                }),
+                agent("agent", { at: [4, 1], note: "waits", tone: "amber" }),
+                link("starts", "engineer", "laptop", {
+                  dashed: true,
+                  label: "approves",
+                }),
+                packet("may-i", "hosts", { label: "may I?", tone: "red" }),
+              ],
+            },
+          },
+          {
+            on: [0, 1],
+            reading: "continues, and she watches",
+            scene: {
+              put: [
+                human("engineer", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "watches",
+                }),
+                agent("agent", { at: [4, 1], note: "works", tone: "green" }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Laptop is open", on: true },
           { label: "Engineer answers", on: true },
         ],
-        task: "Change the switches. Find what the run does when the laptop stays open and the engineer goes away.",
+        task: "Change the switches. Find what the run does when the laptop stays open and the engineer leaves.",
       },
       scene: scene(
-        human("you", { at: [0, 1], note: "waiting" }),
+        human("you", { at: [0, 1], note: "waits" }),
         system("chat", { at: [1, 1], label: "Team chat", note: "two more" }),
         human("engineer", {
           at: [2, 2],
@@ -157,7 +204,7 @@ export default defineLesson({
       body: [
         {
           at: "chat",
-          text: "Let the message start the run. A small program reads the chat and starts a new machine in a data centre.",
+          text: "Let the message start the run. A small program reads the chat and starts a new machine in a data center.",
         },
         {
           at: "code",
@@ -170,11 +217,6 @@ export default defineLesson({
       ],
       callout:
         "A background agent runs in a sandbox that is a fresh machine for each run. Nobody watches, because the machine limits the possible damage.",
-      changed: [
-        "The laptop is gone",
-        "A fresh machine hosts the agent",
-        "The message starts the run",
-      ],
       chapter: "technique",
       id: "a-fresh-closed-machine",
       label: "A fresh, closed machine",
@@ -188,11 +230,84 @@ export default defineLesson({
         otherwise: "a person must approve risky steps",
         outcome: "Result",
         prompt: "The machine of the agent",
-        rules: [{ off: [0, 1, 2], reading: "the agent can work alone" }],
+        rules: [
+          {
+            off: [0, 1, 2],
+            reading: "the agent can work alone",
+            scene: {
+              put: [
+                agent("agent", {
+                  at: [4, 1],
+                  note: "works alone",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            reading: "a person must approve risky steps",
+            scene: {
+              put: [
+                machine("machine", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Fresh machine",
+                  note: "open path",
+                  tone: "red",
+                }),
+                agent("agent", { at: [4, 1], note: "must ask", tone: "amber" }),
+                human("engineer", {
+                  at: [2, 2],
+                  label: "Engineer",
+                  note: "approves",
+                }),
+              ],
+            },
+          },
+        ],
         switches: [
-          { label: "Reaches customer data", on: true },
-          { label: "Reaches the live shop", on: true },
-          { label: "Uses her logins", on: true },
+          {
+            label: "Reaches customer data",
+            on: true,
+            scene: {
+              put: [
+                repository("customers", {
+                  at: [2, 0],
+                  label: "Customer data",
+                  tone: "red",
+                }),
+                link("to-customers", "machine", "customers", {
+                  highlight: true,
+                  label: "reaches",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Reaches the live shop",
+            on: true,
+            scene: {
+              put: [
+                system("shop", { at: [3, 0], label: "Live shop", tone: "red" }),
+                link("to-shop", "machine", "shop", {
+                  highlight: true,
+                  label: "reaches",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Uses her logins",
+            on: true,
+            scene: {
+              put: [
+                link("logins", "machine", "engineer", {
+                  highlight: true,
+                  label: "her logins",
+                }),
+              ],
+            },
+          },
         ],
         task: "Recall the sandbox lesson. The switches start as on the laptop. Find how many switches you must set to off before the agent can work alone.",
       },
@@ -224,23 +339,19 @@ export default defineLesson({
       body: [
         {
           at: "agent",
-          text: "The agent loops alone: it writes, runs the tests, corrects the code and runs the tests again. When it finishes, the harness sends back a proposed change: a change that waits for a person to accept it.",
+          text: "The agent loops alone: it writes, runs the tests, corrects the code and runs the tests again. When it finishes, the harness returns a proposed change: a change that waits for a person to accept it.",
         },
-        "Other work has the same thing. A draft journal entry waits for sign-off before it goes into the ledger. A contract with tracked changes waits until a person accepts each edit.",
+        "Other work has the same thing. A draft journal entry waits for sign-off before it enters the ledger. A contract with tracked changes waits until a person accepts each edit.",
         {
           at: "engineer",
           text: "In software, the proposed change is a pull request. To accept it is to merge it. It carries evidence: the test results and a picture of the new button. The engineer reads it and merges it.",
         },
       ],
       callout:
-        "A request goes in. A proposed change with evidence comes out. A person still decides what enters the shared work.",
-      changed: [
-        "The agent ran, and nobody watched",
-        "A proposed change with evidence reaches the engineer",
-      ],
+        "The line takes a request and returns a proposed change with evidence. A person still decides what enters the shared work.",
       chapter: "solution",
       id: "a-pull-request-comes-back",
-      label: "A proposed change comes back",
+      label: "A proposed change returns",
       predict: {
         answer:
           "The change with evidence. The engineer did not see the run, so the test results and a picture of the button show her what the agent did.",
@@ -250,7 +361,7 @@ export default defineLesson({
           "A message that says the work is complete",
         ],
         question:
-          "Nobody watched the run, and a person must still decide about the change. What must the run send back?",
+          "Nobody watched the run, and a person must still decide about the change. What must the run return?",
         right: 1,
       },
       scene: scene(
@@ -297,15 +408,10 @@ export default defineLesson({
           at: "ready",
           text: "Put a judge between the message and the machine: a small model that reads the request. It gives one of three outcomes. Wait: there is not enough evidence yet. Ask: a person must decide first. Act: start the run.",
         },
-        "Specific requests suit an agent: an error with its trace, a test that fails, a clear rule. A vague complaint does not. Code cannot test if a request is clear, and the judge can be wrong. So when in doubt, it asks.",
+        "Specific requests suit an agent: an error with its trace, a test that fails, a clear rule. A vague complaint does not. Code cannot test if a request is clear, and the judge can be wrong. So when the judge is not sure, it asks.",
       ],
       callout:
         "Give an agent only a request that it can act on. With a vague request, the agent still changes something, but not always the right thing.",
-      changed: [
-        "A judge stands before the machine",
-        "A vague request waits",
-        "An unclear request goes to a person",
-      ],
       chapter: "technique",
       id: "is-the-request-ready",
       label: "Not every request is ready for an agent",
@@ -318,7 +424,7 @@ export default defineLesson({
           "No change at all",
         ],
         question:
-          "A message says: the invoice screen feels slow. It names no step and no error, and it starts an agent run. What do you most likely get back?",
+          "A message says: the invoice screen feels slow. It names no step and no error, and it starts an agent run. What do you most likely receive?",
         right: 1,
       },
       scene: scene(
@@ -366,15 +472,11 @@ export default defineLesson({
       ],
       callout:
         "A fresh machine is safe because it is empty. To fill it is slow.",
-      changed: [
-        "A schedule also starts runs",
-        "The machine uses minutes for preparation",
-      ],
       chapter: "problem",
       id: "every-run-starts-cold",
       label: "Every run starts cold",
       scene: scene(
-        human("you", { at: [0, 1], note: "still waiting" }),
+        human("you", { at: [0, 1], note: "still waits" }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         script("schedule", { at: [1, 0], label: "Schedule" }),
         human("engineer", { at: [2, 2], label: "Engineer" }),
@@ -382,7 +484,7 @@ export default defineLesson({
           at: [3, 1],
           highlight: true,
           label: "Fresh machine",
-          note: "installing",
+          note: "installs",
           tone: "red",
         }),
         agent("agent", { at: [4, 1], note: "not yet" }),
@@ -410,10 +512,6 @@ export default defineLesson({
       ],
       callout:
         "Move slow work that is the same for each run to the time before the run.",
-      changed: [
-        "A pool of prepared machines",
-        "The run takes a machine that is ready",
-      ],
       chapter: "solution",
       id: "a-warm-pool",
       label: "A warm pool",
@@ -423,7 +521,7 @@ export default defineLesson({
         options: [
           "Let the agent start before the tools are there",
           "Prepare machines before a request arrives",
-          "Go back to the laptop of the engineer",
+          "Return to the laptop of the engineer",
         ],
         question:
           "Each run waits for minutes while an empty machine fills. The preparation is the same each time. How can a run start with no wait?",
@@ -446,7 +544,7 @@ export default defineLesson({
           label: "Fresh machine",
           note: "ready",
         }),
-        agent("agent", { at: [4, 1], note: "working" }),
+        agent("agent", { at: [4, 1], note: "works" }),
         repository("code", { at: [4, 0], label: "Shared code" }),
         tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
@@ -475,10 +573,6 @@ export default defineLesson({
       ],
       callout:
         "A warm pool trades money for waiting time. An unattended run trades supervision for evidence.",
-      changed: [
-        "Machines in the pool are idle",
-        "The prepared copy is older than the shared code",
-      ],
       chapter: "trade-off",
       id: "the-price-of-ready",
       label: "The price of ready",
@@ -500,6 +594,71 @@ export default defineLesson({
           "no run starts cold, one machine is idle",
           "no run starts cold, two machines are idle",
           "no run starts cold, three machines are idle",
+        ],
+        follow: { part: "pool" },
+        scenes: [
+          {
+            from: 0,
+            put: [
+              queue("pool", {
+                at: [2, 0],
+                highlight: true,
+                label: "Warm pool",
+                note: "empty",
+                tone: "red",
+              }),
+              machine("machine", {
+                at: [3, 1],
+                label: "Fresh machine",
+                note: "starts cold",
+                tone: "red",
+              }),
+              human("you", { at: [0, 1], note: "waits" }),
+              packet("cold", "copy", { label: "all the code", tone: "red" }),
+            ],
+          },
+          {
+            from: 1,
+            put: [
+              queue("pool", {
+                at: [2, 0],
+                highlight: true,
+                label: "Warm pool",
+                note: "too few",
+                tone: "red",
+              }),
+              machine("machine", {
+                at: [3, 1],
+                label: "Fresh machine",
+                note: "some start cold",
+                tone: "red",
+              }),
+              human("you", { at: [0, 1], note: "waits" }),
+              packet("cold", "copy", { label: "all the code", tone: "red" }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              queue("pool", {
+                at: [2, 0],
+                highlight: true,
+                label: "Warm pool",
+                note: "just enough",
+                tone: "green",
+              }),
+              machine("machine", {
+                at: [3, 1],
+                label: "Fresh machine",
+                note: "ready",
+              }),
+              packet("warm", "take", { label: "ready", tone: "green" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [packet("warm", "take", { label: "ready", tone: "green" })],
+          },
         ],
         start: 6,
         task: "The numbers are an example. On a busy morning, three requests arrive at the same time. Find the smallest pool that gives no cold start.",
@@ -526,7 +685,7 @@ export default defineLesson({
         repository("code", {
           at: [4, 0],
           label: "Shared code",
-          note: "moved on",
+          note: "changed",
         }),
         tool("tests", { at: [4, 2], block: "terminal", label: "Run tests" }),
         link("ask", "you", "chat", { label: "ask" }),
@@ -550,7 +709,6 @@ export default defineLesson({
       ],
       callout:
         "Next: it is now easy to start a run, so the number of runs grows. Tickets, not sessions, become the queue.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

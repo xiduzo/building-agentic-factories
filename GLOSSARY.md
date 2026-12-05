@@ -57,6 +57,11 @@ to drag), a choice (pick one option) and switches.
 _Avoid_: knob, slider (that is the control on screen), widget, quiz. A
 dial of a lever is not a dial of the simulator: say "simulator dial" there.
 
+**Scene change**:
+What a position of a lever does to the figure: parts it puts in, in the
+place of the parts with the same id, and parts it takes out.
+_Avoid_: patch, diff, override, variant
+
 **Recall question**:
 A question about a lesson that the player asks at the start of a later
 lesson. Every lesson holds two. The learner answers from memory, with no

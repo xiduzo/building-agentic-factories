@@ -26,7 +26,7 @@ export default defineLesson({
       options: [
         "An agent that chooses its steps",
         "Several agents that work together",
-        "A workflow: code fixes the steps, and a model fills in where needed",
+        "A workflow: code fixes the steps, and a model does some of them",
       ],
       question:
         "Each morning the same three steps turn a sales export into a report. Which design fits best?",
@@ -41,7 +41,7 @@ export default defineLesson({
         "The use of tools",
       ],
       question:
-        "What do you give up when the model chooses the route and not your code?",
+        "What do you lose when the model chooses the route and not your code?",
       right: 1,
     },
   ],
@@ -49,11 +49,10 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "Each morning, customer mails wait for an answer. Your agent takes one mail at a time. It reads the mail, looks up the order and drafts a reply for you.",
+        "Each morning, customer mails wait for an answer. Your agent takes one mail at a time. It reads the mail, finds the order and drafts a reply for you.",
         "It is an agent as you know it: a model and a harness. The model chooses each next step, and the harness does that step.",
       ],
       callout: "The job is the same each day. Remember that.",
-      changed: [],
       chapter: "setup",
       id: "the-same-job-every-morning",
       label: "The same job every morning",
@@ -72,17 +71,13 @@ export default defineLesson({
       body: [
         {
           at: "rule",
-          text: "Before you choose a design, ask a simpler question: does this job need a model at all? Many mails only ask where a parcel is. A fixed rule can find the order number, look up the status and send a set reply.",
+          text: "Before you choose a design, ask a simpler question: does this job need a model at all? Many mails only ask where a parcel is. A fixed rule can find the order number, read the status and send a set reply.",
         },
         "A rule or a plain program costs almost nothing, gives the same result each time and is easy to check. Keep the model for the work that needs a reader or a writer.",
         `${fact("m02.lowest-complexity")} says it in one line: use the lowest level of complexity that reliably meets your requirements.`,
       ],
       callout:
-        "Some jobs need no model. A fixed rule does them cheaper, the same way each time.",
-      changed: [
-        "A fixed rule takes the parcel mails",
-        "The agent gets only the other mails",
-      ],
+        "Some jobs need no model. A fixed rule does them more cheaply, the same way each time.",
       chapter: "insight",
       id: "a-model-at-all",
       label: "Do you need a model at all?",
@@ -94,12 +89,65 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Read the mood of a mail", reading: "this needs a model" },
           {
-            label: "Add up an order total",
-            reading: "a plain program does it better",
+            label: "Read the mood of a mail",
+            reading: "this needs a model",
+            scene: {
+              put: [
+                model("model", {
+                  at: [2, 0],
+                  highlight: true,
+                  note: "reads the mood",
+                  tone: "green",
+                }),
+                link("call", "harness", "model", {
+                  highlight: true,
+                  label: "call",
+                }),
+                packet("job", "call", { label: "mood?" }),
+              ],
+            },
           },
-          { label: "Draft a polite reply", reading: "this needs a model" },
+          {
+            label: "Calculate an order total",
+            reading: "a plain program does it better",
+            scene: {
+              put: [
+                script("rule", {
+                  at: [0, 2],
+                  highlight: true,
+                  label: "Fixed rule",
+                  note: "adds exactly",
+                  tone: "green",
+                }),
+                model("model", { at: [2, 0], note: "not needed" }),
+                link("call", "harness", "model", {
+                  dashed: true,
+                  label: "call",
+                }),
+                packet("job", "simple", { label: "total", tone: "green" }),
+              ],
+            },
+          },
+          {
+            label: "Draft a polite reply",
+            reading: "this needs a model",
+            scene: {
+              put: [
+                model("model", {
+                  at: [2, 0],
+                  highlight: true,
+                  note: "writes",
+                  tone: "green",
+                }),
+                link("call", "harness", "model", {
+                  highlight: true,
+                  label: "call",
+                }),
+                packet("job", "call", { label: "draft" }),
+              ],
+            },
+          },
         ],
         outcome: "Who does it best",
         prompt: "The job is",
@@ -127,7 +175,7 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "On Monday a mail takes three model calls. On Tuesday a similar mail takes nine: the model looks up the order two times and writes its draft again.",
+          text: "On Monday a mail takes three model calls. On Tuesday a similar mail takes nine: the model reads the order two times and writes its draft again.",
         },
         {
           at: "orders",
@@ -137,7 +185,6 @@ export default defineLesson({
       ],
       callout:
         "When the model chooses the steps, the route can differ on every run.",
-      changed: ["The model takes a longer route", "One run skips the order"],
       chapter: "problem",
       id: "same-job-different-route",
       label: "Same job, different route",
@@ -175,13 +222,10 @@ export default defineLesson({
           at: "model",
           text: "In an agent the model owns the order of the steps. That is worth its price when nobody can know the steps before the work starts.",
         },
-        "Here you do know the steps. Every mail needs the same three things: sort it by kind, look up the order, draft the reply. The model chooses a route that you can write yourself.",
+        "Here you do know the steps. Every mail needs the same three things: sort it by kind, find the order, draft the reply. The model chooses a route that you can write yourself.",
       ],
       callout:
         "Ask of any system: who decides the next step, the model or your code?",
-      changed: [
-        "Nothing new in the drawing: look at who chooses the next step",
-      ],
       chapter: "insight",
       id: "who-owns-the-order",
       label: "Who owns the order of the steps",
@@ -190,7 +234,7 @@ export default defineLesson({
         harness("harness", {
           at: [1, 1],
           label: "Harness",
-          note: "carries out",
+          note: "does the step",
         }),
         model("model", { at: [2, 0], highlight: true, note: "chooses" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
@@ -201,19 +245,14 @@ export default defineLesson({
     },
     {
       body: [
-        "Put the order of the steps in a program or in an automation tool. Step one calls the model: what kind of mail is this? Step two looks up the order with no model. Step three calls the model one more time: draft the reply.",
+        "Put the order of the steps in a program or in an automation tool. Step one calls the model: what kind of mail is this? Step two finds the order with no model. Step three calls the model one more time: draft the reply.",
         {
           at: "model",
-          text: "This is a workflow. The workflow decides what happens next. The model fills in the steps that need a reader or a writer, and it never chooses the route.",
+          text: "This is a workflow. The workflow decides what happens next. The model does the steps that need a reader or a writer, and it never chooses the route.",
         },
       ],
       callout:
-        "In a workflow, the program or tool fixes the steps and the model fills them in. In an agent the model chooses the steps.",
-      changed: [
-        "Three fixed steps replace the harness and its loop",
-        "Each step that needs the model calls it one time",
-        "Plain code looks up the order",
-      ],
+        "In a workflow, the program or tool fixes the steps and the model does the work in them. In an agent the model chooses the steps.",
       chapter: "technique",
       id: "write-the-steps-in-code",
       label: "Write the steps in code or in an automation tool",
@@ -232,9 +271,9 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], highlight: true, label: "Sort" }),
-        station("lookup", { at: [2, 1], highlight: true, label: "Look up" }),
+        station("lookup", { at: [2, 1], highlight: true, label: "Find order" }),
         station("draft", { at: [3, 1], highlight: true, label: "Draft" }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -246,15 +285,14 @@ export default defineLesson({
     },
     {
       body: [
-        "Now every mail takes two model calls and one look-up. Each call gets a small context and one clear job, so each call is easier to get right.",
+        "Now every mail takes two model calls and one search in the order system. Each call gets a small context and one clear job, so each call is easier to get right.",
         {
           at: "check",
-          text: "Between steps, code can check a result with no model. A check is code, so it gives the same answer every time. Here it holds back each draft that does not name the order.",
+          text: "Between steps, code can check a result with no model. A check is code, so it gives the same answer every time. Here it stops each draft that does not name the order.",
         },
       ],
       callout:
         "A fixed chain takes the same route and costs about the same on every run. You can say before a run what it does.",
-      changed: ["A check stands after the draft", "Every mail takes one route"],
       chapter: "solution",
       id: "the-same-route-every-time",
       label: "The same route every time",
@@ -269,13 +307,57 @@ export default defineLesson({
         outcome: "Model calls of the workflow",
         prompt: "This morning {{value}} mails wait.",
         readings: [2, 4, 6, 8, 10, 12],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              model("model", { at: [2, 0], note: "two calls" }),
+              packet("reply", "out", { label: "one draft", tone: "green" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              model("model", { at: [2, 0], note: "four calls" }),
+              packet("reply", "out", { label: "drafts", tone: "green" }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              model("model", { at: [2, 0], note: "six calls" }),
+              packet("reply", "out", { label: "drafts", tone: "green" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              model("model", { at: [2, 0], note: "eight calls" }),
+              packet("reply", "out", { label: "drafts", tone: "green" }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              model("model", { at: [2, 0], note: "ten calls" }),
+              packet("reply", "out", { label: "drafts", tone: "green" }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              model("model", { at: [2, 0], note: "twelve calls" }),
+              packet("reply", "out", { label: "drafts", tone: "green" }),
+            ],
+          },
+        ],
         start: 1,
         task: "The numbers are the example of this lesson. Say how many model calls six mails take. Then drag to six and compare.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         check("check", {
           at: [4, 1],
@@ -283,7 +365,7 @@ export default defineLesson({
           label: "Check",
           tone: "green",
         }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -300,13 +382,12 @@ export default defineLesson({
         "You built a chain: each call works on the result of the step before. The chain is the first of a small number of shapes that you see often.",
         {
           at: "complaints",
-          text: "A router sorts the input first, and the code sends each kind down its own path. Complaints get a different path from questions.",
+          text: "A router sorts the input first, and the code sends each kind along its own path. Complaints get a different path from questions.",
         },
         "Parallel calls run at the same time. Either each call takes a different part of the work, or all calls get the same question and the code compares their answers.",
       ],
       callout:
         "Chain, router, parallel: in all three your code owns the route.",
-      changed: ["The first step now routes", "Complaints take their own path"],
       chapter: "technique",
       id: "chain-router-parallel",
       label: "Common shapes: chain, router, parallel",
@@ -319,16 +400,68 @@ export default defineLesson({
         kind: "choice",
         options: [
           {
-            label: "Sort, look up, draft",
+            label: "Sort, find, draft",
             reading: "a chain",
+            scene: {
+              put: [
+                station("complaints", { at: [1, 2], label: "Complaints" }),
+                link("route", "sort", "complaints", {
+                  dashed: true,
+                  label: "complaint",
+                }),
+                link("first", "sort", "lookup", {
+                  highlight: true,
+                  label: "then",
+                }),
+                link("second", "lookup", "draft", {
+                  highlight: true,
+                  label: "then",
+                }),
+              ],
+            },
             spot: ["sort", "lookup", "draft"],
           },
           {
             label: "Question or complaint",
             reading: "a router",
+            scene: {
+              put: [
+                station("sort", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Sort",
+                  note: "picks a path",
+                }),
+                packet("path", "route", { label: "complaint" }),
+              ],
+            },
             spot: ["sort", "complaints"],
           },
-          { label: "Two reviews of one draft", reading: "parallel calls" },
+          {
+            label: "Two reviews of one draft",
+            reading: "parallel calls",
+            scene: {
+              put: [
+                station("sort", { at: [1, 1], label: "Sort" }),
+                station("complaints", { at: [1, 2], label: "Complaints" }),
+                link("route", "sort", "complaints", { label: "complaint" }),
+                station("review-one", {
+                  at: [4, 0],
+                  highlight: true,
+                  label: "Review",
+                  note: "same time",
+                }),
+                station("review-two", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Review",
+                  note: "same time",
+                }),
+                link("both-one", "draft", "review-one", { highlight: true }),
+                link("both-two", "draft", "review-two", { highlight: true }),
+              ],
+            },
+          },
         ],
         outcome: "The shape that fits",
         prompt: "The job is",
@@ -337,7 +470,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], highlight: true, label: "Sort" }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", {
           at: [1, 2],
@@ -345,7 +478,7 @@ export default defineLesson({
           label: "Complaints",
         }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -371,17 +504,13 @@ export default defineLesson({
       ],
       callout:
         "The more of the route the model decides, the more the system can adapt and the less you can predict it.",
-      changed: [
-        "A second call judges each draft",
-        "The model writes a failed draft again",
-      ],
       chapter: "technique",
       id: "shapes-that-give-control-back",
-      label: "Two shapes that give back some control",
+      label: "Two shapes that give the model some control",
       lever: {
         goal: {
           found:
-            "Each round adds one draft and one judgement. The model now decides the number of rounds, so you can predict the cost less well.",
+            "Each round adds one draft and one judgment. The model now decides the number of rounds, so you can predict the cost less well.",
           reading: 9,
         },
         kind: "dial",
@@ -389,14 +518,63 @@ export default defineLesson({
         outcome: "Model calls for this mail",
         prompt: "The judge accepts the draft in round {{value}}.",
         readings: [3, 5, 7, 9],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              station("draft", {
+                at: [3, 1],
+                label: "Draft",
+                note: "written once",
+              }),
+              judge("judge", {
+                at: [4, 0],
+                highlight: true,
+                label: "Judge",
+                note: "accepts",
+                tone: "green",
+              }),
+              packet("round", "judged", {
+                label: "first draft",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 2,
+            put: [packet("round", "judged", { label: "again", tone: "amber" })],
+          },
+          {
+            from: 4,
+            put: [
+              station("draft", {
+                at: [3, 1],
+                label: "Draft",
+                note: "written again",
+                tone: "red",
+              }),
+              judge("judge", {
+                at: [4, 0],
+                highlight: true,
+                label: "Judge",
+                note: "or write again",
+                tone: "red",
+              }),
+              packet("round", "judged", {
+                label: "as costly as an agent",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 1,
         task: "The numbers follow from the figure. Add rounds. Find the round at which this mail costs the nine calls of the worst agent run.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
+        station("draft", { note: "written again", at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", {
           at: [4, 1],
@@ -410,7 +588,7 @@ export default defineLesson({
           label: "Judge",
           note: "or write again",
         }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -427,20 +605,19 @@ export default defineLesson({
       body: [
         {
           at: "sort",
-          text: "A customer asks to join two orders and change the address. No path fits, but the router must pick one. The mail goes down the question path. A path named other, which sends such a mail to a person, prevents this.",
+          text: "A customer asks to join two orders and change the address. No path fits, but the router must pick one. The mail goes on the question path. A path named other, which sends such a mail to a person, prevents this.",
         },
         "A workflow handles only what you foresaw, and every new case is code that you write. An agent can adapt. The price is more calls, less certainty and mistakes that add to each other.",
         "So start with the simplest design that works: a fixed rule, then one call, then a workflow. Choose an agent when you cannot know the steps before the work starts. This is a rule of thumb from people who build these systems.",
       ],
       callout:
         "Predictable and cheap, or flexible and costly. Pick the least flexible design that still does the job.",
-      changed: ["A mail arrives that fits no path", "It takes the wrong path"],
       chapter: "trade-off",
       id: "a-mail-no-step-was-written-for",
-      label: "A mail no step was written for",
+      label: "A mail that no step fits",
       predict: {
         answer:
-          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes down a wrong path. A path named other can send such a mail to a person.",
+          "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes on a wrong path. A path named other can send such a mail to a person.",
         options: [
           "It stops and asks you",
           "It still picks one of its paths",
@@ -459,12 +636,12 @@ export default defineLesson({
           note: "no path fits",
           tone: "red",
         }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -489,10 +666,6 @@ export default defineLesson({
       ],
       callout:
         "Let the model pick from options that your code lists. Give it the whole route only when all four answers are yes.",
-      changed: [
-        "Nothing new in the drawing: look at the sort step",
-        "The model picks, the code lists the options",
-      ],
       chapter: "insight",
       id: "a-middle-tier",
       label: "A middle tier, and when an agent pays",
@@ -505,12 +678,12 @@ export default defineLesson({
           note: "picks from a list",
           tone: "green",
         }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { highlight: true, label: "one call" }),
@@ -525,25 +698,24 @@ export default defineLesson({
     },
     {
       body: [
-        "First ask if the job needs a model at all. In a workflow your program owns the order of the steps and the model fills them in. In an agent the model owns the order.",
+        "First ask if the job needs a model at all. In a workflow your program owns the order of the steps and the model does the work in them. In an agent the model owns the order.",
         "A workflow is cheaper and takes the same route each time, but it handles only what you foresaw. An agent adapts, costs more and is harder to predict.",
         "Real systems mix the two: a fixed chain can have an agent as one of its steps. Start simple and add freedom only where the job needs it.",
       ],
       callout:
         "Next: when the model does choose, how to give it tools that it cannot use wrongly.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
         station("sort", { at: [1, 1], label: "Sort" }),
-        station("lookup", { at: [2, 1], label: "Look up" }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
         station("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "fills in" }),
+        model("model", { at: [2, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),

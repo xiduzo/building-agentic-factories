@@ -46,12 +46,11 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "Your agent must know your procedures. They say how you build the monthly report, how a slide deck looks in your house style and how a release goes out.",
+        "Your agent must know your procedures. They say how you build the monthly report, how a slide deck looks in your house style and how you make a release.",
         "The only place that you have is the instruction file. So you put all three procedures there.",
       ],
       callout:
         "Know-how for one kind of task is different from a rule for every task.",
-      changed: [],
       chapter: "setup",
       id: "know-how-in-one-file",
       label: "All the know-how in one file",
@@ -85,13 +84,9 @@ export default defineLesson({
       ],
       callout:
         "You pay for every procedure in every call, and you use one of them.",
-      changed: [
-        "The task needs one procedure",
-        "All the procedures are in the context",
-      ],
       chapter: "problem",
       id: "paying-for-what-you-do-not-use",
-      label: "Paying for what you do not use",
+      label: "You pay for what you do not use",
       lever: {
         goal: {
           found:
@@ -106,8 +101,49 @@ export default defineLesson({
           0, 3000, 6000, 9000, 12_000, 15_000, 18_000, 21_000, 24_000, 27_000,
           30_000, 33_000, 36_000,
         ],
+        follow: { note: "{{value}} loaded", part: "input" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              instructions("file", {
+                at: [1, 0],
+                highlight: true,
+                label: "Instruction file",
+                note: "one procedure",
+                tone: "green",
+              }),
+              model("model", { at: [3, 1], note: "uses all" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              instructions("file", {
+                at: [1, 0],
+                highlight: true,
+                label: "Instruction file",
+                note: "a few procedures",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 7,
+            put: [
+              instructions("file", {
+                at: [1, 0],
+                highlight: true,
+                label: "Instruction file",
+                note: "many pages",
+                tone: "red",
+              }),
+              model("model", { at: [3, 1], note: "distracted", tone: "red" }),
+            ],
+          },
+        ],
         start: 3,
-        task: "The numbers are an example. Add ten procedures to the file. Then go down to one. Look at the unused context each time.",
+        task: "The numbers are an example. Add ten procedures to the file. Then remove procedures until only one remains. Look at the unused context each time.",
         unit: "tokens",
       },
       scene: scene(
@@ -149,11 +185,6 @@ export default defineLesson({
       ],
       callout:
         "A skill is know-how in a folder. Only its one-line description is always in the context.",
-      changed: [
-        "Each procedure is a skill on a shelf",
-        "Only the descriptions are in every call",
-        "The instruction file is short again",
-      ],
       chapter: "technique",
       id: "a-shelf-of-skills",
       label: "A shelf of skills",
@@ -172,7 +203,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
-        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        instructions("file", {
+          note: "short again",
+          at: [1, 0],
+          label: "Instruction file",
+        }),
         repository("skills", {
           at: [2, 0],
           block: "filebox",
@@ -206,10 +241,6 @@ export default defineLesson({
       ],
       callout:
         "The model picks the skill from its description. The harness loads the rest of the skill.",
-      changed: [
-        "The harness loads the report skill in full",
-        "The other skills stay on the shelf",
-      ],
       chapter: "solution",
       id: "the-right-one-loads",
       label: "The right one loads",
@@ -224,21 +255,62 @@ export default defineLesson({
           {
             label: "The monthly report",
             reading: "the report instructions",
+            scene: {
+              put: [
+                packet("skill", "list", { label: "report", tone: "green" }),
+              ],
+            },
             spot: ["skills", "input"],
           },
           {
             label: "A slide deck",
             reading: "the slide instructions",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "slide skill" }),
+                packet("skill", "list", { label: "slides", tone: "green" }),
+              ],
+            },
             spot: ["skills", "input"],
           },
           {
             label: "A release",
             reading: "the release instructions",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "release skill" }),
+                packet("skill", "list", { label: "release", tone: "green" }),
+              ],
+            },
             spot: ["skills", "input"],
           },
           {
             label: "The spelling of a word",
             reading: "no instructions",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Harness",
+                  note: "loads none",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.08,
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "no skill",
+                }),
+                link("list", "skills", "input", {
+                  dashed: true,
+                  label: "descriptions",
+                }),
+              ],
+              take: ["skill"],
+            },
             spot: ["model"],
           },
         ],
@@ -260,9 +332,14 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        harness("harness", { note: "loads one", at: [1, 1], label: "Harness" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
+        repository("skills", {
+          note: "others wait",
+          at: [2, 0],
+          block: "filebox",
+          label: "Skills",
+        }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
@@ -283,21 +360,16 @@ export default defineLesson({
       body: [
         {
           at: "template",
-          text: "A skill folder can hold more than instructions: a template, a checklist or a small program. The program does one step the same way every time. The agent runs it, and only its result goes into the context.",
+          text: "A skill folder can hold more than instructions: a template, a checklist or a small program. The program does one step the same way every time. The agent runs it, and only its result enters the context.",
         },
         {
           at: "skills",
-          text: "The instructions name these files. The agent opens a file only when it comes to that step.",
+          text: "The instructions name these files. The agent opens a file only at the step that needs it.",
         },
         "So a skill has three layers: the description, the instructions and the files.",
       ],
       callout:
         "Each layer loads only when the layer before it says that the task needs it.",
-      changed: [
-        "The skill has its own files",
-        "The agent reads the template, late",
-        "A program runs, and only its result is in the context",
-      ],
       chapter: "technique",
       id: "layers-inside-a-skill",
       label: "Layers inside a skill",
@@ -312,7 +384,12 @@ export default defineLesson({
           label: "Template",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.26 }),
+        contextWindow("input", {
+          note: "result only",
+          at: [2, 1],
+          label: "Context",
+          level: 0.26,
+        }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
@@ -341,10 +418,6 @@ export default defineLesson({
       ],
       callout:
         "A skill that nobody loads does nothing. A skill that you did not read lets a stranger give orders to your agent.",
-      changed: [
-        "One skill has a vague description",
-        "The model never asks for it",
-      ],
       chapter: "trade-off",
       id: "the-description-is-the-trigger",
       label: "The description is the trigger",
@@ -359,16 +432,60 @@ export default defineLesson({
           {
             label: "Helps with documents",
             reading: "no match, and the skill stays on the shelf",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "no match",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["skills"],
           },
           {
             label: "Useful for office work",
             reading: "no match, and the skill stays on the shelf",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "no match",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["skills"],
           },
           {
             label: "Builds a monthly report",
             reading: "a match, and the skill loads",
+            scene: {
+              put: [
+                repository("skills", {
+                  at: [2, 0],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Skills",
+                  note: "clear line",
+                  tone: "green",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.2,
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "a match",
+                  tone: "green",
+                }),
+                packet("skill", "list", { label: "report", tone: "green" }),
+              ],
+            },
             spot: ["skills", "input"],
           },
         ],
@@ -421,8 +538,7 @@ export default defineLesson({
         "Write the description for the moment of choice. Read a skill before you install it.",
       ],
       callout:
-        "Next: writing a skill of your own, from a task you keep explaining.",
-      changed: [],
+        "Next: write a skill of your own, for a task that you explain again and again.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

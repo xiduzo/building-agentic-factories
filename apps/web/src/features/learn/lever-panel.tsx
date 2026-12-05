@@ -17,7 +17,7 @@ import { cn } from "@factories/ui/lib/utils";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useId, useState } from "react";
-import type { Piece } from "./lever";
+import type { LeverState, Piece } from "./lever";
 import {
   clampCut,
   clampDial,
@@ -31,6 +31,8 @@ import {
   say,
 } from "./lever";
 import { LABEL, PROMPT } from "./words";
+
+type Move = (state: LeverState) => void;
 
 /** What the learner does with each kind of lever. */
 const HINT: Readonly<Record<Lever["kind"], string>> = {
@@ -102,12 +104,21 @@ const first = (next: number | readonly number[]): number | undefined =>
  * A row of bars cut in two. The bars before the cut stand solid, the bars
  * after it hollow, and the sentence under them says what the cut leads to.
  */
-function CutControl({ lever }: { readonly lever: Cut }) {
+function CutControl({
+  lever,
+  onMove,
+}: {
+  readonly lever: Cut;
+  readonly onMove: Move;
+}) {
   const [value, setValue] = useState(lever.start);
   const change = useCallback(
-    (next: number | readonly number[]) =>
-      setValue(clampCut(lever, first(next) ?? lever.start)),
-    [lever]
+    (next: number | readonly number[]) => {
+      const cut = clampCut(lever, first(next) ?? lever.start);
+      setValue(cut);
+      onMove({ kind: "cut", value: cut });
+    },
+    [lever, onMove]
   );
   const reading = readLever(lever, value);
   const tallest = Math.max(...lever.bars);
@@ -154,12 +165,21 @@ function CutControl({ lever }: { readonly lever: Cut }) {
 }
 
 /** One number to drag, and what that number leads to. */
-function DialControl({ lever }: { readonly lever: Dial }) {
+function DialControl({
+  lever,
+  onMove,
+}: {
+  readonly lever: Dial;
+  readonly onMove: Move;
+}) {
   const [value, setValue] = useState(lever.start);
   const change = useCallback(
-    (next: number | readonly number[]) =>
-      setValue(clampDial(lever, first(next) ?? lever.start)),
-    [lever]
+    (next: number | readonly number[]) => {
+      const at = clampDial(lever, first(next) ?? lever.start);
+      setValue(at);
+      onMove({ kind: "dial", value: at });
+    },
+    [lever, onMove]
   );
   const at = clampDial(lever, value);
   const last = lever.min + lever.readings.length - 1;
@@ -192,16 +212,23 @@ function DialControl({ lever }: { readonly lever: Dial }) {
 /** A few options, of which the learner picks one. */
 function ChoiceControl({
   lever,
+  onMove,
   onSpot,
 }: {
   readonly lever: Choice;
+  readonly onMove: Move;
   readonly onSpot: (parts: readonly string[] | undefined) => void;
 }) {
   const [picked, setPicked] = useState(lever.start);
-  const change = useCallback((next: readonly string[]) => {
-    const [value] = next;
-    setPicked(value === undefined ? undefined : Number(value));
-  }, []);
+  const change = useCallback(
+    (next: readonly string[]) => {
+      const [value] = next;
+      const at = value === undefined ? undefined : Number(value);
+      setPicked(at);
+      onMove({ kind: "choice", picked: at });
+    },
+    [onMove]
+  );
   const spot = picked === undefined ? undefined : lever.options[picked]?.spot;
   useEffect(() => {
     onSpot(spot);
@@ -270,12 +297,21 @@ function SwitchLine({
 }
 
 /** A row of switches, and what their positions lead to together. */
-function SwitchesControl({ lever }: { readonly lever: Switches }) {
+function SwitchesControl({
+  lever,
+  onMove,
+}: {
+  readonly lever: Switches;
+  readonly onMove: Move;
+}) {
   const [on, setOn] = useState(() => lever.switches.map((item) => item.on));
   const flip = useCallback(
-    (index: number, next: boolean) =>
-      setOn((held) => held.map((value, at) => (at === index ? next : value))),
-    []
+    (index: number, next: boolean) => {
+      const flipped = on.map((value, at) => (at === index ? next : value));
+      setOn(flipped);
+      onMove({ kind: "switches", on: flipped });
+    },
+    [on, onMove]
   );
   return (
     <>
@@ -298,17 +334,18 @@ function SwitchesControl({ lever }: { readonly lever: Switches }) {
 
 const control = (
   lever: Lever,
+  onMove: Move,
   onSpot: (parts: readonly string[] | undefined) => void
 ): ReactNode => {
   switch (lever.kind) {
     case "cut":
-      return <CutControl lever={lever} />;
+      return <CutControl lever={lever} onMove={onMove} />;
     case "dial":
-      return <DialControl lever={lever} />;
+      return <DialControl lever={lever} onMove={onMove} />;
     case "choice":
-      return <ChoiceControl lever={lever} onSpot={onSpot} />;
+      return <ChoiceControl lever={lever} onMove={onMove} onSpot={onSpot} />;
     case "switches":
-      return <SwitchesControl lever={lever} />;
+      return <SwitchesControl lever={lever} onMove={onMove} />;
     default: {
       const unknown: never = lever;
       return unknown;
@@ -323,9 +360,12 @@ const control = (
  */
 export function LeverPanel({
   lever,
+  onMove,
   onSpot,
 }: {
   readonly lever: Lever;
+  /** Tells the figure where the learner put the lever, so it can follow. */
+  readonly onMove: Move;
   /** Puts parts of the figure in the spot; a choice does this for its options. */
   readonly onSpot: (parts: readonly string[] | undefined) => void;
 }) {
@@ -342,7 +382,7 @@ export function LeverPanel({
       {lever.task === undefined ? null : (
         <p className="text-pretty">{lever.task}</p>
       )}
-      {control(lever, onSpot)}
+      {control(lever, onMove, onSpot)}
     </section>
   );
 }

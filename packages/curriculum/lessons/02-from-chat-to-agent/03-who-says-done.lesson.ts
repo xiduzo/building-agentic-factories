@@ -21,7 +21,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A stop rule in the harness: the agent cannot finish while the check fails. The check is code that gives the same answer every time. Advice to the model can be skipped.",
+        "A stop rule in the harness: the agent cannot finish while the check fails. The check is code that gives the same answer every time. The model can skip advice.",
       options: [
         "Tell the model to check its work with more care",
         "A stop rule in the harness that runs a check before the agent can finish",
@@ -52,7 +52,6 @@ export default defineLesson({
         "The agent works in the loop that you know. The loop ends when the model replies with plain text and asks for no more tools.",
       ],
       callout: "You know what done means here. The question is who checks it.",
-      changed: [],
       chapter: "setup",
       id: "a-clear-finish",
       label: "A report with a clear finish",
@@ -78,7 +77,6 @@ export default defineLesson({
       ],
       callout:
         "The model ends the loop when the work looks done. Work that looks done is not always done.",
-      changed: ["The model replies that it is done", "One region is missing"],
       chapter: "problem",
       id: "it-says-done",
       label: "It says done",
@@ -115,10 +113,6 @@ export default defineLesson({
       ],
       callout:
         "It helps to tell the model how to check. The model still decides whether it checked.",
-      changed: [
-        "Your request says how to check",
-        "The model compares with the order system",
-      ],
       chapter: "technique",
       id: "ask-it-to-check",
       label: "First rung: ask it to check",
@@ -143,16 +137,12 @@ export default defineLesson({
         "Write the finish as a condition: all four regions are in the report and the total matches. Give the condition to the harness.",
         {
           at: "second",
-          text: "Each time the model wants to stop, the harness makes a second model call. That call reads the conversation and answers one question: is the condition true? If not, the harness sends the agent back to work.",
+          text: "Each time the model wants to stop, the harness makes a second model call. That call reads the conversation and answers one question: is the condition true? If not, the harness makes the agent work again.",
         },
         "The judge is now a different call from the worker. The judge is still a model, and it sees only what the conversation shows.",
       ],
       callout:
         "A separate judge checks the goal every time, whatever the worker says. It can still be wrong.",
-      changed: [
-        "A second model call checks the condition",
-        "The worker does not judge its own work",
-      ],
       chapter: "technique",
       id: "a-separate-check-of-the-goal",
       label: "Second rung: a judge of the goal",
@@ -184,17 +174,13 @@ export default defineLesson({
       ],
       callout:
         "A stop rule makes the harness run a check before the end. The check gives the same answer every time. The agent cannot finish while it fails.",
-      changed: [
-        "A stop rule replaces the second model",
-        "The rule compares the report with the order system",
-      ],
       chapter: "solution",
       id: "a-rule-that-refuses-to-end",
       label: "Third rung: a rule that refuses to end",
       lever: {
         goal: {
           found:
-            "A program checks what it can count. Whether the report explains a fall needs judgement, and a stop rule has none.",
+            "A program checks what it can count. Whether the report explains a decrease needs judgment, and a stop rule has none.",
           reading: "a program cannot check it",
         },
         kind: "choice",
@@ -202,15 +188,62 @@ export default defineLesson({
           {
             label: "The total matches",
             reading: "a program can check it",
+            scene: {
+              put: [
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "sum matches",
+                  tone: "green",
+                }),
+                link("compare", "rule", "orders", {
+                  highlight: true,
+                  label: "compares",
+                }),
+                packet("back", "compare", { label: "total", tone: "green" }),
+              ],
+            },
             spot: ["rule", "orders"],
           },
           {
-            label: "It explains a fall",
+            label: "It explains a decrease",
             reading: "a program cannot check it",
+            scene: {
+              put: [
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "cannot judge",
+                  tone: "red",
+                }),
+                link("compare", "rule", "orders", {
+                  dashed: true,
+                  label: "compares",
+                }),
+                packet("back", "stop", { label: "why lower?", tone: "red" }),
+              ],
+            },
           },
           {
             label: "Four regions are present",
             reading: "a program can check it",
+            scene: {
+              put: [
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "counts regions",
+                  tone: "green",
+                }),
+                packet("back", "stop", {
+                  label: "four regions",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["rule"],
           },
         ],
@@ -220,7 +253,7 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The harness. It ends the loop, so it can run a check first and send the agent back when the check fails.",
+          "The harness. It ends the loop, so it can run a check first and make the agent continue when the check fails.",
         options: ["The model", "The harness", "The order system"],
         question:
           "The model can call half the work done. Which part of the system can refuse to end the loop until the total matches?",
@@ -230,7 +263,12 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], note: "done?" }),
-        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        tool("orders", {
+          note: "compared",
+          at: [1, 2],
+          block: "table",
+          label: "Order system",
+        }),
         check("rule", {
           at: [2, 2],
           highlight: true,
@@ -248,7 +286,7 @@ export default defineLesson({
     },
     {
       body: [
-        "A program checks what it can count. It cannot tell whether the report explains why one region fell.",
+        "A program checks what it can count. It cannot tell whether the report explains why the sales of one region decreased.",
         {
           at: "reviewer",
           text: "For that, use a reviewer: a second agent that starts with a fresh context. It gets your request and the report, and none of the reasoning of the worker. Thus the thinking that made the report does not lead the reviewer.",
@@ -256,10 +294,6 @@ export default defineLesson({
       ],
       callout:
         "The one who did the work is a poor judge of it. Let a part that did not do the work decide.",
-      changed: [
-        "A reviewer reads the report after the stop rule",
-        "The reviewer starts with a fresh context",
-      ],
       chapter: "technique",
       id: "a-reviewer-that-did-not-do-the-work",
       label: "Fourth rung: a reviewer that did not do the work",
@@ -274,20 +308,81 @@ export default defineLesson({
           {
             label: "The model, with advice",
             reading: "seven calls, and the model can skip the check",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "can skip it",
+                  tone: "amber",
+                }),
+              ],
+              take: ["rule", "reviewer"],
+            },
             spot: ["model"],
           },
           {
             label: "A second model",
             reading: "nine calls, and the judge can be wrong",
+            scene: {
+              put: [
+                judge("second", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Judge",
+                  note: "can be wrong",
+                  tone: "amber",
+                }),
+                link("goal", "harness", "second", {
+                  highlight: true,
+                  label: "asks",
+                }),
+              ],
+              take: ["rule", "reviewer"],
+            },
           },
           {
             label: "A harness rule",
             reading: "eight calls, and the check runs every time",
+            scene: {
+              put: [
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "every time",
+                  tone: "green",
+                }),
+                link("stop", "harness", "rule", {
+                  highlight: true,
+                  label: "done?",
+                }),
+              ],
+              take: ["reviewer"],
+            },
             spot: ["rule"],
           },
           {
             label: "Rule and reviewer",
-            reading: "twelve calls, and judgement gets a check too",
+            reading: "twelve calls, and judgment gets a check too",
+            scene: {
+              put: [
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "counts",
+                  tone: "green",
+                }),
+                agent("reviewer", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Reviewer",
+                  note: "judges",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["rule", "reviewer"],
           },
         ],
@@ -333,16 +428,11 @@ export default defineLesson({
         },
         {
           at: "harness",
-          text: "So a harness also needs hard limits: a largest number of turns and a largest spend.",
+          text: "So a harness also needs hard limits: a maximum number of turns and a maximum spend.",
         },
       ],
       callout:
         "A strict stop needs a hard limit beside it. If not, the loop that stopped too early becomes the loop that never stops.",
-      changed: [
-        "The order system is down",
-        "The stop rule fails on every try",
-        "The harness stops at its limit",
-      ],
       chapter: "trade-off",
       id: "a-check-that-never-passes",
       label: "A check that never passes",
@@ -357,18 +447,93 @@ export default defineLesson({
         outcome: "The result",
         prompt: "The harness has",
         rules: [
-          { off: [0], reading: "the model says done when the work looks done" },
-          { on: [0, 2], reading: "the agent finishes when the total matches" },
+          {
+            off: [0],
+            reading: "the model says done when the work looks done",
+            scene: {
+              put: [
+                harness("harness", { at: [1, 1], label: "Harness" }),
+                human("you", { at: [0, 1], note: "told done" }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "looks done",
+                  tone: "red",
+                }),
+                packet("back", "reply", {
+                  at: 0.3,
+                  label: "ready",
+                  tone: "red",
+                }),
+              ],
+              take: ["rule"],
+            },
+          },
+          {
+            on: [0, 2],
+            reading: "the agent finishes when the total matches",
+            scene: {
+              put: [
+                harness("harness", { at: [1, 1], label: "Harness" }),
+                human("you", { at: [0, 1], note: "done" }),
+                model("model", { at: [3, 1] }),
+                check("rule", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Done check",
+                  note: "passes",
+                  tone: "green",
+                }),
+                packet("back", "reply", {
+                  at: 0.3,
+                  label: "report",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
           {
             off: [2],
             on: [0, 1],
             reading: "the harness stops and says not finished",
           },
+          {
+            off: [1, 2],
+            on: [0],
+            reading: "the loop never ends",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "no limit",
+                  tone: "red",
+                }),
+                human("you", { at: [0, 1], note: "waits" }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "A stop rule", on: true },
           { label: "A hard limit", on: false },
-          { label: "Order system works", on: false },
+          {
+            label: "Order system works",
+            on: false,
+            scene: {
+              put: [
+                tool("orders", {
+                  at: [1, 2],
+                  block: "table",
+                  label: "Order system",
+                  note: "works",
+                  tone: "green",
+                }),
+                link("compare", "rule", "orders", { label: "compares" }),
+              ],
+            },
+          },
         ],
         task: "The order system stays down. Set the other switches. Find a setup that ends the loop and does not call the report done.",
       },
@@ -377,7 +542,7 @@ export default defineLesson({
           "The check fails on every try, so the harness never ends the loop. The agent continues to work on a report that was already right.",
         options: [
           "The agent ends the loop with the report",
-          "The agent works on and never finishes",
+          "The agent continues and never finishes",
           "The agent skips the check",
         ],
         question:
@@ -435,11 +600,6 @@ export default defineLesson({
       ],
       callout:
         "Done is not a word from the model. It is a record: the result, the evidence, who checked it and who approved it.",
-      changed: [
-        "A record holds the status of the report",
-        "The checks write to the record",
-        "You approve the report",
-      ],
       chapter: "insight",
       id: "done-is-a-record",
       label: "Done is a record, not a word",
@@ -477,11 +637,10 @@ export default defineLesson({
       body: [
         "The loop ends when the model stops its requests. So by default the model says done, and it says so when the work looks done.",
         "Stricter stops form a ladder. Ask the model to check. Let a judge, a second model, test a goal. Let a check in the harness refuse to end. Let a reviewer that did not do the work read the result.",
-        "A check is code: it gives the same answer every time, but only on what code can count. A judge or a reviewer is a model: it covers judgement, and it can be wrong. Put a limit on turns and spend beside each of them.",
+        "A check is code: it gives the same answer every time, but only on what code can count. A judge or a reviewer is a model: it covers judgment, and it can be wrong. Put a limit on turns and spend beside each of them.",
       ],
       callout:
         "Next: whether this job needed an agent, or only a fixed list of steps.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

@@ -56,8 +56,11 @@ const PART_NOTE: Readonly<Record<Part, string>> = {
     "Writes the request down as a spec the work can be held to. A request it cannot make sense of goes back up to intake.",
 };
 
-/** Air the copy keeps above and below it, in pixels, before a row is added. */
-const AIR_PX = 128;
+/**
+ * Air the copy keeps above and below it, in pixels, before a row is added.
+ * The link to the course at the foot of the column stands in that air.
+ */
+const AIR_PX = 160;
 const WIDE = "(width >= 64rem)";
 
 /**
@@ -237,7 +240,7 @@ export function Hero() {
     <section className="hero relative isolate overflow-hidden">
       <DraftingGrid />
       <div className="hero-frame max-w-page mx-auto w-full">
-        <div className="hero-copy-column grid min-h-[calc(100svh-4rem)] items-center px-6 py-10 sm:px-12 lg:min-h-0 lg:py-6 lg:pr-8 2xl:pl-24">
+        <div className="hero-copy-column grid min-h-[calc(100svh-4rem)] grid-rows-[1fr_auto] items-center gap-6 px-6 py-10 sm:px-12 lg:min-h-0 lg:py-6 lg:pr-8 2xl:pl-24">
           <div
             className="hero-copy grid w-full max-w-xl content-center gap-8 lg:max-w-[44rem] lg:gap-6 xl:gap-8"
             ref={copy}
@@ -246,7 +249,7 @@ export function Hero() {
               <Headline playing={playing} />
               <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">
                 A free visual course, from one model call to a whole factory.
-                Send the factory a job and watch each layer handle it.
+                Send the factory a request and watch each layer handle it.
               </p>
             </div>
 
@@ -271,7 +274,7 @@ export function Hero() {
                     type="submit"
                     variant="default"
                   >
-                    Send to factory
+                    Send request
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -280,7 +283,7 @@ export function Hero() {
             <div className="grid">
               <div className="text-muted-foreground flex items-center justify-between border-b pb-2 font-mono text-xs">
                 <span className="tracking-[0.18em] uppercase">
-                  In the factory
+                  Requests in the factory
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="mr-2 tabular-nums">
@@ -304,25 +307,24 @@ export function Hero() {
                 {mine ? `Your request: ${status(mine).text}` : ""}
               </p>
             </div>
-
-            {first ? (
-              <div>
-                <Button
-                  className="h-auto p-0 text-sm"
-                  nativeButton={false}
-                  render={
-                    <Link
-                      params={{ lesson: first.id, step: "1" }}
-                      to="/learn/$lesson/$step"
-                    />
-                  }
-                  variant="link"
-                >
-                  Or skip the demo and start the course <ArrowRight />
-                </Button>
-              </div>
-            ) : null}
           </div>
+          {first ? (
+            <div className="hero-course pointer-events-auto">
+              <Button
+                className="h-auto p-0 text-sm"
+                nativeButton={false}
+                render={
+                  <Link
+                    params={{ lesson: first.id, step: "1" }}
+                    to="/learn/$lesson/$step"
+                  />
+                }
+                variant="link"
+              >
+                Start the course <ArrowRight />
+              </Button>
+            </div>
+          ) : null}
         </div>
 
         <div className="hero-figure flex flex-col gap-4 px-6 pb-12 sm:px-12 lg:p-0">

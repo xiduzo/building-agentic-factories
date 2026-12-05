@@ -5,7 +5,9 @@ import {
   isAnswer,
   openLesson,
   parse,
+  predict,
   recallKey,
+  SHOWN,
   stepKey,
   toggle,
   write,
@@ -47,9 +49,16 @@ describe("the learner's work", () => {
     expect(isAnswer("The model reads only this call.")).toBe(true);
   });
 
+  it("keeps the pick of a prediction, and a new pick replaces it", () => {
+    const once = predict(EMPTY, "a/one", 2);
+    expect(once.predicted).toEqual({ "a/one": 2 });
+    expect(predict(once, "a/one", 2)).toBe(once);
+    expect(predict(once, "a/one", SHOWN).predicted).toEqual({ "a/one": SHOWN });
+  });
+
   it("reads back what it stored, and nothing it does not know", () => {
     const work = write(
-      openLesson(answerRecall(EMPTY, "a:0", true), "b"),
+      openLesson(predict(answerRecall(EMPTY, "a:0", true), "b/one", 1), "b"),
       "b/one",
       { met: [1], text: "Words." }
     );
@@ -61,6 +70,7 @@ describe("the learner's work", () => {
       parse(
         JSON.stringify({
           opened: ["a", 3],
+          predicted: { "a/one": "x", "a/two": -4 },
           recall: { "a:0": { asked: "one", right: 0 } },
           version: 1,
           written: { "a/one": { met: [0, "x"], text: "Kept." }, bad: 4 },
@@ -68,6 +78,7 @@ describe("the learner's work", () => {
       )
     ).toEqual({
       opened: ["a"],
+      predicted: {},
       recall: {},
       version: 1,
       written: { "a/one": { met: [0], text: "Kept." } },

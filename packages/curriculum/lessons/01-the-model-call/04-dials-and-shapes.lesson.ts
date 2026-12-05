@@ -55,7 +55,6 @@ export default defineLesson({
       ],
       callout:
         "When a program reads the reply, two things count that a chat hides: the cost of a call and the shape of the reply.",
-      changed: [],
       chapter: "setup",
       id: "a-program-reads-the-reply",
       label: "A program reads the reply",
@@ -85,10 +84,6 @@ export default defineLesson({
       ],
       callout:
         "Thinking is output. It takes time and you pay for it, for the easy task as for the hard one.",
-      changed: [
-        "The model thinks long about each mail",
-        "The mails collect in the queue",
-      ],
       chapter: "problem",
       id: "the-full-treatment",
       label: "Every mail gets the full treatment",
@@ -98,7 +93,7 @@ export default defineLesson({
           highlight: true,
           label: "Mails",
           level: 0.85,
-          note: "piling up",
+          note: "too many",
           tone: "red",
         }),
         app("app", { at: [1, 1], label: "App" }),
@@ -115,7 +110,7 @@ export default defineLesson({
       body: [
         {
           at: "effort",
-          text: "A call can carry settings together with its text. One setting is effort: how much work the model puts into the whole reply. That includes its thinking and the text that it writes.",
+          text: "A call can carry settings together with its text. One setting is effort: how much work the model does on the whole reply. That includes its thinking and the text that it writes.",
         },
         {
           at: "model",
@@ -125,11 +120,6 @@ export default defineLesson({
       ],
       callout:
         "Effort is a dial on the call: less work for speed and a low price, more work for hard tasks.",
-      changed: [
-        "The call carries an effort setting",
-        "The setting is low",
-        "The queue becomes shorter",
-      ],
       chapter: "technique",
       id: "the-effort-dial",
       label: "The effort dial",
@@ -179,10 +169,6 @@ export default defineLesson({
       ],
       callout:
         "Low effort saves on each call and fails on the hard calls. Measure on your own work before you choose.",
-      changed: [
-        "Low effort files a hard mail wrong",
-        "More mails go to the wrong colleague",
-      ],
       chapter: "trade-off",
       id: "low-misses-the-hard-ones",
       label: "Low effort misses the hard mails",
@@ -194,12 +180,76 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Low", reading: "costs least, files many mails wrong" },
+          {
+            label: "Low",
+            reading: "costs least, files many mails wrong",
+            scene: {
+              put: [
+                instructions("effort", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Effort",
+                  note: "low",
+                  tone: "red",
+                }),
+                model("model", { at: [2, 1], note: "thinks briefly" }),
+                packet("hard", "reply", { label: "filed wrong", tone: "red" }),
+              ],
+            },
+          },
           {
             label: "Middle",
             reading: "costs a little more, files few mails wrong",
+            scene: {
+              put: [
+                instructions("effort", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Effort",
+                  note: "middle",
+                  tone: "green",
+                }),
+                model("model", { at: [2, 1], note: "thinks some" }),
+                queue("mails", {
+                  at: [0, 1],
+                  label: "Mails",
+                  level: 0.25,
+                  note: "few go wrong",
+                }),
+                packet("hard", "reply", {
+                  label: "filed right",
+                  tone: "green",
+                }),
+              ],
+            },
           },
-          { label: "High", reading: "costs most, files few mails wrong" },
+          {
+            label: "High",
+            reading: "costs most, files few mails wrong",
+            scene: {
+              put: [
+                instructions("effort", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Effort",
+                  note: "high",
+                  tone: "amber",
+                }),
+                model("model", { at: [2, 1], note: "thinks long" }),
+                queue("mails", {
+                  at: [0, 1],
+                  label: "Mails",
+                  level: 0.7,
+                  note: "slow and costly",
+                  tone: "amber",
+                }),
+                packet("hard", "reply", {
+                  label: "filed right",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         outcome: "Result",
         prompt: "The effort is",
@@ -218,7 +268,12 @@ export default defineLesson({
         right: 1,
       },
       scene: scene(
-        queue("mails", { at: [0, 1], label: "Mails", level: 0.15 }),
+        queue("mails", {
+          note: "more go wrong",
+          at: [0, 1],
+          label: "Mails",
+          level: 0.15,
+        }),
         app("app", { at: [1, 1], label: "App" }),
         instructions("effort", {
           at: [2, 0],
@@ -248,11 +303,7 @@ export default defineLesson({
         "Keep the smallest model that still does the work well. Use the effort dial on that model.",
       ],
       callout:
-        "The model is a dial too. Start with the strongest model to set a baseline, then swap down while the results stay good enough.",
-      changed: [
-        "The call names a model",
-        "The strongest model sets the baseline",
-      ],
+        "The model is a dial too. Start with the strongest model to set a baseline. Then change to smaller models while the results stay good enough.",
       chapter: "technique",
       id: "the-model-dial",
       label: "The model dial",
@@ -264,14 +315,68 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Strongest", reading: "the baseline: best, slow, costly" },
-          { label: "Middle", reading: "almost as good, much cheaper" },
-          { label: "Smallest", reading: "cheapest, files many mails wrong" },
+          {
+            label: "Strongest",
+            reading: "the baseline: best, slow, costly",
+            scene: {
+              put: [
+                queue("mails", {
+                  at: [0, 1],
+                  label: "Mails",
+                  level: 0.6,
+                  note: "slow",
+                  tone: "amber",
+                }),
+                model("model", { at: [2, 1], note: "costly" }),
+                packet("sorted", "reply", { label: "best", tone: "green" }),
+              ],
+            },
+          },
+          {
+            label: "Middle",
+            reading: "almost as good, much cheaper",
+            scene: {
+              put: [
+                instructions("pick", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Model",
+                  note: "middle",
+                  tone: "green",
+                }),
+                model("model", { at: [2, 1], note: "cheaper" }),
+                packet("sorted", "reply", {
+                  label: "almost as good",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Smallest",
+            reading: "cheapest, files many mails wrong",
+            scene: {
+              put: [
+                instructions("pick", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Model",
+                  note: "smallest",
+                  tone: "red",
+                }),
+                model("model", { at: [2, 1], note: "cheapest" }),
+                packet("sorted", "reply", {
+                  label: "filed wrong",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         outcome: "On your own mails",
         prompt: "The model is",
         start: 0,
-        task: "The readings are an example. Start at the strongest model. Then swap down. Find the cheapest model that still files the mails well.",
+        task: "The readings are an example. Start at the strongest model. Then try smaller models. Find the cheapest model that still files the mails well.",
       },
       predict: {
         answer:
@@ -312,7 +417,7 @@ export default defineLesson({
         "You choose the middle model and a middle level of effort. Now look at the other problem. The ticket system expects three fields, each with a fixed kind of value. Your prompt asks for exactly that, and most replies fit.",
         {
           at: "model",
-          text: "Some replies do not fit. The model puts a friendly sentence first. It omits a field. It writes quite high where only low, normal or high is permitted.",
+          text: "Some replies do not fit. The model puts a friendly sentence first. It omits a field. It writes quite high where the program accepts only low, normal or high.",
         },
         {
           at: "tickets",
@@ -321,12 +426,6 @@ export default defineLesson({
       ],
       callout:
         "A program cannot read a reply that is almost correct. A reply that is almost in shape is a failed reply.",
-      changed: [
-        "The middle model, at middle effort",
-        "A reply is almost in the correct shape",
-        "The ticket system cannot read it",
-        "Someone files the mail by hand",
-      ],
       chapter: "problem",
       id: "almost-the-right-shape",
       label: "Almost the right shape",
@@ -336,11 +435,50 @@ export default defineLesson({
             "Three of each hundred replies fail. With many mails, that small share becomes a daily task by hand.",
           reading: 15,
         },
+        follow: { note: "{{value}} hundred a day", part: "mails" },
         kind: "dial",
         min: 1,
         outcome: "Mails to file by hand each day",
         prompt: "Your team gets {{value}} hundred mails a day.",
         readings: [3, 6, 9, 12, 15],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              human("you", {
+                at: [4, 1],
+                block: "team",
+                label: "Your team",
+                note: "a few by hand",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              human("you", {
+                at: [4, 1],
+                block: "team",
+                label: "Your team",
+                note: "more by hand",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              human("you", {
+                at: [4, 1],
+                block: "team",
+                highlight: true,
+                label: "Your team",
+                note: "a daily task",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 1,
         task: "The numbers are an example. Make the number of mails larger. Find how many mails your team files by hand at five hundred mails a day.",
       },
@@ -382,15 +520,10 @@ export default defineLesson({
           at: "model",
           text: "A model writes its reply piece by piece. With a schema, the provider permits for each piece only the choices that keep the reply in the shape. The model cannot write a reply that does not fit.",
         },
-        "The name for this is constrained output, or structured output. It works for any program that reads a reply. A model reads receipts and returns an expense table: date, amount, cost code. The table drops into the ledger template with no edits.",
+        "The name for this is constrained output, or structured output. It works for any program that reads a reply. A model reads receipts and returns an expense table: date, amount, cost code. The table fits the ledger template with no edits.",
       ],
       callout:
         "A shape that you ask for in the prompt is a request. A schema that limits the output is a guarantee.",
-      changed: [
-        "A schema goes with the call",
-        "Each reply fits the shape",
-        "The ticket system reads all replies",
-      ],
       chapter: "solution",
       id: "constrain-the-output",
       label: "Constrain the output",
@@ -446,10 +579,6 @@ export default defineLesson({
       ],
       callout:
         "A reply in the correct shape can still be wrong. Check the content separately from the shape.",
-      changed: [
-        "Each reply fits the shape",
-        "The model still files some mails wrong",
-      ],
       chapter: "trade-off",
       id: "right-shape-wrong-content",
       label: "Right shape, wrong content",
@@ -464,16 +593,62 @@ export default defineLesson({
           {
             label: "Friendly sentence first",
             reading: "the schema prevents it",
+            scene: {
+              put: [
+                guardrail("schema", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Schema",
+                  note: "no extra text",
+                  tone: "green",
+                }),
+                link("limit", "schema", "model", {
+                  highlight: true,
+                  label: "limits",
+                }),
+                human("you", { at: [4, 1], block: "team", label: "Your team" }),
+                packet("sorted", "reply", { label: "fits", tone: "green" }),
+              ],
+            },
             spot: ["schema"],
           },
           {
             label: "Urgency: quite high",
             reading: "the schema prevents it",
+            scene: {
+              put: [
+                guardrail("schema", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Schema",
+                  note: "fixed values",
+                  tone: "green",
+                }),
+                link("limit", "schema", "model", {
+                  highlight: true,
+                  label: "limits",
+                }),
+                human("you", { at: [4, 1], block: "team", label: "Your team" }),
+                packet("sorted", "reply", {
+                  label: "urgency: high",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["schema"],
           },
           {
             label: "Names the wrong order",
             reading: "the schema cannot prevent it",
+            scene: {
+              put: [
+                guardrail("schema", {
+                  at: [2, 2],
+                  label: "Schema",
+                  note: "shape only",
+                }),
+              ],
+            },
             spot: ["you"],
           },
         ],
@@ -482,7 +657,12 @@ export default defineLesson({
         task: "Pick each fault. Find the fault that the schema cannot prevent.",
       },
       scene: scene(
-        queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
+        queue("mails", {
+          note: "some go wrong",
+          at: [0, 1],
+          label: "Mails",
+          level: 0.2,
+        }),
         app("app", { at: [1, 1], label: "App" }),
         instructions("pick", { at: [1, 0], label: "Model", note: "middle" }),
         instructions("effort", { at: [2, 0], label: "Effort", note: "middle" }),
@@ -529,11 +709,6 @@ export default defineLesson({
       ],
       callout:
         "A shape with no exit forces a guess. Let the model say unknown, and let code copy the numbers that the model points to.",
-      changed: [
-        "Each field can say unknown",
-        "A mail with unknown goes to a person",
-        "Code copies the order number",
-      ],
       chapter: "technique",
       id: "give-the-shape-an-exit",
       label: "Give the shape an exit",
@@ -574,12 +749,11 @@ export default defineLesson({
     },
     {
       body: [
-        "The model and the effort are dials on the call. Start with the strongest model, then swap down. Use the smallest model and the lowest effort that still do your work well.",
+        "The model and the effort are dials on the call. Start with the strongest model, then try smaller models. Use the smallest model and the lowest effort that still do your work well.",
         "A schema limits what the model can write. Thus a program can always read the reply. The schema guarantees the shape, not the content. Give the shape an exit for unknown.",
         "A program can act on a reply in a fixed shape. A tool call is such a reply: the model asks for an action in a fixed shape.",
       ],
       callout: "Next: how a model that only writes text completes a task.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

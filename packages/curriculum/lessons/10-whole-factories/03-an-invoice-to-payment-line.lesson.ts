@@ -64,7 +64,6 @@ export default defineLesson({
       ],
       callout:
         "A design starts from a brief. Here the output is money that leaves the company.",
-      changed: [],
       chapter: "setup",
       id: "the-brief",
       label: "The brief",
@@ -92,15 +91,11 @@ export default defineLesson({
         },
         {
           at: "clerks",
-          text: "Those exceptions take most of the time of the clerks. A wrong payment is hard to get back, and a late payment costs a fee.",
+          text: "Those exceptions take most of the time of the clerks. A wrong payment is hard to recover, and a late payment costs a fee.",
         },
       ],
       callout:
         "Count the exceptions, not only the invoices. The exceptions decide the work of the people.",
-      changed: [
-        "Orders and receipts are in the ledger",
-        "Two clerks match by hand",
-      ],
       chapter: "setup",
       id: "the-numbers",
       label: "The numbers",
@@ -132,7 +127,7 @@ export default defineLesson({
       body: [
         {
           at: "reader",
-          text: "Build the simplest draft. One agent session reads each invoice in the mailbox, finds the order and the receipt, codes the invoice to the ledger and adds it to the payment run.",
+          text: "Build the simplest draft. One agent session reads each invoice in the mailbox and finds the order and the receipt. It codes the invoice to the ledger and adds it to the payment run.",
         },
         {
           at: "account",
@@ -145,10 +140,6 @@ export default defineLesson({
       ],
       callout:
         "Build the first draft from what the team already uses. Then ask what breaks first.",
-      changed: [
-        "One agent prepares the run",
-        "It runs under the shared account",
-      ],
       chapter: "technique",
       id: "the-first-draft",
       label: "The simplest first draft",
@@ -198,10 +189,6 @@ export default defineLesson({
       ],
       callout:
         "The agent believes what it reads. Keep the old control outside the agent.",
-      changed: [
-        "A hidden line changes the bank details",
-        "The payment goes to a stranger",
-      ],
       chapter: "problem",
       id: "an-invoice-that-gives-orders",
       label: "What breaks first: an invoice that gives orders",
@@ -272,7 +259,7 @@ export default defineLesson({
         },
         {
           at: "clerks",
-          text: "A change to bank details goes to a person, always, as with review by consequence. A clerk calls the supplier back on the number in the supplier file, not the number on the invoice.",
+          text: "A change to bank details goes to a person, always, as with review by consequence. A clerk calls the supplier on the number in the supplier file, not the number on the invoice.",
         },
         {
           at: "account",
@@ -281,11 +268,6 @@ export default defineLesson({
       ],
       callout:
         "The agent prepares, and a named person releases. A fooled reader can now only write a wrong draft.",
-      changed: [
-        "A reader agent and a match agent",
-        "Bank changes go to a clerk",
-        "The agents have their own account",
-      ],
       chapter: "solution",
       id: "split-reading-from-paying",
       label: "The fix: split reading from paying",
@@ -300,14 +282,145 @@ export default defineLesson({
         outcome: "Result",
         prompt: "The line has",
         rules: [
-          { off: [0], reading: "an invoice can change where money goes" },
-          { off: [1], reading: "a forged letter can change the account" },
-          { off: [2], reading: "the trail cannot tell agent from clerk" },
+          {
+            off: [0, 1, 2],
+            reading: "an invoice can change where money goes",
+            scene: {
+              put: [
+                link("edits", "reader", "suppliers", {
+                  highlight: true,
+                  label: "edits",
+                }),
+                packet("swap", "edits", { label: "new account", tone: "red" }),
+                human("clerks", {
+                  at: [4, 2],
+                  block: "team",
+                  label: "Clerks",
+                  note: "no callback",
+                  tone: "red",
+                }),
+                system("account", {
+                  at: [1, 0],
+                  label: "Agent account",
+                  note: "shared login",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            on: [2],
+            reading: "an invoice can change where money goes",
+            scene: {
+              put: [
+                link("edits", "reader", "suppliers", {
+                  highlight: true,
+                  label: "edits",
+                }),
+                packet("swap", "edits", { label: "new account", tone: "red" }),
+                human("clerks", {
+                  at: [4, 2],
+                  block: "team",
+                  label: "Clerks",
+                  note: "no callback",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0, 2],
+            on: [1],
+            reading: "an invoice can change where money goes",
+            scene: {
+              put: [
+                link("edits", "reader", "suppliers", {
+                  highlight: true,
+                  label: "edits",
+                }),
+                packet("swap", "edits", { label: "new account", tone: "red" }),
+                system("account", {
+                  at: [1, 0],
+                  label: "Agent account",
+                  note: "shared login",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            on: [1, 2],
+            reading: "an invoice can change where money goes",
+            scene: {
+              put: [
+                link("edits", "reader", "suppliers", {
+                  highlight: true,
+                  label: "edits",
+                }),
+                packet("swap", "edits", { label: "new account", tone: "red" }),
+              ],
+            },
+          },
+          {
+            off: [1, 2],
+            on: [0],
+            reading: "a forged letter can change the account",
+            scene: {
+              put: [
+                human("clerks", {
+                  at: [4, 2],
+                  block: "team",
+                  label: "Clerks",
+                  note: "no callback",
+                  tone: "red",
+                }),
+                system("account", {
+                  at: [1, 0],
+                  label: "Agent account",
+                  note: "shared login",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "a forged letter can change the account",
+            scene: {
+              put: [
+                human("clerks", {
+                  at: [4, 2],
+                  block: "team",
+                  label: "Clerks",
+                  note: "no callback",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [2],
+            on: [0, 1],
+            reading: "the trail cannot tell agent from clerk",
+            scene: {
+              put: [
+                system("account", {
+                  at: [1, 0],
+                  label: "Agent account",
+                  note: "shared login",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Reader cannot edit file", on: false },
-          { label: "Call back on bank change", on: false },
-          { label: "Agents have own account", on: false },
+          { label: "No edits by the reader", on: false },
+          { label: "Callback on bank change", on: false },
+          { label: "A separate agent account", on: false },
         ],
         task: "Set the three switches. Find what stays wrong when one switch is off. Then find the state with no problem left.",
       },
@@ -346,9 +459,13 @@ export default defineLesson({
           block: "team",
           highlight: true,
           label: "Clerks",
-          note: "call back",
+          note: "callback",
         }),
-        system("bank", { at: [5, 1], block: "server", label: "Bank" }),
+        system("bank", {
+          at: [5, 1],
+          block: "server",
+          label: "Bank",
+        }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
         link("fields", "reader", "matcher", {
@@ -371,26 +488,21 @@ export default defineLesson({
         },
         {
           at: "tieout",
-          text: "A match has no pass or fail, as you saw in work with no pass or fail. So recompute. A check, in plain code, ties out each invoice: order price times received quantity, against the invoice total.",
+          text: "A match has no pass or fail, as you saw in work with no pass or fail. So recompute. A check, in plain code, recomputes each invoice: order price times received quantity, against the invoice total.",
         },
         {
           at: "known",
-          text: `Keep past invoices with known answers out of the view of the agents, as with holdout scenarios. Run them through the line after each change. One audit firm also asks you to ${fact("m10.known-good-baselines")}.`,
+          text: `Keep past invoices with known answers out of the view of the agents, as with holdout scenarios. Run them on the line after each change. One audit firm also asks you to ${fact("m10.known-good-baselines")}.`,
         },
       ],
       callout:
         "A match is a claim of the agent. A tie-out that recomputes the totals is a check.",
-      changed: [
-        "A tie-out recomputes each invoice",
-        "What does not tie goes to the clerks",
-        "Known answers measure the line",
-      ],
       chapter: "technique",
       id: "a-match-is-a-claim",
       label: "What breaks next: a match is only a claim",
       predict: {
         answer:
-          "Recompute the totals outside the agent. A match has no pass or fail of its own. A check ties out each invoice, and invoices with known answers measure the line.",
+          "Recompute the totals outside the agent. A match has no pass or fail of its own. A check recomputes each invoice, and invoices with known answers measure the line.",
         options: [
           "Ask the agent to check again",
           "Recompute the totals outside the agent",
@@ -440,7 +552,12 @@ export default defineLesson({
         queue("exceptions", { at: [3, 2], label: "Exceptions", level: 0.6 }),
         station("run", { at: [4, 1], label: "Payment run" }),
         human("approver", { at: [4, 0], label: "Controller" }),
-        human("clerks", { at: [4, 2], block: "team", label: "Clerks" }),
+        human("clerks", {
+          note: "what differs",
+          at: [4, 2],
+          block: "team",
+          label: "Clerks",
+        }),
         system("bank", { at: [5, 1], block: "server", label: "Bank" }),
         link("arrive", "invoices", "reader"),
         link("runsas", "account", "reader", { label: "runs as" }),
@@ -451,7 +568,7 @@ export default defineLesson({
         link("ties", "tieout", "run", { label: "ties" }),
         link("except", "tieout", "exceptions", {
           highlight: true,
-          label: "does not tie",
+          label: "differs",
         }),
         link("toclerk", "exceptions", "clerks"),
         link("cleared", "clerks", "run"),
@@ -466,27 +583,22 @@ export default defineLesson({
           at: "exceptions",
           text: "The tie-out works, and the exceptions queue fills. Each small difference in freight or rounding waits for a clerk. The clerks are now the bottleneck.",
         },
-        "Write a tolerance into the policy. A small difference goes through, and a clerk samples those later. Then the work waits at the next place: one controller with a long run to release.",
+        "Write a tolerance into the policy. A small difference passes, and a clerk samples those later. Then the work waits at the next place: one controller with a long run to release.",
         {
           at: "approver",
-          text: "Give the controller a short release pack: the totals tied out, new suppliers, bank changes and payments above a limit. The bottleneck moves each time you fix one. Look for it again.",
+          text: "Give the controller a short release pack: the tie-out totals, new suppliers, bank changes and payments above a limit. The bottleneck moves each time you fix one. Look for it again.",
         },
       ],
       callout:
         "The bottleneck moves each time you fix one. After each fix, look where the work waits now.",
-      changed: [
-        "Small differences fill the exceptions",
-        "A tolerance thins the queue",
-        "The controller gets a release pack",
-      ],
       chapter: "insight",
       id: "the-bottleneck-moves",
       label: "The bottleneck moves",
       lever: {
         goal: {
           found:
-            "A small tolerance lets rounding and freight through, and the clerks keep up. A large one also lets overcharges through. The policy sets the line, and a clerk samples what passes.",
-          reading: "the clerks keep up",
+            "A small tolerance passes rounding and freight, and the clerks finish in time. A large one also passes overcharges. The policy sets the line, and a clerk samples what passes.",
+          reading: "the clerks finish in time",
         },
         kind: "dial",
         min: 0,
@@ -495,12 +607,56 @@ export default defineLesson({
           "The tie-out accepts a difference of {{value}} in each hundred.",
         readings: [
           "most invoices wait for a clerk",
-          "the clerks keep up",
-          "overcharges go through unseen",
-          "overcharges go through unseen",
+          "the clerks finish in time",
+          "overcharges pass unseen",
+          "overcharges pass unseen",
+        ],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              queue("exceptions", {
+                at: [3, 2],
+                label: "Exceptions",
+                level: 0.2,
+              }),
+              human("clerks", {
+                at: [4, 2],
+                block: "team",
+                label: "Clerks",
+                note: "in time",
+                tone: "green",
+              }),
+              packet("rounding", "ties", { label: "rounding", tone: "green" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              queue("exceptions", {
+                at: [3, 2],
+                label: "Exceptions",
+                level: 0.05,
+              }),
+              check("tieout", {
+                at: [3, 1],
+                highlight: true,
+                label: "Tie-out",
+                note: "lets it pass",
+                tone: "red",
+              }),
+              human("clerks", {
+                at: [4, 2],
+                block: "team",
+                label: "Clerks",
+                note: "see nothing",
+              }),
+              packet("rounding", "ties", { label: "overcharge", tone: "red" }),
+            ],
+          },
         ],
         start: 0,
-        task: "The numbers are an example. Find the smallest tolerance at which the clerks keep up.",
+        task: "The numbers are an example. Find the smallest tolerance at which the clerks finish in time.",
       },
       predict: {
         answer:
@@ -508,7 +664,7 @@ export default defineLesson({
         options: [
           "The line runs faster",
           "The work waits at the clerks",
-          "Wrong payments go out",
+          "Wrong payments leave",
         ],
         question:
           "The tie-out sends each difference to the clerks, however small. What happens to the line?",
@@ -577,7 +733,7 @@ export default defineLesson({
         link("ties", "tieout", "run", { label: "ties" }),
         link("except", "tieout", "exceptions", {
           highlight: true,
-          label: "does not tie",
+          label: "differs",
         }),
         link("toclerk", "exceptions", "clerks"),
         link("cleared", "clerks", "run"),
@@ -593,7 +749,7 @@ export default defineLesson({
       body: [
         {
           at: "run",
-          text: "A run crashes half way. The restart must not pay an invoice twice. As with state that survives a crash, the supplier and the invoice number are the fixed name. The line records each payment before the next.",
+          text: "A run crashes halfway. The restart must not pay an invoice twice. As with state that survives a crash, the supplier and the invoice number are the fixed name. The line records each payment before the next.",
         },
         {
           at: "trail",
@@ -603,10 +759,6 @@ export default defineLesson({
       ],
       callout:
         "A finance line is a product. Count the cost per approved match, and test each change against the known answers.",
-      changed: [
-        "Each payment has a fixed name",
-        "The audit trail names each actor",
-      ],
       chapter: "trade-off",
       id: "operating-it",
       label: "Operating it",
@@ -666,7 +818,7 @@ export default defineLesson({
         link("tomatch", "matcher", "tieout"),
         link("compare", "known", "tieout", { label: "known answers" }),
         link("ties", "tieout", "run", { label: "ties" }),
-        link("except", "tieout", "exceptions", { label: "does not tie" }),
+        link("except", "tieout", "exceptions", { label: "differs" }),
         link("toclerk", "exceptions", "clerks"),
         link("cleared", "clerks", "run"),
         link("release", "approver", "run", { label: "releases" }),
@@ -682,7 +834,6 @@ export default defineLesson({
       ],
       callout:
         "Next: design a dark factory for software, where nobody reads the work, and watch it rot over months.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -732,7 +883,7 @@ export default defineLesson({
         link("tomatch", "matcher", "tieout"),
         link("compare", "known", "tieout", { label: "known answers" }),
         link("ties", "tieout", "run", { label: "ties" }),
-        link("except", "tieout", "exceptions", { label: "does not tie" }),
+        link("except", "tieout", "exceptions", { label: "differs" }),
         link("toclerk", "exceptions", "clerks"),
         link("cleared", "clerks", "run"),
         link("release", "approver", "run", { label: "releases" }),

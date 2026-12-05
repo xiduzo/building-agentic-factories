@@ -21,14 +21,14 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The wait goes. The faults stay, unless other evidence catches them.",
+        "The wait ends. The faults stay, unless other evidence catches them.",
       options: [
-        "The wait goes away. The faults that the reader caught stay",
-        "The wait and the faults both go away",
+        "The wait ends. The faults that the reader caught stay",
+        "The wait and the faults both end",
         "Nothing changes",
       ],
       question:
-        "A team removes the human reader from its line. What goes away, and what stays?",
+        "A team removes the human reader from its line. What ends, and what stays?",
       right: 0,
     },
     {
@@ -47,19 +47,18 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "Your factory line works. Tickets go in, agents build, checks run, and a person reads each change before it merges.",
+        "Your factory line works. Tickets enter, agents build, checks run, and a person reads each change before it merges.",
         {
           at: "review",
           text: "You saw what happens when review becomes the bottleneck. The agents fill the queue faster than the readers can empty it, and each change waits for days.",
         },
         {
           at: "reader",
-          text: "A tired reader skims. That person is still the last one who knows what went into the product.",
+          text: "A tired reader skims. That person is still the last one who knows each change in the product.",
         },
       ],
       callout:
         "A reader catches faults that the checks miss. Reading is also the slowest step on the line.",
-      changed: [],
       chapter: "setup",
       id: "a-line-with-a-reader",
       label: "A line with a reader at the end",
@@ -99,7 +98,6 @@ export default defineLesson({
       ],
       callout:
         "Light: a person merges with evidence. Dark: nobody reads the work. That is the axis.",
-      changed: ["Nothing new in the drawing: look at the reader"],
       chapter: "insight",
       id: "one-axis",
       label: "One axis: who reads the work",
@@ -124,7 +122,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Go fully dark. Remove the reader and merge each change that passes the checks. The queue goes away, and changes merge in minutes.",
+        "Go fully dark. Remove the reader and merge each change that passes the checks. The queue disappears, and changes merge in minutes.",
         {
           at: "checks",
           text: "But these are checks that the agents could see and satisfy.",
@@ -136,10 +134,6 @@ export default defineLesson({
       ],
       callout:
         "When you remove the reader, you remove the wait. You do not remove the faults that the reader caught.",
-      changed: [
-        "The reader and the review queue are gone",
-        "Changes merge unread",
-      ],
       chapter: "problem",
       id: "fully-dark",
       label: "Dark: no queue, and no reader",
@@ -152,7 +146,7 @@ export default defineLesson({
           "They decrease: tired readers caused them",
         ],
         question:
-          "You remove the reader and merge each change that passes the checks. The wait goes away. What happens to the faults found after the merge?",
+          "You remove the reader and merge each change that passes the checks. The wait ends. What happens to the faults found after the merge?",
         right: 1,
       },
       scene: scene(
@@ -187,7 +181,6 @@ export default defineLesson({
       ],
       callout:
         "Evidence replaces reading only when it comes from something the builder cannot change.",
-      changed: ["An evidence pack travels with each change"],
       chapter: "technique",
       id: "evidence-replaces-reading",
       label: "Evidence that can replace reading",
@@ -200,23 +193,76 @@ export default defineLesson({
         kind: "choice",
         options: [
           {
-            label: "The builder's summary",
+            label: "Summary by the builder",
             reading: "the builder wrote it",
+            scene: {
+              put: [
+                agent("builder", {
+                  at: [1, 1],
+                  block: "crew",
+                  label: "Agents",
+                  note: "wrote it",
+                  tone: "red",
+                }),
+                packet("pack", "prove", { label: "summary", tone: "red" }),
+              ],
+            },
             spot: ["builder"],
           },
           {
             label: "Tests by the builder",
             reading: "the builder wrote it",
+            scene: {
+              put: [
+                agent("builder", {
+                  at: [1, 1],
+                  block: "crew",
+                  label: "Agents",
+                  note: "wrote the tests",
+                  tone: "red",
+                }),
+                packet("pack", "prove", { label: "own tests", tone: "red" }),
+              ],
+            },
             spot: ["builder"],
           },
           {
             label: "A check it did not write",
             reading: "comes from outside the builder",
+            scene: {
+              put: [
+                check("checks", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Checks",
+                  note: "from outside",
+                  tone: "green",
+                }),
+                packet("pack", "prove", {
+                  label: "check result",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["checks"],
           },
           {
             label: "Fresh reviewer findings",
             reading: "comes from outside the builder",
+            scene: {
+              put: [
+                agent("reviewer", {
+                  at: [4, 0],
+                  label: "Fresh reviewer",
+                  note: "from outside",
+                }),
+                link("findings", "reviewer", "evidence", { label: "findings" }),
+                packet("pack", "findings", {
+                  label: "findings",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["evidence"],
           },
         ],
@@ -226,9 +272,9 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "You need evidence from outside the agent that wrote the change: a check that the builder did not write, and the findings of a fresh reviewer.",
+          "You need evidence from outside the agent that wrote the change. That is a check that the builder did not write, and the findings of a fresh reviewer.",
         options: [
-          "The builder's word that it works",
+          "The word of the builder that it works",
           "Evidence that the builder did not write",
           "A longer description of the change",
         ],
@@ -271,17 +317,13 @@ export default defineLesson({
       ],
       callout:
         "The rules set the dial per kind of work. The mix of work decides how dark the whole line can go.",
-      changed: [
-        "A risk router sorts the changes",
-        "Some work always goes to a person",
-      ],
       chapter: "solution",
       id: "where-the-rules-set-the-dial",
       label: "Where the rules set the dial",
       lever: {
         goal: {
           found:
-            "For payments and hiring the rules keep a person at the release, whatever the evidence. Public text can go out unread only with a label that says a machine made it.",
+            "For payments and hiring the rules keep a person at the release, whatever the evidence. You can publish public text unread only with a label that says a machine made it.",
           reading: "a person, by the rules",
         },
         kind: "choice",
@@ -289,21 +331,85 @@ export default defineLesson({
           {
             label: "A spelling fix",
             reading: "the evidence can decide",
+            scene: {
+              put: [
+                link("low", "risk", "main", {
+                  highlight: true,
+                  label: "low risk",
+                }),
+                link("high", "risk", "review", { label: "high risk" }),
+                human("reader", {
+                  at: [4, 2],
+                  label: "Reader",
+                  note: "not needed",
+                }),
+                packet("payment", "low", {
+                  label: "a spelling fix",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["evidence"],
           },
           {
             label: "A payment run",
             reading: "a person, by the rules",
+            scene: {
+              put: [
+                human("reader", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Reader",
+                  note: "must release",
+                }),
+                packet("payment", "high", {
+                  label: "a payment",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["reader"],
           },
           {
             label: "A hiring decision",
             reading: "a person, by the rules",
+            scene: {
+              put: [
+                human("reader", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Reader",
+                  note: "must release",
+                }),
+                packet("payment", "high", {
+                  label: "a hiring choice",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["reader"],
           },
           {
             label: "A text for the public",
             reading: "a person, or a label",
+            scene: {
+              put: [
+                link("low", "risk", "main", {
+                  highlight: true,
+                  label: "with a label",
+                }),
+                human("reader", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Reader",
+                  note: "or a person",
+                }),
+                packet("payment", "low", {
+                  label: "public text",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["reader"],
           },
         ],
@@ -368,10 +474,9 @@ export default defineLesson({
       ],
       callout:
         "The published accounts at scale keep a person at the merge. The dark factories are small teams that speak only about themselves.",
-      changed: ["Nothing new in the drawing: most companies built this line"],
       chapter: "insight",
       id: "what-is-known",
-      label: "What is known, and who says so",
+      label: "What we know, and who says so",
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
@@ -408,7 +513,6 @@ export default defineLesson({
       ],
       callout:
         "Next: design a small factory from an empty page. The first thing that breaks is not technical.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

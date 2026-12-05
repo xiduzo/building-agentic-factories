@@ -31,8 +31,8 @@ export default defineLesson({
     },
     {
       answer:
-        "The reading and the judgement. Keep the writing in one agent. Writing that must fit together cannot be divided.",
-      options: ["The writing", "The reading and the judgement", "Nothing"],
+        "The reading and the judgment. Keep the writing in one agent. You cannot divide writing that must fit together.",
+      options: ["The writing", "The reading and the judgment", "Nothing"],
       question:
         "You want to use more agents on one piece of writing. Which work can you divide among them?",
       right: 1,
@@ -42,11 +42,10 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "A clinic wants a page for bookings. A patient picks a time, fills in a form and gets a confirmation by mail.",
+        "A clinic wants a page for bookings. A patient picks a time, completes a form and gets a confirmation by mail.",
         "You know worktrees now, so you split the job. One agent builds the form. A second agent builds the confirmation. Each agent works in its own worktree, on files that the other agent does not touch.",
       ],
       callout: "The files do not cross. It looks like a safe split.",
-      changed: [],
       chapter: "setup",
       id: "two-writers",
       label: "Two writers to go twice as fast",
@@ -76,10 +75,6 @@ export default defineLesson({
         "The same happens outside software. Two people, or two agents, write the two halves of one sales report. One counts an active customer as one who bought this year. The other counts one who signed in this month. Each half is right. Together they disagree.",
       ],
       callout: "A clean merge does not mean that the pieces agree.",
-      changed: [
-        "The repository merges both halves",
-        "The booking fails when the halves meet",
-      ],
       chapter: "problem",
       id: "the-halves-do-not-fit",
       label: "The halves do not fit",
@@ -118,7 +113,7 @@ export default defineLesson({
     },
     {
       body: [
-        "Nobody told the agents how to write a date. Each agent made a sensible choice and continued. Each edit holds small choices like these, and nobody writes most of them down.",
+        "Nobody told the agents how to write a date. Each agent made a sensible choice and continued. Each edit holds small choices like these, and nobody records most of them.",
         {
           at: "writer",
           text: "Each agent has its own context window. It cannot see a choice that the other agent makes while both work.",
@@ -127,9 +122,6 @@ export default defineLesson({
       ],
       callout:
         "Two writers who cannot see each other make two sets of decisions. The clash shows later.",
-      changed: [
-        "Nothing new in the drawing: each agent sees only its own work",
-      ],
       chapter: "insight",
       id: "every-edit-is-a-decision",
       label: "Every edit carries a decision",
@@ -141,9 +133,54 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "The same task text", reading: "both stay" },
-          { label: "A rule for the date", reading: "one stays" },
-          { label: "A rule for the name", reading: "one stays" },
+          {
+            label: "The same task text",
+            reading: "both stay",
+            scene: {
+              put: [
+                check("tests", {
+                  at: [5, 1],
+                  label: "Booking test",
+                  note: "two clashes",
+                  tone: "red",
+                }),
+                packet("date-1", "w-1", { label: "day, month", tone: "red" }),
+                packet("name-2", "w-2", { label: "client", tone: "red" }),
+              ],
+            },
+          },
+          {
+            label: "A rule for the date",
+            reading: "one stays",
+            scene: {
+              put: [
+                check("tests", {
+                  at: [5, 1],
+                  label: "Booking test",
+                  note: "one clash",
+                  tone: "red",
+                }),
+                packet("date-1", "w-1", { label: "one date", tone: "green" }),
+                packet("name-2", "w-2", { label: "client", tone: "red" }),
+              ],
+            },
+          },
+          {
+            label: "A rule for the name",
+            reading: "one stays",
+            scene: {
+              put: [
+                check("tests", {
+                  at: [5, 1],
+                  label: "Booking test",
+                  note: "one clash",
+                  tone: "red",
+                }),
+                packet("date-1", "w-1", { label: "day, month", tone: "red" }),
+                packet("name-2", "w-2", { label: "one name", tone: "green" }),
+              ],
+            },
+          },
         ],
         outcome: "Of the two clashes",
         prompt: "Give both agents",
@@ -178,11 +215,10 @@ export default defineLesson({
           at: "writer",
           text: "Keep all the writing in one agent. It builds the form and then the confirmation, in one context window. When it writes the confirmation, its own choice of date format is in its context.",
         },
-        "The second writer goes. The job takes longer on the clock.",
+        "You remove the second writer. The job takes longer on the clock.",
       ],
       callout:
         "One writer means one set of decisions. Each later edit can see each earlier edit.",
-      changed: ["The second writer is gone", "One agent writes both halves"],
       chapter: "technique",
       id: "one-hand-writes",
       label: "One hand writes",
@@ -237,11 +273,6 @@ export default defineLesson({
       ],
       callout:
         "You can divide the reading among agents. You cannot divide writing that must fit together.",
-      changed: [
-        "A researcher reads the old system",
-        "A reviewer reads the result",
-        "Both report to the one writer",
-      ],
       chapter: "solution",
       id: "extra-agents-only-read",
       label: "Extra agents that only read",
@@ -256,16 +287,74 @@ export default defineLesson({
           {
             label: "Read the old system",
             reading: "no clash: the agent only reads",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "one writer",
+                  tone: "green",
+                }),
+                link("r-read", "research", "old", {
+                  dashed: true,
+                  highlight: true,
+                  label: "reads",
+                }),
+              ],
+              take: ["finding"],
+            },
             spot: ["research", "old"],
           },
           {
             label: "Review the change",
             reading: "no clash: the agent only reads",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "one writer",
+                  tone: "green",
+                }),
+                link("v-read", "review", "repo", {
+                  dashed: true,
+                  highlight: true,
+                  label: "reads",
+                }),
+              ],
+              take: ["rules"],
+            },
             spot: ["review"],
           },
           {
             label: "Build the mail half",
             reading: "a second writer: decisions can clash",
+            scene: {
+              put: [
+                agent("review", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Reviewer",
+                  note: "writes too",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "two writers",
+                  tone: "red",
+                }),
+                link("v-write", "review", "repo", {
+                  highlight: true,
+                  label: "writes",
+                }),
+                packet("own-choice", "v-write", {
+                  label: "own choices",
+                  tone: "red",
+                }),
+              ],
+              take: ["v-read", "finding"],
+            },
             spot: ["writer", "repo"],
           },
         ],
@@ -312,8 +401,7 @@ export default defineLesson({
         "Both are reports by companies that sell agents, about their own systems.",
       ],
       callout:
-        "The shared view today: keep the writing in one agent, and divide the reading and the judgement.",
-      changed: ["Nothing new in the drawing: one writer, several thinkers"],
+        "The shared view today: keep the writing in one agent, and divide the reading and the judgment.",
       chapter: "insight",
       id: "what-the-argument-settled-on",
       label: "What the builders agree on, for now",
@@ -353,7 +441,6 @@ export default defineLesson({
       ],
       callout:
         "Add a reader when it brings knowledge or a fresh look. Do not add a reader to feel faster.",
-      changed: ["All work waits for the one writer", "Each reader adds cost"],
       chapter: "trade-off",
       id: "what-it-costs",
       label: "What it costs, and what is not known",
@@ -368,6 +455,54 @@ export default defineLesson({
         outcome: "Cost against one agent",
         prompt: "Run the one writer with {{value}} readers.",
         readings: [1, 2, 3, 4, 5],
+        scenes: [
+          {
+            from: 0,
+            put: [
+              human("you", { at: [0, 1], note: "cost: one", tone: "green" }),
+            ],
+            take: ["research", "review"],
+          },
+          {
+            from: 1,
+            put: [human("you", { at: [0, 1], note: "cost: two" })],
+            take: ["review"],
+          },
+          { from: 2, put: [human("you", { at: [0, 1], note: "cost: three" })] },
+          {
+            from: 3,
+            put: [
+              human("you", { at: [0, 1], note: "cost: four", tone: "red" }),
+              agent("extra-1", {
+                at: [1, 2],
+                label: "Reader",
+                note: "idle",
+                tone: "blue",
+              }),
+              link("e-1-rep", "extra-1", "writer", { label: "reports" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              human("you", { at: [0, 1], note: "cost: five", tone: "red" }),
+              agent("extra-1", {
+                at: [1, 2],
+                label: "Reader",
+                note: "idle",
+                tone: "blue",
+              }),
+              link("e-1-rep", "extra-1", "writer", { label: "reports" }),
+              agent("extra-2", {
+                at: [1, 0],
+                label: "Reader",
+                note: "idle",
+                tone: "blue",
+              }),
+              link("e-2-rep", "extra-2", "writer", { label: "reports" }),
+            ],
+          },
+        ],
         start: 2,
         task: "The numbers are an example. The writer keeps the same pace for each value. Find the team that costs the same as one agent.",
         unit: "×",
@@ -385,7 +520,7 @@ export default defineLesson({
         right: 1,
       },
       scene: scene(
-        human("you", { at: [0, 1], note: "waiting" }),
+        human("you", { at: [0, 1], note: "waits" }),
         agent("writer", {
           at: [2, 1],
           highlight: true,
@@ -426,7 +561,6 @@ export default defineLesson({
       ],
       callout:
         "Next: a planner that divides a large job among workers, and the knowledge that does not arrive.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

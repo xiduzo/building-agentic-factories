@@ -59,7 +59,6 @@ export default defineLesson({
       ],
       callout:
         "When each run gets the same prompt, you can start a run without thought.",
-      changed: [],
       chapter: "setup",
       id: "the-same-prompt",
       label: "You start every run yourself",
@@ -96,7 +95,6 @@ export default defineLesson({
         "You saw this before with one tool call: the work stopped until you said continue. This is the same job, one level higher.",
       ],
       callout: "If the work moves only when you press start, you are the loop.",
-      changed: ["You started eight runs", "At night nothing runs"],
       chapter: "problem",
       id: "you-are-the-loop-again",
       label: "You are the loop again",
@@ -149,11 +147,6 @@ export default defineLesson({
       ],
       callout:
         "The simplest long-running setup: the same prompt, given to a fresh window, again and again.",
-      changed: [
-        "An outer loop stands between you and the agent",
-        "You start it once",
-        "The loop starts each round",
-      ],
       chapter: "technique",
       id: "a-loop-around-the-agent",
       label: "A loop around the agent",
@@ -170,7 +163,7 @@ export default defineLesson({
         right: 1,
       },
       scene: scene(
-        human("you", { at: [0, 1] }),
+        human("you", { note: "start once", at: [0, 1] }),
         instructions("prompt", {
           at: [1, 0],
           label: "Prompt",
@@ -219,15 +212,10 @@ export default defineLesson({
         },
       ],
       callout:
-        "A loop with nothing that pushes back saves bad work as easily as good work.",
-      changed: [
-        "Sixty rounds ran in the night",
-        "A round saved a fault and later rounds built on it",
-        "The site does not start",
-      ],
+        "A loop with nothing that blocks bad work saves bad work as easily as good work.",
       chapter: "problem",
       id: "broken-in-the-morning",
-      label: "You wake up to broken work",
+      label: "In the morning, the work is broken",
       lever: {
         goal: {
           found:
@@ -239,18 +227,82 @@ export default defineLesson({
           {
             label: "Round one",
             reading: 60,
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "all broken",
+                  tone: "red",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "round one",
+                }),
+              ],
+            },
           },
           {
             label: "Round twelve",
             reading: 49,
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "most broken",
+                  tone: "red",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "round twelve",
+                }),
+              ],
+            },
           },
           {
             label: "Round thirty",
             reading: 31,
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "half broken",
+                  tone: "amber",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "round thirty",
+                }),
+              ],
+            },
           },
           {
             label: "Round sixty",
             reading: 1,
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "last round broken",
+                  tone: "amber",
+                }),
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "last round",
+                }),
+              ],
+            },
           },
         ],
         outcome: "Broken rounds saved",
@@ -303,22 +355,18 @@ export default defineLesson({
     },
     {
       body: [
-        "You go back to the last good save point. Then you put checks in each round: the tests, and a checker that reads the code for mistakes and does not run it.",
+        "You return to the last good save point. Then you put checks in each round: the tests, and a checker that reads the code for mistakes and does not run it.",
         {
           at: "checks",
-          text: "A round can save only when each check passes. When a check fails, its output goes back to the agent. The agent must repair the work first.",
+          text: "A round can save only when each check passes. When a check fails, its output returns to the agent. The agent must repair the work first.",
         },
         "People who run such loops call this backpressure. The checks run in each round.",
       ],
       callout:
         "Backpressure is a check in the round that bad work cannot pass.",
-      changed: [
-        "Checks stand before the repository",
-        "A round saves work only when the checks pass",
-      ],
       chapter: "technique",
       id: "checks-that-push-back",
-      label: "Checks that push back",
+      label: "Checks that block bad work",
       lever: {
         goal: {
           found:
@@ -330,12 +378,61 @@ export default defineLesson({
         outcome: "Hours of checks in sixty rounds",
         prompt: "Minutes for the checks in one round: {{value}}.",
         readings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              check("checks", {
+                at: [3, 1],
+                highlight: true,
+                label: "Checks",
+                note: "fast",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              check("checks", {
+                at: [3, 1],
+                highlight: true,
+                label: "Checks",
+                note: "slow",
+                tone: "amber",
+              }),
+              script("loop", {
+                at: [1, 1],
+                label: "Outer loop",
+                note: "half the night",
+              }),
+            ],
+          },
+          {
+            from: 8,
+            put: [
+              check("checks", {
+                at: [3, 1],
+                highlight: true,
+                label: "Checks",
+                note: "too slow",
+                tone: "red",
+              }),
+              script("loop", {
+                at: [1, 1],
+                label: "Outer loop",
+                note: "whole night",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 1,
         task: "The numbers are an example. A night has sixty rounds, and each round runs the checks. Find the check time that uses eight hours.",
       },
       predict: {
         answer:
-          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure goes back to the agent, and the agent repairs the work.",
+          "Checks in each round, such as the tests. A round can save only when the checks pass. A failure returns to the agent, and the agent repairs the work.",
         options: [
           "A stricter prompt",
           "Checks in each round before the save",
@@ -392,30 +489,98 @@ export default defineLesson({
       ],
       callout:
         "With backpressure, a bad round costs one round. Without backpressure, it costs each round after it.",
-      changed: [
-        "Sixty rounds ran",
-        "The checks stopped work that failed",
-        "The loop saved no broken round",
-      ],
       chapter: "solution",
       id: "the-second-night",
       label: "The second night",
       lever: {
         goal: {
           found:
-            "Each step goes right ninety-nine times in a hundred. Ten steps in a row get through about nine times in ten. A hundred steps get through about one time in three. Give the model short jobs, and let the loop repeat them.",
+            "Each step goes right ninety-nine times in a hundred. Ten steps in a row succeed about nine times in ten. A hundred steps succeed about one time in three. Give the model short jobs, and let the loop repeat them.",
           reading: 90,
         },
         kind: "choice",
         options: [
-          { label: "Ten steps", reading: 90 },
-          { label: "Thirty steps", reading: 74 },
-          { label: "A hundred steps", reading: 37 },
-          { label: "Three hundred steps", reading: 5 },
+          {
+            label: "Ten steps",
+            reading: 90,
+            scene: {
+              put: [
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "short job",
+                  tone: "green",
+                }),
+                packet("good", "save", { label: "most pass", tone: "green" }),
+              ],
+            },
+          },
+          {
+            label: "Thirty steps",
+            reading: 74,
+            scene: {
+              put: [
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "longer job",
+                  tone: "amber",
+                }),
+                packet("stopped", "fail", {
+                  label: "some sent back",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "A hundred steps",
+            reading: 37,
+            scene: {
+              put: [
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "long job",
+                  tone: "red",
+                }),
+                packet("stopped", "fail", {
+                  label: "most sent back",
+                  tone: "red",
+                }),
+                packet("good", "save", { label: "few pass", tone: "amber" }),
+              ],
+            },
+          },
+          {
+            label: "Three hundred steps",
+            reading: 5,
+            scene: {
+              put: [
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "very long job",
+                  tone: "red",
+                }),
+                packet("stopped", "fail", {
+                  label: "all sent back",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "no progress",
+                  tone: "amber",
+                }),
+              ],
+              take: ["good"],
+            },
+          },
         ],
         outcome: "Rounds in a hundred with no step wrong",
         prompt: "One round gives the model a job of",
-        task: "The numbers are an example. Each step of the model goes right ninety-nine times in a hundred. Pick each job size. Find the size that gets through about nine times in ten.",
+        task: "The numbers are an example. Each step of the model goes right ninety-nine times in a hundred. Pick each job size. Find the size that succeeds about nine times in ten.",
       },
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
@@ -471,10 +636,6 @@ export default defineLesson({
       ],
       callout:
         "A loop moves toward what its checks measure. What the checks do not measure, the loop does not protect.",
-      changed: [
-        "Thirty more rounds, one more item",
-        "The repository holds empty shells and things built twice",
-      ],
       chapter: "trade-off",
       id: "what-the-checks-do-not-see",
       label: "What the checks do not see",
@@ -489,21 +650,74 @@ export default defineLesson({
           {
             label: "A working item",
             reading: "it passes, and one more item works",
+            scene: {
+              put: [
+                packet("shell", "save", {
+                  label: "working item",
+                  tone: "green",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "one more works",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["repo"],
           },
           {
             label: "An empty shell",
             reading: "it passes, but no more items work",
+            scene: {
+              put: [
+                packet("shell", "save", { label: "empty shell", tone: "red" }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "no new work",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["checks"],
           },
           {
             label: "A thing built twice",
             reading: "it passes, but no more items work",
+            scene: {
+              put: [
+                packet("shell", "save", { label: "built twice", tone: "red" }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "a double",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["checks"],
           },
           {
             label: "Work that breaks a test",
-            reading: "it fails, and goes back to the agent",
+            reading: "it fails, and returns to the agent",
+            scene: {
+              put: [
+                packet("back", "fail", { label: "breaks a test", tone: "red" }),
+                link("save", "checks", "repo", {
+                  dashed: true,
+                  label: "passes",
+                }),
+                check("checks", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Checks",
+                  note: "rejects it",
+                  tone: "green",
+                }),
+              ],
+              take: ["shell"],
+            },
             spot: ["session"],
           },
         ],
@@ -566,10 +780,9 @@ export default defineLesson({
       ],
       callout:
         "Use the simple loop on new work, with strong checks and a person who watches. Its author keeps it away from existing products.",
-      changed: ["You are back in the drawing: you watch and tune the prompt"],
       chapter: "trade-off",
       id: "where-not-to-use-it",
-      label: "Where its author would not use it",
+      label: "Where its author does not use it",
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -625,11 +838,6 @@ export default defineLesson({
       ],
       callout:
         "A schedule is the same loop with a clock. Each run needs a fixed name, a mark that it finished, and a check on the date of its inputs.",
-      changed: [
-        "A clock starts each run",
-        "A report takes the place of the site",
-        "An export feeds each run",
-      ],
       chapter: "insight",
       id: "a-loop-with-a-clock",
       label: "The everyday loop: a schedule",
@@ -644,21 +852,84 @@ export default defineLesson({
           {
             label: "Finishes, checks pass",
             reading: "a report that you can send",
+            scene: {
+              put: [
+                packet("report", "save", {
+                  label: "full report",
+                  tone: "green",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Reports",
+                  note: "ready to send",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["repo"],
           },
           {
             label: "Runs twice",
-            reading: "two reports, and the mail goes out twice",
+            reading: "two reports, and two mails",
+            scene: {
+              put: [
+                packet("monday", "round", {
+                  label: "Monday twice",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Reports",
+                  note: "two reports",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["loop"],
           },
           {
             label: "Stops halfway",
             reading: "a half report that looks complete",
+            scene: {
+              put: [
+                agent("session", {
+                  at: [2, 1],
+                  label: "Agent",
+                  note: "stopped halfway",
+                  tone: "red",
+                }),
+                packet("report", "save", { label: "half report", tone: "red" }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Reports",
+                  note: "looks complete",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["session"],
           },
           {
             label: "Reads an old export",
-            reading: "a full report with last week's numbers",
+            reading: "a full report with old numbers",
+            scene: {
+              put: [
+                packet("old", "data", { label: "old numbers", tone: "red" }),
+                repository("inputs", {
+                  at: [3, 0],
+                  highlight: true,
+                  label: "Sales export",
+                  note: "last week",
+                  tone: "red",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Reports",
+                  note: "old numbers",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["inputs"],
           },
         ],
@@ -713,12 +984,11 @@ export default defineLesson({
     {
       body: [
         "A small outer loop gives the same prompt to a fresh agent again and again. Each round does one item from the list.",
-        "Without checks in the round, you wake up to broken work. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
+        "Without checks in the round, you find broken work in the morning. Checks that reject bad work before the save are backpressure. The loop follows its checks and nothing else.",
         "A scheduled job is the same loop with a clock, and each run starts with a fresh context. Guard against a run that starts twice, a run that stops halfway, and old inputs.",
       ],
       callout:
-        "Next: the list itself. A long list in a text file goes stale, and a task graph can answer what is ready now.",
-      changed: [],
+        "Next: the list itself. A long list in a text file becomes stale, and a task graph can answer what is ready now.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

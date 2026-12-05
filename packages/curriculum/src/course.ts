@@ -115,7 +115,7 @@ export const LEVELS: readonly Level[] = [
     number: 3,
     rung: "Unattended agent",
     summary:
-      "Agents that work for hours with nobody watching, and what keeps them on course.",
+      "Agents that work for hours while nobody watches them, and what keeps them on course.",
   },
   {
     number: 4,
@@ -168,13 +168,13 @@ export const MODULES: readonly Module[] = [
       entry("workflow-or-agent", "Workflow or agent: who owns control flow"),
       entry("tools-an-agent-cannot-misuse", "Tools an agent cannot misuse"),
       entry("connectors", "Connectors: tools from the systems you already use"),
-      entry("what-may-go-into-the-context", "What may go into the context"),
+      entry("what-may-go-into-the-context", "What may enter the context"),
     ],
     level: 1,
     outcomes: [
       "Follow one task through the loop: who asks, who acts and who says that the work is done.",
       "Decide if a job needs an agent or a fixed workflow.",
-      "Say what must not go into the context.",
+      "Say what the harness must not put in the context.",
     ],
     title: "From chat to agent",
   },
@@ -186,10 +186,7 @@ export const MODULES: readonly Module[] = [
         "skills-load-when-needed",
         "Skills: know-how that loads when needed"
       ),
-      entry(
-        "writing-a-skill",
-        "Writing a skill from a task you keep explaining"
-      ),
+      entry("writing-a-skill", "A skill for the task that you always explain"),
       entry(
         "find-it-when-needed",
         "Find it when needed: search, retrieval and lazy tools"

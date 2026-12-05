@@ -31,7 +31,7 @@ export default defineLesson({
     },
     {
       answer:
-        "It must stand before each route. A guardrail covers only the routes that you thought of.",
+        "It must stand before each route. A guardrail covers only the routes that you know.",
       options: [
         "Guardrails do not work",
         "The model became smarter",
@@ -58,10 +58,9 @@ export default defineLesson({
       ],
       callout:
         "The rule is in the instruction file. The model read it. The harness did not.",
-      changed: [],
       chapter: "setup",
       id: "a-rule-you-care-about",
-      label: "A rule you care about",
+      label: "A rule that is important to you",
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -92,12 +91,11 @@ export default defineLesson({
         },
         {
           at: "mail",
-          text: "The harness runs each tool that the model asks for. The mail goes out before you see it.",
+          text: "The harness runs each tool that the model asks for. The mail leaves before you see it.",
         },
       ],
       callout:
         "The model read the rule and asked anyway. The harness did not know about the rule.",
-      changed: ["The model asks to send a mail", "The harness sends the mail"],
       predict: {
         answer:
           "The harness runs the mail tool. Only the model read the rule. The harness runs each tool that the model asks for.",
@@ -149,9 +147,6 @@ export default defineLesson({
       ],
       callout:
         "The model decides what to ask for. The harness decides what happens.",
-      changed: [
-        "Nothing new in the drawing. Look at the part that runs the tool.",
-      ],
       chapter: "insight",
       id: "two-kinds-of-instruction",
       label: "Two kinds of instruction",
@@ -187,14 +182,10 @@ export default defineLesson({
           text: "Put the rule where it can hold: in the harness, between the request and the tool. This rule is a guardrail.",
         },
         "The harness applies a guardrail to each request before the tool runs. It has three answers: allow the request, ask a person, or refuse the request.",
-        "Elsewhere, guardrail can also mean a filter on what goes in or comes out. In this course, a guardrail acts before an action. Code that tests the work after it is made is a check. Later lessons show checks.",
+        "Elsewhere, guardrail can also mean a filter on the input or the output. In this course, a guardrail acts before an action. Code that tests the work after the agent makes it is a check. Later lessons show checks.",
       ],
       callout:
-        "A guardrail is a rule that the harness applies before an action. The action goes through, waits for a person, or stops.",
-      changed: [
-        "A guardrail stands before the mail tool",
-        "Requests go through it first",
-      ],
+        "A guardrail is a rule that the harness applies before an action. The action runs, waits for a person, or stops.",
       chapter: "technique",
       id: "a-check-before-the-tool",
       label: "A rule before the tool",
@@ -246,7 +237,7 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "You change a line and approve the draft. Then the mail goes out.",
+          text: "You change a line and approve the draft. Then the harness sends the mail.",
         },
       ],
       callout:
@@ -262,16 +253,57 @@ export default defineLesson({
           {
             label: "Send a mail",
             reading: "waits for you",
+            scene: {
+              put: [
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Guardrail",
+                  note: "asks you",
+                }),
+              ],
+            },
             spot: ["guardrail", "you"],
           },
           {
             label: "Send an urgent mail",
             reading: "waits for you",
+            scene: {
+              put: [
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Guardrail",
+                  note: "still asks",
+                }),
+                model("model", { at: [2, 1], note: "urgent" }),
+                packet("draft", "request", {
+                  label: "urgent draft",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["guardrail", "you"],
           },
           {
             label: "Read the order system",
             reading: "runs immediately",
+            scene: {
+              put: [
+                human("you", { at: [0, 1] }),
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  label: "Guardrail",
+                  note: "allows",
+                  tone: "green",
+                }),
+                link("ask", "you", "harness", {
+                  dashed: true,
+                  label: "approve",
+                }),
+                packet("draft", "request", { label: "read", tone: "green" }),
+              ],
+            },
             spot: ["harness"],
           },
         ],
@@ -279,10 +311,6 @@ export default defineLesson({
         prompt: "The model asks to",
         task: "Pick each request. Find the request that does not wait for you.",
       },
-      changed: [
-        "The request to send stops at the guardrail",
-        "You approve the draft",
-      ],
       chapter: "solution",
       id: "it-asks-first",
       label: "It asks first",
@@ -321,16 +349,12 @@ export default defineLesson({
         },
         {
           at: "form",
-          text: "A guardrail also covers only the routes that you thought of. If the agent can reach a customer by a different route, such as the contact form of a web shop, this guardrail does not see it.",
+          text: "A guardrail also covers only the routes that you know. The agent can reach a customer by a different route, such as the contact form of a web shop. This guardrail does not see that route.",
         },
         "A guardrail that asks you has a price of its own. The next lesson shows it.",
       ],
       callout:
         "Put a guardrail before every route to the thing that you protect, and refuse only what must never happen.",
-      changed: [
-        "A second route to the customer appears",
-        "The guardrail does not stand before it",
-      ],
       lever: {
         goal: {
           found:
@@ -342,15 +366,67 @@ export default defineLesson({
           {
             label: "A web form",
             reading: "no guardrail sees it",
+            scene: {
+              put: [
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  label: "Guardrail",
+                  note: "sees nothing",
+                }),
+              ],
+            },
             spot: ["form"],
           },
           {
             label: "A reply in a chat",
             reading: "no guardrail sees it",
+            scene: {
+              put: [
+                tool("form", {
+                  at: [0, 2],
+                  block: "page",
+                  label: "Web form",
+                }),
+                tool("chat", {
+                  at: [2, 0],
+                  block: "console",
+                  highlight: true,
+                  label: "Chat",
+                  note: "not checked",
+                  tone: "red",
+                }),
+                link("chat-route", "harness", "chat", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("around", "chat-route", { label: "reply", tone: "red" }),
+              ],
+            },
           },
           {
             label: "The mail tool",
             reading: "the guardrail stands before it",
+            scene: {
+              put: [
+                tool("form", {
+                  at: [0, 2],
+                  block: "page",
+                  label: "Web form",
+                }),
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Guardrail",
+                  note: "checks it",
+                  tone: "green",
+                }),
+                link("other", "harness", "form", {
+                  dashed: true,
+                  label: "runs",
+                }),
+                packet("around", "request", { label: "reply", tone: "green" }),
+              ],
+            },
             spot: ["guardrail", "mail"],
           },
         ],
@@ -413,11 +489,10 @@ export default defineLesson({
       body: [
         "An instruction that the model reads is advice: it changes the odds, and it stops nothing. The harness enforces a rule that it applies itself.",
         "A guardrail is a rule that the harness applies before an action. It allows the request, asks a person, or refuses. Put there the few rules that are costly to break.",
-        "Keep advice for style and for rules that are cheap to break. A guardrail that refuses too much stops honest work, and it sees only the routes that you thought of.",
+        "Keep advice for style and for rules that are cheap to break. A guardrail that refuses too much stops honest work, and it sees only the routes that you know.",
       ],
       callout:
-        "Next: a guardrail that asks about everything, and why you stop reading the questions.",
-      changed: [],
+        "Next: a guardrail that asks about everything, and why you no longer read the questions.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

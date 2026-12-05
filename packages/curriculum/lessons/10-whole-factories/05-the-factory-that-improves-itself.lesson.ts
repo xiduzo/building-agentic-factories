@@ -49,7 +49,7 @@ export default defineLesson({
       body: [
         {
           at: "person",
-          text: "The last lesson ended in rot. The plain answer is that people clean. A team reserves a fixed day each week to remove what the agents left behind.",
+          text: "The last lesson ended in rot. The plain answer is that people clean. A team reserves a fixed day each week to remove what the agents left in the code.",
         },
         {
           at: "product",
@@ -58,7 +58,6 @@ export default defineLesson({
       ],
       callout:
         "Work arrives at machine speed. People cannot tidy it at human speed.",
-      changed: [],
       chapter: "problem",
       id: "cleanup-by-hand",
       label: "Cleanup by hand does not scale",
@@ -96,7 +95,6 @@ export default defineLesson({
       ],
       callout:
         "Pay the debt in small amounts all the time, with agents that follow written principles.",
-      changed: ["A cleanup agent opens small fixes on a schedule"],
       chapter: "solution",
       id: "cleanup-agents",
       label: "Cleanup agents",
@@ -148,11 +146,6 @@ export default defineLesson({
       ],
       callout:
         "Let the factory learn through written rules. Keep changes to the factory itself behind a person.",
-      changed: [
-        "A failure at the checks becomes a rule",
-        "Agents propose changes to the factory",
-        "A person applies them",
-      ],
       chapter: "technique",
       id: "failures-become-rules",
       label: "A loop that turns failures into rules",
@@ -167,11 +160,183 @@ export default defineLesson({
         outcome: "Result",
         prompt: "The loop has",
         rules: [
-          { off: [0], reading: "no record of the failure stays" },
-          { off: [1], reading: "the next agent repeats the failure" },
+          {
+            off: [0, 1, 2],
+            reading: "no record of the failure stays",
+            scene: {
+              put: [
+                link("learn", "checks", "rules", {
+                  dashed: true,
+                  label: "failure",
+                }),
+                instructions("rules", {
+                  at: [2, 0],
+                  label: "Rules",
+                  note: "nothing new",
+                  tone: "red",
+                }),
+                link("read", "rules", "builder", {
+                  dashed: true,
+                  label: "reads",
+                }),
+                agent("builder", {
+                  at: [1, 1],
+                  label: "Builder",
+                  note: "repeats it",
+                  tone: "red",
+                }),
+                link("propose", "builder", "factory", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("self-change", "propose", {
+                  label: "own change",
+                  tone: "red",
+                }),
+              ],
+              take: ["rule"],
+            },
+          },
+          {
+            off: [0, 1],
+            on: [2],
+            reading: "no record of the failure stays",
+            scene: {
+              put: [
+                link("learn", "checks", "rules", {
+                  dashed: true,
+                  label: "failure",
+                }),
+                instructions("rules", {
+                  at: [2, 0],
+                  label: "Rules",
+                  note: "nothing new",
+                  tone: "red",
+                }),
+                link("read", "rules", "builder", {
+                  dashed: true,
+                  label: "reads",
+                }),
+                agent("builder", {
+                  at: [1, 1],
+                  label: "Builder",
+                  note: "repeats it",
+                  tone: "red",
+                }),
+              ],
+              take: ["rule"],
+            },
+          },
+          {
+            off: [0, 2],
+            on: [1],
+            reading: "no record of the failure stays",
+            scene: {
+              put: [
+                link("learn", "checks", "rules", {
+                  dashed: true,
+                  label: "failure",
+                }),
+                instructions("rules", {
+                  at: [2, 0],
+                  label: "Rules",
+                  note: "nothing new",
+                  tone: "red",
+                }),
+                link("propose", "builder", "factory", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("self-change", "propose", {
+                  label: "own change",
+                  tone: "red",
+                }),
+              ],
+              take: ["rule"],
+            },
+          },
+          {
+            off: [0],
+            on: [1, 2],
+            reading: "no record of the failure stays",
+            scene: {
+              put: [
+                link("learn", "checks", "rules", {
+                  dashed: true,
+                  label: "failure",
+                }),
+                instructions("rules", {
+                  at: [2, 0],
+                  label: "Rules",
+                  note: "nothing new",
+                  tone: "red",
+                }),
+              ],
+              take: ["rule"],
+            },
+          },
+          {
+            off: [1, 2],
+            on: [0],
+            reading: "the next agent repeats the failure",
+            scene: {
+              put: [
+                link("read", "rules", "builder", {
+                  dashed: true,
+                  label: "reads",
+                }),
+                agent("builder", {
+                  at: [1, 1],
+                  label: "Builder",
+                  note: "repeats it",
+                  tone: "red",
+                }),
+                link("propose", "builder", "factory", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("self-change", "propose", {
+                  label: "own change",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "the next agent repeats the failure",
+            scene: {
+              put: [
+                link("read", "rules", "builder", {
+                  dashed: true,
+                  label: "reads",
+                }),
+                agent("builder", {
+                  at: [1, 1],
+                  label: "Builder",
+                  note: "repeats it",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
           {
             off: [2],
+            on: [0, 1],
             reading: "the factory changes itself, and no person approves",
+            scene: {
+              put: [
+                link("propose", "builder", "factory", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                packet("self-change", "propose", {
+                  label: "own change",
+                  tone: "red",
+                }),
+              ],
+            },
           },
         ],
         switches: [
@@ -190,7 +355,7 @@ export default defineLesson({
           "Run each task two times",
         ],
         question:
-          "The same kind of failure comes back in new tasks. How can the factory stop the repeat, when no person explains it each time?",
+          "The same kind of failure occurs again in new tasks. How can the factory stop the repeat, when no person explains it each time?",
         right: 1,
       },
       scene: scene(
@@ -208,7 +373,7 @@ export default defineLesson({
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         script("factory", { at: [1, 0], label: "Factory scripts" }),
-        check("checks", { at: [2, 1], label: "Checks" }),
+        check("checks", { note: "new rule", at: [2, 1], label: "Checks" }),
         repository("product", { at: [3, 1], block: "page", label: "Product" }),
         agent("cleaner", { at: [3, 2], label: "Cleanup agent", tone: "green" }),
         link("work", "person", "builder", { label: "work" }),
@@ -233,15 +398,11 @@ export default defineLesson({
           at: "person",
           text: `The rules collect, and so do the proposals. In that study the proposals for each delivered task went ${fact("m10.proposals-per-task")}, from the first project to the last. A person decides on each.`,
         },
-        "The author calls this a description, not a proven cause. And no proposal got a rejection, while many stayed open.",
+        "The author calls this a description, not a proven cause. And nobody rejected a proposal, while many stayed open.",
         "You met a person who approves everything. That was approval fatigue.",
       ],
       callout:
         "A loop that asks a person about each improvement moves the bottleneck back to the person.",
-      changed: [
-        "Proposals collect at the person",
-        "The person rejects nothing",
-      ],
       chapter: "trade-off",
       id: "the-load-on-people-rises",
       label: "The load on people rises",
@@ -256,6 +417,38 @@ export default defineLesson({
         outcome: "Proposals that a person must decide on",
         prompt: "The factory delivers {{value}} tasks.",
         readings: [1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12],
+        follow: { note: "{{value}} to decide", part: "person" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              human("person", {
+                at: [0, 1],
+                block: "team",
+                highlight: true,
+                label: "People",
+                tone: "amber",
+              }),
+              packet("ask", "propose", { label: "a proposal", tone: "amber" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              human("person", {
+                at: [0, 1],
+                block: "team",
+                highlight: true,
+                label: "People",
+                tone: "red",
+              }),
+              packet("ask", "propose", {
+                label: "another proposal",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 2,
         task: "The numbers are an example: one and a half proposals for each delivered task. Deliver as many tasks as you can. Look at the load on the person.",
       },
@@ -271,7 +464,7 @@ export default defineLesson({
         instructions("rules", {
           at: [2, 0],
           label: "Rules",
-          note: "piling up",
+          note: "more each week",
           tone: "amber",
         }),
         agent("builder", { at: [1, 1], label: "Builder" }),
@@ -306,13 +499,9 @@ export default defineLesson({
       ],
       callout:
         "A factory cannot be the only judge of its own checks. Bring a tester from outside.",
-      changed: [
-        "The checks of the factory have faults that it cannot see",
-        "An outside tester tests the checks",
-      ],
       chapter: "problem",
       id: "its-own-checks-miss",
-      label: "The factory's own checks miss their own faults",
+      label: "The checks of the factory miss their own faults",
       predict: {
         answer: `The independent agent. The harness of the factory found ${fact("m10.own-harness-found")}. The independent agent found ${fact("m10.independent-found")}. A tester from inside has the blind spots of the factory.`,
         options: [
@@ -367,7 +556,7 @@ export default defineLesson({
           at: "judge",
           text: "Some loops tune the prompt of an agent by themselves. A judge agent scores the work. An agent looks for the cause of low scores and proposes an edit. The edit with the best score wins.",
         },
-        `Thus the loop is only as good as its judge. One team compared its judge with human reviews. Agreement was ${fact("m10.judge-agreement")}. The judge saw good work well and told weak work apart badly.`,
+        `Thus the loop is only as good as its judge. One team compared its judge with human reviews. Agreement was ${fact("m10.judge-agreement")}. The judge recognized good work well, and weak work badly.`,
         {
           at: "person",
           text: "The team repaired the rubric, not only the model. A person still reviews each edit before it ships. This course found no controlled test that shows a gain from such a loop. Keep it under unproven.",
@@ -375,7 +564,6 @@ export default defineLesson({
       ],
       callout:
         "Rate the judge against people before you trust a loop that tunes itself to that judge.",
-      changed: ["A model judge scores the work", "People rate the judge"],
       chapter: "problem",
       id: "rate-the-judge",
       label: "Rate the judge before you trust the loop",
@@ -436,7 +624,7 @@ export default defineLesson({
       body: [
         {
           at: "cleaner",
-          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, rules, and changes to the factory that a person approves. Each rests on the own report of one team or one author.",
+          text: "Now sort the drawing by what supports each part. Green is documented practice: cleanup agents, rules, and changes to the factory that a person approves. Each rests on a report by one team or one author about its own work.",
         },
         {
           at: "watcher",
@@ -449,11 +637,6 @@ export default defineLesson({
       ],
       callout:
         "Before you copy a design, ask which of the three it is: practice, claim or guess.",
-      changed: [
-        "Green: documented practice",
-        "Amber: a claim of vendors",
-        "Red: speculation",
-      ],
       chapter: "insight",
       id: "three-kinds-of-claim",
       label: "Three kinds of claim",
@@ -535,7 +718,6 @@ export default defineLesson({
       ],
       callout:
         "Unproven means that nobody showed that it works. It does not mean that it never will.",
-      changed: ["Look at the part that picks its own work"],
       chapter: "insight",
       id: "picking-its-own-work",
       label: "A factory that picks its own work is unproven",
@@ -594,12 +776,11 @@ export default defineLesson({
     {
       body: [
         "Cleanup agents and a loop from failure to rule are real, in the reports of the few who operate them. Both keep a person who approves, and the load on that person grows.",
-        "The own checks of a factory miss their own faults, and an independent tester finds them. Rate a judge against people before a loop tunes to it. A factory that picks its own work is unproven.",
-        "One thing held across the whole course. To make work became cheap, and to prove it stayed hard. So put each rule where its risk needs it: advice, guardrail, check, judge or a person.",
+        "The checks of a factory miss their own faults, and an independent tester finds them. Rate a judge against people before a loop tunes to it. A factory that picks its own work is unproven.",
+        "One thing held across the whole course. Work became cheap to make, and it stayed hard to prove. So put each rule where its risk needs it: advice, guardrail, check, judge or a person.",
       ],
       callout:
         "Keep the judge out of the reach of the builder. Read what a mistake would make costly. Keep a named person responsible. That is the course.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -631,7 +812,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Cleanup agents and a loop from failure to rule: what is practice, what is claimed and what is a guess",
+    "Cleanup agents and a loop from failure to rule: what is practice, what is a claim and what is a guess",
   title: "The factory that improves itself, and what is unproven",
   volatility: "fast",
 });

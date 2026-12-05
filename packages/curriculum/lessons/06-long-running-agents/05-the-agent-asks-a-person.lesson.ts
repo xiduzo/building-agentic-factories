@@ -33,11 +33,11 @@ export default defineLesson({
     },
     {
       answer:
-        "The person stops reading. Ask rarely, gather the questions and offer options. Otherwise decide, and write down why.",
+        "The person no longer reads the questions. Ask rarely, gather the questions and offer options. Otherwise decide, and record why.",
       options: [
         "The answers become better",
         "The agent becomes faster",
-        "The person stops reading the questions",
+        "The person no longer reads the questions",
       ],
       question:
         "An agent asks a person about each small doubt. What goes wrong?",
@@ -60,7 +60,6 @@ export default defineLesson({
       ],
       callout:
         "An unattended agent meets questions that only a person can answer.",
-      changed: [],
       chapter: "setup",
       id: "a-question-at-night",
       label: "A question with nobody there",
@@ -89,7 +88,7 @@ export default defineLesson({
       body: [
         {
           at: "out",
-          text: "In the morning, the claim is approved. The change uses one reading of the product rule. The letter states a salary. Each guess looks as finished as the work around it.",
+          text: "In the morning, you find an approved claim. The change uses one reading of the product rule. The letter states a salary. Each guess looks as finished as the work around it.",
         },
         {
           at: "agent",
@@ -99,7 +98,6 @@ export default defineLesson({
       ],
       callout:
         "A guess looks as finished as the rest of the work. You find it only when it causes harm.",
-      changed: ["Three results hold a guess", "Nothing marks them"],
       chapter: "problem",
       id: "it-guesses",
       label: "It guesses, and the guess looks finished",
@@ -147,15 +145,11 @@ export default defineLesson({
         },
         {
           at: "agent",
-          text: `An exit changes what an agent does. As in the lesson on the agent that edited the test: in one study, an option to flag a task for a person cut the cheating of one model ${fact("m05.gaming.with-flag-tool")}.`,
+          text: `An exit changes what an agent does. You saw this in the lesson on the agent that edited the test. In one study, an option to flag a task for a person cut the cheating of one model ${fact("m05.gaming.with-flag-tool")}.`,
         },
         "A question is now a normal tool call, as a search or a save is. It is not a failure.",
       ],
       callout: "Give the agent a third way out: a tool that asks a person.",
-      changed: [
-        "A tool to ask a person appears",
-        "A person receives the question",
-      ],
       chapter: "technique",
       id: "a-tool-to-ask",
       label: "A tool to ask a person",
@@ -197,18 +191,13 @@ export default defineLesson({
       ],
       callout:
         "Save the state, mark the task as waiting for a person, and stop. The answer starts the run again where it stopped.",
-      changed: [
-        "The run saves its state",
-        "Three tasks wait for a person",
-        "The answer starts the run again",
-      ],
       chapter: "technique",
       id: "save-wait-resume",
       label: "Save, wait, continue",
       lever: {
         goal: {
           found:
-            "With all three, the run uses no window while it waits, no agent takes the task, and the work so far is kept. The answer starts it again where it stopped.",
+            "With all three, the run uses no window while it waits, no agent takes the task, and the saved state keeps the work so far. The answer starts it again where it stopped.",
           reading: "continues where it stopped, hours later",
         },
         kind: "switches",
@@ -218,15 +207,91 @@ export default defineLesson({
         rules: [
           {
             off: [2],
-            reading: "kept the run open for hours, and it timed out",
+            reading: "held the run open for hours, past its time limit",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 0],
+                  label: "Context",
+                  level: 0.9,
+                  note: "held open",
+                  tone: "red",
+                }),
+                agent("agent", {
+                  at: [2, 1],
+                  note: "out of time",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [0],
             reading: "starts again from nothing",
+            scene: {
+              put: [
+                repository("state", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Saved state",
+                  note: "empty",
+                  tone: "red",
+                }),
+                link("resume", "state", "agent", {
+                  dashed: true,
+                  label: "continues",
+                }),
+                agent("agent", {
+                  at: [2, 1],
+                  note: "from nothing",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             off: [1],
             reading: "is done already: another agent took it and guessed",
+            scene: {
+              put: [
+                queue("tasks", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Task graph",
+                  level: 0.4,
+                  note: "looks ready",
+                  tone: "red",
+                }),
+                packet("guess", "ret", { label: "a guess", tone: "red" }),
+                repository("out", {
+                  at: [4, 1],
+                  block: "ledger",
+                  label: "Results",
+                  note: "a guess",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 1, 2],
+            reading: "continues where it stopped, hours later",
+            scene: {
+              put: [
+                repository("state", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Saved state",
+                  note: "work kept",
+                  tone: "green",
+                }),
+                agent("agent", {
+                  at: [2, 1],
+                  note: "continues",
+                  tone: "green",
+                }),
+              ],
+            },
           },
         ],
         switches: [
@@ -272,17 +337,16 @@ export default defineLesson({
       body: [
         {
           at: "rules",
-          text: "Write down when the agent must ask. Three rules cover most cases: before an action with high risk, when information is missing, and after a fixed number of failed tries.",
+          text: "Write the cases in which the agent must ask. Three rules cover most cases: before an action with high risk, when information is missing, and after a fixed number of failed tries.",
         },
         {
           at: "agent",
-          text: "High risk is the top of the ladder of permissions: a payment, a send to the whole list, a change that you cannot undo. Outside the rules, the agent decides and writes down why.",
+          text: "High risk is the top of the ladder of permissions: a payment, a send to the whole list, a change that you cannot undo. Outside the rules, the agent decides and records why.",
         },
         "A rule in a file is advice. So the harness also stops a tool with high risk until a person approves the call.",
       ],
       callout:
-        "Ask before high risk, when information is missing, and after a fixed number of failed tries. Otherwise decide, and write down why.",
-      changed: ["Rules for when to ask appear"],
+        "Ask before high risk, when information is missing, and after a fixed number of failed tries. Otherwise decide, and record why.",
       chapter: "technique",
       id: "when-to-ask",
       label: "Three rules for when to ask",
@@ -297,21 +361,64 @@ export default defineLesson({
           {
             label: "Payment over the limit",
             reading: "ask first: the risk is high",
+            scene: {
+              put: [
+                packet("case", "q", { label: "payment", tone: "amber" }),
+                human("person", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Person",
+                  note: "approves",
+                }),
+              ],
+            },
             spot: ["rules"],
           },
           {
             label: "A claim with no receipt",
             reading: "ask: information is missing",
+            scene: {
+              put: [
+                packet("case", "q", { label: "no receipt", tone: "amber" }),
+                human("person", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Person",
+                  note: "finds it",
+                }),
+              ],
+            },
             spot: ["tasks"],
           },
           {
             label: "A third failed try",
-            reading: "ask: the tries are used up",
+            reading: "ask: no tries are left",
+            scene: {
+              put: [
+                packet("case", "q", { label: "third failure", tone: "amber" }),
+                agent("agent", {
+                  at: [2, 1],
+                  note: "no tries left",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["agent"],
           },
           {
             label: "A typo in a draft",
             reading: "continue, and note it",
+            scene: {
+              put: [
+                packet("case", "ret", { label: "typo fixed", tone: "green" }),
+                agent("agent", {
+                  at: [2, 1],
+                  note: "decides, notes",
+                  tone: "green",
+                }),
+                link("q", "agent", "ask", { dashed: true, label: "asks" }),
+              ],
+            },
             spot: ["out"],
           },
         ],
@@ -368,11 +475,6 @@ export default defineLesson({
       ],
       callout:
         "A designed pause costs a few hours of waiting. A guess that ships costs more, and you find it later.",
-      changed: [
-        "One message holds three questions",
-        "The three tasks continue and close",
-        "No guess shipped",
-      ],
       chapter: "solution",
       id: "the-next-night",
       label: "The next night",
@@ -384,9 +486,95 @@ export default defineLesson({
         },
         kind: "dial",
         min: 0,
-        outcome: "Minutes of the person's time each night",
+        outcome: "Minutes that the person spends each night",
         prompt: "The agent acts alone at a confidence of {{value}} or more.",
         readings: [160, 160, 142, 124, 88, 72, 56, 42, 52, 70, 80],
+        scenes: [
+          {
+            from: 0,
+            put: [
+              agent("agent", { at: [2, 1], note: "acts alone" }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "wrong actions",
+                tone: "red",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "repairs",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              agent("agent", { at: [2, 1], note: "acts often" }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "some wrong",
+                tone: "amber",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "repairs some",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 7,
+            put: [
+              agent("agent", {
+                at: [2, 1],
+                note: "asks if unclear",
+                tone: "green",
+              }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "no guesses",
+                tone: "green",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "one message",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 8,
+            put: [
+              agent("agent", { at: [2, 1], note: "asks often" }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "no guesses",
+                tone: "green",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "many questions",
+                tone: "amber",
+              }),
+            ],
+          },
+        ],
         start: 0,
         task: "The numbers are an example. The agent gives each task a confidence from zero to ten. Below the threshold it asks, and above it acts. A wrong action costs much more time than a question. Find the cheapest threshold.",
       },
@@ -452,8 +640,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Ask rarely, gather the questions, and offer options. A question that is quick to answer keeps the person reading.",
-      changed: ["The person gets questions all day"],
+        "Ask rarely, gather the questions, and offer options. A question that is quick to answer keeps the attention of the person.",
       chapter: "trade-off",
       id: "each-question-interrupts",
       label: "Each question interrupts a person",
@@ -479,6 +666,95 @@ export default defineLesson({
           "eight questions, you skim, three wrong results ship",
           "nine questions, you skim, four wrong results ship",
           "ten questions, you skim, four wrong results ship",
+        ],
+        scenes: [
+          {
+            from: 0,
+            put: [
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "never asked",
+              }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "guesses ship",
+                tone: "red",
+              }),
+            ],
+            take: ["many"],
+          },
+          {
+            from: 1,
+            put: [
+              packet("many", "send", {
+                label: "a few questions",
+                tone: "amber",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "reads each",
+              }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "fewer guesses",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              packet("many", "send", {
+                label: "four questions",
+                tone: "green",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "reads each",
+                tone: "green",
+              }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "one wrong",
+                tone: "green",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              packet("many", "send", {
+                label: "question after question",
+                tone: "red",
+              }),
+              human("person", {
+                at: [3, 2],
+                highlight: true,
+                label: "Person",
+                note: "skims",
+                tone: "red",
+              }),
+              repository("out", {
+                at: [4, 1],
+                block: "ledger",
+                label: "Results",
+                note: "wrong answers",
+                tone: "red",
+              }),
+            ],
+          },
         ],
         start: 0,
         task: "The numbers are an example. The agent asks about the cases with the most risk first. Change how often it asks. Find the setting with the fewest wrong results that ship.",
@@ -539,7 +815,6 @@ export default defineLesson({
       ],
       callout:
         "Next: several agents at once, and the limit of your own attention.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

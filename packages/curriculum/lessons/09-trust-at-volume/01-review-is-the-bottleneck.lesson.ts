@@ -30,7 +30,7 @@ export default defineLesson({
         "They look the same. That is why a full review queue gives approvals that mean little.",
       options: [
         "The careful one has a longer comment",
-        "The quick one is marked",
+        "The record marks the quick one",
         "It does not: they look the same",
       ],
       question:
@@ -50,10 +50,9 @@ export default defineLesson({
       ],
       callout:
         "In a review, a person who knows the system reads a change before it ships.",
-      changed: [],
       chapter: "setup",
       id: "two-reviewers-keep-up",
-      label: "Two reviewers keep up",
+      label: "Two reviewers read all changes",
       scene: scene(
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("line", { at: [1, 1], label: "The line" }),
@@ -86,10 +85,6 @@ export default defineLesson({
       ],
       callout:
         "The line became faster. The people who read its output did not.",
-      changed: [
-        "The line opens three times as many changes",
-        "The review queue is almost full",
-      ],
       chapter: "problem",
       id: "the-queue-grows",
       label: "The queue grows",
@@ -99,9 +94,64 @@ export default defineLesson({
             "Six reviewers read all ninety changes. Three times the changes need three times the people who know the system.",
           reading: 0,
         },
+        follow: { part: "waiting" },
         kind: "dial",
         min: 2,
         outcome: "Changes that nobody reads each week",
+        scenes: [
+          {
+            from: 2,
+            put: [
+              human("reviewers", {
+                at: [3, 1],
+                block: "team",
+                label: "Reviewers",
+                note: "too few",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              queue("waiting", {
+                at: [2, 1],
+                highlight: true,
+                label: "Review queue",
+                level: 0.9,
+                note: "shorter",
+              }),
+              human("reviewers", {
+                at: [3, 1],
+                block: "team",
+                label: "Reviewers",
+                note: "busy",
+              }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              queue("waiting", {
+                at: [2, 1],
+                highlight: true,
+                label: "Review queue",
+                level: 0.9,
+                note: "all read",
+                tone: "green",
+              }),
+              human("reviewers", {
+                at: [3, 1],
+                block: "team",
+                highlight: true,
+                label: "Reviewers",
+                note: "read all",
+                tone: "green",
+              }),
+              packet("more", "merge", { label: "read", tone: "green" }),
+            ],
+          },
+        ],
         prompt: "{{value}} reviewers read the changes.",
         readings: [60, 45, 30, 15, 0],
         start: 2,
@@ -140,11 +190,6 @@ export default defineLesson({
       ],
       callout:
         "In the record, an approval after a glance looks the same as an approval after a careful read.",
-      changed: [
-        "Reviewers approve after a glance",
-        "The queue becomes shorter",
-        "Unread changes go into the main code",
-      ],
       chapter: "problem",
       id: "approve-at-a-glance",
       label: "Approve at a glance",
@@ -196,7 +241,6 @@ export default defineLesson({
       ],
       callout:
         "A factory produces only as much trusted work as someone can check.",
-      changed: ["Nothing new in the drawing: look at where the work waits"],
       chapter: "insight",
       id: "reading-is-the-slow-part",
       label: "Reading is the slow part",
@@ -211,16 +255,72 @@ export default defineLesson({
           {
             label: "More agents",
             reading: "a longer queue, or reviewers who skim",
+            scene: {
+              put: [
+                agent("line", {
+                  at: [1, 1],
+                  label: "The line",
+                  note: "more agents",
+                }),
+                queue("waiting", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Review queue",
+                  level: 0.9,
+                  note: "longer",
+                  tone: "red",
+                }),
+                packet("added", "open", { label: "more", tone: "red" }),
+              ],
+            },
             spot: ["line"],
           },
           {
             label: "A faster line",
             reading: "a longer queue, or reviewers who skim",
+            scene: {
+              put: [
+                agent("line", {
+                  at: [1, 1],
+                  label: "The line",
+                  note: "faster",
+                }),
+                human("reviewers", {
+                  at: [3, 1],
+                  block: "team",
+                  highlight: true,
+                  label: "Reviewers",
+                  note: "skim",
+                  tone: "red",
+                }),
+                packet("added", "merge", { label: "unread", tone: "red" }),
+              ],
+            },
             spot: ["line"],
           },
           {
             label: "More review attention",
             reading: "more checked work",
+            scene: {
+              put: [
+                queue("waiting", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Review queue",
+                  level: 0.2,
+                  note: "moves",
+                }),
+                human("reviewers", {
+                  at: [3, 1],
+                  block: "team",
+                  highlight: true,
+                  label: "Reviewers",
+                  note: "more attention",
+                  tone: "green",
+                }),
+                packet("added", "merge", { label: "checked", tone: "green" }),
+              ],
+            },
             spot: ["reviewers"],
           },
         ],
@@ -271,10 +371,6 @@ export default defineLesson({
       ],
       callout:
         "A reviewer agent reads each change, immediately, each time. A person cannot do that.",
-      changed: [
-        "A reviewer agent reads each change first",
-        "Its findings go to the reviewers",
-      ],
       chapter: "technique",
       id: "an-agent-reads-first",
       label: "An agent reads first",
@@ -324,15 +420,11 @@ export default defineLesson({
         `In the test of one seller, the best tool found ${fact("m09.reviewer-recall")} of the known problems. That tool was the tool of the seller. Most published tests of this type come from sellers.`,
         {
           at: "main",
-          text: "At volume, that gap costs more. If the agent approves alone, each problem that it did not find goes into the main code. Ninety changes each week give many such problems.",
+          text: "At volume, that gap costs more. If the agent approves alone, each problem that it did not find enters the main code. Ninety changes each week give many such problems.",
         },
       ],
       callout:
         "A reviewer agent removes part of the problems. A person still reads what stays.",
-      changed: [
-        "The reviewer agent approves alone",
-        "A problem that it did not find goes into the main code",
-      ],
       chapter: "trade-off",
       id: "a-filter-not-a-gate",
       label: "A filter, not the final word",
@@ -387,10 +479,6 @@ export default defineLesson({
       ],
       callout:
         "Checks can lie. Each later layer tests the claims of the layer before it: first the reviewer agent, then a person.",
-      changed: [
-        "The tests pass for wrong code",
-        "A green change reaches the reviewers",
-      ],
       chapter: "problem",
       id: "checks-can-lie",
       label: "Checks can lie",
@@ -446,16 +534,11 @@ export default defineLesson({
         },
         {
           at: "reviewers",
-          text: "The reviewers still release each send. A mail with no finding can still be wrong for the brand.",
+          text: "The reviewers still release each mail. A mail with no finding can still be wrong for the brand.",
         },
       ],
       callout:
         "Code, mails or invoices: when agents make the work, the people who read it set the pace.",
-      changed: [
-        "The line drafts campaign mails",
-        "A brand-check agent reads each mail first",
-        "Two brand reviewers release the sends",
-      ],
       chapter: "insight",
       id: "the-same-queue-for-mails",
       label: "The same queue for campaign mails",
@@ -468,7 +551,7 @@ export default defineLesson({
           "Sending the mails",
         ],
         question:
-          "An agent drafts ninety campaign mails each week. Two brand reviewers must read each mail before it goes out. Which part is slow?",
+          "An agent drafts ninety campaign mails each week. Two brand reviewers must read each mail before it goes to the list. Which part is slow?",
         right: 1,
       },
       scene: scene(
@@ -515,10 +598,6 @@ export default defineLesson({
       ],
       callout:
         "Ask what proof a change needs. Agents can take more of the checking. Understanding stays with people.",
-      changed: [
-        "The reviewer agent takes more of the checking",
-        "The reviewers read where proof needs a person",
-      ],
       chapter: "insight",
       id: "what-proof-does-it-need",
       label: "What proof does this change need?",
@@ -533,21 +612,67 @@ export default defineLesson({
           {
             label: "The refund rule",
             reading: "a careful read by a person",
+            scene: {
+              put: [
+                link("review", "waiting", "reviewers", {
+                  highlight: true,
+                  label: "review",
+                }),
+                packet("change", "review", { label: "refund", tone: "red" }),
+              ],
+            },
             spot: ["reviewers"],
           },
           {
             label: "The sign-in page",
             reading: "a careful read by a person",
+            scene: {
+              put: [
+                link("review", "waiting", "reviewers", {
+                  highlight: true,
+                  label: "review",
+                }),
+                packet("change", "review", { label: "sign-in", tone: "red" }),
+              ],
+            },
             spot: ["reviewers"],
           },
           {
             label: "A spelling fix",
             reading: "green checks and an agent",
+            scene: {
+              put: [
+                link("review", "waiting", "reviewers", {
+                  dashed: true,
+                  label: "review",
+                }),
+                link("first", "waiting", "checker", {
+                  highlight: true,
+                  label: "first read",
+                }),
+                packet("change", "first", {
+                  label: "spelling fix",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["checker"],
           },
           {
             label: "A delete of old data",
             reading: "a careful read by a person",
+            scene: {
+              put: [
+                link("review", "waiting", "reviewers", {
+                  highlight: true,
+                  label: "review",
+                }),
+                packet("change", "review", {
+                  label: "data delete",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["reviewers"],
           },
         ],
@@ -589,8 +714,7 @@ export default defineLesson({
         "It does not replace the person. Checks can lie, and understanding stays with people. Ask what proof each change needs, and give human attention there.",
       ],
       callout:
-        "Next: review by consequence. Some work needs a person. Other work can go through on evidence.",
-      changed: [],
+        "Next: review by consequence. Some work needs a person. Other work can pass on evidence.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

@@ -1,6 +1,7 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  check,
   contextWindow,
   human,
   instructions,
@@ -46,7 +47,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "In the lesson on who says done, rung four was a reviewer that did not do the work. The builder reads its work through its own reasons, and grades it too kindly.",
+        "In the lesson on who says done, rung four was a reviewer that did not do the work. The builder knows its own reasons for the work, so it grades the work too kindly.",
         {
           at: "rinput",
           text: "So you start a second agent as the reviewer. Its context holds the change and the spec, and nothing of the talk that made the work. It can read the change, but it cannot edit it.",
@@ -55,7 +56,6 @@ export default defineLesson({
       ],
       callout:
         "A reviewer with a fresh context sees more. New here: the findings that are not real, and what its silence means.",
-      changed: [],
       chapter: "setup",
       id: "a-reviewer-that-was-not-there",
       label: "Rung four, in practice",
@@ -108,10 +108,6 @@ export default defineLesson({
       ],
       callout:
         "The reviewer runs on the same model as the builder. The difference is what its context window holds.",
-      changed: [
-        "The reviewer reports a finding to you",
-        "The finding is a real problem",
-      ],
       chapter: "solution",
       id: "it-finds-what-the-builder-missed",
       label: "It finds what the builder missed",
@@ -160,10 +156,6 @@ export default defineLesson({
       ],
       callout:
         "A reviewer that you ask for problems gives problems. Some are real. A fix for the others makes the work worse.",
-      changed: [
-        "The report holds ten findings",
-        "Nine of them are not problems",
-      ],
       chapter: "problem",
       id: "nine-findings-that-are-not-problems",
       label: "And nine findings that are not problems",
@@ -226,10 +218,6 @@ export default defineLesson({
       ],
       callout:
         "Tell the reviewer what a finding is: a gap between the work and the spec.",
-      changed: [
-        "The reviewer checks against the spec only",
-        "The report is short",
-      ],
       chapter: "technique",
       id: "ask-only-for-real-gaps",
       label: "Ask only for real gaps",
@@ -241,9 +229,71 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Find problems", reading: 9 },
-          { label: "Find gaps with the spec", reading: 1, spot: ["spec"] },
-          { label: "Gaps, then test each one", reading: 0, spot: ["spec"] },
+          {
+            label: "Find problems",
+            reading: 9,
+            scene: {
+              put: [
+                agent("reviewer", {
+                  at: [2, 3],
+                  label: "Reviewer",
+                  note: "finds a lot",
+                  tone: "red",
+                }),
+                link("against", "spec", "rinput", {
+                  dashed: true,
+                  label: "the spec",
+                }),
+                packet("found", "findings", {
+                  label: "mostly not real",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Find gaps with the spec",
+            reading: 1,
+            scene: {
+              put: [
+                agent("reviewer", {
+                  at: [2, 3],
+                  label: "Reviewer",
+                  note: "gaps only",
+                  tone: "amber",
+                }),
+                packet("found", "findings", {
+                  label: "one not real",
+                  tone: "amber",
+                }),
+              ],
+            },
+            spot: ["spec"],
+          },
+          {
+            label: "Gaps, then test each one",
+            reading: 0,
+            scene: {
+              put: [
+                agent("reviewer", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Reviewer",
+                  note: "tests each one",
+                  tone: "green",
+                }),
+                link("findings", "reviewer", "you", {
+                  highlight: true,
+                  label: "findings",
+                }),
+                packet("found", "findings", {
+                  label: "real gaps",
+                  tone: "green",
+                }),
+              ],
+            },
+            spot: ["spec"],
+          },
         ],
         outcome: "Findings that are not problems",
         prompt: "You tell the reviewer",
@@ -297,22 +347,17 @@ export default defineLesson({
         },
         {
           at: "reviewer",
-          text: "It finds one real gap: the policy gives fewer days of leave than the law. Without the request for gaps only, it would also suggest warmer words and a new section.",
+          text: "It finds one real gap: the policy gives fewer days of leave than the law. Without the request for gaps only, it also suggests warmer words and a new section.",
         },
       ],
       callout:
         "A finding is a gap between the work and its spec. The spec can be a test, a law or a brief.",
-      changed: [
-        "The work is now an HR policy",
-        "The spec is the law",
-        "The reviewer finds one real gap",
-      ],
       chapter: "technique",
       id: "a-policy-against-the-law",
       label: "The same reviewer for an HR policy",
       predict: {
         answer:
-          "The law and the company rules. A finding is a gap between the work and its spec. The chat would carry the reasons of the writer, and only the policy gives nothing to compare with.",
+          "The law and the company rules. A finding is a gap between the work and its spec. The chat carries the reasons of the writer. The policy alone gives nothing to compare with.",
         options: [
           "The law and the company rules",
           "The chat in which HR wrote the policy",
@@ -389,38 +434,163 @@ export default defineLesson({
       ],
       callout:
         "A reviewer catches some problems and misses others. Use it as a filter. Do not let its silence decide.",
-      changed: [
-        "The reviewer finds nothing more",
-        "A problem is still in the change",
-        "You still decide",
-      ],
       chapter: "trade-off",
       id: "a-filter-not-a-gate",
       label: "A filter, not the last word",
       lever: {
         goal: {
           found:
-            "The reviewer removes the problems that it can find. The checks and a person decide what goes in.",
+            "The reviewer removes the problems that it can find. The checks and a person decide what you accept.",
           reading: "the checks and a person, after the filter",
         },
         kind: "switches",
         otherwise: "the checks and a person, with no filter",
         outcome: "What decides",
-        prompt: "Before the change goes in, you use",
+        prompt: "Before you accept the change, you use",
         rules: [
-          { off: [0, 1, 2], reading: "nothing" },
-          { off: [1, 2], reading: "only the silence of the reviewer" },
-          { off: [2], reading: "no person decides" },
-          { off: [1], reading: "no check proves the work" },
+          {
+            off: [0, 1, 2],
+            reading: "nothing",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], note: "not asked" }),
+                repository("change", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Change",
+                  note: "nothing looks",
+                  tone: "red",
+                }),
+              ],
+              take: ["reviewer", "rinput"],
+            },
+          },
+          {
+            off: [1, 2],
+            reading: "only the silence of the reviewer",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], note: "not asked" }),
+                agent("reviewer", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Reviewer",
+                  note: "silence decides",
+                  tone: "red",
+                }),
+                repository("change", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Change",
+                  note: "problem accepted",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [2],
+            reading: "no person decides",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], note: "not asked" }),
+                repository("change", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Change",
+                  note: "no one decides",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            reading: "no check proves the work",
+            scene: {
+              put: [
+                repository("change", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Change",
+                  note: "not proved",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
           {
             on: [0, 1, 2],
             reading: "the checks and a person, after the filter",
+            scene: {
+              put: [
+                check("checks", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Checks",
+                  note: "fails",
+                  tone: "red",
+                }),
+                link("tested", "change", "checks", { label: "to test" }),
+                packet("caught", "tested", { label: "caught", tone: "green" }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            reading: "the checks and a person, with no filter",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "more to read",
+                }),
+              ],
+              take: ["reviewer", "rinput"],
+            },
           },
         ],
         switches: [
-          { label: "The reviewer", on: true },
-          { label: "The checks", on: false },
-          { label: "A person", on: false },
+          {
+            label: "The reviewer",
+            on: true,
+            scene: {
+              put: [
+                link("findings", "reviewer", "you", { label: "findings" }),
+                packet("found", "findings", { label: "no findings" }),
+              ],
+            },
+          },
+          {
+            label: "The checks",
+            on: false,
+            scene: {
+              put: [
+                check("checks", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Checks",
+                  note: "fails",
+                  tone: "red",
+                }),
+                link("tested", "change", "checks", { label: "to test" }),
+              ],
+            },
+          },
+          {
+            label: "A person",
+            on: false,
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "still decides",
+                }),
+              ],
+            },
+          },
         ],
         task: "The reviewer found nothing, and one problem is still in the change. Find the setup in which the reviewer helps and its silence does not decide.",
       },
@@ -478,21 +648,20 @@ export default defineLesson({
         "A ticket shop adds a feature: a customer can give a ticket to a friend. The change is small, and its tests pass. The reviewer reads the change and the spec, and reports no finding.",
         {
           at: "cancel",
-          text: "A week later a customer gives a ticket away, then cancels the old order. The ticket of the friend stops working.",
+          text: "A week later a customer gives a ticket to a friend, then cancels the old order. The ticket of the friend no longer works.",
         },
       ],
       callout:
-        "The change did what the spec asked, and the review was honest. A fault still went through.",
-      changed: ["The work is now a ticket shop", "A gift ticket stops working"],
+        "The change did what the spec asked, and the review was honest. A fault still passed.",
       chapter: "problem",
       diagnose: {
         clues: {
           builder: "The builder made what the spec asked.",
           cancel:
-            "This old code did not change, and it was right before. The change now reaches it. Ask which part could have seen that.",
+            "This old code did not change, and it was right before. The change now reaches it. Ask which part could see that.",
           change: "The change does what the spec asks, and its tests pass.",
           reviewer:
-            "The reviewer judged well what it saw. Ask what it was given.",
+            "The reviewer judged well what it saw. Ask what you gave it.",
           spec: "The spec describes the new feature well.",
         },
         fault: "rinput",
@@ -538,7 +707,7 @@ export default defineLesson({
         "Agents fail in three ways. They report work that they did not do. They get a fact wrong. They get the reasoning wrong. Each kind needs its own review.",
         {
           at: "change",
-          text: "For work that the agent reports, ask for proof: the file, its place and a check that runs. For facts, let two agents extract the same data apart. A third compares both with the source and its control total.",
+          text: "For work that the agent reports, ask for proof: the file, its place and a check that runs. For facts, let two agents extract the same data separately. A third compares both with the source and its control total.",
         },
         {
           at: "reviewer",
@@ -547,7 +716,6 @@ export default defineLesson({
       ],
       callout:
         "Match the review to the failure: proof for done, a second extraction for facts, critical readers for reasoning.",
-      changed: ["Three kinds of failure", "A review for each kind"],
       chapter: "technique",
       id: "three-failures-three-reviews",
       label: "Three kinds of failure, three reviews",
@@ -589,7 +757,6 @@ export default defineLesson({
       ],
       callout:
         "Next: read the runs of your agent, then count the kinds of failure before you change anything.",
-      changed: [],
       chapter: "recap",
       explain: {
         criteria: [

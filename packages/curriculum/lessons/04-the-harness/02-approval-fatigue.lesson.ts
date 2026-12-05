@@ -22,10 +22,10 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "You approve it without reading. People stop reading a question when the answer is always yes. The dangerous request looks like the harmless ones.",
+        "You approve it, and you do not read it. People no longer read a question when the answer is always yes. The dangerous request looks like the harmless ones.",
       options: [
         "You read it with extra care",
-        "You approve it without reading",
+        "You approve it unread",
         "The harness blocks it",
       ],
       question:
@@ -37,7 +37,7 @@ export default defineLesson({
         "Few questions. A question to a person is only as strong as the attention behind it. Keep that attention for the requests that matter.",
       options: [
         "Few questions, so that the person reads each one",
-        "A question for each action, so that nothing is missed",
+        "A question for each action, so that you miss nothing",
         "No questions at all",
       ],
       question:
@@ -57,7 +57,6 @@ export default defineLesson({
       ],
       callout:
         "A question to a person is the simplest guardrail. It is only as good as the attention of that person.",
-      changed: [],
       chapter: "setup",
       id: "every-action-asks",
       label: "Every action asks",
@@ -89,17 +88,16 @@ export default defineLesson({
       body: [
         {
           at: "you",
-          text: "The task continues. Merge these two records? Yes. Correct this postcode? Yes. After forty prompts, every answer was yes. You stop reading, and you continue to click.",
+          text: "The task continues. Merge these two records? Yes. Correct this postcode? Yes. After forty prompts, every answer was yes. You no longer read, and you continue to click.",
         },
         `One maker of a harness counted: its users approve ${fact("m04.prompts-approved")} of all prompts. In a test, its testers stopped ${fact("m04.humans-caught-early")} of the dangerous commands early in a session, and ${fact("m04.humans-caught-late")} after ${fact("m04.prompts-before-late")} prompts.`,
         {
           at: "prompts",
-          text: "The work also waits for you. When you go away, nothing moves.",
+          text: "The work also waits for you. When you leave, nothing moves.",
         },
       ],
       callout:
-        "People stop reading a question when the answer is always yes. This is approval fatigue.",
-      changed: ["More prompts wait for you", "You approve without reading"],
+        "People no longer read a question when the answer is always yes. This is approval fatigue.",
       predict: {
         answer:
           "You read less with each prompt. When every answer is yes, the next prompt looks like one more yes.",
@@ -114,7 +112,7 @@ export default defineLesson({
       },
       chapter: "problem",
       id: "you-stop-reading",
-      label: "You stop reading",
+      label: "You no longer read",
       scene: scene(
         human("you", {
           at: [0, 1],
@@ -155,7 +153,6 @@ export default defineLesson({
       ],
       callout:
         "The dangerous request looks like the harmless ones. It arrives when you read least.",
-      changed: ["A request to delete arrives", "You approve it unread"],
       predict: {
         answer:
           "You approve it unread. The prompt looks like the forty before it, and you did not read most of those.",
@@ -210,7 +207,6 @@ export default defineLesson({
       ],
       callout:
         "A guardrail that asks a person is only as strong as the attention behind it. Keep your attention for the few requests that matter.",
-      changed: ["Nothing new in the drawing. Look at the part that answers."],
       lever: {
         goal: {
           found:
@@ -219,9 +215,52 @@ export default defineLesson({
         },
         kind: "dial",
         min: 1,
-        outcome: "Prompts you approve unread",
+        outcome: "Prompts that you approve unread",
         prompt: "The guardrail asks you {{value}} times in an hour.",
+        follow: { note: "{{value}} unread", part: "prompts" },
         readings: [0, 0, 0, 0, 1, 2, 3, 4, 5, 6],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "reads each",
+                tone: "green",
+              }),
+              packet("prompt", "show", { label: "read", tone: "green" }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "clicks yes",
+                tone: "amber",
+              }),
+              packet("prompt", "show", { label: "unread", tone: "amber" }),
+            ],
+          },
+          {
+            from: 8,
+            put: [
+              human("you", {
+                at: [0, 1],
+                highlight: true,
+                note: "the weak part",
+                tone: "red",
+              }),
+              link("pass", "guardrail", "orders", {
+                highlight: true,
+                label: "allowed",
+              }),
+              packet("prompt", "show", { label: "unread", tone: "red" }),
+            ],
+          },
+        ],
         start: 10,
         task: "The numbers are an example. Decrease the number of prompts until you read each one. Then add one prompt.",
       },
@@ -257,14 +296,10 @@ export default defineLesson({
           at: "approver",
           text: "Some harnesses add an automatic approver. It is a judge: a second model that passes or fails each request before it runs. It also reads what you asked for.",
         },
-        "The approver allows routine requests. It blocks the requests that look risky: a delete of many things, data that goes out, work outside the task. A blocked request returns to the first model with the reason.",
+        "The approver allows routine requests. It blocks the requests that look risky: a delete of many things, data that leaves, work outside the task. A blocked request returns to the first model with the reason.",
       ],
       callout:
         "An automatic approver does not tire. The last request gets the same care as the first.",
-      changed: [
-        "A judge stands behind the guardrail",
-        "The guardrail asks the judge first",
-      ],
       chapter: "technique",
       id: "a-second-model-reads",
       label: "A second model reads every request",
@@ -285,7 +320,11 @@ export default defineLesson({
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
         harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1] }),
-        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", {
+          note: "asks the judge",
+          at: [1, 2],
+          label: "Guardrail",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         judge("approver", {
           at: [1, 3],
@@ -322,11 +361,6 @@ export default defineLesson({
       ],
       callout:
         "Fewer questions is the aim. A person who gets few questions reads each one.",
-      changed: [
-        "The approver blocks the delete",
-        "One prompt reaches you",
-        "You read it",
-      ],
       chapter: "solution",
       id: "few-prompts",
       label: "Few prompts, and you read them",
@@ -377,10 +411,6 @@ export default defineLesson({
       ],
       callout:
         "An approver decreases the number of questions. It does not make an action safe.",
-      changed: [
-        "Weeks later a risky request looks routine",
-        "The approver allows it",
-      ],
       lever: {
         goal: {
           found:
@@ -392,14 +422,130 @@ export default defineLesson({
         outcome: "The delete",
         prompt: "Layers before the order system",
         rules: [
-          { on: [2], reading: "refused every time" },
-          { on: [1], reading: "blocked most of the time" },
-          { on: [0], reading: "stopped only if you read" },
+          {
+            off: [1],
+            on: [2],
+            reading: "refused every time",
+            scene: {
+              put: [
+                tool("orders", {
+                  at: [2, 2],
+                  block: "table",
+                  label: "Order system",
+                  tone: "green",
+                }),
+                link("pass", "guardrail", "orders", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("bad", "request", { label: "refused", tone: "green" }),
+              ],
+              take: ["approver"],
+            },
+          },
+          {
+            on: [2],
+            reading: "refused every time",
+            scene: {
+              put: [
+                tool("orders", {
+                  at: [2, 2],
+                  block: "table",
+                  label: "Order system",
+                  tone: "green",
+                }),
+                link("pass", "guardrail", "orders", {
+                  dashed: true,
+                  label: "refused",
+                }),
+                packet("bad", "request", { label: "refused", tone: "green" }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "blocked most of the time",
+            scene: {
+              put: [
+                tool("orders", {
+                  at: [2, 2],
+                  block: "table",
+                  label: "Order system",
+                }),
+                judge("approver", {
+                  at: [1, 3],
+                  highlight: true,
+                  label: "Approver",
+                  note: "blocks most",
+                  tone: "amber",
+                }),
+                link("pass", "guardrail", "orders", {
+                  dashed: true,
+                  label: "if allowed",
+                }),
+                packet("bad", "judge", { label: "delete", tone: "amber" }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "stopped only if you read",
+            scene: {
+              put: [
+                tool("orders", {
+                  at: [2, 2],
+                  block: "table",
+                  label: "Order system",
+                  tone: "amber",
+                }),
+                link("wait", "guardrail", "prompts", {
+                  highlight: true,
+                  label: "asks",
+                }),
+                link("pass", "guardrail", "orders", {
+                  dashed: true,
+                  label: "if allowed",
+                }),
+                packet("bad", "wait", { label: "delete?", tone: "amber" }),
+              ],
+              take: ["approver"],
+            },
+          },
+          {
+            off: [0, 1, 2],
+            reading: "it runs",
+            scene: { take: ["approver"] },
+          },
         ],
         switches: [
-          { label: "You approve each action", on: false },
+          {
+            label: "You approve each action",
+            on: false,
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "if you read",
+                }),
+              ],
+            },
+          },
           { label: "An automatic approver", on: true },
-          { label: "A guardrail that refuses", on: false },
+          {
+            label: "A guardrail that refuses",
+            on: false,
+            scene: {
+              put: [
+                guardrail("guardrail", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Guardrail",
+                  note: "refuses deletes",
+                }),
+              ],
+            },
+          },
         ],
         task: "The model asks to delete many customers. Try each layer alone. Find the layer that stops the delete every time.",
       },
@@ -460,24 +606,20 @@ export default defineLesson({
         "Then the team changed only the guidance text: the alarm is a hint, and you must find your own evidence before you agree. More reviewers rejected the false alarms.",
         {
           at: "job",
-          text: "Also ask about the job, not each step. You approve one time: merge doubles and correct addresses in this list. The guardrail compares each action with that job. A delete is not in the job, so it comes back to you.",
+          text: "Also ask about the job, not each step. You approve one time: merge doubles and correct addresses in this list. The guardrail compares each action with that job. A delete is not in the job, so it returns to you.",
         },
       ],
       callout:
         "Approve the job one time, and ask again only when the job changes. Make each question ask for judgment, not for a click.",
-      changed: [
-        "You approve the job, not each step",
-        "The guardrail compares each action with the job",
-      ],
       chapter: "solution",
       id: "approve-the-job",
       label: "Approve the job, not the step",
       predict: {
         answer:
-          "It went down. The reviewers stopped taking the alarm as a decision and looked for evidence. The fix was in the question, not in the model or the people.",
-        options: ["It went down", "It stayed the same", "It went up"],
+          "It decreased. The reviewers no longer took the alarm as a decision, and they searched for evidence. The fix was in the question, not in the model or the people.",
+        options: ["It decreased", "It stayed the same", "It increased"],
         question:
-          "Skilled reviewers upheld many false alarms from a model. The team changed only the guidance text: the alarm is a hint, find your own evidence. What happened to the share of false alarms they upheld?",
+          "Skilled reviewers upheld many false alarms from a model. The team changed only the guidance text: the alarm is a hint, find your own evidence. What happened to the share of false alarms that they upheld?",
         right: 0,
       },
       scene: scene(
@@ -503,7 +645,7 @@ export default defineLesson({
           at: [0, 3],
           block: "checklist",
           highlight: true,
-          label: "The job you approved",
+          label: "The job that you approved",
           tone: "green",
         }),
         link("ask", "you", "harness", { label: "ask" }),
@@ -531,7 +673,6 @@ export default defineLesson({
       ],
       callout:
         "Next: a mail that the agent reads gives it orders, and three abilities together make that dangerous.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -557,7 +698,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why asking a person before every action protects less than it seems",
+    "Why a question to a person before every action protects less than it seems",
   title: "Approval fatigue",
   volatility: "fast",
 });

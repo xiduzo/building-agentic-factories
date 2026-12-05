@@ -20,7 +20,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Fixed steps in code. Give the agent the steps that need judgement. Give code the steps that must always happen.",
+        "Fixed steps in code. Give the agent the steps that need judgment. Give code the steps that must always happen.",
       options: [
         "A stronger model",
         "A reminder in the prompt",
@@ -54,7 +54,6 @@ export default defineLesson({
       ],
       callout:
         "The agent decides each next step. This includes the steps that need no decision.",
-      changed: [],
       chapter: "setup",
       id: "one-agent-does-everything",
       label: "One agent does the whole run",
@@ -76,7 +75,7 @@ export default defineLesson({
       body: [
         {
           at: "write",
-          text: "Read the log of the run. The agent wrote the button in twelve turns. Then it formats, runs a check, corrects a space, runs the check again, pushes, waits and reads the result.",
+          text: "Read the log of the run. The agent writes the button in twelve turns. Then it formats, runs a check, corrects a space, runs the check again, pushes, waits and reads the result.",
         },
         {
           at: "input",
@@ -89,11 +88,6 @@ export default defineLesson({
       ],
       callout:
         "Mechanical work by a model costs a turn each time, and sometimes the model does not do it.",
-      changed: [
-        "Most turns go to formatting, pushing and waiting",
-        "The context fills",
-        "The full checks fail on a formatting error",
-      ],
       chapter: "problem",
       id: "turns-on-mechanical-work",
       label: "Turns spent on mechanical work",
@@ -118,7 +112,7 @@ export default defineLesson({
           note: "failed",
           tone: "red",
         }),
-        human("reviewer", { at: [5, 1], label: "Engineer", note: "waiting" }),
+        human("reviewer", { at: [5, 1], label: "Engineer", note: "waits" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
         link("writes", "write", "input", { label: "writes" }),
@@ -134,7 +128,7 @@ export default defineLesson({
       body: [
         {
           at: "format",
-          text: "This lesson applies the lesson on workflow or agent to a line. Take the mechanical steps away from the agent. Write them as ordinary code: format, run the fast checks, push. A fixed step calls no model.",
+          text: "This lesson applies the lesson on workflow or agent to a line. Remove the mechanical steps from the agent. Write them as ordinary code: format, run the fast checks, push. A fixed step calls no model.",
         },
         {
           at: "fix",
@@ -142,18 +136,14 @@ export default defineLesson({
         },
       ],
       callout:
-        "As in workflow or agent: give the agent the steps that need judgement. Give code the steps that must always happen.",
-      changed: [
-        "Two fixed steps follow the agent",
-        "A second agent step repairs failed checks",
-      ],
+        "As in workflow or agent: give the agent the steps that need judgment. Give code the steps that must always happen.",
       chapter: "technique",
       id: "fixed-steps-in-code",
       label: "Fixed steps in code",
       lever: {
         goal: {
           found:
-            "A repair needs judgement, because each failure is different. The other three steps are the same each time, so code can do them.",
+            "A repair needs judgment, because each failure is different. The other three steps are the same each time, so code can do them.",
           reading: "an agent step: each failure is different",
         },
         kind: "choice",
@@ -161,26 +151,79 @@ export default defineLesson({
           {
             label: "Format the code",
             reading: "a fixed step: it is the same each time",
+            scene: {
+              put: [
+                station("format", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Format, fast checks",
+                  note: "no model",
+                  tone: "green",
+                }),
+                packet("work", "done", { label: "change", tone: "green" }),
+              ],
+            },
             spot: ["format"],
           },
           {
             label: "Push the branch",
             reading: "a fixed step: it is the same each time",
+            scene: {
+              put: [
+                station("send", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Push",
+                  note: "no model",
+                  tone: "green",
+                }),
+                packet("work", "push", { label: "branch", tone: "green" }),
+              ],
+            },
             spot: ["send"],
           },
           {
             label: "Open the pull request",
             reading: "a fixed step: it is the same each time",
+            scene: {
+              put: [
+                link("review", "checks", "reviewer", {
+                  highlight: true,
+                  label: "pull request",
+                }),
+                packet("work", "review", {
+                  label: "opened by code",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             label: "Repair a failed check",
             reading: "an agent step: each failure is different",
+            scene: {
+              put: [
+                agent("fix", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Agent: fix",
+                  note: "needs judgment",
+                  tone: "amber",
+                }),
+                link("failed", "checks", "fix", {
+                  highlight: true,
+                  label: "if failed",
+                }),
+                link("again", "fix", "format", { label: "repaired" }),
+                packet("work", "failed", { label: "new failure", tone: "red" }),
+              ],
+            },
             spot: ["fix"],
           },
         ],
         outcome: "Give it to",
         prompt: "The step is",
-        task: "Pick each step. Find the one step that code cannot do, and think why.",
+        task: "Pick each step. Find the one step that code cannot do, and think about why.",
       },
       predict: {
         answer:
@@ -191,7 +234,7 @@ export default defineLesson({
           "The engineer, before review",
         ],
         question:
-          "To format and to push need no judgement, but each costs a model turn. What can do that work in place of the agent?",
+          "To format and to push need no judgment, but each costs a model turn. What can do that work in place of the agent?",
         right: 1,
       },
       scene: scene(
@@ -241,10 +284,6 @@ export default defineLesson({
       ],
       callout:
         "Each agent step gets a narrow job and a small context. The line carries the work between them.",
-      changed: [
-        "The run needs far fewer turns",
-        "The full checks pass in the second round",
-      ],
       chapter: "solution",
       id: "the-ticket-on-the-line",
       label: "The invoice ticket on the line",
@@ -282,32 +321,27 @@ export default defineLesson({
       body: [
         {
           at: "inbox",
-          text: "That was the first example. Now the second: the supplier invoices from the queue of tickets. Each invoice ticket runs through a line of its own.",
+          text: "That was the first example. Now the second: the supplier invoices from the queue of tickets. Each invoice ticket has a line of its own.",
         },
         {
           at: "match",
-          text: "An agent step reads the invoice and matches its lines to the order. That needs judgement: names, units and lines differ from supplier to supplier.",
+          text: "An agent step reads the invoice and matches its lines to the order. That needs judgment: names, units and lines differ from supplier to supplier.",
         },
         {
           at: "totals",
-          text: "Fixed steps follow. Code checks that the totals add up, files the invoice under its number and puts it in the approval queue. A second agent step starts only if the totals do not add up.",
+          text: "Fixed steps follow. Code checks the totals, files the invoice under its number and puts it in the approval queue. A second agent step starts only if the totals are wrong.",
         },
       ],
       callout:
-        "The same split works outside code. The agent reads what differs each time. Code adds up, files and routes.",
-      changed: [
-        "An invoice ticket enters a line",
-        "An agent step matches, fixed steps check and file",
-        "A second agent step explains a difference",
-      ],
+        "The same split works outside code. The agent reads what differs each time. Code calculates, files and routes.",
       chapter: "insight",
       id: "an-invoice-line",
       label: "The same split for an invoice",
       predict: {
         answer:
-          "The match of the lines to the order. Each supplier writes its lines in a different way, so that needs judgement. To add up, to file and to route are the same each time.",
+          "The match of the lines to the order. Each supplier writes its lines in a different way, so that needs judgment. To check the totals, to file and to route are the same each time.",
         options: [
-          "Check that the totals add up",
+          "Check that the totals are correct",
           "Match the invoice lines to the order",
           "File the invoice under its number",
         ],
@@ -342,7 +376,7 @@ export default defineLesson({
         link("reads", "input", "match", { label: "reads" }),
         link("writes", "match", "input", { label: "writes" }),
         link("matched", "match", "totals", { label: "matched" }),
-        link("adds", "totals", "filing", { label: "adds up" }),
+        link("adds", "totals", "filing", { label: "totals match" }),
         link("differs", "totals", "explain", {
           dashed: true,
           label: "if not",
@@ -360,7 +394,7 @@ export default defineLesson({
       body: [
         {
           at: "fix",
-          text: "But the repair loop has no end of its own. On another ticket the checks fail, the agent repairs, and the checks fail again. Each round costs model turns, machine time and an hour of waiting.",
+          text: "But the repair loop has no end of its own. On another ticket the checks fail, the agent repairs, and the checks fail again. Each round costs model turns, machine time and one more hour.",
         },
         {
           at: "checks",
@@ -369,10 +403,6 @@ export default defineLesson({
       ],
       callout:
         "Put a hard limit on each loop in the line. Each new round costs as much as the first and adds less.",
-      changed: [
-        "The checks fail a second time",
-        "The line stops and gives the branch to a person",
-      ],
       chapter: "technique",
       id: "a-limit-on-check-rounds",
       label: "A hard limit on check rounds",
@@ -395,6 +425,101 @@ export default defineLesson({
           "stopped after six hours, handed to the engineer",
           "stopped after seven hours, handed to the engineer",
           "stopped after eight hours, handed to the engineer",
+        ],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Full checks",
+                note: "one round, stop",
+                tone: "amber",
+              }),
+              agent("fix", {
+                at: [3, 2],
+                label: "Agent: fix",
+                note: "no second try",
+              }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Full checks",
+                note: "two rounds, stop",
+                tone: "amber",
+              }),
+              agent("fix", {
+                at: [3, 2],
+                label: "Agent: fix",
+                note: "no third try",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Full checks",
+                note: "many rounds",
+                tone: "red",
+              }),
+              agent("fix", {
+                at: [3, 2],
+                label: "Agent: fix",
+                note: "tries again",
+              }),
+              human("reviewer", {
+                at: [5, 1],
+                highlight: true,
+                label: "Engineer",
+                note: "waits longer",
+              }),
+              link("again", "fix", "format", {
+                highlight: true,
+                label: "repaired",
+              }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              check("checks", {
+                at: [4, 1],
+                highlight: true,
+                label: "Full checks",
+                note: "hours lost",
+                tone: "red",
+              }),
+              agent("fix", {
+                at: [3, 2],
+                label: "Agent: fix",
+                note: "tries again",
+              }),
+              human("reviewer", {
+                at: [5, 1],
+                highlight: true,
+                label: "Engineer",
+                note: "waits for hours",
+                tone: "red",
+              }),
+              link("again", "fix", "format", {
+                highlight: true,
+                label: "repaired",
+              }),
+              packet("branch", "review", {
+                label: "same failure",
+                tone: "red",
+              }),
+            ],
+          },
         ],
         start: 2,
         task: "The numbers are an example. On this ticket, the checks fail in each round. Increase the limit to its largest value. Find what the limit changes.",
@@ -429,7 +554,7 @@ export default defineLesson({
           at: [5, 1],
           highlight: true,
           label: "Engineer",
-          note: "takes over",
+          note: "takes the branch",
         }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
@@ -441,9 +566,9 @@ export default defineLesson({
         link("again", "fix", "format", { dashed: true, label: "repaired" }),
         link("review", "checks", "reviewer", {
           highlight: true,
-          label: "hands over",
+          label: "transfers",
         }),
-        packet("branch", "review", { label: "still failing", tone: "red" })
+        packet("branch", "review", { label: "fails again", tone: "red" })
       ),
     },
     {
@@ -460,10 +585,6 @@ export default defineLesson({
       ],
       callout:
         "A run that only says failed teaches nothing. A named end state says what to repair in the line.",
-      changed: [
-        "Runs that do not succeed get a named end state",
-        "Only success goes to review",
-      ],
       chapter: "insight",
       id: "named-end-states",
       label: "Every run ends in a named state",
@@ -478,21 +599,96 @@ export default defineLesson({
           {
             label: "the checks passed",
             reading: "success: no repair, the change goes to review",
+            scene: {
+              put: [
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "success",
+                  tone: "green",
+                }),
+                queue("ends", {
+                  at: [5, 2],
+                  highlight: false,
+                  label: "Not shipped",
+                  level: 0.4,
+                  note: "flawed, blocked, manual",
+                }),
+                link("review", "checks", "reviewer", {
+                  highlight: true,
+                  label: "pull request",
+                }),
+                link("stop", "checks", "ends", { label: "ends as" }),
+                packet("state", "review", { label: "success", tone: "green" }),
+              ],
+            },
             spot: ["reviewer"],
           },
           {
             label: "the result was wrong",
             reading: "flawed: write better instructions or add a check",
+            scene: {
+              put: [
+                queue("ends", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Not shipped",
+                  level: 0.4,
+                  note: "flawed",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [1, 0],
+                  label: "Context",
+                  level: 0.3,
+                  note: "better instructions",
+                  tone: "amber",
+                }),
+                packet("state", "stop", { label: "flawed", tone: "red" }),
+              ],
+            },
             spot: ["ends"],
           },
           {
             label: "a login was missing",
             reading: "blocked: give the machine the missing thing",
+            scene: {
+              put: [
+                queue("ends", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Not shipped",
+                  level: 0.4,
+                  note: "blocked",
+                  tone: "amber",
+                }),
+                packet("state", "stop", { label: "no login", tone: "amber" }),
+              ],
+            },
             spot: ["ends"],
           },
           {
             label: "it touches payments",
             reading: "manual: decide if the line you drew is correct",
+            scene: {
+              put: [
+                queue("ends", {
+                  at: [5, 2],
+                  highlight: true,
+                  label: "Not shipped",
+                  level: 0.4,
+                  note: "manual",
+                }),
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "does it by hand",
+                }),
+                packet("state", "stop", { label: "manual" }),
+              ],
+            },
             spot: ["ends"],
           },
         ],
@@ -533,11 +729,11 @@ export default defineLesson({
       body: [
         {
           at: "tracker",
-          text: "Look at the line as two kinds of pressure. Forward pressure starts work: a ticket, an alert or a customer request goes straight into the line, with no person between.",
+          text: "Look at the line as two kinds of pressure. Forward pressure starts work: a ticket, an alert or a customer request enters the line directly, with no person between.",
         },
         {
           at: "checks",
-          text: "Back pressure pushes quality up before a person looks: the checks, a review agent, and lint rules that catch the known bad habits of agents. Each failure goes back into the line, not to the engineer.",
+          text: "Back pressure raises quality before a person looks: the checks, a review agent, and lint rules that catch the known bad habits of agents. Each failure returns to the line, not to the engineer.",
         },
         {
           at: "reviewer",
@@ -545,20 +741,16 @@ export default defineLesson({
         },
       ],
       callout:
-        "Forward pressure feeds the line. Back pressure protects the person at its end. Making work became cheap, and reading it did not.",
-      changed: [
-        "Alerts and requests enter the line directly",
-        "The checks send failures back into the line",
-      ],
+        "Forward pressure feeds the line. Back pressure protects the person at its end. A change became cheap to make, but not cheap to read.",
       chapter: "insight",
       id: "forward-and-back-pressure",
       label: "Forward pressure and back pressure",
       predict: {
         answer:
-          "They pile up at the engineer. Making a change became cheap, but reading it did not. Only back pressure in the line keeps poor changes away from the person.",
+          "They collect at the engineer, and their number grows. A change became cheap to make, but not cheap to read. Only back pressure in the line keeps poor changes away from the person.",
         options: [
           "They wait less",
-          "They pile up at the engineer",
+          "They collect at the engineer",
           "Their number stays the same",
         ],
         question:
@@ -622,11 +814,7 @@ export default defineLesson({
         "The limit also has a price. A run that can pass in a third round goes to a person.",
       ],
       callout:
-        "Fix what is mechanical and must always happen. Leave open what needs judgement. Expect the border to move as models improve.",
-      changed: [
-        "A ticket arrives that does not fit the line",
-        "It ends as manual",
-      ],
+        "Fix what is mechanical and must always happen. Leave open what needs judgment. Expect the border to move as models improve.",
       chapter: "trade-off",
       id: "a-line-fits-what-you-foresaw",
       label: "A line fits only what you foresaw",
@@ -687,13 +875,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A line applies workflow or agent to each step. Code does the steps that are the same each time. Agent steps keep the judgement: write the code, match an invoice, repair a failure.",
+        "A line applies workflow or agent to each step. Code does the steps that are the same each time. Agent steps keep the judgment: write the code, match an invoice, repair a failure.",
         "Each loop in the line has a hard limit. Each run ends in a named state: success, flawed, blocked or manual. The ticket status is a different list, and the end state moves it.",
         "A fixed line does only the work that you foresaw. Fix the mechanical steps and leave the other steps open.",
       ],
       callout:
         "Next: a machine dies between two steps of the line. Does the run push a second time, or pay an invoice twice?",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -721,7 +908,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why a line gives the mechanical steps to code and keeps agents for judgement, for code and for invoices",
+    "Why a line gives the mechanical steps to code and keeps agents for judgment, for code and for invoices",
   title: "Stations: fixed steps between agent steps",
   volatility: "evergreen",
 });

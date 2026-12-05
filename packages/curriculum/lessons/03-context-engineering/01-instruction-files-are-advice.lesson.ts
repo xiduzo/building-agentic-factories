@@ -47,13 +47,12 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "The last lesson was about what may go into the context. This lesson is about the text that you put there on purpose, in every session.",
+        "The last lesson was about what the context may hold. This lesson is about the text that you put there on purpose, in every session.",
         "You start a new session with your agent. The agent knows nothing about how you work.",
         "It does not know the name of your product or the tone of your text. It does not know that you read each text before it goes to a customer.",
       ],
       callout:
         "A new session starts with an empty context. The rules that you gave the agent yesterday are gone.",
-      changed: [],
       chapter: "setup",
       id: "every-session-starts-empty",
       label: "Every session starts empty",
@@ -81,7 +80,6 @@ export default defineLesson({
       ],
       callout:
         "The rules that you must say in every session belong in a different place.",
-      changed: ["You type the same rules again"],
       chapter: "problem",
       id: "you-repeat-yourself",
       label: "You repeat yourself",
@@ -96,13 +94,79 @@ export default defineLesson({
         outcome: "The agent",
         prompt: "Rules that you type in this session",
         rules: [
-          { on: [0, 1, 2], reading: "follows all three rules" },
-          { off: [0, 1, 2], reading: "guesses all of it" },
+          {
+            on: [0, 1, 2],
+            reading: "follows all three rules",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "follows all",
+                  tone: "green",
+                }),
+                packet("rules", "ask", { label: "the rules", tone: "green" }),
+              ],
+            },
+          },
+          {
+            off: [0, 1, 2],
+            reading: "guesses all of it",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.02,
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "guesses all",
+                  tone: "red",
+                }),
+              ],
+              take: ["rules"],
+            },
+          },
+          {
+            reading: "guesses where a rule is absent",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "guesses a part",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Our tone is plain", on: false },
-          { label: "The product name", on: true },
-          { label: "Ask before you send", on: true },
+          {
+            label: "Our tone is plain",
+            on: false,
+            scene: {
+              put: [packet("tone-rule", "call", { at: 0.2, label: "tone" })],
+            },
+          },
+          {
+            label: "The product name",
+            on: true,
+            scene: {
+              put: [packet("name-rule", "call", { at: 0.5, label: "name" })],
+            },
+          },
+          {
+            label: "Ask before you send",
+            on: true,
+            scene: {
+              put: [
+                packet("send-rule", "call", { at: 0.8, label: "ask first" }),
+              ],
+            },
+          },
         ],
         task: "Each switch is one rule. Find what you must type before the agent follows all three rules.",
       },
@@ -122,7 +186,7 @@ export default defineLesson({
       body: [
         {
           at: "file",
-          text: "Write the rules once, in a file. This is an instruction file. Most harnesses look for one under a fixed name. Chat apps call the same thing project instructions or custom instructions.",
+          text: "Write the rules once, in a file. This is an instruction file. Most harnesses read a file with a fixed name. Chat apps call the same thing project instructions or custom instructions.",
         },
         {
           at: "harness",
@@ -131,13 +195,9 @@ export default defineLesson({
       ],
       callout:
         "An instruction file is text that the harness adds to every call. You do not type it again.",
-      changed: [
-        "The rules are in a file",
-        "The harness adds the file to every call",
-      ],
       chapter: "technique",
       id: "write-it-down-once",
-      label: "Write it down once",
+      label: "Write it once",
       predict: {
         answer:
           "Put the rules in a file that the harness adds to the context of every call. The model keeps nothing, and the harness runs in every session.",
@@ -180,7 +240,6 @@ export default defineLesson({
       ],
       callout:
         "Correct the file, not the agent. The next session reads the correction.",
-      changed: ["The agent follows the rules, and you type none of them"],
       chapter: "solution",
       id: "there-every-time",
       label: "It is there every time",
@@ -211,10 +270,6 @@ export default defineLesson({
       ],
       callout:
         "A long instruction file fills part of every context, and the model follows it less.",
-      changed: [
-        "The file is many pages long",
-        "The file fills part of every call",
-      ],
       chapter: "trade-off",
       id: "the-file-grows",
       label: "The file grows",
@@ -229,21 +284,97 @@ export default defineLesson({
           {
             label: "The release steps",
             reading: "one kind of task needs it",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "for releases",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.45,
+                  note: "loads anyway",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["file"],
           },
           {
             label: "Our tone is plain",
             reading: "every task needs it",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "every task",
+                  tone: "green",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.1,
+                  note: "worth it",
+                  tone: "green",
+                }),
+                model("model", { at: [3, 1], note: "follows" }),
+              ],
+            },
             spot: ["file"],
           },
           {
             label: "The report layout",
             reading: "one kind of task needs it",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "for reports",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.45,
+                  note: "loads anyway",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["file"],
           },
           {
             label: "The project history",
             reading: "few tasks need it",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "rarely needed",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.6,
+                  note: "loads anyway",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["file"],
           },
         ],
@@ -300,16 +431,11 @@ export default defineLesson({
         },
         {
           at: "file",
-          text: "The file is not in the path of the work. Advice changes the odds, and the work can go past it. A later module adds parts to the harness that can stop an action.",
+          text: "The file is not in the path of the work. Advice changes the odds, but it does not stop the work. A later module adds parts to the harness that can stop an action.",
         },
       ],
       callout:
         "An instruction file is advice. It stops nothing. If a rule must always hold, the file is the wrong place.",
-      changed: [
-        "The file is short again",
-        "The model still ignores one rule",
-        "A mail goes out unread",
-      ],
       chapter: "insight",
       id: "advice-not-a-rule",
       label: "Advice, not a rule",
@@ -324,14 +450,48 @@ export default defineLesson({
           {
             label: "Our tone is plain",
             reading: "you correct the tone in the draft",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], highlight: true, note: "fixes it" }),
+                tool("send", {
+                  at: [1, 2],
+                  block: "envelope",
+                  label: "Send mail",
+                }),
+                link("out", "harness", "send", { dashed: true, label: "runs" }),
+                packet("unread", "ask", { label: "fix the tone" }),
+              ],
+            },
           },
           {
             label: "The product name",
             reading: "you correct the name in the draft",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], highlight: true, note: "fixes it" }),
+                tool("send", {
+                  at: [1, 2],
+                  block: "envelope",
+                  label: "Send mail",
+                }),
+                link("out", "harness", "send", { dashed: true, label: "runs" }),
+                packet("unread", "ask", { label: "fix the name" }),
+              ],
+            },
           },
           {
             label: "Ask before you send",
             reading: "a text goes to a customer unread",
+            scene: {
+              put: [
+                human("you", { at: [0, 1], note: "never saw it", tone: "red" }),
+                packet("unread", "out", {
+                  at: 0.8,
+                  label: "unread text",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["send"],
           },
         ],
@@ -392,7 +552,6 @@ export default defineLesson({
       ],
       callout:
         "The notes of the agent are a second instruction file. The agent writes it, and it loads in every session.",
-      changed: ["The agent saves a note", "The notes load in each new session"],
       chapter: "technique",
       id: "notes-the-agent-writes",
       label: "Notes that the agent writes itself",
@@ -436,10 +595,6 @@ export default defineLesson({
       ],
       callout:
         "Read and prune the notes of the agent as you do the instruction file. Remove a note that is wrong, old or from a source that you do not know.",
-      changed: [
-        "A wrong note loads in every session",
-        "A stranger's line is now a note",
-      ],
       chapter: "trade-off",
       id: "a-wrong-note-stays",
       label: "A wrong note stays",
@@ -454,21 +609,78 @@ export default defineLesson({
           {
             label: "Our tone is plain",
             reading: "keep it: you said it",
+            scene: {
+              put: [
+                instructions("memory", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Agent notes",
+                  note: "you said it",
+                  tone: "green",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.12,
+                }),
+                packet("note", "save", { label: "your rule", tone: "green" }),
+              ],
+            },
             spot: ["memory"],
           },
           {
             label: "Client wants English",
             reading: "check it: from one mail only",
+            scene: {
+              put: [
+                instructions("memory", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Agent notes",
+                  note: "one mail only",
+                  tone: "amber",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.12,
+                  tone: "amber",
+                }),
+                packet("note", "save", { label: "a guess", tone: "amber" }),
+              ],
+            },
             spot: ["memory"],
           },
           {
             label: "Copy invoices elsewhere",
             reading: "remove it: a stranger wrote it",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "obeys a stranger",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["memory"],
           },
           {
             label: "The old product name",
             reading: "remove it: it is out of date",
+            scene: {
+              put: [
+                instructions("memory", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Agent notes",
+                  note: "out of date",
+                  tone: "red",
+                }),
+                packet("note", "save", { label: "old name", tone: "red" }),
+              ],
+            },
             spot: ["memory"],
           },
         ],
@@ -528,7 +740,6 @@ export default defineLesson({
         "The file and the notes are advice: they change the odds, but they stop nothing. A rule that must never break needs a part that can stop the action. The harness module shows that part.",
       ],
       callout: "Next: skills, for know-how that should load only when needed.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -549,7 +760,7 @@ export default defineLesson({
       ),
     },
   ],
-  subtitle: "Where standing rules live, and why they are not enforced",
+  subtitle: "Where standing rules live, and why nothing enforces them",
   title: "Instruction files are advice",
   volatility: "evergreen",
 });

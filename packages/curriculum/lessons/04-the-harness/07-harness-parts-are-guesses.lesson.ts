@@ -56,12 +56,11 @@ export default defineLesson({
         },
         {
           at: "checker",
-          text: "The model also judged its own reports too kindly. So you added a judge: a second model that reads each report and sends it back with the faults that it finds.",
+          text: "The model also judged its own reports too kindly. So you added a judge: a second model that reads each report and returns it with the faults that it finds.",
         },
       ],
       callout:
         "Each part came from a failure that you saw. Each part also costs time and tokens on every report.",
-      changed: [],
       chapter: "setup",
       id: "a-harness-that-grew",
       label: "A harness that grew",
@@ -104,7 +103,6 @@ export default defineLesson({
       ],
       callout:
         "Every part of a harness holds a guess about what the model cannot do alone.",
-      changed: ["Each part gets the guess that it holds"],
       chapter: "insight",
       id: "every-part-is-a-guess",
       label: "Every part is a guess",
@@ -171,7 +169,6 @@ export default defineLesson({
       ],
       callout:
         "A guess about a model goes stale when the model changes. The part continues to run anyway.",
-      changed: ["A new model arrives", "The reset part now only costs"],
       chapter: "problem",
       id: "the-guess-goes-stale",
       label: "The guess goes stale",
@@ -227,15 +224,14 @@ export default defineLesson({
         },
         {
           at: "harness",
-          text: "That team first cut most of its harness in one step. It could not get the old results back, and it could not tell which part had carried the load. Then it removed one part at a time.",
+          text: "That team first cut most of its harness in one step. It could not restore the old results, and it could not tell which part carried the load. Then it removed one part at a time.",
         },
       ],
       callout:
-        "Ask what you can stop doing. Then remove one part at a time, and test after each removal.",
-      changed: ["The reset part is gone", "You run your tasks again"],
+        "Ask which parts you can remove. Then remove one part at a time, and test after each removal.",
       chapter: "solution",
       id: "what-can-you-stop-doing",
-      label: "Ask what you can stop doing",
+      label: "Ask which parts you can remove",
       lever: {
         goal: {
           found:
@@ -251,6 +247,80 @@ export default defineLesson({
           "one of two parts",
           "one of three parts",
           "one of four parts",
+        ],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              harness("harness", {
+                at: [1, 1],
+                label: "Your harness",
+                note: "one part out",
+              }),
+              repository("report", {
+                at: [3, 1],
+                block: "page",
+                label: "Report",
+                note: "cause found",
+                tone: "green",
+              }),
+              packet("test", "run", { label: "one change", tone: "green" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              harness("harness", {
+                at: [1, 1],
+                label: "Your harness",
+                note: "two parts out",
+              }),
+              repository("report", {
+                at: [3, 1],
+                block: "page",
+                label: "Report",
+                note: "which one?",
+                tone: "amber",
+              }),
+              packet("test", "run", { label: "two changes", tone: "amber" }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              harness("harness", {
+                at: [1, 1],
+                label: "Your harness",
+                note: "three parts out",
+              }),
+              repository("report", {
+                at: [3, 1],
+                block: "page",
+                label: "Report",
+                note: "which one?",
+                tone: "amber",
+              }),
+              packet("test", "run", { label: "three changes", tone: "amber" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              harness("harness", {
+                at: [1, 1],
+                label: "Your harness",
+                note: "four parts out",
+              }),
+              repository("report", {
+                at: [3, 1],
+                block: "page",
+                label: "Report",
+                note: "cause unknown",
+                tone: "red",
+              }),
+              packet("test", "run", { label: "four changes", tone: "red" }),
+            ],
+          },
         ],
         start: 4,
         task: "The numbers are an example. Change how many parts you remove before one test. Find the number where worse results name their cause.",
@@ -298,7 +368,6 @@ export default defineLesson({
       ],
       callout:
         "A guess can be stale for easy work and still true for hard work. Keep the part where the model works at its limit.",
-      changed: ["The judge runs only on hard reports"],
       chapter: "insight",
       id: "useful-at-the-limit",
       label: "A guess can still hold for hard work",
@@ -310,8 +379,38 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "A weekly summary", reading: "only costs time" },
-          { label: "A routine update", reading: "only costs time" },
+          {
+            label: "A weekly summary",
+            reading: "only costs time",
+            scene: {
+              put: [
+                judge("checker", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Judge",
+                  note: "finds nothing",
+                  tone: "amber",
+                }),
+                packet("fault", "check", { label: "only cost", tone: "amber" }),
+              ],
+            },
+          },
+          {
+            label: "A routine update",
+            reading: "only costs time",
+            scene: {
+              put: [
+                judge("checker", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Judge",
+                  note: "finds nothing",
+                  tone: "amber",
+                }),
+                packet("fault", "check", { label: "only cost", tone: "amber" }),
+              ],
+            },
+          },
           {
             label: "A new market, hard data",
             reading: "finds real faults",
@@ -373,7 +472,6 @@ export default defineLesson({
       ],
       callout:
         "Remove what repaired a weakness that is gone. Keep what holds a boundary.",
-      changed: ["The sandbox and the limit stay", "Every removal costs a test"],
       chapter: "trade-off",
       id: "not-every-part-is-a-guess",
       label: "Not every part is a guess",
@@ -388,17 +486,120 @@ export default defineLesson({
         outcome: "Your harness",
         prompt: "A new model arrives. You keep",
         rules: [
-          { off: [2], reading: "a fooled model can do harm" },
-          { off: [3], reading: "a fooled model can spend without end" },
-          { off: [0, 1], reading: "cheaper, and the boundaries hold" },
+          {
+            off: [2],
+            reading: "a fooled model can do harm",
+            scene: {
+              put: [
+                model("model", {
+                  at: [2, 1],
+                  label: "New model",
+                  note: "fooled",
+                  tone: "red",
+                }),
+                packet("harm", "out", { label: "harm", tone: "red" }),
+              ],
+              take: ["box"],
+            },
+          },
+          {
+            off: [3],
+            reading: "a fooled model can spend without end",
+            scene: {
+              put: [
+                model("model", {
+                  at: [2, 1],
+                  label: "New model",
+                  note: "fooled",
+                  tone: "red",
+                }),
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Your harness",
+                  note: "spends more",
+                  tone: "red",
+                }),
+              ],
+              take: ["limit"],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "cheaper, and the boundaries hold",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Your harness",
+                  note: "lighter",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "safe, but you pay for stale guesses",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Your harness",
+                  note: "pays for guesses",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "safe, but you pay for stale guesses",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Your harness",
+                  note: "pays for guesses",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Reset part", on: true },
-          { label: "Judge on easy reports", on: true },
+          {
+            label: "Reset part",
+            on: true,
+            scene: {
+              put: [
+                station("reset", {
+                  at: [2, 2],
+                  label: "Reset part",
+                  note: "stale",
+                  tone: "amber",
+                }),
+                link("fresh", "harness", "reset", { label: "uses" }),
+              ],
+            },
+          },
+          {
+            label: "Judge on easy reports",
+            on: true,
+            scene: {
+              put: [
+                judge("checker", {
+                  at: [3, 2],
+                  label: "Judge",
+                  note: "easy ones too",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
           { label: "Sandbox", on: true },
           { label: "Spending limit", on: true },
         ],
-        task: "The new model stays on course and judges easy reports well. Switch off parts. Find the harness that costs less and still holds its boundaries.",
+        task: "The new model stays on course and judges easy reports well. Remove parts. Find the harness that costs less and still holds its boundaries.",
       },
       predict: {
         answer:
@@ -448,20 +649,16 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "Parts age at different speeds. One practitioner gives a rough rule: a prompt lasts weeks, a choice of model lasts months. The parts that keep the work running and hold the boundaries can last years.",
+          text: "Parts age at different speeds. One practitioner gives a rough rule: a prompt lasts weeks, a choice of model lasts months. The parts that run the work and hold the boundaries can last years.",
         },
         {
           at: "checker",
-          text: "So let each small patch report when it acts. One team logs every patch that nudges the model, each time it fires. When a patch stops firing, a bot proposes to remove it.",
+          text: "So let each small patch report when it acts. One team logs every patch that nudges the model, each time it fires. When a patch no longer fires, a bot proposes to remove it.",
         },
         "A patch that never acts any more is a stale guess with proof. Review the fast parts often and the slow parts seldom.",
       ],
       callout:
-        "Count how often each patch acts. A patch that stopped acting is ready to go.",
-      changed: [
-        "Each patch logs when it acts",
-        "A patch that stopped acting is marked",
-      ],
+        "Count how often each patch acts. You can remove a patch that no longer acts.",
       chapter: "insight",
       id: "parts-age-at-different-speeds",
       label: "Parts age at different speeds",
@@ -521,12 +718,11 @@ export default defineLesson({
     {
       body: [
         "Every harness part that repairs a weakness of the model is a guess. The guess goes stale when the model changes, and the part continues to cost.",
-        "When a new model arrives, ask what you can stop doing. Remove one part at a time and test after each removal. A part can be stale for easy work and still useful for hard work.",
+        "When a new model arrives, ask which parts you can remove. Remove one part at a time and test after each removal. A part can be stale for easy work and still useful for hard work.",
         "Parts that hold a boundary stay: a guardrail that refuses, a sandbox, a spending limit.",
       ],
       callout:
         "Next: a spec that an agent can build from, so that you can prove the work against something.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

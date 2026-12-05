@@ -55,7 +55,6 @@ export default defineLesson({
         },
       ],
       callout: "One queue treats each change as if it can do the same harm.",
-      changed: [],
       chapter: "setup",
       id: "one-queue-for-everything",
       label: "One queue for everything",
@@ -88,10 +87,6 @@ export default defineLesson({
       ],
       callout:
         "Equal attention for each change means too little attention for the changes that matter.",
-      changed: [
-        "The refund change gets a glance",
-        "It goes into the main code with a wrong rule",
-      ],
       chapter: "problem",
       id: "the-same-glance",
       label: "The same glance for every change",
@@ -138,14 +133,13 @@ export default defineLesson({
       ],
       callout:
         "Sort changes by what can go wrong and how hard it is to undo. Size tells you little.",
-      changed: ["Nothing new in the drawing: the changes in the queue differ"],
       chapter: "insight",
       id: "what-can-go-wrong",
       label: "Ask what can go wrong",
       lever: {
         goal: {
           found:
-            "You correct a wrong word in a help text in a minute. Changed bank details, a sent letter or a send to the whole list can do harm that you cannot undo.",
+            "You correct a wrong word in a help text in a minute. Changed bank details, a sent letter or a mail to the whole list can do harm that you cannot undo.",
           reading: "an annoyed reader, and a correction in a minute",
         },
         kind: "choice",
@@ -153,18 +147,71 @@ export default defineLesson({
           {
             label: "Supplier bank details",
             reading: "money goes to the account of a stranger",
+            scene: {
+              put: [
+                packet("mistake", "approve", {
+                  label: "bank details",
+                  tone: "red",
+                }),
+                repository("main", {
+                  at: [3, 1],
+                  label: "Main code",
+                  note: "money lost",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
             label: "A help text",
             reading: "an annoyed reader, and a correction in a minute",
+            scene: {
+              put: [
+                packet("mistake", "approve", {
+                  label: "help text",
+                  tone: "green",
+                }),
+                repository("main", {
+                  at: [3, 1],
+                  label: "Main code",
+                  note: "quick fix",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             label: "A contract-ending letter",
-            reading: "a lost customer, and you cannot unsend it",
+            reading: "a lost customer, and you cannot recall it",
+            scene: {
+              put: [
+                packet("mistake", "approve", { label: "letter", tone: "red" }),
+                repository("main", {
+                  at: [3, 1],
+                  label: "Main code",
+                  note: "cannot recall",
+                  tone: "red",
+                }),
+              ],
+            },
           },
           {
-            label: "A send to the whole list",
+            label: "A mail to the whole list",
             reading: "each reader sees the mistake at the same time",
+            scene: {
+              put: [
+                packet("mistake", "approve", {
+                  label: "whole list",
+                  tone: "red",
+                }),
+                repository("main", {
+                  at: [3, 1],
+                  label: "Main code",
+                  note: "all see it",
+                  tone: "red",
+                }),
+              ],
+            },
           },
         ],
         outcome: "Worst result",
@@ -204,11 +251,6 @@ export default defineLesson({
       ],
       callout:
         "Make an action undoable where you can. An action that you cannot undo goes to a person before it occurs.",
-      changed: [
-        "Version history keeps the old states",
-        "A delete waits before it is final",
-        "A payment waits in a hold",
-      ],
       chapter: "technique",
       id: "make-it-undoable",
       label: "Make the work undoable",
@@ -223,21 +265,74 @@ export default defineLesson({
           {
             label: "Edits a shared file",
             reading: "restore an old version",
+            scene: {
+              put: [
+                packet("action", "keep", {
+                  label: "old version",
+                  tone: "green",
+                }),
+                repository("history", {
+                  at: [4, 0],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Version history",
+                  note: "restore",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["history"],
           },
           {
             label: "Deletes a folder",
             reading: "restore it while the delete waits",
+            scene: {
+              put: [
+                packet("action", "wait", { label: "folder", tone: "green" }),
+                queue("bin", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Delete waits",
+                  level: 0.6,
+                  note: "restore",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["bin"],
           },
           {
             label: "Pays a supplier",
             reading: "stop it during the hold",
+            scene: {
+              put: [
+                packet("action", "pay", { label: "payment", tone: "green" }),
+                guardrail("hold", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Payment hold",
+                  note: "stop it",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["hold"],
           },
           {
             label: "Mails the whole list",
             reading: "none: a person reads it first",
+            scene: {
+              put: [
+                packet("action", "review", { label: "mail", tone: "red" }),
+                human("owner", {
+                  at: [2, 2],
+                  block: "team",
+                  highlight: true,
+                  label: "Reviewers",
+                  note: "reads first",
+                }),
+              ],
+            },
             spot: ["owner"],
           },
         ],
@@ -302,12 +397,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "People write the routing rules. The model gives an opinion. A fixed rule makes the decision.",
-      changed: [
-        "A router stands after the queue",
-        "Routing rules guide the router",
-        "Two ways out: low risk and high risk",
-      ],
+        "People write the routing rules. The model gives an opinion. A fixed rule decides.",
       chapter: "technique",
       id: "a-router-with-written-rules",
       label: "A router with written rules",
@@ -322,21 +412,67 @@ export default defineLesson({
           {
             label: "Spelling in a help text",
             reading: "merges on evidence",
+            scene: {
+              put: [
+                link("low", "router", "evidence", {
+                  highlight: true,
+                  label: "low risk",
+                }),
+                link("merge", "evidence", "main", { label: "merge" }),
+                packet("change", "low", { label: "spelling", tone: "green" }),
+              ],
+            },
             spot: ["evidence"],
           },
           {
             label: "Payment above a limit",
             reading: "a person, always",
+            scene: {
+              put: [
+                link("high", "router", "owner", {
+                  highlight: true,
+                  label: "high risk",
+                }),
+                packet("change", "high", { label: "payment", tone: "red" }),
+              ],
+            },
             spot: ["owner"],
           },
           {
             label: "Supplier bank details",
             reading: "a person, always",
+            scene: {
+              put: [
+                link("high", "router", "owner", {
+                  highlight: true,
+                  label: "high risk",
+                }),
+                packet("change", "high", {
+                  label: "bank details",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["owner"],
           },
           {
             label: "The routing rules",
             reading: "a person, always",
+            scene: {
+              put: [
+                link("high", "router", "owner", {
+                  highlight: true,
+                  label: "high risk",
+                }),
+                packet("change", "high", { label: "rules", tone: "red" }),
+                instructions("rules", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Routing rules",
+                  note: "owned by people",
+                }),
+              ],
+            },
             spot: ["owner", "rules"],
           },
         ],
@@ -395,11 +531,6 @@ export default defineLesson({
       ],
       callout:
         "Low risk merges on evidence. High risk waits for a named person who has time to read.",
-      changed: [
-        "The spelling fix merges on evidence",
-        "The refund change waits for its owner",
-        "A doubtful change goes to a person",
-      ],
       chapter: "solution",
       id: "merge-on-evidence",
       label: "Low risk merges on evidence",
@@ -413,7 +544,45 @@ export default defineLesson({
         otherwise: "goes to a person",
         outcome: "The low-risk change",
         prompt: "The evidence for a low-risk change",
-        rules: [{ on: [0, 1, 2], reading: "merges with no person" }],
+        rules: [
+          {
+            on: [0, 1, 2],
+            reading: "merges with no person",
+            scene: {
+              put: [
+                station("evidence", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Evidence",
+                  note: "all three",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            reading: "goes to a person",
+            scene: {
+              put: [
+                station("evidence", {
+                  at: [2, 0],
+                  label: "Evidence",
+                  note: "a part fails",
+                  tone: "red",
+                }),
+                link("doubt", "evidence", "owner", {
+                  highlight: true,
+                  label: "if in doubt",
+                }),
+                link("merge", "evidence", "main", {
+                  dashed: true,
+                  label: "merge",
+                }),
+                packet("typo", "doubt", { label: "spelling" }),
+              ],
+            },
+          },
+        ],
         switches: [
           { label: "The tests pass", on: true },
           { label: "No reviewer finding", on: false },
@@ -471,12 +640,7 @@ export default defineLesson({
         `One team uses this split for changes to its data pipelines. It reports that ${fact("m09.data-merge-no-review")} of them merge with no human review, at a miss rate of ${fact("m09.data-review-miss-rate")}. Most misses came from gaps in its rules.`,
       ],
       callout:
-        "Checks prove, a judge weighs, and people own the protected calls. The judge can flag a risk. Only a person clears it.",
-      changed: [
-        "Checks prove the facts",
-        "A reviewer agent judges what needs context",
-        "The agent flags risks to the owner",
-      ],
+        "Checks prove, a judge weighs, and people own the protected decisions. The judge can flag a risk. Only a person clears it.",
       chapter: "technique",
       id: "three-duties-three-owners",
       label: "Three duties, three owners",
@@ -528,24 +692,20 @@ export default defineLesson({
       body: [
         {
           at: "law",
-          text: `For some work, the fast lane is closed, whatever the evidence. Payments and postings fall under segregation of duties: one party cannot prepare and approve. One audit firm warns that agents ${fact("m09.sod-collapse")}.`,
+          text: `For some work, the fast lane is closed, whatever the evidence. Segregation of duties applies to payments and postings: one party cannot prepare and approve. One audit firm warns that agents ${fact("m09.sod-collapse")}.`,
         },
         `Text that informs the public on matters of public interest must say that it is AI text under ${fact("m09.ai-act-public-text")}. Review by a human editor removes that duty.`,
         `Under the amended Act, hiring tools are high-risk from ${fact("m09.ai-act-hiring")}. Each such tool needs ${fact("m09.ai-act-oversight")}. As on the permission ladder of read, draft, change and release, a person keeps the release here. This is not legal advice.`,
       ],
       callout:
         "Some work always goes to a person: controls or the law decide it, not your evidence.",
-      changed: [
-        "Law and controls point at the owner",
-        "Payments, public texts and hiring stay with a person",
-      ],
       chapter: "insight",
       id: "where-the-fast-lane-is-closed",
       label: "Where the fast lane is closed",
       lever: {
         goal: {
           found:
-            "Only the spelling fix may go through with no person. The payment, the public text and the shortlist stay with a person, however good the evidence is.",
+            "Only the spelling fix may pass with no person. The payment, the public text and the shortlist stay with a person, however good the evidence is.",
           reading: "may merge on evidence",
         },
         kind: "choice",
@@ -553,27 +713,76 @@ export default defineLesson({
           {
             label: "A supplier payment",
             reading: "a second person approves it",
+            scene: {
+              put: [
+                packet("work", "high", { label: "payment" }),
+                human("owner", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Named owner",
+                  note: "second approver",
+                }),
+              ],
+            },
             spot: ["owner", "law"],
           },
           {
             label: "A public news text",
             reading: "an editor reviews it, or it says it is AI text",
+            scene: {
+              put: [
+                packet("work", "high", { label: "news text" }),
+                human("owner", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Named owner",
+                  note: "editor reads",
+                }),
+              ],
+            },
             spot: ["owner", "law"],
           },
           {
             label: "A candidate shortlist",
             reading: "a person oversees it",
+            scene: {
+              put: [
+                packet("work", "high", { label: "shortlist" }),
+                human("owner", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Named owner",
+                  note: "oversees",
+                }),
+              ],
+            },
             spot: ["owner", "law"],
           },
           {
             label: "A spelling fix",
             reading: "may merge on evidence",
+            scene: {
+              put: [
+                packet("work", "merge", { label: "spelling", tone: "green" }),
+                station("evidence", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Evidence",
+                  note: "enough",
+                  tone: "green",
+                }),
+                link("bind", "law", "owner", {
+                  dashed: true,
+                  label: "requires",
+                }),
+              ],
+            },
             spot: ["evidence"],
           },
         ],
         outcome: "Where it goes",
         prompt: "The work is",
-        task: "Pick each kind of work. Find the work that may go through with no person.",
+        task: "Pick each kind of work. Find the work that may pass with no person.",
       },
       predict: {
         answer:
@@ -584,7 +793,7 @@ export default defineLesson({
           "No: a person must approve it",
         ],
         question:
-          "A supplier payment passes each check, and the reviewer agent finds nothing. May it go out with no person?",
+          "A supplier payment passes each check, and the reviewer agent finds nothing. May it go to the bank with no person?",
         right: 2,
       },
       scene: scene(
@@ -634,11 +843,6 @@ export default defineLesson({
       ],
       callout:
         "A wrong label of low risk is the costly mistake. Keep the fast lane narrow and check it.",
-      changed: [
-        "Most changes now go through the fast lane",
-        "A risky change gets in",
-        "The owner sees very little",
-      ],
       chapter: "trade-off",
       id: "the-lane-widens",
       label: "The fast lane widens quietly",
@@ -660,7 +864,12 @@ export default defineLesson({
           label: "The line",
           note: "labels its own",
         }),
-        queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
+        queue("changes", {
+          note: "most go fast",
+          at: [0, 1],
+          label: "Changes",
+          level: 0.2,
+        }),
         instructions("rules", {
           at: [1, 0],
           label: "Routing rules",
@@ -698,12 +907,7 @@ export default defineLesson({
         "So narrow the fast lane again, and count these numbers in your own factory.",
       ],
       callout:
-        "Published figures on merges without review differ much. Count your own, lane by lane.",
-      changed: [
-        "You narrow the fast lane again",
-        "A station counts merges without a person",
-        "It counts incidents for each merged change",
-      ],
+        "Published figures on merges without review differ a lot. Count your own, lane by lane.",
       chapter: "insight",
       id: "count-your-own",
       label: "Two numbers to watch",
@@ -738,7 +942,7 @@ export default defineLesson({
     {
       body: [
         "Widen the fast lane in stages, on evidence. Take a month-end report agent. First it runs in shadow: it works next to the analysts, and you compare the results. Then it drafts, and a person reads each line.",
-        "Then people read only the exceptions and a random sample. Last, people read only the exceptions, and an independent check samples the rest. At each stage, the owner can also step back.",
+        "Then people read only the exceptions and a random sample. Last, people read only the exceptions, and an independent check samples the rest. At each stage, the owner can also return to an earlier stage.",
         {
           at: "owner",
           text: "After some weeks, the owner corrects the agent less and less. Do not read that number alone.",
@@ -746,10 +950,6 @@ export default defineLesson({
       ],
       callout:
         "Give autonomy in stages, on evidence. Fewer corrections can mean a better agent, or an owner who reads less deeply.",
-      changed: [
-        "The lane widens in stages",
-        "An independent sample checks the owner",
-      ],
       chapter: "insight",
       id: "autonomy-in-stages",
       label: "Autonomy in stages",
@@ -812,7 +1012,6 @@ export default defineLesson({
       ],
       callout:
         "Next: the evidence itself. Sometimes the agent that built the change also wrote its tests.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -841,7 +1040,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Low-risk work goes through on evidence, a named person reads what you cannot undo, and some work always needs a person",
+    "Low-risk work passes on evidence, a named person reads what you cannot undo, and some work always needs a person",
   title: "Review by consequence",
   volatility: "fast",
 });

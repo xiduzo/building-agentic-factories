@@ -27,7 +27,7 @@ export default defineLesson({
         "The cache works only for short requests",
       ],
       question:
-        "A team puts the current time in the first line of each request. The long instructions come after it. Their cost for cached text goes up. Why?",
+        "A team puts the current time in the first line of each request. The long instructions come after it. Their cost for cached text increases. Why?",
       right: 0,
     },
     {
@@ -51,10 +51,9 @@ export default defineLesson({
           at: "start",
           text: "Your team gets a chat app that answers questions about the staff handbook. Each call starts with the same long text: how to answer, then the full handbook.",
         },
-        "After that come the chat up to now and the new question. The question is one line. The start is many pages.",
+        "After that come the chat so far and the new question. The question is one line. The start is many pages.",
       ],
       callout: "The part at the start that all calls share is the prefix.",
-      changed: [],
       chapter: "setup",
       id: "the-same-start",
       label: "Every call starts the same way",
@@ -84,14 +83,10 @@ export default defineLesson({
           text: "A model keeps nothing between calls. Thus, for each question it reads the handbook again from the first word, and you pay for all of it as input.",
         },
         "Ten questions cause ten reads of the handbook. Almost all of the bill is for the same pages, again and again.",
-        "Perhaps your team pays per seat and sees no bill for each call. Then the cost that you meet is a usage limit. The same pages use up that limit too.",
+        "Perhaps your team pays per seat and sees no bill for each call. Then the cost that you meet is a usage limit. The same pages use that limit too.",
       ],
       callout:
         "In a long chat, you pay mostly for text that the model read before.",
-      changed: [
-        "The tenth question",
-        "The model reads the handbook at full price again",
-      ],
       chapter: "problem",
       id: "paid-every-time",
       label: "You pay for the handbook every time",
@@ -124,10 +119,6 @@ export default defineLesson({
       ],
       callout:
         "A cache keeps the work on a start that repeats. Then the next call does not do that work again.",
-      changed: [
-        "A cache is next to the model",
-        "The first call fills the cache",
-      ],
       chapter: "technique",
       id: "keep-the-work",
       label: "Keep the work on the start",
@@ -175,13 +166,12 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: "The model reads only the text after the start at full price: the chat up to now and the new question. The reply also starts sooner.",
+          text: "The model reads only the text after the start at full price: the chat so far and the new question. The reply also starts sooner.",
         },
-        "The cache does not last. If nobody asks for some time, the cache goes away and the next call fills it again.",
+        "The cache does not last. If nobody asks for some time, the cache expires and the next call fills it again.",
       ],
       callout:
         "The cache makes the start cheap. The start still fills the window and still uses attention.",
-      changed: ["The start comes from the cache", "The call costs much less"],
       chapter: "solution",
       id: "the-second-call",
       label: "The second call is cheap",
@@ -191,11 +181,36 @@ export default defineLesson({
             "The first call costs more, because it fills the cache. From the second call on, each call saves money.",
           reading: -2,
         },
+        follow: { note: "{{value}} questions", part: "cache" },
         kind: "dial",
         min: 1,
         outcome: "Saving against no cache",
         prompt: "Ask {{value}} questions, one soon after the other.",
         readings: [-2, 5.9, 13.8, 21.7, 29.6, 37.5],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              model("model", { at: [3, 1], note: "reads it all" }),
+              link("keep", "model", "cache", {
+                highlight: true,
+                label: "keeps",
+              }),
+              packet("price", "keep", { label: "fills cache", tone: "red" }),
+            ],
+            take: ["reuse"],
+          },
+          {
+            from: 2,
+            put: [packet("price", "reuse", { label: "saves", tone: "green" })],
+          },
+          {
+            from: 4,
+            put: [
+              packet("price", "reuse", { label: "saves more", tone: "green" }),
+            ],
+          },
+        ],
         start: 2,
         task: "The numbers are an example. Find the number of questions for which the cache costs more than no cache.",
         unit: " cents",
@@ -234,11 +249,6 @@ export default defineLesson({
       ],
       callout:
         "One thing that changes at the top makes all the text after it new.",
-      changed: [
-        "The date and time are at the top of the start",
-        "The start does not match the cache",
-        "The cost is high again",
-      ],
       chapter: "problem",
       id: "one-line-at-the-top",
       label: "One line at the top breaks the match",
@@ -287,10 +297,6 @@ export default defineLesson({
         "And only add at the end. Do not edit or reorder text that is already there. Then each call starts with the full call before it, and it matches.",
       ],
       callout: "Keep the start the same. Add new things only at the end.",
-      changed: [
-        "The date and time move to the end of the call",
-        "The start matches the cache again",
-      ],
       chapter: "technique",
       id: "stable-first",
       label: "Stable first, changing last",
@@ -322,7 +328,12 @@ export default defineLesson({
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.35 }),
         model("model", { at: [3, 1], note: "only the new" }),
-        repository("cache", { at: [3, 0], label: "Cache", tone: "green" }),
+        repository("cache", {
+          note: "match",
+          at: [3, 0],
+          label: "Cache",
+          tone: "green",
+        }),
         link("ask", "you", "app", { label: "ask" }),
         link("first", "start", "app", { label: "goes first" }),
         link("last", "time", "app", { highlight: true, label: "goes last" }),
@@ -338,21 +349,16 @@ export default defineLesson({
       body: [
         {
           at: "start",
-          text: "But now the cache has an effect on how you work. Change one sentence in the handbook, and the model reads the next call at full price.",
+          text: "But now the cache affects how you work. Change one sentence in the handbook, and the model reads the next call at full price.",
         },
         {
           at: "app",
-          text: "The last lesson said: leave out what a call does not need. But when you remove old messages, the text before the newest messages changes. That breaks the match too.",
+          text: "The last lesson said: omit what a call does not need. But when you remove old messages, the text before the newest messages changes. That breaks the match too.",
         },
         "Thus a more focused context and a cheaper context work against each other. Each clean-up costs one full read. A change to the settings of a call or to its list of tools also breaks the match. Later lessons show both.",
       ],
       callout:
         "A change to earlier text loses the cache from that point on. Change earlier text seldom, and only for a reason.",
-      changed: [
-        "The app removed old messages from the history",
-        "The start does not match",
-        "One call at full price",
-      ],
       chapter: "trade-off",
       id: "the-cache-has-a-say",
       label: "The cache affects your design",
@@ -367,16 +373,71 @@ export default defineLesson({
           {
             label: "Edit the handbook",
             reading: "the match breaks",
+            scene: {
+              put: [
+                app("app", { at: [1, 1], label: "Chat app" }),
+                instructions("start", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Same start",
+                  note: "edited",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.31,
+                  note: "changed",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["start"],
           },
           {
             label: "Remove old messages",
             reading: "the match breaks",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.2,
+                  note: "changed",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["input"],
           },
           {
             label: "Add a new question",
             reading: "the match holds",
+            scene: {
+              put: [
+                app("app", { at: [1, 1], label: "Chat app" }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.33,
+                  note: "new at the end",
+                  tone: "green",
+                }),
+                repository("cache", {
+                  at: [3, 0],
+                  label: "Cache",
+                  note: "match",
+                  tone: "green",
+                }),
+                model("model", { at: [3, 1], note: "only the new" }),
+                link("reuse", "cache", "model", {
+                  highlight: true,
+                  label: "reuses",
+                }),
+                packet("price", "reuse", { label: "cheap", tone: "green" }),
+              ],
+            },
             spot: ["you"],
           },
         ],
@@ -390,7 +451,7 @@ export default defineLesson({
           at: [1, 1],
           highlight: true,
           label: "Chat app",
-          note: "took text out",
+          note: "removed text",
         }),
         instructions("start", {
           at: [1, 0],
@@ -425,16 +486,12 @@ export default defineLesson({
         },
         {
           at: "model",
-          text: `Newer models choose by themselves when to think. ${fact("m01.prompt-ritual-advice")} says that such lines now make its models use more tokens. A newer model can also become confused by two rules that contradict each other.`,
+          text: `Newer models choose by themselves when to think. ${fact("m01.prompt-ritual-advice")} says that such lines now make its models use more tokens. Two rules that contradict each other can also confuse a newer model.`,
         },
         "Thus remove the old lines. The edit breaks the cache one time, as the last step showed. A line that costs tokens and quality on every call is a good reason for that edit.",
       ],
       callout:
         "Read the start of a call as you read old code. A line that helped an older model can cost tokens and quality now.",
-      changed: [
-        "The start holds old lines for older models",
-        "The edit breaks the cache one time",
-      ],
       chapter: "insight",
       id: "old-lines-in-the-start",
       label: "Old lines in the start",
@@ -444,7 +501,7 @@ export default defineLesson({
         options: [
           "They make each answer better",
           "They cost tokens, and can cost quality",
-          "They cost nothing, because they are cached",
+          "They cost nothing, because the cache holds them",
         ],
         question:
           "The start holds old lines: think step by step, check your work again, be very thorough. It also says: be brief. A newer model now answers. What do these lines do?",
@@ -482,7 +539,6 @@ export default defineLesson({
       ],
       callout:
         "Next: three settings on a call. Which model answers, how hard it thinks, and what shape its answer has.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

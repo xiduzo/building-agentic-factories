@@ -51,7 +51,6 @@ const sound: Lesson = {
     {
       body: ["A first step."],
       callout: "A remark.",
-      changed: [],
       chapter: "setup",
       id: "first",
       label: "First",
@@ -60,7 +59,6 @@ const sound: Lesson = {
     {
       body: ["A second step."],
       callout: "A remark.",
-      changed: [],
       chapter: "problem",
       id: "second",
       label: "Second",
@@ -69,7 +67,6 @@ const sound: Lesson = {
     {
       body: ["A last step."],
       callout: "A remark.",
-      changed: [],
       chapter: "recap",
       id: "last",
       label: "Last",
@@ -314,6 +311,43 @@ describe("the content rules", () => {
     expect(lessonProblems(withStep(1, { lever: switches }), {})).toHaveLength(
       1
     );
+  });
+
+  it("want a lever to change only parts of its own scene", () => {
+    const busy = {
+      label: "Busy",
+      reading: "busy",
+      scene: { put: [model("model", { at: [1, 0], note: "busy" })] },
+    };
+    const choice = {
+      kind: "choice" as const,
+      options: [{ label: "Quiet", reading: "quiet" }, busy],
+      outcome: "The model",
+      prompt: "Pick a load",
+    };
+    expect(lessonProblems(withStep(1, { lever: choice }), {})).toEqual([]);
+    const broken = {
+      ...choice,
+      options: [
+        {
+          label: "Gone",
+          reading: "gone",
+          scene: { put: [link("late", "model", "nobody")], take: ["ghost"] },
+        },
+        busy,
+      ],
+    };
+    expect(lessonProblems(withStep(1, { lever: broken }), {})).toHaveLength(2);
+    const dial = {
+      follow: { part: "nobody" },
+      kind: "dial" as const,
+      min: 1,
+      outcome: "Load",
+      prompt: "Run {{value}} calls",
+      readings: ["low", "high"],
+      start: 1,
+    };
+    expect(lessonProblems(withStep(1, { lever: dial }), {})).toHaveLength(1);
   });
 
   it("want a note at a part of the scene, one note for each part", () => {

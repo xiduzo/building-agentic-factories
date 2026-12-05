@@ -21,19 +21,19 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The data went to a provider. Everything in the context leaves your hands. Choose what goes in before you send it.",
+        "The data went to a provider. Everything in the context leaves your hands. Choose the content before you send it.",
       options: [
         "The model gives a worse answer",
         "The context window becomes full",
-        "The data went to a provider, and this can be a data breach that must be reported",
+        "The data went to a provider, and this can be a data breach that the organization must report",
       ],
       question:
-        "A colleague pastes a list of customers with their addresses into a chat tool that the organisation did not approve. What is the risk?",
+        "A colleague pastes a list of customers with their addresses into a chat tool that the organization did not approve. What is the risk?",
       right: 2,
     },
     {
       answer:
-        "Your rights are wider than the task. The connector can pull in data that the job does not need. Keep on only what the job needs, with the narrowest rights.",
+        "Your rights are wider than the task. The connector can fetch data that the job does not need. Enable only what the job needs, with the narrowest rights.",
       options: [
         "The connector is slow",
         "Your rights are often much wider than the task needs",
@@ -59,10 +59,9 @@ export default defineLesson({
       ],
       callout:
         "The letter is good. Now ask a different question: where did the file go?",
-      changed: [],
       chapter: "setup",
       id: "a-file-for-a-letter",
-      label: "An HR letter with a doctor's note",
+      label: "An HR letter with a note from a doctor",
       scene: scene(
         human("you", { at: [0, 1], label: "HR adviser" }),
         repository("letter", {
@@ -90,20 +89,16 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "The model runs at a provider. Each call sends the full context to the servers of that provider, and the reply comes back from there.",
+          text: "The model runs at a provider. Each call sends the full context to the servers of that provider, and the reply returns from there.",
         },
         {
           at: "store",
           text: "The model keeps nothing, but the provider can keep the text: in logs, for a check on misuse, or to train later models. How long it keeps the text, and who reads it, is not her choice.",
         },
-        "When text is in the context, it has left your hands. You cannot call it back.",
+        "When text is in the context, it is out of your hands. You cannot recall it.",
       ],
       callout:
-        "Everything in the context goes to the provider of the model. Choose what goes in before you send it.",
-      changed: [
-        "The store of the provider shows",
-        "The full file went to the provider",
-      ],
+        "Everything in the context goes to the provider of the model. Choose the content before you send it.",
       chapter: "problem",
       id: "it-goes-to-the-provider",
       label: "The context goes to the provider",
@@ -116,7 +111,7 @@ export default defineLesson({
           "Only her own computer",
         ],
         question:
-          "As the first lesson showed, the model keeps nothing after a call. Who can still have a copy of the doctor's note after this call?",
+          "As the first lesson showed, the model keeps nothing after a call. Who can still have a copy of the note from the doctor after this call?",
         right: 1,
       },
       scene: scene(
@@ -156,12 +151,11 @@ export default defineLesson({
         `${fact("m02.business-plans-no-training")} does not train on chats from its business plans by default. On its personal plans, ${fact("m02.personal-plans-setting")} decides. How long the provider keeps the text also differs per plan.`,
         {
           at: "chat",
-          text: "An organisation that approves a tool reads these terms first and picks a plan that fits its rules. A personal account on the same app can have other terms.",
+          text: "An organization that approves a tool reads these terms first and picks a plan that fits its rules. A personal account on the same app can have other terms.",
         },
       ],
       callout:
-        "One app can train on your text on one plan and not on another. Use the plan that your organisation approved.",
-      changed: ["The plan of the app decides what the provider keeps"],
+        "One app can train on your text on one plan and not on another. Use the plan that your organization approved.",
       chapter: "insight",
       id: "the-plan-decides",
       label: "The plan decides what the provider keeps",
@@ -176,16 +170,83 @@ export default defineLesson({
           {
             label: "Personal, setting on",
             reading: "can train on your chats",
+            scene: {
+              put: [
+                app("chat", {
+                  at: [1, 1],
+                  label: "Chat app",
+                  note: "personal plan",
+                }),
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  highlight: true,
+                  label: "Provider",
+                  note: "trains on it",
+                  tone: "red",
+                }),
+                link("keep", "model", "store", {
+                  highlight: true,
+                  label: "keeps",
+                }),
+                packet("chats", "keep", { label: "your chats", tone: "red" }),
+              ],
+            },
             spot: ["store"],
           },
           {
             label: "Personal, setting off",
             reading: "no training, if each person sets it",
+            scene: {
+              put: [
+                app("chat", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Chat app",
+                  note: "each sets it",
+                  tone: "amber",
+                }),
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  highlight: true,
+                  label: "Provider",
+                  note: "if disabled",
+                  tone: "amber",
+                }),
+                link("keep", "model", "store", {
+                  dashed: true,
+                  label: "keeps?",
+                }),
+              ],
+            },
             spot: ["store"],
           },
           {
             label: "Business plan",
             reading: "no training by default, for all",
+            scene: {
+              put: [
+                app("chat", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Chat app",
+                  note: "business plan",
+                  tone: "green",
+                }),
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  label: "Provider",
+                  note: "no training",
+                  tone: "green",
+                }),
+                link("keep", "model", "store", {
+                  dashed: true,
+                  label: "keeps?",
+                }),
+              ],
+            },
             spot: ["chat"],
           },
         ],
@@ -227,15 +288,14 @@ export default defineLesson({
     {
       body: [
         "Personal data, client data and secrets each have rules. Health data, such as the note from the doctor, is among the most protected kinds of personal data.",
-        `${fact("m02.regulator-chatbot-breaches")} warns that breaches from chatbot use at work rise fast. ${fact("m02.doctor-practice-paste")}, a worker at a doctor's practice put the medical data of patients into a chatbot.`,
+        `${fact("m02.regulator-chatbot-breaches")} warns that breaches from chatbot use at work rise fast. ${fact("m02.doctor-practice-paste")}, a worker at a medical practice put the health data of patients into a chatbot.`,
         {
           at: "chat",
-          text: "Her organisation did not approve this app. A paste of personal data into such a service can be a data breach. In many cases the organisation must then report it to the regulator.",
+          text: "Her organization did not approve this app. A paste of personal data into such a service can be a data breach. In many cases the organization must then report it to the regulator.",
         },
       ],
       callout:
-        "A paste of personal data into a tool that your organisation did not approve can be a data breach that it must report.",
-      changed: ["The app is not approved", "The paste becomes a breach"],
+        "A paste of personal data into a tool that your organization did not approve can be a data breach that it must report.",
       chapter: "problem",
       id: "a-paste-can-be-a-breach",
       label: "A paste can be a data breach",
@@ -282,20 +342,15 @@ export default defineLesson({
       body: [
         {
           at: "input",
-          text: "The fix is the same as for attention in the window lesson: send what the call needs and leave out the rest. Here the rest is not only noise. It is a risk.",
+          text: "The fix is the same as for attention in the window lesson: send what the call needs and omit the rest. Here the rest is not only noise. It is a risk.",
         },
         {
           at: "letter",
-          text: "Write Candidate A in place of the real name, and put the name in the letter yourself. Use the chat app that your organisation approved, on its business plan.",
+          text: "Write Candidate A in place of the real name, and put the name in the letter yourself. Use the chat app that your organization approved, on its business plan.",
         },
       ],
       callout:
-        "Leave out what the task does not need, and use stand-in names. Text that you do not send cannot leave your hands.",
-      changed: [
-        "The adviser uses the approved app",
-        "Only the interview notes go in",
-        "A stand-in name replaces the real name",
-      ],
+        "Omit what the task does not need, and use stand-in names. Text that you do not send cannot leave your hands.",
       chapter: "solution",
       id: "send-what-the-call-needs",
       label: "Send what the call needs",
@@ -310,16 +365,122 @@ export default defineLesson({
         outcome: "What leaves your hands",
         prompt: "In the context for this letter",
         rules: [
-          { off: [0], reading: "too little: the letter has no reasons" },
-          { on: [1], reading: "health data leaves your hands" },
-          { on: [2], reading: "the name of the candidate leaves too" },
-          { on: [3], reading: "the home address leaves too" },
+          {
+            off: [0],
+            reading: "too little: the letter has no reasons",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "no reasons", tone: "red" }),
+              ],
+              take: ["file"],
+            },
+          },
+          {
+            on: [1],
+            reading: "health data leaves your hands",
+            scene: {
+              put: [
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  highlight: true,
+                  label: "Provider",
+                  note: "has health data",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [2],
+            reading: "the name of the candidate leaves too",
+            scene: {
+              put: [
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  highlight: true,
+                  label: "Provider",
+                  note: "has the name",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [3],
+            reading: "the home address leaves too",
+            scene: {
+              put: [
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  highlight: true,
+                  label: "Provider",
+                  note: "has the address",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1, 2, 3],
+            on: [0],
+            reading: "only the interview notes, with no name",
+            scene: {
+              put: [
+                repository("store", {
+                  at: [3, 0],
+                  block: "server",
+                  label: "Provider",
+                  note: "nothing personal",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "Interview notes", on: true },
-          { label: "Doctor's note", on: true },
-          { label: "Real name", on: true },
-          { label: "Home address", on: true },
+          {
+            label: "Note from a doctor",
+            on: true,
+            scene: {
+              put: [
+                packet("health", "call", {
+                  at: 0.25,
+                  label: "note from doctor",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Real name",
+            on: true,
+            scene: {
+              put: [
+                packet("name", "call", {
+                  at: 0.5,
+                  label: "real name",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Home address",
+            on: true,
+            scene: {
+              put: [
+                packet("address", "call", {
+                  at: 0.75,
+                  label: "address",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         task: "The letter must give the reasons from the interview. Find the smallest context with which the model can still write it.",
       },
@@ -370,19 +531,14 @@ export default defineLesson({
         "She can open the folders of every client, so the agent can too. It searches for the correct ledger and reads other ledgers on the way.",
         {
           at: "input",
-          text: "Each ledger that the agent reads goes into the context, and so to the provider. The task needed one client. The context holds many.",
+          text: "Each ledger that the agent reads is in the context, and so goes to the provider. The task needed one client. The context holds many.",
         },
       ],
       callout:
-        "A connector pulls data in with your rights. Your rights are often much wider than the task.",
-      changed: [
-        "An accounting office",
-        "A connector to the shared drive",
-        "The ledgers of other clients reach the context",
-      ],
+        "A connector fetches data with your rights. Your rights are often much wider than the task.",
       chapter: "problem",
       id: "a-connector-pulls-more",
-      label: "A connector pulls in more than the task needs",
+      label: "A connector fetches more than the task needs",
       predict: {
         answer:
           "Any ledger that she can open. The connector acts with her rights, not with the needs of the task. The agent reads what it finds on the way.",
@@ -392,7 +548,7 @@ export default defineLesson({
           "Only the ledgers that she names",
         ],
         question:
-          "The agent reaches the shared drive with the rights of the bookkeeper. The bookkeeper asks about one client. Which ledgers can go into the context?",
+          "The agent reaches the shared drive with the rights of the bookkeeper. The bookkeeper asks about one client. Which ledgers can reach the context?",
         right: 1,
       },
       scene: scene(
@@ -428,9 +584,9 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("pull", "drive", "harness", {
           highlight: true,
-          label: "pulls in",
+          label: "fetches",
         }),
-        link("mail", "mailbox", "harness", { label: "pulls in" }),
+        link("mail", "mailbox", "harness", { label: "fetches" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
@@ -443,22 +599,18 @@ export default defineLesson({
       body: [
         {
           at: "drive",
-          text: "Give the agent the folder of this one client, not the whole drive. A connector with narrow rights cannot pull in what it cannot reach.",
+          text: "Give the agent the folder of this one client, not the whole drive. A connector with narrow rights cannot fetch what it cannot reach.",
         },
         {
           at: "mailbox",
-          text: "The summary needs no mail. Switch off the mailbox connector for this job, so that no client mail reaches the context.",
+          text: "The summary needs no mail. Disable the mailbox connector for this job, so that no client mail reaches the context.",
         },
       ],
       callout:
-        "Each connector that is on can pull data into the context. Keep on only what this job needs, with the narrowest rights.",
-      changed: [
-        "The agent reaches one client folder",
-        "The mailbox is off for this job",
-      ],
+        "Each connector that is on can put data in the context. Enable only what this job needs, with the narrowest rights.",
       chapter: "solution",
       id: "switch-off-what-the-job-does-not-need",
-      label: "Switch off what the job does not need",
+      label: "Disable what the job does not need",
       lever: {
         goal: {
           found:
@@ -473,14 +625,92 @@ export default defineLesson({
           {
             off: [0, 1],
             reading: "nothing, but the agent cannot read the ledger",
+            scene: {
+              put: [
+                tool("drive", {
+                  at: [1, 2],
+                  block: "filebox",
+                  label: "Client folder",
+                  note: "off",
+                }),
+                link("pull", "drive", "harness", {
+                  dashed: true,
+                  label: "off",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  note: "cannot read it",
+                  tone: "red",
+                }),
+              ],
+              take: ["ledgers"],
+            },
           },
           { on: [0], reading: "the ledgers of all clients" },
-          { on: [2], reading: "this ledger and the client mail" },
+          {
+            on: [2],
+            reading: "this ledger and the client mail",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.3,
+                  note: "plus mail",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Whole shared drive", on: true },
-          { label: "This client's folder", on: false },
-          { label: "Mailbox", on: true },
+          {
+            label: "Whole shared drive",
+            on: true,
+            scene: {
+              put: [
+                tool("drive", {
+                  at: [1, 2],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Shared drive",
+                  note: "all clients",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.6,
+                  note: "many clients",
+                  tone: "red",
+                }),
+                packet("ledgers", "pull", {
+                  label: "other clients",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          { label: "Folder of this client", on: false },
+          {
+            label: "Mailbox",
+            on: true,
+            scene: {
+              put: [
+                tool("mailbox", {
+                  at: [2, 2],
+                  block: "envelope",
+                  highlight: true,
+                  label: "Mailbox",
+                  note: "on",
+                  tone: "red",
+                }),
+                link("mail", "mailbox", "harness", { label: "fetches" }),
+                packet("mails", "mail", { label: "client mail", tone: "red" }),
+              ],
+            },
+          },
         ],
         task: "The task needs the ledger of one client. Find the connectors that let the agent work, with the least data in reach.",
       },
@@ -510,7 +740,7 @@ export default defineLesson({
           note: "off",
         }),
         link("ask", "you", "harness", { label: "ask" }),
-        link("pull", "drive", "harness", { label: "pulls in" }),
+        link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -533,11 +763,7 @@ export default defineLesson({
         "The rules for personal data hold for the reply as well. Check where each reply goes and who can read it there.",
       ],
       callout:
-        "Data also travels out through the reply. Check where the output lands, and who can read it there.",
-      changed: [
-        "The agent saves its summary",
-        "The summary lands in the team folder",
-      ],
+        "Data also leaves through the reply. Check where the output goes, and who can read it there.",
       chapter: "trade-off",
       id: "the-reply-carries-it-too",
       label: "The reply carries data too",
@@ -572,7 +798,7 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "harness", { label: "ask" }),
-        link("pull", "drive", "harness", { label: "pulls in" }),
+        link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -585,12 +811,11 @@ export default defineLesson({
     },
     {
       body: [
-        "Everything in the context goes to the provider of the model. When text is in the context, it has left your hands. The plan and its settings decide what the provider keeps.",
-        "A paste of personal data into a tool that your organisation did not approve can be a breach that it must report. A connector pulls in data with your rights.",
-        "Send what the call needs. Leave out names or use stand-in names, use approved tools only, and switch off connectors that the job does not need. Then check where the reply goes.",
+        "Everything in the context goes to the provider of the model. When text is in the context, it is out of your hands. The plan and its settings decide what the provider keeps.",
+        "A paste of personal data into a tool that your organization did not approve can be a breach that it must report. A connector fetches data with your rights.",
+        "Send what the call needs. Omit names or use stand-in names, use approved tools only, and disable connectors that the job does not need. Then check where the reply goes.",
       ],
       callout: "Next: standing rules that the agent reads in every session.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -627,7 +852,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("paste", "letter", "harness", { label: "pasted" }),
-        link("pull", "drive", "harness", { label: "pulls in" }),
+        link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
@@ -640,6 +865,6 @@ export default defineLesson({
   ],
   subtitle:
     "Where the text of a call goes, and how to send only what the task needs",
-  title: "What may go into the context",
+  title: "What may enter the context",
   volatility: "fast",
 });

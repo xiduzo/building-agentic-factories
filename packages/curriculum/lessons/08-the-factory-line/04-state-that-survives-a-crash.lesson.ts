@@ -60,7 +60,6 @@ export default defineLesson({
       ],
       callout:
         "Some steps of a run leave marks outside the run. Those steps cause damage when they happen a second time.",
-      changed: [],
       chapter: "setup",
       id: "a-run-touches-the-outside",
       label: "A run touches the outside world",
@@ -92,18 +91,13 @@ export default defineLesson({
       ],
       callout:
         "A run that keeps its state in memory loses the state when the process dies.",
-      changed: [
-        "The pull request is open",
-        "The machine dies",
-        "The harness loses what it knew",
-      ],
       chapter: "problem",
       id: "the-machine-dies",
-      label: "The machine dies half way",
+      label: "The machine dies halfway",
       lever: {
         goal: {
           found:
-            "The marks outside the run stay, and the memory of them goes. A new run cannot know that the pull request exists.",
+            "The marks outside the run stay, and the memory of them disappears. A new run cannot know that the pull request exists.",
           reading: "stays: it is in the outside world",
         },
         kind: "choice",
@@ -111,22 +105,66 @@ export default defineLesson({
           {
             label: "List of completed steps",
             reading: "lost: it was in memory",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "steps lost",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["harness"],
           },
           {
             label: "Answers of the model",
             reading: "lost: it was in memory",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "answers lost",
+                  tone: "red",
+                }),
+                model("model", { at: [1, 0], note: "paid, lost" }),
+              ],
+            },
             spot: ["harness"],
           },
           {
             label: "The open pull request",
             reading: "stays: it is in the outside world",
+            scene: {
+              put: [
+                repository("code", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Shared code",
+                  note: "still open",
+                  tone: "green",
+                }),
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "sees it",
+                }),
+                packet("first", "review", {
+                  label: "still there",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["code", "reviewer"],
           },
         ],
         outcome: "After the crash",
         prompt: "Look at",
-        task: "The machine is dead. Pick each thing. Find the thing that is still there, and think what a new run knows about it.",
+        task: "The machine is dead. Pick each thing. Find the thing that is still there, and think about what a new run knows about it.",
       },
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
@@ -170,11 +208,6 @@ export default defineLesson({
       ],
       callout:
         "To restart is not to resume. A run that starts again repeats each mark that it left.",
-      changed: [
-        "The run starts at the first step",
-        "A second pull request appears",
-        "You pay for each model call again",
-      ],
       chapter: "problem",
       id: "restart-repeats-everything",
       label: "A restart repeats everything",
@@ -231,7 +264,7 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "Write things down when they happen, in a place that lives longer than the machine. After each step that touches the outside world, the harness adds an entry: what it asked for and what came back.",
+          text: "Record each step when it happens, in a place that lives longer than the machine. After each step that touches the outside world, the harness adds an entry: what it asked for and what it received.",
         },
         {
           at: "log",
@@ -240,10 +273,6 @@ export default defineLesson({
       ],
       callout:
         "Record the result of each step that touches the outside world before you start the next step.",
-      changed: [
-        "An event log is outside the machine",
-        "The harness records each result in the log",
-      ],
       chapter: "technique",
       id: "record-every-outside-step",
       label: "Record every step that touches the outside",
@@ -302,15 +331,9 @@ export default defineLesson({
       ],
       callout:
         "The run starts at the first step and does not repeat a recorded step. It arrives where it stopped, and nothing happens a second time.",
-      changed: [
-        "A new harness and a new machine continue the run",
-        "The log answers for each recorded step",
-        "One pull request stays one",
-        "The new machine gets the pushed branch",
-      ],
       chapter: "solution",
       id: "replay-skips-what-is-recorded",
-      label: "Replay skips what is recorded",
+      label: "Replay skips the recorded steps",
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         harness("harness", {
@@ -361,10 +384,6 @@ export default defineLesson({
       ],
       callout:
         "A log lets a run resume. It does not make a repeated action harmless, and it does not stop changes in the world.",
-      changed: [
-        "A crash comes between the action and its entry",
-        "The step repeats, and the shared code changed",
-      ],
       chapter: "trade-off",
       id: "durable-is-not-correct",
       label: "Durable is not the same as correct",
@@ -383,15 +402,97 @@ export default defineLesson({
             off: [0],
             on: [1],
             reading: "one: the step runs again and uses the one that exists",
+            scene: {
+              put: [
+                packet("second", "review", {
+                  at: 0.3,
+                  label: "finds the first",
+                  tone: "green",
+                }),
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "one",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             off: [0, 1],
             reading: "two: the step runs again and opens a second one",
+            scene: {
+              put: [
+                packet("second", "review", {
+                  at: 0.3,
+                  label: "second one",
+                  tone: "red",
+                }),
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "two proposals",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "one: the step does not run again",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  label: "Harness",
+                  note: "skips the step",
+                  tone: "green",
+                }),
+                human("reviewer", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Engineer",
+                  note: "one",
+                  tone: "green",
+                }),
+              ],
+              take: ["second"],
+            },
           },
         ],
         switches: [
-          { label: "Entry is in the log", on: true },
-          { label: "Action has a fixed name", on: false },
+          {
+            label: "Entry is in the log",
+            on: true,
+            scene: {
+              put: [
+                repository("log", {
+                  at: [1, 2],
+                  block: "ledger",
+                  highlight: true,
+                  label: "Event log",
+                  note: "entry there",
+                  tone: "green",
+                }),
+                link("record", "harness", "log", { label: "records" }),
+              ],
+            },
+          },
+          {
+            label: "Action has a fixed name",
+            on: false,
+            scene: {
+              put: [
+                machine("machine", {
+                  at: [2, 1],
+                  label: "Machine",
+                  note: "fixed branch name",
+                }),
+              ],
+            },
+          },
         ],
         task: "Set the first switch to off: the machine died before the entry. Then find the setting that still gives one pull request.",
       },
@@ -424,7 +525,7 @@ export default defineLesson({
           at: [4, 1],
           highlight: true,
           label: "Shared code",
-          note: "moved on",
+          note: "changed",
           tone: "amber",
         }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
@@ -457,12 +558,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "The invoice number is to a payment what the branch name is to a pull request: a fixed name that lets the receiver see a repeat.",
-      changed: [
-        "A payment run replaces the code",
-        "The crash comes between the payment and its entry",
-        "The invoice number is the fixed name",
-      ],
+        "The invoice number is to a payment what the branch name is to a pull request. Each is a fixed name that lets the receiver see a repeat.",
       chapter: "insight",
       id: "an-invoice-paid-twice",
       label: "An invoice paid twice",
@@ -477,15 +573,79 @@ export default defineLesson({
           {
             label: "The time of the payment",
             reading: "paid twice: each try has a new time",
+            scene: {
+              put: [
+                packet("second", "pay", {
+                  at: 0.3,
+                  label: "new time",
+                  tone: "red",
+                }),
+                human("supplier", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Supplier",
+                  note: "paid twice",
+                  tone: "red",
+                }),
+                packet("twice", "money", { label: "money again", tone: "red" }),
+              ],
+            },
           },
           {
             label: "The number of the run",
             reading: "paid twice: the restart is a new run",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "new run",
+                }),
+                packet("second", "pay", {
+                  at: 0.3,
+                  label: "new run number",
+                  tone: "red",
+                }),
+                human("supplier", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Supplier",
+                  note: "paid twice",
+                  tone: "red",
+                }),
+                packet("twice", "money", { label: "money again", tone: "red" }),
+              ],
+            },
             spot: ["harness"],
           },
           {
             label: "The invoice number",
             reading: "paid once: the second try finds the number",
+            scene: {
+              put: [
+                system("bank", {
+                  at: [4, 1],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Payment step",
+                  note: "already paid",
+                  tone: "green",
+                }),
+                packet("second", "pay", {
+                  at: 0.3,
+                  label: "same number",
+                  tone: "green",
+                }),
+                human("supplier", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Supplier",
+                  note: "paid once",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["bank"],
           },
         ],
@@ -542,7 +702,7 @@ export default defineLesson({
         },
         {
           at: "supplier",
-          text: `But a timeout means only that no answer came. The bank can be slow, or it paid and the answer got lost. In one research test, a plain retry after a lost answer did the work twice in ${fact("m08.retry-duplicates")} of the cases.`,
+          text: `But a timeout means only that no answer came. The bank can be slow, or it paid and the answer did not arrive. In one research test, a plain retry after a lost answer did the work twice in ${fact("m08.retry-duplicates")} of the cases.`,
         },
         {
           at: "approver",
@@ -551,21 +711,16 @@ export default defineLesson({
       ],
       callout:
         "A timeout means unknown, not failed. Ask the receiver before you try again. An approval allows one action, one time.",
-      changed: [
-        "No crash: the answer of the bank does not come",
-        "The step records unknown and asks the bank",
-        "An approval covers one payment",
-      ],
       chapter: "insight",
       id: "a-timeout-means-unknown",
       label: "A timeout means no answer, not failed",
       predict: {
         answer:
-          "Nothing yet. The bank can be slow, it can have refused, or it can have paid and the answer got lost. Only the bank knows. Ask it with the invoice number before you pay again.",
+          "Nothing yet. The bank can be slow. Or it refused, or it paid and the answer did not arrive. Only the bank knows. Ask it with the invoice number before you pay again.",
         options: [
           "The payment failed",
-          "The payment went through",
-          "Nothing yet: it can have gone through",
+          "The bank paid",
+          "Nothing yet: maybe the bank paid",
         ],
         question:
           "The payment step sends an invoice to the bank. No answer comes in time. What do you know about the payment?",
@@ -622,10 +777,6 @@ export default defineLesson({
       ],
       callout:
         "Keep the record of a run apart from the things that can die. Then you can discard each machine.",
-      changed: [
-        "The log is the record of the run",
-        "You can replace the harness and the machine",
-      ],
       chapter: "insight",
       id: "the-record-outlives-the-machine",
       label: "The record outlives the machine",
@@ -668,7 +819,6 @@ export default defineLesson({
       ],
       callout:
         "Next: runs resume now, and many still end blocked. The cause is in the workspace where the agent works.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

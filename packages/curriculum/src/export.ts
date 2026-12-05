@@ -204,11 +204,6 @@ const stepBlocks = (
   ...(step.diagnose === undefined
     ? []
     : [diagnosisBlock(step, step.diagnose, used)]),
-  ...(step.changed.length === 0
-    ? []
-    : [
-        `**What changed:** ${step.changed.map((line) => said(line, used)).join("; ")}`,
-      ]),
   ...step.body.map((item) => paragraph(step, item, used)),
   `**Keep this:** ${said(step.callout, used)}`,
   ...(step.lever === undefined ? [] : [leverBlock(step.lever, used)]),

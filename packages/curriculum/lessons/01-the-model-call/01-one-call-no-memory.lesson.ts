@@ -50,7 +50,6 @@ export default defineLesson({
       ],
       callout:
         "The app and the model are two different things. Keep them apart in your mind.",
-      changed: [],
       chapter: "setup",
       id: "round-trip",
       label: "A question and an answer",
@@ -77,10 +76,6 @@ export default defineLesson({
         "All that the model knows about your conversation is in that context.",
       ],
       callout: "If something is not in the context, the model did not see it.",
-      changed: [
-        "The context of the call shows as a separate part",
-        "The reply goes into the same context",
-      ],
       chapter: "setup",
       id: "what-the-model-sees",
       label: "What the model sees",
@@ -113,10 +108,6 @@ export default defineLesson({
         },
       ],
       callout: "The model did not forget. This call did not give it your name.",
-      changed: [
-        "A second context holds only the new question",
-        "The model cannot answer",
-      ],
       chapter: "problem",
       id: "it-forgets",
       label: "It does not know your name",
@@ -135,7 +126,12 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.02 }),
+        contextWindow("input", {
+          note: "only the new",
+          at: [2, 1],
+          label: "Context",
+          level: 0.02,
+        }),
         model("model", { at: [3, 1], highlight: true, note: "no idea" }),
         link("ask", "you", "app", { label: "ask" }),
         link("call", "app", "input", { label: "call" }),
@@ -149,7 +145,7 @@ export default defineLesson({
       body: [
         {
           at: "model",
-          text: "A model call is like a form that you hand in: text goes in, and text comes out. The same context can give a different reply, because the model picks each token from likely choices. When the call ends, the model keeps nothing from it.",
+          text: "A model call is like a form: you send text, and you receive text. The same context can give a different reply, because the model picks each token from likely choices. When the call ends, the model keeps nothing from it.",
         },
         "One call greeted you. The next call could not give your name. The two calls share nothing. Each call starts from zero.",
         {
@@ -158,7 +154,6 @@ export default defineLesson({
         },
       ],
       callout: "This is the meaning of stateless: each call stands alone.",
-      changed: ["The call ended and its context is gone"],
       chapter: "insight",
       id: "the-model-keeps-nothing",
       label: "The model keeps nothing",
@@ -192,10 +187,6 @@ export default defineLesson({
         },
       ],
       callout: "A chat app has memory because the app sends the history again.",
-      changed: [
-        "The app saves each question and each reply",
-        "Each context holds the saved messages and the new message",
-      ],
       chapter: "technique",
       id: "send-it-again",
       label: "Send the conversation again",
@@ -220,7 +211,12 @@ export default defineLesson({
           highlight: true,
           label: "History",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
+        contextWindow("input", {
+          note: "all messages",
+          at: [2, 1],
+          label: "Context",
+          level: 0.03,
+        }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { highlight: true, label: "save" }),
@@ -243,7 +239,6 @@ export default defineLesson({
         },
       ],
       callout: "The model does not remember. It reads the same text again.",
-      changed: ["The model answers with your name"],
       chapter: "solution",
       id: "now-it-knows",
       label: "Now it knows",
@@ -257,10 +252,49 @@ export default defineLesson({
         otherwise: "no",
         outcome: "Knows your name",
         prompt: "Your name",
-        rules: [{ on: [1], reading: "yes" }],
+        rules: [
+          { on: [1], reading: "yes" },
+          {
+            off: [1],
+            reading: "no",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.01,
+                  note: "only the new",
+                }),
+                model("model", { at: [3, 1], note: "no idea" }),
+                link("read", "input", "model", { label: "reads" }),
+                packet("message", "call", { label: "my name?", tone: "red" }),
+              ],
+            },
+          },
+        ],
         switches: [
-          { label: "An earlier call had it", on: true },
-          { label: "This call has it", on: true },
+          {
+            label: "An earlier call had it",
+            on: true,
+            scene: {
+              put: [
+                repository("history", {
+                  at: [1, 0],
+                  block: "ledger",
+                  highlight: true,
+                  label: "History",
+                  note: "has your name",
+                }),
+              ],
+            },
+          },
+          {
+            label: "This call has it",
+            on: true,
+            scene: {
+              put: [packet("message", "call", { label: "history + new" })],
+            },
+          },
         ],
         task: "Change one switch at a time. Find the switch that decides if the model knows your name.",
       },
@@ -292,11 +326,6 @@ export default defineLesson({
       ],
       callout:
         "Cost and window use follow the length of the conversation, not the size of your question.",
-      changed: [
-        "Many turns later",
-        "The context holds the full conversation",
-        "The context is many times larger",
-      ],
       chapter: "trade-off",
       id: "everything-again",
       label: "Every turn reads everything again",
@@ -305,8 +334,32 @@ export default defineLesson({
           1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37,
           39, 41,
         ],
+        follow: { note: "{{value}} turns", part: "input" },
         kind: "cut",
         label: "Messages in each call",
+        scenes: [
+          {
+            from: 1,
+            put: [packet("message", "call", { label: "short chat" })],
+          },
+          {
+            from: 6,
+            put: [
+              packet("message", "call", { label: "whole chat", tone: "red" }),
+            ],
+          },
+          {
+            from: 15,
+            put: [
+              packet("message", "call", { label: "whole chat", tone: "red" }),
+              model("model", { at: [3, 1], note: "reads it all again" }),
+              link("read", "input", "model", {
+                highlight: true,
+                label: "reads",
+              }),
+            ],
+          },
+        ],
         outcome:
           "The last call holds the full conversation. In all {{value}} turns, the model read {{sum}} messages.",
         prompt: "Let the conversation run for {{value}} turns.",
@@ -358,11 +411,10 @@ export default defineLesson({
       body: [
         "A model call is stateless. The model sees only the context of the call, and it writes its reply into that context.",
         "A chat app has memory because the app saves each reply and sends the history again on each turn.",
-        "That history goes into each context, costs money each time and fills the window. A long conversation becomes slower, costs more and gives less reliable answers.",
+        "That history is part of each context, costs money each time and fills the window. A long conversation becomes slower, costs more and gives less reliable answers.",
       ],
       callout:
         "Next: why a long conversation becomes less reliable long before the window is full.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

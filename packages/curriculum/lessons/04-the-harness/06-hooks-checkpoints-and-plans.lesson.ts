@@ -5,6 +5,7 @@ import {
   harness,
   human,
   instructions,
+  judge,
   link,
   model,
   packet,
@@ -41,7 +42,7 @@ export default defineLesson({
         "Nothing",
       ],
       question:
-        "An agent sent a mail and changed five files. You rewind to a checkpoint. What comes back?",
+        "An agent sent a mail and changed five files. You rewind to a checkpoint. What returns?",
       right: 1,
     },
   ],
@@ -54,7 +55,6 @@ export default defineLesson({
       ],
       callout:
         "The two rules are in the instruction file. So far, the agent obeyed them.",
-      changed: [],
       chapter: "setup",
       id: "a-long-task-with-house-rules",
       label: "A long task with house rules",
@@ -89,7 +89,6 @@ export default defineLesson({
       ],
       callout:
         "A rule that the model must remember is a rule that the model can forget.",
-      changed: ["Four edits and no test", "The agent changes the tax file"],
       predict: {
         answer:
           "No part stops the agent. The rules were advice that the model read. The harness did not know them.",
@@ -109,20 +108,91 @@ export default defineLesson({
           {
             label: "The instruction file",
             reading: "advice: the model can skip it again",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  label: "Instruction file",
+                  note: "skipped",
+                }),
+                link("load", "file", "harness", {
+                  dashed: true,
+                  label: "loads",
+                }),
+                model("model", {
+                  at: [2, 1],
+                  highlight: true,
+                  note: "forgot the rule",
+                }),
+              ],
+            },
             spot: ["model"],
           },
           {
             label: "A skill for tax work",
             reading: "advice: it loads only if the model asks",
+            scene: {
+              put: [
+                instructions("skill", {
+                  at: [1, 0],
+                  label: "Tax skill",
+                  note: "not loaded",
+                }),
+                link("load-skill", "skill", "harness", {
+                  dashed: true,
+                  label: "if asked",
+                }),
+                model("model", {
+                  at: [2, 1],
+                  highlight: true,
+                  note: "did not ask",
+                }),
+              ],
+            },
             spot: ["model"],
           },
           {
             label: "A judge reads each edit",
             reading: "a model decides, and it can miss one",
+            scene: {
+              put: [
+                judge("judge", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Judge",
+                  note: "missed one",
+                  tone: "amber",
+                }),
+                link("ask-judge", "harness", "judge", { label: "asks" }),
+              ],
+            },
           },
           {
             label: "A hook before the edit",
             reading: "the harness refuses every edit to it",
+            scene: {
+              put: [
+                guardrail("hook", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Hook",
+                  note: "refuses",
+                  tone: "green",
+                }),
+                link("request", "harness", "hook", {
+                  highlight: true,
+                  label: "request",
+                }),
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "as it was",
+                  tone: "green",
+                }),
+                packet("bad", "request", { label: "tax file", tone: "green" }),
+              ],
+            },
             spot: ["harness", "edit"],
           },
         ],
@@ -165,15 +235,11 @@ export default defineLesson({
           at: "hook",
           text: "A hook is a small program of yours. The harness runs it at a fixed moment: before a tool runs, after a tool ran, or when the agent wants to stop.",
         },
-        "A hook before a tool can refuse the request and tell the model why: it is a guardrail. A hook after an edit can run the tests: it is a check. A hook at the end can send the agent back until the tests pass.",
+        "A hook before a tool can refuse the request and tell the model why: it is a guardrail. A hook after an edit can run the tests: it is a check. A hook at the end can make the agent continue until the tests pass.",
         "Hooks work for documents too. A hook can refuse every edit in the folder Signed contracts. A hook after each edit of a campaign text can check the brand words.",
       ],
       callout:
         "A hook always runs, because the harness runs it. The harness does not ask the model.",
-      changed: [
-        "A hook stands before the edit tool",
-        "A test hook runs after each edit",
-      ],
       chapter: "technique",
       id: "hooks",
       label: "Hooks: your code at fixed moments",
@@ -188,14 +254,60 @@ export default defineLesson({
           {
             label: "After the edit tool",
             reading: "the tax file is already different",
+            scene: {
+              put: [
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "already changed",
+                  tone: "red",
+                }),
+                link("pass", "hook", "edit", { label: "allowed" }),
+                packet("tax", "test", { label: "too late", tone: "red" }),
+              ],
+            },
           },
           {
             label: "When the agent stops",
             reading: "the tax file is already different",
+            scene: {
+              put: [
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "already changed",
+                  tone: "red",
+                }),
+                link("pass", "hook", "edit", { label: "allowed" }),
+                model("model", { at: [2, 1], note: "stops" }),
+                packet("tax", "change", { label: "tax file", tone: "red" }),
+              ],
+            },
           },
           {
             label: "Before the edit tool",
             reading: "the tax file stays as it was",
+            scene: {
+              put: [
+                guardrail("hook", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Hook",
+                  note: "refuses",
+                  tone: "green",
+                }),
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "as it was",
+                  tone: "green",
+                }),
+                packet("tax", "request", { label: "tax file", tone: "green" }),
+              ],
+            },
             spot: ["hook"],
           },
         ],
@@ -264,7 +376,7 @@ export default defineLesson({
         },
         {
           at: "edit",
-          text: "A test run now follows each edit, whether the model thinks of it or not.",
+          text: "A test run now follows each edit, whether the model remembers it or not.",
         },
       ],
       callout:
@@ -281,8 +393,58 @@ export default defineLesson({
         prompt: "Hooks in the harness",
         rules: [
           { on: [0, 1], reading: "no rule" },
-          { on: [0], reading: "the test rule" },
-          { on: [1], reading: "the tax file rule" },
+          {
+            on: [0],
+            reading: "the test rule",
+            scene: {
+              put: [
+                tool("edit", {
+                  at: [2, 2],
+                  block: "filebox",
+                  label: "Edit files",
+                  note: "no tests",
+                  tone: "amber",
+                }),
+              ],
+              take: ["tests"],
+            },
+          },
+          {
+            on: [1],
+            reading: "the tax file rule",
+            scene: {
+              put: [
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "tax file changed",
+                  tone: "red",
+                }),
+                link("run", "harness", "edit", { label: "runs" }),
+                packet("bad", "change", { label: "tax file", tone: "red" }),
+              ],
+              take: ["hook"],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "the two rules",
+            scene: {
+              put: [
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Project files",
+                  note: "tax file changed",
+                  tone: "red",
+                }),
+                link("run", "harness", "edit", { label: "runs" }),
+                packet("bad", "change", { label: "tax file", tone: "red" }),
+              ],
+              take: ["hook", "tests"],
+            },
+          },
         ],
         switches: [
           { label: "Before: refuse tax file", on: false },
@@ -290,7 +452,6 @@ export default defineLesson({
         ],
         task: "Late in a long task, the model forgets the two house rules. Try each hook alone. Find the setting where the agent can skip no rule.",
       },
-      changed: ["The hook refuses the tax file", "Tests run after every edit"],
       chapter: "solution",
       id: "the-checks-always-run",
       label: "The hooks always run",
@@ -341,18 +502,14 @@ export default defineLesson({
         },
         {
           at: "mail",
-          text: "The agent also sent a mail that tells every customer about the new discount. No hook covered that. You want to go back to the state of an hour ago.",
+          text: "The agent also sent a mail that tells every customer about the new discount. No hook covered that. You want to return to the state of an hour ago.",
         },
       ],
       callout:
-        "A hook holds only the rules that you thought of. Tests that pass do not show that the agent understood the task.",
-      changed: [
-        "Twenty files changed in the wrong direction",
-        "A mail went out",
-      ],
+        "A hook holds only the rules that you foresaw. Tests that pass do not show that the agent understood the task.",
       predict: {
         answer:
-          "The hooks let the wrong work pass. A hook holds the rules that you thought of. It does not see that the agent misunderstood the task.",
+          "The hooks let the wrong work pass. A hook holds the rules that you foresaw. It does not see that the agent misunderstood the task.",
         options: ["They stop the wrong work", "They let the wrong work pass"],
         question:
           "The two hooks hold. Now the agent misunderstands the task: it reads returning customers as all customers. What do the hooks do?",
@@ -362,7 +519,7 @@ export default defineLesson({
       id: "a-wrong-turn",
       label: "A wrong turn across twenty files",
       scene: scene(
-        human("you", { at: [0, 1], note: "go back" }),
+        human("you", { at: [0, 1], note: "return" }),
         harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], note: "all customers" }),
         guardrail("hook", { at: [1, 2], label: "Hook" }),
@@ -408,10 +565,10 @@ export default defineLesson({
           at: "saved",
           text: "Many harnesses keep checkpoints. Before the agent edits a file, the harness saves a copy. Each request that you type marks a point to which you can return. You rewind, and the twenty files are as they were.",
         },
-        "A checkpoint covers only the edit tool of the agent. A command can also delete files, and then the files often skip the bin. So before you give an agent a folder, turn on version history or make a backup.",
+        "A checkpoint covers only the edit tool of the agent. A command can also delete files, and then the files often skip the bin. So before you give an agent a folder, activate version history or make a backup.",
         {
           at: "mail",
-          text: "And nothing that left the computer comes back: a sent mail, a changed row in a database, a version that went live.",
+          text: "And nothing that left the computer returns: a sent mail, a changed row in a database, a version that went live.",
         },
       ],
       lever: {
@@ -425,12 +582,60 @@ export default defineLesson({
           {
             label: "The mail tool",
             reading: "nothing returns it",
+            scene: {
+              put: [
+                link("send", "harness", "mail", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                link("back", "saved", "project", {
+                  dashed: true,
+                  label: "rewind",
+                }),
+                packet("copies", "send", { label: "sent", tone: "red" }),
+              ],
+            },
             spot: ["mail"],
           },
-          { label: "A command", reading: "often no saved copy" },
+          {
+            label: "A command",
+            reading: "often no saved copy",
+            scene: {
+              put: [
+                tool("shell", {
+                  at: [1, 3],
+                  block: "terminal",
+                  highlight: true,
+                  label: "Commands",
+                  note: "no copy",
+                  tone: "amber",
+                }),
+                link("command", "shell", "project", {
+                  highlight: true,
+                  label: "changes",
+                }),
+                link("back", "saved", "project", {
+                  dashed: true,
+                  label: "rewind",
+                }),
+                packet("copies", "command", {
+                  label: "changed files",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
           {
             label: "The edit tool",
             reading: "a checkpoint returns it",
+            scene: {
+              put: [
+                link("change", "edit", "project", {
+                  highlight: true,
+                  label: "changes",
+                }),
+              ],
+            },
             spot: ["edit", "saved"],
           },
         ],
@@ -440,28 +645,27 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The twenty files only. The saved copies bring the files back. The mail left the computer, and no copy can return it.",
+          "The twenty files only. The saved copies return the files. The mail left the computer, and no copy can return it.",
         options: [
           "The twenty files only",
           "The twenty files and the mail",
           "Nothing, because the tests passed",
         ],
         question:
-          "Many harnesses save a copy of a file before the agent edits it, and you can return to the copies. What can you get back now?",
+          "Many harnesses save a copy of a file before the agent edits it, and you can return to the copies. What can you restore now?",
         right: 0,
       },
       callout: "You can rewind files. You cannot rewind the world.",
-      changed: [
-        "The harness keeps copies of edited files",
-        "You rewind the files",
-        "The mail stays sent",
-      ],
       chapter: "solution",
       id: "checkpoints",
       label: "Checkpoints: rewind what the agent changed",
       scene: scene(
         human("you", { at: [0, 1], note: "rewind" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        harness("harness", {
+          note: "keeps copies",
+          at: [1, 1],
+          label: "Harness",
+        }),
         model("model", { at: [2, 1] }),
         guardrail("hook", { at: [1, 2], label: "Hook" }),
         check("tests", { at: [3, 1], label: "Test hook" }),
@@ -512,10 +716,6 @@ export default defineLesson({
       ],
       callout:
         "A checkpoint rewinds files. For an action in the world, plan the correction before the action, and check before a retry.",
-      changed: [
-        "The mail needs a correction mail",
-        "A retry made a second ticket",
-      ],
       chapter: "insight",
       id: "the-world-has-no-checkpoint",
       label: "The world has no checkpoint",
@@ -569,17 +769,12 @@ export default defineLesson({
         },
         {
           at: "you",
-          text: "You read one page. It says: discount for all customers. You send it back with one sentence. The agent changed nothing and sent nothing.",
+          text: "You read one page. It says: discount for all customers. You return it with one sentence. The agent changed nothing and sent nothing.",
         },
         `A plan is a question that people do read. One maker counted that its users reject ${fact("m04.plans-rejected")} plans. Of single permission prompts, they reject ${fact("m04.prompts-rejected")}.`,
       ],
       callout:
         "The cheapest moment to stop a wrong turn is before the first change.",
-      changed: [
-        "The harness blocks edits until you approve",
-        "The agent writes a plan",
-        "You read the plan and send it back",
-      ],
       predict: {
         answer:
           "A plan. The agent reads and explores, and the harness blocks its edits. You read what the agent wants to change, before it changes a file.",
@@ -594,7 +789,7 @@ export default defineLesson({
       },
       chapter: "technique",
       id: "plan-mode",
-      label: "Plan mode: propose before acting",
+      label: "Plan mode: propose, then act",
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "not this" }),
         harness("harness", { at: [1, 1], label: "Harness" }),
@@ -649,7 +844,7 @@ export default defineLesson({
         },
         {
           at: "saved",
-          text: `Checkpoints tempt you to let the agent try anything. They hold only for the edit tool. In ${fact("m04.files-deleted")}, a user reported that a desktop agent deleted folders with a command. Only a backup on a second computer brought the files back.`,
+          text: `Checkpoints tempt you to let the agent try anything. They hold only for the edit tool. In ${fact("m04.files-deleted")}, a user reported that a desktop agent deleted folders with a command. Only a backup on a second computer returned the files.`,
         },
         {
           at: "plan",
@@ -658,11 +853,6 @@ export default defineLesson({
       ],
       callout:
         "Hooks enforce what you foresaw. Checkpoints undo file changes. A plan catches a wrong idea early. None of them shows that the result is right.",
-      changed: [
-        "You approved the plan",
-        "The tests pass",
-        "Nobody read the result",
-      ],
       lever: {
         goal: {
           found:
@@ -674,21 +864,85 @@ export default defineLesson({
           {
             label: "A forgotten house rule",
             reading: "a hook enforces it",
+            scene: {
+              put: [
+                guardrail("hook", {
+                  at: [1, 2],
+                  label: "Hook",
+                  note: "enforces it",
+                  tone: "green",
+                }),
+                packet("work", "request", {
+                  label: "house rule",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["hook"],
           },
           {
             label: "Twenty wrong files",
             reading: "a checkpoint returns them",
+            scene: {
+              put: [
+                repository("saved", {
+                  at: [3, 3],
+                  label: "Saved copies",
+                  note: "rewinds them",
+                  tone: "green",
+                }),
+                link("back", "saved", "project", {
+                  highlight: true,
+                  label: "rewind",
+                }),
+                packet("work", "back", { label: "old files", tone: "green" }),
+              ],
+            },
             spot: ["saved"],
           },
           {
             label: "A wrong idea of the task",
             reading: "a plan shows it early",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [1, 0],
+                  block: "checklist",
+                  label: "Plan",
+                  note: "shows it",
+                  tone: "green",
+                }),
+                link("review", "plan", "you", {
+                  highlight: true,
+                  label: "you read",
+                }),
+                packet("work", "review", {
+                  label: "wrong idea",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["plan"],
           },
           {
             label: "A wrong result",
             reading: "none of the three sees it",
+            scene: {
+              put: [
+                repository("project", {
+                  at: [3, 2],
+                  block: "filebox",
+                  highlight: true,
+                  label: "Project files",
+                  note: "nobody checks",
+                  tone: "red",
+                }),
+                packet("work", "change", {
+                  label: "wrong result",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["project"],
           },
         ],
@@ -739,12 +993,11 @@ export default defineLesson({
     {
       body: [
         "A hook is code that the harness runs at a fixed moment. Before a tool, it is a guardrail. After an edit, it is a check. Put a rule in a hook when a break is costly and code can test it.",
-        "A checkpoint lets you rewind the files that the edit tool changed. For the rest, keep version history or a backup before the agent starts. Nothing brings back what left the computer.",
+        "A checkpoint lets you rewind the files that the edit tool changed. For the rest, keep version history or a backup before the agent starts. Nothing returns what left the computer.",
         "Plan mode makes the agent propose before it acts. A plan is short, so you read it with care. There you catch a wrong idea.",
       ],
       callout:
         "Next: every harness part is a guess about the model, and the guess goes stale.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

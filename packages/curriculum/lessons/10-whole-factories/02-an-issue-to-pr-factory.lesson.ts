@@ -32,7 +32,7 @@ export default defineLesson({
     },
     {
       answer:
-        "Small, well-scoped input. The size of the input decides how much rework comes out.",
+        "Small, well-scoped input. The size of the input decides how much rework the factory makes.",
       options: [
         "Small, well-scoped input",
         "A stronger model",
@@ -52,13 +52,12 @@ export default defineLesson({
         },
         {
           at: "open",
-          text: "The team wants a small factory. An issue goes in. A pull request comes out: a proposed change that waits for a merge.",
+          text: "The team wants a small factory. The factory takes an issue and makes a pull request: a proposed change that waits for a merge.",
         },
         "This is a capstone. You design a whole factory from parts that you already know, and you make the decisions one at a time.",
       ],
       callout:
-        "A design starts from a brief: what goes in, what comes out, and who is responsible for it.",
-      changed: [],
+        "A design starts from a brief: the input, the output, and who is responsible for it.",
       chapter: "setup",
       id: "the-brief",
       label: "The brief",
@@ -88,7 +87,6 @@ export default defineLesson({
       ],
       callout:
         "Small numbers allow a simple design. Do not build for a volume that you do not have.",
-      changed: ["The checks and the merge by a person stay"],
       chapter: "setup",
       id: "the-numbers",
       label: "The numbers",
@@ -116,7 +114,7 @@ export default defineLesson({
         },
         {
           at: "checks",
-          text: "The automation of the team moves the work along. The existing checks pass or fail each change, the same way each time. The result is a pull request.",
+          text: "The automation of the team moves the work from step to step. The existing checks pass or fail each change, the same way each time. The result is a pull request.",
         },
         {
           at: "account",
@@ -125,10 +123,6 @@ export default defineLesson({
       ],
       callout:
         "Build the first draft from what the team already uses. Then ask what breaks first.",
-      changed: [
-        "Three agents join issues to checks",
-        "The agents run under your account",
-      ],
       chapter: "technique",
       id: "the-first-draft",
       label: "The simplest first draft",
@@ -168,7 +162,6 @@ export default defineLesson({
       ],
       callout:
         "A factory that the team did not ask for makes work that the team will not read.",
-      changed: ["Pull requests collect unread", "Each one carries your name"],
       chapter: "problem",
       id: "a-flood-nobody-asked-for",
       label: "What breaks first is social",
@@ -232,12 +225,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "If a decision affects the team, the team must make it. Ownership comes before tooling.",
-      changed: [
-        "The agents run under their own account",
-        "The team owns the setup",
-        "The team chooses the issues",
-      ],
+        "If a decision affects the team, the team decides. Ownership comes before tooling.",
       chapter: "solution",
       id: "the-team-owns-it",
       label: "The fix is ownership",
@@ -252,9 +240,140 @@ export default defineLesson({
         outcome: "Result",
         prompt: "The factory has",
         rules: [
-          { off: [2], reading: "the team gets work that nobody asked for" },
-          { off: [0], reading: "each change carries the name of one person" },
-          { off: [1], reading: "only one person can change the factory" },
+          {
+            off: [0, 1, 2],
+            reading: "the team gets work that nobody asked for",
+            scene: {
+              put: [
+                system("account", {
+                  at: [2, 0],
+                  label: "Agent account",
+                  note: "name of a person",
+                  tone: "red",
+                }),
+                link("owns", "team", "account", {
+                  dashed: true,
+                  label: "owns",
+                }),
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  label: "Team",
+                  note: "cannot change it",
+                }),
+                link("start", "issues", "implement", { label: "all of them" }),
+                packet("flood", "pr", { label: "unasked", tone: "red" }),
+              ],
+            },
+          },
+          {
+            off: [0, 2],
+            on: [1],
+            reading: "the team gets work that nobody asked for",
+            scene: {
+              put: [
+                system("account", {
+                  at: [2, 0],
+                  label: "Agent account",
+                  note: "name of a person",
+                  tone: "red",
+                }),
+                link("start", "issues", "implement", { label: "all of them" }),
+                packet("flood", "pr", { label: "unasked", tone: "red" }),
+              ],
+            },
+          },
+          {
+            off: [1, 2],
+            on: [0],
+            reading: "the team gets work that nobody asked for",
+            scene: {
+              put: [
+                link("owns", "team", "account", {
+                  dashed: true,
+                  label: "owns",
+                }),
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  label: "Team",
+                  note: "cannot change it",
+                }),
+                link("start", "issues", "implement", { label: "all of them" }),
+                packet("flood", "pr", { label: "unasked", tone: "red" }),
+              ],
+            },
+          },
+          {
+            off: [2],
+            on: [0, 1],
+            reading: "the team gets work that nobody asked for",
+            scene: {
+              put: [
+                link("start", "issues", "implement", { label: "all of them" }),
+                packet("flood", "pr", { label: "unasked", tone: "red" }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            on: [2],
+            reading: "each change carries the name of one person",
+            scene: {
+              put: [
+                system("account", {
+                  at: [2, 0],
+                  label: "Agent account",
+                  note: "name of a person",
+                  tone: "red",
+                }),
+                link("owns", "team", "account", {
+                  dashed: true,
+                  label: "owns",
+                }),
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  label: "Team",
+                  note: "cannot change it",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            on: [1, 2],
+            reading: "each change carries the name of one person",
+            scene: {
+              put: [
+                system("account", {
+                  at: [2, 0],
+                  label: "Agent account",
+                  note: "name of a person",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "only one person can change the factory",
+            scene: {
+              put: [
+                link("owns", "team", "account", {
+                  dashed: true,
+                  label: "owns",
+                }),
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  label: "Team",
+                  note: "cannot change it",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
           { label: "An agent account", on: false },
@@ -315,10 +434,6 @@ export default defineLesson({
       ],
       callout:
         "Small, well-scoped input is the cheapest quality control of a factory.",
-      changed: [
-        "Many changes still need rework",
-        "A plan step scopes each issue before the build",
-      ],
       chapter: "technique",
       id: "scope-the-input",
       label: "What breaks next is the input",
@@ -330,8 +445,44 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Large, long description", reading: "no clear answer" },
-          { label: "Small and focused", reading: "a clear yes" },
+          {
+            label: "Large, long description",
+            reading: "no clear answer",
+            scene: {
+              put: [
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  highlight: true,
+                  label: "Team",
+                  note: "unsure",
+                }),
+                packet("small", "merge", {
+                  label: "large change",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Small and focused",
+            reading: "a clear yes",
+            scene: {
+              put: [
+                human("team", {
+                  at: [5, 0],
+                  block: "team",
+                  highlight: true,
+                  label: "Team",
+                  note: "clear yes",
+                }),
+                packet("small", "merge", {
+                  label: "small change",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         outcome: "The team gives",
         prompt: "The pull request is",
@@ -383,7 +534,6 @@ export default defineLesson({
       ],
       callout:
         "A factory has a build cost and an operation cost. Count both before you start.",
-      changed: ["The team uses time to keep the factory in operation"],
       chapter: "trade-off",
       id: "operating-it",
       label: "Operating it",
@@ -406,7 +556,7 @@ export default defineLesson({
           block: "team",
           highlight: true,
           label: "Team",
-          note: "keeps it running",
+          note: "maintains it",
         }),
         link("toscope", "issues", "scope"),
         link("planned", "scope", "implement", { label: "small plan" }),
@@ -423,11 +573,10 @@ export default defineLesson({
       body: [
         "Who merges? A person. A person can still read a few changes each day, and the team must trust the output first.",
         "Who owns the factory? The team. The team does not read work that arrives unasked under the name of one person.",
-        "What goes in? Small, scoped issues that the team chose. The size of the input decides how much rework comes out.",
+        "What is the input? Small, scoped issues that the team chose. The size of the input decides how much rework the factory makes.",
       ],
       callout:
         "Next: design an invoice-to-payment line for a finance team. The same questions hold, and a person always releases the money.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

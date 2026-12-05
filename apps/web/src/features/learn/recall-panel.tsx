@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useCallback, useState } from "react";
 import { lessonNumber, twoDigits } from "@/features/course/numbering";
-import { LABEL, LARGE, Option, Words } from "./words";
+import { LABEL, LARGE, Option, useOptionKeys, Words } from "./words";
 import { recallKey } from "./work";
 
 /** What the learner picked, the verdict, and why the right option is right. */
@@ -83,6 +83,12 @@ export function RecallPanel({
     setAt(at + 1);
     setPicked(undefined);
   }, [at, last, onDone]);
+  useOptionKeys(
+    item === undefined || picked !== undefined
+      ? 0
+      : item.question.options.length,
+    pick
+  );
   if (item === undefined) {
     return null;
   }

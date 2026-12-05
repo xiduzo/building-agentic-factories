@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { check, scene } from "./build.ts";
+import { alter, check, scene } from "./build.ts";
 import { frame, still } from "./frame.ts";
 import { app, human, link, model, packet } from "./kit.ts";
 import { plan } from "./plan.ts";
@@ -20,6 +20,28 @@ const after = scene(
   link("ask", "you", "model"),
   packet("question", "ask", { at: 0.8 })
 );
+
+describe("alter", () => {
+  it("puts a part in the place of the part with its id, and adds a new one", () => {
+    const changed = alter(before, {
+      put: [
+        app("app", { at: [1, 0], note: "busy" }),
+        packet("question", "ask"),
+      ],
+    });
+    expect(changed.nodes.map((node) => node.note)).toEqual(["", "busy"]);
+    expect(changed.packets.map((part) => part.id)).toEqual(["question"]);
+    expect(before.nodes[1]?.note).toBe("");
+  });
+
+  it("takes out a node with its links and their packets", () => {
+    const changed = alter(after, { take: ["model"] });
+    expect(changed.nodes.map((node) => node.id)).toEqual(["you"]);
+    expect(changed.links).toEqual([]);
+    expect(changed.packets).toEqual([]);
+    expect(check(changed)).toEqual([]);
+  });
+});
 
 describe("check", () => {
   it("accepts a sound scene", () => {

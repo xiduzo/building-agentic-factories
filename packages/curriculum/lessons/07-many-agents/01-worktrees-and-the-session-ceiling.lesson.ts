@@ -50,12 +50,11 @@ export default defineLesson({
       ],
       callout:
         "One agent works on one thing at a time. The other changes on the list wait.",
-      changed: [],
       chapter: "setup",
       id: "one-agent-six-changes",
       label: "One agent, six changes",
       scene: scene(
-        human("you", { at: [0, 1], note: "waiting" }),
+        human("you", { at: [0, 1], note: "waits" }),
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.05 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         repository("repo", {
@@ -78,18 +77,13 @@ export default defineLesson({
         "Each agent also runs the tests on files that the other agents changed in part. Thus it tries to correct errors that are not its own.",
       ],
       callout:
-        "Agents that share one folder overwrite each other's work. They also fail on work that another agent did not finish.",
-      changed: [
-        "Two more agents start",
-        "Two agents write the same file",
-        "One agent overwrites the edit of another",
-      ],
+        "Agents that share one folder overwrite the work of each other. They also fail on work that another agent did not finish.",
       chapter: "problem",
       id: "three-agents-one-folder",
       label: "Three agents, one folder",
       predict: {
         answer:
-          "An edit can be lost, or the two edits mix into a broken file. The folder keeps one copy of each file, and nothing makes the agents take turns.",
+          "One edit can replace the other, or the two edits mix into a broken file. The folder keeps one copy of each file, and nothing makes the agents take turns.",
         options: [
           "The folder joins both versions",
           "An edit is lost or broken",
@@ -128,7 +122,7 @@ export default defineLesson({
       body: [
         {
           at: "repo",
-          text: "Your project is kept in a repository: one store for all its files, with a record of each change to them.",
+          text: "A repository holds your project: one store for all its files, with a record of each change to them.",
         },
         {
           at: "copy-1",
@@ -138,10 +132,6 @@ export default defineLesson({
       ],
       callout:
         "A worktree is a separate working copy on its own branch. It belongs to the same repository.",
-      changed: [
-        "Each agent gets its own worktree",
-        "The worktrees share one repository",
-      ],
       chapter: "technique",
       id: "a-copy-for-each-agent",
       label: "A working copy for each agent",
@@ -154,7 +144,7 @@ export default defineLesson({
           "A list of files it must not touch",
         ],
         question:
-          "Two agents overwrite each other's work in one folder. You want all agents to work at the same time, on any file. What can you give each agent?",
+          "Two agents overwrite the work of each other in one folder. You want all agents to work at the same time, on any file. What can you give each agent?",
         right: 1,
       },
       scene: scene(
@@ -211,10 +201,6 @@ export default defineLesson({
       ],
       callout:
         "With separate worktrees, an agent cannot damage the work of another agent while both work.",
-      changed: [
-        "Each agent writes in its own worktree",
-        "No agent loses an edit",
-      ],
       chapter: "solution",
       id: "nothing-is-overwritten",
       label: "Nothing is overwritten",
@@ -262,7 +248,7 @@ export default defineLesson({
     },
     {
       body: [
-        "The changes must still come together. To merge is to bring a branch back into the main line that all agents share.",
+        "The changes must still become one version. To merge is to join a branch to the main line that all agents share.",
         {
           at: "repo",
           text: "Two branches changed the same lines of the checkout page. The repository cannot choose between them. This is a merge conflict. Someone must read both versions and decide.",
@@ -274,10 +260,6 @@ export default defineLesson({
       ],
       callout:
         "A worktree moves the clash from the time an agent writes to the time the branches merge. It does not remove the clash.",
-      changed: [
-        "The worktrees merge into the main line",
-        "Two of them changed the same lines",
-      ],
       chapter: "trade-off",
       id: "the-conflict-returns",
       label: "The conflict returns at the merge",
@@ -292,16 +274,61 @@ export default defineLesson({
           {
             label: "Both checkout branches",
             reading: "a conflict",
+            scene: {
+              put: [
+                link("m-3", "copy-3", "repo", { dashed: true, label: "merge" }),
+              ],
+            },
             spot: ["copy-1", "copy-2"],
           },
           {
             label: "Checkout and the third",
             reading: "a clean merge",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "clean merge",
+                  tone: "green",
+                }),
+                link("m-2", "copy-2", "repo", { dashed: true, label: "merge" }),
+                link("m-3", "copy-3", "repo", {
+                  highlight: true,
+                  label: "merge",
+                }),
+                packet("lines-1", "m-1", {
+                  at: 0.7,
+                  label: "own lines",
+                  tone: "green",
+                }),
+                packet("lines-3", "m-3", {
+                  at: 0.7,
+                  label: "other files",
+                  tone: "green",
+                }),
+              ],
+              take: ["lines-2"],
+            },
             spot: ["copy-1", "copy-3"],
           },
           {
             label: "All three branches",
             reading: "a conflict",
+            scene: {
+              put: [
+                link("m-3", "copy-3", "repo", {
+                  highlight: true,
+                  label: "merge",
+                }),
+                packet("lines-3", "m-3", {
+                  at: 0.7,
+                  label: "other files",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["copy-1", "copy-2", "copy-3"],
           },
         ],
@@ -311,14 +338,14 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "Someone must read both versions and decide. The repository cannot choose between two changes to the same lines. The clash did not go away. It moved.",
+          "Someone must read both versions and decide. The repository cannot choose between two changes to the same lines. The clash did not disappear. It moved.",
         options: [
           "The later change replaces the earlier one",
           "The repository joins both versions",
           "Someone must read both and decide",
         ],
         question:
-          "Two agents changed the same lines of the checkout page, each in its own worktree. Now the changes must come together in one version. What happens?",
+          "Two agents changed the same lines of the checkout page, each in its own worktree. Now the changes must join in one version. What happens?",
         right: 2,
       },
       scene: scene(
@@ -380,7 +407,6 @@ export default defineLesson({
       ],
       callout:
         "Agents are fast. Your attention is the part that does not multiply.",
-      changed: ["All three agents wait for you", "Your queue fills"],
       chapter: "problem",
       id: "the-limit-is-you",
       label: "The limit is you",
@@ -398,9 +424,9 @@ export default defineLesson({
           level: 0.95,
           tone: "red",
         }),
-        agent("first", { at: [2, 1], label: "Agent", note: "waiting" }),
-        agent("second", { at: [2, 0], label: "Agent", note: "waiting" }),
-        agent("third", { at: [2, 2], label: "Agent", note: "waiting" }),
+        agent("first", { at: [2, 1], label: "Agent", note: "waits" }),
+        agent("second", { at: [2, 0], label: "Agent", note: "waits" }),
+        agent("third", { at: [2, 2], label: "Agent", note: "waits" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -449,16 +475,13 @@ export default defineLesson({
       ],
       callout:
         "Before you add an agent, ask two things: will its files cross the files of another agent, and who will read its result?",
-      changed: [
-        "Nothing new in the drawing: look at the merge and at yourself",
-      ],
       chapter: "insight",
       id: "copies-separate-files-only",
       label: "Copies separate files, not decisions",
       lever: {
         goal: {
           found:
-            "The files of the new agent cross no other files, and someone reads its result. Only then does its change merge and get used.",
+            "The files of the new agent cross no other files, and someone reads its result. Only then does its change merge and become useful.",
           reading: "a change with no conflict and a reader",
         },
         kind: "switches",
@@ -470,15 +493,105 @@ export default defineLesson({
             off: [1],
             on: [0],
             reading: "a conflict at the merge, and a result that waits",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "conflict",
+                  tone: "red",
+                }),
+                queue("inbox", {
+                  at: [1, 1],
+                  label: "Waiting for you",
+                  level: 0.95,
+                  note: "waits",
+                  tone: "red",
+                }),
+              ],
+            },
           },
-          { on: [0, 1], reading: "a conflict at the merge" },
-          { off: [0, 1], reading: "a result that waits for a reader" },
+          {
+            on: [0, 1],
+            reading: "a conflict at the merge",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "conflict",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "a result that waits for a reader",
+            scene: {
+              put: [
+                queue("inbox", {
+                  at: [1, 1],
+                  label: "Waiting for you",
+                  level: 0.95,
+                  note: "waits",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0],
+            on: [1],
+            reading: "a change with no conflict and a reader",
+            scene: {
+              put: [
+                repository("repo", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Repository",
+                  note: "clean merge",
+                  tone: "green",
+                }),
+                agent("third", { at: [2, 2], label: "Agent", note: "used" }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Files cross another's", on: true },
-          { label: "Someone reads its result", on: false },
+          {
+            label: "Files cross other files",
+            on: true,
+            scene: {
+              put: [
+                repository("copy-3", {
+                  at: [3, 2],
+                  block: "filebox",
+                  label: "Worktree",
+                  note: "same lines",
+                  tone: "red",
+                }),
+                packet("clash", "m-3", { label: "same lines", tone: "red" }),
+              ],
+            },
+          },
+          {
+            label: "Someone reads its result",
+            on: false,
+            scene: {
+              put: [
+                link("read", "inbox", "you", {
+                  highlight: true,
+                  label: "to you",
+                }),
+                packet("result", "q-3", { label: "result", tone: "green" }),
+              ],
+            },
+          },
         ],
-        task: "Set the two switches. Find the one case in which the work of one more agent gets used without a new problem.",
+        task: "Set the two switches. Find the one case in which one more agent adds useful work and no new problem.",
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true }),
@@ -523,13 +636,12 @@ export default defineLesson({
     },
     {
       body: [
-        "A worktree gives each agent its own working copy on its own branch. The agents do not overwrite each other's work.",
+        "A worktree gives each agent its own working copy on its own branch. The agents do not overwrite the work of each other.",
         "The clash moves to the merge. Someone must still decide between changes to the same lines, or to the same price in a workbook.",
         "The ceiling is the person. The accounts that exist name a few sessions at most. None of them is a controlled study.",
       ],
       callout:
         "Next: if more writers bring more clashes, what can the extra agents do instead?",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

@@ -2,9 +2,11 @@ import type { Entry, Module } from "@factories/curriculum/course";
 import { findLesson, LEVELS, MODULES } from "@factories/curriculum/course";
 import type { Lesson } from "@factories/curriculum/schema";
 import { Item, ItemGroup } from "@factories/ui/components/item";
+import { Kbd } from "@factories/ui/components/kbd";
 import { cn } from "@factories/ui/lib/utils";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
+import { useEffect } from "react";
 import {
   lessonNumber,
   moduleNumber,
@@ -152,57 +154,181 @@ function ModuleList({ module }: { readonly module: Module }) {
   );
 }
 
-const doneCount = (progress: Progress, modules: readonly Module[]): number =>
-  modules
-    .flatMap((module) => module.lessons)
-    .filter((entry) => {
-      const lesson = findLesson(entry.id);
-      return lesson !== undefined && isComplete(progress, lesson);
-    }).length;
+interface Here {
+  readonly lesson: Lesson;
+  readonly module: Module;
+  readonly step: string;
+}
 
-function YourProgress({ modules }: { readonly modules: readonly Module[] }) {
+/* The first lesson in course order that is not complete, and where to open it. */
+const hereOf = (progress: Progress): Here | undefined => {
+  for (const module of MODULES) {
+    for (const entry of module.lessons) {
+      const lesson = findLesson(entry.id);
+      if (lesson !== undefined && !isComplete(progress, lesson)) {
+        const step =
+          progress.last?.lesson === lesson.id ? progress.last.step : "1";
+        return { lesson, module, step };
+      }
+    }
+  }
+  return undefined;
+};
+
+const isDone = (progress: Progress, lessonId: string): boolean => {
+  const lesson = findLesson(lessonId);
+  return lesson !== undefined && isComplete(progress, lesson);
+};
+
+/* How much of a lesson is done, from nothing (0) to all of it (1). */
+const shareDone = (progress: Progress, lessonId: string): number => {
+  const lesson = findLesson(lessonId);
+  if (lesson === undefined || lesson.steps.length === 0) {
+    return 0;
+  }
+  return completedSteps(progress, lesson) / lesson.steps.length;
+};
+
+/*
+ * One cell per lesson, grouped per module; the groups are as wide as their
+ * lesson count. A done lesson fills its cell; a lesson in progress fills it
+ * in signal blue, as far as the learner got.
+ */
+function CourseBar() {
   const { progress } = useProgress();
-  const total = modules.reduce((sum, module) => sum + module.lessons.length, 0);
-  const done = doneCount(progress, modules);
   return (
-    <div className="grid gap-2">
-      <p className="font-mono text-xs">
-        <span className="font-medium tracking-wider uppercase">
-          Your progress
-        </span>
-        <span className="text-muted-foreground ml-3">
-          {done} of {total} · in this browser
-        </span>
-      </p>
-      <div aria-hidden="true" className="flex h-1.5 gap-px">
-        {Array.from({ length: total }, (_, index) => (
-          <span
-            className={cn(
-              "w-1 flex-none",
-              index < done ? "bg-foreground" : "bg-border"
-            )}
-            // biome-ignore lint/suspicious/noArrayIndexKey: the cells have no identity but their place
-            key={index}
-          />
-        ))}
-      </div>
+    <div aria-hidden="true" className="flex h-3 min-w-0 flex-1 gap-1.5">
+      {MODULES.map((module) => (
+        <div
+          className="flex min-w-0 gap-px"
+          key={module.id}
+          style={{ flexBasis: 0, flexGrow: module.lessons.length }}
+        >
+          {module.lessons.map((entry) => {
+            const share = shareDone(progress, entry.id);
+            return (
+              <span
+                className="bg-border relative min-w-0 flex-1"
+                key={entry.id}
+              >
+                {share > 0 ? (
+                  <span
+                    className={cn(
+                      "absolute inset-y-0 left-0",
+                      share < 1 ? "bg-signal" : "bg-foreground"
+                    )}
+                    style={{ width: `${share * 100}%` }}
+                  />
+                ) : null}
+              </span>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }
 
-function Legend() {
+const isTyping = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(target.tagName));
+
+function ProgressBand() {
+  const { progress } = useProgress();
+  const navigate = useNavigate();
+  const lessons = MODULES.flatMap((module) => module.lessons);
+  const total = lessons.length;
+  const done = lessons.filter((entry) => isDone(progress, entry.id)).length;
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+  const here = hereOf(progress);
+  const moduleDone = here
+    ? here.module.lessons.filter((entry) => isDone(progress, entry.id)).length
+    : 0;
+
+  const hereLesson = here?.lesson.id;
+  const hereStep = here?.step;
+  useEffect(() => {
+    if (hereLesson === undefined || hereStep === undefined) {
+      return;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Enter" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        isTyping(event.target)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      navigate({
+        params: { lesson: hereLesson, step: hereStep },
+        to: "/learn/$lesson/$step",
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [hereLesson, hereStep, navigate]);
+
+  const frame = "max-w-page mx-auto w-full px-6 sm:px-12 2xl:px-24";
   return (
-    <ul className={cn(LABEL, "flex flex-wrap gap-5")}>
-      <li className="flex items-center gap-1.5">
-        <Check className="size-3" /> done
-      </li>
-      <li className="flex items-center gap-1.5">
-        <span className="bg-signal size-2 rounded-full" /> in progress
-      </li>
-      <li className="flex items-center gap-1.5">
-        <span className="bg-muted-foreground h-px w-3" /> planned
-      </li>
-    </ul>
+    <div className="font-mono text-xs">
+      <div className="bg-muted/40 border-b">
+        <div className={cn(frame, "flex h-11 items-center gap-4")}>
+          <h1 className="sr-only">The course</h1>
+          <span className="flex-none tabular-nums">
+            {done}/{total}
+            <span className="text-muted-foreground ml-2">{percent}%</span>
+          </span>
+          <CourseBar />
+          {here ? (
+            <span className="text-muted-foreground hidden flex-none border-l pl-4 tabular-nums md:inline">
+              mod{" "}
+              <span className="text-signal">
+                {Number(moduleNumber(here.module.id))} · {moduleDone}/
+                {here.module.lessons.length}
+              </span>
+            </span>
+          ) : null}
+        </div>
+      </div>
+      <div
+        className={cn(
+          frame,
+          "text-muted-foreground flex items-center justify-between gap-4 py-2 text-[10px]"
+        )}
+      >
+        <ul className="flex gap-4">
+          <li className="flex items-center gap-1.5">
+            <span className="bg-foreground h-2.5 w-1.5" /> done
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="bg-signal h-2.5 w-1.5" /> in progress
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="bg-border h-2.5 w-1.5" /> to do
+          </li>
+        </ul>
+        {here ? (
+          <Link
+            className="flex min-w-0 items-center gap-2"
+            params={{ lesson: here.lesson.id, step: here.step }}
+            to="/learn/$lesson/$step"
+          >
+            <span>next</span>
+            <span className="text-foreground truncate font-sans text-xs font-medium">
+              {here.lesson.title}
+            </span>
+            <Kbd className="rounded-none border">↵</Kbd>
+          </Link>
+        ) : (
+          <span>course done</span>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -210,12 +336,8 @@ function CourseMap() {
   return (
     <main className="w-full flex-1">
       {/* Sticks under the site header (h-16 and its border). */}
-      <header className="border-foreground bg-background sticky top-[calc(4rem+1px)] z-10 border-b">
-        <div className="mx-auto flex max-w-[820px] flex-wrap items-end justify-between gap-6 px-6 pt-12 pb-8">
-          <h1 className="sr-only">The course</h1>
-          <YourProgress modules={MODULES} />
-          <Legend />
-        </div>
+      <header className="bg-background sticky top-[calc(4rem+1px)] z-10 border-b">
+        <ProgressBand />
       </header>
       <div className="mx-auto max-w-[820px] px-6 pb-24">
         {LEVELS.map((level) => {

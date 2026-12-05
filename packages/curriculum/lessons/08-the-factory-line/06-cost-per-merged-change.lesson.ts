@@ -47,7 +47,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "The line ran for a month. Tickets went in, pull requests came out, and the invoice button is live.",
+        "The line ran for a month. The line took tickets and returned pull requests, and the invoice button is live.",
         {
           at: "bill",
           text: "Then the invoice from the model provider arrives. It shows one number, and the number is larger than each guess of the team.",
@@ -59,7 +59,6 @@ export default defineLesson({
       ],
       callout:
         "A factory line changes tokens into results. At some time, a person asks what one accepted result costs.",
-      changed: [],
       chapter: "setup",
       id: "the-invoice-arrives",
       label: "The invoice arrives",
@@ -99,7 +98,6 @@ export default defineLesson({
       ],
       callout:
         "One total hides the cause: more work, or a higher price for the same work.",
-      changed: ["The invoice increases", "Nothing shows why"],
       chapter: "problem",
       id: "one-total-explains-nothing",
       label: "One total explains nothing",
@@ -144,10 +142,6 @@ export default defineLesson({
       ],
       callout:
         "Spend is requests times runs times turns times calls times tokens times price. Measure each factor before you decrease one.",
-      changed: [
-        "Each part of the chain is one factor",
-        "The invoice is their product",
-      ],
       chapter: "technique",
       id: "a-product-of-factors",
       label: "Spend is a product of factors",
@@ -162,18 +156,181 @@ export default defineLesson({
         outcome: "You pay",
         prompt: "Make these factors half as large",
         rules: [
-          { on: [0, 1, 2], reading: "less than an eighth of the invoice" },
-          { on: [0, 1], reading: "less than a quarter of the invoice" },
-          { on: [0, 2], reading: "less than a quarter of the invoice" },
-          { on: [1, 2], reading: "a quarter of the invoice" },
-          { on: [0], reading: "less than half: each call is smaller too" },
-          { on: [1], reading: "half of the invoice" },
-          { on: [2], reading: "half of the invoice" },
+          {
+            on: [0, 1, 2],
+            reading: "less than an eighth of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.1,
+                  note: "under an eighth",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 1],
+            reading: "less than a quarter of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.2,
+                  note: "under a quarter",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0, 2],
+            reading: "less than a quarter of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.2,
+                  note: "under a quarter",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            on: [1, 2],
+            reading: "a quarter of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.25,
+                  note: "a quarter",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "less than half: each call is smaller too",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.4,
+                  note: "under half",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "half of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.5,
+                  note: "half",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            on: [2],
+            reading: "half of the invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 0.5,
+                  note: "half",
+                  tone: "amber",
+                }),
+              ],
+            },
+          },
+          {
+            reading: "the full invoice",
+            scene: {
+              put: [
+                queue("bill", {
+                  at: [5, 1],
+                  highlight: true,
+                  label: "Invoice",
+                  level: 1,
+                  note: "full",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Half the turns per run", on: false },
-          { label: "Half the tokens per call", on: false },
-          { label: "Half the price", on: false },
+          {
+            label: "Half the turns per run",
+            on: false,
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Turns per run",
+                  note: "half",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Half the tokens per call",
+            on: false,
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Tokens per call",
+                  level: 0.4,
+                  note: "half",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Half the price",
+            on: false,
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Calls per turn",
+                  note: "half the price",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Each switch makes one factor half as large. Guess what you pay with two switches on. Then try each pair, and find the pair that gives exactly a quarter.",
       },
@@ -243,11 +400,6 @@ export default defineLesson({
       ],
       callout:
         "Each factor has its own lever. Most of the earlier lessons were a lever on one factor.",
-      changed: [
-        "Runs take fewer turns",
-        "The context is smaller",
-        "The invoice decreases, and use stays the same",
-      ],
       chapter: "solution",
       id: "a-lever-on-each-factor",
       label: "A lever on each factor",
@@ -262,21 +414,109 @@ export default defineLesson({
           {
             label: "A full context each call",
             reading: "tokens per call: compact, and load tools when necessary",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: false,
+                  label: "Turns per run",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: false,
+                  label: "Calls per turn",
+                }),
+                contextWindow("input", {
+                  at: [4, 1],
+                  highlight: true,
+                  label: "Tokens per call",
+                  level: 0.8,
+                  note: "too full",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["input"],
           },
           {
             label: "Many small sub-agents",
             reading: "calls per turn: start sub-agents only where they pay",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: false,
+                  label: "Turns per run",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Calls per turn",
+                  note: "too many calls",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [4, 1],
+                  highlight: false,
+                  label: "Tokens per call",
+                  level: 0.35,
+                }),
+              ],
+            },
             spot: ["model"],
           },
           {
             label: "Runs that wander",
             reading: "turns per run: fixed steps and a ready repository",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Turns per run",
+                  note: "too many turns",
+                  tone: "red",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: false,
+                  label: "Calls per turn",
+                }),
+                contextWindow("input", {
+                  at: [4, 1],
+                  highlight: false,
+                  label: "Tokens per call",
+                  level: 0.35,
+                }),
+              ],
+            },
             spot: ["harness"],
           },
           {
             label: "Strongest model for all",
             reading: "price: give narrow jobs a cheaper model",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: false,
+                  label: "Turns per run",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Calls per turn",
+                  note: "costly model",
+                  tone: "red",
+                }),
+                contextWindow("input", {
+                  at: [4, 1],
+                  highlight: false,
+                  label: "Tokens per call",
+                  level: 0.35,
+                }),
+              ],
+            },
             spot: ["model"],
           },
         ],
@@ -330,6 +570,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("bill", {
+          note: "lower",
           at: [5, 1],
           label: "Invoice",
           level: 0.5,
@@ -353,13 +594,9 @@ export default defineLesson({
       ],
       callout:
         "Do not compare your figure with the figure of a different company. Compare it with your own figure of last month.",
-      changed: [
-        "Figures from other companies arrive",
-        "Each company divides by a different thing",
-      ],
       chapter: "insight",
       id: "figures-do-not-compare",
-      label: "Other companies' figures do not compare",
+      label: "Figures of other companies do not compare",
       scene: scene(
         human("people", { at: [0, 1], block: "team", label: "Requests" }),
         queue("runs", { at: [1, 1], label: "Runs per request", level: 0.8 }),
@@ -404,10 +641,6 @@ export default defineLesson({
       ],
       callout:
         "One cost has three readers: the engineer, the team lead and finance. Give each a view. Treat the bill of this month as an estimate.",
-      changed: [
-        "Three readers look at the invoice",
-        "The invoice can still change",
-      ],
       chapter: "insight",
       id: "three-readers-of-one-cost",
       label: "Three readers of one cost",
@@ -451,7 +684,7 @@ export default defineLesson({
       body: [
         {
           at: "runs",
-          text: "Your own cost per run also misleads. The invoice button took three runs: one ended blocked, one ended flawed, and the third was merged. Each run was cheap. The change cost all three.",
+          text: "Your own cost per run also misleads. The invoice button took three runs: one ended blocked, one ended flawed, and the engineer merged the third. Each run was cheap. The change cost all three.",
         },
         `One team reports that ${fact("m08.follow-up-share")} needed more commits after its line opened them.`,
         {
@@ -461,10 +694,6 @@ export default defineLesson({
       ],
       callout:
         "Count the cost per accepted result. A run is an attempt. In software, the accepted result is a merged change.",
-      changed: [
-        "Runs divide into merged and not merged",
-        "The merged changes carry the cost of failed runs",
-      ],
       chapter: "solution",
       id: "count-per-merged-change",
       label: "Count per accepted result",
@@ -477,8 +706,145 @@ export default defineLesson({
         kind: "dial",
         min: 1,
         outcome: "Cost per merged change",
-        prompt: "A change needs {{value}} runs before one is merged.",
+        prompt: "A change needs {{value}} runs before one merges.",
         readings: [5, 10, 15, 20, 25, 30],
+        follow: { part: "bill" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of one",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 0,
+                note: "none",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of two",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 0.2,
+                note: "one run",
+                tone: "red",
+              }),
+              packet("waste", "dropped", {
+                label: "paid for too",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of three",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 0.4,
+                note: "blocked, flawed",
+                tone: "red",
+              }),
+              packet("waste", "dropped", {
+                label: "paid for too",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of four",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 0.6,
+                note: "three runs",
+                tone: "red",
+              }),
+              packet("waste", "dropped", {
+                label: "paid for too",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of five",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 0.8,
+                note: "four runs",
+                tone: "red",
+              }),
+              packet("waste", "dropped", {
+                label: "paid for too",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              repository("merged", {
+                at: [1, 2],
+                highlight: true,
+                label: "Merged",
+                note: "one of six",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                label: "Not merged",
+                level: 1,
+                note: "five runs",
+                tone: "red",
+              }),
+              packet("waste", "dropped", {
+                label: "paid for too",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 1,
         task: "One run costs five. Set the dial to the number of runs that the invoice button took. Read what the button cost.",
       },
@@ -491,7 +857,7 @@ export default defineLesson({
           "By the people who use the line",
         ],
         question:
-          "The invoice button took three runs, and only the last run was merged. You want the cost of a result. By what do you divide the spend of the month?",
+          "The invoice button took three runs, and only the last run merged. You want the cost of a result. By what do you divide the spend of the month?",
         right: 1,
       },
       scene: scene(
@@ -538,7 +904,7 @@ export default defineLesson({
       body: [
         {
           at: "lost",
-          text: "A cheaper model usually decreases the cost per run, but not always: a model that is cheaper per token can use more tokens for each task. If more runs then end flawed, each merged change costs more than before.",
+          text: "A cheaper model usually decreases the cost per run, but not always. A model that is cheaper per token can use more tokens for each task. If more runs then end flawed, each merged change costs more than before.",
         },
         {
           at: "people",
@@ -548,11 +914,6 @@ export default defineLesson({
       ],
       callout:
         "A lever that makes runs cheaper can make results more expensive. Judge each saving by the cost of an accepted result.",
-      changed: [
-        "A cheaper model decreases the cost per run",
-        "More runs end not merged",
-        "Review time is not on the invoice",
-      ],
       chapter: "trade-off",
       id: "the-cheapest-run",
       label: "The cheapest run is not the cheapest change",
@@ -568,6 +929,84 @@ export default defineLesson({
         prompt:
           "With the cheapest model, a merged change needs {{value}} runs.",
         readings: [3, 6, 9, 12, 15, 18, 21, 24],
+        follow: { part: "bill" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              queue("bill", {
+                at: [5, 1],
+                highlight: true,
+                label: "Invoice",
+                note: "cheaper than before",
+                tone: "green",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                highlight: true,
+                label: "Not merged",
+                level: 0.3,
+                note: "few",
+                tone: "red",
+              }),
+              repository("merged", {
+                at: [1, 2],
+                label: "Merged",
+                note: "most",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              queue("bill", {
+                at: [5, 1],
+                highlight: true,
+                label: "Invoice",
+                note: "same as before",
+                tone: "amber",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                highlight: true,
+                label: "Not merged",
+                level: 0.6,
+                note: "more",
+                tone: "red",
+              }),
+              repository("merged", {
+                at: [1, 2],
+                label: "Merged",
+                note: "fewer",
+              }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              queue("bill", {
+                at: [5, 1],
+                highlight: true,
+                label: "Invoice",
+                note: "costlier than before",
+                tone: "red",
+              }),
+              queue("lost", {
+                at: [2, 2],
+                highlight: true,
+                label: "Not merged",
+                level: 0.95,
+                note: "many",
+                tone: "red",
+              }),
+              repository("merged", {
+                at: [1, 2],
+                label: "Merged",
+                note: "fewer",
+              }),
+            ],
+          },
+        ],
         start: 3,
         task: "With the cheapest model, one run costs three. Before, a merged change cost fifteen. Find the first number of runs that makes a merged change more expensive than before.",
       },
@@ -592,7 +1031,12 @@ export default defineLesson({
           label: "Tokens per call",
           level: 0.35,
         }),
-        queue("bill", { at: [5, 1], label: "Invoice", level: 0.45 }),
+        queue("bill", {
+          note: "no review time",
+          at: [5, 1],
+          label: "Invoice",
+          level: 0.45,
+        }),
         repository("merged", {
           at: [1, 2],
           label: "Merged",
@@ -633,10 +1077,6 @@ export default defineLesson({
       ],
       callout:
         "Before you compare a new setup with the old one, measure how much the old one disagrees with itself. Not every difference is a fault.",
-      changed: [
-        "The old setup runs against itself",
-        "Part of the difference is noise",
-      ],
       chapter: "technique",
       id: "noise-in-the-baseline",
       label: "Measure the noise of the old setup first",
@@ -653,6 +1093,47 @@ export default defineLesson({
           "The old setup disagrees with itself on {{value}} answers in a hundred.",
         readings: [
           18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+        ],
+        scenes: [
+          {
+            from: 0,
+            put: [
+              model("model", {
+                at: [3, 1],
+                highlight: true,
+                label: "Calls per turn",
+                note: "cheaper one differs",
+                tone: "red",
+              }),
+              packet("noise", "call", { label: "little noise", tone: "amber" }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              model("model", {
+                at: [3, 1],
+                highlight: true,
+                label: "Calls per turn",
+                note: "some difference",
+                tone: "amber",
+              }),
+              packet("noise", "call", { label: "more noise", tone: "amber" }),
+            ],
+          },
+          {
+            from: 18,
+            put: [
+              model("model", {
+                at: [3, 1],
+                highlight: true,
+                label: "Calls per turn",
+                note: "no difference",
+                tone: "green",
+              }),
+              packet("noise", "call", { label: "all noise", tone: "amber" }),
+            ],
+          },
         ],
         start: 0,
         task: "The numbers are an example. The cheaper model differs from the old setup on eighteen answers in a hundred. Increase the noise of the old setup. Find the noise at which the cheaper model adds no difference.",
@@ -705,12 +1186,7 @@ export default defineLesson({
         `Many people pay a fixed fee for each seat, and see the model cost only as a usage limit. One firm that measures engineering teams found that models were only ${fact("m08.ai-share-of-change")} of the cost of a merged change. Salaries were the rest.`,
       ],
       callout:
-        "Cost per accepted result includes the person who accepts it. A cheap run that takes a long review is not a cheap result.",
-      changed: [
-        "A finance line replaces the code",
-        "The clerk reads each match",
-        "Her time joins the cost",
-      ],
+        "The cost per accepted result includes the person who accepts it. A cheap run that takes a long review is not a cheap result.",
       chapter: "insight",
       id: "the-reviewer-is-a-cost",
       label: "Cost per approved invoice match",
@@ -725,17 +1201,86 @@ export default defineLesson({
         outcome: "Cost per approved match",
         prompt: "Count in",
         rules: [
-          { on: [0, 1, 2], reading: "the full cost of one approved match" },
+          {
+            on: [0, 1, 2],
+            reading: "the full cost of one approved match",
+            scene: {
+              put: [
+                packet("one", "read", { label: "full cost", tone: "green" }),
+              ],
+            },
+          },
           {
             off: [2],
             on: [0, 1],
             reading: "too low: the time of the clerk is missing",
+            scene: {
+              put: [
+                human("clerk", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Clerk",
+                  note: "not counted",
+                  tone: "red",
+                }),
+                packet("one", "read", { label: "too low", tone: "red" }),
+              ],
+            },
+          },
+          {
+            reading: "too low: a part of the cost is missing",
+            scene: {
+              put: [packet("one", "read", { label: "too low", tone: "red" })],
+            },
           },
         ],
         switches: [
-          { label: "Runs that were approved", on: true },
-          { label: "Runs that were rejected", on: false },
-          { label: "Time of the clerk", on: false },
+          {
+            label: "Approved by the clerk",
+            on: true,
+            scene: {
+              put: [
+                repository("merged", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Approved",
+                  note: "counted",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Rejected by the clerk",
+            on: false,
+            scene: {
+              put: [
+                queue("lost", {
+                  at: [2, 2],
+                  highlight: true,
+                  label: "Rejected",
+                  level: 0.4,
+                  note: "counted",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Time of the clerk",
+            on: false,
+            scene: {
+              put: [
+                human("clerk", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Clerk",
+                  note: "minutes counted",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Switch on each cost that belongs to one approved match. Find the setting that gives the full cost.",
       },
@@ -783,7 +1328,7 @@ export default defineLesson({
           level: 0.4,
           tone: "red",
         }),
-        link("match", "inbox", "runs", { label: "matched by agent" }),
+        link("match", "inbox", "runs", { label: "agent matches" }),
         link("cost", "runs", "bill", { label: "uses" }),
         link("read", "runs", "clerk", { highlight: true, label: "each match" }),
         link("landed", "clerk", "merged", { label: "approves" }),
@@ -799,7 +1344,6 @@ export default defineLesson({
       ],
       callout:
         "Next: the line now makes results faster than people can read them. Review is the bottleneck.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

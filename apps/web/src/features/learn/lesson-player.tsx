@@ -2,32 +2,64 @@ import type { Asked } from "@factories/curriculum/course";
 import { nextLesson, recallFor } from "@factories/curriculum/course";
 import type { Lesson, Step } from "@factories/curriculum/schema";
 import { wordsOf } from "@factories/curriculum/schema";
+import type { Scene } from "@factories/scene/model";
 import { Button } from "@factories/ui/components/button";
+import { Kbd } from "@factories/ui/components/kbd";
 import { ScrollArea } from "@factories/ui/components/scroll-area";
 import { cn } from "@factories/ui/lib/utils";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Eye } from "lucide-react";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/header";
 import { lessonNumber, twoDigits } from "@/features/course/numbering";
 import { useProgress } from "@/features/progress/store";
 import { Stage } from "@/features/stage/stage";
-import type { Change, Note } from "./changes";
-import { changesOf, marksOf, noteMarks, notesOf } from "./changes";
+import type { Note } from "./changes";
+import { noteMarks, notesOf } from "./changes";
 import { DiagnosePanel } from "./diagnose-panel";
 import { ExplainPanel } from "./explain-panel";
+import type { LeverState } from "./lever";
+import { leverScene, openState, reachOf } from "./lever";
 import { LeverPanel } from "./lever-panel";
-import type { PlayerEvent, PlayerState } from "./player";
-import { reduce, start, viewOf } from "./player";
+import type { Part, PlayerEvent, PlayerState } from "./player";
+import { partsOf, reduce, start, viewOf } from "./player";
 import { RecallPanel } from "./recall-panel";
-import { LABEL, LARGE, Option, PART, Words } from "./words";
+import {
+  LABEL,
+  LARGE,
+  Option,
+  OptionShown,
+  PART,
+  useOptionKeys,
+  Words,
+} from "./words";
 import type { Written } from "./work";
-import { answerRecall, openLesson, stepKey, write } from "./work";
+import {
+  answerRecall,
+  openLesson,
+  predict,
+  SHOWN,
+  stepKey,
+  write,
+} from "./work";
 import { useWork } from "./work-store";
 
 /** Parts of the figure to put in the spot. */
 type Spot = readonly string[];
+
+/** The lever of a step where the learner put it, and the figure before. */
+interface Moved {
+  readonly from: Scene;
+  readonly state: LeverState;
+  readonly step: string;
+}
+
+/** The figure of a step with its lever where it stands when the step opens. */
+const opened = (step: Step): Scene =>
+  step.lever === undefined
+    ? step.scene
+    : leverScene(step.scene, step.lever, openState(step.lever));
 
 /** What the learner points at: a line, and its parts of the figure. */
 interface Pointer {
@@ -116,44 +148,6 @@ function Narration({
   );
 }
 
-/**
- * What this step changed, one line each. A line the learner points at
- * puts its parts of the figure in the spot. The lines carry the
- * numbers of the figure only when the step has no notes.
- */
-function WhatChanged({
-  changes,
-  numbered,
-  ...pointer
-}: Pointer & {
-  readonly changes: readonly Change[];
-  readonly numbered: boolean;
-}) {
-  if (changes.length === 0) {
-    return null;
-  }
-  return (
-    <section className="grid gap-2">
-      <h2 className={LABEL}>What changed</h2>
-      <ol className="not-typeset grid">
-        {changes.map((change, index) => (
-          <li key={change.text}>
-            <PointLine
-              number={numbered ? index + 1 : 0}
-              parts={change.parts}
-              {...pointer}
-            >
-              <span className="font-medium">
-                <Words text={change.text} />
-              </span>
-            </PointLine>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 /** The sentence to keep from a step. On the recap it says what comes next. */
 function KeepThis({ step }: { readonly step: Step }) {
   return (
@@ -194,92 +188,102 @@ function KeptSoFar({ lesson }: { readonly lesson: Lesson }) {
   );
 }
 
-/** The question of a step, asked before the step shows what it holds. */
+/** The way on from an answer. It takes the focus, so Enter goes on too. */
+function Continue({ onContinue }: { readonly onContinue: () => void }) {
+  const way = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    way.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <Button onClick={onContinue} ref={way} size="lg">
+      Continue
+      <Kbd className="bg-background/20 text-current">→</Kbd>
+    </Button>
+  );
+}
+
+/**
+ * The question of a step, asked before the step shows what it holds. Once
+ * answered it stays: the options stay in place with the pick marked, and
+ * the answer shows below them. The figure still shows the step before;
+ * "Continue" plays the change and shows the rest of the step.
+ */
 function Question({
+  answered,
+  onContinue,
   onPick,
   onReveal,
+  picked,
   step,
 }: {
+  readonly answered: boolean;
+  readonly onContinue: () => void;
   readonly onPick: (index: number) => void;
   readonly onReveal: () => void;
+  readonly picked: number | undefined;
   readonly step: Step;
 }) {
+  const options = step.predict?.options;
+  useOptionKeys(answered ? 0 : (options?.length ?? 0), onPick);
   if (step.predict === undefined) {
     return null;
   }
-  const { options } = step.predict;
+  const { right } = step.predict;
+  const verdict = picked === right ? "That is right." : "Not this one.";
+  // Only a question with no options needs a word on what to do. The line
+  // stays when the answer shows, so the page does not jump.
+  const lead =
+    options === undefined ? "Think of an answer before you look." : undefined;
   return (
     <section className="grid justify-items-start gap-4">
       <h2 className={LABEL}>Predict · before you go on</h2>
       <p className={LARGE}>
         <Words text={step.predict.question} />
       </p>
-      <p className="text-muted-foreground">
-        {options === undefined
-          ? "The figure still shows the step before. Think of an answer, then look."
-          : "The figure still shows the step before. Pick the answer you think is right."}
-      </p>
-      {options === undefined ? (
+      {lead === undefined ? null : (
+        <p className="text-muted-foreground">{lead}</p>
+      )}
+      {options === undefined && !answered ? (
         <Button onClick={onReveal} size="lg">
           Show the answer <Eye />
         </Button>
-      ) : (
+      ) : null}
+      {options === undefined ? null : (
         <ol className="not-typeset grid w-full gap-2">
           {options.map((option, index) => (
             <li key={option}>
-              <Option index={index} onPick={onPick} text={option} />
+              {answered ? (
+                <OptionShown
+                  index={index}
+                  picked={index === picked}
+                  right={index === right}
+                  text={option}
+                />
+              ) : (
+                <Option index={index} onPick={onPick} text={option} />
+              )}
             </li>
           ))}
         </ol>
       )}
-    </section>
-  );
-}
-
-/** The verdict on the option the learner picked, if they picked one. */
-function Verdict({
-  picked,
-  step,
-}: {
-  readonly picked: number | undefined;
-  readonly step: Step;
-}) {
-  const choice = step.predict?.options?.[picked ?? -1];
-  if (choice === undefined) {
-    return null;
-  }
-  const right = picked === step.predict?.right;
-  return (
-    <p className="text-pretty">
-      <span className="text-muted-foreground">You picked: </span>
-      <Words text={choice} />{" "}
-      <strong className={right ? "text-signal" : undefined}>
-        {right ? "That is right." : "Not this one."}
-      </strong>
-    </p>
-  );
-}
-
-function Answer({
-  picked,
-  step,
-}: {
-  readonly picked: number | undefined;
-  readonly step: Step;
-}) {
-  if (step.predict === undefined) {
-    return null;
-  }
-  return (
-    <section className="grid gap-2">
-      <h2 className={LABEL}>You were asked</h2>
-      <p className="text-muted-foreground text-pretty">
-        <Words text={step.predict.question} />
-      </p>
-      <Verdict picked={picked} step={step} />
-      <p className="font-medium text-pretty">
-        <Words text={step.predict.answer} />
-      </p>
+      {answered ? (
+        <div aria-live="polite" className="grid justify-items-start gap-4 pt-2">
+          {options === undefined || picked === undefined ? null : (
+            <p
+              className={cn(
+                "font-mono text-[11px] font-bold tracking-wider uppercase",
+                picked === right ? "text-signal" : "text-destructive"
+              )}
+            >
+              {verdict}
+            </p>
+          )}
+          <p className="font-medium text-pretty">
+            <Words text={step.predict.answer} />
+          </p>
+          <Continue onContinue={onContinue} />
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -331,12 +335,15 @@ const WAY_TITLE =
 
 /** The way back, the ticks and the way on, at the bottom of the screen. */
 function Ways({
+  blocked,
   held,
   lesson,
   onBack,
   onNext,
   step,
 }: {
+  /** True while the step asks a question that must be answered first. */
+  readonly blocked: boolean;
   /** What "Next" does first while the step holds something back. */
   readonly held: string | undefined;
   readonly lesson: Lesson;
@@ -396,6 +403,7 @@ function Ways({
         ) : (
           <Button
             className={cn(WAY, "items-end")}
+            disabled={blocked}
             onClick={onNext}
             variant="ghost"
           >
@@ -433,25 +441,27 @@ interface Tasks {
  * or else everything the step says.
  */
 function Content({
-  asking,
-  changes,
   lesson,
   notes,
+  onContinue,
   onPick,
+  onMove,
   onReveal,
   onSpot,
+  part,
   picked,
   step,
   tasks,
   ...pointer
 }: Pointer & {
-  readonly asking: boolean;
-  readonly changes: readonly Change[];
   readonly lesson: Lesson;
   readonly notes: readonly Note[];
+  readonly onContinue: () => void;
   readonly onPick: (index: number) => void;
   readonly onReveal: () => void;
+  readonly onMove: (state: LeverState) => void;
   readonly onSpot: (parts: readonly string[] | undefined) => void;
+  readonly part: Part;
   readonly picked: number | undefined;
   readonly step: Step;
   readonly tasks: Tasks;
@@ -465,8 +475,17 @@ function Content({
       />
     );
   }
-  if (asking) {
-    return <Question onPick={onPick} onReveal={onReveal} step={step} />;
+  if (part !== "body") {
+    return (
+      <Question
+        answered={part === "answer"}
+        onContinue={onContinue}
+        onPick={onPick}
+        onReveal={onReveal}
+        picked={picked}
+        step={step}
+      />
+    );
   }
   const fault =
     step.diagnose === undefined ? null : (
@@ -480,25 +499,19 @@ function Content({
       />
     );
   if (tasks.hunting) {
-    return (
-      <>
-        <Answer picked={picked} step={step} />
-        {fault}
-      </>
-    );
+    return fault;
   }
   return (
     <>
-      <Answer picked={picked} step={step} />
       {fault}
       <Narration notes={notes} {...pointer} />
-      <WhatChanged
-        changes={changes}
-        numbered={notes.every((note) => note.number === 0)}
-        {...pointer}
-      />
       {step.lever === undefined ? null : (
-        <LeverPanel key={step.id} lever={step.lever} onSpot={onSpot} />
+        <LeverPanel
+          key={step.id}
+          lever={step.lever}
+          onMove={onMove}
+          onSpot={onSpot}
+        />
       )}
       {step.explain === undefined ? null : (
         <ExplainPanel
@@ -521,6 +534,36 @@ const isInControl = (target: EventTarget | null): boolean =>
   target.closest("input, textarea, select, [role='slider'], [data-lever]") !==
     null;
 
+/** What "Next" does first while the step holds something back, if anything. */
+const heldBack = (
+  recalling: boolean,
+  part: Part,
+  hunting: boolean
+): string | undefined => {
+  if (recalling) {
+    return "Start the lesson";
+  }
+  if (part === "ask") {
+    return "Show the answer";
+  }
+  if (part === "answer") {
+    return "Continue";
+  }
+  return hunting ? "Show the fault" : undefined;
+};
+
+/** The key under which the learner's work in a step is kept. */
+const keyOf = (lesson: Lesson, addressed: number): string => {
+  const step = lesson.steps[start(lesson, addressed).step];
+  return step === undefined ? "" : stepKey(lesson.id, step.id);
+};
+
+/** Forward, a step opens at its first part; back, at its last. */
+const entry = (lesson: Lesson, step: number, from: number): Part => {
+  const parts = partsOf(lesson.steps[step]);
+  return (step < from ? parts.at(-1) : parts[0]) ?? "body";
+};
+
 interface LessonPlayerProps {
   readonly lesson: Lesson;
   /** The step in the address, counted from 0. */
@@ -529,7 +572,7 @@ interface LessonPlayerProps {
 
 /**
  * The lesson screen, an open page with no panels: the name of the step
- * large at the top; under it the text, what changed and the sentence to
+ * large at the top; under it the text and the sentence to
  * keep on the left, and the figure on the right, where it
  * stays in view. The way on and back is at the bottom.
  */
@@ -537,50 +580,72 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   const navigate = useNavigate();
   const { complete } = useProgress();
   // The address holds the step. This component adds what the address does
-  // not hold: the step shown before, whether the answer is revealed, and
-  // the line of "what changed" the learner points at.
+  // not hold: the step shown before, the part of the step on screen, and
+  // the line the learner points at.
   const [shown, setShown] = useState({ from: addressed, step: addressed });
-  const [revealed, setRevealed] = useState(false);
+  const [part, setPart] = useState<Part>(() => start(lesson, addressed).part);
   const [picked, setPicked] = useState<number | undefined>(undefined);
   const [pointed, setPointed] = useState<Spot | undefined>(undefined);
   const [tried, setTried] = useState<Spot | undefined>(undefined);
+  // Where the learner put the lever of the step, and the figure it moves from.
+  const [moved, setMoved] = useState<Moved | undefined>(undefined);
   // A step with a fault to find: whether the learner found it, or went on.
   const [fault, setFault] = useState<"found" | "given" | undefined>(undefined);
+  // The step whose stored answer was already put on screen, so that a
+  // learner who goes back to the question can ask it again.
+  const [settled, setSettled] = useState<string | undefined>(undefined);
+  const { change, work } = useWork();
+  const key = keyOf(lesson, addressed);
+  const pickedBefore = work.predicted[key];
   if (shown.step !== addressed) {
     setShown({ from: shown.step, step: addressed });
-    setRevealed(false);
-    setPicked(undefined);
+    setPart(entry(lesson, addressed, shown.step));
+    setPicked(pickedBefore);
     setPointed(undefined);
     setTried(undefined);
+    setMoved(undefined);
     setFault(undefined);
   }
+  // A question the learner answered before, on an earlier visit, is not
+  // asked again: the step opens at the rest of what it holds.
+  if (part === "ask" && pickedBefore !== undefined && settled !== key) {
+    setSettled(key);
+    setPart("body");
+    setPicked(pickedBefore);
+  }
   const state: PlayerState = useMemo(
-    () => ({ from: shown.from, revealed, step: start(lesson, addressed).step }),
-    [revealed, shown.from, lesson, addressed]
+    () => ({ from: shown.from, part, step: start(lesson, addressed).step }),
+    [part, shown.from, lesson, addressed]
   );
   const scenes = useMemo(
-    () => lesson.steps.map((item) => item.scene),
+    () => lesson.steps.flatMap((item) => reachOf(item.scene, item.lever)),
     [lesson]
   );
 
   const apply = useCallback(
     (event: PlayerEvent) => {
       const next = reduce(lesson, state, event);
-      setRevealed(next.revealed);
-      if (next.step !== state.step) {
+      if (next.step === state.step) {
+        if (next.from !== shown.from) {
+          setShown({ from: next.from, step: next.step });
+        }
+        setPart(next.part);
+        if (next.part === "ask") {
+          setPicked(undefined);
+        }
+      } else {
         navigate({
           params: { lesson: lesson.id, step: String(next.step + 1) },
           to: "/learn/$lesson/$step",
         });
       }
     },
-    [lesson, state, navigate]
+    [lesson, state, navigate, shown.from]
   );
   const view = useMemo(() => viewOf(lesson, state), [lesson, state]);
 
   // A lesson opens with questions about earlier lessons, once. They stand
   // before its first step, and the learner can go past them.
-  const { change, work } = useWork();
   const asked = useMemo(() => recallFor(lesson.id), [lesson.id]);
   const recalling =
     addressed === 0 && asked.length > 0 && !work.opened.includes(lesson.id);
@@ -589,14 +654,14 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     [change, lesson.id]
   );
   const recall = useCallback(
-    (key: string, right: boolean) =>
-      change((kept) => answerRecall(kept, key, right)),
+    (recallId: string, right: boolean) =>
+      change((kept) => answerRecall(kept, recallId, right)),
     [change]
   );
   const hunting =
     !recalling &&
     view !== undefined &&
-    !view.asking &&
+    !view.held &&
     view.step.diagnose !== undefined &&
     fault === undefined;
   const found = useCallback(() => setFault("found"), []);
@@ -606,25 +671,63 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     [change, written]
   );
 
+  const stepNow = lesson.steps[state.step];
+  const move = useCallback(
+    (lever: LeverState) => {
+      if (stepNow?.lever === undefined) {
+        return;
+      }
+      const { lever: control, scene: base } = stepNow;
+      setMoved((before) => ({
+        from:
+          before?.step === stepNow.id
+            ? leverScene(base, control, before.state)
+            : opened(stepNow),
+        state: lever,
+        step: stepNow.id,
+      }));
+    },
+    [stepNow]
+  );
+
   const goBack = useCallback(() => apply({ type: "back" }), [apply]);
   // What a step holds back comes first: the learner never walks past it
   // without seeing it.
+  // A question with options must be answered: "Next" does not pass it.
+  const blocked =
+    !recalling &&
+    part === "ask" &&
+    lesson.steps[state.step]?.predict?.options !== undefined;
   const goNext = useCallback(() => {
+    if (blocked) {
+      return;
+    }
     if (recalling) {
       recalled();
     } else if (hunting) {
       setFault("given");
     } else {
+      if (part === "ask") {
+        // Looking at the answer of a question with no options answers it.
+        setSettled(key);
+        change((kept) => predict(kept, key, SHOWN));
+      }
       apply({ type: "next" });
     }
-  }, [apply, hunting, recalled, recalling]);
-  const reveal = useCallback(() => apply({ type: "reveal" }), [apply]);
+  }, [apply, blocked, change, hunting, key, part, recalled, recalling]);
+  const reveal = useCallback(() => {
+    setSettled(key);
+    change((kept) => predict(kept, key, SHOWN));
+    apply({ type: "reveal" });
+  }, [apply, change, key]);
   const pick = useCallback(
     (index: number) => {
       setPicked(index);
+      setSettled(key);
+      change((kept) => predict(kept, key, index));
       apply({ type: "reveal" });
     },
-    [apply]
+    [apply, change, key]
   );
 
   useEffect(() => {
@@ -642,20 +745,12 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [goBack, goNext]);
 
-  const changes = useMemo(
-    () => (view === undefined ? [] : changesOf(view.step, view.before.scene)),
-    [view]
-  );
   const notes = useMemo(
     () => (view === undefined ? [] : notesOf(view.step)),
     [view]
   );
-  // The numbers in the figure belong to the notes. A step with no note
-  // gives them to the lines of "what changed".
-  const marks = useMemo(() => {
-    const noted = noteMarks(notes);
-    return noted.size > 0 ? noted : marksOf(changes);
-  }, [changes, notes]);
+  // The numbers in the figure belong to the notes.
+  const marks = useMemo(() => noteMarks(notes), [notes]);
 
   useEffect(() => {
     if (view !== undefined && !recalling) {
@@ -663,20 +758,34 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     }
   }, [complete, lesson.id, recalling, view]);
 
-  if (view === undefined) {
+  // The figure follows the lever once the learner moves it; until then a
+  // step shows its lever where it stands when the step opens.
+  const figure = useMemo(() => {
+    if (view === undefined) {
+      return;
+    }
+    const live =
+      !view.held &&
+      moved !== undefined &&
+      moved.step === view.step.id &&
+      view.step.lever !== undefined;
+    if (live && view.step.lever !== undefined) {
+      return {
+        from: moved.from,
+        to: leverScene(view.step.scene, view.step.lever, moved.state),
+      };
+    }
+    return { from: opened(view.drawnFrom), to: opened(view.drawn) };
+  }, [moved, view]);
+
+  if (view === undefined || figure === undefined) {
     return null;
   }
-  const { asking, drawn, step } = view;
+  const { drawn, step } = view;
+  const holding = view.held;
   // The figure gives no hint while the step holds something back.
-  const quiet = asking || recalling || hunting;
-  let held: string | undefined;
-  if (recalling) {
-    held = "Start the lesson";
-  } else if (asking) {
-    held = "Show the answer";
-  } else if (hunting) {
-    held = "Show the fault";
-  }
+  const quiet = holding || recalling || hunting;
+  const held = heldBack(recalling, view.part, hunting);
   const tasks: Tasks = {
     asked: recalling ? asked : [],
     given: fault === "given",
@@ -721,18 +830,19 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
         <div className="grid gap-x-16 gap-y-8 pt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)]">
           <ScrollArea
             className="lg:-ml-12 lg:h-full"
-            key={`${lesson.id}/${step.id}`}
+            key={`${lesson.id}/${step.id}/${view.held ? "asked" : "body"}`}
           >
             <article className="typeset typeset-lesson grid content-start gap-7 lg:pr-4 lg:pb-2 lg:pl-12">
               <Content
-                asking={asking}
-                changes={changes}
                 lesson={lesson}
                 notes={notes}
+                onContinue={goNext}
+                onMove={move}
                 onPick={pick}
                 onPoint={setPointed}
                 onReveal={reveal}
                 onSpot={setTried}
+                part={view.part}
                 picked={picked}
                 step={step}
                 tasks={tasks}
@@ -745,14 +855,14 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
                 description={`${drawn.label}. ${drawn.body.map(wordsOf).join(" ")}`}
                 fill
                 fit={scenes}
-                from={view.drawnFrom.scene}
+                from={figure.from}
                 marks={quiet ? undefined : marks}
-                spot={asking || recalling ? undefined : (pointed ?? tried)}
-                to={drawn.scene}
+                spot={holding || recalling ? undefined : (pointed ?? tried)}
+                to={figure.to}
               />
             </div>
             <figcaption className="text-muted-foreground text-sm italic">
-              Fig. {Number(number)}.{state.step + (asking ? 0 : 1)} —{" "}
+              Fig. {Number(number)}.{state.step + (holding ? 0 : 1)} —{" "}
               {drawn.label}.
               {!quiet && marks.size > 0
                 ? " The numbers match the numbered lines on the left."
@@ -762,7 +872,8 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
         </div>
       </main>
       <Ways
-        held={held}
+        blocked={blocked}
+        held={blocked ? "Pick an answer first" : held}
         lesson={lesson}
         onBack={goBack}
         onNext={goNext}

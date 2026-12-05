@@ -22,7 +22,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The code becomes hard to change. A score on behaviour says nothing about how hard the next change will be. Unread code is a debt.",
+        "The code becomes hard to change. A score on behavior says nothing about how hard the next change will be. Unread code is a debt.",
       options: [
         "The code becomes hard to change, and no score shows it",
         "The checks stop",
@@ -51,14 +51,13 @@ export default defineLesson({
       body: [
         {
           at: "team",
-          text: "This time the brief removes the reader. A small team sets two rules: no person writes the code, and no person reads it. People write the spec and judge the behaviour of the product.",
+          text: "This time the brief removes the reader. A small team sets two rules: no person writes the code, and no person reads it. People write the spec and judge the behavior of the product.",
         },
         "This design is public. The team that operates it described it, and showed it to a small group of invited guests. Nobody from outside measured its quality. Remember that at each step.",
         "This brief is software, where the rules allow it. As you saw with light or dark, the rules close the dark end for payments, hiring and public text.",
       ],
       callout:
         "If nobody reads, the other proof of the work must carry all the weight.",
-      changed: [],
       chapter: "setup",
       id: "the-brief",
       label: "The brief: nobody reads the code",
@@ -80,20 +79,16 @@ export default defineLesson({
       body: [
         {
           at: "scenarios",
-          text: "You know the parts from holdout scenarios. The team keeps scenarios where the builder cannot see them. A separate judge runs the product through them and gives a score, not a pass or fail.",
+          text: "You know the parts from holdout scenarios. The team keeps scenarios where the builder cannot see them. A separate judge plays them against the product and gives a score, not a pass or fail.",
         },
         {
           at: "imitations",
-          text: "Imitation services stand in for the outside services, so the scenarios can run by the thousand with no real damage.",
+          text: "Imitation services replace the outside services, so the scenarios can run by the thousand with no real damage.",
         },
         "The trust moves from the code to the scenarios, and to a judge that is a model too. The rest of this lesson is about what happens over months.",
       ],
       callout:
         "With no reader, the scenarios carry all the trust. Holdouts move the trust. They do not remove it.",
-      changed: [
-        "Hidden scenarios and a judge replace the reader",
-        "Imitation services stand in for outside services",
-      ],
       chapter: "technique",
       id: "what-replaces-reading",
       label: "What replaces reading",
@@ -134,29 +129,28 @@ export default defineLesson({
     },
     {
       body: [
-        "Months pass. Each change passes the scenarios. But the scenarios see the behaviour of the product today. They do not see if you can still change the code tomorrow.",
+        "Months pass. Each change passes the scenarios. But the scenarios see the behavior of the product today. They do not see if you can still change the code tomorrow.",
         {
           at: "builder",
           text: "Agents copy the patterns that they find, good or bad. Duplicates and odd structures collect. A line that writes reports does the same: each new report copies the layout and the errors of the last one.",
         },
-        `As with the agent-ready workspace: one team that wrote no code by hand cleaned for ${fact("m08.cleanup-day")}, until that stopped scaling.`,
+        `As with the agent-ready workspace: one team that wrote no code by hand cleaned for ${fact("m08.cleanup-day")}, until that no longer scaled.`,
       ],
       callout:
-        "A score on behaviour, from a check or a judge, says nothing about how hard the next change will be.",
-      changed: ["Low-quality code collects in the product"],
+        "A score on behavior, from a check or a judge, says nothing about how hard the next change will be.",
       chapter: "problem",
       id: "low-quality-work-piles-up",
-      label: "Then it rots: low-quality work piles up",
+      label: "Then it rots: low-quality work collects",
       predict: {
         answer:
-          "They do not see if the code is still easy to change. A score on behaviour says nothing about the structure of the code.",
+          "They do not see if the code is still easy to change. A score on behavior says nothing about the structure of the code.",
         options: [
           "If a user is satisfied",
           "If the code is still easy to change",
           "If the product talks to services",
         ],
         question:
-          "Months pass. Each change passes the scenarios, and the score stays high. The scenarios look at the behaviour of the product today. What do they not see?",
+          "Months pass. Each change passes the scenarios, and the score stays high. The scenarios look at the behavior of the product today. What do they not see?",
         right: 1,
       },
       scene: scene(
@@ -215,10 +209,6 @@ export default defineLesson({
       ],
       callout:
         "Measure a factory by the product that it ships. Treat a new model as a change that needs its own evals.",
-      changed: [
-        "The builder works on the factory itself",
-        "Little work reaches the product",
-      ],
       chapter: "problem",
       id: "the-factory-turns-inward",
       label: "The factory turns inward, and the model changes",
@@ -260,6 +250,7 @@ export default defineLesson({
         judge("judge", { at: [4, 1], label: "Judge" }),
         sandbox("imitations", { at: [4, 2], label: "Imitation services" }),
         repository("main", {
+          note: "little reaches it",
           at: [5, 1],
           block: "page",
           label: "Product",
@@ -288,18 +279,14 @@ export default defineLesson({
           at: "team",
           text: "A fault appears that no prompt fixes. A person must open code that nobody read for months, while users wait. The time saved on reading returns as slow repair.",
         },
-        "Reports say that one founder who stopped reading found it easier to build again from nothing than to repair. We could not check his own words.",
+        "Reports say that one founder who no longer read the code found it easier to build again from nothing than to repair. We could not check his own words.",
         "Other people who heard him speak tell that people had to debug the unread code by hand. It is a second-hand report.",
       ],
       callout:
         "Unread code is a debt. You pay it on the day the agents cannot fix their own work.",
-      changed: [
-        "The builder cannot fix the fault",
-        "People must read months of unread code",
-      ],
       chapter: "problem",
       id: "people-go-back-in",
-      label: "People go back in",
+      label: "People return to the code",
       lever: {
         goal: {
           found:
@@ -316,6 +303,48 @@ export default defineLesson({
           "three months of code",
           "four months of code",
           "five months of code",
+        ],
+        follow: { note: "months unread: {{value}}", part: "main" },
+        scenes: [
+          {
+            from: 1,
+            put: [
+              human("team", {
+                at: [0, 1],
+                block: "team",
+                highlight: true,
+                label: "People",
+                note: "reads a little",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              human("team", {
+                at: [0, 1],
+                block: "team",
+                highlight: true,
+                label: "People",
+                note: "reads a lot",
+                tone: "red",
+              }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              human("team", {
+                at: [0, 1],
+                block: "team",
+                highlight: true,
+                label: "People",
+                note: "must read it all",
+                tone: "red",
+              }),
+            ],
+          },
         ],
         start: 1,
         task: "Make the time without a reader as long as you can. Look at what a person must read before the repair.",
@@ -372,18 +401,13 @@ export default defineLesson({
           at: "main",
           text: "The debugging of unread code is second-hand. Nobody from outside measured the quality, the safety or the cost of a dark factory.",
         },
-        "This lesson joins accounts from several teams. No account shows one factory that went through all of it.",
+        "This lesson joins accounts from several teams. No account shows one factory that had all of these problems.",
       ],
       callout:
         "Ask of each factory story: who measured this, and who tells it?",
-      changed: [
-        "Green: told by the builders themselves",
-        "Amber: second-hand or not measured",
-        "Grey: parts that this sort leaves out",
-      ],
       chapter: "insight",
       id: "what-is-documented",
-      label: "What is documented, and what is second-hand",
+      label: "What the builders documented, and what is second-hand",
       scene: scene(
         human("team", {
           at: [0, 1],
@@ -393,7 +417,12 @@ export default defineLesson({
           tone: "amber",
         }),
         instructions("spec", { at: [1, 1], label: "Spec", tone: "neutral" }),
-        agent("builder", { at: [2, 1], label: "Builder", tone: "neutral" }),
+        agent("builder", {
+          note: "reports green",
+          at: [2, 1],
+          label: "Builder",
+          tone: "neutral",
+        }),
         script("factory", {
           at: [2, 2],
           label: "Factory",
@@ -440,7 +469,6 @@ export default defineLesson({
       ],
       callout:
         "Next: can a factory clean after itself and learn from its own failures? Some of that is practice, and some is only a claim.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -471,7 +499,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "A capstone with no reader: what replaces reading, how it decays, and how well each part is known",
+    "A capstone with no reader: what replaces reading, how it decays, and how well we know each part",
   title: "Design a dark factory, and watch it rot",
   volatility: "fast",
 });

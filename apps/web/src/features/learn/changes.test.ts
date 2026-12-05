@@ -2,18 +2,13 @@ import { findLesson } from "@factories/curriculum/course";
 import { scene } from "@factories/scene/build";
 import { app, human, link, model } from "@factories/scene/kit";
 import { describe, expect, it } from "vitest";
-import {
-  changedParts,
-  changesOf,
-  marksOf,
-  noteMarks,
-  notesOf,
-  partsNamed,
-} from "./changes";
+import { noteMarks, notesOf } from "./changes";
 import {
   clampCut,
   clampDial,
   fill,
+  leverScene,
+  openState,
   reached,
   readChoice,
   readDial,
@@ -22,11 +17,6 @@ import {
   say,
 } from "./lever";
 
-const before = scene(
-  human("you", { at: [0, 0] }),
-  model("model", { at: [2, 0] }),
-  link("ask", "you", "model")
-);
 const after = scene(
   human("you", { at: [0, 0] }),
   app("harness", { at: [1, 0], label: "Harness" }),
@@ -34,47 +24,6 @@ const after = scene(
   link("ask", "you", "harness"),
   link("call", "harness", "model")
 );
-
-describe("what a step changed", () => {
-  it("finds the parts that are new or look different", () => {
-    expect(changedParts(before, after)).toEqual(["harness", "model"]);
-    expect(changedParts(after, after)).toEqual([]);
-  });
-
-  it("finds the parts a line names, as whole words", () => {
-    expect(partsNamed("The harness calls the model", after)).toEqual([
-      "harness",
-      "model",
-    ]);
-    expect(partsNamed("A remodelled room", after)).toEqual([]);
-  });
-
-  it("points a line that names no part at everything that changed", () => {
-    const lesson = findLesson("the-loop");
-    const step = lesson?.steps[1];
-    const earlier = lesson?.steps[0];
-    if (step === undefined || earlier === undefined) {
-      throw new Error("the loop lesson has no second step");
-    }
-    const changes = changesOf(step, earlier.scene);
-    expect(changes.map((change) => change.text)).toEqual(step.changed);
-    for (const change of changes) {
-      expect(change.parts.length).toBeGreaterThan(0);
-    }
-  });
-
-  it("numbers a part by the first line that names it", () => {
-    const marks = marksOf([
-      { named: false, parts: ["you"], text: "Many turns later" },
-      { named: true, parts: ["harness", "model"], text: "The harness calls" },
-      { named: true, parts: ["model"], text: "The model asks" },
-    ]);
-    expect([...marks]).toEqual([
-      ["harness", 2],
-      ["model", 2],
-    ]);
-  });
-});
 
 const lever = {
   kind: "cut" as const,
@@ -194,5 +143,57 @@ describe("the notes of a step", () => {
     expect(notes[1]?.name).toBe("Model");
     expect(notes.map((note) => note.number)).toEqual([0, 1]);
     expect(noteMarks(notes)).toEqual(new Map([["model", 1]]));
+  });
+});
+
+describe("the figure of a lever", () => {
+  const window = scene(
+    human("you", { at: [0, 0] }),
+    model("model", { at: [1, 0] }),
+    link("ask", "you", "model")
+  );
+
+  it("fills the followed part with the number, and makes the reached change", () => {
+    const turns = {
+      follow: { note: "{{value}} turns", part: "model" },
+      kind: "dial" as const,
+      min: 1,
+      outcome: "Read",
+      prompt: "Run {{value}} turns",
+      readings: [1, 2, 4],
+      scenes: [{ from: 3, put: [app("app", { at: [2, 0] })] }],
+      start: 1,
+    };
+    const low = leverScene(window, turns, openState(turns));
+    expect(low.nodes[1]).toMatchObject({ level: 0.25, note: "1 turns" });
+    expect(low.nodes).toHaveLength(2);
+    const high = leverScene(window, turns, { kind: "dial", value: 3 });
+    expect(high.nodes[1]).toMatchObject({ level: 1, note: "3 turns" });
+    expect(high.nodes.map((node) => node.id)).toContain("app");
+  });
+
+  it("makes the change of each switch that is on, then of the rule", () => {
+    const abilities = {
+      kind: "switches" as const,
+      otherwise: "safe",
+      outcome: "Risk",
+      prompt: "Abilities",
+      rules: [{ on: [0, 1], reading: "leak", scene: { take: ["ask"] } }],
+      switches: [
+        {
+          label: "Read",
+          on: false,
+          scene: { put: [app("app", { at: [2, 0] })] },
+        },
+        { label: "Send", on: false },
+      ],
+    };
+    expect(leverScene(window, abilities, openState(abilities))).toBe(window);
+    const both = leverScene(window, abilities, {
+      kind: "switches",
+      on: [true, true],
+    });
+    expect(both.nodes.map((node) => node.id)).toEqual(["you", "model", "app"]);
+    expect(both.links).toEqual([]);
   });
 });

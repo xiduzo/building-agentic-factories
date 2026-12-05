@@ -45,7 +45,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "The agent completes the discount codes for your shop. The checks pass, and they are honest. Before the change goes into the shop, you review it.",
+        "The agent completes the discount codes for your shop. The checks pass, and they are honest. Before the change reaches the shop, you review it.",
         {
           at: "diff",
           text: "The review shows a diff: each line that the agent added or removed. This diff is two thousand lines long.",
@@ -53,7 +53,6 @@ export default defineLesson({
       ],
       callout:
         "Checks test what you thought of. A review is for what you did not think of.",
-      changed: [],
       chapter: "setup",
       id: "green-checks-a-large-change",
       label: "Green checks, a large change",
@@ -65,7 +64,7 @@ export default defineLesson({
         check("checks", { at: [4, 2], label: "Checks", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "diff", { label: "writes" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
+        link("checked", "diff", "checks", { label: "to test" }),
         link("review", "diff", "you", { label: "you read" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
@@ -78,16 +77,11 @@ export default defineLesson({
         },
         {
           at: "shop",
-          text: "Weeks later a customer complains about a price. The agent took the prices from last year's price list. Hundreds of lines rest on that one choice.",
+          text: "Weeks later a customer complains about a price. The agent took the prices from the price list of last year. Hundreds of lines rest on that one choice.",
         },
       ],
       callout:
         "A review that nobody can complete gives approval without reading.",
-      changed: [
-        "You skim and approve",
-        "The diff goes into the shop unread",
-        "A wrong choice is inside",
-      ],
       chapter: "problem",
       id: "too-much-to-read",
       label: "Too much to read",
@@ -123,7 +117,7 @@ export default defineLesson({
         check("checks", { at: [4, 2], label: "Checks", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("writes", "agent", "diff", { label: "writes" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
+        link("checked", "diff", "checks", { label: "to test" }),
         link("review", "diff", "you", { label: "you read" }),
         link("merge", "diff", "shop", { highlight: true, label: "goes in" }),
         packet("unread", "merge", { label: "unread", tone: "red" })
@@ -142,11 +136,6 @@ export default defineLesson({
       ],
       callout:
         "Read the plan before the work exists. The question is what to look for in it.",
-      changed: [
-        "The agent writes a plan first",
-        "You read the plan",
-        "No work exists yet",
-      ],
       chapter: "technique",
       id: "ask-for-the-plan-before-the-work",
       label: "A plan first, as in plan mode",
@@ -170,7 +159,7 @@ export default defineLesson({
           label: "you read",
         }),
         link("writes", "agent", "diff", { dashed: true, label: "waits" }),
-        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("checked", "diff", "checks", { dashed: true, label: "to test" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
     },
@@ -180,11 +169,10 @@ export default defineLesson({
           at: "plan",
           text: "Most lines of the plan are actions: open the checkout page, add a field for the code. Some lines are decisions: the plan had a choice between options, and it names only one.",
         },
-        "For each decision, ask: what did the agent choose, and what else could it choose? A decision that you would make differently is the line to change.",
+        "For each decision, ask: what did the agent choose, and what else could it choose? If you choose differently, that is the line to change.",
       ],
       callout:
-        "Actions are quick to read. Decisions steer the work. Find the lines where the plan made a choice.",
-      changed: ["You read the plan line by line"],
+        "Actions are quick to read. Decisions steer the work. Find the lines where the plan chose.",
       chapter: "technique",
       id: "read-the-decisions",
       label: "Read the decisions",
@@ -199,16 +187,63 @@ export default defineLesson({
           {
             label: "Add a field for codes",
             reading: "an action: little to check",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "an action",
+                  tone: "green",
+                }),
+                packet("line", "planreview", { label: "add a field" }),
+              ],
+            },
             spot: ["plan"],
           },
           {
             label: "Use the price list",
             reading: "a decision: which list?",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "which list?",
+                  tone: "amber",
+                }),
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "a decision",
+                }),
+                packet("line", "planreview", {
+                  label: "which list?",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["plan"],
           },
           {
             label: "Show the new total",
             reading: "an action: little to check",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "an action",
+                  tone: "green",
+                }),
+                packet("line", "planreview", { label: "show the total" }),
+              ],
+            },
             spot: ["plan"],
           },
         ],
@@ -236,7 +271,7 @@ export default defineLesson({
           label: "you read",
         }),
         link("writes", "agent", "diff", { dashed: true, label: "waits" }),
-        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("checked", "diff", "checks", { dashed: true, label: "to test" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
     },
@@ -248,25 +283,20 @@ export default defineLesson({
         },
         {
           at: "agent",
-          text: "Ask the agent to write its assumptions in the plan as a list, one on each line. Then you read a list, not a story. Here the list shows it: the folder holds last year's price list.",
+          text: "Ask the agent to write its assumptions in the plan as a list, one on each line. Then you read a list, not a story. Here the list shows it: the folder holds the price list of last year.",
         },
-        "You change one line: use this year's list. The mistake costs one sentence, not a rebuild.",
+        "You change one line: use the list of this year. The mistake costs one sentence, not a rebuild.",
       ],
       callout:
         "Ask for the assumptions as a list. A wrong assumption caught in the plan is the cheapest fix that you will make.",
-      changed: [
-        "The plan lists its assumptions",
-        "You change one line",
-        "The agent uses this year's list",
-      ],
       chapter: "technique",
       id: "read-the-assumptions",
       label: "Read the assumptions",
       predict: {
         answer:
-          "That the list in the folder is this year's list. Nothing in the plan says which year the list is from, and last year's list is in the same folder.",
+          "That the list in the folder is the list of this year. Nothing in the plan says which year the list is from, and the list of last year is in the same folder.",
         options: [
-          "That the list in the folder is this year's list",
+          "That the list in the folder is the list of this year",
           "That the agent can read the folder",
           "That the shop sells products",
         ],
@@ -275,7 +305,7 @@ export default defineLesson({
         right: 0,
       },
       scene: scene(
-        human("you", { at: [0, 1] }),
+        human("you", { note: "change one line", at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
         instructions("plan", {
           at: [2, 0],
@@ -295,7 +325,7 @@ export default defineLesson({
           label: "you read",
         }),
         link("writes", "agent", "diff", { dashed: true, label: "waits" }),
-        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("checked", "diff", "checks", { dashed: true, label: "to test" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" }),
         packet("fix", "planreview", {
           label: "one line changed",
@@ -307,42 +337,155 @@ export default defineLesson({
       body: [
         {
           at: "plan",
-          text: "Each step of a good plan says how the agent will know that the step worked. For example: compare three prices in the shop with this year's price list.",
+          text: "Each step of a good plan says how the agent will know that the step worked. For example: compare three prices in the shop with the price list of this year.",
         },
         {
           at: "checks",
           text: "A step with no check is a step that you must check yourself, after the work. The plan shows where the checks are, and where they are not.",
         },
-        "The same holds outside software. A plan for offer letters to new hires: take each salary from this year's pay scale. The check: each salary is inside the band of the role.",
+        "The same holds outside software. A plan for offer letters to new hires: take each salary from the pay scale of this year. The check: each salary is inside the band of the role.",
       ],
       callout:
         "Read three things in a plan: the decisions, the assumptions and the check of each step. Skim the rest.",
-      changed: ["Each step of the plan names its check"],
       chapter: "technique",
       id: "read-what-each-step-checks",
       label: "Read what each step will check",
       lever: {
         goal: {
           found:
-            "Each part gives you one more chance to see the old list: as a choice, as an assumption, and as a check that fails before the work goes in.",
+            "Each part gives you one more chance to see the old list. You see it as a choice, as an assumption, and as a check that fails before the work reaches the shop.",
           reading: "shows in three places",
         },
         kind: "switches",
         otherwise: "hides in a page of actions",
-        outcome: "Last year's price list",
+        outcome: "The old price list",
         prompt: "The plan lists",
         rules: [
-          { on: [0, 1, 2], reading: "shows in three places" },
-          { on: [2], reading: "fails a check before it goes in" },
-          { on: [1], reading: "shows as an assumption to test" },
-          { on: [0], reading: "shows as a choice, if you ask" },
+          {
+            on: [0, 1, 2],
+            reading: "shows in three places",
+            scene: {
+              put: [
+                human("you", {
+                  at: [0, 1],
+                  highlight: true,
+                  note: "sees it three times",
+                  tone: "green",
+                }),
+                packet("old", "checked", { label: "old prices", tone: "red" }),
+              ],
+            },
+          },
+          {
+            on: [2],
+            reading: "fails a check before it reaches the shop",
+            scene: {
+              put: [
+                check("checks", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Checks",
+                  note: "fails",
+                  tone: "red",
+                }),
+                packet("old", "checked", { label: "old prices", tone: "red" }),
+              ],
+            },
+          },
+          {
+            on: [1],
+            reading: "shows as an assumption to test",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "assumes this year",
+                  tone: "amber",
+                }),
+                human("you", { at: [0, 1], note: "tests it" }),
+              ],
+            },
+          },
+          {
+            on: [0],
+            reading: "shows as a choice, if you ask",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "a choice",
+                  tone: "amber",
+                }),
+                human("you", { at: [0, 1], note: "if you ask" }),
+              ],
+            },
+          },
+          {
+            off: [0, 1, 2],
+            reading: "hides in a page of actions",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  label: "Plan",
+                  note: "only actions",
+                  tone: "red",
+                }),
+                human("you", { at: [0, 1], note: "misses it" }),
+                repository("shop", {
+                  at: [4, 1],
+                  block: "page",
+                  label: "Shop",
+                  note: "old prices",
+                  tone: "red",
+                }),
+              ],
+            },
+          },
         ],
         switches: [
-          { label: "Its decisions", on: false },
-          { label: "Its assumptions", on: false },
-          { label: "A check for each step", on: false },
+          {
+            label: "Its decisions",
+            on: false,
+            scene: {
+              put: [
+                packet("choice", "planreview", { at: 0.2, label: "choice" }),
+              ],
+            },
+          },
+          {
+            label: "Its assumptions",
+            on: false,
+            scene: {
+              put: [
+                packet("assume", "planreview", {
+                  at: 0.6,
+                  label: "assumption",
+                }),
+              ],
+            },
+          },
+          {
+            label: "A check for each step",
+            on: false,
+            scene: {
+              put: [
+                link("checked", "diff", "checks", {
+                  highlight: true,
+                  label: "to test",
+                }),
+              ],
+            },
+          },
         ],
-        task: "Switch on what the plan lists. Find the plan in which the old price list has the most places to show.",
+        task: "Set a switch for each thing that the plan lists. Find the plan in which the old price list has the most places to show.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -370,7 +513,7 @@ export default defineLesson({
           label: "you read",
         }),
         link("writes", "agent", "diff", { dashed: true, label: "waits" }),
-        link("checked", "diff", "checks", { dashed: true, label: "is tested" }),
+        link("checked", "diff", "checks", { dashed: true, label: "to test" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
     },
@@ -387,11 +530,6 @@ export default defineLesson({
       ],
       callout:
         "A good plan does not prove good work. Keep the checks, and continue to look at the result.",
-      changed: [
-        "The plan is approved",
-        "The work leaves the plan at one point",
-        "The checks test the work, not the plan",
-      ],
       chapter: "trade-off",
       id: "what-a-plan-review-cannot-catch",
       label: "What a plan review cannot catch",
@@ -406,16 +544,60 @@ export default defineLesson({
           {
             label: "A wrong step in the plan",
             reading: "the plan review can catch it",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [2, 0],
+                  block: "checklist",
+                  highlight: true,
+                  label: "Plan",
+                  note: "wrong step",
+                  tone: "red",
+                }),
+                link("planreview", "plan", "you", {
+                  highlight: true,
+                  label: "you read",
+                }),
+                packet("drift", "planreview", {
+                  label: "caught",
+                  tone: "green",
+                }),
+              ],
+            },
             spot: ["plan"],
           },
           {
             label: "Work not from the plan",
             reading: "the plan review cannot catch it",
+            scene: {
+              put: [
+                check("checks", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Checks",
+                  note: "must catch it",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["diff", "checks"],
           },
           {
             label: "A slip during the work",
             reading: "the plan review cannot catch it",
+            scene: {
+              put: [
+                agent("agent", { at: [2, 1], note: "slips" }),
+                check("checks", {
+                  at: [4, 2],
+                  highlight: true,
+                  label: "Checks",
+                  note: "must catch it",
+                  tone: "amber",
+                }),
+                packet("drift", "writes", { label: "a slip", tone: "red" }),
+              ],
+            },
             spot: ["diff", "checks"],
           },
         ],
@@ -465,7 +647,7 @@ export default defineLesson({
         link("writes", "agent", "diff", { highlight: true, label: "writes" }),
         link("checked", "diff", "checks", {
           highlight: true,
-          label: "is tested",
+          label: "to test",
         }),
         link("review", "diff", "you", { label: "risky parts" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" }),
@@ -482,7 +664,6 @@ export default defineLesson({
       ],
       callout:
         "Plan first when a wrong start is expensive. For a small task, the plan can cost more than the mistake.",
-      changed: ["The plan costs time before any work starts"],
       chapter: "trade-off",
       id: "what-nobody-has-measured-yet",
       label: "What nobody measured yet",
@@ -507,7 +688,7 @@ export default defineLesson({
           label: "you read",
         }),
         link("writes", "agent", "diff", { dashed: true, label: "waits" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
+        link("checked", "diff", "checks", { label: "to test" }),
         link("review", "diff", "you", { label: "risky parts" }),
         link("merge", "diff", "shop", { dashed: true, label: "goes in" })
       ),
@@ -520,7 +701,6 @@ export default defineLesson({
       ],
       callout:
         "Next: a second agent reviews the result. It did not do the work and did not see your conversation.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -535,7 +715,7 @@ export default defineLesson({
         link("plans", "agent", "plan", { label: "plans" }),
         link("planreview", "plan", "you", { label: "you read" }),
         link("writes", "agent", "diff", { label: "writes" }),
-        link("checked", "diff", "checks", { label: "is tested" }),
+        link("checked", "diff", "checks", { label: "to test" }),
         link("review", "diff", "you", { label: "risky parts" }),
         link("merge", "diff", "shop", { label: "goes in" })
       ),

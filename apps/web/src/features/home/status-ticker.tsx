@@ -161,7 +161,7 @@ export function StatusTicker({
           key={`free-${place}`}
           style={{ top: place * ROW_PX }}
         >
-          waiting for a request
+          free
         </div>
       ))}
       {shown.map((row) => (

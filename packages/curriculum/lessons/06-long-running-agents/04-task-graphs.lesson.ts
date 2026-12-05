@@ -57,7 +57,6 @@ export default defineLesson({
       ],
       callout:
         "A plan in a plain text file is the easiest state to start with.",
-      changed: [],
       chapter: "setup",
       id: "a-plan-with-tick-boxes",
       label: "A plan with tick boxes",
@@ -90,10 +89,9 @@ export default defineLesson({
       ],
       callout:
         "A tick is a sentence that somebody wrote. Nothing keeps it true.",
-      changed: ["The plan is much longer", "Three ticks are wrong"],
       chapter: "problem",
       id: "the-ticks-go-stale",
-      label: "The ticks go stale",
+      label: "The ticks become stale",
       lever: {
         goal: {
           found:
@@ -105,21 +103,76 @@ export default defineLesson({
           {
             label: "Ticks, then stops early",
             reading: "skips a line that is not done",
+            scene: {
+              put: [
+                packet("line", "reada", {
+                  label: "ticked, not done",
+                  tone: "red",
+                }),
+                agent("a", { at: [3, 0], label: "Agent A", note: "skips it" }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "line missing",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["plan"],
           },
           {
             label: "Builds, forgets the tick",
             reading: "takes a line that is done",
+            scene: {
+              put: [
+                packet("line", "reada", {
+                  label: "done, not ticked",
+                  tone: "amber",
+                }),
+                agent("a", {
+                  at: [3, 0],
+                  label: "Agent A",
+                  note: "builds it again",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "already there",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["repo"],
           },
           {
             label: "Builds, checks, ticks",
             reading: "takes the correct open line",
+            scene: {
+              put: [
+                instructions("plan", {
+                  at: [1, 1],
+                  block: "checklist",
+                  label: "Plan file",
+                  note: "true ticks",
+                  tone: "green",
+                }),
+                packet("line", "reada", {
+                  label: "next open line",
+                  tone: "green",
+                }),
+                repository("repo", {
+                  at: [4, 1],
+                  label: "Repository",
+                  note: "matches",
+                  tone: "green",
+                }),
+              ],
+            },
           },
         ],
         outcome: "The next agent",
         prompt: "The agent before",
-        task: "The next agent believes the file. Pick each case. Find the case that leaves work out.",
+        task: "The next agent believes the file. Pick each case. Find the case in which nobody builds a line.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
@@ -156,7 +209,6 @@ export default defineLesson({
         "Other work has the same order. In a month-end close, the accruals wait for the bank reconciliation. In a campaign, the landing page waits for legal approval. A flat checklist shows neither.",
       ],
       callout: "A flat list hides which task waits for which.",
-      changed: ["An agent builds payment before accounts"],
       chapter: "problem",
       id: "the-order-is-lost",
       label: "The order is lost",
@@ -212,11 +264,6 @@ export default defineLesson({
       ],
       callout:
         "A file cannot tell an agent that another agent already took a task.",
-      changed: [
-        "A second agent starts",
-        "Both take the same line",
-        "The agents do the work twice",
-      ],
       chapter: "problem",
       id: "two-sessions-one-line",
       label: "Two agents take the same line",
@@ -273,14 +320,13 @@ export default defineLesson({
       ],
       callout:
         "What is ready now? A plan in prose makes each agent guess the answer.",
-      changed: ["Nothing new in the drawing: both agents ask the plan"],
       chapter: "insight",
       id: "what-is-ready-now",
       label: "One question, three parts",
       lever: {
         goal: {
           found:
-            "A task is ready when it is not done, when no task that it waits for is open, and when no agent has it in progress.",
+            "A task is ready when three things hold. It is not done, no task that it waits for is open, and no agent has it in progress.",
           reading: "ready",
         },
         kind: "switches",
@@ -291,18 +337,63 @@ export default defineLesson({
           {
             off: [0, 1, 2],
             reading: "ready",
+            scene: {
+              put: [
+                packet("take", "reada", { label: "ready", tone: "green" }),
+                agent("a", {
+                  at: [3, 0],
+                  highlight: true,
+                  tone: "green",
+                  label: "Agent A",
+                  note: "takes it",
+                }),
+              ],
+            },
           },
           {
             on: [0],
             reading: "not ready, because it is done",
+            scene: {
+              put: [
+                packet("take", "reada", { label: "done", tone: "green" }),
+                agent("a", { at: [3, 0], label: "Agent A", note: "skips it" }),
+              ],
+            },
           },
           {
             on: [1],
             reading: "not ready, because it waits",
+            scene: {
+              put: [
+                packet("take", "reada", { label: "waits", tone: "amber" }),
+                agent("a", {
+                  at: [3, 0],
+                  tone: "amber",
+                  label: "Agent A",
+                  note: "must wait",
+                }),
+              ],
+            },
           },
           {
             on: [2],
             reading: "not ready, because an agent works on it",
+            scene: {
+              put: [
+                packet("take", "reada", { label: "taken by B", tone: "red" }),
+                agent("a", {
+                  at: [3, 0],
+                  label: "Agent A",
+                  note: "stays away",
+                }),
+                agent("b", {
+                  at: [3, 2],
+                  highlight: true,
+                  label: "Agent B",
+                  note: "works on it",
+                }),
+              ],
+            },
           },
         ],
         switches: [
@@ -354,11 +445,6 @@ export default defineLesson({
       ],
       callout:
         "In a task graph, what is ready now is a query. It is not a reading exercise.",
-      changed: [
-        "The plan file becomes separate tasks",
-        "A link shows that payment waits for accounts",
-        "Two tasks are ready",
-      ],
       chapter: "technique",
       id: "tasks-as-records",
       label: "A status, an owner and what it waits for",
@@ -415,11 +501,6 @@ export default defineLesson({
         "When agent A completes accounts, it closes the task. Nobody edits a plan.",
       ],
       callout: "A claim in one step prevents two agents on the same task.",
-      changed: [
-        "Agent A owns accounts",
-        "Agent B gets a different task",
-        "Payment still waits",
-      ],
       chapter: "solution",
       id: "claim-close-release",
       label: "Claim, close, release",
@@ -437,10 +518,67 @@ export default defineLesson({
           {
             on: [1],
             reading: "payment and reminders",
+            scene: {
+              put: [
+                queue("accounts", {
+                  at: [1, 0],
+                  label: "Accounts",
+                  note: "closed",
+                  tone: "green",
+                }),
+                queue("pay", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Pay online",
+                  note: "ready",
+                  tone: "green",
+                }),
+                queue("remind", {
+                  at: [1, 2],
+                  label: "Reminders",
+                  note: "ready",
+                  tone: "green",
+                }),
+              ],
+            },
           },
           {
             on: [0],
             reading: "reminders",
+            scene: {
+              put: [
+                queue("remind", {
+                  at: [1, 2],
+                  highlight: true,
+                  label: "Reminders",
+                  note: "ready",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            off: [0, 1],
+            reading: "accounts and reminders",
+            scene: {
+              put: [
+                queue("accounts", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Accounts",
+                  note: "ready",
+                  tone: "green",
+                }),
+                queue("remind", {
+                  at: [1, 2],
+                  label: "Reminders",
+                  note: "ready",
+                  tone: "green",
+                }),
+                link("givea", "accounts", "a", { label: "ready" }),
+                agent("a", { at: [3, 0], label: "Agent A", note: "no claim" }),
+              ],
+            },
           },
         ],
         switches: [
@@ -506,11 +644,6 @@ export default defineLesson({
       ],
       callout:
         "A task graph earns its upkeep when the plan is long or several agents share it.",
-      changed: [
-        "Accounts is built but not closed",
-        "Payment stays blocked",
-        "Agent B has nothing to take",
-      ],
       chapter: "trade-off",
       id: "one-more-thing-to-keep-true",
       label: "One more thing to keep true",
@@ -560,12 +693,11 @@ export default defineLesson({
     },
     {
       body: [
-        "A long written plan fails in three ways: ticks go stale, the order between tasks is lost, and two agents take the same line.",
+        "A long written plan fails in three ways: ticks become stale, the order between tasks is lost, and two agents take the same line.",
         "A task graph gives each task a status, an owner and the tasks it waits for. A tool can then answer what is ready now, and a claim takes a task in one step.",
         "A status is still a claim, and a tracker is one more thing to run. Use it when the plan is long or shared.",
       ],
       callout: "Next: the agent asks a person.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -586,7 +718,7 @@ export default defineLesson({
     },
   ],
   subtitle:
-    "Why a long written plan goes stale, and what a tracker with dependencies costs",
+    "Why a long written plan becomes stale, and what a tracker with dependencies costs",
   title: "Task graphs or a plan file",
   volatility: "evergreen",
 });

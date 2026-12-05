@@ -21,7 +21,7 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "Read the runs and count. Counting turns a feeling into kinds of failure with a size. A change with no measure from before is a guess.",
+        "Read the runs and count. A count changes a feeling into kinds of failure with a size. A change with no measure from before is a guess.",
       options: [
         "Change to a stronger model",
         "Read the transcripts, note the first fault of each run, and count the kinds",
@@ -55,8 +55,7 @@ export default defineLesson({
         "You want to fix it. The quick fix is one more sentence in the instructions.",
       ],
       callout:
-        "Before you change anything, find out what goes wrong, and how often.",
-      changed: [],
+        "Before you change anything, learn what goes wrong, and how often.",
       chapter: "setup",
       id: "replies-to-customer-mails",
       label: "An agent drafts replies to customer mails",
@@ -85,7 +84,6 @@ export default defineLesson({
       ],
       callout:
         "A change without a measure from before is a guess. You cannot see whether it helped.",
-      changed: ["You change the instructions", "A new fault appears"],
       chapter: "problem",
       id: "change-and-hope",
       label: "Change the instructions, and hope",
@@ -124,20 +122,16 @@ export default defineLesson({
       body: [
         {
           at: "record",
-          text: "The harness can keep a full record of each run: the mail, each tool call, what came back, and the reply. The field calls this record a transcript or a trace.",
+          text: "The harness can keep a full record of each run: the mail, each tool call, each result, and the reply. The field calls this record a transcript or a trace.",
         },
         {
           at: "you",
-          text: "Read the transcripts of the failed runs, one at a time. Read each one as a story: what did the agent see, what did it do, and what came back?",
+          text: "Read the transcripts of the failed runs, one at a time. Read each one as a story. What did the agent see, what did it do, and what result did it get?",
         },
         "The reply shows only the end. The transcript shows how the run got there.",
       ],
       callout:
         "The reply tells you that a run failed. The transcript tells you why.",
-      changed: [
-        "The harness keeps a transcript of each run",
-        "You read the failed runs",
-      ],
       chapter: "technique",
       id: "read-the-full-record",
       label: "Read the full record of a run",
@@ -168,30 +162,29 @@ export default defineLesson({
       body: [
         {
           at: "record",
-          text: "In each failed run, find the first point where the run went wrong. Write it down in one line. Later faults often follow from it.",
+          text: "In each failed run, find the first point where the run went wrong. Note it in one line. Later faults often follow from it.",
         },
         {
           at: "you",
-          text: "Here the agent looked up the wrong order. The amount and the date in the reply came from that order. Your line: looked up the wrong order.",
+          text: "Here the agent fetched the wrong order. The amount and the date in the reply came from that order. Your line: fetched the wrong order.",
         },
         "A coding agent is the same. It read an old copy of a file. Its change and the failed test follow from that.",
       ],
       callout:
         "Note the first fault in each run. The faults after it are often its results.",
-      changed: ["You write one line for each failed run"],
       chapter: "technique",
       id: "the-first-thing-that-went-wrong",
       label: "Find the first thing that went wrong",
       predict: {
         answer:
-          "The wrong order. The amount and the date came from the wrong order, so they follow from it. Fix the first fault, and the faults after it often go away.",
+          "The wrong order. The amount and the date came from the wrong order, so they follow from it. Fix the first fault, and the faults after it often disappear.",
         options: [
           "All three faults in the reply",
           "The wrong order: the first thing that went wrong",
           "Only the cold tone",
         ],
         question:
-          "A reply has a wrong amount, a wrong date and a cold tone. The transcript shows that the agent first looked up the wrong order. What do you write down for this run?",
+          "A reply has a wrong amount, a wrong date and a cold tone. The transcript shows that the agent first fetched the wrong order. What do you note for this run?",
         right: 1,
       },
       scene: scene(
@@ -233,7 +226,6 @@ export default defineLesson({
       ],
       callout:
         "The fault that you see in the reply is seldom the first fault. Follow the run from its start.",
-      changed: ["A new failed run", "You find its first fault"],
       chapter: "technique",
       diagnose: {
         clues: {
@@ -244,7 +236,7 @@ export default defineLesson({
           orders:
             "The order lookup returned the right order. Look later in the run.",
           replies:
-            "The draft shows the faults. It did not cause them. Go back in the run.",
+            "The draft shows the faults. It did not cause them. Look earlier in the run.",
         },
         fault: "policy",
         found:
@@ -287,14 +279,13 @@ export default defineLesson({
       body: [
         {
           at: "kinds",
-          text: "Then sort your lines into kinds: wrong order looked up, old refund policy, tone too cold, no sign-off. Count the runs in each kind.",
+          text: "Then sort your lines into kinds: wrong order fetched, old refund policy, tone too cold, no sign-off. Count the runs in each kind.",
         },
         `Read until new runs show no new kind. One practitioner who teaches evals advises that you read ${fact("m05.reading.runs-to-read")} runs.`,
         "Then decide which kind to fix first.",
       ],
       callout:
-        "Counting turns a feeling, such as bad at refunds, into kinds of failure with a size.",
-      changed: ["Your lines become kinds", "Each kind has a count"],
+        "A count changes a feeling, such as bad at refunds, into kinds of failure with a size.",
       chapter: "technique",
       id: "group-the-failures",
       label: "Group the failures into kinds, then count",
@@ -306,10 +297,98 @@ export default defineLesson({
         },
         kind: "choice",
         options: [
-          { label: "Wrong order looked up", reading: 14, spot: ["kinds"] },
-          { label: "Old refund policy", reading: 6, spot: ["kinds"] },
-          { label: "Tone too cold", reading: 3, spot: ["kinds"] },
-          { label: "No sign-off", reading: 2, spot: ["kinds"] },
+          {
+            label: "Wrong order fetched",
+            reading: 14,
+            scene: {
+              put: [
+                queue("kinds", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Failure kinds",
+                  level: 0.26,
+                  note: "fewer left",
+                }),
+                repository("replies", {
+                  at: [4, 0],
+                  block: "envelope",
+                  label: "Draft replies",
+                  note: "most fixed",
+                  tone: "green",
+                }),
+              ],
+            },
+            spot: ["kinds"],
+          },
+          {
+            label: "Old refund policy",
+            reading: 6,
+            scene: {
+              put: [
+                queue("kinds", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Failure kinds",
+                  level: 0.46,
+                  note: "many left",
+                }),
+                repository("replies", {
+                  at: [4, 0],
+                  block: "envelope",
+                  label: "Draft replies",
+                  note: "some fixed",
+                  tone: "amber",
+                }),
+              ],
+            },
+            spot: ["kinds"],
+          },
+          {
+            label: "Tone too cold",
+            reading: 3,
+            scene: {
+              put: [
+                queue("kinds", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Failure kinds",
+                  level: 0.53,
+                  note: "most left",
+                }),
+                repository("replies", {
+                  at: [4, 0],
+                  block: "envelope",
+                  label: "Draft replies",
+                  note: "few fixed",
+                  tone: "red",
+                }),
+              ],
+            },
+            spot: ["kinds"],
+          },
+          {
+            label: "No sign-off",
+            reading: 2,
+            scene: {
+              put: [
+                queue("kinds", {
+                  at: [2, 3],
+                  highlight: true,
+                  label: "Failure kinds",
+                  level: 0.55,
+                  note: "most left",
+                }),
+                repository("replies", {
+                  at: [4, 0],
+                  block: "envelope",
+                  label: "Draft replies",
+                  note: "few fixed",
+                  tone: "red",
+                }),
+              ],
+            },
+            spot: ["kinds"],
+          },
         ],
         outcome: "Failed runs that the fix removes",
         prompt: "You fix first",
@@ -329,7 +408,7 @@ export default defineLesson({
           block: "sheets",
           label: "Transcript",
         }),
-        human("you", { at: [2, 2] }),
+        human("you", { note: "sort into kinds", at: [2, 2] }),
         queue("kinds", {
           at: [2, 3],
           highlight: true,
@@ -348,30 +427,26 @@ export default defineLesson({
       body: [
         {
           at: "evals",
-          text: "Keep each failed mail as a task, with a check for its reply: the reply names the right order, and the amount agrees with the order system. Together the tasks are a small eval set.",
+          text: "Keep each failed mail as a task, with a check for its reply. The check asks: does the reply name the right order, and does the amount agree with the order system? Together the tasks are a small eval set.",
         },
         `Run the set before every change to a prompt, a skill, the harness or the model. The first run gives the baseline. One maker of models says that ${fact("m09.eval-starting-size")} tasks from real failures are a good start.`,
         "For a coding agent, the tasks are past issues, each with its test. No code can test a tone that is too cold, so such a task gets a judge.",
       ],
       callout:
         "The baseline is the measure from before. A change must do better than the baseline, or at least not worse.",
-      changed: [
-        "Each failed mail becomes a task",
-        "The set runs before each change",
-      ],
       chapter: "technique",
       id: "keep-the-failures-as-an-eval-set",
       label: "Keep the failed tasks as a small eval set",
       predict: {
         answer:
-          "A fix can raise one score and lower another. In one example, safety went up and finished tasks went down by about the same amount. Score each dimension apart, and read the runs.",
+          "A fix can raise one score and lower another. In one example, safety increased and finished tasks decreased by about the same amount. Score each dimension separately, and read the runs.",
         options: [
           "Nothing more",
           "Fewer tasks finish: one score rose, and one fell",
           "That the model is now stronger",
         ],
         question:
-          "A change tells the agent to ask the customer before each refund. Wrong refunds go down. What can the eval set show you that the changed line cannot?",
+          "A change tells the agent to ask the customer before each refund. Wrong refunds decrease. What can the eval set show you that the changed line cannot?",
         right: 1,
       },
       scene: scene(
@@ -406,7 +481,7 @@ export default defineLesson({
         }),
         link("checked", "replies", "evals", {
           highlight: true,
-          label: "are checked",
+          label: "to check",
         })
       ),
     },
@@ -420,7 +495,6 @@ export default defineLesson({
       ],
       callout:
         "One pass is a sample of one. Run each task several times, and ask how often it passes every time.",
-      changed: ["Each task runs several times"],
       chapter: "trade-off",
       id: "run-each-task-more-than-once",
       label: "Run each task more than once",
@@ -435,6 +509,59 @@ export default defineLesson({
         outcome: "Chance that all tries pass",
         prompt: "Run each task {{value}} times.",
         readings: [75, 56, 42, 32, 24],
+        scenes: [
+          {
+            from: 1,
+            put: [
+              check("evals", {
+                at: [4, 3],
+                highlight: true,
+                label: "Eval checks",
+                note: "one try",
+                tone: "green",
+              }),
+              packet("tries", "checked", { label: "pass", tone: "green" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              check("evals", {
+                at: [4, 3],
+                highlight: true,
+                label: "Eval checks",
+                note: "some tries fail",
+                tone: "amber",
+              }),
+              packet("tries", "checked", {
+                label: "pass, then fail",
+                tone: "amber",
+              }),
+            ],
+          },
+          {
+            from: 3,
+            put: [
+              check("evals", {
+                at: [4, 3],
+                highlight: true,
+                label: "Eval checks",
+                note: "all pass: under half",
+                tone: "red",
+              }),
+              agent("agent", {
+                at: [2, 0],
+                highlight: true,
+                note: "not reliable",
+                tone: "red",
+              }),
+              packet("tries", "checked", {
+                label: "not all pass",
+                tone: "red",
+              }),
+            ],
+          },
+        ],
         start: 1,
         task: "The numbers are an example. Add tries, one at a time. Find the number of tries at which all tries pass less than half of the time.",
         unit: "%",
@@ -472,7 +599,7 @@ export default defineLesson({
         link("tasks", "kinds", "evals", { label: "become tasks" }),
         link("checked", "replies", "evals", {
           highlight: true,
-          label: "are checked",
+          label: "to check",
         })
       ),
     },
@@ -489,13 +616,12 @@ export default defineLesson({
       ],
       callout:
         "A case that flips shows a gap in your policy. Write the policy. Temperature zero does not make the answers stable.",
-      changed: ["A task flips between runs", "Each step is recorded"],
       chapter: "problem",
       id: "the-runs-that-disagree",
       label: "The runs that disagree",
       predict: {
         answer:
-          "Find the missing rule. Cases that flip often sit where no policy decides, and people would disagree too. Write the policy. Temperature zero does not fix this: a server can still vary, and a wrong plan comes back the same way.",
+          "Find the missing rule. Cases that flip often sit where no policy decides, and people disagree there too. Write the policy. Temperature zero does not fix this: a server can still vary, and a wrong plan repeats each time.",
         options: [
           "Set the temperature to zero",
           "Find the rule that the case needs, and write it",
@@ -538,7 +664,7 @@ export default defineLesson({
         link("read", "record", "you", { label: "you read" }),
         link("group", "you", "kinds", { label: "you group" }),
         link("tasks", "kinds", "evals", { label: "become tasks" }),
-        link("checked", "replies", "evals", { label: "are checked" })
+        link("checked", "replies", "evals", { label: "to check" })
       ),
     },
     {
@@ -555,7 +681,6 @@ export default defineLesson({
       ],
       callout:
         "A score is only as good as its grader. Read the transcripts behind the failures.",
-      changed: ["A check refuses a correct reply", "You read the transcript"],
       chapter: "problem",
       id: "the-grader-can-be-wrong",
       label: "The grader can be wrong",
@@ -601,7 +726,7 @@ export default defineLesson({
         link("read", "record", "you", { highlight: true, label: "you read" }),
         link("group", "you", "kinds", { label: "you group" }),
         link("tasks", "kinds", "evals", { label: "become tasks" }),
-        link("checked", "replies", "evals", { label: "are checked" }),
+        link("checked", "replies", "evals", { label: "to check" }),
         packet("refused", "checked", { label: "fail?", tone: "amber" })
       ),
     },
@@ -613,7 +738,6 @@ export default defineLesson({
       ],
       callout:
         "Next: how long a task an agent can complete, and how to read that figure.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",
@@ -639,7 +763,7 @@ export default defineLesson({
         link("read", "record", "you", { label: "you read" }),
         link("group", "you", "kinds", { label: "you group" }),
         link("tasks", "kinds", "evals", { label: "become tasks" }),
-        link("checked", "replies", "evals", { label: "are checked" })
+        link("checked", "replies", "evals", { label: "to check" })
       ),
     },
   ],

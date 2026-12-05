@@ -23,22 +23,22 @@ export default defineLesson({
       options: [
         "Only the tools of the one connector that you use",
         "The tool descriptions of all ten connectors",
-        "Nothing until a tool is used",
+        "Nothing until the agent uses a tool",
       ],
       question:
-        "You switch on ten connectors and use one of them. The harness loads all tools at the start. What does each call pay for?",
+        "You enable ten connectors and use one of them. The harness loads all tools at the start. What does each call pay for?",
       right: 1,
     },
     {
       answer:
-        "Text and code of that party. Its tool descriptions and results go into the context, and its code acts for your agent.",
+        "Text and code of that party. Its tool descriptions and results are part of the context, and its code acts for your agent.",
       options: [
         "Text and code of that party, which the agent reads and uses",
         "A second model",
         "A larger context window",
       ],
       question:
-        "What does a connector from another party bring into your agent, apart from useful tools?",
+        "What does a connector from another party add to your agent, apart from useful tools?",
       right: 0,
     },
   ],
@@ -51,7 +51,6 @@ export default defineLesson({
       ],
       callout:
         "A tool does not come with the system. Somebody writes it for the harness.",
-      changed: [],
       chapter: "setup",
       id: "three-systems-one-agent",
       label: "Three systems, one agent",
@@ -98,7 +97,6 @@ export default defineLesson({
       ],
       callout:
         "Without an agreed way to connect, every pair of harness and system is its own piece of work.",
-      changed: ["A second harness appears", "Your tools do not fit it"],
       chapter: "problem",
       id: "written-again-for-every-harness",
       label: "Written again for every harness",
@@ -172,10 +170,6 @@ export default defineLesson({
       ],
       callout:
         "One connector for each system, one standard for all harnesses. Somebody does the work one time.",
-      changed: [
-        "Each system has one connector",
-        "The two harnesses use the same three",
-      ],
       chapter: "technique",
       id: "one-connector-per-system",
       label: "One connector per system",
@@ -196,6 +190,64 @@ export default defineLesson({
           "three connectors, in place of fifteen sets",
           "three connectors, in place of eighteen sets",
         ],
+        scenes: [
+          {
+            from: 3,
+            put: [
+              harness("more", {
+                at: [3, 3],
+                highlight: true,
+                label: "More harnesses",
+                note: "one more",
+              }),
+              link("morecalendar", "more", "calendar", { label: "uses" }),
+              link("moretracker", "more", "tracker", { label: "uses" }),
+              link("morefiles", "more", "files", { label: "uses" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              harness("more", {
+                at: [3, 3],
+                highlight: true,
+                label: "More harnesses",
+                note: "two more",
+              }),
+              link("morecalendar", "more", "calendar", { label: "uses" }),
+              link("moretracker", "more", "tracker", { label: "uses" }),
+              link("morefiles", "more", "files", { label: "uses" }),
+            ],
+          },
+          {
+            from: 5,
+            put: [
+              harness("more", {
+                at: [3, 3],
+                highlight: true,
+                label: "More harnesses",
+                note: "three more",
+              }),
+              link("morecalendar", "more", "calendar", { label: "uses" }),
+              link("moretracker", "more", "tracker", { label: "uses" }),
+              link("morefiles", "more", "files", { label: "uses" }),
+            ],
+          },
+          {
+            from: 6,
+            put: [
+              harness("more", {
+                at: [3, 3],
+                highlight: true,
+                label: "More harnesses",
+                note: "four more",
+              }),
+              link("morecalendar", "more", "calendar", { label: "uses" }),
+              link("moretracker", "more", "tracker", { label: "uses" }),
+              link("morefiles", "more", "files", { label: "uses" }),
+            ],
+          },
+        ],
         start: 2,
         task: "Add harnesses, as many as you can. Compare the connectors with the sets of tools each time.",
       },
@@ -213,7 +265,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
+        harness("harness", {
+          note: "same three",
+          at: [2, 1],
+          label: "Harness",
+        }),
         contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
@@ -255,7 +311,7 @@ export default defineLesson({
       body: [
         {
           at: "harness",
-          text: "The harness first asks each connector for its list: the name of every tool, a description and what to fill in. It puts that list in the context, like all other tools.",
+          text: "The harness first asks each connector for its list: the name of every tool, a description and the values that it needs. It puts that list in the context, like all other tools.",
         },
         {
           at: "calendar",
@@ -265,17 +321,13 @@ export default defineLesson({
       ],
       callout:
         "A connector is a list of tools that the harness fetches, and a place where it sends the requests of the model.",
-      changed: [
-        "The harness fetches each list of tools",
-        "The lists go into the context",
-      ],
       chapter: "technique",
       id: "how-a-request-travels",
       label: "How a request travels",
       lever: {
         goal: {
           found:
-            "The model still only asks. The harness fetches the lists and sends the requests on, and the connector acts in its system.",
+            "The model still only asks. The harness fetches the lists and sends the requests to the connectors. Each connector acts in its system.",
           reading: "the model",
         },
         kind: "choice",
@@ -283,19 +335,78 @@ export default defineLesson({
           {
             label: "List the tools",
             reading: "the connector",
+            scene: {
+              put: [
+                harness("harness", { at: [2, 1], label: "Harness" }),
+                tool("calendar", {
+                  at: [1, 2],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Calendar",
+                  note: "gives its list",
+                }),
+                packet("which", "mycalendar", { label: "the list" }),
+              ],
+            },
             spot: ["calendar"],
           },
           {
             label: "Put lists in the context",
             reading: "the harness",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "fills the context",
+                }),
+              ],
+              take: ["which"],
+            },
             spot: ["harness"],
           },
           {
             label: "Act in the system",
             reading: "the connector",
+            scene: {
+              put: [
+                harness("harness", { at: [2, 1], label: "Harness" }),
+                tool("calendar", {
+                  at: [1, 2],
+                  block: "calendar",
+                  highlight: true,
+                  label: "Calendar",
+                  note: "acts",
+                  tone: "green",
+                }),
+                packet("which", "mycalendar", { label: "the request" }),
+              ],
+              take: ["lists"],
+            },
             spot: ["calendar"],
           },
-          { label: "Ask for a tool", reading: "the model", spot: ["model"] },
+          {
+            label: "Ask for a tool",
+            reading: "the model",
+            scene: {
+              put: [
+                harness("harness", { at: [2, 1], label: "Harness" }),
+                model("model", {
+                  at: [4, 1],
+                  highlight: true,
+                  note: "only asks",
+                }),
+                link("write", "model", "input", {
+                  highlight: true,
+                  label: "writes",
+                }),
+                packet("lists", "write", { label: "a request" }),
+              ],
+              take: ["which"],
+            },
+            spot: ["model"],
+          },
         ],
         outcome: "This part does it",
         prompt: "The action is",
@@ -308,7 +419,12 @@ export default defineLesson({
           highlight: true,
           label: "Harness",
         }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.4 }),
+        contextWindow("input", {
+          note: "tool lists",
+          at: [3, 1],
+          label: "Context",
+          level: 0.4,
+        }),
         model("model", { at: [4, 1] }),
         tool("calendar", {
           at: [1, 2],
@@ -350,7 +466,7 @@ export default defineLesson({
     {
       body: [
         "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests from its maker, which you pick like a menu item.",
-        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also work through the browser or the screen, with no connector. That is riskier, because no list of tools limits what they can do.`,
+        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also use the browser or the screen, with no connector. That is riskier, because no list of tools limits what they can do.`,
         {
           at: "other",
           text: "Your colleague adds the same three connectors to her harness.",
@@ -358,10 +474,6 @@ export default defineLesson({
       ],
       callout:
         "Tools to act, data to read, ready-made requests: a connector offers them all in the same agreed way.",
-      changed: [
-        "Your agent uses all three systems",
-        "Nobody wrote a tool again",
-      ],
       chapter: "solution",
       id: "what-a-connector-brings",
       label: "What a connector brings",
@@ -416,21 +528,17 @@ export default defineLesson({
           at: "model",
           text: "So the context is larger and each call costs more. The problem of the last lesson returns: among sixty tools that you did not shape, the model picks the wrong tool more often.",
         },
-        `The plain remedy: switch off the connectors that a task does not need, before the session starts. A change to the tools during a session breaks the cache. ${fact("m02.lazy-tool-loading-default")} loads descriptions only when it needs them.`,
+        `The plain remedy: disable the connectors that a task does not need, before the session starts. A change to the tools during a session breaks the cache. ${fact("m02.lazy-tool-loading-default")} loads descriptions only when it needs them.`,
       ],
       callout:
         "In a harness that loads all tools at the start, a connector that you do not use still fills the context of every call.",
-      changed: [
-        "Sixty descriptions fill the context",
-        "The task does not use most of them",
-      ],
       chapter: "trade-off",
       id: "every-description-fills-the-input",
       label: "Every description fills the context",
       lever: {
         goal: {
           found:
-            "Each connector that you switch off removes its descriptions from every call. The task keeps the one connector that it needs.",
+            "Each connector that you disable removes its descriptions from every call. The task keeps the one connector that it needs.",
           reading: "twenty descriptions in every call",
         },
         kind: "switches",
@@ -438,12 +546,79 @@ export default defineLesson({
         outcome: "The result",
         prompt: "Connectors that are on",
         rules: [
-          { off: [0], reading: "the task cannot reach the calendar" },
+          {
+            off: [0],
+            reading: "the task cannot reach the calendar",
+            scene: {
+              put: [
+                model("model", {
+                  at: [4, 1],
+                  highlight: true,
+                  note: "no calendar",
+                  tone: "red",
+                }),
+              ],
+              take: ["calendar"],
+            },
+          },
           { on: [0, 1, 2], reading: "sixty descriptions in every call" },
           {
             off: [1, 2],
             on: [0],
             reading: "twenty descriptions in every call",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.25,
+                  note: "twenty tools",
+                  tone: "green",
+                }),
+                model("model", { at: [4, 1], note: "picks well" }),
+                packet("lists", "call", { label: "one list", tone: "green" }),
+              ],
+              take: ["tracker", "files"],
+            },
+          },
+          {
+            off: [2],
+            on: [0, 1],
+            reading: "forty descriptions in every call",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.5,
+                  note: "forty tools",
+                  tone: "amber",
+                }),
+                packet("lists", "call", { label: "two lists", tone: "amber" }),
+              ],
+              take: ["files"],
+            },
+          },
+          {
+            off: [1],
+            on: [0, 2],
+            reading: "forty descriptions in every call",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [3, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.5,
+                  note: "forty tools",
+                  tone: "amber",
+                }),
+                packet("lists", "call", { label: "two lists", tone: "amber" }),
+              ],
+              take: ["tracker"],
+            },
           },
         ],
         switches: [
@@ -512,13 +687,9 @@ export default defineLesson({
       ],
       callout:
         "A connector puts the text of another party in the context of your agent, and lets the code of another party act for it.",
-      changed: [
-        "One connector comes from an unknown maker",
-        "Its text reaches the context",
-      ],
       chapter: "trade-off",
       id: "somebody-elses-text-and-code",
-      label: "Somebody else's text and code",
+      label: "Text and code of another party",
       predict: {
         answer:
           "It can hold a hidden instruction, and the model can follow it. The model reads descriptions and results as part of the context, like your request.",
@@ -585,11 +756,6 @@ export default defineLesson({
       ],
       callout:
         "Connected is not agreed. Two sources can both be right for different meanings of one word. Decide which source wins before someone asks.",
-      changed: [
-        "Tracker and files both answer the question",
-        "The two numbers differ",
-        "The agent picks one source and does not say so",
-      ],
       chapter: "trade-off",
       id: "connected-is-not-agreed",
       label: "Connected is not agreed",
@@ -641,11 +807,10 @@ export default defineLesson({
     {
       body: [
         "An open standard lets one connector for a system work in every harness that follows it. Nobody writes the tools again.",
-        "The harness fetches the list of tools of each connector, puts it in the context and sends the requests of the model on. A connector can offer tools, data and ready-made requests.",
+        "The harness fetches the list of tools of each connector, puts it in the context and sends the requests of the model to the connector. A connector can offer tools, data and ready-made requests.",
         "A connector has costs. Every description fills the context, used or not. A connector is the text and code of another party in your agent. And two connected sources can disagree, so decide which one wins.",
       ],
-      callout: "Next: what may go into the context.",
-      changed: [],
+      callout: "Next: what may enter the context.",
       chapter: "recap",
       id: "recap",
       label: "What to keep",

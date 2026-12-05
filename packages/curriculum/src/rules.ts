@@ -1,7 +1,15 @@
-import { check } from "@factories/scene/build";
+import { alter, check } from "@factories/scene/build";
 import type { FactRegistry } from "./facts.ts";
 import { factIdsIn, withoutFacts } from "./facts.ts";
-import type { Choice, Cut, Dial, Lesson, Step, Switches } from "./schema.ts";
+import type {
+  Choice,
+  Cut,
+  Dial,
+  Lesson,
+  LeverSceneChange,
+  Step,
+  Switches,
+} from "./schema.ts";
 import { LEVER_TOKENS, lessonSchema, wordsOf } from "./schema.ts";
 
 /**
@@ -209,10 +217,70 @@ const goalProblems = (step: Step, lever: LeverPart): string[] => {
   return problems;
 };
 
+/** Every change a lever can make to the figure. */
+const sceneChangesOf = (lever: LeverPart): LeverSceneChange[] => {
+  switch (lever.kind) {
+    case "cut":
+    case "dial":
+      return lever.scenes ?? [];
+    case "choice":
+      return lever.options.flatMap((option) =>
+        option.scene === undefined ? [] : [option.scene]
+      );
+    case "switches":
+      return [...lever.switches, ...lever.rules].flatMap((item) =>
+        item.scene === undefined ? [] : [item.scene]
+      );
+    default: {
+      const unknown: never = lever;
+      return unknown;
+    }
+  }
+};
+
+/**
+ * A change of the figure takes out only parts of the scene, and leaves a
+ * sound scene. A followed part is a node of the scene.
+ */
+const leverSceneProblems = (step: Step, lever: LeverPart): string[] => {
+  const ids = new Set([
+    ...step.scene.nodes.map((part) => part.id),
+    ...step.scene.links.map((part) => part.id),
+    ...step.scene.packets.map((part) => part.id),
+  ]);
+  const problems = sceneChangesOf(lever).flatMap((change) => [
+    ...(change.take ?? [])
+      .filter((part) => !ids.has(part))
+      .map(
+        (part) =>
+          `step "${step.id}" has a lever that takes out "${part}", which is not in its scene`
+      ),
+    ...check(alter(step.scene, change)).map(
+      (problem) => `step "${step.id}", a lever change: ${problem}`
+    ),
+  ]);
+  if (
+    (lever.kind === "cut" || lever.kind === "dial") &&
+    lever.follow !== undefined
+  ) {
+    const { part } = lever.follow;
+    if (!step.scene.nodes.some((node) => node.id === part)) {
+      problems.push(
+        `step "${step.id}" has a lever that follows "${part}", which is not a node of its scene`
+      );
+    }
+  }
+  return problems;
+};
+
 const leverProblems = (step: Step): string[] =>
   step.lever === undefined
     ? []
-    : [...controlProblems(step, step.lever), ...goalProblems(step, step.lever)];
+    : [
+        ...controlProblems(step, step.lever),
+        ...goalProblems(step, step.lever),
+        ...leverSceneProblems(step, step.lever),
+      ];
 
 const predictionProblems = (step: Step): string[] => {
   const { predict } = step;
@@ -302,7 +370,6 @@ const textsOf = (step: Step): string[] => [
   step.label,
   ...step.body.map(wordsOf),
   step.callout,
-  ...step.changed,
   ...(step.predict
     ? [
         step.predict.question,
@@ -387,7 +454,14 @@ const partProblems = (lesson: Lesson): string[] => {
   const kinds = new Map<string, string>();
   const problems: string[] = [];
   for (const step of lesson.steps) {
-    for (const node of step.scene.nodes) {
+    const put = step.lever === undefined ? [] : sceneChangesOf(step.lever);
+    const nodes = [
+      ...step.scene.nodes,
+      ...put.flatMap((change) =>
+        (change.put ?? []).filter((part) => part.type === "node")
+      ),
+    ];
+    for (const node of nodes) {
       const earlier = kinds.get(node.id);
       if (earlier !== undefined && earlier !== node.kind) {
         problems.push(

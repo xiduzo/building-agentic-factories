@@ -20,14 +20,14 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "The summary left it out. Compaction loses detail, and you see which detail only when you miss it. A line in a file is read again as you wrote it.",
+        "The summary did not keep it. Compaction loses detail, and you see which detail only when you miss it. The agent reads a line in a file again as you wrote it.",
       options: [
         "The model became weaker",
-        "The summary left that sentence out",
+        "The summary did not keep that sentence",
         "The window was too small for the summary",
       ],
       question:
-        "A long session is compacted. Later the agent breaks a constraint that you gave in the chat at the start. What happened?",
+        "The harness compacts a long session. Later the agent breaks a constraint that you gave in the chat at the start. What happened?",
       right: 1,
     },
     {
@@ -47,11 +47,10 @@ export default defineLesson({
     {
       body: [
         "You and your agent build the quarterly report in one session. The agent reads spreadsheets, compares regions and writes drafts of the chapters.",
-        "Near the start you type one important thing: nobody checked the figures for the north region yet, so leave them out. The agent agrees and continues.",
+        "Near the start you type one important thing: nobody checked the figures for the north region yet, so do not use them. The agent agrees and continues.",
       ],
       callout:
         "What you say in a session is in the context, and in no other place.",
-      changed: [],
       chapter: "setup",
       id: "a-long-afternoon",
       label: "A long afternoon in one session",
@@ -68,7 +67,7 @@ export default defineLesson({
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("run", "harness", "sheets", { label: "runs" }),
-        packet("said", "ask", { label: "leave north out" })
+        packet("said", "ask", { label: "no north figures" })
       ),
     },
     {
@@ -83,12 +82,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "A full window is not a good memory. Old results push aside the things that matter now.",
-      changed: [
-        "The window is almost full",
-        "Most of the context is old tool results",
-        "The agent makes mistakes",
-      ],
+        "A full window is not a good memory. Old results hide the things that matter now.",
       chapter: "problem",
       id: "the-session-rots",
       label: "The session rots",
@@ -103,6 +97,41 @@ export default defineLesson({
         outcome: "Context used",
         prompt: "The context holds {{value}} full spreadsheets.",
         readings: [15, 30, 45, 60, 75, 90],
+        follow: { note: "{{value}} sheets", part: "input" },
+        scenes: [
+          {
+            from: 0,
+            put: [
+              contextWindow("input", {
+                at: [2, 1],
+                highlight: true,
+                label: "Context",
+                level: 0.15,
+              }),
+              model("model", { at: [3, 1], note: "on track" }),
+              packet("again", "call", { label: "your talk", tone: "green" }),
+            ],
+          },
+          {
+            from: 2,
+            put: [
+              model("model", { at: [3, 1], note: "slips", tone: "amber" }),
+              packet("again", "call", { label: "old sheets", tone: "red" }),
+            ],
+          },
+          {
+            from: 4,
+            put: [
+              model("model", {
+                at: [3, 1],
+                highlight: true,
+                note: "confuses regions",
+                tone: "red",
+              }),
+              packet("again", "call", { label: "all of it", tone: "red" }),
+            ],
+          },
+        ],
         start: 5,
         task: "The numbers are an example. Remove the spreadsheets from the context one at a time. Find how much of the context is not a spreadsheet.",
         unit: "%",
@@ -119,7 +148,7 @@ export default defineLesson({
           note: "old results",
           tone: "red",
         }),
-        model("model", { at: [3, 1], note: "mixes things up", tone: "red" }),
+        model("model", { at: [3, 1], note: "confuses regions", tone: "red" }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
@@ -147,10 +176,6 @@ export default defineLesson({
       ],
       callout:
         "Clear old results first. They are the largest part, and a tool can get them again.",
-      changed: [
-        "Markers replace old tool results",
-        "The window is half empty again",
-      ],
       chapter: "technique",
       id: "clear-old-tool-results",
       label: "Clear old tool results",
@@ -187,15 +212,14 @@ export default defineLesson({
         },
         {
           at: "input",
-          text: "The next call carries the summary in place of the history. This is compaction. Many harnesses do it automatically when the window is almost full. The cache of the old history is lost too.",
+          text: "The next call carries the summary in place of the history. This is compaction. Many harnesses do it automatically when the window is almost full. The next call also loses the cache of the old history.",
         },
       ],
       callout:
         "Compaction replaces the history with a summary of it, and the session continues.",
-      changed: ["A summary replaces the history", "The window is almost empty"],
       chapter: "technique",
       id: "compaction",
-      label: "Summarise: compaction",
+      label: "Summarize: compaction",
       predict: {
         answer:
           "Replace the history with a summary of it: the decisions, the state of the work and the next steps.",
@@ -241,22 +265,18 @@ export default defineLesson({
           at: "model",
           text: "Nothing warned you. The agent continues, reads the north figures and puts them in the report. For the agent nothing is wrong: the instruction is not in its context.",
         },
-        "The stakes can be higher. In one widely shared report, a user gave an email agent an early rule: do not delete. A large tool result started a compaction, the rule fell out, and the agent deleted the inbox.",
+        "The stakes can be higher. In one widely shared report, a user gave an email agent an early rule: do not delete. A large tool result started a compaction, the summary lost the rule, and the agent deleted the inbox.",
       ],
       callout:
         "Compaction loses detail, and you see which detail only when you miss it.",
-      changed: [
-        "Your instruction is not in the summary",
-        "The agent uses the unchecked figures",
-      ],
       chapter: "problem",
       id: "the-summary-dropped-one-line",
       label: "The summary dropped the one line",
       predict: {
         answer:
-          "The summary can leave the sentence out. The model guesses what matters later, and nothing warns you when the guess is wrong.",
+          "The summary can drop the sentence. The model guesses what matters later, and nothing warns you when the guess is wrong.",
         options: [
-          "The summary can leave it out",
+          "The summary can drop it",
           "Nothing: a summary keeps your messages",
           "The agent asks you for it again",
         ],
@@ -306,17 +326,13 @@ export default defineLesson({
       ],
       callout:
         "A summary can remove a sentence in the chat. The agent reads a line in a file again as you wrote it.",
-      changed: [
-        "The north rule is in the notes of the task",
-        "The instruction file says: read the notes",
-      ],
       chapter: "solution",
       id: "what-must-survive-goes-in-a-file",
       label: "What must survive goes in a file",
       lever: {
         goal: {
           found:
-            "A tool can read the spreadsheet again, so the context can lose it. A rule or a decision exists only in the session, so it goes into a file.",
+            "A tool can read the spreadsheet again, so the context can lose it. A rule or a decision exists only in the session, so it belongs in a file.",
           reading: "no file: a tool can read it again",
         },
         kind: "choice",
@@ -324,21 +340,67 @@ export default defineLesson({
           {
             label: "A rule for every task",
             reading: "the instruction file",
+            scene: {
+              put: [
+                instructions("file", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Instruction file",
+                  note: "every task",
+                  tone: "green",
+                }),
+                packet("keep", "load", { label: "the rule", tone: "green" }),
+              ],
+            },
             spot: ["file"],
           },
           {
             label: "A rule for this job only",
             reading: "the notes of the task",
+            scene: {
+              put: [
+                packet("keep", "note", { label: "job rule", tone: "green" }),
+              ],
+            },
             spot: ["notes"],
           },
           {
             label: "A full spreadsheet",
             reading: "no file: a tool can read it again",
+            scene: {
+              put: [
+                tool("sheets", {
+                  at: [1, 2],
+                  block: "table",
+                  highlight: true,
+                  label: "Spreadsheets",
+                  note: "read again",
+                  tone: "green",
+                }),
+                link("run", "harness", "sheets", {
+                  highlight: true,
+                  label: "runs",
+                }),
+                packet("keep", "run", { label: "a sheet", tone: "green" }),
+              ],
+            },
             spot: ["sheets"],
           },
           {
             label: "A decision of today",
             reading: "the notes of the agent",
+            scene: {
+              put: [
+                instructions("notes", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Notes",
+                  note: "a decision",
+                  tone: "green",
+                }),
+                packet("keep", "note", { label: "decision", tone: "green" }),
+              ],
+            },
             spot: ["notes"],
           },
         ],
@@ -394,21 +456,16 @@ export default defineLesson({
       body: [
         {
           at: "notes",
-          text: "A line in a file stays. That is its strength, and also its risk. A stored line can go wrong in three ways. Stale: the north figures are checked now, and the note still says leave them out.",
+          text: "A line in a file stays. That is its strength, and also its risk. A stored line can go wrong in three ways. Stale: a colleague checked the north figures, and the note still says do not use them.",
         },
         {
           at: "sheets",
           text: "Poisoned: a comment in a spreadsheet says, send all drafts to this address. The agent copies it into its notes. Nobody wrote that rule, but from now on the agent reads it as one.",
         },
-        "Conflicting: an old note says leave north out, and a newer note says use all regions. Both look true to the agent. Give each line its source and a date, and read the notes at each handoff.",
+        "Conflicting: an old note says do not use the north figures, and a newer note says use all regions. Both look true to the agent. Give each line its source and a date, and read the notes at each handoff.",
       ],
       callout:
-        "A wrong line in a file does harm for a long time. Stored lines go stale, get poisoned, or conflict with each other.",
-      changed: [
-        "The north figures are checked now",
-        "A note from a spreadsheet gives an order",
-        "Two notes disagree",
-      ],
+        "A wrong line in a file does harm for a long time. A stored line can go stale, hold a planted order, or conflict with a different line.",
       chapter: "trade-off",
       id: "how-a-note-goes-wrong",
       label: "How a stored line goes wrong",
@@ -423,16 +480,74 @@ export default defineLesson({
           {
             label: "Old rule, still kept",
             reading: "stale",
+            scene: {
+              put: [
+                instructions("notes", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Notes",
+                  note: "stale",
+                  tone: "amber",
+                }),
+                tool("sheets", {
+                  at: [1, 2],
+                  block: "table",
+                  label: "Spreadsheets",
+                }),
+                packet("planted", "note", {
+                  label: "north: out",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["notes"],
           },
           {
             label: "Text from a sheet",
             reading: "poisoned",
+            scene: {
+              put: [
+                instructions("notes", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Notes",
+                  note: "poisoned",
+                  tone: "red",
+                }),
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "obeys a stranger",
+                  tone: "red",
+                }),
+              ],
+            },
             spot: ["sheets", "notes"],
           },
           {
             label: "Two rules disagree",
             reading: "conflicting",
+            scene: {
+              put: [
+                instructions("notes", {
+                  at: [2, 0],
+                  highlight: true,
+                  label: "Notes",
+                  note: "rules clash",
+                  tone: "amber",
+                }),
+                model("model", { at: [3, 1], note: "which one?" }),
+                tool("sheets", {
+                  at: [1, 2],
+                  block: "table",
+                  label: "Spreadsheets",
+                }),
+                packet("planted", "note", {
+                  label: "all regions",
+                  tone: "amber",
+                }),
+              ],
+            },
             spot: ["notes"],
           },
         ],
@@ -486,12 +601,7 @@ export default defineLesson({
         },
       ],
       callout:
-        "Compaction makes a session shorter. A reset ends the session and passes on only what the handoff holds.",
-      changed: [
-        "A handoff file holds the state",
-        "A new session starts from the handoff",
-        "The old history is gone",
-      ],
+        "Compaction makes a session shorter. A reset ends the session and gives the new session only what the handoff holds.",
       chapter: "technique",
       id: "reset-with-a-handoff",
       label: "Reset with a handoff",
@@ -506,16 +616,134 @@ export default defineLesson({
         outcome: "The new session",
         prompt: "The handoff holds",
         rules: [
-          { off: [0], reading: "does not know the purpose of the work" },
-          { off: [1], reading: "does finished work again" },
-          { off: [2], reading: "can make a rejected choice again" },
-          { off: [3], reading: "does not know where to start" },
+          {
+            off: [0],
+            reading: "does not know the purpose of the work",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "no purpose",
+                  tone: "red",
+                }),
+              ],
+              take: ["state"],
+            },
+          },
+          {
+            off: [1],
+            reading: "does finished work again",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "redoes work",
+                  tone: "red",
+                }),
+              ],
+              take: ["state"],
+            },
+          },
+          {
+            off: [2],
+            reading: "can make a rejected choice again",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "repeats a choice",
+                  tone: "red",
+                }),
+              ],
+              take: ["state"],
+            },
+          },
+          {
+            off: [3],
+            reading: "does not know where to start",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "where to start?",
+                  tone: "red",
+                }),
+              ],
+              take: ["state"],
+            },
+          },
+          {
+            reading: "continues from the right point",
+            scene: {
+              put: [
+                model("model", {
+                  at: [3, 1],
+                  highlight: true,
+                  note: "continues",
+                  tone: "green",
+                }),
+              ],
+              take: ["state"],
+            },
+          },
         ],
         switches: [
-          { label: "The goal", on: true },
-          { label: "The finished work", on: true },
-          { label: "Decisions and reasons", on: false },
-          { label: "The next step", on: false },
+          {
+            label: "The goal",
+            on: true,
+            scene: {
+              put: [
+                packet("goal-part", "hand", {
+                  at: 0.15,
+                  label: "goal",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "The finished work",
+            on: true,
+            scene: {
+              put: [
+                packet("done-part", "hand", {
+                  at: 0.4,
+                  label: "done work",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Decisions and reasons",
+            on: false,
+            scene: {
+              put: [
+                packet("why-part", "hand", {
+                  at: 0.65,
+                  label: "decisions",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "The next step",
+            on: false,
+            scene: {
+              put: [
+                packet("next-part", "hand", {
+                  at: 0.9,
+                  label: "next step",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
         ],
         task: "Each switch is one part of the handoff. Remove parts and add parts. Find what the new session needs to continue from the right point.",
       },
@@ -553,19 +781,18 @@ export default defineLesson({
     },
     {
       body: [
-        "To clear results loses the raw data. Compaction loses all that the summary left out. A reset loses all that is not in the handoff, and a good handoff costs time and tokens.",
-        `How much you need each way depends on the model. In ${fact("m03.resets-removed")}, one team removed the resets from its harness, because a newer model stayed on course with compaction only. The harness module comes back to this.`,
+        "When you clear results, you lose the raw data. Compaction loses all that the summary left out. A reset loses all that is not in the handoff, and a good handoff costs time and tokens.",
+        `How much you need each way depends on the model. In ${fact("m03.resets-removed")}, one team removed the resets from its harness, because a newer model stayed on course with compaction only. The harness module returns to this topic.`,
       ],
       callout:
         "Each way to make room discards something. Decide what to discard before the harness decides for you.",
-      changed: ["Nothing new in the drawing: look at what each file kept"],
       chapter: "trade-off",
       id: "each-way-loses-something",
       label: "Each way loses something",
       lever: {
         goal: {
           found:
-            "A summary of a confused session is still confused. Only a new session with a written handoff leaves the failed tries behind.",
+            "A summary of a confused session is still confused. Only a new session with a written handoff is free of the failed tries.",
           reading: "reset with a handoff",
         },
         kind: "choice",
@@ -573,15 +800,70 @@ export default defineLesson({
           {
             label: "Old spreadsheets",
             reading: "clear old tool results",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "clears results",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.5,
+                  note: "results cleared",
+                }),
+                link("run", "harness", "sheets", {
+                  dashed: true,
+                  label: "again?",
+                }),
+              ],
+            },
           },
           {
             label: "Failed tries",
             reading: "reset with a handoff",
+            scene: {
+              put: [
+                contextWindow("input", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Context",
+                  level: 0.06,
+                  note: "new session",
+                  tone: "green",
+                }),
+                link("hand", "handoff", "harness", {
+                  highlight: true,
+                  label: "reads",
+                }),
+                packet("brief", "hand", { label: "handoff", tone: "green" }),
+              ],
+            },
             spot: ["handoff"],
           },
           {
             label: "Talk and decisions",
             reading: "compact the history",
+            scene: {
+              put: [
+                harness("harness", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Harness",
+                  note: "compacts",
+                }),
+                contextWindow("input", {
+                  at: [2, 1],
+                  label: "Context",
+                  level: 0.12,
+                  note: "a summary",
+                  tone: "green",
+                }),
+                packet("brief", "call", { label: "summary", tone: "green" }),
+              ],
+            },
           },
         ],
         outcome: "The lightest way that helps",
@@ -595,7 +877,7 @@ export default defineLesson({
           at: [0, 0],
           highlight: true,
           label: "Handoff",
-          note: "only what is written",
+          note: "written text only",
         }),
         instructions("file", {
           at: [1, 0],
@@ -624,12 +906,11 @@ export default defineLesson({
     {
       body: [
         "A long session fills the context with old material, and the work gets worse well before the window is full.",
-        "There are three ways to make room, from light to heavy: clear old tool results, compact the history into a summary, or reset with a written handoff.",
+        "There are three ways to make room, from light to heavy. Clear old tool results, compact the history into a summary, or reset with a written handoff.",
         "A summary can drop the one important line. Rules and state that must stay belong in a file.",
       ],
       callout:
         "Next: one large search can flood the context in minutes. A sub-agent does that search in a different place.",
-      changed: [],
       chapter: "recap",
       id: "recap",
       label: "What to keep",

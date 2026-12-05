@@ -1,6 +1,7 @@
 /**
  * What the learner made in this browser, apart from progress: the answers
- * they wrote, and how they did on recall questions. Pure functions;
+ * they wrote, the options they picked, and how they did on recall
+ * questions. Pure functions;
  * `work-store.ts` does the reading and writing. Nothing here leaves the
  * browser, and nothing here is a score.
  */
@@ -21,6 +22,12 @@ export interface Tally {
 export interface Work {
   /** The lessons whose opening recall questions the learner went through. */
   readonly opened: readonly string[];
+  /**
+   * Step to the option picked for its prediction, or `SHOWN` for a
+   * prediction with no options whose answer the learner looked at. A step
+   * with an answered prediction does not ask it again. See `stepKey`.
+   */
+  readonly predicted: Readonly<Record<string, number>>;
   /** Recall question to its tally. See `recallKey`. */
   readonly recall: Readonly<Record<string, Tally>>;
   readonly version: 1;
@@ -28,8 +35,12 @@ export interface Work {
   readonly written: Readonly<Record<string, Written>>;
 }
 
+/** A prediction with no options: the learner thought, then looked. */
+export const SHOWN = -1;
+
 export const EMPTY: Work = {
   opened: [],
+  predicted: {},
   recall: {},
   version: 1,
   written: {},
@@ -67,6 +78,12 @@ export const openLesson = (work: Work, lesson: string): Work =>
     ? work
     : { ...work, opened: [...work.opened, lesson] };
 
+/** Keep the learner's answer to a step's prediction; a new pick replaces it. */
+export const predict = (work: Work, key: string, picked: number): Work =>
+  work.predicted[key] === picked
+    ? work
+    : { ...work, predicted: { ...work.predicted, [key]: picked } };
+
 export const write = (work: Work, key: string, written: Written): Work => ({
   ...work,
   written: { ...work.written, [key]: written },
@@ -92,6 +109,19 @@ const tallies = (value: unknown): Record<string, Tally> => {
   for (const [key, tally] of Object.entries(value)) {
     if (isRecord(tally) && isCount(tally.asked) && isCount(tally.right)) {
       found[key] = { asked: tally.asked, right: tally.right };
+    }
+  }
+  return found;
+};
+
+const picks = (value: unknown): Record<string, number> => {
+  const found: Record<string, number> = {};
+  if (!isRecord(value)) {
+    return found;
+  }
+  for (const [key, picked] of Object.entries(value)) {
+    if (picked === SHOWN || isCount(picked)) {
+      found[key] = picked;
     }
   }
   return found;
@@ -128,6 +158,7 @@ export const parse = (text: string | null): Work => {
       opened: Array.isArray(value.opened)
         ? value.opened.filter((item) => typeof item === "string")
         : [],
+      predicted: picks(value.predicted),
       recall: tallies(value.recall),
       version: 1,
       written: answers(value.written),
