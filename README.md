@@ -11,6 +11,10 @@
 
 # Building Agentic Factories
 
+> [!WARNING]
+> This course is a work in progress. Lessons, figures and facts can change
+> without notice.
+
 A free, visual course on how work gets built by agents, from one model call
 to a whole factory. The work can be software, and just as well a report, a
 campaign or a lesson plan.
