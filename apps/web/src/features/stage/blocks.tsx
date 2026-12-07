@@ -149,19 +149,13 @@ const STAR = "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z";
 const LOOP =
   "M31 7A24 24 0 0 1 55 31M51 27l4 4l4-4M31 55A24 24 0 0 1 7 31M3 35l4-4l4 4";
 
-/** How large the harness and the model stand in an agent. */
-const AGENT_HARNESS = 0.72;
-const AGENT_MODEL = 0.42;
-/** How high the harness rack stands above its pad, at full size. */
-const RACK_HEIGHT = 60;
-/** The loop plate on the lid of the rack, and how thick it is. */
-const LOOP_PLATE = 52;
+/** How high the cabinet of a harness stands above its pad. */
+const RACK_HEIGHT = 52;
+/** The loop plate on the lid of the cabinet, and how thick it is. */
+const LOOP_PLATE = 60;
 const PLATE_HEIGHT = 2;
-/** How large the toolbox on the loop plate stands. */
-const RACK_TOOLS = 0.34;
-/** Where the toolbox and the model stand on the loop plate. */
-const TOOLS_AT: Place = { x: 14, y: -12 };
-const MODEL_AT: Place = { x: -8, y: 8 };
+/** How thick the model layer of an agent is. */
+const MODEL_LAYER = 18;
 
 /** A small copy of a block, standing at a point of its site. */
 const small = (
@@ -180,12 +174,31 @@ const small = (
   type: "small",
 });
 
-/**
- * A harness: the cabinet of bays, with the loop turning on its lid and a
- * toolbox on the loop. The front of the loop is free: that is where the
- * model stands when the harness runs one.
- */
-const harnessOf = (site: Site): Solid[] => [
+/** The three bays on the front of a harness, in a face of 66 by 48. */
+const bays = (site: Site): ReactNode[] => {
+  const level = Math.min(1, Math.max(0, site.level));
+  return [
+    // The tools: the latch of the toolbox.
+    area(6, 5, 54, 12, "ik-well"),
+    moving("fig-nod", "latch", area(29, 8, 8, 6, "fig-plate")),
+    // The context: the bar that fills, as in the tray. `level` is how full.
+    area(6, 20, 54, 12, "ik-well"),
+    <rect
+      className="fig-level"
+      height={8}
+      key="context"
+      width={50 * level}
+      x={8}
+      y={22}
+    />,
+    // The history: lines that were saved, as in the ledger.
+    area(6, 35, 54, 12, "ik-well"),
+    rules(11, 38, 44, 3, 3, "fig-fine"),
+  ];
+};
+
+/** The cabinet of a harness: a foot and a body with the three bays. */
+const cabinet = (site: Site): Solid[] => [
   box(site, 74, 62, 4),
   box(
     site,
@@ -193,19 +206,17 @@ const harnessOf = (site: Site): Solid[] => [
     54,
     RACK_HEIGHT - 4,
     { z: 4 },
-    {
-      front: [0, 1, 2].flatMap((bay) => [
-        moving(
-          motion("fig-pop", bay),
-          `bay-${bay}`,
-          area(6, 6 + bay * 16, 54, 12, "ik-well")
-        ),
-        rules(11, 12 + bay * 16, 26, 1, 0, "fig-fine"),
-        lamps(54, 12 + bay * 16),
-      ]),
-      side: rules(8, 12, 38, 5, 8),
-    }
+    { front: bays(site), side: rules(8, 10, 38, 4, 8) }
   ),
+];
+
+/**
+ * A harness: one cabinet with three bays and the loop on its lid. Each bay
+ * is a part that the harness holds: the tools, the context and the
+ * history. The loop is empty: a harness alone has no model.
+ */
+const harnessOf = (site: Site): Solid[] => [
+  ...cabinet(site),
   box(
     site,
     LOOP_PLATE,
@@ -220,24 +231,36 @@ const harnessOf = (site: Site): Solid[] => [
       ),
     }
   ),
-  small(site, "toolbox", RACK_TOOLS, {
-    ...TOOLS_AT,
-    z: RACK_HEIGHT + PLATE_HEIGHT,
-  }),
 ];
 
 /**
- * An agent: a model and the harness that runs it. The harness stands on
- * the pad, smaller, and the model stands on its loop, beside the tools.
- * A reader sees all three: the model, the loop and the tools.
+ * An agent: a harness with a model in it. The model is one more layer of
+ * the cabinet, as wide as the cabinet: the sealed body and the black lid
+ * of the model block, with its star. The loop of the harness turns on that
+ * lid, around the star.
  */
 const agentOf = (site: Site): Solid[] => [
-  small(site, "rack", AGENT_HARNESS),
-  small(site, "model", AGENT_MODEL, {
-    x: (MODEL_AT.x ?? 0) * AGENT_HARNESS,
-    y: (MODEL_AT.y ?? 0) * AGENT_HARNESS,
-    z: (RACK_HEIGHT + PLATE_HEIGHT) * AGENT_HARNESS,
-  }),
+  ...cabinet(site),
+  box(
+    site,
+    66,
+    54,
+    MODEL_LAYER,
+    { z: RACK_HEIGHT },
+    {
+      front: rules(0, 6, 66, 1, 0, "ik-line"),
+      side: rules(0, 6, 54, 1, 0, "ik-line"),
+      top: [
+        <g key="loop" transform="translate(4 4) scale(0.9355 0.742)">
+          <g className="fig-turn">{stroke(LOOP, "fig-cut")}</g>
+        </g>,
+        <g key="star" transform="translate(22.2 16.2) scale(0.9)">
+          <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
+        </g>,
+      ],
+    },
+    "solid"
+  ),
 ];
 
 /** How high the column of a check stands. */
@@ -378,7 +401,7 @@ const pickedTool = (site: Site, held: Block): Solid[] => [
 type Draw = (site: Site) => Solid[];
 
 const BLOCKS: Readonly<Record<Block, Draw>> = {
-  // A model and the harness that runs it: the model stands on the loop.
+  // A harness with a model in it: the cabinet with a model layer on it.
   agent: (site) => agentOf(site),
 
   // A leaf of days on a foot, with today marked.
@@ -713,8 +736,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     ];
   },
 
-  // The program around the model: a cabinet of bays, with the loop on its
-  // lid and the tools on the loop.
+  // The program around the model: a cabinet with a bay each for the tools,
+  // the context and the history, and the loop on its lid.
   rack: (site) => harnessOf(site),
 
   // A rule applied before an action: a low rail around where the agent acts.

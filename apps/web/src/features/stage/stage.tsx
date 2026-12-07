@@ -16,7 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Box3, Vec3 } from "react-isokit";
 import { Box, corners, hull, Plate, Press, path, project } from "react-isokit";
 import type { Arrival } from "./fill";
-import { fillAt } from "./fill";
+import { fillAt, HELD_FILL } from "./fill";
 import { boundsOf, CELL, crownOf, heightOf, PartBody } from "./parts";
 import type { Run } from "./runs";
 import { along, headOf, runOf, twoWayOf } from "./runs";
@@ -652,17 +652,24 @@ const linkMarks = (
   return { hits, labels, links };
 };
 
+/** The blocks that hold a context in them: a bay that fills as a tray. */
+const HOLDS_CONTEXT: ReadonlySet<string> = new Set(["agent", "crew", "rack"]);
+
 /**
  * A context fills while the flow plays: empty at the start of a loop, a
  * share for each message that lands in it, and empty again at the end.
+ * The context in a harness or an agent fills the same way, from the
+ * messages that run into that block.
  */
 const filled = (
-  node: FrameNode,
+  part: FrameNode,
   current: Frame,
   byId: ReadonlyMap<string, FrameNode>,
   flow: number | undefined
 ): FrameNode => {
-  if (flow === undefined || node.block !== "tray") {
+  const held = HOLDS_CONTEXT.has(part.block);
+  const node = held && part.level <= 0 ? { ...part, level: HELD_FILL } : part;
+  if (flow === undefined || !(held || node.block === "tray")) {
     return node;
   }
   const turns = turnsOf(current);

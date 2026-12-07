@@ -149,9 +149,12 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   factory: a ticket system, a bank. A `machine` is a computer; a `sandbox`
   is a closed place. A `tool` is an action: the stage draws the object it
   acts on, picked out of a small toolbox beside it, and the block it names
-  is that object. The harness rack carries a turning loop plate with a small
-  toolbox on its lid; the agent block is that rack, smaller, with the model
-  block standing on the loop.
+  is that object. The harness block is one cabinet with three bays
+  on its front, one for each part it holds: the tools (a latch), the context
+  (a bar that fills while the flow plays, as the tray does) and the history
+  (saved lines), with a turning loop on its lid. The agent block is that
+  same cabinet with one more layer on it: the body and the black lid of the
+  model, with the loop around its star.
 - A `View` holds the theme, the projection (isometric or flat) and the
   extent: the grid area of all scenes of a lesson, so every frame fits one
   box. The projection and the theme are arguments. No colour,

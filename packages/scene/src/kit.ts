@@ -139,7 +139,7 @@ export const tool = nodeKind({
 /**
  * A model and a harness that runs it on a task: the model decides, the
  * harness loops, runs the tools and applies the guardrails. The agent
- * block is the harness with the model on its loop.
+ * block is the cabinet of the harness with a model layer on it.
  */
 export const agent = nodeKind({
   block: "agent",

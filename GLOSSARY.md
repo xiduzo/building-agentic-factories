@@ -100,7 +100,8 @@ _Avoid_: framework, wrapper, runtime, app (an app has no loop)
 
 **Agent**:
 A model and a harness that work on a task. The model decides each step.
-The harness does it.
+The harness does it. The context, the tools, the loop and the guardrails
+are all of the harness: the model is the only part that an agent adds.
 _Avoid_: bot, AI, assistant, "the model" for an agent, "agent" for a
 model alone
 

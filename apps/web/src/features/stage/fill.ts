@@ -11,6 +11,11 @@
  * a short context still looks short next to a long one.
  */
 export const FLOW_FILL = 0.1;
+/**
+ * How full the context of a harness or an agent is when its part gives no
+ * level: such a block holds a context, and an empty bay does not show it.
+ */
+export const HELD_FILL = 0.4;
 /** A reply the model writes fills in this many steps, one per token. */
 const TOKENS = 8;
 
