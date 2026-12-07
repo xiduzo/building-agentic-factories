@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   flow,
   harness,
@@ -89,10 +90,8 @@ export default defineLesson({
       label: "One answer in a large library",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.05 }),
-        model("model", { at: [3, 1] }),
         repository("library", {
           at: [2, 2],
           block: "filebox",
@@ -100,12 +99,8 @@ export default defineLesson({
           label: "Library",
           note: "hundreds of policies",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
         packet("question", "ask", { label: "leave for a move?" })
       ),
     },
@@ -1075,15 +1070,13 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("shelf", {
           at: [2, 0],
           block: "filebox",
           label: "Tool shelf",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.18 }),
-        model("model", { at: [3, 1] }),
         tool("tools", { at: [1, 2], label: "Search tools" }),
         repository("library", {
           at: [2, 2],
@@ -1091,38 +1084,26 @@ export default defineLesson({
           label: "Library",
         }),
         repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("find", "harness", "shelf", { label: "searches" }),
-        link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
-        link("run", "harness", "tools", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("find", "agent", "shelf", { label: "searches" }),
+        link("lazy", "shelf", "agent", { dashed: true, label: "on demand" }),
+        link("run", "agent", "tools", { label: "runs" }),
         link("look", "tools", "library", { label: "searches" }),
-        link("result", "tools", "harness", { label: "result" }),
-        link("opened", "library", "input", {
+        link("result", "tools", "agent", { label: "result" }),
+        link("opened", "library", "agent", {
           dashed: true,
           label: "what it opened",
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
-        link("passages", "index", "input", { label: "passages" }),
+        link("passages", "index", "agent", { label: "passages" }),
         flow(
           hop("ask"),
           hop("load"),
           hop("passages"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run", "search"),
           hop("look"),
-          hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer")
+          hop("result")
         )
       ),
     },

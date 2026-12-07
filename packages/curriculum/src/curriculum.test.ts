@@ -4,12 +4,16 @@ import {
   agent,
   app,
   check,
+  flow,
   guardrail,
   harness,
+  hop,
   human,
   judge,
   link,
   model,
+  repository,
+  tool,
 } from "@factories/scene/kit";
 import { extentOf, toSvg } from "@factories/scene/svg";
 import { lightTheme } from "@factories/scene/theme";
@@ -605,6 +609,73 @@ describe("model, harness and agent", () => {
     expect(lessonProblems(withStep(1, { scene: alone }), {})).toEqual([
       'step "second": part "loop" is a harness with no model to run',
     ]);
+  });
+});
+
+describe("a written flow", () => {
+  const parts = [
+    human("you", { at: [0, 0] }),
+    agent("worker", { at: [1, 0] }),
+    check("rule", { at: [1, 1] }),
+    tool("orders", { at: [0, 1] }),
+    link("ask", "you", "worker"),
+    link("stop", "worker", "rule"),
+    link("compare", "rule", "orders"),
+    link("total", "orders", "rule"),
+    link("verdict", "rule", "worker"),
+    link("reply", "worker", "you"),
+  ];
+
+  it("refuses a request with no result before the next message", () => {
+    const jumps = scene(
+      ...parts,
+      flow(hop("ask"), hop("stop"), hop("compare"), hop("verdict"))
+    );
+    expect(lessonProblems(withStep(1, { scene: jumps }), {})).toEqual([
+      'step "second": the flow goes from "compare" (rule to orders) to "verdict" (rule to worker), and no message leaves "orders" between them',
+    ]);
+  });
+
+  it("accepts a flow in which each message starts where the last one arrived", () => {
+    const whole = scene(
+      ...parts,
+      flow(
+        hop("ask"),
+        hop("stop"),
+        hop("compare"),
+        hop("total"),
+        hop("verdict"),
+        hop("reply")
+      )
+    );
+    expect(lessonProblems(withStep(1, { scene: whole }), {})).toEqual([]);
+  });
+
+  it("accepts a new sender, more for the part that holds the work, and a write with no answer", () => {
+    const mixed = scene(
+      human("you", { at: [0, 0] }),
+      agent("worker", { at: [1, 0] }),
+      repository("notes", { at: [1, 1] }),
+      repository("files", { at: [2, 0] }),
+      human("stranger", { at: [2, 1] }),
+      link("ask", "you", "worker"),
+      link("load", "files", "worker"),
+      link("keep", "worker", "notes"),
+      link("reply", "worker", "you"),
+      link("mail", "stranger", "you"),
+      flow(hop("ask"), hop("load"), hop("keep"), hop("reply"), hop("mail"))
+    );
+    expect(lessonProblems(withStep(1, { scene: mixed }), {})).toEqual([]);
+  });
+
+  it("looks only at the links that carry work", () => {
+    const off = scene(
+      ...parts.filter((part) => part.id !== "compare" && part.id !== "total"),
+      link("compare", "rule", "orders", { dashed: true }),
+      link("total", "orders", "rule", { dashed: true }),
+      flow(hop("ask"), hop("stop"), hop("compare"), hop("verdict"))
+    );
+    expect(lessonProblems(withStep(1, { scene: off }), {})).toEqual([]);
   });
 });
 

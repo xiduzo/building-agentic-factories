@@ -128,7 +128,11 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   order: a chat app and a model (module 01), a harness and a model (from
   module 02), the agent block once a step says what it is; the harness
   gains guardrails in module 04. A scene draws an agent either closed, as
-  one agent block, or opened, as a harness, a context and a model. An
+  one agent block, or opened, as a harness, a context and a model. After
+  the step that shows the agent block (`the-loop/one-block-for-an-agent`),
+  closed is the default: a step opens the agent only when its subject is
+  inside it, such as the call to the model, the context, or the harness
+  acting against a request of the model. An
   agent links to a model only to say which model it runs on, with a link
   named "runs on" (G12).
 - **Advice, guardrails, checks and judges.** Each stops a different thing.
@@ -178,9 +182,11 @@ once.
 
 - **A part is drawn as a block.** A block is one isometric object: a figure
   for a person, a black block for the model, a cabinet of layers for a
-  harness, a tray that fills for the context window, a press that stamps a
-  verdict for a check (a judge has a model on its column), a low rail for
-  a guardrail, a drum for stored state. Every kind has a block of its own, so a reader tells the
+  harness, a tray that fills for the context window, a verdict station for a check and for a judge (a plate, a seat with the
+  one who decides on it, and the verdict card in front: a script on a
+  check, a model on a judge, and the block the part names for anyone else,
+  as in `judge("approver", { block: "person" })`), a breaker for
+  a guardrail (its lever trips when it stops an action), a drum for stored state. Every kind has a block of its own, so a reader tells the
   kinds apart by shape alone. A part names another block when its kind
   covers things that look different: `repository("log", { block: "ledger" })`.
   For a tool the named block is the object picked out of its toolbox:

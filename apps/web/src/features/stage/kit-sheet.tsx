@@ -3,7 +3,7 @@ import type { Block, NodePart, Scene, Tone } from "@factories/scene/model";
 import { cn } from "@factories/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Plate } from "react-isokit";
-import { BLOCK_NAMES, SIGN_NAMES } from "./blocks";
+import { BLOCK_NAMES, DECIDER_NAMES, SIGN_NAMES } from "./blocks";
 import { boundsOf, PartBody } from "./parts";
 import { Stage } from "./stage";
 
@@ -28,7 +28,7 @@ const SHOWN_LEVEL = 0.6;
 
 /**
  * What the sheet draws: every block, then every tool with the sign of the
- * object it acts on.
+ * object it acts on, then the verdict station with each one who can decide.
  */
 const ENTRIES: readonly {
   readonly block: Block;
@@ -40,6 +40,11 @@ const ENTRIES: readonly {
     block,
     kind: "tool",
     name: `tool · ${block}`,
+  })),
+  ...DECIDER_NAMES.map((block) => ({
+    block,
+    kind: "judge",
+    name: `verdict · ${block}`,
   })),
 ];
 

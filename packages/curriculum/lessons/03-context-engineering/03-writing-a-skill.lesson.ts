@@ -1,13 +1,5 @@
 import { scene } from "@factories/scene/build";
-import {
-  contextWindow,
-  harness,
-  human,
-  instructions,
-  link,
-  model,
-  packet,
-} from "@factories/scene/kit";
+import { agent, human, instructions, link, packet } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
 
@@ -77,23 +69,17 @@ export default defineLesson({
       label: "The task that you explain again and again",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
         packet("steps", "ask", { label: "the steps" })
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "One Friday you are in a hurry, and you do not say the part about internal notes. The agent does what seems likely, and the draft contains a note for your team.",
         },
         "A colleague asks the agent for the same update and gets a different result. The procedure exists only when you type it.",
@@ -131,21 +117,16 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "again" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", {
-          at: [3, 1],
+        agent("agent", {
+          at: [1, 1],
           highlight: true,
           note: "guesses",
           tone: "red",
+          label: "Agent",
         }),
-        link("ask", "you", "harness", { highlight: true, label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        link("ask", "you", "agent", { highlight: true, label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
         packet("steps", "ask", { label: "one step short", tone: "red" })
       ),
     },
@@ -156,7 +137,7 @@ export default defineLesson({
           text: "Before you write the body, write the tests. Write a few asks that must load the skill: a client update, a status note, the Friday mail. Write a few near misses that must not: a contract mail, an offer.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "Add one check of the result: the update holds no internal notes. Run all the tests now, with no skill. The failures show what the skill must fix.",
         },
         `One model maker gives the same advice in its guide for skills: write at least ${fact("m03.skill-evals-first")} tests before the long text. Then the skill solves real problems.`,
@@ -311,7 +292,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], note: "no skill yet", label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -321,18 +302,12 @@ export default defineLesson({
           tone: "green",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1], note: "no skill yet" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", {
           highlight: true,
           label: "test asks",
         }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("load", "file", "agent", { label: "loads" })
       ),
     },
     {
@@ -342,7 +317,7 @@ export default defineLesson({
           text: "Do the task one more time and listen to what you must say. Those sentences are the body of the skill: the steps, in order, in plain words.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "Do not write the things that the agent does right without help. It can write a clear sentence. It cannot know which sheet holds your figures, or that internal notes stay inside.",
         },
         {
@@ -379,7 +354,11 @@ export default defineLesson({
                   note: "short",
                   tone: "green",
                 }),
-                model("model", { at: [3, 1], note: "guesses none" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "guesses none",
+                }),
               ],
             },
           },
@@ -395,7 +374,11 @@ export default defineLesson({
                   note: "one extra line",
                   tone: "amber",
                 }),
-                model("model", { at: [3, 1], note: "guesses none" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "guesses none",
+                }),
               ],
             },
           },
@@ -410,9 +393,10 @@ export default defineLesson({
                   note: "a step missing",
                   tone: "red",
                 }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "guesses",
                   tone: "red",
                 }),
@@ -426,7 +410,7 @@ export default defineLesson({
             on: false,
             scene: {
               put: [
-                packet("sheet-line", "call", {
+                packet("sheet-line", "ask", {
                   at: 0.2,
                   label: "project sheet",
                   tone: "green",
@@ -439,7 +423,7 @@ export default defineLesson({
             on: false,
             scene: {
               put: [
-                packet("notes-line", "call", {
+                packet("notes-line", "ask", {
                   at: 0.5,
                   label: "no notes",
                   tone: "green",
@@ -452,7 +436,7 @@ export default defineLesson({
             on: true,
             scene: {
               put: [
-                packet("prose-line", "call", {
+                packet("prose-line", "ask", {
                   at: 0.8,
                   label: "full sentences",
                 }),
@@ -486,7 +470,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -500,15 +484,9 @@ export default defineLesson({
           note: "the steps",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", { label: "test asks" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", { label: "test asks" }),
+        link("load", "file", "agent", { label: "loads" })
       ),
     },
     {
@@ -519,7 +497,7 @@ export default defineLesson({
         },
         "Say what the skill does and when to use it, in the words of the person who asks. So: writes the weekly update for a client from the project sheet. Use it for a client update, a status note or the Friday mail.",
         {
-          at: "model",
+          at: "agent",
           text: "Run the tests again. The three asks load the skill, the near misses stay quiet, and the update holds no internal notes.",
         },
       ],
@@ -540,30 +518,26 @@ export default defineLesson({
             label: "A client update",
             reading: "a match, and the body loads",
             scene: { put: [packet("task", "ask", { label: "client update" })] },
-            spot: ["skill", "input"],
+            spot: ["skill", "agent"],
           },
           {
             label: "The Friday mail",
             reading: "a match, and the body loads",
             scene: { put: [packet("task", "ask", { label: "Friday mail" })] },
-            spot: ["skill", "input"],
+            spot: ["skill", "agent"],
           },
           {
             label: "A contract mail",
             reading: "no match, and the skill stays quiet",
             scene: {
               put: [
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.1,
-                }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "stays quiet",
                 }),
-                link("line", "skill", "input", {
+                link("line", "skill", "agent", {
                   dashed: true,
                   label: "loads",
                 }),
@@ -571,13 +545,13 @@ export default defineLesson({
               ],
               take: ["body"],
             },
-            spot: ["model"],
+            spot: ["agent"],
           },
           {
             label: "A status note",
             reading: "a match, and the body loads",
             scene: { put: [packet("task", "ask", { label: "status note" })] },
-            spot: ["skill", "input"],
+            spot: ["skill", "agent"],
           },
         ],
         outcome: "The model sees",
@@ -608,7 +582,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], note: "update skill", label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -622,16 +596,10 @@ export default defineLesson({
           note: "what and when",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.16 }),
-        model("model", { at: [3, 1], note: "update skill" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", { label: "test asks" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("line", "skill", "input", { highlight: true, label: "loads" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", { label: "test asks" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { highlight: true, label: "loads" }),
         packet("body", "line", { label: "the steps", tone: "green" })
       ),
     },
@@ -642,7 +610,7 @@ export default defineLesson({
           text: "To be safe, you make the description wider: use this for any writing for a client. Now the skill loads when you ask for a contract mail.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "The agent starts from the project sheet and forces a contract into one page. A broad description costs twice: the body uses room in the wrong tasks, and its steps steer the wrong work.",
         },
         {
@@ -683,7 +651,7 @@ export default defineLesson({
                   note: "vague line",
                   tone: "red",
                 }),
-                link("line", "skill", "input", {
+                link("line", "skill", "agent", {
                   dashed: true,
                   label: "loads",
                 }),
@@ -717,8 +685,12 @@ export default defineLesson({
                   note: "updates only",
                   tone: "green",
                 }),
-                model("model", { at: [3, 1], note: "stays quiet" }),
-                link("line", "skill", "input", {
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "stays quiet",
+                }),
+                link("line", "skill", "agent", {
                   dashed: true,
                   label: "loads",
                 }),
@@ -758,7 +730,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], note: "wrong steps", label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -775,22 +747,10 @@ export default defineLesson({
           note: "any writing",
           tone: "red",
         }),
-        contextWindow("input", {
-          at: [2, 1],
-          highlight: true,
-          label: "Context",
-          level: 0.16,
-          tone: "red",
-        }),
-        model("model", { at: [3, 1], note: "wrong steps" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", { label: "test asks" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("line", "skill", "input", { highlight: true, label: "loads" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", { label: "test asks" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { highlight: true, label: "loads" }),
         packet("task", "ask", { label: "contract mail" }),
         packet("body", "line", { label: "the steps", tone: "red" })
       ),
@@ -839,7 +799,7 @@ export default defineLesson({
                 packet("fix", "ask", { label: "a fix", tone: "red" }),
               ],
             },
-            spot: ["model"],
+            spot: ["agent"],
           },
           {
             label: "Add the ask to the tests",
@@ -880,7 +840,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -898,19 +858,13 @@ export default defineLesson({
           note: "when needed",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.17 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", {
           highlight: true,
           label: "test asks",
         }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("line", "skill", "input", { label: "loads" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { label: "loads" }),
         link("points", "skill", "extra", { dashed: true, label: "points to" })
       ),
     },
@@ -927,7 +881,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
           at: [0, 0],
           block: "checklist",
@@ -936,16 +890,10 @@ export default defineLesson({
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", { at: [2, 0], label: "Update skill" }),
         instructions("extra", { at: [3, 0], label: "Price list" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("try", "tests", "harness", { label: "test asks" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("line", "skill", "input", { dashed: true, label: "description" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "tests", "agent", { label: "test asks" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { dashed: true, label: "description" }),
         link("points", "skill", "extra", { dashed: true, label: "points to" })
       ),
     },

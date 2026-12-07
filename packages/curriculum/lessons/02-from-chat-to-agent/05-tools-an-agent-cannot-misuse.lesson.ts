@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   flow,
   harness,
@@ -942,35 +943,21 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
           label: "Schedule meeting",
         }),
         tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { label: "runs" }),
+        link("resultmove", "move", "agent", { label: "result" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runmove", "move"),
           hop("resultmove"),
-          hop("call", "result"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),

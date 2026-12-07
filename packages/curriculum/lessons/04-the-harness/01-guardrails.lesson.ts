@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   flow,
   guardrail,
   harness,
@@ -336,7 +337,7 @@ export default defineLesson({
                   label: "Guardrail",
                   note: "still asks",
                 }),
-                model("model", { at: [2, 1], note: "urgent" }),
+                agent("agent", { at: [1, 1], label: "Agent", note: "urgent" }),
                 packet("draft", "request", {
                   label: "urgent draft",
                   tone: "red",
@@ -357,14 +358,14 @@ export default defineLesson({
                   note: "allows",
                   tone: "green",
                 }),
-                link("ask", "you", "harness", {
+                link("ask", "you", "agent", {
                   dashed: true,
                   label: "approve",
                 }),
                 packet("draft", "request", { label: "read", tone: "green" }),
               ],
             },
-            spot: ["harness"],
+            spot: ["agent"],
           },
         ],
         outcome: "The request",
@@ -376,9 +377,8 @@ export default defineLesson({
       label: "It asks first",
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "approve?" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "send it" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        model("model", { at: [2, 1], note: "send it" }),
         guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
@@ -390,11 +390,10 @@ export default defineLesson({
           label: "Mail",
           tone: "red",
         }),
-        link("ask", "you", "harness", { highlight: true, label: "approve" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { highlight: true, label: "approve" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("request", "agent", "guardrail", { label: "request" }),
+        link("prompt", "guardrail", "you", { label: "asks you" }),
         link("pass", "guardrail", "mail", {
           dashed: true,
           label: "if allowed",
@@ -403,9 +402,8 @@ export default defineLesson({
         flow(
           hop("ask", "ask"),
           hop("load"),
-          hop("call"),
-          hop("reply", "request"),
           hop("request"),
+          hop("prompt"),
           hop("ask", "approve")
         )
       ),
@@ -464,18 +462,12 @@ export default defineLesson({
                   note: "not checked",
                   tone: "red",
                 }),
-                link("chat-route", "harness", "chat", {
+                link("chat-route", "agent", "chat", {
                   highlight: true,
                   label: "runs",
                 }),
                 packet("around", "chat-route", { label: "reply", tone: "red" }),
-                flow(
-                  hop("ask"),
-                  hop("load"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("chat-route")
-                ),
+                flow(hop("ask"), hop("load"), hop("chat-route")),
               ],
             },
           },
@@ -496,18 +488,12 @@ export default defineLesson({
                   note: "checks it",
                   tone: "green",
                 }),
-                link("other", "harness", "form", {
+                link("other", "agent", "form", {
                   dashed: true,
                   label: "runs",
                 }),
                 packet("around", "request", { label: "reply", tone: "green" }),
-                flow(
-                  hop("ask"),
-                  hop("load"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request")
-                ),
+                flow(hop("ask"), hop("load"), hop("request")),
               ],
             },
             spot: ["guardrail", "mail"],
@@ -546,9 +532,8 @@ export default defineLesson({
       label: "The price of a guardrail",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        model("model", { at: [2, 1] }),
         guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
@@ -568,24 +553,16 @@ export default defineLesson({
           note: "not checked",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("pass", "guardrail", "mail", {
           dashed: true,
           label: "if allowed",
         }),
-        link("other", "harness", "form", { highlight: true, label: "runs" }),
+        link("other", "agent", "form", { highlight: true, label: "runs" }),
         packet("around", "other", { label: "reply", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("load"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("other")
-        )
+        flow(hop("ask"), hop("load"), hop("other"))
       ),
     },
     {
@@ -601,9 +578,8 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        model("model", { at: [2, 1] }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("mail", {
           at: [2, 2],
@@ -611,11 +587,9 @@ export default defineLesson({
           label: "Mail",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("pass", "guardrail", "mail", { dashed: true, label: "if allowed" })
       ),
     },

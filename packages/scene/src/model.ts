@@ -97,6 +97,8 @@ export interface PacketPart {
 export interface Hop {
   readonly label: string;
   readonly on: string;
+  /** The colour of the work of this message. Red: a negative outcome. */
+  readonly tone?: Tone;
 }
 
 /**

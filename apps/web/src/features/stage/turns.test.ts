@@ -1,7 +1,17 @@
 import { scene } from "@factories/scene/build";
-import { flow, harness, hop, link, model, tool } from "@factories/scene/kit";
+import {
+  agent,
+  check,
+  flow,
+  harness,
+  hop,
+  link,
+  model,
+  packet,
+  tool,
+} from "@factories/scene/kit";
 import { describe, expect, it } from "vitest";
-import { touchesOf, turnsOf } from "./turns.ts";
+import { turnsOf, verdictsOf, visitsOf } from "./turns.ts";
 
 const parts = [
   harness("harness", { at: [0, 0] }),
@@ -59,30 +69,101 @@ describe("the turns of a flow", () => {
   });
 });
 
-describe("the first touch of a part", () => {
-  it("is the first turn that brings work to it or that it sends", () => {
-    const touches = touchesOf(scene(...parts));
-    expect(touches.get("harness")).toEqual({ arrives: false, at: 0 });
-    expect(touches.get("model")).toEqual({ arrives: true, at: 0 });
-    expect(touches.get("tool")).toEqual({ arrives: true, at: 2 });
+describe("the touches of a part", () => {
+  it("are the turns that bring work to it or that it sends, in order", () => {
+    const visits = visitsOf(scene(...parts));
+    expect(visits.get("harness")).toEqual([
+      { arrives: false, at: 0 },
+      { arrives: true, at: 1 },
+      { arrives: false, at: 2 },
+      { arrives: true, at: 3 },
+    ]);
+    expect(visits.get("model")).toEqual([
+      { arrives: true, at: 0 },
+      { arrives: false, at: 1 },
+    ]);
+    expect(visits.get("tool")).toEqual([
+      { arrives: true, at: 2 },
+      { arrives: false, at: 3 },
+    ]);
   });
 
-  it("follows the order of a flow, not of the links", () => {
-    const touches = touchesOf(
+  it("follow the order of a flow, not of the links", () => {
+    const visits = visitsOf(
       scene(...parts, flow(hop("run"), hop("result"), hop("call")))
     );
-    expect(touches.get("tool")).toEqual({ arrives: true, at: 0 });
-    expect(touches.get("model")).toEqual({ arrives: true, at: 2 });
+    expect(visits.get("tool")?.[0]).toEqual({ arrives: true, at: 0 });
+    expect(visits.get("model")).toEqual([{ arrives: true, at: 2 }]);
   });
 
-  it("leaves out a part that only a dashed link joins", () => {
-    const touches = touchesOf(
+  it("leave out a part that only a dashed link joins", () => {
+    const visits = visitsOf(
       scene(
         harness("harness", { at: [0, 0] }),
         tool("tool", { at: [0, 1] }),
         link("may", "harness", "tool", { dashed: true })
       )
     );
-    expect(touches.size).toBe(0);
+    expect(visits.size).toBe(0);
+  });
+});
+
+describe("the verdicts of a flow", () => {
+  const checked = [
+    agent("agent", { at: [0, 0] }),
+    check("rule", { at: [1, 0] }),
+    link("stop", "agent", "rule"),
+    link("outcome", "rule", "agent"),
+  ];
+
+  it("gives a check each outcome it sends, in the order of the flow", () => {
+    const verdicts = verdictsOf(
+      scene(
+        ...checked,
+        flow(
+          hop("stop"),
+          hop("outcome", "not yet", "red"),
+          hop("stop"),
+          hop("outcome", "done")
+        )
+      )
+    );
+    expect([...verdicts]).toEqual([
+      [
+        "rule",
+        [
+          { at: 1, red: true },
+          { at: 3, red: false },
+        ],
+      ],
+    ]);
+  });
+
+  it("reads the red packet on a link that has one turn", () => {
+    const verdicts = verdictsOf(
+      scene(...checked, packet("back", "outcome", { tone: "red" }))
+    );
+    expect([...verdicts]).toEqual([["rule", [{ at: 1, red: true }]]]);
+  });
+
+  it("does not read the red packet on a link that has more turns", () => {
+    const verdicts = verdictsOf(
+      scene(
+        ...checked,
+        packet("back", "outcome", { tone: "red" }),
+        flow(hop("stop"), hop("outcome"), hop("stop"), hop("outcome", "done"))
+      )
+    );
+    expect(verdicts.size).toBe(0);
+  });
+
+  it("leaves out a check that passes, and a part that is no check", () => {
+    const verdicts = verdictsOf(
+      scene(
+        ...checked,
+        flow(hop("stop", "broken", "red"), hop("outcome", "done"))
+      )
+    );
+    expect(verdicts.size).toBe(0);
   });
 });

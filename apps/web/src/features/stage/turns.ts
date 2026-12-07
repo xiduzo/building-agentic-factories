@@ -1,10 +1,12 @@
-import type { Scene } from "@factories/scene/model";
+import type { Scene, Tone } from "@factories/scene/model";
 
 /** One turn of a link: its place in the flow and the name of its work. */
 export interface Turn {
   readonly at: number;
   /** The name of the work, or empty when the flow gives none. */
   readonly label: string;
+  /** The tone the flow gives the work, if it gives one. */
+  readonly tone: Tone | undefined;
 }
 
 export interface Turns {
@@ -34,12 +36,12 @@ export const turnsOf = (current: {
   const hops =
     current.flow.length > 0
       ? current.flow.filter((each) => live.has(each.on))
-      : [...live].map((on) => ({ label: "", on }));
+      : [...live].map((on): Scene["flow"][number] => ({ label: "", on }));
   const byLink = new Map<string, Turn[]>();
   for (const [at, each] of hops.entries()) {
     byLink.set(each.on, [
       ...(byLink.get(each.on) ?? []),
-      { at, label: each.label },
+      { at, label: each.label, tone: each.tone },
     ]);
   }
   return { byLink, size: hops.length };
@@ -54,11 +56,11 @@ export interface Touch {
 }
 
 /**
- * The first touch of each part the flow touches, by part id: the first
- * turn that brings work to it or that it sends work in. A part that no
- * turn touches is not in the map.
+ * Every touch of each part the flow touches, by part id, in the order of
+ * the flow: each turn that brings work to it or that it sends work in. A
+ * part that no turn touches is not in the map.
  */
-export const touchesOf = (current: {
+export const visitsOf = (current: {
   readonly flow: Scene["flow"];
   readonly links: readonly {
     readonly dashed: boolean;
@@ -66,21 +68,92 @@ export const touchesOf = (current: {
     readonly id: string;
     readonly to: string;
   }[];
-}): ReadonlyMap<string, Touch> => {
+}): ReadonlyMap<string, readonly Touch[]> => {
   const { byLink } = turnsOf(current);
-  const touches = new Map<string, Touch>();
-  const touch = (part: string, next: Touch) => {
-    const before = touches.get(part);
-    if (before === undefined || next.at < before.at) {
-      touches.set(part, next);
-    }
-  };
+  const all: { readonly part: string; readonly touch: Touch }[] = [];
   for (const link of current.links) {
-    const first = byLink.get(link.id)?.[0];
-    if (first !== undefined) {
-      touch(link.from, { arrives: false, at: first.at });
-      touch(link.to, { arrives: true, at: first.at });
+    for (const turn of byLink.get(link.id) ?? []) {
+      all.push(
+        { part: link.from, touch: { arrives: false, at: turn.at } },
+        { part: link.to, touch: { arrives: true, at: turn.at } }
+      );
     }
   }
-  return touches;
+  const visits = new Map<string, Touch[]>();
+  for (const { part, touch } of all.toSorted(
+    (a, b) => a.touch.at - b.touch.at
+  )) {
+    visits.set(part, [...(visits.get(part) ?? []), touch]);
+  }
+  return visits;
+};
+
+/** The parts that give a verdict: a negative one shows on the part itself. */
+const VERDICT_KINDS: ReadonlySet<string> = new Set(["check", "judge"]);
+
+/** One outcome a verdict station sends: its turn and whether it is negative. */
+export interface Verdict {
+  readonly at: number;
+  readonly red: boolean;
+}
+
+/**
+ * Whether a turn of a link carries a negative outcome: a red message of the
+ * flow, or the red packet that rests on the link. A packet is one message,
+ * so it names the tone only of a link with one turn.
+ */
+export const isRed = (
+  turn: Turn,
+  turns: number,
+  packet: Tone | undefined
+): boolean =>
+  turn.tone === "red" ||
+  (turn.tone === undefined && turns === 1 && packet === "red");
+
+/**
+ * The outcomes each verdict station sends, by part id, in the order of the
+ * flow: each turn of a link the station sends work in. The station shows
+ * its last outcome, so it fails when a negative one leaves it and recovers
+ * when a later one passes. A station that sends no negative outcome is not
+ * in the map.
+ */
+export const verdictsOf = (current: {
+  readonly flow: Scene["flow"];
+  readonly links: readonly {
+    readonly dashed: boolean;
+    readonly from: string;
+    readonly id: string;
+    readonly to: string;
+  }[];
+  readonly nodes: readonly { readonly id: string; readonly kind: string }[];
+  readonly packets: readonly { readonly on: string; readonly tone: Tone }[];
+}): ReadonlyMap<string, readonly Verdict[]> => {
+  const { byLink } = turnsOf(current);
+  const stations = new Set(
+    current.nodes
+      .filter((node) => VERDICT_KINDS.has(node.kind))
+      .map((node) => node.id)
+  );
+  const packets = new Map(
+    current.packets.map((packet) => [packet.on, packet.tone])
+  );
+  const verdicts = new Map<string, Verdict[]>();
+  for (const link of current.links) {
+    if (!stations.has(link.from)) {
+      continue;
+    }
+    const own = byLink.get(link.id) ?? [];
+    verdicts.set(link.from, [
+      ...(verdicts.get(link.from) ?? []),
+      ...own.map((turn) => ({
+        at: turn.at,
+        red: isRed(turn, own.length, packets.get(link.id)),
+      })),
+    ]);
+  }
+  return new Map(
+    [...verdicts]
+      .filter(([, all]) => all.some((each) => each.red))
+      .map(([part, all]) => [part, all.toSorted((a, b) => a.at - b.at)])
+  );
 };

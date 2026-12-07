@@ -1,14 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   flow,
   guardrail,
-  harness,
   hop,
   human,
   instructions,
   judge,
   link,
-  model,
   packet,
   queue,
   tool,
@@ -92,8 +91,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "reads each one" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.1 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
@@ -101,10 +99,8 @@ export default defineLesson({
           note: "always ask",
         }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { label: "to you" }),
         link("pass", "guardrail", "orders", {
@@ -112,14 +108,7 @@ export default defineLesson({
           label: "if allowed",
         }),
         packet("prompt", "show", { label: "merge?" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("wait"),
-          hop("show")
-        )
+        flow(hop("ask"), hop("request"), hop("wait"), hop("show"))
       ),
     },
     {
@@ -174,37 +163,32 @@ export default defineLesson({
           label: "Prompts",
           level: 0.8,
         }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { highlight: true, label: "to you" }),
+        link("yes", "you", "guardrail", { label: "yes" }),
         link("pass", "guardrail", "orders", { label: "allowed" }),
-        link("result", "orders", "harness", { label: "result" }),
+        link("result", "orders", "agent", { label: "result" }),
         packet("prompt", "show", { label: "unread" }),
         flow(
           hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
           hop("request"),
           hop("wait"),
           hop("show"),
+          hop("yes"),
           hop("pass"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("result")
         )
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "Then the model misreads the word tidy. It asks to delete every customer without an order this year.",
         },
         {
@@ -243,8 +227,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "yes", tone: "red" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "delete them" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "delete them" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail", tone: "red" }),
         tool("orders", {
           at: [2, 2],
@@ -253,29 +236,25 @@ export default defineLesson({
           label: "Order system",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { label: "to you" }),
+        link("yes", "you", "guardrail", { label: "yes" }),
         link("pass", "guardrail", "orders", {
           highlight: true,
           label: "allowed",
         }),
-        link("result", "orders", "harness", { label: "result" }),
+        link("result", "orders", "agent", { label: "result" }),
         packet("bad", "pass", { label: "delete", tone: "red" }),
         flow(
           hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
           hop("request"),
           hop("wait"),
           hop("show"),
+          hop("yes"),
           hop("pass"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("result")
         )
       ),
     },
@@ -335,17 +314,15 @@ export default defineLesson({
             put: [
               flow(
                 hop("ask"),
-                hop("call"),
-                hop("reply", "request"),
                 hop("request"),
                 hop("wait"),
                 hop("show"),
+                hop("yes"),
                 hop("pass"),
-                hop("result"),
-                hop("call", "again"),
-                hop("reply", "answer")
+                hop("result")
               ),
-              link("result", "orders", "harness", { label: "result" }),
+              link("result", "orders", "agent", { label: "result" }),
+              link("yes", "you", "guardrail", { label: "yes" }),
               human("you", {
                 at: [0, 1],
                 highlight: true,
@@ -374,28 +351,18 @@ export default defineLesson({
           tone: "red",
         }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { highlight: true, label: "to you" }),
         link("pass", "guardrail", "orders", {
           dashed: true,
           label: "if allowed",
         }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("wait"),
-          hop("show")
-        )
+        flow(hop("ask"), hop("request"), hop("wait"), hop("show"))
       ),
     },
     {
@@ -443,8 +410,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           note: "asks the judge",
           at: [1, 2],
@@ -457,10 +423,8 @@ export default defineLesson({
           label: "Judge",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", {
           highlight: true,
           label: "asks first",
@@ -471,13 +435,7 @@ export default defineLesson({
           dashed: true,
           label: "if allowed",
         }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("judge")
-        )
+        flow(hop("ask"), hop("request"), hop("judge"))
       ),
     },
     {
@@ -505,8 +463,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "delete them" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "delete them" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         judge("approver", {
@@ -516,10 +473,8 @@ export default defineLesson({
           note: "blocked",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", {
           highlight: true,
           label: "asks first",
@@ -532,16 +487,7 @@ export default defineLesson({
         }),
         packet("blocked", "judge", { label: "delete", tone: "green" }),
         packet("prompt", "show", { label: "what did you mean?" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("judge"),
-          hop("call", "reason"),
-          hop("reply", "question"),
-          hop("show")
-        )
+        flow(hop("ask"), hop("request"), hop("judge"), hop("show", "question"))
       ),
     },
     {
@@ -572,12 +518,7 @@ export default defineLesson({
             reading: "refused every time",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request")
-                ),
+                flow(hop("ask"), hop("request")),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -599,12 +540,7 @@ export default defineLesson({
             scene: {
               take: ["result"],
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request")
-                ),
+                flow(hop("ask"), hop("request")),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -625,13 +561,7 @@ export default defineLesson({
             scene: {
               take: ["result"],
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request"),
-                  hop("judge")
-                ),
+                flow(hop("ask"), hop("request"), hop("judge")),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -657,14 +587,7 @@ export default defineLesson({
             reading: "stopped only if you read",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request"),
-                  hop("wait"),
-                  hop("show")
-                ),
+                flow(hop("ask"), hop("request"), hop("wait"), hop("show")),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -750,8 +673,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "not asked" }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", {
           at: [2, 2],
@@ -767,29 +689,25 @@ export default defineLesson({
           note: "looks fine",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
+        link("verdict", "approver", "guardrail", { label: "allows" }),
         link("wait", "guardrail", "prompts", { dashed: true, label: "rarely" }),
         link("show", "prompts", "you", { label: "to you" }),
         link("pass", "guardrail", "orders", {
           highlight: true,
           label: "allowed",
         }),
-        link("result", "orders", "harness", { label: "result" }),
+        link("result", "orders", "agent", { label: "result" }),
         packet("bad", "pass", { label: "missed", tone: "red" }),
         flow(
           hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
           hop("request"),
           hop("judge"),
+          hop("verdict"),
           hop("pass"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("result")
         )
       ),
     },
@@ -836,8 +754,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           at: [1, 2],
           highlight: true,
@@ -854,10 +771,8 @@ export default defineLesson({
           label: "The job that you approved",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
         link("terms", "job", "guardrail", {
           highlight: true,
@@ -870,15 +785,7 @@ export default defineLesson({
           label: "if in the job",
         }),
         packet("outside", "wait", { label: "delete: not in job" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("terms"),
-          hop("wait"),
-          hop("show")
-        )
+        flow(hop("ask"), hop("request"), hop("terms"), hop("wait"), hop("show"))
       ),
     },
     {
@@ -895,15 +802,12 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         judge("approver", { at: [1, 3], label: "Judge" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("request", "harness", "guardrail", { label: "request" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("request", "agent", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
         link("wait", "guardrail", "prompts", { dashed: true, label: "rarely" }),
         link("show", "prompts", "you", { label: "to you" }),
@@ -911,13 +815,7 @@ export default defineLesson({
           dashed: true,
           label: "if allowed",
         }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("request"),
-          hop("judge")
-        )
+        flow(hop("ask"), hop("request"), hop("judge"))
       ),
     },
   ],

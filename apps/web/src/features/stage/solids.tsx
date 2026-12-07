@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useId } from "react";
 import type { Box3, Vec3 } from "react-isokit";
 import { Box, project, top } from "react-isokit";
 
@@ -24,6 +25,11 @@ export type Solid =
       readonly box: Box3;
       /** A class for the box: a state colour, or the pad under a part. */
       readonly className?: string;
+      /**
+       * How far the box goes on below its floor, out of view: a file that
+       * stands in an open box. A motion that lifts the box shows this part.
+       */
+      readonly sunk?: number;
       readonly type: "box";
     })
   | {
@@ -188,6 +194,47 @@ function Ball({
   );
 }
 
+/**
+ * A box that stands in an opening: only the part above its floor shows. The
+ * clip stays where it is while a motion lifts the box, so more of the box
+ * comes out of the opening.
+ */
+function Sunk({
+  solid,
+  sunk,
+}: {
+  readonly solid: Extract<Solid, { type: "box" }>;
+  readonly sunk: number;
+}) {
+  const id = useId();
+  const { d, h, w, x, y, z } = solid.box;
+  const [lx, ly] = project(x, y + d, z);
+  const [bx, by] = project(x + w, y + d, z);
+  const [rx, ry] = project(x + w, y, z);
+  const rim = `M${lx} ${ly}L${bx} ${by}L${rx} ${ry}`;
+  // Far above any lift: the opening has no upper end.
+  const sky = Math.min(ly, ry) - (h + sunk) * 4;
+  return (
+    <g>
+      <clipPath id={id}>
+        <path d={`${rim}V${sky}H${lx}Z`} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>
+        <Box
+          {...solid.box}
+          className={solid.className}
+          front={solid.front}
+          h={h + sunk}
+          side={solid.side}
+          top={solid.top}
+          z={z - sunk}
+        />
+      </g>
+      <path className="ik-line" d={rim} />
+    </g>
+  );
+}
+
 /** A list of solids as a drawing, in the order given. */
 export function Solids({
   solids,
@@ -198,6 +245,9 @@ export function Solids({
     const key = `${solid.type}-${index}`;
     switch (solid.type) {
       case "box":
+        if (solid.sunk !== undefined) {
+          return <Sunk key={key} solid={solid} sunk={solid.sunk} />;
+        }
         return (
           <Box
             key={key}

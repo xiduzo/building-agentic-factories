@@ -11,7 +11,7 @@ import { cn } from "@factories/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Plate } from "react-isokit";
-import { BLOCK_NAMES, SIGN_NAMES } from "./blocks";
+import { BLOCK_NAMES, DECIDER_NAMES, SIGN_NAMES } from "./blocks";
 import { boundsOf, PartBody } from "./parts";
 
 /**
@@ -42,7 +42,7 @@ const isState = (value: string | undefined): value is State =>
 
 /**
  * What the sheet draws: every block, then every tool with the sign of the
- * object it acts on.
+ * object it acts on, then the verdict station with each one who can decide.
  */
 const ENTRIES: readonly {
   readonly block: Block;
@@ -54,6 +54,11 @@ const ENTRIES: readonly {
     block,
     kind: "tool",
     name: `tool · ${block}`,
+  })),
+  ...DECIDER_NAMES.map((block) => ({
+    block,
+    kind: "judge",
+    name: `verdict · ${block}`,
   })),
 ];
 
@@ -179,7 +184,7 @@ function MotionCard({
           pad={0.12}
           role="img"
         >
-          <g className={cn("fig-part", className, working && "hit")}>
+          <g className={cn("fig-part", className, working && "hit calls")}>
             <PartBody node={node} />
           </g>
         </Plate>

@@ -1,7 +1,13 @@
 import type { Block } from "@factories/scene/model";
 import { describe, expect, it } from "vitest";
 import type { Site } from "./blocks";
-import { BLOCK_NAMES, PAD, PAD_HEIGHT, solidsOfBlock } from "./blocks";
+import {
+  BLOCK_NAMES,
+  DECIDER_NAMES,
+  PAD,
+  PAD_HEIGHT,
+  solidsOfBlock,
+} from "./blocks";
 import { boundOf } from "./solids";
 
 const site = (level: number, alarm: boolean): Site => ({
@@ -60,18 +66,29 @@ describe("the blocks of the kit", () => {
     expect(slider(1)?.x).toBeGreaterThan(slider(0)?.x ?? 0);
   });
 
-  it("closes the front of a guardrail whose tone is red", () => {
-    expect(boundsOf("rail", site(0, true)).length).toBeGreaterThan(
-      boundsOf("rail", site(0, false)).length
-    );
+  it("drops the lever of a guardrail whose tone is red", () => {
+    const lever = (alarm: boolean) => boundsOf("rail", site(0, alarm)).at(-1);
+    expect(lever(true)?.z).toBeLessThan(lever(false)?.z ?? 0);
   });
 
-  it("puts a model on a judge and none on a check", () => {
-    const smalls = (block: Block) =>
-      solidsOfBlock(block, site(0, false)).filter(
+  it("draws a check and a judge as one station with one decider each", () => {
+    const shape = (block: Block, sign?: Block) =>
+      solidsOfBlock(block, { ...site(0, false), sign }).map((solid) =>
+        solid.type === "small" ? "decider" : boundOf(solid)
+      );
+    expect(shape("press")).toEqual(shape("judge"));
+    expect(shape("judge", "person")).toEqual(shape("judge"));
+    expect(shape("press", "person")).toEqual(shape("press"));
+    expect(shape("press").filter((part) => part === "decider")).toHaveLength(1);
+  });
+
+  it.each(DECIDER_NAMES)("seats %s on a verdict station", (decider) => {
+    const seated = (sign?: Block) =>
+      solidsOfBlock("judge", { ...site(0, false), sign }).find(
         (solid) => solid.type === "small"
-      ).length;
-    expect(smalls("judge")).toBe(1);
-    expect(smalls("press")).toBe(0);
+      );
+    expect(seated(decider)).toMatchObject({
+      solids: solidsOfBlock(decider, site(0, false)).slice(1),
+    });
   });
 });

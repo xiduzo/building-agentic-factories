@@ -1,12 +1,11 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   flow,
   guardrail,
-  harness,
   hop,
   human,
   link,
-  model,
   packet,
   repository,
   sandbox,
@@ -90,8 +89,7 @@ export default defineLesson({
       label: "A command runs as you",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("shell", {
           at: [2, 2],
           block: "terminal",
@@ -110,24 +108,13 @@ export default defineLesson({
           tone: "red",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("run", "harness", "shell", { label: "runs" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("run", "agent", "shell", { label: "runs" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "can read" }),
         link("send", "shell", "net", { dashed: true, label: "can reach" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("run"),
-          hop("write"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
-        )
+        flow(hop("ask"), hop("run"), hop("write"), hop("result"))
       ),
     },
     {
@@ -167,8 +154,7 @@ export default defineLesson({
       label: "The rule saw the request, not the program",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "run my script" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "run my script" }),
         tool("shell", {
           at: [2, 2],
           block: "terminal",
@@ -191,23 +177,14 @@ export default defineLesson({
           tone: "red",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "red" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("run", "harness", "shell", { label: "runs" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("run", "agent", "shell", { label: "runs" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { highlight: true, label: "reads" }),
         link("send", "shell", "net", { highlight: true, label: "sends" }),
         packet("loot", "send", { label: "keys", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("run"),
-          hop("peek"),
-          hop("send")
-        )
+        flow(hop("ask"), hop("run"), hop("peek"), hop("send"))
       ),
     },
     {
@@ -250,8 +227,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", {
           at: [1, 2],
           highlight: true,
@@ -271,26 +247,14 @@ export default defineLesson({
           tone: "red",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { highlight: true, label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "can read" }),
         link("send", "shell", "net", { dashed: true, label: "can reach" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds"),
-          hop("write"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"), hop("write"), hop("result"))
       ),
     },
     {
@@ -334,8 +298,7 @@ export default defineLesson({
       label: "It could still read, and still send",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "run my script" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "run my script" }),
         sandbox("box", {
           at: [1, 2],
           label: "Sandbox",
@@ -365,25 +328,15 @@ export default defineLesson({
           label: "Network",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { highlight: true, label: "reads" }),
         link("send", "shell", "net", { highlight: true, label: "sends" }),
         packet("loot", "send", { label: "keys", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds"),
-          hop("peek"),
-          hop("send")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"), hop("peek"), hop("send"))
       ),
     },
     {
@@ -408,8 +361,7 @@ export default defineLesson({
       label: "Two boundaries: files and network",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "run my script" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "run my script" }),
         sandbox("box", {
           at: [1, 2],
           highlight: true,
@@ -436,25 +388,16 @@ export default defineLesson({
           tone: "green",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { dashed: true, label: "if listed" }),
         packet("stopped", "knock", { label: "refused", tone: "green" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds"),
-          hop("knock")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"), hop("knock"))
       ),
     },
     {
@@ -498,8 +441,6 @@ export default defineLesson({
               put: [
                 flow(
                   hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("into"),
                   hop("holds"),
                   hop("knock"),
@@ -527,14 +468,7 @@ export default defineLesson({
             reading: "a changed file sends the keys later",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("into"),
-                  hop("holds"),
-                  hop("outside")
-                ),
+                flow(hop("ask"), hop("into"), hop("holds"), hop("outside")),
                 repository("login", {
                   at: [2, 3],
                   block: "page",
@@ -561,8 +495,6 @@ export default defineLesson({
               put: [
                 flow(
                   hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("into"),
                   hop("holds"),
                   hop("peek"),
@@ -621,8 +553,7 @@ export default defineLesson({
       label: "Either one alone leaks",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", {
           at: [1, 2],
           label: "Sandbox",
@@ -647,12 +578,10 @@ export default defineLesson({
           tone: "green",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", {
           dashed: true,
@@ -661,14 +590,7 @@ export default defineLesson({
         }),
         link("knock", "shell", "door", { highlight: true, label: "asks" }),
         link("allowed", "door", "net", { dashed: true, label: "if listed" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds"),
-          hop("knock")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"), hop("knock"))
       ),
     },
     {
@@ -703,8 +625,6 @@ export default defineLesson({
               put: [
                 flow(
                   hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("into"),
                   hop("holds"),
                   hop("knock"),
@@ -730,14 +650,7 @@ export default defineLesson({
             reading: "all your rights again",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("into"),
-                  hop("holds"),
-                  hop("peek")
-                ),
+                flow(hop("ask"), hop("into"), hop("holds"), hop("peek")),
                 sandbox("box", {
                   at: [1, 2],
                   label: "Sandbox",
@@ -805,8 +718,7 @@ export default defineLesson({
       label: "What no longer works",
       scene: scene(
         human("you", { at: [0, 1], note: "adds exceptions" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], note: "it failed" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "it failed" }),
         sandbox("box", {
           at: [1, 2],
           label: "Sandbox",
@@ -840,28 +752,26 @@ export default defineLesson({
           tone: "amber",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { highlight: true, label: "if listed" }),
+        link("answer", "net", "door", { label: "answer" }),
+        link("home", "door", "shell", { label: "answer" }),
         packet("through", "allowed", { label: "allowed", tone: "amber" }),
         flow(
           hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
           hop("into"),
           hop("holds"),
           hop("knock"),
           hop("allowed"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("answer"),
+          hop("home"),
+          hop("result")
         )
       ),
     },
@@ -906,8 +816,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", {
           at: [1, 2],
           highlight: true,
@@ -941,24 +850,16 @@ export default defineLesson({
           tone: "amber",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { highlight: true, label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { dashed: true, label: "if listed" }),
         packet("guard", "holds", { label: "empty rules", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"))
       ),
     },
     {
@@ -996,8 +897,6 @@ export default defineLesson({
               put: [
                 flow(
                   hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("into"),
                   hop("holds"),
                   hop("knock"),
@@ -1028,14 +927,7 @@ export default defineLesson({
             reading: "honest calls fail",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("into"),
-                  hop("holds"),
-                  hop("knock")
-                ),
+                flow(hop("ask"), hop("into"), hop("holds"), hop("knock")),
                 tool("shell", {
                   at: [2, 2],
                   block: "terminal",
@@ -1066,8 +958,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", {
           at: [1, 2],
           highlight: true,
@@ -1107,30 +998,28 @@ export default defineLesson({
           tone: "green",
         }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { highlight: true, label: "asks" }),
         link("lend", "realkey", "door", { highlight: true, label: "adds" }),
         link("allowed", "door", "net", { label: "if listed" }),
+        link("answer", "net", "door", { label: "answer" }),
+        link("home", "door", "shell", { label: "answer" }),
         packet("swap", "allowed", { label: "real key", tone: "green" }),
         flow(
           hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
           hop("into"),
           hop("holds"),
           hop("knock"),
           hop("lend"),
           hop("allowed"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("answer"),
+          hop("home"),
+          hop("result")
         )
       ),
     },
@@ -1147,8 +1036,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
         tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
         repository("project", {
@@ -1163,27 +1051,15 @@ export default defineLesson({
         }),
         guardrail("door", { at: [3, 1], label: "Doorkeeper" }),
         system("net", { at: [4, 1], label: "Network", tone: "neutral" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("into", "harness", "box", { label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("into", "agent", "box", { label: "runs" }),
         link("holds", "box", "shell", { label: "holds" }),
-        link("result", "shell", "harness", { label: "result" }),
+        link("result", "shell", "agent", { label: "result" }),
         link("write", "shell", "project", { label: "changes" }),
         link("peek", "shell", "keys", { dashed: true, label: "denied" }),
         link("knock", "shell", "door", { label: "asks" }),
         link("allowed", "door", "net", { dashed: true, label: "if listed" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("into"),
-          hop("holds"),
-          hop("write"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
-        )
+        flow(hop("ask"), hop("into"), hop("holds"), hop("write"), hop("result"))
       ),
     },
   ],

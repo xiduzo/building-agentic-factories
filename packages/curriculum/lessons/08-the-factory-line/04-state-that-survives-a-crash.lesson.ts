@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   harness,
   human,
   link,
@@ -888,16 +889,14 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         machine("machine", { at: [2, 1], label: "Machine" }),
         repository("log", { at: [1, 2], block: "ledger", label: "Event log" }),
         repository("code", { at: [4, 1], label: "Shared code" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
-        link("ticket", "tracker", "harness", { label: "ticket" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("act", "harness", "machine", { label: "runs tools" }),
-        link("record", "harness", "log", { label: "records" }),
+        link("ticket", "tracker", "agent", { label: "ticket" }),
+        link("act", "agent", "machine", { label: "runs tools" }),
+        link("record", "agent", "log", { label: "records" }),
         link("push", "machine", "code", { label: "pushes" }),
         link("review", "code", "reviewer", { label: "pull request" })
       ),

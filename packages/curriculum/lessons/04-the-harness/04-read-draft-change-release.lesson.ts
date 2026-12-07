@@ -1,12 +1,11 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   flow,
-  harness,
   hop,
   human,
   instructions,
   link,
-  model,
   packet,
   repository,
   tool,
@@ -87,8 +86,7 @@ export default defineLesson({
       label: "Prepare the work, or finish it",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("read", { at: [1, 2], block: "table", label: "Read" }),
         repository("draft", {
           at: [2, 2],
@@ -103,24 +101,13 @@ export default defineLesson({
           highlight: true,
           label: "Release",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
-        link("r-release", "harness", "release", { label: "runs" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("r-read"),
-          hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
-          hop("r-draft")
-        )
+        link("ask", "you", "agent", { label: "ask" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
+        link("r-release", "agent", "release", { label: "runs" }),
+        flow(hop("ask"), hop("r-read"), hop("read-result"), hop("r-draft"))
       ),
     },
     {
@@ -156,16 +143,8 @@ export default defineLesson({
             reading: "read",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("r-read"),
-                  hop("read-result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
-                ),
-                link("r-read", "harness", "read", {
+                flow(hop("ask"), hop("r-read"), hop("read-result")),
+                link("r-read", "agent", "read", {
                   highlight: true,
                   label: "reads",
                 }),
@@ -179,7 +158,7 @@ export default defineLesson({
             reading: "draft",
             scene: {
               put: [
-                link("r-draft", "harness", "draft", {
+                link("r-draft", "agent", "draft", {
                   highlight: true,
                   label: "writes",
                 }),
@@ -196,17 +175,9 @@ export default defineLesson({
             reading: "change",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("r-change"),
-                  hop("change-result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
-                ),
-                link("change-result", "change", "harness", { label: "result" }),
-                link("r-change", "harness", "change", {
+                flow(hop("ask"), hop("r-change"), hop("change-result")),
+                link("change-result", "change", "agent", { label: "result" }),
+                link("r-change", "agent", "change", {
                   highlight: true,
                   label: "changes",
                 }),
@@ -223,19 +194,11 @@ export default defineLesson({
             reading: "release",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("r-release"),
-                  hop("release-result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
-                ),
-                link("release-result", "release", "harness", {
+                flow(hop("ask"), hop("r-release"), hop("release-result")),
+                link("release-result", "release", "agent", {
                   label: "result",
                 }),
-                link("r-release", "harness", "release", {
+                link("r-release", "agent", "release", {
                   highlight: true,
                   label: "runs",
                 }),
@@ -251,8 +214,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("read", {
           at: [1, 2],
           block: "table",
@@ -282,24 +244,13 @@ export default defineLesson({
           note: "no way back",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
-        link("r-release", "harness", "release", { label: "runs" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("r-read"),
-          hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
-          hop("r-draft")
-        )
+        link("ask", "you", "agent", { label: "ask" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
+        link("r-release", "agent", "release", { label: "runs" }),
+        flow(hop("ask"), hop("r-read"), hop("read-result"), hop("r-draft"))
       ),
     },
     {
@@ -343,8 +294,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0], note: "it is urgent" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "it is urgent" }),
         instructions("file", {
           at: [0, 0],
           label: "Instruction file",
@@ -369,34 +319,26 @@ export default defineLesson({
           label: "Release",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { highlight: true, label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
-        link("r-release", "harness", "release", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { highlight: true, label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
+        link("r-release", "agent", "release", {
           highlight: true,
           label: "runs",
         }),
-        link("release-result", "release", "harness", { label: "result" }),
+        link("release-result", "release", "agent", { label: "result" }),
         packet("run", "r-release", { label: "payment run", tone: "red" }),
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "request"),
           hop("r-release"),
-          hop("release-result"),
-          hop("call", "again"),
-          hop("reply", "answer")
+          hop("release-result")
         )
       ),
     },
@@ -435,18 +377,12 @@ export default defineLesson({
                 flow(
                   hop("ask"),
                   hop("grant"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("r-read"),
                   hop("read-result"),
-                  hop("call", "again"),
-                  hop("reply", "request"),
                   hop("r-release"),
-                  hop("release-result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
+                  hop("release-result")
                 ),
-                link("release-result", "release", "harness", {
+                link("release-result", "release", "agent", {
                   label: "result",
                 }),
                 repository("keys", {
@@ -465,7 +401,7 @@ export default defineLesson({
                   note: "used",
                   tone: "red",
                 }),
-                link("r-release", "harness", "release", {
+                link("r-release", "agent", "release", {
                   highlight: true,
                   label: "runs",
                 }),
@@ -509,12 +445,8 @@ export default defineLesson({
                 flow(
                   hop("ask"),
                   hop("grant"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("r-read"),
-                  hop("read-result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
+                  hop("read-result")
                 ),
                 repository("keys", {
                   at: [0, 2],
@@ -540,7 +472,7 @@ export default defineLesson({
             reading: "none",
             scene: {
               put: [
-                flow(hop("ask"), hop("call"), hop("reply")),
+                flow(hop("ask")),
                 repository("keys", {
                   at: [0, 2],
                   block: "keycard",
@@ -548,7 +480,11 @@ export default defineLesson({
                   note: "no keys",
                   tone: "neutral",
                 }),
-                model("model", { at: [1, 0], note: "cannot act" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "cannot act",
+                }),
               ],
               take: ["r-read", "r-draft", "read-result"],
             },
@@ -564,8 +500,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0], note: "it is urgent" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "it is urgent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
           at: [0, 2],
@@ -591,28 +526,22 @@ export default defineLesson({
           note: "no key",
           tone: "neutral",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", {
           highlight: true,
           label: "writes",
         }),
-        link("r-change", "harness", "change", { label: "changes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
         packet("run", "r-draft", { label: "payment run", tone: "green" }),
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
           hop("r-draft")
         )
       ),
@@ -655,8 +584,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
           at: [0, 2],
@@ -676,15 +604,13 @@ export default defineLesson({
           note: "sees it fresh",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
         link("review", "draft", "approver", {
           highlight: true,
           label: "reviews",
@@ -697,12 +623,8 @@ export default defineLesson({
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
           hop("r-draft"),
           hop("review"),
           hop("sign")
@@ -740,16 +662,12 @@ export default defineLesson({
                 flow(
                   hop("ask"),
                   hop("grant"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("r-read"),
                   hop("read-result"),
-                  hop("call", "again"),
-                  hop("reply", "draft"),
                   hop("r-draft"),
                   hop("review"),
-                  hop("sign"),
-                  hop("log")
+                  hop("log"),
+                  hop("sign")
                 ),
                 repository("record", {
                   at: [3, 2],
@@ -765,7 +683,7 @@ export default defineLesson({
                   note: "not yet",
                   tone: "neutral",
                 }),
-                link("r-change", "harness", "change", {
+                link("r-change", "agent", "change", {
                   dashed: true,
                   label: "changes",
                 }),
@@ -781,16 +699,12 @@ export default defineLesson({
                 flow(
                   hop("ask"),
                   hop("grant"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("r-read"),
                   hop("read-result"),
-                  hop("call", "again"),
-                  hop("reply", "draft"),
                   hop("r-draft"),
                   hop("review"),
-                  hop("sign"),
-                  hop("log")
+                  hop("log"),
+                  hop("sign")
                 ),
                 repository("record", {
                   at: [3, 2],
@@ -806,7 +720,7 @@ export default defineLesson({
                   note: "not yet",
                   tone: "neutral",
                 }),
-                link("r-change", "harness", "change", {
+                link("r-change", "agent", "change", {
                   dashed: true,
                   label: "changes",
                 }),
@@ -854,8 +768,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
           at: [0, 2],
@@ -884,39 +797,31 @@ export default defineLesson({
           note: "accepted as is",
           tone: "green",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", {
           highlight: true,
           label: "changes",
         }),
-        link("change-result", "change", "harness", { label: "result" }),
+        link("change-result", "change", "agent", { label: "result" }),
         link("review", "draft", "approver", { label: "reviews" }),
         link("sign", "approver", "release", { label: "releases" }),
         link("log", "approver", "record", { highlight: true, label: "counts" }),
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "request"),
           hop("r-change"),
           hop("change-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
           hop("r-draft"),
           hop("review"),
-          hop("sign"),
-          hop("log")
+          hop("log"),
+          hop("sign")
         )
       ),
     },
@@ -939,8 +844,7 @@ export default defineLesson({
       label: "A low rung is safe and slow",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", {
           at: [0, 2],
@@ -967,15 +871,13 @@ export default defineLesson({
           tone: "amber",
         }),
         repository("record", { at: [3, 2], block: "ledger", label: "Record" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
         link("review", "draft", "approver", {
           highlight: true,
           label: "reviews",
@@ -986,16 +888,12 @@ export default defineLesson({
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
           hop("r-draft"),
           hop("review"),
-          hop("sign"),
-          hop("log")
+          hop("log"),
+          hop("sign")
         )
       ),
     },
@@ -1011,8 +909,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [1, 0] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [0, 0], label: "Instruction file" }),
         repository("keys", { at: [0, 2], block: "keycard", label: "Keys" }),
         tool("read", { at: [1, 2], block: "table", label: "Read" }),
@@ -1021,31 +918,25 @@ export default defineLesson({
         tool("release", { at: [2, 0], block: "envelope", label: "Release" }),
         human("approver", { at: [3, 1], label: "Approver" }),
         repository("record", { at: [3, 2], block: "ledger", label: "Record" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { dashed: true, label: "loads" }),
-        link("grant", "keys", "harness", { label: "grants" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("r-read", "harness", "read", { label: "reads" }),
-        link("read-result", "read", "harness", { label: "result" }),
-        link("r-draft", "harness", "draft", { label: "writes" }),
-        link("r-change", "harness", "change", { label: "changes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { dashed: true, label: "loads" }),
+        link("grant", "keys", "agent", { label: "grants" }),
+        link("r-read", "agent", "read", { label: "reads" }),
+        link("read-result", "read", "agent", { label: "result" }),
+        link("r-draft", "agent", "draft", { label: "writes" }),
+        link("r-change", "agent", "change", { label: "changes" }),
         link("review", "draft", "approver", { label: "reviews" }),
         link("sign", "approver", "release", { label: "releases" }),
         link("log", "approver", "record", { label: "counts" }),
         flow(
           hop("ask"),
           hop("grant"),
-          hop("call"),
-          hop("reply", "request"),
           hop("r-read"),
           hop("read-result"),
-          hop("call", "again"),
-          hop("reply", "draft"),
           hop("r-draft"),
           hop("review"),
-          hop("sign"),
-          hop("log")
+          hop("log"),
+          hop("sign")
         )
       ),
     },

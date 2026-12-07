@@ -653,9 +653,9 @@ export default defineLesson({
           hop("pull"),
           hop("call", "result"),
           hop("read"),
+          hop("keep"),
           hop("write", "answer"),
-          hop("reply", "answer"),
-          hop("keep")
+          hop("reply", "answer")
         )
       ),
     },
@@ -714,9 +714,9 @@ export default defineLesson({
                   hop("ask"),
                   hop("call", "call"),
                   hop("read"),
+                  hop("keep"),
                   hop("write", "no ledger"),
-                  hop("reply", "no ledger"),
-                  hop("keep")
+                  hop("reply", "no ledger")
                 ),
               ],
               take: ["ledgers"],
@@ -801,9 +801,9 @@ export default defineLesson({
                   hop("mail"),
                   hop("call", "result"),
                   hop("read"),
+                  hop("keep"),
                   hop("write", "answer"),
-                  hop("reply", "answer"),
-                  hop("keep")
+                  hop("reply", "answer")
                 ),
               ],
             },
@@ -856,9 +856,9 @@ export default defineLesson({
           hop("pull"),
           hop("call", "result"),
           hop("read"),
+          hop("keep"),
           hop("write", "answer"),
-          hop("reply", "answer"),
-          hop("keep")
+          hop("reply", "answer")
         )
       ),
     },
@@ -930,9 +930,9 @@ export default defineLesson({
           hop("pull"),
           hop("call", "result"),
           hop("read"),
+          hop("keep"),
           hop("write", "answer"),
           hop("reply", "answer"),
-          hop("keep"),
           hop("save")
         )
       ),
@@ -1000,9 +1000,9 @@ export default defineLesson({
           hop("pull"),
           hop("call", "result"),
           hop("read"),
+          hop("keep"),
           hop("write", "answer"),
           hop("reply", "answer"),
-          hop("keep"),
           hop("save")
         )
       ),

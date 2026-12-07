@@ -568,8 +568,21 @@ body {
   .ik-plate .fig-part.hit .fig-rise {
     animation: fig-rise 640ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
   }
+  .ik-plate .fig-part.hit .fig-pull {
+    animation: fig-pull 820ms cubic-bezier(0.3, 1.2, 0.5, 1) both;
+  }
   .ik-plate .fig-part.hit .fig-nod {
     animation: fig-nod 520ms ease-in-out both;
+  }
+  /* The tools on a harness: only while a request goes to a tool. */
+  .ik-plate .fig-part.calls .fig-use {
+    animation: fig-nod 520ms ease-in-out both;
+  }
+  .ik-plate .fig-part.calls .fig-use.fig-d1 {
+    animation-delay: 110ms;
+  }
+  .ik-plate .fig-part.calls .fig-use.fig-d2 {
+    animation-delay: 220ms;
   }
   .ik-plate .fig-part.hit .fig-slide {
     animation: fig-slide 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
@@ -583,6 +596,13 @@ body {
   }
   .ik-plate .fig-part.hit .fig-shake {
     animation: fig-shake 480ms ease-in-out both;
+  }
+  /* The lever of a breaker: down and up again, or down to stay. */
+  .ik-plate .fig-part.hit .fig-throw {
+    animation: fig-throw 900ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  }
+  .ik-plate .fig-part.hit .fig-trip {
+    animation: fig-trip 420ms cubic-bezier(0.5, 0, 0.6, 1.6) both;
   }
   .ik-plate .fig-part.hit .fig-pop {
     animation: fig-pop 520ms ease-out both;
@@ -638,6 +658,17 @@ body {
     transform: translateY(-9px);
   }
 }
+/* A file jumps out of its box: higher than the file, so all of it shows. */
+@keyframes fig-pull {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35%,
+  55% {
+    transform: translateY(-28px);
+  }
+}
 @keyframes fig-nod {
   0%,
   100% {
@@ -689,6 +720,26 @@ body {
   40%,
   80% {
     transform: translateX(3px);
+  }
+}
+/* Both go the length of the track of the lever: 22 units, straight down. */
+@keyframes fig-throw {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35%,
+  55% {
+    transform: translateY(22px);
+  }
+}
+@keyframes fig-trip {
+  0%,
+  30% {
+    transform: translateY(-22px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 @keyframes fig-pop {

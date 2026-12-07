@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   flow,
   harness,
@@ -81,34 +82,15 @@ export default defineLesson({
       label: "A long afternoon in one session",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
         packet("said", "ask", { label: "no north figures" }),
-        flow(
-          hop("ask"),
-          hop("load"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
-          hop("run"),
-          hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer")
-        )
+        flow(hop("ask"), hop("load"), hop("run"), hop("result"))
       ),
     },
     {
@@ -492,7 +474,7 @@ export default defineLesson({
                   note: "read again",
                   tone: "green",
                 }),
-                link("run", "harness", "sheets", {
+                link("run", "agent", "sheets", {
                   highlight: true,
                   label: "runs",
                 }),
@@ -554,7 +536,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -569,36 +551,16 @@ export default defineLesson({
           note: "north: out",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { highlight: true, label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        link("note", "harness", "notes", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { highlight: true, label: "loads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        link("note", "agent", "notes", {
           highlight: true,
           label: "writes and reads",
         }),
-        flow(
-          hop("ask"),
-          hop("load"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
-          hop("run"),
-          hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
-          hop("note")
-        )
+        flow(hop("ask"), hop("load"), hop("run"), hop("result"), hop("note"))
       ),
     },
     {
@@ -663,9 +625,10 @@ export default defineLesson({
                   note: "poisoned",
                   tone: "red",
                 }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "obeys a stranger",
                   tone: "red",
                 }),
@@ -685,7 +648,11 @@ export default defineLesson({
                   note: "rules clash",
                   tone: "amber",
                 }),
-                model("model", { at: [3, 1], note: "which one?" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "which one?",
+                }),
                 tool("sheets", {
                   at: [1, 2],
                   block: "table",
@@ -706,7 +673,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", {
+          at: [1, 1],
+          note: "trusts the notes",
+          label: "Agent",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("notes", {
           at: [2, 0],
@@ -715,8 +686,6 @@ export default defineLesson({
           note: "stale, poisoned?",
           tone: "red",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.22 }),
-        model("model", { at: [3, 1], note: "trusts the notes" }),
         tool("sheets", {
           at: [1, 2],
           block: "table",
@@ -724,34 +693,16 @@ export default defineLesson({
           label: "Spreadsheets",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        link("note", "harness", "notes", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        link("note", "agent", "notes", {
           highlight: true,
           label: "writes and reads",
         }),
         packet("planted", "note", { label: "send drafts", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("load"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
-          hop("run"),
-          hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
-          hop("note")
-        )
+        flow(hop("ask"), hop("load"), hop("run"), hop("result"), hop("note"))
       ),
     },
     {
@@ -1145,37 +1096,23 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("handoff", { at: [0, 0], label: "Handoff" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("notes", { at: [2, 0], label: "Notes" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("hand", "handoff", "harness", { label: "reads" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        link("note", "harness", "notes", { label: "writes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("hand", "handoff", "agent", { label: "reads" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        link("note", "agent", "notes", { label: "writes" }),
         flow(
           hop("ask"),
           hop("hand"),
           hop("load"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("note")
         )
       ),

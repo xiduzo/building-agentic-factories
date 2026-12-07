@@ -41,7 +41,10 @@ export interface Site {
   readonly cy: number;
   /** How full the part is, from 0 to 1. */
   readonly level: number;
-  /** For a tool: the object it acts on, picked out of its toolbox. */
+  /**
+   * For a tool: the object it acts on, picked out of its toolbox. For a
+   * check or a judge: the one who decides, when the part names one.
+   */
   readonly sign?: Block;
 }
 
@@ -178,7 +181,8 @@ const small = (
   className,
   from: [site.cx, site.cy, PAD_HEIGHT],
   scale,
-  // The copy draws the block plainly: a toolbox in it holds no object.
+  // The copy draws the block plainly: a toolbox in it holds no object, and
+  // a verdict station in it has its usual decider.
   solids: BLOCKS[block]({ ...site, sign: undefined }),
   to: [site.cx + (at.x ?? 0), site.cy + (at.y ?? 0), PAD_HEIGHT + (at.z ?? 0)],
   type: "small",
@@ -231,13 +235,14 @@ const hung = (
     h,
     { x: HUNG_X, y, z },
     {},
-    motion("fig-nod", order)
+    motion("fig-use", order)
   );
 
 /**
  * The tools: a hammer, a spanner and a screwdriver that hang from a rail
  * on the side wall of the cabinet. They are not a layer: the harness holds
- * the tools beside the things it keeps.
+ * the tools beside the things it keeps. They move only while the harness
+ * sends a request to a tool, not each time it works.
  */
 const hungTools = (site: Site): Solid[] => [
   box(site, 3, 48, 3, { x: 34.5, z: RAIL_Z }),
@@ -376,49 +381,30 @@ const agentOf = (site: Site): Solid[] => [
   ),
 ];
 
-/** How high the column of a check stands. */
-const PRESS_COLUMN = 50;
-const PRESS_AT: Place = { x: -20, y: -24 };
 /** Where the verdict card lies: front and right of the plate. */
 const CARD_AT: Place = { x: 18, y: 18, z: 6 };
-/** How large the model of a judge is, and how high it hangs over the card. */
-const JUDGE_MODEL = 0.42;
-const JUDGE_HANG = 38;
+/** Where the one who decides stands: on a seat at the back of the plate. */
+const SEAT_AT: Place = { x: -16, y: -16, z: 6 };
+const SEAT_HEIGHT = 3;
+/** How large the one who decides is drawn. People are slight, so larger. */
+const DECIDER_SCALE = 0.5;
+const PEOPLE_SCALE = 0.65;
+const PEOPLE: readonly Block[] = ["person", "team"];
 
 /**
- * A press that stamps a verdict: a column at the back, an arm over a
- * stamp, and a card at the front with a tick, or a cross when it failed.
- * A check is the press: code, the same every time.
+ * Who can give a verdict: a script (the terminal), a language model alone
+ * or with its settings, another machine, a person or a team.
  */
-const pressOf = (site: Site): Solid[] => {
-  const x = PRESS_AT.x ?? 0;
-  return [
-    box(site, 82, 82, 6),
-    box(site, 16, 16, PRESS_COLUMN, { ...PRESS_AT, z: 6 }),
-    box(site, 16, 42, 8, { x, y: -11, z: PRESS_COLUMN - 2 }),
-    box(
-      site,
-      6,
-      6,
-      12,
-      { x, y: 3, z: PRESS_COLUMN - 14 },
-      {},
-      motion("fig-nod")
-    ),
-    box(
-      site,
-      24,
-      24,
-      8,
-      { x, y: 3, z: PRESS_COLUMN - 22 },
-      {},
-      motion("fig-nod")
-    ),
-    verdict(site),
-  ];
-};
+const DECIDERS: readonly Block[] = [
+  "terminal",
+  "core",
+  "model",
+  "machine",
+  "person",
+  "team",
+];
 
-/** The card a check or a judge stamps: a tick, or a cross when it failed. */
+/** The card a verdict is stamped on: a tick, or a cross when it failed. */
 const verdict = (site: Site, at: Place = CARD_AT): Solid =>
   box(
     site,
@@ -440,40 +426,84 @@ const verdict = (site: Site, at: Place = CARD_AT): Solid =>
   );
 
 /**
- * A judge: no press, a model makes the call. The model hangs over the
- * card and stamps it itself.
+ * A verdict station: a plate, a seat at the back with the one who decides
+ * on it, and the verdict card at the front. A check and a judge are this
+ * same station; only who is on the seat differs. `usual` is who decides
+ * when the part names no one.
  */
-const judgeOf = (site: Site): Solid[] => [
-  box(site, 82, 82, 6),
-  verdict(site),
-  small(
-    site,
-    "core",
-    JUDGE_MODEL,
-    { ...CARD_AT, z: (CARD_AT.z ?? 0) + JUDGE_HANG },
-    motion("fig-nod")
-  ),
-];
+const stationOf = (site: Site, usual: Block): Solid[] => {
+  const decider =
+    site.sign !== undefined && DECIDERS.includes(site.sign) ? site.sign : usual;
+  return [
+    box(site, 82, 82, 6),
+    box(site, 40, 40, SEAT_HEIGHT, SEAT_AT),
+    small(
+      site,
+      decider,
+      PEOPLE.includes(decider) ? PEOPLE_SCALE : DECIDER_SCALE,
+      { ...SEAT_AT, z: (SEAT_AT.z ?? 0) + SEAT_HEIGHT },
+      motion("fig-nod")
+    ),
+    verdict(site),
+  ];
+};
 
-/** How many posts a guardrail has along each side. */
-const RAIL_POSTS = [-38, -13, 12, 37];
+/** The body of a breaker: how wide, how deep and how high. */
+const BREAKER_WIDTH = 46;
+const BREAKER_DEPTH = 30;
+const BREAKER_HEIGHT = 50;
+/** The track the lever runs in, on the front of the body. */
+const TRACK_X = 16;
+const TRACK_Y = 9;
+const TRACK_WIDTH = 14;
+const TRACK_HEIGHT = 32;
+/** The lever: how high it is, and how far it stands out of the body. */
+const LEVER_HEIGHT = 8;
+const LEVER_OUT = 10;
 
 /**
- * A guardrail: a low rail of posts and a beam along the back and the side
- * of the pad, open at the front: the agent may act inside it. When it
- * stops an action, a beam closes the front.
+ * A guardrail: a breaker, a box with one lever on its front. The lever is
+ * up while actions go through: when an action reaches the part, the lever
+ * goes down and up again. When the guardrail stops an action, the lever
+ * trips: it drops to the foot of its track and stays there.
  */
 const railOf = (site: Site): Solid[] => [
-  ...RAIL_POSTS.map((x) => box(site, 5, 5, 26, { x, y: -40 })),
-  box(site, 84, 4, 8, { y: -40, z: 14 }, { front: rules(0, 4, 84) }),
-  ...RAIL_POSTS.slice(1).map((y) => box(site, 5, 5, 26, { x: 40, y })),
-  box(site, 4, 84, 8, { x: 40, z: 14 }, { side: rules(0, 4, 84) }),
-  ...(site.alarm
-    ? [
-        ...RAIL_POSTS.slice(1).map((x) => box(site, 5, 5, 26, { x, y: 40 })),
-        box(site, 80, 4, 8, { x: 2, y: 40, z: 14 }, {}, "fig-shake"),
-      ]
-    : []),
+  box(site, 62, 46, 4, { y: 2 }),
+  box(
+    site,
+    BREAKER_WIDTH,
+    BREAKER_DEPTH,
+    BREAKER_HEIGHT,
+    { z: 4 },
+    {
+      front: [
+        area(TRACK_X, TRACK_Y, TRACK_WIDTH, TRACK_HEIGHT, "ik-well"),
+        rules(TRACK_X + TRACK_WIDTH + 4, TRACK_Y + 4, 6, 1, 0, "ik-line"),
+        ring(TRACK_X + TRACK_WIDTH + 7, TRACK_Y + TRACK_HEIGHT - 4, 2.4),
+        lamps(8, TRACK_Y + 4),
+      ],
+      side: rules(6, 38, 18, 3, 3),
+    }
+  ),
+  box(
+    site,
+    TRACK_WIDTH - 2,
+    LEVER_OUT,
+    LEVER_HEIGHT,
+    {
+      x: TRACK_X + TRACK_WIDTH / 2 - BREAKER_WIDTH / 2,
+      y: (BREAKER_DEPTH + LEVER_OUT) / 2,
+      z:
+        4 +
+        (site.alarm
+          ? BREAKER_HEIGHT - TRACK_Y - TRACK_HEIGHT + 1
+          : BREAKER_HEIGHT - TRACK_Y - LEVER_HEIGHT - 1),
+    },
+    site.alarm
+      ? { front: area(0, 0, TRACK_WIDTH - 2, LEVER_HEIGHT, "fig-level") }
+      : {},
+    site.alarm ? "fig-trip" : "fig-throw"
+  ),
 ];
 
 /** An upright panel on a foot, with a drawing on its front. */
@@ -692,8 +722,12 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         top: area(4, 4, 52, 38, "ik-well"),
       }
     ),
+    // A file goes down into the box: when it jumps out, the whole file shows.
     ...[-12, 0, 12].flatMap((y, index) => [
-      box(site, 50, 3, 7, { y, z: 26 }, {}, motion("fig-rise", index)),
+      {
+        ...box(site, 50, 3, 7, { y, z: 26 }, {}, motion("fig-pull", index)),
+        sunk: 16,
+      },
       box(
         site,
         14,
@@ -701,13 +735,13 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         4,
         { x: -14 + index * 14, y, z: 33 },
         {},
-        motion("fig-rise", index)
+        motion("fig-pull", index)
       ),
     ]),
   ],
 
-  // A judge: a model that stamps a verdict on the work.
-  judge: judgeOf,
+  // A judge: the verdict station with a model on its seat.
+  judge: (site) => stationOf(site, "core"),
 
   // A secret: a card with a key on it.
   keycard: (site) => [
@@ -845,8 +879,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     box(site, 88, 4, 22, { y: 42, z: 3 }),
   ],
 
-  // A hard check: a press that stamps a verdict on the work.
-  press: pressOf,
+  // A hard check: the verdict station with a script on its seat.
+  press: (site) => stationOf(site, "terminal"),
 
   // A person.
   person: (site) => figure(site, 1.35),
@@ -884,7 +918,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
   // history and the context, the tools on its side and the loop on its lid.
   rack: (site) => harnessOf(site),
 
-  // A rule applied before an action: a low rail around where the agent acts.
+  // A rule applied before an action: a breaker, with a lever that trips.
   rail: (site) => railOf(site),
 
   // A computer to run things on: a tower with drives and vents.
@@ -1034,6 +1068,9 @@ export const BLOCK_NAMES = Object.keys(BLOCKS) as readonly Block[];
 
 /** Every object a tool can carry the sign of. */
 export const SIGN_NAMES = HELD;
+
+/** Everyone who can stand on the seat of a verdict station. */
+export const DECIDER_NAMES = DECIDERS;
 
 /** The solids of a block at a place, with its pad, back to front. */
 export const solidsOfBlock = (block: Block, site: Site): Solid[] => [

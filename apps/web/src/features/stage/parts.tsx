@@ -1,4 +1,4 @@
-import type { NodePart } from "@factories/scene/model";
+import type { Block, NodePart } from "@factories/scene/model";
 import { memo } from "react";
 import type { Box3 } from "react-isokit";
 import { project } from "react-isokit";
@@ -14,18 +14,27 @@ import { boundOf, Solids } from "./solids";
 /** World units between two grid positions. */
 export const CELL = 240;
 
+/** The kinds that are always drawn as one block, whatever block they name. */
+const FIXED: Readonly<Record<string, Block>> = {
+  check: "press",
+  judge: "judge",
+  tool: "toolbox",
+};
+
 /**
  * The solids a part is drawn with, back to front. A tool is an action, so
- * it is always a toolbox; the object it names is the sign on its front.
+ * it is always a toolbox; the object it names is picked out of it. A check
+ * or a judge is always a verdict station; the block it names is the one
+ * who decides: a script, a model, a person.
  */
 export const solidsOf = (node: NodePart): Solid[] => {
-  const tool = node.kind === "tool";
-  return solidsOfBlock(tool ? "toolbox" : node.block, {
+  const fixed = FIXED[node.kind];
+  return solidsOfBlock(fixed ?? node.block, {
     alarm: node.tone === "red",
     cx: node.at.x * CELL,
     cy: node.at.y * CELL,
     level: node.level,
-    sign: tool && node.block !== "toolbox" ? node.block : undefined,
+    sign: fixed !== undefined && node.block !== fixed ? node.block : undefined,
   });
 };
 

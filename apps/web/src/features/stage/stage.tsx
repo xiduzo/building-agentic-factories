@@ -20,8 +20,8 @@ import { fillAt, HELD_FILL } from "./fill";
 import { boundsOf, CELL, crownOf, heightOf, PartBody } from "./parts";
 import type { Run } from "./runs";
 import { along, headOf, runOf, twoWayOf } from "./runs";
-import type { Touch, Turn } from "./turns";
-import { touchesOf, turnsOf } from "./turns";
+import type { Touch, Turn, Verdict } from "./turns";
+import { isRed, turnsOf, verdictsOf, visitsOf } from "./turns";
 
 /** How long one step takes to change into the next. */
 const DURATION_MS = 700;
@@ -137,30 +137,78 @@ const pulseAt = (index: number, elapsed: number): number =>
 const pulseOf = (
   turns: readonly Turn[],
   elapsed: number
-): { readonly label: string; readonly pulse: number } => {
+): {
+  readonly label: string;
+  readonly pulse: number;
+  readonly turn: Turn | undefined;
+} => {
   const started = turns.findLastIndex((each) => pulseAt(each.at, elapsed) >= 0);
   const turn = turns[Math.max(0, started)];
   return turn === undefined
-    ? { label: "", pulse: -1 }
-    : { label: turn.label, pulse: pulseAt(turn.at, elapsed) };
+    ? { label: "", pulse: -1, turn }
+    : { label: turn.label, pulse: pulseAt(turn.at, elapsed), turn };
 };
 
 const ease = (t: number): number =>
   t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
 /**
- * Whether the flow has touched a part in this loop: work has arrived at
- * it, or it has sent work. A highlight shows from that moment, so a part
- * does not show its result before the work that causes it. A part the flow
- * never touches counts as touched, and so does every part without a flow.
+ * Whether the highlight of a part shows now. A blue highlight says "look
+ * here", so it shows only while work is at the part: from the moment work
+ * arrives or leaves until that work has gone on. A red highlight is a
+ * result, so it shows from the first touch and stays for the rest of the
+ * loop: a part does not show its result before the work that causes it. A
+ * part the flow never touches always shows its highlight, and so does every
+ * part without a flow.
  */
-const isTouched = (
-  touch: Touch | undefined,
+const isLit = (
+  node: NodePart,
+  visits: readonly Touch[] | undefined,
   flow: number | undefined
-): boolean =>
-  flow === undefined ||
-  touch === undefined ||
-  pulseAt(touch.at, flow) >= (touch.arrives ? HIT_FROM : 0);
+): boolean => {
+  const first = visits?.[0];
+  if (flow === undefined || visits === undefined || first === undefined) {
+    return true;
+  }
+  if (node.tone === "red") {
+    return pulseAt(first.at, flow) >= (first.arrives ? HIT_FROM : 0);
+  }
+  return visits.some((visit) => {
+    const pulse = pulseAt(visit.at, flow);
+    return visit.arrives
+      ? pulse >= HIT_FROM && pulse < HIT_TO
+      : pulse >= 0 && pulse < 1;
+  });
+};
+
+/** The failed form of each verdict station, kept so the part draws once. */
+const FAILED = new WeakMap<FrameNode, FrameNode>();
+
+/**
+ * A verdict station whose last outcome is negative: red, with a cross on
+ * its card. In a flow it fails when that outcome leaves it, and it recovers
+ * when a later outcome passes. Without a flow it shows the failure at once.
+ */
+const failed = (
+  node: FrameNode,
+  verdicts: readonly Verdict[] | undefined,
+  flow: number | undefined
+): FrameNode => {
+  const last =
+    flow === undefined
+      ? verdicts?.find((each) => each.red)
+      : verdicts?.findLast((each) => pulseAt(each.at, flow) >= 0);
+  if (last?.red !== true) {
+    return node;
+  }
+  const known = FAILED.get(node);
+  if (known !== undefined) {
+    return known;
+  }
+  const red: FrameNode = { ...node, highlight: true, tone: "red" };
+  FAILED.set(node, red);
+  return red;
+};
 
 const classOf = (node: NodePart, lit: boolean): string => {
   if (node.highlight && lit) {
@@ -249,11 +297,14 @@ const hitAreaOf = (node: NodePart): string => {
 };
 
 function Solid({
+  calls,
   hit,
   lit,
   node,
   pointing,
 }: {
+  /** Whether the part sends a request to a tool now. */
+  readonly calls: boolean;
   readonly hit: boolean;
   /** Whether the highlight of the part shows now. */
   readonly lit: boolean;
@@ -286,7 +337,8 @@ function Solid({
           "fig-part",
           classOf(node, lit),
           focusClass(node.id, pointing),
-          hit && "hit"
+          hit && "hit",
+          calls && "calls"
         )}
         opacity={node.opacity}
         transform={`translate(0 ${-lift})`}
@@ -557,6 +609,29 @@ const pulseState = (
   };
 };
 
+/**
+ * The parts that use a tool now: those with a request on its way to a
+ * tool. A harness moves its tools for this only, not each time it works.
+ */
+const callsOf = (
+  current: Frame,
+  flow: number | undefined
+): ReadonlySet<string> => {
+  const tools = new Set(
+    current.nodes.filter((node) => node.kind === "tool").map((node) => node.id)
+  );
+  const turns = turnsOf(current);
+  return new Set(
+    current.links
+      .filter(
+        (link) =>
+          tools.has(link.to) &&
+          pulseState(turns.byLink.get(link.id), flow).running
+      )
+      .map((link) => link.from)
+  );
+};
+
 interface LinkMarks {
   /** The parts a pulse is reaching now. */
   readonly hits: ReadonlySet<string>;
@@ -610,11 +685,11 @@ const linkMarks = (
     if (sending) {
       hits.add(link.from);
     }
-    // A highlighted link shows it from the first time work runs along it.
-    // A link that carries no work has no turn, so its highlight always shows.
-    const started =
-      flow === undefined || !turns.byLink.has(link.id) || pulse >= 0;
-    const live = running || (link.highlight && started);
+    // A link lights while work runs along it. A highlighted link that
+    // carries no work has no turn, so its highlight always shows, and so
+    // does every highlight when the flow does not play.
+    const unmoved = flow === undefined || !turns.byLink.has(link.id);
+    const live = running || (link.highlight && unmoved);
     // The links of the part the reader points at light up and lift with it.
     const standing = standingOf(link, focus);
     links.push(
@@ -737,10 +812,13 @@ function Drawing({
   readonly pointing: Pointing;
 }) {
   const byId = new Map(current.nodes.map((node) => [node.id, node]));
+  const verdicts = verdictsOf(current);
   const nodes = current.nodes
     .map((node) => filled(node, current, byId, flow))
+    .map((node) => failed(node, verdicts.get(node.id), flow))
     .toSorted((a, b) => a.at.x + a.at.y - (b.at.x + b.at.y));
   const runs = runsOf(current, byId);
+  const calls = callsOf(current, flow);
   const { hits, labels, links } = linkMarks(
     current,
     runs,
@@ -761,8 +839,8 @@ function Drawing({
         })
       : [];
   const turns = turnsOf(current);
-  const touches = touchesOf(current);
-  const lit = (id: string) => isTouched(touches.get(id), flow);
+  const visits = visitsOf(current);
+  const lit = (node: NodePart) => isLit(node, visits.get(node.id), flow);
   const carriers =
     flow === undefined
       ? []
@@ -772,7 +850,7 @@ function Drawing({
           if (own === undefined || !run) {
             return null;
           }
-          const { label, pulse } = pulseOf(own, flow);
+          const { label, pulse, turn } = pulseOf(own, flow);
           if (pulse < 0 || pulse >= STEP_MS / PULSE_MS) {
             return null;
           }
@@ -783,7 +861,9 @@ function Drawing({
               standing={standingOf(link, pointing.focus)}
             >
               <Carrier
-                alarm={carried?.tone === "red"}
+                alarm={
+                  turn !== undefined && isRed(turn, own.length, carried?.tone)
+                }
                 label={carrierLabel(link, label, carried?.label, own.length)}
                 pulse={pulse}
                 run={run}
@@ -796,9 +876,10 @@ function Drawing({
       {links}
       {nodes.map((node) => (
         <Solid
+          calls={calls.has(node.id)}
           hit={hits.has(node.id)}
           key={node.id}
-          lit={lit(node.id)}
+          lit={lit(node)}
           node={node}
           pointing={pointing}
         />
@@ -809,7 +890,7 @@ function Drawing({
       {nodes.map((node) => (
         <Caption
           key={node.id}
-          lit={lit(node.id)}
+          lit={lit(node)}
           mark={marks.get(node.id) ?? 0}
           node={node}
           pointing={pointing}

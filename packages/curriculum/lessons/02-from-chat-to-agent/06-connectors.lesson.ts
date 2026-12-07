@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   flow,
   harness,
@@ -78,9 +79,7 @@ export default defineLesson({
       label: "Three systems, one agent",
       scene: scene(
         human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [4, 1] }),
+        agent("agent", { at: [2, 1], label: "Agent" }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -99,42 +98,22 @@ export default defineLesson({
           label: "Files",
           note: "your tools",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("mycalendar", "harness", "calendar", { label: "runs" }),
-        link("calendarresult", "calendar", "harness", { label: "result" }),
-        link("mytracker", "harness", "tracker", { label: "runs" }),
-        link("trackerresult", "tracker", "harness", { label: "result" }),
-        link("myfiles", "harness", "files", { label: "runs" }),
-        link("filesresult", "files", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("mycalendar", "agent", "calendar", { label: "runs" }),
+        link("calendarresult", "calendar", "agent", { label: "result" }),
+        link("mytracker", "agent", "tracker", { label: "runs" }),
+        link("trackerresult", "tracker", "agent", { label: "result" }),
+        link("myfiles", "agent", "files", { label: "runs" }),
+        link("filesresult", "files", "agent", { label: "result" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("mycalendar", "read"),
           hop("calendarresult"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("mytracker", "read"),
           hop("trackerresult"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("myfiles", "read"),
           hop("filesresult"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),
@@ -295,13 +274,7 @@ export default defineLesson({
                 hop("read"),
                 hop("write", "answer"),
                 hop("return", "answer"),
-                hop("reply"),
-                hop("othercalendar"),
-                hop("othertracker"),
-                hop("otherfiles"),
-                hop("morecalendar"),
-                hop("moretracker"),
-                hop("morefiles")
+                hop("reply")
               ),
             ],
           },
@@ -329,13 +302,7 @@ export default defineLesson({
                 hop("read"),
                 hop("write", "answer"),
                 hop("return", "answer"),
-                hop("reply"),
-                hop("othercalendar"),
-                hop("othertracker"),
-                hop("otherfiles"),
-                hop("morecalendar"),
-                hop("moretracker"),
-                hop("morefiles")
+                hop("reply")
               ),
             ],
           },
@@ -363,13 +330,7 @@ export default defineLesson({
                 hop("read"),
                 hop("write", "answer"),
                 hop("return", "answer"),
-                hop("reply"),
-                hop("othercalendar"),
-                hop("othertracker"),
-                hop("otherfiles"),
-                hop("morecalendar"),
-                hop("moretracker"),
-                hop("morefiles")
+                hop("reply")
               ),
             ],
           },
@@ -397,13 +358,7 @@ export default defineLesson({
                 hop("read"),
                 hop("write", "answer"),
                 hop("return", "answer"),
-                hop("reply"),
-                hop("othercalendar"),
-                hop("othertracker"),
-                hop("otherfiles"),
-                hop("morecalendar"),
-                hop("moretracker"),
-                hop("morefiles")
+                hop("reply")
               ),
             ],
           },
@@ -493,10 +448,7 @@ export default defineLesson({
           hop("read"),
           hop("write", "answer"),
           hop("return", "answer"),
-          hop("reply"),
-          hop("othercalendar"),
-          hop("othertracker"),
-          hop("otherfiles")
+          hop("reply")
         )
       ),
     },
@@ -762,10 +714,7 @@ export default defineLesson({
           hop("read"),
           hop("write", "answer"),
           hop("return", "answer"),
-          hop("reply"),
-          hop("othercalendar"),
-          hop("othertracker"),
-          hop("otherfiles")
+          hop("reply")
         )
       ),
     },

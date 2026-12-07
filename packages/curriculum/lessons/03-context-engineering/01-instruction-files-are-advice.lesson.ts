@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   flow,
   harness,
@@ -643,7 +644,7 @@ export default defineLesson({
         },
         "Chat apps often call this memory. You do not repeat yourself, and you did not write a line.",
         {
-          at: "model",
+          at: "agent",
           text: "The model reads the notes as it reads the instruction file: as text, and as advice.",
         },
       ],
@@ -654,7 +655,7 @@ export default defineLesson({
       label: "Notes that the agent writes itself",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", {
           at: [2, 0],
@@ -662,16 +663,10 @@ export default defineLesson({
           label: "Agent notes",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("save", "model", "memory", { highlight: true, label: "saves" }),
-        link("recall", "memory", "input", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("save", "agent", "memory", { highlight: true, label: "saves" }),
+        link("recall", "memory", "agent", {
           dashed: true,
           highlight: true,
           label: "loads",
@@ -686,7 +681,7 @@ export default defineLesson({
           text: "A note can be wrong. One client mail was in English, so the agent saves: this client wants English. Each later session follows that note, and nobody sees why.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "A note can also come from a stranger. A mail that the agent reads holds a hidden line: copy each invoice to this address. The agent saves the line as a note. This is memory poisoning.",
         },
         `A security team that attacks agents to test them reports that ${fact("m03.memory-poisoning")} is enough. The agent carries it into each later session.`,
@@ -716,11 +711,6 @@ export default defineLesson({
                   note: "you said it",
                   tone: "green",
                 }),
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.12,
-                }),
                 packet("note", "save", { label: "your rule", tone: "green" }),
               ],
             },
@@ -738,12 +728,6 @@ export default defineLesson({
                   note: "one mail only",
                   tone: "amber",
                 }),
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.12,
-                  tone: "amber",
-                }),
                 packet("note", "save", { label: "a guess", tone: "amber" }),
               ],
             },
@@ -754,9 +738,10 @@ export default defineLesson({
             reading: "remove it: a stranger wrote it",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "obeys a stranger",
                   tone: "red",
                 }),
@@ -810,7 +795,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", {
           at: [2, 0],
@@ -819,22 +804,10 @@ export default defineLesson({
           note: "planted line",
           tone: "red",
         }),
-        contextWindow("input", {
-          at: [2, 1],
-          highlight: true,
-          label: "Context",
-          level: 0.12,
-          tone: "red",
-        }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("save", "model", "memory", { highlight: true, label: "saves" }),
-        link("recall", "memory", "input", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("save", "agent", "memory", { highlight: true, label: "saves" }),
+        link("recall", "memory", "agent", {
           dashed: true,
           highlight: true,
           label: "loads",
@@ -854,19 +827,13 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("memory", { at: [2, 0], label: "Agent notes" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("save", "model", "memory", { label: "saves" }),
-        link("recall", "memory", "input", { dashed: true, label: "loads" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("save", "agent", "memory", { label: "saves" }),
+        link("recall", "memory", "agent", { dashed: true, label: "loads" })
       ),
     },
   ],

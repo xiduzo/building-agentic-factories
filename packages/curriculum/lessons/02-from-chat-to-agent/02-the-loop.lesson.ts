@@ -620,48 +620,6 @@ export default defineLesson({
     },
     {
       body: [
-        "From now on, the course draws an agent as one block. The block is the harness, smaller, with the model on its loop. The toolbox on the lid holds its tools.",
-        {
-          at: "agent",
-          text: "The context, the tools and the guardrails are still in the harness. When a lesson must show them, it opens the block again.",
-        },
-        "One harness program can run many agents. Each agent has its own task, its own instructions and its own context.",
-      ],
-      callout:
-        "An agent is a model and a harness. The model decides each step. The harness loops, runs the tools and keeps the context.",
-      chapter: "insight",
-      id: "one-block-for-an-agent",
-      label: "One block for an agent",
-      scene: scene(
-        human("you", { at: [0, 1] }),
-        agent("agent", {
-          at: [2, 1],
-          highlight: true,
-          label: "Agent",
-          note: "harness and model",
-        }),
-        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
-        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
-        link("ask", "you", "agent", { label: "ask" }),
-        link("run", "agent", "calendar", { label: "runs" }),
-        link("result", "calendar", "agent", { label: "result" }),
-        link("book", "agent", "rooms", { label: "runs" }),
-        link("found", "rooms", "agent", { label: "result" }),
-        link("reply", "agent", "you", { label: "answer" }),
-        flow(
-          hop("ask"),
-          hop("run", "read"),
-          hop("result"),
-          hop("book", "find"),
-          hop("found"),
-          hop("book", "book"),
-          hop("found"),
-          hop("reply")
-        )
-      ),
-    },
-    {
-      body: [
         {
           at: "harness",
           text: "Every turn sends everything again, plus the new result. The context grows with each step, and the cost grows too.",
@@ -780,6 +738,48 @@ export default defineLesson({
     },
     {
       body: [
+        "From now on, the course draws an agent as one block. The block is the harness, smaller, with the model on its loop. The toolbox on the lid holds its tools.",
+        {
+          at: "agent",
+          text: "The context, the tools and the guardrails are still in the harness. When a lesson must show them, it opens the block again.",
+        },
+        "One harness program can run many agents. Each agent has its own task, its own instructions and its own context.",
+      ],
+      callout:
+        "An agent is a model and a harness. The model decides each step. The harness loops, runs the tools and keeps the context.",
+      chapter: "insight",
+      id: "one-block-for-an-agent",
+      label: "One block for an agent",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        agent("agent", {
+          at: [2, 1],
+          highlight: true,
+          label: "Agent",
+          note: "harness and model",
+        }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
+        tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("run", "agent", "calendar", { label: "runs" }),
+        link("result", "calendar", "agent", { label: "result" }),
+        link("book", "agent", "rooms", { label: "runs" }),
+        link("found", "rooms", "agent", { label: "result" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        flow(
+          hop("ask"),
+          hop("run", "read"),
+          hop("result"),
+          hop("book", "find"),
+          hop("found"),
+          hop("book", "book"),
+          hop("found"),
+          hop("reply")
+        )
+      ),
+    },
+    {
+      body: [
         "An agent is a model and a harness. The harness gives the model tools and a loop: it calls the model again after every tool result.",
         "The model chooses each step. Thus an agent can do work that nobody wrote as a script.",
         "Each turn costs more than the turn before, and the model decides when to stop. Both need a limit from outside.",
@@ -790,34 +790,23 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [2, 1], label: "Agent" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "again" }),
-        link("return", "model", "harness", { label: "reply" }),
-        link("run", "harness", "calendar", { label: "runs" }),
-        link("result", "calendar", "harness", { label: "result" }),
-        link("book", "harness", "rooms", { label: "runs" }),
-        link("found", "rooms", "harness", { label: "result" }),
-        link("reply", "harness", "you", { label: "answer" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("run", "agent", "calendar", { label: "runs" }),
+        link("result", "calendar", "agent", { label: "result" }),
+        link("book", "agent", "rooms", { label: "runs" }),
+        link("found", "rooms", "agent", { label: "result" }),
+        link("reply", "agent", "you", { label: "answer" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("return", "request"),
           hop("run", "read"),
           hop("result"),
-          hop("call", "again"),
-          hop("return", "request"),
           hop("book", "find"),
           hop("found"),
-          hop("call", "again"),
-          hop("return", "request"),
           hop("book", "book"),
           hop("found"),
-          hop("call", "again"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),

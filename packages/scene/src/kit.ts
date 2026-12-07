@@ -173,7 +173,8 @@ export const station = nodeKind({
 /**
  * A hard check: code that passes or fails work, the same way every time,
  * such as lint, a type check or a test. Nothing it checks for gets past,
- * but it can check only what code can test.
+ * but it can check only what code can test. It is drawn as a verdict
+ * station with a script on its seat; `block` names another decider.
  */
 export const check = nodeKind({
   block: "press",
@@ -185,7 +186,9 @@ export const check = nodeKind({
 });
 /**
  * A judge: a model that reads work and passes or fails it. It covers what
- * code cannot test, and it can be wrong.
+ * code cannot test, and it can be wrong. It is drawn as the same verdict
+ * station as a check, with a model on its seat; `block` names another
+ * decider, such as `person`.
  */
 export const judge = nodeKind({
   block: "judge",
@@ -202,7 +205,7 @@ export const judge = nodeKind({
  */
 export const guardrail = nodeKind({
   block: "rail",
-  glyph: "M3 9h18M3 14h18M6 6v13M12 6v13M18 6v13",
+  glyph: "M6 3h12v18H6zM10 7h4v10h-4zM10 7h4v4h-4z",
   label: "Guardrail",
   name: "guardrail",
   shape: "diamond",
@@ -311,8 +314,12 @@ export const packet = (
   type: "packet",
 });
 
-/** One message of a flow: work on a link, with a name of its own or the link's. */
-export const hop = (on: string, label = ""): Hop => ({ label, on });
+/**
+ * One message of a flow: work on a link, with a name of its own or the link's.
+ * Give it the tone "red" when the message is a negative outcome.
+ */
+export const hop = (on: string, label = "", tone?: Tone): Hop =>
+  tone === undefined ? { label, on } : { label, on, tone };
 
 /**
  * The flow of a scene, written out message by message. Use it when a link

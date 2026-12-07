@@ -1,4 +1,5 @@
 import { alter, check } from "@factories/scene/build";
+import type { Scene } from "@factories/scene/model";
 import type { FactRegistry } from "./facts.ts";
 import { factIdsIn, withoutFacts } from "./facts.ts";
 import type {
@@ -723,6 +724,55 @@ const checkProblems = (step: Step): string[] =>
     return [];
   });
 
+/** The kinds that keep what a part writes to them, and send no answer. */
+const KEEPS: ReadonlySet<string> = new Set(["repository", "window"]);
+
+/**
+ * A written flow shows every message. Each message starts at the part where
+ * the last one arrived. Three messages may start elsewhere: one that brings
+ * more to the part that holds the work, the first message of a part the flow
+ * did not touch yet, and the next message of a part that wrote to a context
+ * or a repository, which send no answer. Any other jump hides a message: a
+ * request with no result, or a result that no part asked for.
+ */
+const flowGaps = (scene: Scene): string[] => {
+  const links = new Map(
+    scene.links.filter((link) => !link.dashed).map((link) => [link.id, link])
+  );
+  const kinds = new Map(scene.nodes.map((node) => [node.id, node.kind]));
+  const hops = scene.flow.flatMap((hop) => {
+    const link = links.get(hop.on);
+    return link === undefined ? [] : [link];
+  });
+  const touched = new Set<string>();
+  const gaps: string[] = [];
+  for (const [at, next] of hops.entries()) {
+    const last = hops[at - 1];
+    if (last !== undefined) {
+      const follows = next.from === last.to || next.to === last.to;
+      const afterWrite =
+        next.from === last.from && KEEPS.has(kinds.get(last.to) ?? "");
+      if (!(follows || afterWrite) && touched.has(next.from)) {
+        gaps.push(
+          `the flow goes from "${last.id}" (${last.from} to ${last.to}) to "${next.id}" (${next.from} to ${next.to}), and no message leaves "${last.to}" between them`
+        );
+      }
+    }
+    touched.add(next.from).add(next.to);
+  }
+  return gaps;
+};
+
+const flowProblems = (step: Step): string[] => [
+  ...flowGaps(step.scene).map((gap) => `step "${step.id}": ${gap}`),
+  ...(step.lever === undefined ? [] : sceneChangesOf(step.lever)).flatMap(
+    (change) =>
+      flowGaps(alter(step.scene, change)).map(
+        (gap) => `step "${step.id}", a lever change: ${gap}`
+      )
+  ),
+];
+
 const duplicateStepIds = (lesson: Lesson): string[] => {
   const seen = new Set<string>();
   const problems: string[] = [];
@@ -766,6 +816,7 @@ export const lessonProblems = (
       ...agentModelProblems(step),
       ...harnessProblems(step),
       ...checkProblems(step),
+      ...flowProblems(step),
       ...noteProblems(step),
       ...check(step.scene).map((problem) => `step "${step.id}": ${problem}`)
     );

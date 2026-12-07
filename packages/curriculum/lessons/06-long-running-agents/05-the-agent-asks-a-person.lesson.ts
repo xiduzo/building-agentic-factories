@@ -265,7 +265,8 @@ export default defineLesson({
                   hop("writes"),
                   hop("q"),
                   hop("send"),
-                  hop("reply")
+                  hop("reply"),
+                  hop("back")
                 ),
               ],
             },
@@ -298,6 +299,7 @@ export default defineLesson({
                   hop("q"),
                   hop("send"),
                   hop("reply"),
+                  hop("back"),
                   hop("take", "again")
                 ),
               ],
@@ -329,11 +331,10 @@ export default defineLesson({
                   hop("read"),
                   hop("writes"),
                   hop("q"),
-                  hop("send"),
                   hop("save"),
+                  hop("back", "waits"),
                   hop("take", "again"),
-                  hop("ret"),
-                  hop("reply")
+                  hop("ret")
                 ),
               ],
             },
@@ -394,6 +395,7 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { highlight: true, label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
+        link("back", "ask", "agent", { label: "answer" }),
         link("resume", "state", "agent", { label: "continues" }),
         packet("answer", "reply", { label: "answer", tone: "green" }),
         flow(
@@ -401,9 +403,10 @@ export default defineLesson({
           hop("read"),
           hop("writes"),
           hop("q"),
-          hop("send"),
           hop("save"),
+          hop("send"),
           hop("reply"),
+          hop("back"),
           hop("resume"),
           hop("ret")
         )
@@ -538,6 +541,7 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
+        link("back", "ask", "agent", { label: "answer" }),
         link("resume", "state", "agent", { label: "continues" }),
         flow(
           hop("rule"),
@@ -545,9 +549,10 @@ export default defineLesson({
           hop("read"),
           hop("writes"),
           hop("q"),
-          hop("send"),
           hop("save"),
+          hop("send"),
           hop("reply"),
+          hop("back"),
           hop("resume"),
           hop("ret")
         )
@@ -720,6 +725,7 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { highlight: true, label: "answer" }),
+        link("back", "ask", "agent", { label: "answer" }),
         link("resume", "state", "agent", {
           highlight: true,
           label: "continues",
@@ -731,9 +737,10 @@ export default defineLesson({
           hop("read"),
           hop("writes"),
           hop("q"),
-          hop("send"),
           hop("save"),
+          hop("send"),
           hop("reply"),
+          hop("back"),
           hop("resume"),
           hop("ret")
         )
@@ -932,6 +939,7 @@ export default defineLesson({
         link("send", "ask", "person", { highlight: true, label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
+        link("back", "ask", "agent", { label: "answer" }),
         link("resume", "state", "agent", { label: "continues" }),
         packet("many", "send", {
           label: "question after question",
@@ -943,9 +951,10 @@ export default defineLesson({
           hop("read"),
           hop("writes"),
           hop("q"),
-          hop("send"),
           hop("save"),
+          hop("send"),
           hop("reply"),
+          hop("back"),
           hop("resume"),
           hop("ret")
         )
@@ -980,6 +989,7 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
+        link("back", "ask", "agent", { label: "answer" }),
         link("resume", "state", "agent", { label: "continues" }),
         flow(
           hop("rule"),
@@ -987,9 +997,10 @@ export default defineLesson({
           hop("read"),
           hop("writes"),
           hop("q"),
-          hop("send"),
           hop("save"),
+          hop("send"),
           hop("reply"),
+          hop("back"),
           hop("resume"),
           hop("ret")
         )

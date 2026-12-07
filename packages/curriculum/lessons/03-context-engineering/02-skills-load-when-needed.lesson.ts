@@ -1,5 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
+  agent,
   contextWindow,
   harness,
   human,
@@ -76,20 +77,14 @@ export default defineLesson({
       label: "All the know-how in one file",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", {
           at: [1, 0],
           label: "Instruction file",
           note: "three procedures",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.45 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" })
       ),
     },
     {
@@ -468,7 +463,7 @@ export default defineLesson({
           text: "The one-line description decides when the model asks for the skill. With a vague line, the model frequently does not ask for it, or it asks for the wrong one. A person can still call a skill by its name.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "A skill is still advice, as the instruction file is. The model reads it and can skip parts of it. A skill changes the odds, but it stops nothing.",
         },
         "A skill from a different person holds their instructions, and possibly their programs. These run in your agent. Read the skill first.",
@@ -491,9 +486,10 @@ export default defineLesson({
             reading: "no match, and the skill stays on the shelf",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "no match",
                   tone: "red",
                 }),
@@ -506,9 +502,10 @@ export default defineLesson({
             reading: "no match, and the skill stays on the shelf",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "no match",
                   tone: "red",
                 }),
@@ -529,21 +526,17 @@ export default defineLesson({
                   note: "clear line",
                   tone: "green",
                 }),
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.2,
-                }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "a match",
                   tone: "green",
                 }),
                 packet("skill", "list", { label: "report", tone: "green" }),
               ],
             },
-            spot: ["skills", "input"],
+            spot: ["skills", "agent"],
           },
         ],
         outcome: "The model sees",
@@ -581,7 +574,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", {
+          at: [1, 1],
+          highlight: true,
+          note: "no match",
+          label: "Agent",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", {
           at: [2, 0],
@@ -591,15 +589,9 @@ export default defineLesson({
           note: "vague line",
           tone: "red",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),
-        model("model", { at: [3, 1], highlight: true, note: "no match" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("list", "skills", "input", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("list", "skills", "agent", {
           dashed: true,
           label: "descriptions",
         }),
@@ -619,18 +611,12 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("list", "skills", "input", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("list", "skills", "agent", {
           dashed: true,
           label: "descriptions",
         })
