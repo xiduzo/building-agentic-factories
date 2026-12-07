@@ -149,12 +149,20 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   factory: a ticket system, a bank. A `machine` is a computer; a `sandbox`
   is a closed place. A `tool` is an action: the stage draws the object it
   acts on, picked out of a small toolbox beside it, and the block it names
-  is that object. The harness block is one cabinet with three bays
-  on its front, one for each part it holds: the tools (a latch), the context
-  (a bar that fills while the flow plays, as the tray does) and the history
-  (saved lines), with a turning loop on its lid. The agent block is that
+  is that object. The harness block is one cabinet of layers,
+  one for each thing it keeps: the history (saved lines) and, on it, the
+  context (a bar that fills while the flow plays, as the tray does). The
+  tools are not a layer: a hammer, a spanner and a screwdriver hang from a rail on the side wall of the cabinet.
+  A turning loop is on its lid. The agent block is that
   same cabinet with one more layer on it: the body and the black lid of the
-  model, with the loop around its star.
+  model, with the loop around its star, and the two settings of the model
+  on the side of that layer, drawn as on a setting part: a slider and a
+  knob. The model block has the same slider and knob on its side.
+  A part names the `core` block for a
+  model alone: the course draws the model so until the step of
+  `dials-and-shapes` in which both settings are set. Before that step a
+  setting stands beside the model as a part; from that step on the
+  settings are on the model and no `setting` part stands in a scene.
 - A `View` holds the theme, the projection (isometric or flat) and the
   extent: the grid area of all scenes of a lesson, so every frame fits one
   box. The projection and the theme are arguments. No colour,
@@ -169,7 +177,7 @@ frame. When the learner asks for reduced motion, it shows the last frame at
 once.
 
 - **A part is drawn as a block.** A block is one isometric object: a figure
-  for a person, a black block for the model, a cabinet of bays for a
+  for a person, a black block for the model, a cabinet of layers for a
   harness, a tray that fills for the context window, a press that stamps a
   verdict for a check (a judge has a model on its column), a low rail for
   a guardrail, a drum for stored state. Every kind has a block of its own, so a reader tells the

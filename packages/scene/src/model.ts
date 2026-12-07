@@ -20,6 +20,7 @@ export type Block =
   | "checklist"
   | "console"
   | "controls"
+  | "core"
   | "crew"
   | "drum"
   | "envelope"

@@ -92,7 +92,7 @@ export default defineLesson({
           note: "handbook",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
@@ -131,7 +131,7 @@ export default defineLesson({
           note: "handbook",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.34 }),
-        model("model", { at: [3, 1], note: "reads it all" }),
+        model("model", { at: [3, 1], block: "core", note: "reads it all" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
@@ -199,7 +199,7 @@ export default defineLesson({
           note: "handbook",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         repository("cache", {
           at: [3, 0],
           highlight: true,
@@ -246,7 +246,11 @@ export default defineLesson({
             reading: "the full price",
             scene: {
               put: [
-                model("model", { at: [3, 1], note: "reads it all" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "reads it all",
+                }),
                 repository("cache", {
                   at: [3, 0],
                   label: "Cache",
@@ -282,7 +286,11 @@ export default defineLesson({
             reading: "the full price again",
             scene: {
               put: [
-                model("model", { at: [3, 1], note: "reads it all" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "reads it all",
+                }),
                 repository("cache", {
                   at: [3, 0],
                   highlight: true,
@@ -320,7 +328,12 @@ export default defineLesson({
           note: "handbook",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.31 }),
-        model("model", { at: [3, 1], highlight: true, note: "only the new" }),
+        model("model", {
+          at: [3, 1],
+          block: "core",
+          highlight: true,
+          note: "only the new",
+        }),
         repository("cache", { at: [3, 0], label: "Cache", tone: "green" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
@@ -368,7 +381,7 @@ export default defineLesson({
               highlight: true,
               label: "Date and time",
             }),
-            model("model", { at: [3, 1] }),
+            model("model", { at: [3, 1], block: "core" }),
             repository("cache", { at: [3, 0], label: "Cache" }),
             link("top", "time", "start", {
               highlight: true,
@@ -409,7 +422,7 @@ export default defineLesson({
           tone: "red",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.35 }),
-        model("model", { at: [3, 1], note: "reads it all" }),
+        model("model", { at: [3, 1], block: "core", note: "reads it all" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
@@ -479,7 +492,7 @@ export default defineLesson({
           tone: "green",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.35 }),
-        model("model", { at: [3, 1], note: "only the new" }),
+        model("model", { at: [3, 1], block: "core", note: "only the new" }),
         repository("cache", {
           note: "match",
           at: [3, 0],
@@ -584,7 +597,11 @@ export default defineLesson({
                   note: "match",
                   tone: "green",
                 }),
-                model("model", { at: [3, 1], note: "only the new" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "only the new",
+                }),
                 link("keep", "model", "cache", { label: "keeps" }),
                 link("reuse", "cache", "model", {
                   highlight: true,
@@ -626,7 +643,7 @@ export default defineLesson({
           note: "changed",
           tone: "amber",
         }),
-        model("model", { at: [3, 1], note: "reads it all" }),
+        model("model", { at: [3, 1], block: "core", note: "reads it all" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
@@ -696,7 +713,7 @@ export default defineLesson({
         }),
         instructions("time", { at: [0, 0], label: "Date and time" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.31 }),
-        model("model", { at: [3, 1], note: "thinks too long" }),
+        model("model", { at: [3, 1], block: "core", note: "thinks too long" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),
@@ -736,7 +753,7 @@ export default defineLesson({
         }),
         instructions("time", { at: [0, 0], label: "Date and time" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.31 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         repository("cache", { at: [3, 0], label: "Cache" }),
         link("ask", "you", "app", { label: "ask" }),
         link("save", "app", "history", { label: "save" }),

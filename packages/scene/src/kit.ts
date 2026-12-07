@@ -66,7 +66,11 @@ export const human = nodeKind({
   shape: "pill",
   tone: "amber",
 });
-/** A language model: text in, text out. */
+/**
+ * A language model: text in, text out. Its block shows the two settings of
+ * a call on it. A part names the `core` block for a model alone, until the
+ * course has shown those settings.
+ */
 export const model = nodeKind({
   block: "model",
   glyph: "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",

@@ -374,6 +374,17 @@ body {
   stroke-width: var(--ik-weight-fine);
   vector-effect: non-scaling-stroke;
 }
+/* A knob that stands out of a wall: its round wall, and the line around it. */
+.ik-plate .fig-stud {
+  fill: none;
+  stroke: var(--ik-side);
+  stroke-linecap: round;
+}
+.ik-plate .fig-stud-edge {
+  fill: none;
+  stroke: var(--ik-line);
+  stroke-linecap: round;
+}
 .ik-plate .fig-led {
   fill: var(--signal);
   stroke: none;
@@ -563,6 +574,13 @@ body {
   .ik-plate .fig-part.hit .fig-slide {
     animation: fig-slide 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
   }
+  /* A grip on a side wall goes along its track; a knob turns. */
+  .ik-plate .fig-part.hit .fig-slide-wall {
+    animation: fig-slide-wall 800ms cubic-bezier(0.3, 1.2, 0.5, 1) both;
+  }
+  .ik-plate .fig-part.hit .fig-twist {
+    animation: fig-twist 800ms ease-in-out both;
+  }
   .ik-plate .fig-part.hit .fig-shake {
     animation: fig-shake 480ms ease-in-out both;
   }
@@ -639,6 +657,24 @@ body {
   }
   45% {
     transform: translate(6px, 3px);
+  }
+}
+@keyframes fig-slide-wall {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(6px, -3.5px);
+  }
+}
+@keyframes fig-twist {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(150deg);
   }
 }
 @keyframes fig-shake {

@@ -138,3 +138,37 @@ export const tick = (x: number, y: number, size: number): ReactNode =>
 /** A cross: this did not pass. */
 export const cross = (x: number, y: number, size: number): ReactNode =>
   stroke(`M${x} ${y}l${size} ${size}M${x + size} ${y}l${-size} ${size}`);
+
+/**
+ * A round knob that stands out of the side of a box, as a short cylinder.
+ * On the side of a box, the way out of the wall is to the right and down
+ * by the same amount, so the wall of the knob is one thick line that way.
+ * The mark on the knob turns while work reaches the part.
+ */
+export const stud = (
+  x: number,
+  y: number,
+  r: number,
+  out: number
+): ReactNode => (
+  <g key={`stud-${x}-${y}`}>
+    <path
+      className="fig-stud-edge"
+      d={`M${x} ${y}l${out} ${out}`}
+      style={{ strokeWidth: r * 2 + 1 }}
+    />
+    <path
+      className="fig-stud"
+      d={`M${x} ${y}l${out} ${out}`}
+      style={{ strokeWidth: r * 2 }}
+    />
+    <circle className="ik-face" cx={x + out} cy={y + out} r={r} />
+    <circle className="ik-edge" cx={x + out} cy={y + out} r={r} />
+    <g
+      className="fig-twist"
+      style={{ transformOrigin: `${x + out}px ${y + out}px` }}
+    >
+      <path className="ik-line" d={`M${x + out} ${y + out}v${-r * 0.7}`} />
+    </g>
+  </g>
+);

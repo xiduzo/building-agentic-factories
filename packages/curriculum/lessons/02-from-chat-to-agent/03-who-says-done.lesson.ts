@@ -244,6 +244,10 @@ export default defineLesson({
         link("run", "harness", "orders", { label: "runs" }),
         link("result", "orders", "harness", { label: "result" }),
         link("goal", "harness", "second", { highlight: true, label: "asks" }),
+        link("verdict", "second", "harness", {
+          highlight: true,
+          label: "verdict",
+        }),
         flow(
           hop("ask"),
           hop("call", "call"),
@@ -253,6 +257,15 @@ export default defineLesson({
           hop("call", "again"),
           hop("return", "done"),
           hop("goal"),
+          hop("verdict", "not yet"),
+          hop("call", "again"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "done"),
+          hop("goal"),
+          hop("verdict", "goal met"),
           hop("reply")
         )
       ),

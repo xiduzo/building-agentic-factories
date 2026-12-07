@@ -1,6 +1,16 @@
 import type { Block } from "@factories/scene/model";
 import type { ReactNode } from "react";
-import { area, cross, grid, lamps, ring, rules, stroke, tick } from "./details";
+import {
+  area,
+  cross,
+  grid,
+  lamps,
+  ring,
+  rules,
+  stroke,
+  stud,
+  tick,
+} from "./details";
 import type { Faces, Solid } from "./solids";
 
 /**
@@ -174,46 +184,90 @@ const small = (
   type: "small",
 });
 
-/** The three bays on the front of a harness, in a face of 66 by 48. */
-const bays = (site: Site): ReactNode[] => {
+/** How high one layer of the cabinet is: the history, and the context. */
+const LAYER = (RACK_HEIGHT - 4) / 2;
+
+/** The history: lines that were saved, as in the ledger. */
+const historyFront = (): ReactNode[] => [
+  area(6, 6, 54, 12, "ik-well"),
+  rules(11, 9, 44, 3, 3, "fig-fine"),
+];
+
+/** The context: the bar that fills, as in the tray. `level` is how full. */
+const contextFront = (site: Site): ReactNode[] => {
   const level = Math.min(1, Math.max(0, site.level));
   return [
-    // The tools: the latch of the toolbox.
-    area(6, 5, 54, 12, "ik-well"),
-    moving("fig-nod", "latch", area(29, 8, 8, 6, "fig-plate")),
-    // The context: the bar that fills, as in the tray. `level` is how full.
-    area(6, 20, 54, 12, "ik-well"),
+    area(6, 6, 54, 12, "ik-well"),
     <rect
       className="fig-level"
       height={8}
       key="context"
       width={50 * level}
       x={8}
-      y={22}
+      y={8}
     />,
-    // The history: lines that were saved, as in the ledger.
-    area(6, 35, 54, 12, "ik-well"),
-    rules(11, 38, 44, 3, 3, "fig-fine"),
   ];
 };
 
-/** The cabinet of a harness: a foot and a body with the three bays. */
-const cabinet = (site: Site): Solid[] => [
-  box(site, 74, 62, 4),
+/** Where the tools hang: just off the side wall of the cabinet. */
+const HUNG_X = 35.5;
+/** How thick a hung tool is, and how high the rail is that holds them. */
+const HUNG_THICK = 4;
+const RAIL_Z = 43;
+
+/** One piece of a hung tool: `d` wide along the wall, from `z` up by `h`. */
+const hung = (
+  site: Site,
+  y: number,
+  d: number,
+  z: number,
+  h: number,
+  order: number
+): Solid =>
   box(
     site,
-    66,
-    54,
-    RACK_HEIGHT - 4,
-    { z: 4 },
-    { front: bays(site), side: rules(8, 10, 38, 4, 8) }
-  ),
+    HUNG_THICK,
+    d,
+    h,
+    { x: HUNG_X, y, z },
+    {},
+    motion("fig-nod", order)
+  );
+
+/**
+ * The tools: a hammer, a spanner and a screwdriver that hang from a rail
+ * on the side wall of the cabinet. They are not a layer: the harness holds
+ * the tools beside the things it keeps.
+ */
+const hungTools = (site: Site): Solid[] => [
+  box(site, 3, 48, 3, { x: 34.5, z: RAIL_Z }),
+  // The hammer: a handle under a wide head.
+  hung(site, -16, 4, 15, 20, 0),
+  hung(site, -16, 13, 35, 7, 0),
+  // The spanner: a shaft with a jaw at each end.
+  hung(site, 0, 4, 20, 17, 1),
+  hung(site, 0, 9, 14, 6, 1),
+  hung(site, 0, 9, 37, 6, 1),
+  // The screwdriver: a thin blade under a thick grip.
+  hung(site, 16, 2, 14, 16, 2),
+  hung(site, 16, 7, 30, 12, 2),
 ];
 
 /**
- * A harness: one cabinet with three bays and the loop on its lid. Each bay
- * is a part that the harness holds: the tools, the context and the
- * history. The loop is empty: a harness alone has no model.
+ * The cabinet of a harness: a foot, a layer for the history and a layer
+ * for the context on it, and the tools on its side.
+ */
+const cabinet = (site: Site): Solid[] => [
+  box(site, 74, 62, 4),
+  box(site, 66, 54, LAYER, { z: 4 }, { front: historyFront() }),
+  box(site, 66, 54, LAYER, { z: 4 + LAYER }, { front: contextFront(site) }),
+  ...hungTools(site),
+];
+
+/**
+ * A harness: one cabinet with the loop on its lid. Each layer is a thing
+ * that the harness keeps: the history, and the context on it. The tools
+ * hang on its side. The loop is empty: a harness alone has no model.
  */
 const harnessOf = (site: Site): Solid[] => [
   ...cabinet(site),
@@ -233,11 +287,65 @@ const harnessOf = (site: Site): Solid[] => [
   ),
 ];
 
+/** Where the two settings of a model are on the side of its body. */
+interface Settings {
+  /** The centre of the knob, its radius and how far it stands out. */
+  readonly knob: readonly [u: number, v: number, r: number, out: number];
+  /** The start of the track of the slider, and its length. */
+  readonly track: readonly [u: number, v: number, length: number];
+}
+
+/**
+ * The settings of a model, drawn on the side of its body as they are on a
+ * setting part: the track of a slider, filled to the middle, and a knob
+ * that stands out of the wall.
+ */
+const settingMarks = ({ knob, track }: Settings): ReactNode[] => {
+  const [u, v, length] = track;
+  return [
+    stroke(`M${u} ${v}h${length}`),
+    area(u, v - 1.5, length / 2, 3, "fig-level"),
+    stud(...knob),
+  ];
+};
+
+/**
+ * The grip of the slider: a small box that stands out of the side wall, at
+ * the middle of the track. `w`, `d` and `top` are of the body it is on.
+ */
+const sliderGrip = (
+  site: Site,
+  body: { readonly d: number; readonly top: number; readonly w: number },
+  { track }: Settings,
+  place: Place = {}
+): Solid => {
+  const [u, v, length] = track;
+  const tall = Math.min(9, length / 3);
+  return box(
+    site,
+    3,
+    5,
+    tall,
+    {
+      x: (place.x ?? 0) + body.w / 2 + 1.5,
+      y: (place.y ?? 0) + body.d / 2 - (u + length / 2),
+      z: body.top - v - tall / 2,
+    },
+    {},
+    "fig-slide-wall"
+  );
+};
+
+/** The settings on the model layer of an agent, in a side of 54 by 18. */
+const LAYER_SETTINGS: Settings = { knob: [40, 8, 4.5, 3], track: [7, 10, 20] };
+/** The settings on the model block, in a side of 64 by 58. */
+const MODEL_SETTINGS: Settings = { knob: [48, 28, 7, 4], track: [9, 32, 26] };
+
 /**
  * An agent: a harness with a model in it. The model is one more layer of
  * the cabinet, as wide as the cabinet: the sealed body and the black lid
- * of the model block, with its star. The loop of the harness turns on that
- * lid, around the star.
+ * of the model block, with its star, and its two settings on its side. The
+ * loop of the harness turns on that lid, around the star.
  */
 const agentOf = (site: Site): Solid[] => [
   ...cabinet(site),
@@ -249,7 +357,7 @@ const agentOf = (site: Site): Solid[] => [
     { z: RACK_HEIGHT },
     {
       front: rules(0, 6, 66, 1, 0, "ik-line"),
-      side: rules(0, 6, 54, 1, 0, "ik-line"),
+      side: settingMarks(LAYER_SETTINGS),
       top: [
         <g key="loop" transform="translate(4 4) scale(0.9355 0.742)">
           <g className="fig-turn">{stroke(LOOP, "fig-cut")}</g>
@@ -260,6 +368,11 @@ const agentOf = (site: Site): Solid[] => [
       ],
     },
     "solid"
+  ),
+  sliderGrip(
+    site,
+    { d: 54, top: RACK_HEIGHT + MODEL_LAYER, w: 66 },
+    LAYER_SETTINGS
   ),
 ];
 
@@ -335,7 +448,7 @@ const judgeOf = (site: Site): Solid[] => [
   verdict(site),
   small(
     site,
-    "model",
+    "core",
     JUDGE_MODEL,
     { ...CARD_AT, z: (CARD_AT.z ?? 0) + JUDGE_HANG },
     motion("fig-nod")
@@ -401,7 +514,8 @@ const pickedTool = (site: Site, held: Block): Solid[] => [
 type Draw = (site: Site) => Solid[];
 
 const BLOCKS: Readonly<Record<Block, Draw>> = {
-  // A harness with a model in it: the cabinet with a model layer on it.
+  // A harness with a model in it: the cabinet with a model layer on it,
+  // and the settings of the model on the side of that layer.
   agent: (site) => agentOf(site),
 
   // A leaf of days on a foot, with today marked.
@@ -463,8 +577,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     box(site, 46, 18, 3, { y: 15, z: 5 }, { top: grid(3, 3, 40, 12, 8, 3) }),
   ],
 
-  // A setting: a panel with a slider and a knob. `level` is where the
-  // slider stands. Nothing on it is text: a setting is a value, not advice.
+  // A setting: a panel with a slider and a knob that turns. `level` is
+  // where the slider stands. Nothing on it is text: a setting is a value, not advice.
   controls: (site) => {
     const travel = 40;
     const at = Math.min(1, Math.max(0, site.level)) * travel;
@@ -490,9 +604,9 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       box(site, 7, 12, 6, { x: -30 + at, y: -12, z: 16 }, {}, "fig-slide"),
       {
         at: [site.cx + 25, site.cy + 2, PAD_HEIGHT + 16],
-        className: motion("fig-nod", 1),
         h: 7,
-        inset: 0.45,
+        inset: 0,
+        mark: true,
         r: 10,
         rings: 0,
         rTop: 10,
@@ -500,6 +614,31 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       },
     ];
   },
+
+  // The model alone: a sealed block with a black lid. Text in, text out.
+  // The course draws it until a lesson shows the settings of a call.
+  core: (site) => [
+    box(
+      site,
+      64,
+      64,
+      58,
+      {},
+      {
+        front: [
+          rules(0, 10, 64, 1, 0, "ik-line"),
+          area(22, 30, 20, 4, "ik-well"),
+        ],
+        side: rules(0, 10, 64, 1, 0, "ik-line"),
+        top: (
+          <g transform="translate(14 14) scale(1.5)">
+            <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
+          </g>
+        ),
+      },
+      "solid"
+    ),
+  ],
 
   // Several agents at work.
   crew: (site) =>
@@ -646,7 +785,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     box(site, 18, 18, 8, { x: 10, y: 11, z: 14 }, {}, motion("fig-slide")),
   ],
 
-  // The model: a sealed block with a black lid. Text in, text out.
+  // The model with its settings: the sealed block with a black lid, and
+  // on its side a slider and a knob, as on a setting part.
   model: (site) => [
     box(
       site,
@@ -659,7 +799,10 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
           rules(0, 10, 64, 1, 0, "ik-line"),
           area(22, 30, 20, 4, "ik-well"),
         ],
-        side: rules(0, 10, 64, 1, 0, "ik-line"),
+        side: [
+          rules(0, 10, 64, 1, 0, "ik-line"),
+          ...settingMarks(MODEL_SETTINGS),
+        ],
         top: (
           <g transform="translate(14 14) scale(1.5)">
             <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
@@ -668,6 +811,7 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
       },
       "solid"
     ),
+    sliderGrip(site, { d: 64, top: 58, w: 64 }, MODEL_SETTINGS),
   ],
 
   // What gets built: a page with a bar, a picture and two cards.
@@ -736,8 +880,8 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     ];
   },
 
-  // The program around the model: a cabinet with a bay each for the tools,
-  // the context and the history, and the loop on its lid.
+  // The program around the model: a cabinet with a layer each for the
+  // history and the context, the tools on its side and the loop on its lid.
   rack: (site) => harnessOf(site),
 
   // A rule applied before an action: a low rail around where the agent acts.

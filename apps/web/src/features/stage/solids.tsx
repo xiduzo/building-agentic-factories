@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Box3, Vec3 } from "react-isokit";
-import { Box, project } from "react-isokit";
+import { Box, project, top } from "react-isokit";
 
 /**
  * The solids: the few shapes every block is built from. A block is a list
@@ -34,6 +34,8 @@ export type Solid =
       readonly h: number;
       /** A smaller circle on the lid, as a share of the lid. 0 for none. */
       readonly inset: number;
+      /** A line on the lid that turns while work reaches the part: a knob. */
+      readonly mark?: boolean;
       /** The radius at the bottom. */
       readonly r: number;
       /** Lines around the drum, as on a stack of disks. */
@@ -119,7 +121,7 @@ export const boundOf = (solid: Solid): Box3 => {
  * An upright drum or cone, drawn from the projection of its two circles.
  */
 function Drum({ solid }: { readonly solid: Extract<Solid, { type: "drum" }> }) {
-  const { at, className, h, inset, r, rings, rTop } = solid;
+  const { at, className, h, inset, mark, r, rings, rTop } = solid;
   const a = r * ELLIPSE_X;
   const b = r * ELLIPSE_Y;
   const aTop = rTop * ELLIPSE_X;
@@ -155,6 +157,13 @@ function Drum({ solid }: { readonly solid: Extract<Solid, { type: "drum" }> }) {
           rx={aTop * inset}
           ry={bTop * inset}
         />
+      ) : null}
+      {mark ? (
+        <g transform={top(at[0], at[1], at[2] + h)}>
+          <g className="fig-twist" style={{ transformOrigin: "0px 0px" }}>
+            <path className="ik-line" d={`M0 0v${-rTop * 0.85}`} />
+          </g>
+        </g>
       ) : null}
     </g>
   );

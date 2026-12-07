@@ -652,7 +652,7 @@ const linkMarks = (
   return { hits, labels, links };
 };
 
-/** The blocks that hold a context in them: a bay that fills as a tray. */
+/** The blocks that hold a context in them: a layer that fills as a tray. */
 const HOLDS_CONTEXT: ReadonlySet<string> = new Set(["agent", "crew", "rack"]);
 
 /**

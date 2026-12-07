@@ -90,7 +90,7 @@ export default defineLesson({
           label: "History",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         instructions("rule", {
           at: [2, 0],
           highlight: true,
@@ -172,6 +172,7 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.34 }),
         model("model", {
           at: [3, 1],
+          block: "core",
           highlight: true,
           note: "by car",
           tone: "red",
@@ -256,7 +257,7 @@ export default defineLesson({
           level: 0.34,
           note: "room left",
         }),
-        model("model", { at: [3, 1], note: "weighs it all" }),
+        model("model", { at: [3, 1], block: "core", note: "weighs it all" }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
@@ -310,7 +311,12 @@ export default defineLesson({
                   label: "Context",
                   level: 0.05,
                 }),
-                model("model", { at: [3, 1], note: "by train", tone: "green" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "by train",
+                  tone: "green",
+                }),
               ],
               take: ["brochures"],
             },
@@ -335,6 +341,7 @@ export default defineLesson({
                 }),
                 model("model", {
                   at: [3, 1],
+                  block: "core",
                   note: "less sure",
                   tone: "amber",
                 }),
@@ -360,7 +367,12 @@ export default defineLesson({
                   label: "Context",
                   level: 0.45,
                 }),
-                model("model", { at: [3, 1], note: "by car", tone: "red" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "by car",
+                  tone: "red",
+                }),
               ],
             },
             spot: ["brochures"],
@@ -379,7 +391,7 @@ export default defineLesson({
           label: "History",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.34 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
@@ -471,7 +483,7 @@ export default defineLesson({
           level: 0.06,
           tone: "green",
         }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
@@ -529,6 +541,7 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
         model("model", {
           at: [3, 1],
+          block: "core",
           highlight: true,
           note: "by train",
           tone: "green",
@@ -611,7 +624,12 @@ export default defineLesson({
                   dashed: true,
                   label: "not in",
                 }),
-                model("model", { at: [3, 1], note: "no rule", tone: "red" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "no rule",
+                  tone: "red",
+                }),
               ],
             },
           },
@@ -620,7 +638,12 @@ export default defineLesson({
             reading: "can miss your rule again",
             scene: {
               put: [
-                model("model", { at: [3, 1], note: "by car", tone: "red" }),
+                model("model", {
+                  at: [3, 1],
+                  block: "core",
+                  note: "by car",
+                  tone: "red",
+                }),
               ],
             },
           },
@@ -633,6 +656,7 @@ export default defineLesson({
               put: [
                 model("model", {
                   at: [3, 1],
+                  block: "core",
                   note: "right place",
                   tone: "green",
                 }),
@@ -723,7 +747,12 @@ export default defineLesson({
           note: "old chat",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
-        model("model", { at: [3, 1], note: "costs too much", tone: "red" }),
+        model("model", {
+          at: [3, 1],
+          block: "core",
+          note: "costs too much",
+          tone: "red",
+        }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
@@ -776,7 +805,7 @@ export default defineLesson({
           note: "old chat",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
-        model("model", { at: [3, 1] }),
+        model("model", { at: [3, 1], block: "core" }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",

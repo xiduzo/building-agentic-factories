@@ -652,6 +652,26 @@ describe("the course", () => {
     );
   });
 
+  it("shows the settings on the model first in the step after both are set", () => {
+    const steps = LESSONS.flatMap((lesson) =>
+      lesson.steps.map((step) => ({ lesson: lesson.id, step }))
+    );
+    const place = steps.findIndex(({ step }) =>
+      step.scene.nodes.some((node) => node.block === "model")
+    );
+    const first = steps[place];
+    expect(first && `${first.lesson}/${first.step.id}`).toBe(
+      "dials-and-shapes/almost-the-right-shape"
+    );
+    // From that step on, no setting stands beside a model, and no model
+    // is drawn without its settings.
+    const late = steps
+      .slice(place)
+      .flatMap(({ step }) => step.scene.nodes)
+      .filter((node) => node.kind === "setting" || node.block === "core");
+    expect(late).toEqual([]);
+  });
+
   it("has at least one lesson", () => {
     expect(LESSONS.length).toBeGreaterThan(0);
   });
