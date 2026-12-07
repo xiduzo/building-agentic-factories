@@ -440,6 +440,44 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
     box(site, 46, 18, 3, { y: 15, z: 5 }, { top: grid(3, 3, 40, 12, 8, 3) }),
   ],
 
+  // A setting: a panel with a slider and a knob. `level` is where the
+  // slider stands. Nothing on it is text: a setting is a value, not advice.
+  controls: (site) => {
+    const travel = 40;
+    const at = Math.min(1, Math.max(0, site.level)) * travel;
+    return [
+      box(
+        site,
+        80,
+        60,
+        16,
+        {},
+        {
+          front: [area(8, 5, 30, 7, "fig-screen"), lamps(62, 8.5, 3, 6)],
+          side: rules(8, 8, 44),
+          top: [
+            stroke(`M10 18h${travel}`),
+            stroke("M10 13v3M20 14v2M30 13v3M40 14v2M50 13v3", "ik-detail"),
+            area(10, 16.5, at, 3, "fig-level"),
+            grid(10, 34, 40, 14, 4, 1),
+            moving("fig-pop", "picked", area(30, 34, 10, 14, "ik-fill")),
+          ],
+        }
+      ),
+      box(site, 7, 12, 6, { x: -30 + at, y: -12, z: 16 }, {}, "fig-slide"),
+      {
+        at: [site.cx + 25, site.cy + 2, PAD_HEIGHT + 16],
+        className: motion("fig-nod", 1),
+        h: 7,
+        inset: 0.45,
+        r: 10,
+        rings: 0,
+        rTop: 10,
+        type: "drum",
+      },
+    ];
+  },
+
   // Several agents at work.
   crew: (site) =>
     THREE.map((place, index) =>

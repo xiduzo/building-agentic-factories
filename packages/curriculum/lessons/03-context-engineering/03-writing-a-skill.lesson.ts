@@ -86,6 +86,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         packet("steps", "ask", { label: "the steps" })
       ),
     },
@@ -144,6 +145,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         packet("steps", "ask", { label: "one step short", tone: "red" })
       ),
     },
@@ -329,7 +331,8 @@ export default defineLesson({
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" })
       ),
     },
     {
@@ -504,7 +507,8 @@ export default defineLesson({
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" })
       ),
     },
     {
@@ -626,6 +630,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("line", "skill", "input", { highlight: true, label: "loads" }),
         packet("body", "line", { label: "the steps", tone: "green" })
       ),
@@ -784,6 +789,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("line", "skill", "input", { highlight: true, label: "loads" }),
         packet("task", "ask", { label: "contract mail" }),
         packet("body", "line", { label: "the steps", tone: "red" })
@@ -903,6 +909,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("line", "skill", "input", { label: "loads" }),
         link("points", "skill", "extra", { dashed: true, label: "points to" })
       ),
@@ -937,6 +944,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("line", "skill", "input", { dashed: true, label: "description" }),
         link("points", "skill", "extra", { dashed: true, label: "points to" })
       ),

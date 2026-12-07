@@ -61,7 +61,8 @@ const PACKET_HEIGHT = 6;
 const NAME_RISE = 25;
 const NOTE_RISE = 9;
 const MARK_RADIUS = 11;
-const MARK_OFFSET = 52;
+/** How far the centre of a mark sits above the baseline of the name. */
+const MARK_LIFT = 30;
 const TAG_CHAR = 7.4;
 
 /** What each kind of part is, for the caption when a reader points at it. */
@@ -80,6 +81,7 @@ const KIND_TEXT: Readonly<Record<string, string>> = {
   repository: "stored code or stored state",
   sandbox: "a closed place where an agent may act",
   script: "plain code that decides a step without a model",
+  setting: "a value the sender gives with a call",
   station: "a fixed step of the line",
   system: "a system outside the factory",
   tool: "an action an agent can call",
@@ -106,13 +108,24 @@ export const fitOf = (scenes: readonly Scene[]): (Box3 | Vec3)[] =>
   );
 
 /**
- * How long the flow of a scene takes: one pulse per link, in the order the
- * lesson lists its links.
+ * The turn of each link in the flow, by link id: the links that carry
+ * work, in the order the lesson lists them. A dashed link carries no work
+ * in its step, so it has no turn: no block runs along it and nothing
+ * arrives at its end.
  */
+const turnsOf = (
+  links: readonly { readonly dashed: boolean; readonly id: string }[]
+): ReadonlyMap<string, number> =>
+  new Map(
+    links.filter((link) => !link.dashed).map((link, turn) => [link.id, turn])
+  );
+
+/** How long the flow of a scene takes: one pulse per link that has a turn. */
 const flowOf = (links: number): number =>
   links === 0 ? 0 : (links - 1) * STEP_MS + PULSE_MS;
 
-export const flowLength = (scene: Scene): number => flowOf(scene.links.length);
+export const flowLength = (scene: Scene): number =>
+  flowOf(turnsOf(scene.links).size);
 
 /** The pause after the last part bobs, before the flow starts again. */
 const REST_MS = 1200;
@@ -235,6 +248,7 @@ function Caption({
   const { focus } = pointing;
   const [x] = project(node.at.x * CELL, node.at.y * CELL, 0);
   const y = crownOf(node);
+  const nameY = y - (node.note === "" ? NOTE_RISE : NAME_RISE);
   return (
     <g
       className={cn(
@@ -245,12 +259,7 @@ function Caption({
       opacity={node.opacity}
       transform={`translate(0 ${focus === node.id ? -FOCUS_LIFT : 0})`}
     >
-      <text
-        className="fig-name"
-        textAnchor="middle"
-        x={x}
-        y={y - (node.note === "" ? NOTE_RISE : NAME_RISE)}
-      >
+      <text className="fig-name" textAnchor="middle" x={x} y={nameY}>
         {node.label}
       </text>
       {node.note === "" ? null : (
@@ -262,16 +271,16 @@ function Caption({
         <g>
           <circle
             className="fig-mark"
-            cx={x + MARK_OFFSET}
-            cy={y - NAME_RISE + 4}
+            cx={x}
+            cy={nameY - MARK_LIFT}
             r={MARK_RADIUS}
           />
           <text
             className="fig-mark-text"
             dominantBaseline="central"
             textAnchor="middle"
-            x={x + MARK_OFFSET}
-            y={y - NAME_RISE + 4}
+            x={x}
+            y={nameY - MARK_LIFT}
           >
             {mark}
           </text>
@@ -465,18 +474,20 @@ function LinkName({
  * whether it is just leaving its start.
  */
 const pulseState = (
-  index: number,
+  turn: number | undefined,
   flow: number | undefined
 ): {
   readonly hit: boolean;
+  readonly pulse: number;
   readonly running: boolean;
   readonly sending: boolean;
 } => {
-  if (flow === undefined) {
-    return { hit: false, running: false, sending: false };
+  if (flow === undefined || turn === undefined) {
+    return { hit: false, pulse: -1, running: false, sending: false };
   }
-  const pulse = pulseAt(index, flow);
+  const pulse = pulseAt(turn, flow);
   return {
+    pulse,
     hit: pulse >= HIT_FROM && pulse < HIT_TO,
     running: pulse >= 0 && pulse < 1,
     sending: pulse >= 0 && pulse < SEND_TO,
@@ -520,19 +531,22 @@ const linkMarks = (
   const links: ReactNode[] = [];
 
   const labels: ReactNode[] = [];
-  for (const [index, link] of current.links.entries()) {
+  const turns = turnsOf(current.links);
+  for (const link of current.links) {
     const run = runs.get(link.id);
     if (run === undefined) {
       continue;
     }
-    const { hit, running, sending } = pulseState(index, flow);
+    const { hit, pulse, running, sending } = pulseState(
+      turns.get(link.id),
+      flow
+    );
     if (hit) {
       hits.add(link.to);
     }
     if (sending) {
       hits.add(link.from);
     }
-    const pulse = flow === undefined ? -1 : pulseAt(index, flow);
     const live = link.highlight || running;
     links.push(
       <g
@@ -580,16 +594,18 @@ const filled = (
   if (flow === undefined || node.block !== "tray") {
     return node;
   }
+  const turns = turnsOf(current.links);
   const arrivals: Arrival[] = [];
-  for (const [index, link] of current.links.entries()) {
-    if (link.to === node.id) {
+  for (const link of current.links) {
+    const turn = turns.get(link.id);
+    if (link.to === node.id && turn !== undefined) {
       arrivals.push({
-        pulse: pulseAt(index, flow),
+        pulse: pulseAt(turn, flow),
         tokens: byId.get(link.from)?.kind === "model",
       });
     }
   }
-  const loop = loopOf(flowOf(current.links.length));
+  const loop = loopOf(flowOf(turns.size));
   const drain = (flow - (loop - DRAIN_MS)) / DRAIN_MS;
   return { ...node, level: fillAt(node.level, arrivals, drain) };
 };
@@ -648,13 +664,18 @@ function Drawing({
           );
         })
       : [];
+  const turns = turnsOf(current.links);
   const carriers =
     flow === undefined
       ? []
-      : current.links.map((link, index) => {
-          const pulse = pulseAt(index, flow);
+      : current.links.map((link) => {
+          const turn = turns.get(link.id);
           const run = runs.get(link.id);
-          if (pulse < 0 || pulse >= STEP_MS / PULSE_MS || !run) {
+          if (turn === undefined || !run) {
+            return null;
+          }
+          const pulse = pulseAt(turn, flow);
+          if (pulse < 0 || pulse >= STEP_MS / PULSE_MS) {
             return null;
           }
           const carried = current.packets.find((item) => item.on === link.id);
@@ -833,10 +854,15 @@ export function Stage({
     const draw = (now: number) => {
       startedAt ??= now;
       const t = Math.min(1, (now - startedAt) / DURATION_MS);
-      setCurrent(frame(transition, t));
       if (t < 1) {
+        setCurrent(frame(transition, t));
         request = requestAnimationFrame(draw);
+        return;
       }
+      // The last frame of a change still holds the parts that left, at no
+      // opacity. The scene at rest does not, so the flow cannot run a block
+      // along a link that is gone.
+      setCurrent(resting);
     };
     request = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(request);

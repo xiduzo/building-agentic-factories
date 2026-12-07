@@ -2,6 +2,7 @@ import type { Asked } from "@factories/curriculum/course";
 import { nextLesson, recallFor } from "@factories/curriculum/course";
 import type { Lesson, Step } from "@factories/curriculum/schema";
 import { partlyWhy, wordsOf, wrongWhy } from "@factories/curriculum/schema";
+import { alter } from "@factories/scene/build";
 import type { Scene } from "@factories/scene/model";
 import { Button } from "@factories/ui/components/button";
 import { Kbd } from "@factories/ui/components/kbd";
@@ -61,6 +62,15 @@ const opened = (step: Step): Scene =>
   step.lever === undefined
     ? step.scene
     : leverScene(step.scene, step.lever, openState(step.lever));
+
+/**
+ * The figure while a step asks its question: the step before, with what the
+ * question tells of put in.
+ */
+const questionScene = (step: Step, before: Step): Scene =>
+  step.predict?.scene === undefined
+    ? opened(before)
+    : alter(opened(before), step.predict.scene);
 
 /** What the learner points at: a line, and its parts of the figure. */
 interface Pointer {
@@ -797,8 +807,17 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
         to: leverScene(view.step.scene, view.step.lever, moved.state),
       };
     }
-    return { from: opened(view.drawnFrom), to: opened(view.drawn) };
-  }, [moved, view]);
+    const question = questionScene(view.step, view.before);
+    if (view.held) {
+      // Between the question and its answer the figure stays still.
+      const still = state.from === state.step;
+      return { from: still ? question : opened(view.drawnFrom), to: question };
+    }
+    return {
+      from: view.step.predict === undefined ? opened(view.drawnFrom) : question,
+      to: opened(view.drawn),
+    };
+  }, [moved, state.from, state.step, view]);
 
   if (view === undefined || figure === undefined) {
     return null;

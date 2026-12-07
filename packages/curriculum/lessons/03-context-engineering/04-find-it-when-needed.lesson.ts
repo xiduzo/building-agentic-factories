@@ -103,6 +103,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         packet("question", "ask", { label: "leave for a move?" })
       ),
     },
@@ -171,6 +172,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("all", "library", "input", {
           highlight: true,
           label: "all of it",
@@ -219,6 +221,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", {
           highlight: true,
@@ -369,6 +372,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", {
           highlight: true,
@@ -442,6 +446,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "tools", { highlight: true, label: "runs" }),
         link("look", "tools", "library", {
           highlight: true,
@@ -523,6 +528,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "tools", { label: "runs" }),
         link("look", "tools", "library", {
           highlight: true,
@@ -603,6 +609,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "tools", { label: "runs" }),
         link("look", "tools", "library", {
           highlight: true,
@@ -713,6 +720,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("find", "harness", "shelf", {
           highlight: true,
           label: "searches",
@@ -873,6 +881,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("find", "harness", "shelf", { label: "searches" }),
         link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
         link("run", "harness", "tools", { label: "runs" }),
@@ -919,6 +928,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("find", "harness", "shelf", { label: "searches" }),
         link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
         link("run", "harness", "tools", { label: "runs" }),

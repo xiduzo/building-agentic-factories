@@ -118,7 +118,7 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
 - The package has two layers. `core` knows nodes, links and packets. `kit`
   holds the drawing vocabulary of this course: model, context window, app,
   harness, agent, tool, script, system, machine, human, queue, station,
-  check, judge, guardrail, sandbox, repository, instructions. A new lesson uses the kit. A new
+  check, judge, guardrail, sandbox, repository, instructions, setting. A new lesson uses the kit. A new
   kind of part is a change to the kit, with a spec. A new block is a smaller
   change: a name in `Block` and a drawing in the stage.
 - **Model, harness, agent.** A model is text in, text out. A harness is the
@@ -140,7 +140,9 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   way every time: lint, types, tests. A `judge` is a model that passes or
   fails work that code cannot test; it can be wrong. A part named a judge
   is a judge or an agent, and one named a guardrail or a limit is a
-  guardrail (G12).
+  guardrail (G12). A `setting` is a value the sender gives with a call,
+  such as the model or the effort: the model does not read it as text, so
+  it is not `instructions`. Its `level` is where the value stands.
 - **Kinds that look alike stay apart.** An `app` is a program a person uses
   that calls a model, with no loop; a `harness` has the loop. A `script` is
   plain code that decides a step without a model, such as a router. A `system` is outside the

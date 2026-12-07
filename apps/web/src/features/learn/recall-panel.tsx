@@ -156,7 +156,12 @@ export function RecallPanel({
       ) : (
         <>
           <Outcome item={item} order={order} picked={picked} />
-          <Button onClick={next} size="lg">
+          <Button
+            className="answer-continue justify-self-end"
+            onClick={next}
+            size="lg"
+            variant="ghost"
+          >
             {last ? "Start the lesson" : "Next question"} <ArrowRight />
           </Button>
         </>

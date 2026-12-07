@@ -90,6 +90,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         packet("task", "ask", { label: "the task" })
       ),
     },
@@ -142,6 +143,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" })
       ),
     },
@@ -198,6 +200,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" }),
         packet("turn", "call", { label: "result" })
       ),
@@ -277,6 +280,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { highlight: true, label: "runs" }),
         packet("answer", "reply", { label: "booked", tone: "green" })
@@ -389,6 +393,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" })
       ),
@@ -526,6 +531,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" }),
         packet("turn", "call", { label: "all of it", tone: "red" })
@@ -553,6 +559,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "again" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "calendar", { label: "runs" }),
         link("book", "harness", "rooms", { label: "runs" })
       ),

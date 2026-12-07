@@ -104,7 +104,8 @@ export default defineLesson({
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" })
       ),
     },
     {
@@ -174,6 +175,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runcreate", "harness", "create", {
           highlight: true,
           label: "runs",
@@ -232,6 +234,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runchange", "harness", "change", {
           highlight: true,
           label: "runs",
@@ -377,6 +380,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" })
       ),
     },
@@ -414,6 +418,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
         packet("result", "call", { label: "names, no codes", tone: "green" })
       ),
@@ -476,6 +481,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
         packet("result", "call", { label: "give a later day" })
       ),
@@ -525,6 +531,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
         packet("result", "call", {
           label: "failed, see the log",
@@ -647,6 +654,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { highlight: true, label: "runs" }),
         packet("answer", "reply", { label: "moved", tone: "green" })
       ),
@@ -766,6 +774,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { dashed: true, label: "runs" })
       ),
     },
@@ -796,6 +805,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" })
       ),
     },

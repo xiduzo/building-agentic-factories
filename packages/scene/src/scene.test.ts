@@ -34,6 +34,31 @@ describe("alter", () => {
     expect(before.nodes[1]?.note).toBe("");
   });
 
+  it("puts a new link before the links that leave the part it points into", () => {
+    const chain = scene(
+      human("you", { at: [0, 0] }),
+      app("app", { at: [1, 0] }),
+      model("model", { at: [2, 0] }),
+      link("ask", "you", "app"),
+      link("call", "app", "model"),
+      link("reply", "model", "app")
+    );
+    const changed = alter(chain, {
+      put: [
+        human("other", { at: [0, 1] }),
+        link("also", "other", "app"),
+        link("late", "model", "other"),
+      ],
+    });
+    expect(changed.links.map((part) => part.id)).toEqual([
+      "ask",
+      "also",
+      "call",
+      "reply",
+      "late",
+    ]);
+  });
+
   it("takes out a node with its links and their packets", () => {
     const changed = alter(after, { take: ["model"] });
     expect(changed.nodes.map((node) => node.id)).toEqual(["you"]);

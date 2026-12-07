@@ -6,8 +6,11 @@
  * starts empty again.
  */
 
-/** A context this full or fuller shows the level of its step. */
-export const FLOW_FILL = 0.3;
+/**
+ * A context this full or fuller shows the level of its step. It is low, so
+ * a short context still looks short next to a long one.
+ */
+export const FLOW_FILL = 0.1;
 /** A reply the model writes fills in this many steps, one per token. */
 const TOKENS = 8;
 

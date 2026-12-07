@@ -54,6 +54,12 @@ describe("the blocks of the kit", () => {
     }
   });
 
+  it("moves the slider of a setting to the right for a higher level", () => {
+    const slider = (level: number) =>
+      boundsOf("controls", site(level, false))[2];
+    expect(slider(1)?.x).toBeGreaterThan(slider(0)?.x ?? 0);
+  });
+
   it("closes the front of a guardrail whose tone is red", () => {
     expect(boundsOf("rail", site(0, true)).length).toBeGreaterThan(
       boundsOf("rail", site(0, false)).length

@@ -19,11 +19,13 @@ export default defineConfig({
     varlockVitePlugin({ ssrInjectMode: "auto-load" }),
     tailwindcss(),
     tanstackStart({
-      // The course is prerendered: the course map, Practice, and every step
-      // of every lesson. The list comes from the course itself.
+      // The course is prerendered: the course map, Practice, the glossary,
+      // and every step of every lesson. The list comes from the course
+      // itself.
       pages: [
         { path: "/" },
         { path: "/practice" },
+        { path: "/glossary" },
         ...LESSONS.flatMap((lesson) =>
           lesson.steps.map((_step, index) => ({
             path: `/learn/${lesson.id}/${index + 1}`,

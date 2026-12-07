@@ -93,6 +93,34 @@ const putInto = <T extends { readonly id: string }>(
   return [...kept, ...put.filter((part) => !known.has(part.id))];
 };
 
+/**
+ * The links with new ones put in. The flow pulses links in their order, so
+ * a new link goes in before the first link that leaves the part it points
+ * into: work arrives at a part before it goes on. With no such link, it goes
+ * at the end.
+ */
+const putLinks = (
+  links: readonly LinkPart[],
+  put: readonly LinkPart[]
+): LinkPart[] => {
+  const known = new Set(links.map((part) => part.id));
+  const added = put.filter((part) => !known.has(part.id));
+  const before = (link: LinkPart): LinkPart[] =>
+    added.filter(
+      (part) => links.find((other) => other.from === part.to) === link
+    );
+  const placed = new Set(links.flatMap(before).map((part) => part.id));
+  return [
+    ...putInto(links, put)
+      .filter((part) => known.has(part.id))
+      .flatMap((part, at) => {
+        const old = links[at];
+        return old === undefined ? [part] : [...before(old), part];
+      }),
+    ...added.filter((part) => !placed.has(part.id)),
+  ];
+};
+
 /** The scene with each change made in turn. Pure. */
 export const alter = (base: Scene, ...changes: readonly SceneChange[]): Scene =>
   changes.reduce<Scene>((current, item) => {
@@ -101,7 +129,7 @@ export const alter = (base: Scene, ...changes: readonly SceneChange[]): Scene =>
     const nodes = putInto(current.nodes, put.nodes).filter(
       (part) => !taken.has(part.id)
     );
-    const links = putInto(current.links, put.links).filter(
+    const links = putLinks(current.links, put.links).filter(
       (part) =>
         !(taken.has(part.id) || taken.has(part.from) || taken.has(part.to))
     );

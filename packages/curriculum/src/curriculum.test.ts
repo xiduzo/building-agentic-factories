@@ -352,6 +352,24 @@ describe("the content rules", () => {
     expect(lessonProblems(withStep(1, { lever: dial }), {})).toHaveLength(1);
   });
 
+  it("want the figure of a question to change only the step before it", () => {
+    const predict = { answer: "The model.", question: "Who answers?" };
+    const setup = { put: [model("model", { at: [1, 0], note: "busy" })] };
+    expect(
+      lessonProblems(withStep(1, { predict: { ...predict, scene: setup } }), {})
+    ).toEqual([]);
+    const broken = { put: [link("late", "model", "nobody")], take: ["ghost"] };
+    expect(
+      lessonProblems(
+        withStep(1, { predict: { ...predict, scene: broken } }),
+        {}
+      )
+    ).toHaveLength(2);
+    expect(
+      lessonProblems(withStep(0, { predict: { ...predict, scene: setup } }), {})
+    ).toHaveLength(1);
+  });
+
   it("want a note at a part of the scene, one note for each part", () => {
     const note = (at: string) => ({ at, text: "About this part." });
     expect(lessonProblems(withStep(1, { body: [note("you")] }), {})).toEqual(

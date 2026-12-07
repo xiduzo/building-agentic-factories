@@ -89,6 +89,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         packet("said", "ask", { label: "no north figures" })
       ),
@@ -178,6 +179,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         packet("again", "call", { label: "all of it", tone: "red" })
       ),
@@ -224,6 +226,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { dashed: true, label: "again?" })
       ),
     },
@@ -289,6 +292,7 @@ export default defineLesson({
         link("call", "harness", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         packet("summary", "call", { label: "summary", tone: "green" })
       ),
@@ -356,6 +360,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { highlight: true, label: "runs" }),
         packet("north", "run", { label: "north figures", tone: "red" })
       ),
@@ -510,6 +515,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         link("note", "harness", "notes", {
           highlight: true,
@@ -645,6 +651,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         link("note", "harness", "notes", {
           highlight: true,
@@ -839,6 +846,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         link("note", "harness", "notes", { label: "writes" }),
         packet("state", "hand", { label: "the state", tone: "green" })
@@ -964,6 +972,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         link("note", "harness", "notes", { label: "writes" })
       ),
@@ -994,6 +1003,7 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "sheets", { label: "runs" }),
         link("note", "harness", "notes", { label: "writes" })
       ),

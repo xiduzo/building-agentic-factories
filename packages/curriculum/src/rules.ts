@@ -283,6 +283,41 @@ const leverProblems = (step: Step): string[] =>
         ...leverSceneProblems(step, step.lever),
       ];
 
+/**
+ * While a question is asked, the figure is the step before with the
+ * question's change made. The change takes out only parts of that figure
+ * and leaves a sound scene. The first step has no step before it.
+ */
+const askedSceneProblems = (lesson: Lesson): string[] =>
+  lesson.steps.flatMap((step, at) => {
+    const change = step.predict?.scene;
+    if (change === undefined) {
+      return [];
+    }
+    const before = lesson.steps[at - 1];
+    if (before === undefined) {
+      return [
+        `step "${step.id}" changes the figure of its question, but no step comes before it`,
+      ];
+    }
+    const ids = new Set([
+      ...before.scene.nodes.map((part) => part.id),
+      ...before.scene.links.map((part) => part.id),
+      ...before.scene.packets.map((part) => part.id),
+    ]);
+    return [
+      ...(change.take ?? [])
+        .filter((part) => !ids.has(part))
+        .map(
+          (part) =>
+            `step "${step.id}" has a question that takes out "${part}", which is not in the figure before it`
+        ),
+      ...check(alter(before.scene, change)).map(
+        (problem) => `step "${step.id}", the figure of its question: ${problem}`
+      ),
+    ];
+  });
+
 /** The right option is longer than each other option by at least this much. */
 const LONGER = 5;
 
@@ -585,7 +620,10 @@ const partProblems = (lesson: Lesson): string[] => {
   const kinds = new Map<string, string>();
   const problems: string[] = [];
   for (const step of lesson.steps) {
-    const put = step.lever === undefined ? [] : sceneChangesOf(step.lever);
+    const put = [
+      ...(step.predict?.scene === undefined ? [] : [step.predict.scene]),
+      ...(step.lever === undefined ? [] : sceneChangesOf(step.lever)),
+    ];
     const nodes = [
       ...step.scene.nodes,
       ...put.flatMap((change) =>
@@ -710,6 +748,7 @@ export const lessonProblems = (
   const problems = [
     ...duplicateStepIds(lesson),
     ...partProblems(lesson),
+    ...askedSceneProblems(lesson),
     ...recallProblems(lesson),
     ...lengthCueProblems(lesson),
     ...recallTextProblems(lesson, facts),

@@ -92,6 +92,12 @@ export const predictionSchema = z.object({
   partly: reasons.optional(),
   question: z.string().min(1),
   right: place.optional(),
+  /**
+   * While the question is asked, the figure stays on the step before. This
+   * change puts in what the question tells of, so the figure shows the
+   * question: the setup, never the answer.
+   */
+  scene: sceneChangeSchema.optional(),
   /** The options that are wrong. `why` says what the mistake in the option is. */
   wrong: reasons.optional(),
 });

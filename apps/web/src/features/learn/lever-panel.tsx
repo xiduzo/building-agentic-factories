@@ -211,7 +211,7 @@ function DialControl({
 
 /**
  * One option of a choice: a full-width row, so a long label wraps inside its
- * own row. The picked row stands solid, like a switch that is on.
+ * own row. Every row reads as live; the picked row takes the signal colour.
  */
 function ChoiceLine({
   index,
@@ -222,7 +222,7 @@ function ChoiceLine({
 }) {
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: the radio is inside the label
-    <label className="has-data-checked:border-foreground bg-muted text-muted-foreground has-data-checked:bg-background has-data-checked:text-foreground has-focus-visible:ring-ring/50 flex min-w-0 cursor-pointer items-center gap-3 border px-3 py-2.5 transition-colors has-focus-visible:ring-3">
+    <label className="border-border hover:border-foreground/60 hover:bg-muted/50 has-data-checked:border-signal has-data-checked:bg-signal/10 has-focus-visible:ring-ring/50 flex min-w-0 cursor-pointer items-center gap-3 border px-3 py-2.5 transition-colors has-focus-visible:ring-3">
       <RadioGroupItem
         className="data-checked:border-signal data-checked:bg-signal"
         value={index}

@@ -102,7 +102,8 @@ export default defineLesson({
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" })
       ),
     },
     {
@@ -132,6 +133,23 @@ export default defineLesson({
         question:
           "You paste three long brochures into the chat. Your rule stays in the context, and the window is only a third full. You ask which place to book. What can you get?",
         right: 1,
+        scene: {
+          put: [
+            contextWindow("input", {
+              at: [2, 1],
+              label: "Context",
+              level: 0.34,
+            }),
+            repository("brochures", {
+              at: [2, 2],
+              block: "sheets",
+              highlight: true,
+              label: "Brochures",
+              note: "three, long",
+            }),
+            link("fills", "brochures", "input", { label: "are in" }),
+          ],
+        },
         wrong: [
           {
             at: 0,
@@ -176,6 +194,7 @@ export default defineLesson({
         link("fills", "brochures", "input", { label: "are in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         packet("answer", "write", {
           at: 0.8,
           label: "wrong place",
@@ -255,7 +274,8 @@ export default defineLesson({
         link("holds", "rule", "input", { label: "is in" }),
         link("fills", "brochures", "input", { label: "are in" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" })
       ),
     },
     {
@@ -269,7 +289,7 @@ export default defineLesson({
       ],
       callout:
         "Text that looks like the answer, but is not the answer, takes attention from the correct part.",
-      chapter: "problem",
+      chapter: "insight",
       id: "look-alikes",
       label: "Look-alike text does harm",
       lever: {
@@ -382,26 +402,27 @@ export default defineLesson({
           label: "are in",
         }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" })
       ),
     },
     {
       body: [
         {
           at: "input",
-          text: "Thus, send less. Start a new chat with a short brief: your rule, the two places that are still possible, and the question.",
+          text: "Thus, send less. Start a new chat with a short brief: your rule, a short list of the places, and the question.",
+        },
+        {
+          at: "list",
+          text: "The model still needs to know the places. Do not paste the brochures again. Take from each brochure only what the question needs: the name of the place and how to get there.",
         },
         {
           at: "history",
           text: "The app still has the old chat, but the old chat is not in this call.",
         },
-        {
-          at: "brochures",
-          text: "The brochures of the places that you dropped are not in the call.",
-        },
       ],
       callout:
-        "For each part of the context, ask: does this call need it? If not, remove it.",
+        "For each part of the context, ask: does this call need it? Keep that part and remove the rest.",
       chapter: "technique",
       id: "send-less",
       label: "Send less, and send what matters",
@@ -410,7 +431,7 @@ export default defineLesson({
           "With less text in the context, your rule competes with less. The model then gives the rule more weight.",
         options: [
           "Write the rule again at the end of the chat",
-          "Omit what the question does not need",
+          "Send only what the question needs",
           "Add more detail on how to reach each place",
           "Use a model with a larger window",
         ],
@@ -441,12 +462,13 @@ export default defineLesson({
           at: [1, 0],
           block: "ledger",
           label: "History",
+          note: "old chat",
         }),
         contextWindow("input", {
           at: [2, 1],
           highlight: true,
           label: "Context",
-          level: 0.03,
+          level: 0.06,
           tone: "green",
         }),
         model("model", { at: [3, 1] }),
@@ -455,20 +477,30 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        repository("brochures", {
+        instructions("list", {
           at: [2, 2],
+          block: "checklist",
+          highlight: true,
+          label: "Short list",
+          note: "a line for each place",
+          tone: "green",
+        }),
+        repository("brochures", {
+          at: [2, 3],
           block: "sheets",
           label: "Brochures",
-          note: "omitted",
+          note: "the rest stays out",
           tone: "neutral",
         }),
+        link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { dashed: true, label: "save" }),
+        link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { highlight: true, label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
-        link("fills", "brochures", "input", { dashed: true, label: "not in" }),
+        link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         packet("brief", "call", { label: "short brief", tone: "green" })
       ),
     },
@@ -492,8 +524,9 @@ export default defineLesson({
           at: [1, 0],
           block: "ledger",
           label: "History",
+          note: "old chat",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
         model("model", {
           at: [3, 1],
           highlight: true,
@@ -506,20 +539,28 @@ export default defineLesson({
           label: "Your rule",
           note: "by train",
         }),
-        repository("brochures", {
+        instructions("list", {
           at: [2, 2],
+          block: "checklist",
+          label: "Short list",
+          note: "a line for each place",
+        }),
+        repository("brochures", {
+          at: [2, 3],
           block: "sheets",
           label: "Brochures",
-          note: "omitted",
+          note: "the rest stays out",
           tone: "neutral",
         }),
+        link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { dashed: true, label: "save" }),
+        link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { highlight: true, label: "is in" }),
-        link("fills", "brochures", "input", { dashed: true, label: "not in" }),
+        link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         packet("answer", "write", {
           at: 0.8,
           label: "right place",
@@ -530,10 +571,10 @@ export default defineLesson({
     {
       body: [
         {
-          at: "dates",
-          text: "But now someone must choose the content of the call. You omitted the days that you rejected on Tuesday. The model proposes one of those days.",
+          at: "list",
+          text: "But now someone must choose the content of the call. Your short list has the name of each place and how to get there. You did not copy the prices.",
         },
-        "This is the first lesson again: the model did not see what is not in the call. Too little text fails as surely as too much.",
+        "This is the first lesson again: the model did not see what is not in the call. It cannot compare prices, so it can pick the place that costs the most. Too little text fails as surely as too much.",
         {
           at: "you",
           text: "To choose is work. You do it, or the app does it and sometimes drops the wrong thing.",
@@ -547,7 +588,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The call needs your rule and the rejected days. The dropped brochures are not in the call, because they only compete with your rule.",
+            "The call needs your rule and a short list with the prices. The full brochures are not in the call, because they only compete with your rule.",
           reading: "has all that this question needs",
         },
         kind: "switches",
@@ -583,7 +624,7 @@ export default defineLesson({
               ],
             },
           },
-          { off: [2], reading: "can propose a rejected day" },
+          { off: [2], reading: "can pick a place that costs too much" },
           {
             off: [1],
             on: [0, 2],
@@ -592,7 +633,7 @@ export default defineLesson({
               put: [
                 model("model", {
                   at: [3, 1],
-                  note: "right day",
+                  note: "right place",
                   tone: "green",
                 }),
               ],
@@ -602,15 +643,22 @@ export default defineLesson({
         switches: [
           { label: "Your rule", on: true },
           {
-            label: "The dropped brochures",
+            label: "The full brochures",
             on: false,
             scene: {
               put: [
-                repository("brochures", {
+                instructions("list", {
                   at: [2, 2],
+                  block: "checklist",
+                  label: "Short list",
+                  note: "and the full brochures",
+                  tone: "red",
+                }),
+                repository("brochures", {
+                  at: [2, 3],
                   block: "sheets",
                   label: "Brochures",
-                  note: "back in",
+                  note: "all go in",
                   tone: "red",
                 }),
                 contextWindow("input", {
@@ -618,25 +666,25 @@ export default defineLesson({
                   label: "Context",
                   level: 0.34,
                 }),
-                link("fills", "brochures", "input", {
+                link("pick", "brochures", "list", {
                   highlight: true,
-                  label: "are in",
+                  label: "all of it",
                 }),
               ],
             },
           },
           {
-            label: "The rejected days",
+            label: "The prices",
             on: false,
             scene: {
               put: [
-                instructions("dates", {
-                  at: [3, 2],
-                  label: "Rejected days",
-                  note: "in the brief",
+                instructions("list", {
+                  at: [2, 2],
+                  block: "checklist",
+                  label: "Short list",
+                  note: "with the prices",
                   tone: "green",
                 }),
-                link("lost", "dates", "input", { label: "is in" }),
               ],
             },
           },
@@ -645,23 +693,23 @@ export default defineLesson({
       },
       predict: {
         answer:
-          "The brief does not hold the rejected days, and the model sees only the context of the call. Thus it can propose one of them.",
+          "The short list has no prices, and the model sees only the context of the call. Thus it can pick the place that costs the most.",
         options: [
-          "The model reads the rejected days in the old chat",
-          "The model proposes one of the rejected days",
-          "The model asks which days you rejected",
+          "The model reads the prices in the brochures",
+          "The model picks the most expensive place",
+          "The model asks you what each place costs",
         ],
         question:
-          "On Tuesday you rejected some days in the old chat. The short brief of your new chat does not hold them. You ask for a day. What can happen?",
+          "Your short list has the name of each place and how to get there. It has no prices. You ask which place to book. What can happen?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "The app has the old chat, but the old chat is not in this call. The model cannot read it.",
+            why: "You have the brochures, but they are not in this call. The model cannot read them.",
           },
           {
             at: 2,
-            why: "The model does not know that you rejected days, so it has no reason to ask.",
+            why: "The model does not know that the price is important to you, so it has no reason to ask.",
           },
         ],
       },
@@ -672,46 +720,45 @@ export default defineLesson({
           at: [1, 0],
           block: "ledger",
           label: "History",
+          note: "old chat",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
-        model("model", { at: [3, 1], note: "wrong day", tone: "red" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
+        model("model", { at: [3, 1], note: "costs too much", tone: "red" }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
           note: "by train",
         }),
-        repository("brochures", {
+        instructions("list", {
           at: [2, 2],
-          block: "sheets",
-          label: "Brochures",
-          note: "omitted",
-          tone: "neutral",
-        }),
-        instructions("dates", {
-          at: [3, 2],
+          block: "checklist",
           highlight: true,
-          label: "Rejected days",
-          note: "omitted",
+          label: "Short list",
+          note: "no prices",
           tone: "red",
         }),
+        repository("brochures", {
+          at: [2, 3],
+          block: "sheets",
+          label: "Brochures",
+          note: "the rest stays out",
+          tone: "neutral",
+        }),
+        link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { dashed: true, label: "save" }),
+        link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
-        link("fills", "brochures", "input", { dashed: true, label: "not in" }),
-        link("lost", "dates", "input", {
-          dashed: true,
-          highlight: true,
-          label: "not in",
-        }),
+        link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" })
       ),
     },
     {
       body: [
         "A larger window does not give a better answer. Answers become less reliable as the context grows, long before the window is full.",
-        "Text that looks like the answer does harm. Send what the call needs and omit the rest.",
+        "Text that looks like the answer does harm. Send the part that the call needs and omit the rest.",
         "The model cannot use what you omit. To choose the context is the real work.",
       ],
       callout:
@@ -726,35 +773,37 @@ export default defineLesson({
           at: [1, 0],
           block: "ledger",
           label: "History",
+          note: "old chat",
         }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.03 }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
         model("model", { at: [3, 1] }),
         instructions("rule", {
           at: [2, 0],
           label: "Your rule",
           note: "by train",
         }),
-        repository("brochures", {
+        instructions("list", {
           at: [2, 2],
+          block: "checklist",
+          label: "Short list",
+          note: "with the prices",
+        }),
+        repository("brochures", {
+          at: [2, 3],
           block: "sheets",
           label: "Brochures",
-          note: "omitted",
+          note: "the rest stays out",
           tone: "neutral",
         }),
-        instructions("dates", {
-          at: [3, 2],
-          label: "Rejected days",
-          note: "omitted",
-          tone: "neutral",
-        }),
+        link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { dashed: true, label: "save" }),
+        link("save", "app", "history", { label: "save" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
-        link("fills", "brochures", "input", { dashed: true, label: "not in" }),
-        link("lost", "dates", "input", { dashed: true, label: "not in" }),
+        link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" })
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" })
       ),
     },
   ],

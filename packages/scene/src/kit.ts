@@ -240,6 +240,19 @@ export const instructions = nodeKind({
   shape: "box",
   tone: "amber",
 });
+/**
+ * A value the sender gives with a call: which model, how much effort. It
+ * is not text the model reads. `level` is where the setting stands, from
+ * its lowest value (0) to its highest (1).
+ */
+export const setting = nodeKind({
+  block: "controls",
+  glyph: "M4 7h16M4 12h16M4 17h16M9 5v4M15 10v4M7 15v4",
+  label: "Setting",
+  name: "setting",
+  shape: "box",
+  tone: "neutral",
+});
 /** A context window. `level` is how full it is. */
 export const contextWindow = nodeKind({
   block: "tray",

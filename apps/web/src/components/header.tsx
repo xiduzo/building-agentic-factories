@@ -3,7 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
-const LINKS = [{ label: "Course", to: "/map" }] as const;
+const LINKS = [
+  { label: "Course", to: "/map" },
+  { label: "Glossary", to: "/glossary" },
+] as const;
 
 /**
  * The page header. It has the frame of every page, at most 1920px wide, so

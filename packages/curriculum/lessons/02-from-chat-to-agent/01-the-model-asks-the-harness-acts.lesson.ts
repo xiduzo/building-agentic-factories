@@ -1,11 +1,13 @@
 import { scene } from "@factories/scene/build";
 import {
   app,
+  contextWindow,
   harness,
   human,
   link,
   model,
   packet,
+  repository,
   tool,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
@@ -81,11 +83,20 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("chat", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1] }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "chat", { label: "ask" }),
-        link("call", "chat", "model", { label: "call" }),
-        link("reply", "model", "chat", { label: "reply" }),
+        link("save", "chat", "history", { label: "save" }),
+        link("call", "chat", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "chat", { label: "reply" }),
         packet("message", "call", { label: "tomorrow?" })
       ),
     },
@@ -129,12 +140,21 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("chat", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1], highlight: true, note: "guesses" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "chat", { label: "ask" }),
-        link("call", "chat", "model", { label: "call" }),
-        link("reply", "model", "chat", { label: "reply" }),
-        packet("message", "reply", { at: 0.3, label: "invented", tone: "red" })
+        link("save", "chat", "history", { label: "save" }),
+        link("call", "chat", "input", { label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "chat", { label: "reply" }),
+        packet("message", "write", { label: "invented", tone: "red" })
       ),
     },
     {
@@ -156,6 +176,12 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("chat", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1], note: "asks" }),
         tool("calendar", {
           note: "described",
@@ -164,9 +190,12 @@ export default defineLesson({
           label: "Calendar",
         }),
         link("ask", "you", "chat", { label: "ask" }),
-        link("call", "chat", "model", { highlight: true, label: "call" }),
-        link("reply", "model", "chat", { label: "reply" }),
-        packet("message", "reply", { at: 0.3, label: "read calendar" })
+        link("save", "chat", "history", { label: "save" }),
+        link("call", "chat", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "chat", { label: "reply" }),
+        packet("message", "write", { label: "read calendar" })
       ),
     },
     {
@@ -177,7 +206,7 @@ export default defineLesson({
         },
         {
           at: "app",
-          text: "A program that does this is a harness. It runs the tools that the model asks for, and it keeps the context. The toolbox on the harness holds the tools that it can run.",
+          text: "A program that does this is a harness. It keeps the history, it builds the context of each call and it runs the tools that the model asks for. From here, the figure shows those parts as one block: the harness.",
         },
       ],
       callout: "The model asks. The harness acts.",

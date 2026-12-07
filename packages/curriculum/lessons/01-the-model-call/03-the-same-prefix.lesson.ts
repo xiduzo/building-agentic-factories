@@ -80,6 +80,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           highlight: true,
@@ -89,10 +94,12 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.3 }),
         model("model", { at: [3, 1] }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         packet("message", "call", { label: "start + question" })
       ),
     },
@@ -113,6 +120,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -121,10 +133,12 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.34 }),
         model("model", { at: [3, 1], note: "reads it all" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         packet("price", "read", { label: "full price", tone: "red" })
       ),
     },
@@ -174,6 +188,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -188,10 +207,12 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { highlight: true, label: "keeps" })
       ),
     },
@@ -215,46 +236,84 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "The first call costs more, because it fills the cache. From the second call on, each call saves money.",
-          reading: -2,
+            "The cache expired in the pause. This call pays the full price for the start and fills the cache again. Only calls that come soon after each other keep the start cheap.",
+          reading: "the full price again",
         },
-        follow: { note: "{{value}} questions", part: "cache" },
-        kind: "dial",
-        min: 1,
-        outcome: "Saving against no cache",
-        prompt: "Ask {{value}} questions, one soon after the other.",
-        readings: [-2, 5.9, 13.8, 21.7, 29.6, 37.5],
-        scenes: [
+        kind: "choice",
+        options: [
           {
-            from: 1,
-            put: [
-              model("model", { at: [3, 1], note: "reads it all" }),
-              link("keep", "model", "cache", {
-                highlight: true,
-                label: "keeps",
-              }),
-              packet("price", "keep", { label: "fills cache", tone: "red" }),
-            ],
-            take: ["reuse"],
+            label: "The first question",
+            reading: "the full price",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "reads it all" }),
+                repository("cache", {
+                  at: [3, 0],
+                  label: "Cache",
+                  note: "empty",
+                }),
+                link("keep", "model", "cache", {
+                  highlight: true,
+                  label: "keeps",
+                }),
+                packet("price", "keep", { label: "fills cache", tone: "red" }),
+              ],
+              take: ["reuse"],
+            },
+            spot: ["cache"],
           },
           {
-            from: 2,
-            put: [packet("price", "reuse", { label: "saves", tone: "green" })],
+            label: "A question soon after it",
+            reading: "a small part of the price",
+            scene: {
+              put: [
+                repository("cache", {
+                  at: [3, 0],
+                  label: "Cache",
+                  note: "match",
+                  tone: "green",
+                }),
+              ],
+            },
+            spot: ["cache"],
           },
           {
-            from: 4,
-            put: [
-              packet("price", "reuse", { label: "saves more", tone: "green" }),
-            ],
+            label: "A question after a pause",
+            reading: "the full price again",
+            scene: {
+              put: [
+                model("model", { at: [3, 1], note: "reads it all" }),
+                repository("cache", {
+                  at: [3, 0],
+                  highlight: true,
+                  label: "Cache",
+                  note: "expired",
+                  tone: "red",
+                }),
+                link("keep", "model", "cache", {
+                  highlight: true,
+                  label: "keeps",
+                }),
+                packet("price", "keep", { label: "fills again", tone: "red" }),
+              ],
+              take: ["reuse"],
+            },
+            spot: ["cache"],
           },
         ],
-        start: 2,
-        task: "The numbers are an example. Find the number of questions for which the cache costs more than no cache.",
-        unit: " cents",
+        outcome: "For the start, you pay",
+        prompt: "You ask",
+        start: 1,
+        task: "Pick each question. Find the question that loses the cheap price.",
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -264,10 +323,12 @@ export default defineLesson({
         model("model", { at: [3, 1], highlight: true, note: "only the new" }),
         repository("cache", { at: [3, 0], label: "Cache", tone: "green" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { label: "keeps" }),
         link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         packet("price", "reuse", { label: "cheap", tone: "green" })
@@ -300,6 +361,22 @@ export default defineLesson({
         question:
           "You put the date and time in the first line of the start. The handbook after that line stays the same. Which part of the start still matches the cache?",
         right: 1,
+        scene: {
+          put: [
+            instructions("time", {
+              at: [0, 0],
+              highlight: true,
+              label: "Date and time",
+            }),
+            model("model", { at: [3, 1] }),
+            repository("cache", { at: [3, 0], label: "Cache" }),
+            link("top", "time", "start", {
+              highlight: true,
+              label: "at the top",
+            }),
+          ],
+          take: ["reuse"],
+        },
         wrong: [
           {
             at: 0,
@@ -314,6 +391,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Start",
@@ -330,12 +412,14 @@ export default defineLesson({
         model("model", { at: [3, 1], note: "reads it all" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("top", "time", "start", { highlight: true, label: "at the top" }),
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("keep", "model", "cache", { label: "keeps" }),
+        link("return", "input", "app", { label: "reply" }),
+        link("keep", "model", "cache", { dashed: true, label: "not used" }),
         packet("price", "read", { label: "full price", tone: "red" })
       ),
     },
@@ -378,6 +462,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -398,11 +487,13 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("last", "time", "app", { highlight: true, label: "goes last" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { label: "keeps" }),
         link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         packet("price", "reuse", { label: "cheap", tone: "green" })
@@ -494,6 +585,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 model("model", { at: [3, 1], note: "only the new" }),
+                link("keep", "model", "cache", { label: "keeps" }),
                 link("reuse", "cache", "model", {
                   highlight: true,
                   label: "reuses",
@@ -516,6 +608,11 @@ export default defineLesson({
           label: "Chat app",
           note: "removed text",
         }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -532,12 +629,14 @@ export default defineLesson({
         model("model", { at: [3, 1], note: "reads it all" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("last", "time", "app", { label: "goes last" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("keep", "model", "cache", { label: "keeps" }),
+        link("return", "input", "app", { label: "reply" }),
+        link("keep", "model", "cache", { dashed: true, label: "not used" }),
         packet("price", "read", { label: "full price", tone: "red" })
       ),
     },
@@ -583,6 +682,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           highlight: true,
@@ -595,12 +699,14 @@ export default defineLesson({
         model("model", { at: [3, 1], note: "thinks too long" }),
         repository("cache", { at: [3, 0], label: "Cache", note: "no match" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { highlight: true, label: "goes first" }),
         link("last", "time", "app", { label: "goes last" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("keep", "model", "cache", { label: "keeps" }),
+        link("return", "input", "app", { label: "reply" }),
+        link("keep", "model", "cache", { dashed: true, label: "not used" }),
         packet("price", "read", { label: "full price", tone: "red" })
       ),
     },
@@ -618,6 +724,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         app("app", { at: [1, 1], label: "Chat app" }),
+        repository("history", {
+          at: [1, 2],
+          block: "ledger",
+          label: "History",
+        }),
         instructions("start", {
           at: [1, 0],
           label: "Same start",
@@ -628,11 +739,13 @@ export default defineLesson({
         model("model", { at: [3, 1] }),
         repository("cache", { at: [3, 0], label: "Cache" }),
         link("ask", "you", "app", { label: "ask" }),
+        link("save", "app", "history", { label: "save" }),
         link("first", "start", "app", { label: "goes first" }),
         link("last", "time", "app", { label: "goes last" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { label: "keeps" })
       ),
     },

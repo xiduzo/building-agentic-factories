@@ -19,6 +19,7 @@ export type Block =
   | "calendar"
   | "checklist"
   | "console"
+  | "controls"
   | "crew"
   | "drum"
   | "envelope"
