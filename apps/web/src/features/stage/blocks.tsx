@@ -384,6 +384,42 @@ const agentOf = (site: Site): Solid[] => [
   ),
 ];
 
+/** The side of a language model alone, and of a decision model: it is smaller. */
+const CORE_SIZE = 64;
+const DECIDER_SIZE = 46;
+/** The side of the square a lid mark is drawn in, and how much of the lid it takes. */
+const MARK_BOX = 24;
+const MARK_SHARE = 0.5625;
+
+/**
+ * A model alone: a sealed block with a black lid and a mark on it. The
+ * mark says which model it is; the size says how large it is. Every
+ * measure follows the side, so a small block is the same block.
+ */
+const sealed = (site: Site, side: number, mark: ReactNode): Solid => {
+  const scale = (side * MARK_SHARE) / MARK_BOX;
+  const inset = (side - MARK_BOX * scale) / 2;
+  const unit = side / CORE_SIZE;
+  return box(
+    site,
+    side,
+    side,
+    58 * unit,
+    {},
+    {
+      front: [
+        rules(0, 10 * unit, side, 1, 0, "ik-line"),
+        area(22 * unit, 30 * unit, 20 * unit, 4 * unit, "ik-well"),
+      ],
+      side: rules(0, 10 * unit, side, 1, 0, "ik-line"),
+      top: (
+        <g transform={`translate(${inset} ${inset}) scale(${scale})`}>{mark}</g>
+      ),
+    },
+    "solid"
+  );
+};
+
 /** Where the verdict card lies: front and right of the plate. */
 const CARD_AT: Place = { x: 18, y: 18, z: 6 };
 /** Where the one who decides stands: on a seat at the back of the plate. */
@@ -651,50 +687,20 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
   // The model alone: a sealed block with a black lid. Text in, text out.
   // The course draws it until a lesson shows the settings of a call.
   core: (site) => [
-    box(
+    sealed(
       site,
-      64,
-      64,
-      58,
-      {},
-      {
-        front: [
-          rules(0, 10, 64, 1, 0, "ik-line"),
-          area(22, 30, 20, 4, "ik-well"),
-        ],
-        side: rules(0, 10, 64, 1, 0, "ik-line"),
-        top: (
-          <g transform="translate(14 14) scale(1.5)">
-            <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
-          </g>
-        ),
-      },
-      "solid"
+      CORE_SIZE,
+      <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
     ),
   ],
 
-  // A decision model: the sealed block with a black lid, and a tick on
-  // the lid where a language model has its star. It only picks.
+  // A decision model: the same sealed block, smaller, with a tick on the
+  // lid where a language model has its star. It only picks.
   decider: (site) => [
-    box(
+    sealed(
       site,
-      64,
-      64,
-      58,
-      {},
-      {
-        front: [
-          rules(0, 10, 64, 1, 0, "ik-line"),
-          area(22, 30, 20, 4, "ik-well"),
-        ],
-        side: rules(0, 10, 64, 1, 0, "ik-line"),
-        top: (
-          <g transform="translate(14 14) scale(1.5)">
-            {moving("fig-draw", "tick", stroke(TICK, "fig-cut"))}
-          </g>
-        ),
-      },
-      "solid"
+      DECIDER_SIZE,
+      moving("fig-draw", "tick", stroke(TICK, "fig-cut"))
     ),
   ],
 

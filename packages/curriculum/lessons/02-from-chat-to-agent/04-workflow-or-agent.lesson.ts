@@ -704,8 +704,8 @@ export default defineLesson({
       body: [
         "You built a chain: each call works on the result of the step before. The chain is the first of a small number of shapes that you see often.",
         {
-          at: "complaints",
-          text: "A router sorts the input first, and the code sends each kind along its own path. Complaints get a different path from questions.",
+          at: "support",
+          text: "A router sorts the input first, and the code sends each kind along its own path. A question goes on to the draft. A complaint goes to a person in support.",
         },
         "Parallel calls run at the same time. Either each call takes a different part of the work, or all calls get the same question and the code compares their answers.",
       ],
@@ -727,8 +727,12 @@ export default defineLesson({
             reading: "a chain",
             scene: {
               put: [
-                station("complaints", { at: [1, 2], label: "Complaints" }),
-                link("route", "sort", "complaints", {
+                human("support", {
+                  at: [1, 2],
+                  block: "team",
+                  label: "Support",
+                }),
+                link("route", "sort", "support", {
                   dashed: true,
                   label: "complaint",
                 }),
@@ -740,6 +744,19 @@ export default defineLesson({
                   highlight: true,
                   label: "then",
                 }),
+                flow(
+                  hop("in"),
+                  hop("kind", "which kind?"),
+                  hop("sorted", "question"),
+                  hop("first", "question"),
+                  hop("look", "find"),
+                  hop("found", "order"),
+                  hop("second"),
+                  hop("write", "write"),
+                  hop("drafted", "draft"),
+                  hop("out", "draft"),
+                  hop("passed", "draft")
+                ),
               ],
             },
             spot: ["sort", "lookup", "draft"],
@@ -758,7 +775,7 @@ export default defineLesson({
                 packet("path", "route", { label: "complaint" }),
               ],
             },
-            spot: ["sort", "complaints"],
+            spot: ["sort", "support"],
           },
           {
             label: "Two reviews of one draft",
@@ -766,8 +783,12 @@ export default defineLesson({
             scene: {
               put: [
                 script("sort", { at: [1, 1], label: "Sort" }),
-                station("complaints", { at: [1, 2], label: "Complaints" }),
-                link("route", "sort", "complaints", { label: "complaint" }),
+                human("support", {
+                  at: [1, 2],
+                  block: "team",
+                  label: "Support",
+                }),
+                link("route", "sort", "support", { label: "complaint" }),
                 script("review-one", {
                   at: [4, 0],
                   highlight: true,
@@ -782,6 +803,13 @@ export default defineLesson({
                 }),
                 link("both-one", "draft", "review-one", { highlight: true }),
                 link("both-two", "draft", "review-two", { highlight: true }),
+                packet("same", "both-two", { label: "same time" }),
+                flow(
+                  hop("second"),
+                  hop("write", "write"),
+                  hop("drafted", "draft"),
+                  hop("both-one", "same time")
+                ),
               ],
             },
           },
@@ -796,10 +824,11 @@ export default defineLesson({
         script("sort", { at: [1, 1], highlight: true, label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
         script("draft", { at: [3, 1], label: "Draft" }),
-        station("complaints", {
+        human("support", {
           at: [1, 2],
+          block: "team",
           highlight: true,
-          label: "Complaints",
+          label: "Support",
         }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         model("model", { at: [3, 0], note: "does a step" }),
@@ -813,7 +842,7 @@ export default defineLesson({
         link("kind", "sort", "decider", { label: "which kind?" }),
         link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
-        link("route", "sort", "complaints", {
+        link("route", "sort", "support", {
           highlight: true,
           label: "complaint",
         }),
@@ -824,7 +853,13 @@ export default defineLesson({
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
         link("redo", "check", "draft", { label: "write again" }),
-        link("passed", "check", "you", { label: "draft" })
+        link("passed", "check", "you", { label: "draft" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "complaint"),
+          hop("route", "complaint")
+        )
       ),
     },
     {
@@ -910,7 +945,7 @@ export default defineLesson({
         script("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
         script("draft", { note: "written again", at: [3, 1], label: "Draft" }),
-        station("complaints", { at: [1, 2], label: "Complaints" }),
+        human("support", { at: [1, 2], block: "team", label: "Support" }),
         check("check", {
           at: [4, 1],
           highlight: true,
@@ -934,7 +969,7 @@ export default defineLesson({
         link("kind", "sort", "decider", { label: "which kind?" }),
         link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
-        link("route", "sort", "complaints", { label: "complaint" }),
+        link("route", "sort", "support", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
         link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
@@ -943,7 +978,23 @@ export default defineLesson({
         link("out", "draft", "check"),
         link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
-        link("judged", "check", "judge", { highlight: true, label: "asks" })
+        link("judged", "check", "judge", { highlight: true, label: "asks" }),
+        link("verdict", "judge", "check", { label: "verdict" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first", "question"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("judged", "good enough?"),
+          hop("verdict", "accepts", "green"),
+          hop("passed", "draft")
+        )
       ),
     },
     {
@@ -960,6 +1011,52 @@ export default defineLesson({
       chapter: "trade-off",
       id: "a-mail-no-step-was-written-for",
       label: "A mail that no step fits",
+      lever: {
+        goal: {
+          found:
+            "With a kind named other, the router has a true answer for a mail that fits no path. A person in support reads the mail. Every list of kinds needs this kind.",
+          reading: "a person reads the mail",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Question, complaint",
+            reading: "the mail gets a wrong reply",
+          },
+          {
+            label: "And a kind named other",
+            reading: "a person reads the mail",
+            scene: {
+              put: [
+                script("sort", {
+                  at: [1, 1],
+                  highlight: true,
+                  label: "Sort",
+                  note: "picks other",
+                  tone: "green",
+                }),
+                link("first", "sort", "lookup", { label: "question" }),
+                link("route", "sort", "support", {
+                  highlight: true,
+                  label: "complaint or other",
+                }),
+                packet("odd", "route", { label: "odd mail", tone: "green" }),
+                flow(
+                  hop("in", "odd mail"),
+                  hop("kind", "which kind?"),
+                  hop("sorted", "other", "green"),
+                  hop("route", "odd mail", "green")
+                ),
+              ],
+            },
+            spot: ["sort", "support"],
+          },
+        ],
+        outcome: "What happens to the odd mail",
+        prompt: "The list of kinds is",
+        start: 0,
+        task: "Add a kind to the list. Find the list with which a person reads the odd mail.",
+      },
       predict: {
         answer:
           "It still picks one path. The router sorts every mail into a kind that the code knows, so this mail goes on a wrong path.",
@@ -994,7 +1091,7 @@ export default defineLesson({
         }),
         station("lookup", { at: [2, 1], label: "Find order" }),
         script("draft", { at: [3, 1], label: "Draft" }),
-        station("complaints", { at: [1, 2], label: "Complaints" }),
+        human("support", { at: [1, 2], block: "team", label: "Support" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
         model("model", { at: [3, 0], note: "does a step" }),
@@ -1008,7 +1105,7 @@ export default defineLesson({
         link("kind", "sort", "decider", { label: "which kind?" }),
         link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { highlight: true, label: "question" }),
-        link("route", "sort", "complaints", { label: "complaint" }),
+        link("route", "sort", "support", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
         link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
@@ -1018,7 +1115,23 @@ export default defineLesson({
         link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
         link("judged", "check", "judge", { label: "asks" }),
-        packet("odd", "first", { label: "odd mail", tone: "red" })
+        link("verdict", "judge", "check", { label: "verdict" }),
+        packet("odd", "first", { label: "odd mail", tone: "red" }),
+        flow(
+          hop("in", "odd mail"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question", "red"),
+          hop("first", "odd mail", "red"),
+          hop("look", "find"),
+          hop("found", "one order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("judged", "good enough?"),
+          hop("verdict", "accepts"),
+          hop("passed", "wrong reply", "amber")
+        )
       ),
     },
     {
@@ -1047,7 +1160,7 @@ export default defineLesson({
         }),
         station("lookup", { at: [2, 1], label: "Find order" }),
         script("draft", { at: [3, 1], label: "Draft" }),
-        station("complaints", { at: [1, 2], label: "Complaints" }),
+        human("support", { at: [1, 2], block: "team", label: "Support" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
         model("model", { at: [3, 0], note: "does a step" }),
@@ -1064,7 +1177,7 @@ export default defineLesson({
         }),
         link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
-        link("route", "sort", "complaints", { label: "complaint" }),
+        link("route", "sort", "support", { label: "complaint or other" }),
         link("look", "lookup", "orders", { label: "runs" }),
         link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
@@ -1073,7 +1186,27 @@ export default defineLesson({
         link("out", "draft", "check"),
         link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
-        link("judged", "check", "judge", { label: "asks" })
+        link("judged", "check", "judge", { label: "asks" }),
+        link("verdict", "judge", "check", { label: "verdict" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first", "question"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("redo", "no order named", "red"),
+          hop("write", "write again"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("judged", "good enough?"),
+          hop("verdict", "accepts", "green"),
+          hop("passed", "draft")
+        )
       ),
     },
     {
@@ -1093,7 +1226,7 @@ export default defineLesson({
         script("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
         script("draft", { at: [3, 1], label: "Draft" }),
-        station("complaints", { at: [1, 2], label: "Complaints" }),
+        human("support", { at: [1, 2], block: "team", label: "Support" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
         model("model", { at: [3, 0], note: "does a step" }),
@@ -1107,7 +1240,7 @@ export default defineLesson({
         link("kind", "sort", "decider", { label: "which kind?" }),
         link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
-        link("route", "sort", "complaints", { label: "complaint" }),
+        link("route", "sort", "support", { label: "complaint or other" }),
         link("look", "lookup", "orders", { label: "runs" }),
         link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
@@ -1116,7 +1249,27 @@ export default defineLesson({
         link("out", "draft", "check"),
         link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
-        link("judged", "check", "judge", { label: "asks" })
+        link("judged", "check", "judge", { label: "asks" }),
+        link("verdict", "judge", "check", { label: "verdict" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first", "question"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("redo", "no order named", "red"),
+          hop("write", "write again"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("judged", "good enough?"),
+          hop("verdict", "accepts", "green"),
+          hop("passed", "draft")
+        )
       ),
     },
   ],

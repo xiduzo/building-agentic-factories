@@ -53,6 +53,8 @@ export interface Touch {
   readonly arrives: boolean;
   /** The turn of that work. */
   readonly at: number;
+  /** The flow gives that work a red tone: it is a negative result. */
+  readonly red: boolean;
 }
 
 /**
@@ -74,8 +76,14 @@ export const visitsOf = (current: {
   for (const link of current.links) {
     for (const turn of byLink.get(link.id) ?? []) {
       all.push(
-        { part: link.from, touch: { arrives: false, at: turn.at } },
-        { part: link.to, touch: { arrives: true, at: turn.at } }
+        {
+          part: link.from,
+          touch: { arrives: false, at: turn.at, red: turn.tone === "red" },
+        },
+        {
+          part: link.to,
+          touch: { arrives: true, at: turn.at, red: turn.tone === "red" },
+        }
       );
     }
   }

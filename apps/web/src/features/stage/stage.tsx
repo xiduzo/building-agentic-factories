@@ -162,7 +162,9 @@ const ease = (t: number): number =>
  * here", so it shows only while work is at the part: from the moment work
  * arrives or leaves until that work has gone on. A red highlight is a
  * result, so it shows from the first touch and stays for the rest of the
- * loop: a part does not show its result before the work that causes it. A
+ * loop: a part does not show its result before the work that causes it. When
+ * the flow names a red message at the part, that message is the cause, so
+ * the red shows from there and not from the mail that came in before it. A
  * part the flow never touches always shows its highlight, and so does every
  * part without a flow.
  */
@@ -176,7 +178,8 @@ const isLit = (
     return true;
   }
   if (node.tone === "red") {
-    return pulseAt(first.at, flow) >= (first.arrives ? HIT_FROM : 0);
+    const cause = visits.find((visit) => visit.red) ?? first;
+    return pulseAt(cause.at, flow) >= (cause.arrives ? HIT_FROM : 0);
   }
   return visits.some((visit) => {
     const pulse = pulseAt(visit.at, flow);

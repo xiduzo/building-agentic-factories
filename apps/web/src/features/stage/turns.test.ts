@@ -73,18 +73,18 @@ describe("the touches of a part", () => {
   it("are the turns that bring work to it or that it sends, in order", () => {
     const visits = visitsOf(scene(...parts));
     expect(visits.get("harness")).toEqual([
-      { arrives: false, at: 0 },
-      { arrives: true, at: 1 },
-      { arrives: false, at: 2 },
-      { arrives: true, at: 3 },
+      { arrives: false, at: 0, red: false },
+      { arrives: true, at: 1, red: false },
+      { arrives: false, at: 2, red: false },
+      { arrives: true, at: 3, red: false },
     ]);
     expect(visits.get("model")).toEqual([
-      { arrives: true, at: 0 },
-      { arrives: false, at: 1 },
+      { arrives: true, at: 0, red: false },
+      { arrives: false, at: 1, red: false },
     ]);
     expect(visits.get("tool")).toEqual([
-      { arrives: true, at: 2 },
-      { arrives: false, at: 3 },
+      { arrives: true, at: 2, red: false },
+      { arrives: false, at: 3, red: false },
     ]);
   });
 
@@ -92,8 +92,22 @@ describe("the touches of a part", () => {
     const visits = visitsOf(
       scene(...parts, flow(hop("run"), hop("result"), hop("call")))
     );
-    expect(visits.get("tool")?.[0]).toEqual({ arrives: true, at: 0 });
-    expect(visits.get("model")).toEqual([{ arrives: true, at: 2 }]);
+    expect(visits.get("tool")?.[0]).toEqual({
+      arrives: true,
+      at: 0,
+      red: false,
+    });
+    expect(visits.get("model")).toEqual([{ arrives: true, at: 2, red: false }]);
+  });
+
+  it("mark the touches of a red message, so a part turns red there", () => {
+    const visits = visitsOf(
+      scene(...parts, flow(hop("call"), hop("reply", "no", "red")))
+    );
+    expect(visits.get("harness")).toEqual([
+      { arrives: false, at: 0, red: false },
+      { arrives: true, at: 1, red: true },
+    ]);
   });
 
   it("leave out a part that only a dashed link joins", () => {
