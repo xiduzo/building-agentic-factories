@@ -2,6 +2,8 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   contextWindow,
+  flow,
+  hop,
   human,
   instructions,
   link,
@@ -205,7 +207,8 @@ export default defineLesson({
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { highlight: true, label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
-        packet("question", "q", { label: "question, options", tone: "green" })
+        packet("question", "q", { label: "question, options", tone: "green" }),
+        flow(hop("take"), hop("read"), hop("writes"), hop("q"), hop("send"))
       ),
     },
     {
@@ -256,6 +259,14 @@ export default defineLesson({
                   note: "out of time",
                   tone: "red",
                 }),
+                flow(
+                  hop("take"),
+                  hop("read"),
+                  hop("writes"),
+                  hop("q"),
+                  hop("send"),
+                  hop("reply")
+                ),
               ],
             },
           },
@@ -280,6 +291,15 @@ export default defineLesson({
                   note: "from nothing",
                   tone: "red",
                 }),
+                flow(
+                  hop("take"),
+                  hop("read"),
+                  hop("writes"),
+                  hop("q"),
+                  hop("send"),
+                  hop("reply"),
+                  hop("take", "again")
+                ),
               ],
             },
           },
@@ -304,6 +324,17 @@ export default defineLesson({
                   note: "a guess",
                   tone: "red",
                 }),
+                flow(
+                  hop("take"),
+                  hop("read"),
+                  hop("writes"),
+                  hop("q"),
+                  hop("send"),
+                  hop("save"),
+                  hop("take", "again"),
+                  hop("ret"),
+                  hop("reply")
+                ),
               ],
             },
           },
@@ -364,7 +395,18 @@ export default defineLesson({
         link("save", "ask", "state", { highlight: true, label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
         link("resume", "state", "agent", { label: "continues" }),
-        packet("answer", "reply", { label: "answer", tone: "green" })
+        packet("answer", "reply", { label: "answer", tone: "green" }),
+        flow(
+          hop("take"),
+          hop("read"),
+          hop("writes"),
+          hop("q"),
+          hop("send"),
+          hop("save"),
+          hop("reply"),
+          hop("resume"),
+          hop("ret")
+        )
       ),
     },
     {
@@ -451,6 +493,13 @@ export default defineLesson({
                   tone: "green",
                 }),
                 link("q", "agent", "ask", { dashed: true, label: "asks" }),
+                flow(
+                  hop("rule"),
+                  hop("take"),
+                  hop("read"),
+                  hop("writes"),
+                  hop("ret")
+                ),
               ],
             },
             spot: ["out"],
@@ -489,7 +538,19 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
-        link("resume", "state", "agent", { label: "continues" })
+        link("resume", "state", "agent", { label: "continues" }),
+        flow(
+          hop("rule"),
+          hop("take"),
+          hop("read"),
+          hop("writes"),
+          hop("q"),
+          hop("send"),
+          hop("save"),
+          hop("reply"),
+          hop("resume"),
+          hop("ret")
+        )
       ),
     },
     {
@@ -543,6 +604,13 @@ export default defineLesson({
                 note: "repairs",
                 tone: "red",
               }),
+              flow(
+                hop("rule"),
+                hop("take"),
+                hop("read"),
+                hop("writes"),
+                hop("ret")
+              ),
             ],
           },
           {
@@ -656,7 +724,19 @@ export default defineLesson({
           highlight: true,
           label: "continues",
         }),
-        packet("go", "resume", { label: "answer in", tone: "green" })
+        packet("go", "resume", { label: "answer in", tone: "green" }),
+        flow(
+          hop("rule"),
+          hop("take"),
+          hop("read"),
+          hop("writes"),
+          hop("q"),
+          hop("send"),
+          hop("save"),
+          hop("reply"),
+          hop("resume"),
+          hop("ret")
+        )
       ),
     },
     {
@@ -719,6 +799,13 @@ export default defineLesson({
                 note: "guesses ship",
                 tone: "red",
               }),
+              flow(
+                hop("rule"),
+                hop("take"),
+                hop("read"),
+                hop("writes"),
+                hop("ret")
+              ),
             ],
             take: ["many"],
           },
@@ -849,7 +936,19 @@ export default defineLesson({
         packet("many", "send", {
           label: "question after question",
           tone: "red",
-        })
+        }),
+        flow(
+          hop("rule"),
+          hop("take"),
+          hop("read"),
+          hop("writes"),
+          hop("q"),
+          hop("send"),
+          hop("save"),
+          hop("reply"),
+          hop("resume"),
+          hop("ret")
+        )
       ),
     },
     {
@@ -881,7 +980,19 @@ export default defineLesson({
         link("send", "ask", "person", { label: "question" }),
         link("save", "ask", "state", { label: "saves" }),
         link("reply", "person", "ask", { label: "answer" }),
-        link("resume", "state", "agent", { label: "continues" })
+        link("resume", "state", "agent", { label: "continues" }),
+        flow(
+          hop("rule"),
+          hop("take"),
+          hop("read"),
+          hop("writes"),
+          hop("q"),
+          hop("send"),
+          hop("save"),
+          hop("reply"),
+          hop("resume"),
+          hop("ret")
+        )
       ),
     },
   ],

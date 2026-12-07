@@ -1,6 +1,8 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
+  flow,
+  hop,
   human,
   judge,
   link,
@@ -357,6 +359,7 @@ export default defineLesson({
         link("runs", "machine", "agent", { label: "runs" }),
         link("copy", "code", "machine", { dashed: true, label: "copy" }),
         link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" }),
         packet("request", "trigger", { label: "invoice button" })
       ),
     },
@@ -427,12 +430,23 @@ export default defineLesson({
         link("runs", "machine", "agent", { label: "runs" }),
         link("copy", "code", "machine", { dashed: true, label: "copy" }),
         link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" }),
         link("proposal", "agent", "engineer", {
           highlight: true,
           label: "pull request",
         }),
         link("merge", "engineer", "code", { dashed: true, label: "merges" }),
-        packet("pr", "proposal", { label: "with evidence", tone: "green" })
+        packet("pr", "proposal", { label: "with evidence", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("trigger"),
+          hop("runs"),
+          hop("check", "test"),
+          hop("result"),
+          hop("check", "again"),
+          hop("result", "passed"),
+          hop("proposal")
+        )
       ),
     },
     {
@@ -503,6 +517,7 @@ export default defineLesson({
         link("runs", "machine", "agent", { label: "runs" }),
         link("copy", "code", "machine", { dashed: true, label: "copy" }),
         link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" }),
         packet("vague", "screen", { label: "feels slow", tone: "amber" })
       ),
     },
@@ -543,7 +558,9 @@ export default defineLesson({
         link("runs", "machine", "agent", { dashed: true, label: "runs" }),
         link("copy", "code", "machine", { highlight: true, label: "copy" }),
         link("check", "agent", "tests", { label: "runs" }),
-        packet("clone", "copy", { label: "all the code", tone: "red" })
+        link("result", "tests", "agent", { label: "result" }),
+        packet("clone", "copy", { label: "all the code", tone: "red" }),
+        flow(hop("ask"), hop("trigger"), hop("nightly"), hop("copy"))
       ),
     },
     {
@@ -615,6 +632,7 @@ export default defineLesson({
         }),
         link("runs", "machine", "agent", { label: "runs" }),
         link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" }),
         packet("warm", "take", { label: "ready", tone: "green" })
       ),
     },
@@ -757,7 +775,8 @@ export default defineLesson({
           highlight: true,
           label: "newest changes",
         }),
-        link("check", "agent", "tests", { label: "runs" })
+        link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" })
       ),
     },
     {
@@ -790,6 +809,7 @@ export default defineLesson({
         link("take", "pool", "machine", { label: "takes one" }),
         link("runs", "machine", "agent", { label: "runs" }),
         link("check", "agent", "tests", { label: "runs" }),
+        link("result", "tests", "agent", { label: "result" }),
         link("proposal", "agent", "engineer", { label: "pull request" }),
         link("merge", "engineer", "code", { dashed: true, label: "merges" })
       ),

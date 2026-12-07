@@ -89,9 +89,33 @@ export interface PacketPart {
   readonly type: "packet";
 }
 
-export type Part = NodePart | LinkPart | PacketPart;
+/**
+ * One message of the flow: work that runs along a link one time. `label`
+ * names the work; empty takes the name from the link.
+ */
+export interface Hop {
+  readonly label: string;
+  readonly on: string;
+}
+
+/**
+ * The flow of a scene, written out: every message in its order. A link can
+ * carry work more than one time, as in a loop.
+ */
+export interface FlowPart {
+  readonly hops: readonly Hop[];
+  readonly id: "flow";
+  readonly type: "flow";
+}
+
+export type Part = NodePart | LinkPart | PacketPart | FlowPart;
 
 export interface Scene {
+  /**
+   * The messages of the flow, in their order. Empty for a scene in which
+   * each link carries work one time, in the order of the links.
+   */
+  readonly flow: readonly Hop[];
   readonly links: readonly LinkPart[];
   readonly nodes: readonly NodePart[];
   readonly packets: readonly PacketPart[];

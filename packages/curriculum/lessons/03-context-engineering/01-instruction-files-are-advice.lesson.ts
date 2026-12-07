@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   instructions,
   link,
@@ -514,6 +516,14 @@ export default defineLesson({
                 }),
                 link("out", "harness", "send", { dashed: true, label: "runs" }),
                 packet("unread", "ask", { label: "fix the tone" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "draft"),
+                  hop("return", "draft")
+                ),
               ],
             },
           },
@@ -530,6 +540,14 @@ export default defineLesson({
                 }),
                 link("out", "harness", "send", { dashed: true, label: "runs" }),
                 packet("unread", "ask", { label: "fix the name" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "draft"),
+                  hop("return", "draft")
+                ),
               ],
             },
           },
@@ -601,11 +619,20 @@ export default defineLesson({
           label: "Send mail",
           tone: "red",
         }),
-        link("read", "input", "model", { dashed: true, label: "reads" }),
-        link("write", "model", "input", { dashed: true, label: "writes" }),
-        link("return", "input", "harness", { dashed: true, label: "reply" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("return", "input", "harness", { label: "reply" }),
         link("out", "harness", "send", { highlight: true, label: "runs" }),
-        packet("unread", "out", { label: "unread text", tone: "red" })
+        packet("unread", "out", { label: "unread text", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("out")
+        )
       ),
     },
     {

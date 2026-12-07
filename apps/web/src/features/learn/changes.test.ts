@@ -1,5 +1,5 @@
-import { findLesson } from "@factories/curriculum/course";
-import { scene } from "@factories/scene/build";
+import { findLesson, LESSONS } from "@factories/curriculum/course";
+import { check, scene } from "@factories/scene/build";
 import { app, human, link, model } from "@factories/scene/kit";
 import { describe, expect, it } from "vitest";
 import { noteMarks, notesOf } from "./changes";
@@ -195,5 +195,54 @@ describe("the figure of a lever", () => {
     });
     expect(both.nodes.map((node) => node.id)).toEqual(["you", "model", "app"]);
     expect(both.links).toEqual([]);
+  });
+
+  it("makes the change of each switch that is off, so two show together", () => {
+    const parts = {
+      kind: "switches" as const,
+      otherwise: "less",
+      outcome: "You have",
+      prompt: "The system has",
+      rules: [{ on: [0, 1], reading: "all" }],
+      switches: [
+        { label: "A person", on: true, without: { take: ["you"] } },
+        { label: "A model", on: true, without: { take: ["model"] } },
+      ],
+    };
+    expect(leverScene(window, parts, openState(parts))).toBe(window);
+    const one = leverScene(window, parts, {
+      kind: "switches",
+      on: [true, false],
+    });
+    expect(one.nodes.map((node) => node.id)).toEqual(["you"]);
+    const none = leverScene(window, parts, {
+      kind: "switches",
+      on: [false, false],
+    });
+    expect(none.nodes).toEqual([]);
+  });
+
+  it("leaves a sound scene for every position of every row of switches", () => {
+    const problems = LESSONS.flatMap((lesson) =>
+      lesson.steps.flatMap((step) => {
+        const row = step.lever;
+        if (row?.kind !== "switches") {
+          return [];
+        }
+        const positions = Array.from(
+          { length: 2 ** row.switches.length },
+          (_, position) =>
+            row.switches.map(
+              (__, at) => Math.floor(position / 2 ** at) % 2 === 1
+            )
+        );
+        return positions.flatMap((on) =>
+          check(leverScene(step.scene, row, { kind: "switches", on })).map(
+            (problem) => `${lesson.id}, step "${step.id}": ${problem}`
+          )
+        );
+      })
+    );
+    expect(problems).toEqual([]);
   });
 });

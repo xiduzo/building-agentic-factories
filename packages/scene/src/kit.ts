@@ -1,5 +1,7 @@
 import type {
   Block,
+  FlowPart,
+  Hop,
   LinkPart,
   NodePart,
   PacketPart,
@@ -303,4 +305,19 @@ export const packet = (
   on,
   tone: options.tone ?? "amber",
   type: "packet",
+});
+
+/** One message of a flow: work on a link, with a name of its own or the link's. */
+export const hop = (on: string, label = ""): Hop => ({ label, on });
+
+/**
+ * The flow of a scene, written out message by message. Use it when a link
+ * carries work more than one time: a loop that calls the model again after
+ * each tool result. Without it, each link carries work one time, in the
+ * order of the links.
+ */
+export const flow = (...hops: readonly Hop[]): FlowPart => ({
+  hops,
+  id: "flow",
+  type: "flow",
 });

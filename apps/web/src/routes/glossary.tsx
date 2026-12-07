@@ -8,7 +8,7 @@ export const Route = createFileRoute("/glossary")({
       { title: "Glossary · Building Agentic Factories" },
       {
         content:
-          "The words of the course, the blocks that the figures draw for them, and products that are an example.",
+          "The words of the course, the blocks that the figures draw for them, products that are an example, and pages that go deeper.",
         name: "description",
       },
     ],

@@ -548,7 +548,6 @@ export default defineLesson({
                 }),
                 packet("harm", "out", { label: "harm", tone: "red" }),
               ],
-              take: ["box"],
             },
           },
           {
@@ -569,7 +568,6 @@ export default defineLesson({
                   tone: "red",
                 }),
               ],
-              take: ["limit"],
             },
           },
           {
@@ -645,8 +643,12 @@ export default defineLesson({
               ],
             },
           },
-          { label: "Sandbox", on: true },
-          { label: "Spending limit", on: true },
+          { label: "Sandbox", on: true, without: { take: ["box"] } },
+          {
+            label: "Spending limit",
+            on: true,
+            without: { take: ["limit"] },
+          },
         ],
         task: "The new model stays on course and judges easy reports well. Remove parts. Find the harness that costs less and still holds its boundaries.",
       },

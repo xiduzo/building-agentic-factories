@@ -2,7 +2,9 @@ import { scene } from "@factories/scene/build";
 import {
   app,
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   link,
   model,
@@ -15,7 +17,7 @@ import { defineLesson } from "../../src/define-lesson.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "the-model-asks-the-harness-acts",
-  minutes: 7,
+  minutes: 8,
   module: "02-from-chat-to-agent",
   recall: [
     {
@@ -258,6 +260,44 @@ export default defineLesson({
     {
       body: [
         {
+          at: "calendar",
+          text: "The calendar answers the harness with the result: your meetings of tomorrow.",
+        },
+        {
+          at: "app",
+          text: "The result is now in the harness. The model has not seen it yet, because the model sees only what a call holds.",
+        },
+      ],
+      callout: "A result in the harness is not yet in the model.",
+      chapter: "technique",
+      id: "the-calendar-answers",
+      label: "The calendar answers",
+      scene: scene(
+        human("you", { at: [0, 1] }),
+        harness("app", {
+          at: [1, 1],
+          label: "Harness",
+          note: "has the result",
+        }),
+        model("model", { at: [3, 1] }),
+        tool("calendar", {
+          at: [1, 0],
+          block: "calendar",
+          highlight: true,
+          label: "Calendar",
+          note: "answers",
+        }),
+        link("ask", "you", "app", { label: "ask" }),
+        link("call", "app", "model", { label: "call" }),
+        link("reply", "model", "app", { label: "reply" }),
+        link("run", "app", "calendar", { label: "runs" }),
+        link("result", "calendar", "app", { highlight: true, label: "result" }),
+        packet("message", "result", { label: "result", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
           at: "app",
           text: "The harness now calls the model again. This call holds your question, the request and the result from the calendar.",
         },
@@ -289,12 +329,19 @@ export default defineLesson({
             reading: "a result that the model does not see",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("run"),
+                  hop("result")
+                ),
                 model("model", {
                   at: [3, 1],
                   note: "does not see",
                   tone: "red",
                 }),
-                packet("message", "run", {
+                packet("message", "result", {
                   at: 0.8,
                   label: "result",
                   tone: "amber",
@@ -308,6 +355,7 @@ export default defineLesson({
             reading: "a request that nobody runs",
             scene: {
               put: [
+                flow(hop("ask"), hop("call"), hop("reply")),
                 model("model", { at: [3, 1], note: "asks" }),
                 tool("calendar", {
                   at: [1, 0],
@@ -315,13 +363,13 @@ export default defineLesson({
                   label: "Calendar",
                   note: "not opened",
                 }),
-                link("run", "app", "calendar", { dashed: true, label: "runs" }),
                 packet("message", "reply", {
                   at: 0.3,
                   label: "read calendar",
                   tone: "amber",
                 }),
               ],
+              take: ["run", "result"],
             },
           },
           {
@@ -329,6 +377,7 @@ export default defineLesson({
             reading: "a confident guess",
             scene: {
               put: [
+                flow(hop("ask"), hop("call"), hop("reply")),
                 model("model", { at: [3, 1], note: "guesses", tone: "red" }),
                 tool("calendar", {
                   at: [1, 0],
@@ -336,13 +385,13 @@ export default defineLesson({
                   label: "Calendar",
                   note: "unknown",
                 }),
-                link("run", "app", "calendar", { dashed: true, label: "runs" }),
                 packet("message", "reply", {
                   at: 0.3,
                   label: "invented",
                   tone: "red",
                 }),
               ],
+              take: ["run", "result"],
             },
           },
         ],
@@ -353,21 +402,48 @@ export default defineLesson({
         ],
         task: "Set the switches. Find the parts that you need before the answer comes from your calendar.",
       },
+      predict: {
+        answer:
+          "The harness sends a new call. That call holds your question, the request and the result.",
+        options: [
+          "The model fetches it from the harness when it is ready",
+          "The harness sends a new call that holds the result",
+          "The harness adds it to the call that the model has open",
+        ],
+        question:
+          "The result is in the harness. How does the model get the result?",
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The model cannot fetch. It only writes text when a call comes in.",
+          },
+          {
+            at: 2,
+            why: "A call ends when the model has written its reply. No call stays open for the result.",
+          },
+        ],
+      },
       scene: scene(
         human("you", { at: [0, 1] }),
         harness("app", { at: [1, 1], label: "Harness" }),
         model("model", { at: [3, 1], highlight: true, note: "reads it" }),
-        tool("calendar", {
-          note: "answers",
-          at: [1, 0],
-          block: "calendar",
-          label: "Calendar",
-        }),
+        tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("call", "app", "model", { label: "call" }),
+        link("call", "app", "model", { highlight: true, label: "call" }),
         link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
-        packet("message", "call", { label: "result", tone: "green" })
+        link("result", "calendar", "app", { label: "result" }),
+        packet("message", "call", { label: "result", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("reply", "request"),
+          hop("run"),
+          hop("result"),
+          hop("call", "result"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -377,6 +453,7 @@ export default defineLesson({
           at: "mail",
           text: "Tools are not all the same. A tool that sends mail or pays a bill changes something outside. The harness runs the tool, so the harness can also refuse.",
         },
+        "Here the tools are built into the harness. Later lessons show how a harness gets tools from other systems, and what those tools can reach with your rights.",
       ],
       callout:
         "Tools that read return data. Tools that act change the world. Use different rules for them.",
@@ -396,15 +473,21 @@ export default defineLesson({
             reading: "something outside changes",
             scene: {
               put: [
-                link("send", "app", "mail", {
+                tool("mail", {
+                  at: [1, 2],
+                  block: "envelope",
                   highlight: true,
-                  label: "runs?",
-                }),
-                packet("request", "send", {
-                  label: "sends mail",
+                  label: "Mail",
+                  note: "sent",
                   tone: "red",
                 }),
+                link("run", "app", "calendar", { dashed: true, label: "runs" }),
+                link("send", "app", "mail", { highlight: true, label: "runs" }),
+                packet("request", "reply", { label: "send mail" }),
+                packet("sent", "send", { label: "mail", tone: "red" }),
+                flow(hop("ask"), hop("call"), hop("reply"), hop("send")),
               ],
+              take: ["result"],
             },
             spot: ["mail"],
           },
@@ -427,38 +510,14 @@ export default defineLesson({
                   label: "Mail",
                   tone: "red",
                 }),
-                link("run", "app", "calendar", {
+                link("result", "calendar", "app", {
                   highlight: true,
-                  label: "runs",
+                  label: "result",
                 }),
-                packet("request", "run", { label: "data", tone: "green" }),
+                packet("data", "result", { label: "data", tone: "green" }),
               ],
             },
             spot: ["calendar"],
-          },
-          {
-            label: "Pay a bill",
-            reading: "something outside changes",
-            scene: {
-              put: [
-                tool("mail", {
-                  at: [1, 2],
-                  block: "envelope",
-                  label: "Mail",
-                  tone: "red",
-                }),
-                tool("bill", {
-                  at: [2, 2],
-                  block: "ledger",
-                  highlight: true,
-                  label: "Payment",
-                  note: "pays money",
-                  tone: "red",
-                }),
-                link("pay", "app", "bill", { highlight: true, label: "runs?" }),
-                packet("request", "pay", { label: "pay", tone: "red" }),
-              ],
-            },
           },
         ],
         outcome: "If the harness runs it",
@@ -503,7 +562,17 @@ export default defineLesson({
         link("call", "app", "model", { label: "call" }),
         link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
-        link("send", "app", "mail", { dashed: true, label: "runs?" })
+        link("result", "calendar", "app", { label: "result" }),
+        link("send", "app", "mail", { dashed: true, label: "runs?" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("reply", "request"),
+          hop("run"),
+          hop("result"),
+          hop("call", "result"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -531,7 +600,17 @@ export default defineLesson({
         link("call", "app", "model", { label: "call" }),
         link("reply", "model", "app", { label: "reply" }),
         link("run", "app", "calendar", { label: "runs" }),
-        link("send", "app", "mail", { dashed: true, label: "runs?" })
+        link("result", "calendar", "app", { label: "result" }),
+        link("send", "app", "mail", { dashed: true, label: "runs?" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("reply", "request"),
+          hop("run"),
+          hop("result"),
+          hop("call", "result"),
+          hop("reply", "answer")
+        )
       ),
     },
   ],

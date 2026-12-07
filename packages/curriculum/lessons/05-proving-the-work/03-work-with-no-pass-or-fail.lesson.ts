@@ -440,6 +440,7 @@ export default defineLesson({
         judge("judge", { at: [4, 1], label: "Judge", note: "approves" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("calls", "agent", "tools", { label: "calls" }),
+        link("back", "tools", "agent", { label: "errors" }),
         link("writes", "agent", "draft", { label: "writes" }),
         link("graded", "draft", "judge", { label: "to read" }),
         link("results", "tools", "judge", {

@@ -217,9 +217,10 @@ const followed = (base: Scene, lever: Cut | Dial, value: number): Scene => {
 };
 
 const switchedOn = (lever: Switches, on: readonly boolean[]): SceneChange[] => {
-  const changes: SceneChange[] = lever.switches.flatMap((item, at) =>
-    on[at] === true && item.scene !== undefined ? [item.scene] : []
-  );
+  const changes: SceneChange[] = lever.switches.flatMap((item, at) => {
+    const change = on[at] === true ? item.scene : item.without;
+    return change === undefined ? [] : [change];
+  });
   const rule = lever.rules.find(
     (item) =>
       (item.on ?? []).every((at) => on[at] === true) &&
@@ -273,9 +274,10 @@ const changesOf = (lever: Lever): SceneChange[] => {
         option.scene === undefined ? [] : [option.scene]
       );
     case "switches":
-      return [...lever.switches, ...lever.rules].flatMap((item) =>
-        item.scene === undefined ? [] : [item.scene]
-      );
+      return [
+        ...lever.switches.flatMap((item) => [item.scene, item.without]),
+        ...lever.rules.map((item) => item.scene),
+      ].filter((item) => item !== undefined);
     default: {
       const unknown: never = lever;
       return unknown;

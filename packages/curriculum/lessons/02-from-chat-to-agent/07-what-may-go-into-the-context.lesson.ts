@@ -2,7 +2,9 @@ import { scene } from "@factories/scene/build";
 import {
   app,
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   link,
   model,
@@ -629,6 +631,7 @@ export default defineLesson({
           label: "Mailbox",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("look", "harness", "drive", { label: "runs" }),
         link("pull", "drive", "harness", {
           highlight: true,
           label: "fetches",
@@ -639,7 +642,21 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "harness", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
-        packet("ledgers", "pull", { label: "other clients", tone: "red" })
+        packet("ledgers", "pull", { label: "other clients", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("reply", "request"),
+          hop("look", "search"),
+          hop("pull"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("reply", "answer"),
+          hop("keep")
+        )
       ),
     },
     {
@@ -680,6 +697,10 @@ export default defineLesson({
                   label: "Client folder",
                   note: "off",
                 }),
+                link("look", "harness", "drive", {
+                  dashed: true,
+                  label: "off",
+                }),
                 link("pull", "drive", "harness", {
                   dashed: true,
                   label: "off",
@@ -689,6 +710,14 @@ export default defineLesson({
                   note: "cannot read it",
                   tone: "red",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "no ledger"),
+                  hop("reply", "no ledger"),
+                  hop("keep")
+                ),
               ],
               take: ["ledgers"],
             },
@@ -753,8 +782,29 @@ export default defineLesson({
                   note: "on",
                   tone: "red",
                 }),
+                link("lookmail", "harness", "mailbox", { label: "runs" }),
                 link("mail", "mailbox", "harness", { label: "fetches" }),
                 packet("mails", "mail", { label: "client mail", tone: "red" }),
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("reply", "request"),
+                  hop("look", "read"),
+                  hop("pull"),
+                  hop("call", "result"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("reply", "request"),
+                  hop("lookmail", "read"),
+                  hop("mail"),
+                  hop("call", "result"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("reply", "answer"),
+                  hop("keep")
+                ),
               ],
             },
           },
@@ -787,6 +837,7 @@ export default defineLesson({
           note: "off",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("look", "harness", "drive", { label: "runs" }),
         link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
@@ -794,7 +845,21 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "harness", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
-        packet("ledgers", "pull", { label: "one ledger", tone: "green" })
+        packet("ledgers", "pull", { label: "one ledger", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("reply", "request"),
+          hop("look", "read"),
+          hop("pull"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("reply", "answer"),
+          hop("keep")
+        )
       ),
     },
     {
@@ -845,6 +910,7 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "harness", { label: "ask" }),
+        link("look", "harness", "drive", { label: "runs" }),
         link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
@@ -853,7 +919,22 @@ export default defineLesson({
         link("reply", "input", "harness", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
         link("save", "harness", "shared", { highlight: true, label: "saves" }),
-        packet("summary", "save", { label: "names, amounts", tone: "red" })
+        packet("summary", "save", { label: "names, amounts", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("reply", "request"),
+          hop("look", "read"),
+          hop("pull"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("reply", "answer"),
+          hop("keep"),
+          hop("save")
+        )
       ),
     },
     {
@@ -899,6 +980,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("paste", "letter", "harness", { label: "pasted" }),
+        link("look", "harness", "drive", { label: "runs" }),
         link("pull", "drive", "harness", { label: "fetches" }),
         link("mail", "mailbox", "harness", { dashed: true, label: "off" }),
         link("call", "harness", "input", { label: "call" }),
@@ -906,7 +988,23 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "harness", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
-        link("save", "harness", "shared", { label: "saves" })
+        link("save", "harness", "shared", { label: "saves" }),
+        flow(
+          hop("ask"),
+          hop("paste"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("reply", "request"),
+          hop("look", "read"),
+          hop("pull"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("reply", "answer"),
+          hop("keep"),
+          hop("save")
+        )
       ),
     },
   ],

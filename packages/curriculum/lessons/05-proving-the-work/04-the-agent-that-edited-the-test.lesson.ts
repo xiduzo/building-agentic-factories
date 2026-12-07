@@ -657,9 +657,10 @@ export default defineLesson({
         link("allows", "setup", "web", { label: "allows" }),
         link("peek", "agent", "history", { label: "reads" }),
         link("search", "agent", "web", { label: "searches" }),
+        link("found", "web", "agent", { label: "result" }),
         link("builds", "agent", "shop", { label: "fixes" }),
         link("tested", "shop", "check", { label: "to test" }),
-        packet("fix", "search", { label: "the later fix", tone: "red" })
+        packet("fix", "found", { label: "the later fix", tone: "red" })
       ),
     },
     {

@@ -411,19 +411,27 @@ body {
 }
 /*
  * A part bobs when a pulse of the flow reaches it. It lifts when the
- * reader points at it, and the others step back, as on the home page.
+ * reader points at it, and the others step back, as on the home page. Its
+ * links lift with it, and so does the work on them; the other links step
+ * back.
  */
 .ik-plate .fig-part,
-.ik-plate .fig-caption {
+.ik-plate .fig-caption,
+.ik-plate .fig-run,
+.ik-plate .fig-raise {
   transition:
     transform 260ms var(--ik-ease-out, ease-out),
     opacity 200ms ease;
 }
 .ik-plate .fig-part.dim,
-.ik-plate .fig-caption.dim {
+.ik-plate .fig-caption.dim,
+.ik-plate .fig-run.dim,
+.ik-plate .fig-raise.dim {
   opacity: 0.3;
 }
-.ik-plate .fig-caption {
+.ik-plate .fig-caption,
+.ik-plate .fig-run,
+.ik-plate .fig-raise {
   pointer-events: none;
 }
 .ik-plate .fig-press {
@@ -443,7 +451,9 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .ik-plate .fig-part,
-  .ik-plate .fig-caption {
+  .ik-plate .fig-caption,
+  .ik-plate .fig-run,
+  .ik-plate .fig-raise {
     transition: none;
   }
 }

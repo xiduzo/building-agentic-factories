@@ -1,8 +1,10 @@
 import { scene } from "@factories/scene/build";
 import {
   check,
+  flow,
   guardrail,
   harness,
+  hop,
   human,
   instructions,
   judge,
@@ -98,9 +100,21 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("run", "harness", "edit", { label: "runs" }),
         link("change", "edit", "project", { label: "changes" }),
-        link("send", "harness", "mail", { dashed: true, label: "runs" })
+        link("result", "edit", "harness", { label: "result" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("run"),
+          hop("change"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -205,6 +219,17 @@ export default defineLesson({
                   tone: "amber",
                 }),
                 link("ask-judge", "harness", "judge", { label: "asks" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("ask-judge"),
+                  hop("run"),
+                  hop("change"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("reply", "answer")
+                ),
               ],
             },
           },
@@ -232,6 +257,12 @@ export default defineLesson({
                   tone: "green",
                 }),
                 packet("bad", "request", { label: "tax file", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
               ],
             },
             spot: ["harness", "edit"],
@@ -264,10 +295,22 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("run", "harness", "edit", { highlight: true, label: "runs" }),
         link("change", "edit", "project", { label: "changes" }),
+        link("result", "edit", "harness", { label: "result" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" }),
-        packet("bad", "change", { label: "tax file", tone: "red" })
+        packet("bad", "change", { label: "tax file", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("run"),
+          hop("change"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -347,6 +390,12 @@ export default defineLesson({
                   tone: "green",
                 }),
                 packet("tax", "request", { label: "tax file", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
               ],
             },
             spot: ["hook"],
@@ -405,6 +454,7 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "hook", {
           highlight: true,
           label: "request",
@@ -415,7 +465,20 @@ export default defineLesson({
           label: "after each edit",
         }),
         link("change", "edit", "project", { label: "changes" }),
-        link("send", "harness", "mail", { dashed: true, label: "runs" })
+        link("result", "edit", "harness", { label: "result" }),
+        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("pass"),
+          hop("change"),
+          hop("test"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -474,6 +537,17 @@ export default defineLesson({
                 }),
                 link("run", "harness", "edit", { label: "runs" }),
                 packet("bad", "change", { label: "tax file", tone: "red" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("run"),
+                  hop("change"),
+                  hop("test"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("reply", "answer")
+                ),
               ],
               take: ["hook"],
             },
@@ -492,6 +566,16 @@ export default defineLesson({
                 }),
                 link("run", "harness", "edit", { label: "runs" }),
                 packet("bad", "change", { label: "tax file", tone: "red" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("run"),
+                  hop("change"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("reply", "answer")
+                ),
               ],
               take: ["hook", "tests"],
             },
@@ -537,12 +621,29 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
         link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
+        link("result", "edit", "harness", { label: "result" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" }),
-        packet("stopped", "request", { label: "tax file", tone: "green" })
+        packet("stopped", "request", { label: "tax file", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request", "tax file"),
+          hop("call", "refused"),
+          hop("reply", "another way"),
+          hop("request"),
+          hop("pass"),
+          hop("change"),
+          hop("test"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -608,6 +709,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { label: "allowed" }),
         link("test", "project", "tests", { label: "after each edit" }),
@@ -615,8 +717,22 @@ export default defineLesson({
           highlight: true,
           label: "changes",
         }),
+        link("result", "edit", "harness", { label: "result" }),
         link("send", "harness", "mail", { highlight: true, label: "runs" }),
-        packet("out", "send", { label: "sent", tone: "red" })
+        packet("out", "send", { label: "sent", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("pass"),
+          hop("change"),
+          hop("test"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "request"),
+          hop("send")
+        )
       ),
     },
     {
@@ -653,6 +769,12 @@ export default defineLesson({
                   label: "rewind",
                 }),
                 packet("copies", "send", { label: "sent", tone: "red" }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("send")
+                ),
               ],
             },
             spot: ["mail"],
@@ -682,6 +804,12 @@ export default defineLesson({
                   label: "changed files",
                   tone: "amber",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("command")
+                ),
               ],
             },
           },
@@ -694,6 +822,19 @@ export default defineLesson({
                   highlight: true,
                   label: "changes",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request"),
+                  hop("pass"),
+                  hop("change"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("reply", "answer"),
+                  hop("ask", "rewind"),
+                  hop("back")
+                ),
               ],
             },
             spot: ["edit", "saved"],
@@ -763,13 +904,16 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
         link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
+        link("result", "edit", "harness", { label: "result" }),
         link("back", "saved", "project", { highlight: true, label: "rewind" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" }),
-        packet("copies", "back", { label: "old files", tone: "green" })
+        packet("copies", "back", { label: "old files", tone: "green" }),
+        flow(hop("ask", "rewind"), hop("back"))
       ),
     },
     {
@@ -832,13 +976,16 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
         link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
+        link("result", "edit", "harness", { label: "result" }),
         link("back", "saved", "project", { dashed: true, label: "rewind" }),
         link("send", "harness", "mail", { highlight: true, label: "runs" }),
-        packet("fix", "send", { label: "correction", tone: "amber" })
+        packet("fix", "send", { label: "correction", tone: "amber" }),
+        flow(hop("ask"), hop("call"), hop("reply", "request"), hop("send"))
       ),
     },
     {
@@ -915,6 +1062,7 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("propose", "model", "plan", { highlight: true, label: "writes" }),
         link("review", "plan", "you", { highlight: true, label: "you read" }),
         guardrail("approval", {
@@ -930,7 +1078,8 @@ export default defineLesson({
         }),
         link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { dashed: true, label: "changes" }),
-        packet("page", "review", { label: "the plan" })
+        packet("page", "review", { label: "the plan" }),
+        flow(hop("ask"), hop("call"), hop("propose"), hop("review"))
       ),
     },
     {
@@ -973,6 +1122,12 @@ export default defineLesson({
                   label: "house rule",
                   tone: "green",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
               ],
             },
             spot: ["hook"],
@@ -993,6 +1148,7 @@ export default defineLesson({
                   label: "rewind",
                 }),
                 packet("work", "back", { label: "old files", tone: "green" }),
+                flow(hop("ask", "rewind"), hop("back")),
               ],
             },
             spot: ["saved"],
@@ -1017,6 +1173,7 @@ export default defineLesson({
                   label: "wrong idea",
                   tone: "green",
                 }),
+                flow(hop("ask"), hop("call"), hop("propose"), hop("review")),
               ],
             },
             spot: ["plan"],
@@ -1075,6 +1232,7 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("propose", "model", "plan", { label: "writes" }),
         link("review", "plan", "you", { label: "you read" }),
         link("request", "harness", "hook", { label: "request" }),
@@ -1084,7 +1242,24 @@ export default defineLesson({
           highlight: true,
           label: "changes",
         }),
-        packet("work", "change", { label: "as planned?" })
+        link("result", "edit", "harness", { label: "result" }),
+        packet("work", "change", { label: "as planned?" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("propose"),
+          hop("review"),
+          hop("ask", "approve"),
+          hop("call", "approved"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("pass"),
+          hop("change"),
+          hop("test"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "done")
+        )
       ),
     },
     {
@@ -1115,13 +1290,31 @@ export default defineLesson({
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("propose", "model", "plan", { label: "writes" }),
         link("review", "plan", "you", { label: "you read" }),
         link("request", "harness", "hook", { label: "request" }),
         link("pass", "hook", "edit", { dashed: true, label: "if allowed" }),
         link("test", "project", "tests", { label: "after each edit" }),
         link("change", "edit", "project", { label: "changes" }),
-        link("back", "saved", "project", { dashed: true, label: "rewind" })
+        link("result", "edit", "harness", { label: "result" }),
+        link("back", "saved", "project", { dashed: true, label: "rewind" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("propose"),
+          hop("review"),
+          hop("ask", "approve"),
+          hop("call", "approved"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("pass"),
+          hop("change"),
+          hop("test"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
   ],

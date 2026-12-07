@@ -327,10 +327,10 @@ export default defineLesson({
         link("first", "start", "app", { label: "goes first" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { label: "keeps" }),
-        link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         packet("price", "reuse", { label: "cheap", tone: "green" })
       ),
     },
@@ -492,10 +492,10 @@ export default defineLesson({
         link("last", "time", "app", { highlight: true, label: "goes last" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
+        link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "app", { label: "reply" }),
         link("keep", "model", "cache", { label: "keeps" }),
-        link("reuse", "cache", "model", { highlight: true, label: "reuses" }),
         packet("price", "reuse", { label: "cheap", tone: "green" })
       ),
     },

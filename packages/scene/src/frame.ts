@@ -1,4 +1,4 @@
-import type { LinkPart, NodePart, PacketPart, Scene } from "./model.ts";
+import type { Hop, LinkPart, NodePart, PacketPart, Scene } from "./model.ts";
 import type { Change, Transition } from "./plan.ts";
 import { plan } from "./plan.ts";
 
@@ -8,6 +8,8 @@ export type FramePacket = PacketPart & { readonly opacity: number };
 
 /** The picture at one moment of a transition. */
 export interface Frame {
+  /** The flow of the scene whose links the frame shows. */
+  readonly flow: readonly Hop[];
   readonly links: readonly FrameLink[];
   readonly nodes: readonly FrameNode[];
   readonly packets: readonly FramePacket[];
@@ -84,6 +86,7 @@ const packetAt = (change: Change<PacketPart>, t: number): FramePacket => {
 export const frame = (transition: Transition, t: number): Frame => {
   const eased = ease(clamp(t));
   return {
+    flow: eased < HALF ? transition.flow.from : transition.flow.to,
     links: transition.links.map((change) => linkAt(change, eased)),
     nodes: transition.nodes.map((change) => nodeAt(change, eased)),
     packets: transition.packets.map((change) => packetAt(change, eased)),

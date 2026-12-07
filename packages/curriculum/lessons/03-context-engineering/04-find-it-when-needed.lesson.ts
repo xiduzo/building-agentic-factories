@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   instructions,
   link,
@@ -452,6 +454,7 @@ export default defineLesson({
           highlight: true,
           label: "searches",
         }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           highlight: true,
@@ -459,7 +462,29 @@ export default defineLesson({
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", { label: "passages" }),
-        packet("one", "opened", { label: "one invoice", tone: "green" })
+        packet("one", "opened", { label: "one invoice", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search"),
+          hop("look"),
+          hop("result", "file names"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "open"),
+          hop("look", "opens"),
+          hop("result", "one invoice"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -534,13 +559,36 @@ export default defineLesson({
           highlight: true,
           label: "searches",
         }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           label: "what it opened",
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", { label: "passages" }),
-        packet("miss", "look", { label: "refunds?", tone: "red" })
+        packet("miss", "look", { label: "refunds?", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search"),
+          hop("look", "refunds?"),
+          hop("result", "nothing"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search again"),
+          hop("look"),
+          hop("result"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -615,6 +663,7 @@ export default defineLesson({
           highlight: true,
           label: "searches",
         }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           highlight: true,
@@ -622,7 +671,22 @@ export default defineLesson({
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", { label: "passages" }),
-        packet("first", "opened", { label: "leave page", tone: "red" })
+        packet("first", "opened", { label: "leave page", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search"),
+          hop("look"),
+          hop("result", "leave page"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -653,6 +717,19 @@ export default defineLesson({
             scene: {
               put: [
                 packet("tool", "lazy", { label: "room tool", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("return", "request"),
+                  hop("find"),
+                  hop("call", "room tool"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["shelf"],
@@ -675,6 +752,21 @@ export default defineLesson({
                   label: "runs",
                 }),
                 packet("tool", "run", { label: "every task", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("return", "request"),
+                  hop("run", "search"),
+                  hop("look"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["tools"],
@@ -685,6 +777,19 @@ export default defineLesson({
             scene: {
               put: [
                 packet("tool", "lazy", { label: "share tool", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("return", "request"),
+                  hop("find"),
+                  hop("call", "share tool"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["shelf"],
@@ -732,13 +837,27 @@ export default defineLesson({
         }),
         link("run", "harness", "tools", { label: "runs" }),
         link("look", "tools", "library", { label: "searches" }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           label: "what it opened",
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
         link("passages", "index", "input", { label: "passages" }),
-        packet("tool", "lazy", { label: "one tool", tone: "green" })
+        packet("tool", "lazy", { label: "one tool", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("find"),
+          hop("call", "one tool"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -779,6 +898,14 @@ export default defineLesson({
                   tone: "green",
                 }),
                 packet("pick", "load", { label: "the rules", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["file"],
@@ -801,6 +928,15 @@ export default defineLesson({
                   label: "passages",
                 }),
                 packet("pick", "passages", { label: "policy", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("passages"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["index"],
@@ -826,6 +962,21 @@ export default defineLesson({
                   label: "code as it is",
                   tone: "green",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("return", "request"),
+                  hop("run", "search"),
+                  hop("look"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer")
+                ),
               ],
             },
             spot: ["tools"],
@@ -886,12 +1037,29 @@ export default defineLesson({
         link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
         link("run", "harness", "tools", { label: "runs" }),
         link("look", "tools", "library", { label: "searches" }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           label: "what it opened",
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
-        link("passages", "index", "input", { label: "passages" })
+        link("passages", "index", "input", { label: "passages" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("passages"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search"),
+          hop("look"),
+          hop("result"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -933,12 +1101,29 @@ export default defineLesson({
         link("lazy", "shelf", "input", { dashed: true, label: "on demand" }),
         link("run", "harness", "tools", { label: "runs" }),
         link("look", "tools", "library", { label: "searches" }),
+        link("result", "tools", "harness", { label: "result" }),
         link("opened", "library", "input", {
           dashed: true,
           label: "what it opened",
         }),
         link("build", "library", "index", { dashed: true, label: "builds" }),
-        link("passages", "index", "input", { label: "passages" })
+        link("passages", "index", "input", { label: "passages" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("passages"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "search"),
+          hop("look"),
+          hop("result"),
+          hop("call", "again"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
   ],

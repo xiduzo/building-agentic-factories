@@ -1,20 +1,30 @@
-import type { LinkPart, NodePart, PacketPart, Part, Scene } from "./model.ts";
+import type {
+  Hop,
+  LinkPart,
+  NodePart,
+  PacketPart,
+  Part,
+  Scene,
+} from "./model.ts";
 
 /** Build a scene from its parts, in any order. */
 export const scene = (...parts: readonly Part[]): Scene => {
   const nodes: NodePart[] = [];
   const links: LinkPart[] = [];
   const packets: PacketPart[] = [];
+  let flow: readonly Hop[] = [];
   for (const part of parts) {
     if (part.type === "node") {
       nodes.push(part);
     } else if (part.type === "link") {
       links.push(part);
-    } else {
+    } else if (part.type === "packet") {
       packets.push(part);
+    } else {
+      flow = part.hops;
     }
   }
-  return { links, nodes, packets };
+  return { flow, links, nodes, packets };
 };
 
 const duplicates = (ids: readonly string[]): string[] => {
@@ -70,13 +80,20 @@ export const check = (input: Scene): string[] => {
       problems.push(`packet "${packet.id}" has a position outside 0..1`);
     }
   }
+  for (const hop of input.flow) {
+    if (!linkIds.has(hop.on)) {
+      problems.push(`the flow runs on "${hop.on}", which is not a link`);
+    }
+  }
   return problems;
 };
 
 /**
  * A change that a lever makes to the scene of its step: parts to put in,
  * each in the place of the part with the same id, and ids of parts to take
- * out. A node that goes takes its links with it, and a link its packets.
+ * out. A node that goes takes its links with it, and a link its packets
+ * and its messages in the flow. A flow that is put in takes the place of
+ * the flow of the scene.
  */
 export interface SceneChange {
   readonly put?: readonly Part[];
@@ -125,6 +142,7 @@ const putLinks = (
 export const alter = (base: Scene, ...changes: readonly SceneChange[]): Scene =>
   changes.reduce<Scene>((current, item) => {
     const put = scene(...(item.put ?? []));
+    const flows = (item.put ?? []).some((part) => part.type === "flow");
     const taken = new Set(item.take ?? []);
     const nodes = putInto(current.nodes, put.nodes).filter(
       (part) => !taken.has(part.id)
@@ -141,5 +159,8 @@ export const alter = (base: Scene, ...changes: readonly SceneChange[]): Scene =>
     const packets = putInto(current.packets, put.packets).filter(
       (part) => !(taken.has(part.id) || gone.has(part.on))
     );
-    return { links, nodes, packets };
+    const flow = (flows ? put.flow : current.flow).filter(
+      (hop) => !gone.has(hop.on)
+    );
+    return { flow, links, nodes, packets };
   }, base);

@@ -20,6 +20,8 @@ import { fillAt } from "./fill";
 import { boundsOf, CELL, crownOf, heightOf, PartBody } from "./parts";
 import type { Run } from "./runs";
 import { along, headOf, runOf, twoWayOf } from "./runs";
+import type { Touch, Turn } from "./turns";
+import { touchesOf, turnsOf } from "./turns";
 
 /** How long one step takes to change into the next. */
 const DURATION_MS = 700;
@@ -107,25 +109,11 @@ export const fitOf = (scenes: readonly Scene[]): (Box3 | Vec3)[] =>
     ])
   );
 
-/**
- * The turn of each link in the flow, by link id: the links that carry
- * work, in the order the lesson lists them. A dashed link carries no work
- * in its step, so it has no turn: no block runs along it and nothing
- * arrives at its end.
- */
-const turnsOf = (
-  links: readonly { readonly dashed: boolean; readonly id: string }[]
-): ReadonlyMap<string, number> =>
-  new Map(
-    links.filter((link) => !link.dashed).map((link, turn) => [link.id, turn])
-  );
-
 /** How long the flow of a scene takes: one pulse per link that has a turn. */
 const flowOf = (links: number): number =>
   links === 0 ? 0 : (links - 1) * STEP_MS + PULSE_MS;
 
-export const flowLength = (scene: Scene): number =>
-  flowOf(turnsOf(scene.links).size);
+export const flowLength = (scene: Scene): number => flowOf(turnsOf(scene).size);
 
 /** The pause after the last part bobs, before the flow starts again. */
 const REST_MS = 1200;
@@ -141,11 +129,41 @@ const loopOf = (flow: number): number =>
 const pulseAt = (index: number, elapsed: number): number =>
   (elapsed - index * STEP_MS) / PULSE_MS;
 
+/**
+ * The pulse of a link now: that of its last turn that started, or of its
+ * first turn before any started. `label` is the name the flow gives the
+ * work of that turn.
+ */
+const pulseOf = (
+  turns: readonly Turn[],
+  elapsed: number
+): { readonly label: string; readonly pulse: number } => {
+  const started = turns.findLastIndex((each) => pulseAt(each.at, elapsed) >= 0);
+  const turn = turns[Math.max(0, started)];
+  return turn === undefined
+    ? { label: "", pulse: -1 }
+    : { label: turn.label, pulse: pulseAt(turn.at, elapsed) };
+};
+
 const ease = (t: number): number =>
   t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
-const classOf = (node: NodePart): string => {
-  if (node.highlight) {
+/**
+ * Whether the flow has touched a part in this loop: work has arrived at
+ * it, or it has sent work. A highlight shows from that moment, so a part
+ * does not show its result before the work that causes it. A part the flow
+ * never touches counts as touched, and so does every part without a flow.
+ */
+const isTouched = (
+  touch: Touch | undefined,
+  flow: number | undefined
+): boolean =>
+  flow === undefined ||
+  touch === undefined ||
+  pulseAt(touch.at, flow) >= (touch.arrives ? HIT_FROM : 0);
+
+const classOf = (node: NodePart, lit: boolean): string => {
+  if (node.highlight && lit) {
     return node.tone === "red" ? "alarm" : "live";
   }
   return "";
@@ -178,6 +196,46 @@ const focusClass = (id: string, pointing: Pointing): string => {
 };
 
 /**
+ * How a link stands while the reader points at a part: forward with the
+ * part if it joins it, back if it does not, level when no part is in focus.
+ */
+type Standing = "back" | "forward" | "level";
+
+const standingOf = (
+  link: Frame["links"][number],
+  focus: string | undefined
+): Standing => {
+  if (focus === undefined) {
+    return "level";
+  }
+  return link.from === focus || link.to === focus ? "forward" : "back";
+};
+
+const liftOf = (standing: Standing): string =>
+  `translate(0 ${standing === "forward" ? -FOCUS_LIFT : 0})`;
+
+/**
+ * What stands on a link: its name, the work at rest on it, the block that
+ * runs along it. It lifts and steps back with its link, as on the home page.
+ */
+function Raised({
+  children,
+  standing,
+}: {
+  readonly children: ReactNode;
+  readonly standing: Standing;
+}) {
+  return (
+    <g
+      className={cn("fig-raise", standing === "back" && "dim")}
+      transform={liftOf(standing)}
+    >
+      {children}
+    </g>
+  );
+}
+
+/**
  * Where a part takes the pointer: its outline at rest. It never moves, so a
  * lifted part cannot slide out from under the pointer.
  */
@@ -192,10 +250,13 @@ const hitAreaOf = (node: NodePart): string => {
 
 function Solid({
   hit,
+  lit,
   node,
   pointing,
 }: {
   readonly hit: boolean;
+  /** Whether the highlight of the part shows now. */
+  readonly lit: boolean;
   readonly node: FrameNode;
   readonly pointing: Pointing;
 }) {
@@ -223,7 +284,7 @@ function Solid({
       <g
         className={cn(
           "fig-part",
-          classOf(node),
+          classOf(node, lit),
           focusClass(node.id, pointing),
           hit && "hit"
         )}
@@ -237,10 +298,12 @@ function Solid({
 }
 
 function Caption({
+  lit,
   node,
   mark,
   pointing,
 }: {
+  readonly lit: boolean;
   readonly node: FrameNode;
   readonly mark: number;
   readonly pointing: Pointing;
@@ -253,7 +316,7 @@ function Caption({
     <g
       className={cn(
         "fig-caption",
-        classOf(node),
+        classOf(node, lit),
         focusClass(node.id, pointing)
       )}
       opacity={node.opacity}
@@ -474,7 +537,7 @@ function LinkName({
  * whether it is just leaving its start.
  */
 const pulseState = (
-  turn: number | undefined,
+  turns: readonly Turn[] | undefined,
   flow: number | undefined
 ): {
   readonly hit: boolean;
@@ -482,10 +545,10 @@ const pulseState = (
   readonly running: boolean;
   readonly sending: boolean;
 } => {
-  if (flow === undefined || turn === undefined) {
+  if (flow === undefined || turns === undefined) {
     return { hit: false, pulse: -1, running: false, sending: false };
   }
-  const pulse = pulseAt(turn, flow);
+  const { pulse } = pulseOf(turns, flow);
   return {
     pulse,
     hit: pulse >= HIT_FROM && pulse < HIT_TO,
@@ -531,14 +594,14 @@ const linkMarks = (
   const links: ReactNode[] = [];
 
   const labels: ReactNode[] = [];
-  const turns = turnsOf(current.links);
+  const turns = turnsOf(current);
   for (const link of current.links) {
     const run = runs.get(link.id);
     if (run === undefined) {
       continue;
     }
     const { hit, pulse, running, sending } = pulseState(
-      turns.get(link.id),
+      turns.byLink.get(link.id),
       flow
     );
     if (hit) {
@@ -547,12 +610,23 @@ const linkMarks = (
     if (sending) {
       hits.add(link.from);
     }
-    const live = link.highlight || running;
+    // A highlighted link shows it from the first time work runs along it.
+    // A link that carries no work has no turn, so its highlight always shows.
+    const started =
+      flow === undefined || !turns.byLink.has(link.id) || pulse >= 0;
+    const live = running || (link.highlight && started);
+    // The links of the part the reader points at light up and lift with it.
+    const standing = standingOf(link, focus);
     links.push(
       <g
-        className={cn("fig-run", live && "live")}
+        className={cn(
+          "fig-run",
+          (live || standing === "forward") && "live",
+          standing === "back" && "dim"
+        )}
         key={link.id}
         opacity={link.opacity}
+        transform={liftOf(standing)}
       >
         <path
           className={cn("fig-track", link.dashed && "fig-dashed")}
@@ -569,12 +643,9 @@ const linkMarks = (
     );
     if (showsName(link, flow, focus)) {
       labels.push(
-        <LinkName
-          key={`${link.id}-label`}
-          label={link.label}
-          opacity={link.opacity}
-          run={run}
-        />
+        <Raised key={`${link.id}-label`} standing={standing}>
+          <LinkName label={link.label} opacity={link.opacity} run={run} />
+        </Raised>
       );
     }
   }
@@ -594,13 +665,15 @@ const filled = (
   if (flow === undefined || node.block !== "tray") {
     return node;
   }
-  const turns = turnsOf(current.links);
+  const turns = turnsOf(current);
   const arrivals: Arrival[] = [];
   for (const link of current.links) {
-    const turn = turns.get(link.id);
-    if (link.to === node.id && turn !== undefined) {
+    if (link.to !== node.id) {
+      continue;
+    }
+    for (const turn of turns.byLink.get(link.id) ?? []) {
       arrivals.push({
-        pulse: pulseAt(turn, flow),
+        pulse: pulseAt(turn.at, flow),
         tokens: byId.get(link.from)?.kind === "model",
       });
     }
@@ -609,6 +682,18 @@ const filled = (
   const drain = (flow - (loop - DRAIN_MS)) / DRAIN_MS;
   return { ...node, level: fillAt(node.level, arrivals, drain) };
 };
+
+/**
+ * The tag of the block on a link. The flow names the work of a turn. With
+ * no name from the flow, the packet that rests on the link names it, but
+ * only on a link with one turn: a packet is one message. Else the link does.
+ */
+const carrierLabel = (
+  link: Frame["links"][number],
+  named: string,
+  carried: string | undefined,
+  turns: number
+): string => named || (turns === 1 ? carried : undefined) || link.label;
 
 /** The run of every link whose two parts are in the frame, by link id. */
 const runsOf = (
@@ -655,38 +740,48 @@ function Drawing({
     flow,
     pointing.focus
   );
+  const linkById = new Map(current.links.map((link) => [link.id, link]));
   const packets =
     flow === undefined
       ? current.packets.map((packet) => {
           const run = runs.get(packet.on);
-          return run === undefined ? null : (
-            <Packet key={packet.id} packet={packet} run={run} />
+          const link = linkById.get(packet.on);
+          return run === undefined || link === undefined ? null : (
+            <Raised key={packet.id} standing={standingOf(link, pointing.focus)}>
+              <Packet packet={packet} run={run} />
+            </Raised>
           );
         })
       : [];
-  const turns = turnsOf(current.links);
+  const turns = turnsOf(current);
+  const touches = touchesOf(current);
+  const lit = (id: string) => isTouched(touches.get(id), flow);
   const carriers =
     flow === undefined
       ? []
       : current.links.map((link) => {
-          const turn = turns.get(link.id);
+          const own = turns.byLink.get(link.id);
           const run = runs.get(link.id);
-          if (turn === undefined || !run) {
+          if (own === undefined || !run) {
             return null;
           }
-          const pulse = pulseAt(turn, flow);
+          const { label, pulse } = pulseOf(own, flow);
           if (pulse < 0 || pulse >= STEP_MS / PULSE_MS) {
             return null;
           }
           const carried = current.packets.find((item) => item.on === link.id);
           return (
-            <Carrier
-              alarm={carried?.tone === "red"}
+            <Raised
               key={`${link.id}-carrier`}
-              label={carried?.label || link.label}
-              pulse={pulse}
-              run={run}
-            />
+              standing={standingOf(link, pointing.focus)}
+            >
+              <Carrier
+                alarm={carried?.tone === "red"}
+                label={carrierLabel(link, label, carried?.label, own.length)}
+                pulse={pulse}
+                run={run}
+              />
+            </Raised>
           );
         });
   return (
@@ -696,6 +791,7 @@ function Drawing({
         <Solid
           hit={hits.has(node.id)}
           key={node.id}
+          lit={lit(node.id)}
           node={node}
           pointing={pointing}
         />
@@ -706,6 +802,7 @@ function Drawing({
       {nodes.map((node) => (
         <Caption
           key={node.id}
+          lit={lit(node.id)}
           mark={marks.get(node.id) ?? 0}
           node={node}
           pointing={pointing}

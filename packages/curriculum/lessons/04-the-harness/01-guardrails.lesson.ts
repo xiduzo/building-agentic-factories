@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
+  flow,
   guardrail,
   harness,
+  hop,
   human,
   instructions,
   link,
@@ -100,6 +102,7 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("send", "harness", "mail", { dashed: true, label: "runs" })
       ),
     },
@@ -160,8 +163,16 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("send", "harness", "mail", { highlight: true, label: "runs" }),
-        packet("out", "send", { label: "sent", tone: "red" })
+        packet("out", "send", { label: "sent", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("send")
+        )
       ),
     },
     {
@@ -202,7 +213,9 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { dashed: true, label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
-        link("send", "harness", "mail", { highlight: true, label: "runs" })
+        link("reply", "model", "harness", { label: "reply" }),
+        link("send", "harness", "mail", { highlight: true, label: "runs" }),
+        flow(hop("ask"), hop("call"), hop("reply", "request"), hop("send"))
       ),
     },
     {
@@ -267,6 +280,7 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", {
           highlight: true,
           label: "request",
@@ -379,12 +393,21 @@ export default defineLesson({
         link("ask", "you", "harness", { highlight: true, label: "approve" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("pass", "guardrail", "mail", {
           dashed: true,
           label: "if allowed",
         }),
-        packet("draft", "request", { label: "draft" })
+        packet("draft", "request", { label: "draft" }),
+        flow(
+          hop("ask", "ask"),
+          hop("load"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("ask", "approve")
+        )
       ),
     },
     {
@@ -446,6 +469,13 @@ export default defineLesson({
                   label: "runs",
                 }),
                 packet("around", "chat-route", { label: "reply", tone: "red" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("chat-route")
+                ),
               ],
             },
           },
@@ -471,6 +501,13 @@ export default defineLesson({
                   label: "runs",
                 }),
                 packet("around", "request", { label: "reply", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
               ],
             },
             spot: ["guardrail", "mail"],
@@ -534,13 +571,21 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("pass", "guardrail", "mail", {
           dashed: true,
           label: "if allowed",
         }),
         link("other", "harness", "form", { highlight: true, label: "runs" }),
-        packet("around", "other", { label: "reply", tone: "red" })
+        packet("around", "other", { label: "reply", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("other")
+        )
       ),
     },
     {
@@ -569,6 +614,7 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("pass", "guardrail", "mail", { dashed: true, label: "if allowed" })
       ),

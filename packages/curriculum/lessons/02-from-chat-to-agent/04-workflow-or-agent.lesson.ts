@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
   check,
+  flow,
   harness,
+  hop,
   human,
   judge,
   link,
@@ -85,8 +87,19 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "mail" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
-        packet("mail", "ask", { label: "a mail" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("mail", "ask", { label: "a mail" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "find"),
+          hop("result", "order"),
+          hop("call", "again"),
+          hop("return", "draft")
+        )
       ),
     },
     {
@@ -116,6 +129,7 @@ export default defineLesson({
             reading: "this needs a model",
             scene: {
               put: [
+                flow(hop("ask"), hop("call"), hop("return", "mood")),
                 model("model", {
                   at: [2, 0],
                   highlight: true,
@@ -135,6 +149,7 @@ export default defineLesson({
             reading: "a plain program does it better",
             scene: {
               put: [
+                flow(hop("simple")),
                 script("rule", {
                   at: [0, 2],
                   highlight: true,
@@ -156,6 +171,7 @@ export default defineLesson({
             reading: "this needs a model",
             scene: {
               put: [
+                flow(hop("ask"), hop("call"), hop("return", "reply")),
                 model("model", {
                   at: [2, 0],
                   highlight: true,
@@ -190,7 +206,19 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "mail" }),
         link("simple", "you", "rule", { highlight: true, label: "parcel?" }),
         link("call", "harness", "model", { label: "call" }),
-        link("run", "harness", "orders", { label: "runs" })
+        link("return", "model", "harness", { label: "reply" }),
+        link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
+        flow(
+          hop("simple"),
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "find"),
+          hop("result", "order"),
+          hop("call", "again"),
+          hop("return", "draft")
+        )
       ),
     },
     {
@@ -244,8 +272,19 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "mail" }),
         link("call", "harness", "model", { highlight: true, label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { dashed: true, label: "sometimes" }),
-        packet("again", "call", { label: "again", tone: "red" })
+        link("result", "orders", "harness", { dashed: true, label: "result" }),
+        packet("again", "call", { label: "again", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "reply"),
+          hop("call", "again"),
+          hop("return", "reply"),
+          hop("call", "again"),
+          hop("return", "draft")
+        )
       ),
     },
     {
@@ -272,7 +311,16 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "mail" }),
         link("call", "harness", "model", { label: "call" }),
-        link("run", "harness", "orders", { dashed: true, label: "sometimes" })
+        link("return", "model", "harness", { label: "reply" }),
+        link("run", "harness", "orders", { dashed: true, label: "sometimes" }),
+        link("result", "orders", "harness", { dashed: true, label: "result" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "next step"),
+          hop("call", "again"),
+          hop("return", "next step")
+        )
       ),
     },
     {
@@ -321,10 +369,13 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup"),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
-        link("write", "draft", "model", { label: "one call" })
+        link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" })
       ),
     },
     {
@@ -413,10 +464,13 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup"),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check", { highlight: true }),
         packet("reply", "out", { label: "draft", tone: "green" })
       ),
@@ -526,14 +580,17 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", {
           highlight: true,
           label: "complaint",
         }),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check")
       ),
     },
@@ -636,11 +693,14 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
         link("judged", "check", "judge", { highlight: true, label: "asks" })
       ),
@@ -699,11 +759,14 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { highlight: true, label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
         link("judged", "check", "judge", { label: "asks" }),
         packet("odd", "first", { label: "odd mail", tone: "red" })
@@ -741,11 +804,14 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { highlight: true, label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
         link("judged", "check", "judge", { label: "asks" })
       ),
@@ -773,11 +839,14 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "you", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
+        link("sorted", "model", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
         link("judged", "check", "judge", { label: "asks" })
       ),

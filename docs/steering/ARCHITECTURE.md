@@ -203,7 +203,10 @@ once.
   a loop: a pulse runs along each link in turn, the figure rests, then the
   flow starts again. A new step starts the loop from the first link. A packet waits for its link's turn, then travels
   from the link's start to its place. A lesson that wants a different flow
-  lists its links in a different order. A packet always travels in the
+  lists its links in a different order. A scene in which a link carries
+  work more than one time, as in a loop, writes its flow out with
+  `flow(hop(...), ...)`: one hop for each message, in order, each on a link
+  and with the name of its work. A lever state can put a different flow in. A packet always travels in the
   direction of its link.
 
 ## Lessons as data (`packages/curriculum`)
@@ -280,7 +283,10 @@ The real example is
   kit, each in the place of the part with the same id) and `take` (ids to
   take out; a node takes its links, a link its packets). A choice option, a
   switch (while on) and a rule (while it gives the reading) can each hold
-  one in `scene`. A dial or a cut holds `scenes`, each from a value on, and
+  one in `scene`. A switch can hold one more in `without`, for while it is
+  off. The player makes the changes of all switches in their order, then
+  the change of the rule, so two switches that are off both show. A part
+  that one switch removes goes in its `without`, not in a rule. A dial or a cut holds `scenes`, each from a value on, and
   can `follow` a node: its level follows the number, its note may hold the
   tokens of the lever. The step's own scene is the figure with no change;
   the player makes the changes of the lever's open position when the step

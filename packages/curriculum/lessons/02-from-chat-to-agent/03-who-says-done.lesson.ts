@@ -2,7 +2,9 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   check,
+  flow,
   harness,
+  hop,
   human,
   judge,
   link,
@@ -85,8 +87,20 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
-        packet("task", "ask", { label: "the report" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("task", "ask", { label: "the report" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -134,8 +148,20 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
-        packet("answer", "reply", { at: 0.3, label: "ready", tone: "red" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("answer", "reply", { at: 0.3, label: "ready", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "ready"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -167,7 +193,23 @@ export default defineLesson({
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
-        link("run", "harness", "orders", { highlight: true, label: "runs" })
+        link("return", "model", "harness", { label: "reply" }),
+        link("run", "harness", "orders", { highlight: true, label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "compare"),
+          hop("result", "gap"),
+          hop("call", "again"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -198,8 +240,21 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
-        link("goal", "harness", "second", { highlight: true, label: "asks" })
+        link("result", "orders", "harness", { label: "result" }),
+        link("goal", "harness", "second", { highlight: true, label: "asks" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "done"),
+          hop("goal"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -228,6 +283,18 @@ export default defineLesson({
             reading: "a program can check it",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "request"),
+                  hop("run", "read"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("return", "done"),
+                  hop("stop"),
+                  hop("compare"),
+                  hop("reply")
+                ),
                 check("rule", {
                   at: [2, 2],
                   highlight: true,
@@ -249,6 +316,16 @@ export default defineLesson({
             reading: "a program cannot check it",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "request"),
+                  hop("run", "read"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("return", "done"),
+                  hop("stop")
+                ),
                 check("rule", {
                   at: [2, 2],
                   highlight: true,
@@ -269,6 +346,17 @@ export default defineLesson({
             reading: "a program can check it",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "request"),
+                  hop("run", "read"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("return", "done"),
+                  hop("stop"),
+                  hop("reply")
+                ),
                 check("rule", {
                   at: [2, 2],
                   highlight: true,
@@ -330,10 +418,24 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
         link("stop", "harness", "rule", { highlight: true, label: "done?" }),
         link("compare", "rule", "orders", { label: "compares" }),
-        packet("back", "call", { label: "not yet" })
+        packet("back", "call", { label: "not yet" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "done"),
+          hop("stop"),
+          hop("compare"),
+          hop("call", "not yet")
+        )
       ),
     },
     {
@@ -378,6 +480,17 @@ export default defineLesson({
             reading: "nine calls, and the judge can be wrong",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "request"),
+                  hop("run", "read"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("return", "done"),
+                  hop("goal"),
+                  hop("reply")
+                ),
                 judge("second", {
                   at: [2, 0],
                   highlight: true,
@@ -458,14 +571,29 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
         link("stop", "harness", "rule", { label: "done?" }),
         link("compare", "rule", "orders", { label: "compares" }),
         link("review", "rule", "reviewer", {
           highlight: true,
           label: "then reads",
         }),
-        packet("report", "review", { label: "report" })
+        packet("report", "review", { label: "report" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "done"),
+          hop("stop"),
+          hop("compare"),
+          hop("review"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -504,6 +632,12 @@ export default defineLesson({
             reading: "the model says done when the work looks done",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("return", "ready"),
+                  hop("reply")
+                ),
                 harness("harness", { at: [1, 1], label: "Harness" }),
                 human("you", { at: [0, 1], note: "told done" }),
                 model("model", {
@@ -526,6 +660,18 @@ export default defineLesson({
             reading: "the agent finishes when the total matches",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "request"),
+                  hop("run", "read"),
+                  hop("result"),
+                  hop("call", "again"),
+                  hop("return", "done"),
+                  hop("stop"),
+                  hop("compare"),
+                  hop("reply")
+                ),
                 harness("harness", { at: [1, 1], label: "Harness" }),
                 human("you", { at: [0, 1], note: "done" }),
                 model("model", { at: [3, 1] }),
@@ -555,6 +701,16 @@ export default defineLesson({
             reading: "the loop never ends",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("return", "done"),
+                  hop("stop"),
+                  hop("call", "not yet"),
+                  hop("return", "done"),
+                  hop("stop"),
+                  hop("call", "not yet")
+                ),
                 harness("harness", {
                   at: [1, 1],
                   highlight: true,
@@ -638,14 +794,26 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
         link("stop", "harness", "rule", { highlight: true, label: "done?" }),
         link("compare", "rule", "orders", { dashed: true, label: "compares" }),
         link("review", "rule", "reviewer", {
           dashed: true,
           label: "then reads",
         }),
-        packet("back", "call", { label: "not yet", tone: "red" })
+        packet("back", "call", { label: "not yet", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "done"),
+          hop("stop"),
+          hop("call", "not yet"),
+          hop("return", "done"),
+          hop("stop"),
+          hop("reply", "not finished")
+        )
       ),
     },
     {
@@ -683,7 +851,9 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
         link("stop", "harness", "rule", { label: "done?" }),
         link("compare", "rule", "orders", { label: "compares" }),
         link("review", "rule", "reviewer", { label: "then reads" }),
@@ -692,7 +862,22 @@ export default defineLesson({
           label: "writes",
         }),
         link("approve", "you", "record", { label: "signs" }),
-        packet("status", "writes", { label: "status", tone: "green" })
+        packet("status", "writes", { label: "status", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "ready"),
+          hop("stop"),
+          hop("compare"),
+          hop("review"),
+          hop("writes"),
+          hop("reply"),
+          hop("approve")
+        )
       ),
     },
     {
@@ -716,10 +901,25 @@ export default defineLesson({
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "model", { label: "call" }),
+        link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { label: "runs" }),
+        link("result", "orders", "harness", { label: "result" }),
         link("stop", "harness", "rule", { label: "done?" }),
         link("compare", "rule", "orders", { label: "compares" }),
-        link("review", "rule", "reviewer", { label: "then reads" })
+        link("review", "rule", "reviewer", { label: "then reads" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result"),
+          hop("call", "again"),
+          hop("return", "done"),
+          hop("stop"),
+          hop("compare"),
+          hop("review"),
+          hop("reply")
+        )
       ),
     },
   ],

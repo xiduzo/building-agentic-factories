@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { alter, check, scene } from "./build.ts";
 import { frame, still } from "./frame.ts";
-import { app, human, link, model, packet } from "./kit.ts";
+import { app, flow, hop, human, link, model, packet } from "./kit.ts";
 import { plan } from "./plan.ts";
 import { extentOf, toSvg } from "./svg.ts";
 import { lightTheme } from "./theme.ts";
@@ -65,6 +65,39 @@ describe("alter", () => {
     expect(changed.links).toEqual([]);
     expect(changed.packets).toEqual([]);
     expect(check(changed)).toEqual([]);
+  });
+
+  it("keeps the flow, without the messages of a link that goes", () => {
+    const looped = scene(
+      human("you", { at: [0, 0] }),
+      app("app", { at: [1, 0] }),
+      model("model", { at: [2, 0] }),
+      link("ask", "you", "app"),
+      link("call", "app", "model"),
+      link("reply", "model", "app"),
+      flow(hop("ask"), hop("call"), hop("reply", "request"), hop("call"))
+    );
+    const changed = alter(looped, { take: ["reply"] });
+    expect(changed.flow.map((each) => each.on)).toEqual([
+      "ask",
+      "call",
+      "call",
+    ]);
+    expect(check(changed)).toEqual([]);
+  });
+
+  it("puts a flow in the place of the flow of the scene", () => {
+    const looped = scene(
+      human("you", { at: [0, 0] }),
+      app("app", { at: [1, 0] }),
+      link("ask", "you", "app"),
+      flow(hop("ask"), hop("ask", "again"))
+    );
+    const changed = alter(looped, { put: [flow(hop("ask", "once"))] });
+    expect(changed.flow).toEqual([{ label: "once", on: "ask" }]);
+    expect(check(alter(looped, { put: [flow(hop("gone"))] }))).toEqual([
+      'the flow runs on "gone", which is not a link',
+    ]);
   });
 });
 

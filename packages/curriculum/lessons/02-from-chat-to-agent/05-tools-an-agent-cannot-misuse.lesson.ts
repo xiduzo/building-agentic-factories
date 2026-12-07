@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   link,
   model,
@@ -105,7 +107,15 @@ export default defineLesson({
         link("call", "harness", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("return", "input", "harness", { label: "reply" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("read"),
+          hop("write"),
+          hop("return"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -180,7 +190,22 @@ export default defineLesson({
           highlight: true,
           label: "runs",
         }),
-        packet("twice", "runcreate", { label: "a second one", tone: "red" })
+        link("resultcreate", "create", "harness", { label: "result" }),
+        packet("twice", "runcreate", { label: "a second one", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runcreate"),
+          hop("resultcreate", "created"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -239,7 +264,23 @@ export default defineLesson({
           highlight: true,
           label: "runs",
         }),
-        packet("result", "call", { label: "error", tone: "red" })
+        link("resultchange", "change", "harness", { label: "result" }),
+        packet("result", "call", { label: "error", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runchange"),
+          hop("resultchange", "error"),
+          hop("call", "error"),
+          hop("read"),
+          hop("write", "same again"),
+          hop("return", "same again"),
+          hop("runchange", "again"),
+          hop("resultchange", "error")
+        )
       ),
     },
     {
@@ -272,6 +313,14 @@ export default defineLesson({
             reading: "five tool calls, and four mistakes in ten tasks",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("read"),
+                  hop("write"),
+                  hop("return"),
+                  hop("reply")
+                ),
                 contextWindow("input", {
                   at: [2, 1],
                   label: "Context",
@@ -381,7 +430,22 @@ export default defineLesson({
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" })
+        link("runmove", "harness", "move", { label: "runs" }),
+        link("resultmove", "move", "harness", { label: "result" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove", "move"),
+          hop("resultmove"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -420,7 +484,22 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
-        packet("result", "call", { label: "names, no codes", tone: "green" })
+        link("resultmove", "move", "harness", { label: "result" }),
+        packet("result", "call", { label: "names, no codes", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove", "move"),
+          hop("resultmove"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -483,7 +562,22 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
-        packet("result", "call", { label: "give a later day" })
+        link("resultmove", "move", "harness", { label: "result" }),
+        packet("result", "call", { label: "give a later day" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove", "move"),
+          hop("resultmove", "error"),
+          hop("call", "error"),
+          hop("read"),
+          hop("write", "corrects"),
+          hop("return", "new request"),
+          hop("runmove", "later day")
+        )
       ),
     },
     {
@@ -533,10 +627,25 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { label: "runs" }),
+        link("resultmove", "move", "harness", { label: "result" }),
         packet("result", "call", {
           label: "failed, see the log",
           tone: "amber",
-        })
+        }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove", "move"),
+          hop("resultmove", "failed"),
+          hop("call", "failed"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -656,7 +765,22 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
         link("runmove", "harness", "move", { highlight: true, label: "runs" }),
-        packet("answer", "reply", { label: "moved", tone: "green" })
+        link("resultmove", "move", "harness", { label: "result" }),
+        packet("answer", "reply", { label: "moved", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove"),
+          hop("resultmove"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -703,6 +827,21 @@ export default defineLesson({
             reading: "the model can combine them, with more mistakes",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call", "call"),
+                  hop("read"),
+                  hop("write", "request"),
+                  hop("return", "request"),
+                  hop("runcreate", "create"),
+                  hop("resultcreate"),
+                  hop("call", "result"),
+                  hop("read"),
+                  hop("write", "answer"),
+                  hop("return", "answer"),
+                  hop("reply")
+                ),
+                link("resultcreate", "create", "harness", { label: "result" }),
                 contextWindow("input", {
                   at: [2, 1],
                   label: "Context",
@@ -775,7 +914,19 @@ export default defineLesson({
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { dashed: true, label: "runs" })
+        link("runmove", "harness", "move", { dashed: true, label: "runs" }),
+        link("resultmove", "move", "harness", {
+          dashed: true,
+          label: "result",
+        }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("read"),
+          hop("write", "no tool"),
+          hop("return", "no tool"),
+          hop("reply")
+        )
       ),
     },
     {
@@ -806,7 +957,22 @@ export default defineLesson({
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" })
+        link("runmove", "harness", "move", { label: "runs" }),
+        link("resultmove", "move", "harness", { label: "result" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("runmove", "move"),
+          hop("resultmove"),
+          hop("call", "result"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer"),
+          hop("reply")
+        )
       ),
     },
   ],

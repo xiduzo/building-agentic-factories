@@ -1,7 +1,9 @@
 import { scene } from "@factories/scene/build";
 import {
+  flow,
   guardrail,
   harness,
+  hop,
   human,
   instructions,
   judge,
@@ -101,6 +103,7 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { label: "to you" }),
@@ -108,7 +111,15 @@ export default defineLesson({
           dashed: true,
           label: "if allowed",
         }),
-        packet("prompt", "show", { label: "merge?" })
+        packet("prompt", "show", { label: "merge?" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("wait"),
+          hop("show")
+        )
       ),
     },
     {
@@ -169,11 +180,25 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { highlight: true, label: "to you" }),
         link("pass", "guardrail", "orders", { label: "allowed" }),
-        packet("prompt", "show", { label: "unread" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("prompt", "show", { label: "unread" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("wait"),
+          hop("show"),
+          hop("pass"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -230,6 +255,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { label: "to you" }),
@@ -237,7 +263,20 @@ export default defineLesson({
           highlight: true,
           label: "allowed",
         }),
-        packet("bad", "pass", { label: "delete", tone: "red" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("bad", "pass", { label: "delete", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("wait"),
+          hop("show"),
+          hop("pass"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -294,6 +333,19 @@ export default defineLesson({
           {
             from: 8,
             put: [
+              flow(
+                hop("ask"),
+                hop("call"),
+                hop("reply", "request"),
+                hop("request"),
+                hop("wait"),
+                hop("show"),
+                hop("pass"),
+                hop("result"),
+                hop("call", "again"),
+                hop("reply", "answer")
+              ),
+              link("result", "orders", "harness", { label: "result" }),
               human("you", {
                 at: [0, 1],
                 highlight: true,
@@ -328,13 +380,22 @@ export default defineLesson({
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
         link("show", "prompts", "you", { highlight: true, label: "to you" }),
         link("pass", "guardrail", "orders", {
           dashed: true,
           label: "if allowed",
-        })
+        }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("wait"),
+          hop("show")
+        )
       ),
     },
     {
@@ -398,6 +459,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", {
           highlight: true,
@@ -408,7 +470,14 @@ export default defineLesson({
         link("pass", "guardrail", "orders", {
           dashed: true,
           label: "if allowed",
-        })
+        }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("judge")
+        )
       ),
     },
     {
@@ -449,6 +518,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", {
           highlight: true,
@@ -461,7 +531,17 @@ export default defineLesson({
           label: "if allowed",
         }),
         packet("blocked", "judge", { label: "delete", tone: "green" }),
-        packet("prompt", "show", { label: "what did you mean?" })
+        packet("prompt", "show", { label: "what did you mean?" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("judge"),
+          hop("call", "reason"),
+          hop("reply", "question"),
+          hop("show")
+        )
       ),
     },
     {
@@ -492,6 +572,12 @@ export default defineLesson({
             reading: "refused every time",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -504,14 +590,21 @@ export default defineLesson({
                 }),
                 packet("bad", "request", { label: "refused", tone: "green" }),
               ],
-              take: ["approver"],
+              take: ["approver", "result"],
             },
           },
           {
             on: [2],
             reading: "refused every time",
             scene: {
+              take: ["result"],
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request")
+                ),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -530,7 +623,15 @@ export default defineLesson({
             on: [1],
             reading: "blocked most of the time",
             scene: {
+              take: ["result"],
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request"),
+                  hop("judge")
+                ),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -556,6 +657,14 @@ export default defineLesson({
             reading: "stopped only if you read",
             scene: {
               put: [
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("reply", "request"),
+                  hop("request"),
+                  hop("wait"),
+                  hop("show")
+                ),
                 tool("orders", {
                   at: [2, 2],
                   block: "table",
@@ -572,7 +681,7 @@ export default defineLesson({
                 }),
                 packet("bad", "wait", { label: "delete?", tone: "amber" }),
               ],
-              take: ["approver"],
+              take: ["approver", "result"],
             },
           },
           {
@@ -660,6 +769,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
         link("wait", "guardrail", "prompts", { dashed: true, label: "rarely" }),
@@ -668,7 +778,19 @@ export default defineLesson({
           highlight: true,
           label: "allowed",
         }),
-        packet("bad", "pass", { label: "missed", tone: "red" })
+        link("result", "orders", "harness", { label: "result" }),
+        packet("bad", "pass", { label: "missed", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("judge"),
+          hop("pass"),
+          hop("result"),
+          hop("call", "again"),
+          hop("reply", "answer")
+        )
       ),
     },
     {
@@ -734,6 +856,7 @@ export default defineLesson({
         }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
         link("terms", "job", "guardrail", {
@@ -746,7 +869,16 @@ export default defineLesson({
           dashed: true,
           label: "if in the job",
         }),
-        packet("outside", "wait", { label: "delete: not in job" })
+        packet("outside", "wait", { label: "delete: not in job" }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("terms"),
+          hop("wait"),
+          hop("show")
+        )
       ),
     },
     {
@@ -770,6 +902,7 @@ export default defineLesson({
         judge("approver", { at: [1, 3], label: "Judge" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("call", "harness", "model", { label: "call" }),
+        link("reply", "model", "harness", { label: "reply" }),
         link("request", "harness", "guardrail", { label: "request" }),
         link("judge", "guardrail", "approver", { label: "asks first" }),
         link("wait", "guardrail", "prompts", { dashed: true, label: "rarely" }),
@@ -777,7 +910,14 @@ export default defineLesson({
         link("pass", "guardrail", "orders", {
           dashed: true,
           label: "if allowed",
-        })
+        }),
+        flow(
+          hop("ask"),
+          hop("call"),
+          hop("reply", "request"),
+          hop("request"),
+          hop("judge")
+        )
       ),
     },
   ],

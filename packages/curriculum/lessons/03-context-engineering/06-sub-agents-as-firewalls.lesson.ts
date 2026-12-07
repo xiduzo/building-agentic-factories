@@ -2,7 +2,9 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   contextWindow,
+  flow,
   harness,
+  hop,
   human,
   link,
   model,
@@ -143,7 +145,21 @@ export default defineLesson({
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "harness", { label: "reply" }),
         link("run", "harness", "docs", { highlight: true, label: "runs" }),
-        packet("pages", "call", { label: "every page", tone: "red" })
+        link("result", "docs", "harness", { label: "result" }),
+        packet("pages", "call", { label: "every page", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("run", "read"),
+          hop("result", "page"),
+          hop("call", "every page"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -278,8 +294,25 @@ export default defineLesson({
         link("subread", "subinput", "sub", { label: "reads" }),
         link("subwrite", "sub", "subinput", { label: "writes" }),
         link("search", "sub", "docs", { label: "searches" }),
+        link("found", "docs", "sub", { label: "result" }),
         link("back", "sub", "input", { highlight: true, label: "summary" }),
-        packet("answer", "back", { label: "three costs", tone: "green" })
+        packet("answer", "back", { label: "three costs", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("brief"),
+          hop("subread"),
+          hop("search"),
+          hop("found", "pages"),
+          hop("subwrite", "pages"),
+          hop("back"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -498,9 +531,26 @@ export default defineLesson({
         link("subread", "subinput", "sub", { label: "reads" }),
         link("subwrite", "sub", "subinput", { label: "writes" }),
         link("search", "sub", "docs", { label: "searches" }),
+        link("found", "docs", "sub", { label: "result" }),
         link("back", "sub", "input", { label: "summary" }),
         packet("task", "brief", { label: "half the task", tone: "red" }),
-        packet("answer", "back", { label: "wrong projects", tone: "red" })
+        packet("answer", "back", { label: "wrong projects", tone: "red" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("brief"),
+          hop("subread"),
+          hop("search"),
+          hop("found", "pages"),
+          hop("subwrite", "pages"),
+          hop("back"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -541,6 +591,13 @@ export default defineLesson({
             put: [
               agent("sub", { at: [3, 2], label: "Sub-agent", note: "not run" }),
               link("back", "sub", "input", { dashed: true, label: "summary" }),
+              flow(
+                hop("ask"),
+                hop("call"),
+                hop("read"),
+                hop("write"),
+                hop("return")
+              ),
             ],
             take: ["answer"],
           },
@@ -632,8 +689,25 @@ export default defineLesson({
         link("subread", "subinput", "sub", { label: "reads" }),
         link("subwrite", "sub", "subinput", { label: "writes" }),
         link("search", "sub", "docs", { label: "searches" }),
+        link("found", "docs", "sub", { label: "result" }),
         link("back", "sub", "input", { highlight: true, label: "summary" }),
-        packet("answer", "back", { label: "totals only" })
+        packet("answer", "back", { label: "totals only" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("brief"),
+          hop("subread"),
+          hop("search"),
+          hop("found", "pages"),
+          hop("subwrite", "pages"),
+          hop("back"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -703,6 +777,13 @@ export default defineLesson({
                   dashed: true,
                   label: "task",
                 }),
+                flow(
+                  hop("ask"),
+                  hop("call"),
+                  hop("read"),
+                  hop("write"),
+                  hop("return")
+                ),
                 agent("sub", {
                   at: [3, 2],
                   label: "Sub-agent",
@@ -775,7 +856,24 @@ export default defineLesson({
         link("subread", "subinput", "sub", { label: "reads" }),
         link("subwrite", "sub", "subinput", { label: "writes" }),
         link("search", "sub", "docs", { label: "searches" }),
-        link("back", "sub", "input", { label: "summary" })
+        link("found", "docs", "sub", { label: "result" }),
+        link("back", "sub", "input", { label: "summary" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("brief"),
+          hop("subread"),
+          hop("search"),
+          hop("found", "pages"),
+          hop("subwrite", "pages"),
+          hop("back"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
     {
@@ -814,7 +912,24 @@ export default defineLesson({
         link("subread", "subinput", "sub", { label: "reads" }),
         link("subwrite", "sub", "subinput", { label: "writes" }),
         link("search", "sub", "docs", { label: "searches" }),
-        link("back", "sub", "input", { label: "summary" })
+        link("found", "docs", "sub", { label: "result" }),
+        link("back", "sub", "input", { label: "summary" }),
+        flow(
+          hop("ask"),
+          hop("call", "call"),
+          hop("read"),
+          hop("write", "request"),
+          hop("return", "request"),
+          hop("brief"),
+          hop("subread"),
+          hop("search"),
+          hop("found", "pages"),
+          hop("subwrite", "pages"),
+          hop("back"),
+          hop("read"),
+          hop("write", "answer"),
+          hop("return", "answer")
+        )
       ),
     },
   ],

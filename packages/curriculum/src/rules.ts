@@ -229,9 +229,10 @@ const sceneChangesOf = (lever: LeverPart): LeverSceneChange[] => {
         option.scene === undefined ? [] : [option.scene]
       );
     case "switches":
-      return [...lever.switches, ...lever.rules].flatMap((item) =>
-        item.scene === undefined ? [] : [item.scene]
-      );
+      return [
+        ...lever.switches.flatMap((item) => [item.scene, item.without]),
+        ...lever.rules.map((item) => item.scene),
+      ].filter((item) => item !== undefined);
     default: {
       const unknown: never = lever;
       return unknown;

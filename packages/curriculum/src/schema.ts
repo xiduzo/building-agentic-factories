@@ -268,6 +268,12 @@ const switchesSchema = z.object({
         on: z.boolean(),
         /** What the figure changes while the switch is on. */
         scene: sceneChangeSchema.optional(),
+        /**
+         * What the figure changes while the switch is off. The changes of
+         * all switches are made together, in the order of the switches, so
+         * two switches that are off both show.
+         */
+        without: sceneChangeSchema.optional(),
       })
     )
     .min(2)

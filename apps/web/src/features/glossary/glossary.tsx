@@ -5,10 +5,13 @@ import GLOSSARY from "../../../../../GLOSSARY.md?raw";
 import type { Example } from "./figures";
 import { BLOCKS, EXAMPLES, EXTRAS } from "./figures";
 import { subjectGroups } from "./parse";
+import type { Reading } from "./reading";
+import { COLLECTIONS, READING } from "./reading";
 
 /**
  * The glossary page: each subject word of the course with its meaning, the
- * block that the figures draw for it, and products that are an example.
+ * block that the figures draw for it, products that are an example, and
+ * pages of other people that go deeper.
  */
 
 const GROUPS = subjectGroups(GLOSSARY);
@@ -63,18 +66,46 @@ function Examples({ examples }: { readonly examples: readonly Example[] }) {
   );
 }
 
+/** Pages that go deeper, each with its maker and what it gives. */
+function ReadMore({ pages }: { readonly pages: readonly Reading[] }) {
+  return (
+    <div className="grid gap-1 pt-1">
+      <p className={LABEL}>Read more</p>
+      <ul className="grid gap-1 text-sm">
+        {pages.map((page) => (
+          <li key={page.url}>
+            <a
+              className="text-signal font-medium underline underline-offset-2"
+              href={page.url}
+              rel="noopener"
+              title={`We read this page on ${page.read}`}
+            >
+              {page.title}
+            </a>
+            <span className="text-muted-foreground">
+              , {page.by}: {page.note}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** One word: its block or an empty place, then its name and meaning. */
 function Entry({
   examples,
   id,
   meaning,
   name,
+  pages,
   part,
 }: {
   readonly examples?: readonly Example[] | undefined;
   readonly id: string;
   readonly meaning: string;
   readonly name: string;
+  readonly pages?: readonly Reading[] | undefined;
   readonly part?: NodePart | undefined;
 }) {
   return (
@@ -87,6 +118,7 @@ function Entry({
         <h3 className="font-display text-xl font-bold">{name}</h3>
         <p className="text-[15px] leading-relaxed text-pretty">{meaning}</p>
         {examples === undefined ? null : <Examples examples={examples} />}
+        {pages === undefined ? null : <ReadMore pages={pages} />}
       </div>
     </li>
   );
@@ -107,6 +139,8 @@ export function Glossary() {
           it is drawn as that block in the figures. The lessons name no
           products; this page does. Products change faster than the words, so
           each list of examples shows the month in which we read the pages.
+          Below many words is a list with the name Read more: pages of other
+          people that go deeper than the course.
         </p>
         <nav aria-label="Groups of words" className="flex flex-wrap gap-4 pt-2">
           {GROUPS.map((group) => (
@@ -124,6 +158,12 @@ export function Glossary() {
           >
             More blocks
           </a>
+          <a
+            className="text-sm font-medium underline underline-offset-2"
+            href="#go-further"
+          >
+            Go further
+          </a>
         </nav>
       </header>
       {GROUPS.map((group) => (
@@ -139,13 +179,14 @@ export function Glossary() {
                 key={term.id}
                 meaning={term.meaning}
                 name={term.name}
+                pages={READING[term.name]}
                 part={BLOCKS[term.name]}
               />
             ))}
           </ul>
         </section>
       ))}
-      <section className="grid scroll-mt-24" id="more-blocks">
+      <section className="grid scroll-mt-24 pb-12" id="more-blocks">
         <h2 className="font-display text-3xl font-bold tracking-tight">
           More blocks
         </h2>
@@ -166,6 +207,19 @@ export function Glossary() {
             />
           ))}
         </ul>
+      </section>
+      <section className="grid scroll-mt-24" id="go-further">
+        <h2 className="font-display text-3xl font-bold tracking-tight">
+          Go further
+        </h2>
+        <p className="text-muted-foreground max-w-prose pt-2 pb-4 text-pretty">
+          These collections are about no one word. Each of them leads to many
+          more pages. We opened and read every page on this list, but a page can
+          move or change after that day.
+        </p>
+        <div className="border-t border-b py-5">
+          <ReadMore pages={COLLECTIONS} />
+        </div>
       </section>
     </main>
   );

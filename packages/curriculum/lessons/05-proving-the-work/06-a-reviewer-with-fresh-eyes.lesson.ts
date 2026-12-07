@@ -506,7 +506,6 @@ export default defineLesson({
                   tone: "red",
                 }),
               ],
-              take: ["reviewer", "rinput"],
             },
           },
           {
@@ -591,7 +590,6 @@ export default defineLesson({
                   note: "more to read",
                 }),
               ],
-              take: ["reviewer", "rinput"],
             },
           },
         ],
@@ -605,6 +603,7 @@ export default defineLesson({
                 packet("found", "findings", { label: "no findings" }),
               ],
             },
+            without: { take: ["reviewer", "rinput"] },
           },
           {
             label: "The checks",
