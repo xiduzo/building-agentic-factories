@@ -14,6 +14,7 @@ import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/header";
 import { lessonNumber, twoDigits } from "@/features/course/numbering";
+import { isOpen } from "@/features/course/open";
 import { useProgress } from "@/features/progress/store";
 import { Stage } from "@/features/stage/stage";
 import type { Note } from "./changes";
@@ -385,7 +386,9 @@ function Ways({
 }) {
   const before = lesson.steps[step - 1];
   const after = lesson.steps[step + 1];
-  const following = nextLesson(lesson.id);
+  // A next lesson that is not open yet sends the learner to the course map.
+  const next = nextLesson(lesson.id);
+  const following = next !== undefined && isOpen(next.id) ? next : undefined;
   const leaves = after === undefined && held === undefined;
   return (
     <nav
@@ -429,7 +432,10 @@ function Ways({
               {following === undefined ? "Done" : "Next lesson"} <ArrowRight />
             </span>
             <span className={cn(WAY_TITLE, "text-right")}>
-              {following?.title ?? "Back to the course map"}
+              {following?.title ??
+                (next === undefined
+                  ? "Back to the course map"
+                  : "The next lesson is being made")}
             </span>
           </Button>
         ) : (

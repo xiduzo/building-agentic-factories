@@ -12,6 +12,7 @@ import {
   moduleNumber,
   twoDigits,
 } from "@/features/course/numbering";
+import { isOpen } from "@/features/course/open";
 import type { Progress } from "@/features/progress/progress";
 import { completedSteps, isComplete } from "@/features/progress/progress";
 import { useProgress } from "@/features/progress/store";
@@ -24,6 +25,16 @@ export const Route = createFileRoute("/map")({
 });
 
 const LABEL = "font-mono text-muted-foreground text-xs";
+
+/* Thin slanted lines: a lesson that is written but not open yet. */
+const HATCH =
+  "bg-[repeating-linear-gradient(135deg,var(--muted-foreground)_0_1px,transparent_1px_4px)] opacity-60";
+
+const ENTRIES = MODULES.flatMap((module) => module.lessons);
+
+/* The lessons a learner can open, and how many are still being made. */
+const OPEN = ENTRIES.filter((entry) => isOpen(entry.id));
+const BEING_MADE = ENTRIES.length - OPEN.length;
 
 /* The dashed rule that leads the eye from a title to its state. */
 function Leader() {
@@ -92,12 +103,15 @@ function PublishedRow({
   );
 }
 
-function PlannedRow({
+/* A lesson that a learner cannot open yet: planned, or being made. */
+function ClosedRow({
   entry,
   number,
+  state,
 }: {
   readonly entry: Entry;
   readonly number: number;
+  readonly state: "being made" | "planned";
 }) {
   return (
     <Item
@@ -111,7 +125,7 @@ function PlannedRow({
       <span className="text-[15px]">{entry.title}</span>
       <Leader />
       <span className="text-muted-foreground/60 shrink-0 font-mono text-[10px]">
-        planned
+        {state}
       </span>
     </Item>
   );
@@ -143,10 +157,15 @@ function ModuleList({ module }: { readonly module: Module }) {
         {module.lessons.map((entry) => {
           const lesson = findLesson(entry.id);
           const number = lessonNumber(entry.id);
-          return lesson ? (
+          return lesson && isOpen(entry.id) ? (
             <PublishedRow key={entry.id} lesson={lesson} number={number} />
           ) : (
-            <PlannedRow entry={entry} key={entry.id} number={number} />
+            <ClosedRow
+              entry={entry}
+              key={entry.id}
+              number={number}
+              state={lesson ? "being made" : "planned"}
+            />
           );
         })}
       </ItemGroup>
@@ -160,12 +179,16 @@ interface Here {
   readonly step: string;
 }
 
-/* The first lesson in course order that is not complete, and where to open it. */
+/* The first open lesson in course order that is not complete, and where to open it. */
 const hereOf = (progress: Progress): Here | undefined => {
   for (const module of MODULES) {
     for (const entry of module.lessons) {
       const lesson = findLesson(entry.id);
-      if (lesson !== undefined && !isComplete(progress, lesson)) {
+      if (
+        lesson !== undefined &&
+        isOpen(lesson.id) &&
+        !isComplete(progress, lesson)
+      ) {
         const step =
           progress.last?.lesson === lesson.id ? progress.last.step : "1";
         return { lesson, module, step };
@@ -192,7 +215,8 @@ const shareDone = (progress: Progress, lessonId: string): number => {
 /*
  * One cell per lesson, grouped per module; the groups are as wide as their
  * lesson count. A done lesson fills its cell; a lesson in progress fills it
- * in signal blue, as far as the learner got.
+ * in signal blue, as far as the learner got. A lesson that is being made
+ * has slanted lines.
  */
 function CourseBar() {
   const { progress } = useProgress();
@@ -205,6 +229,11 @@ function CourseBar() {
           style={{ flexBasis: 0, flexGrow: module.lessons.length }}
         >
           {module.lessons.map((entry) => {
+            if (!isOpen(entry.id)) {
+              return (
+                <span className={cn("min-w-0 flex-1", HATCH)} key={entry.id} />
+              );
+            }
             const share = shareDone(progress, entry.id);
             return (
               <span
@@ -237,9 +266,9 @@ const isTyping = (target: EventTarget | null): boolean =>
 function ProgressBand() {
   const { progress } = useProgress();
   const navigate = useNavigate();
-  const lessons = MODULES.flatMap((module) => module.lessons);
-  const total = lessons.length;
-  const done = lessons.filter((entry) => isDone(progress, entry.id)).length;
+  // The count is over the open lessons: a learner cannot do the others.
+  const total = OPEN.length;
+  const done = OPEN.filter((entry) => isDone(progress, entry.id)).length;
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
   const here = hereOf(progress);
   const moduleDone = here
@@ -289,7 +318,7 @@ function ProgressBand() {
               mod{" "}
               <span className="text-signal">
                 {Number(moduleNumber(here.module.id))} · {moduleDone}/
-                {here.module.lessons.length}
+                {here.module.lessons.filter((entry) => isOpen(entry.id)).length}
               </span>
             </span>
           ) : null}
@@ -311,6 +340,11 @@ function ProgressBand() {
           <li className="flex items-center gap-1.5">
             <span className="bg-border h-2.5 w-1.5" /> to do
           </li>
+          {BEING_MADE > 0 ? (
+            <li className="flex items-center gap-1.5">
+              <span className={cn("h-2.5 w-1.5", HATCH)} /> being made
+            </li>
+          ) : null}
         </ul>
         {here ? (
           <Link
@@ -325,7 +359,9 @@ function ProgressBand() {
             <Kbd className="rounded-none border">↵</Kbd>
           </Link>
         ) : (
-          <span>course done</span>
+          <span>
+            {BEING_MADE > 0 ? "more lessons are being made" : "course done"}
+          </span>
         )}
       </div>
     </div>

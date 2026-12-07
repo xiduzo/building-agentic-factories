@@ -1,4 +1,4 @@
-import { LESSONS } from "@factories/curriculum/course";
+import { isChecked, LESSONS } from "@factories/curriculum/course";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { varlockVitePlugin } from "@varlock/vite-integration";
@@ -20,13 +20,13 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({
       // The course is prerendered: the course map, Practice, the glossary,
-      // and every step of every lesson. The list comes from the course
-      // itself.
+      // and every step of every lesson that is open to the public. The
+      // list comes from the course itself.
       pages: [
         { path: "/" },
         { path: "/practice" },
         { path: "/glossary" },
-        ...LESSONS.flatMap((lesson) =>
+        ...LESSONS.filter((lesson) => isChecked(lesson.id)).flatMap((lesson) =>
           lesson.steps.map((_step, index) => ({
             path: `/learn/${lesson.id}/${index + 1}`,
           }))

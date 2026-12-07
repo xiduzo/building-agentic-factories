@@ -436,6 +436,19 @@ export const nextLesson = (lessonId: string): Lesson | undefined => {
   return index === -1 ? undefined : LESSONS[index + 1];
 };
 
+/**
+ * The last lesson that a person checked by hand. The lessons after it are
+ * written, but they are not open to the public: the built course shows them
+ * as "being made". Move this id forward when you have checked more lessons.
+ */
+export const CHECKED_UNTIL = "workflow-or-agent";
+
+/** True for a lesson that a person checked: it is open to the public. */
+export const isChecked = (lessonId: string): boolean => {
+  const at = ORDER.indexOf(lessonId);
+  return at !== -1 && at <= ORDER.indexOf(CHECKED_UNTIL);
+};
+
 /** A recall question, with the earlier lesson that it is about. */
 export interface Asked {
   /** The place of the question in the recall questions of its lesson. */

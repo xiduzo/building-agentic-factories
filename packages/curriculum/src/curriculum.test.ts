@@ -18,7 +18,14 @@ import {
 import { extentOf, toSvg } from "@factories/scene/svg";
 import { lightTheme } from "@factories/scene/theme";
 import { describe, expect, it } from "vitest";
-import { LESSONS, LEVELS, MODULES, recallFor } from "./course.ts";
+import {
+  CHECKED_UNTIL,
+  isChecked,
+  LESSONS,
+  LEVELS,
+  MODULES,
+  recallFor,
+} from "./course.ts";
 import { courseMarkdown } from "./export.ts";
 import type { FactRegistry } from "./facts.ts";
 import { FACTS, factIdsIn, staleFacts, withoutFacts } from "./facts.ts";
@@ -760,6 +767,14 @@ describe("facts", () => {
 });
 
 describe("the course", () => {
+  it("opens the lessons up to the last one a person checked", () => {
+    const open = LESSONS.map((lesson) => isChecked(lesson.id));
+    const last = LESSONS.findIndex((lesson) => lesson.id === CHECKED_UNTIL);
+    expect(last).toBeGreaterThanOrEqual(0);
+    expect(open).toStrictEqual(LESSONS.map((_lesson, at) => at <= last));
+    expect(isChecked("no-such-lesson")).toBe(false);
+  });
+
   it("shows the agent block first in the step that says what it is", () => {
     const first = LESSONS.flatMap((lesson) =>
       lesson.steps.map((step) => ({ lesson: lesson.id, step }))
