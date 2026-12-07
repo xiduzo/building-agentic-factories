@@ -89,8 +89,8 @@ export default defineLesson({
       id: "every-action-asks",
       label: "Every action asks",
       scene: scene(
-        human("you", { at: [0, 1], note: "reads each one" }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.1 }),
+        human("you", { at: [0, 2], note: "reads each one" }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.1 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           at: [1, 2],
@@ -98,7 +98,7 @@ export default defineLesson({
           label: "Guardrail",
           note: "always ask",
         }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
@@ -152,20 +152,20 @@ export default defineLesson({
       label: "You no longer read",
       scene: scene(
         human("you", {
-          at: [0, 1],
+          at: [0, 2],
           highlight: true,
           note: "yes, yes, yes",
           tone: "red",
         }),
         queue("prompts", {
-          at: [0, 2],
+          at: [0, 3],
           highlight: true,
           label: "Prompts",
           level: 0.8,
         }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
@@ -225,12 +225,12 @@ export default defineLesson({
       id: "the-one-that-mattered",
       label: "The one that mattered",
       scene: scene(
-        human("you", { at: [0, 1], note: "yes", tone: "red" }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
+        human("you", { at: [0, 2], note: "yes", tone: "red" }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.8 }),
         agent("agent", { at: [1, 1], label: "Agent", note: "delete them" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail", tone: "red" }),
         tool("orders", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           highlight: true,
           label: "Order system",
@@ -289,7 +289,7 @@ export default defineLesson({
             from: 1,
             put: [
               human("you", {
-                at: [0, 1],
+                at: [0, 2],
                 highlight: true,
                 note: "reads each",
                 tone: "green",
@@ -301,7 +301,7 @@ export default defineLesson({
             from: 5,
             put: [
               human("you", {
-                at: [0, 1],
+                at: [0, 2],
                 highlight: true,
                 note: "clicks yes",
                 tone: "amber",
@@ -324,7 +324,7 @@ export default defineLesson({
               link("result", "orders", "agent", { label: "result" }),
               link("yes", "you", "guardrail", { label: "yes" }),
               human("you", {
-                at: [0, 1],
+                at: [0, 2],
                 highlight: true,
                 note: "the weak part",
                 tone: "red",
@@ -345,15 +345,15 @@ export default defineLesson({
       label: "Approval is a weak layer",
       scene: scene(
         human("you", {
-          at: [0, 1],
+          at: [0, 2],
           highlight: true,
           note: "the weak part",
           tone: "red",
         }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.8 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("request", "agent", "guardrail", { label: "request" }),
         link("wait", "guardrail", "prompts", { label: "asks" }),
@@ -408,15 +408,15 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [0, 1] }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.8 }),
+        human("you", { at: [0, 2] }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.8 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           note: "asks the judge",
           at: [1, 2],
           label: "Guardrail",
         }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         judge("approver", {
           at: [1, 3],
           highlight: true,
@@ -457,15 +457,15 @@ export default defineLesson({
       label: "Few prompts, and you read them",
       scene: scene(
         human("you", {
-          at: [0, 1],
+          at: [0, 2],
           highlight: true,
           note: "reads it",
           tone: "green",
         }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.05 }),
         agent("agent", { at: [1, 1], label: "Agent", note: "delete them" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         judge("approver", {
           at: [1, 3],
           highlight: true,
@@ -520,7 +520,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("request")),
                 tool("orders", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "table",
                   label: "Order system",
                   tone: "green",
@@ -542,7 +542,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("request")),
                 tool("orders", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "table",
                   label: "Order system",
                   tone: "green",
@@ -563,7 +563,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("request"), hop("judge")),
                 tool("orders", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "table",
                   label: "Order system",
                 }),
@@ -589,7 +589,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("request"), hop("wait"), hop("show")),
                 tool("orders", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "table",
                   label: "Order system",
                   tone: "amber",
@@ -620,7 +620,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("you", {
-                  at: [0, 1],
+                  at: [0, 2],
                   highlight: true,
                   note: "if you read",
                 }),
@@ -671,12 +671,12 @@ export default defineLesson({
       id: "it-judges-so-it-misses",
       label: "It judges, so it misses",
       scene: scene(
-        human("you", { at: [0, 1], note: "not asked" }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
+        human("you", { at: [0, 2], note: "not asked" }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.05 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
         tool("orders", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           highlight: true,
           label: "Order system",
@@ -748,12 +748,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", {
-          at: [0, 1],
+          at: [0, 2],
           highlight: true,
           note: "approved the job",
           tone: "green",
         }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.05 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", {
           at: [1, 2],
@@ -762,10 +762,10 @@ export default defineLesson({
           note: "in the job?",
           tone: "green",
         }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         judge("approver", { at: [1, 3], label: "Judge" }),
         instructions("job", {
-          at: [0, 3],
+          at: [2, 2],
           block: "checklist",
           highlight: true,
           label: "The job that you approved",
@@ -800,11 +800,11 @@ export default defineLesson({
       id: "recap",
       label: "What to keep",
       scene: scene(
-        human("you", { at: [0, 1] }),
-        queue("prompts", { at: [0, 2], label: "Prompts", level: 0.05 }),
+        human("you", { at: [0, 2] }),
+        queue("prompts", { at: [0, 3], label: "Prompts", level: 0.05 }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [2, 1], block: "table", label: "Order system" }),
         judge("approver", { at: [1, 3], label: "Judge" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("request", "agent", "guardrail", { label: "request" }),

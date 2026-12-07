@@ -92,13 +92,13 @@ export default defineLesson({
         repository("change", { at: [4, 1], label: "Change" }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           highlight: true,
           label: "Reviewer",
           tone: "green",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           highlight: true,
           label: "Reviewer context",
           level: 0.2,
@@ -143,9 +143,9 @@ export default defineLesson({
         }),
         repository("change", { at: [4, 1], label: "Change", tone: "amber" }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
-        agent("reviewer", { at: [2, 3], label: "Reviewer", tone: "green" }),
+        agent("reviewer", { at: [0, 2], label: "Reviewer", tone: "green" }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -214,14 +214,14 @@ export default defineLesson({
         repository("change", { at: [4, 1], label: "Change", tone: "amber" }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           highlight: true,
           label: "Reviewer",
           note: "finds something",
           tone: "red",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -267,7 +267,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("reviewer", {
-                  at: [2, 3],
+                  at: [0, 2],
                   label: "Reviewer",
                   note: "finds a lot",
                   tone: "red",
@@ -289,7 +289,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("reviewer", {
-                  at: [2, 3],
+                  at: [0, 2],
                   label: "Reviewer",
                   note: "gaps only",
                   tone: "amber",
@@ -308,7 +308,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("reviewer", {
-                  at: [2, 3],
+                  at: [0, 2],
                   highlight: true,
                   label: "Reviewer",
                   note: "tests each one",
@@ -342,13 +342,13 @@ export default defineLesson({
         repository("change", { at: [4, 1], label: "Change", tone: "amber" }),
         instructions("spec", { at: [0, 3], highlight: true, label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           label: "Reviewer",
           note: "real gaps only",
           tone: "green",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -433,13 +433,13 @@ export default defineLesson({
           note: "and company rules",
         }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           highlight: true,
           label: "Reviewer",
           tone: "green",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -515,7 +515,7 @@ export default defineLesson({
               put: [
                 human("you", { at: [0, 1], note: "not asked" }),
                 agent("reviewer", {
-                  at: [2, 3],
+                  at: [0, 2],
                   highlight: true,
                   label: "Reviewer",
                   note: "silence decides",
@@ -676,12 +676,12 @@ export default defineLesson({
         }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           label: "Reviewer",
           note: "nothing found",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -730,18 +730,18 @@ export default defineLesson({
         agent("builder", { at: [2, 1], label: "Builder" }),
         repository("change", { at: [4, 1], label: "Change" }),
         repository("cancel", {
-          at: [4, 3],
+          at: [3, 2],
           label: "Cancel flow",
           note: "not changed",
         }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           label: "Reviewer",
           note: "nothing found",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),
@@ -776,16 +776,16 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("builder", { at: [2, 1], label: "Builder" }),
         repository("change", { at: [4, 1], highlight: true, label: "Change" }),
-        repository("cancel", { at: [4, 3], label: "Cancel flow" }),
+        repository("cancel", { at: [3, 2], label: "Cancel flow" }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
         agent("reviewer", {
-          at: [2, 3],
+          at: [0, 2],
           highlight: true,
           label: "Reviewer",
           note: "one per kind",
         }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.4,
         }),
@@ -834,9 +834,9 @@ export default defineLesson({
         }),
         repository("change", { at: [4, 1], label: "Change" }),
         instructions("spec", { at: [0, 3], label: "Spec" }),
-        agent("reviewer", { at: [2, 3], label: "Reviewer" }),
+        agent("reviewer", { at: [0, 2], label: "Reviewer" }),
         contextWindow("rinput", {
-          at: [3, 3],
+          at: [1, 2],
           label: "Reviewer context",
           level: 0.3,
         }),

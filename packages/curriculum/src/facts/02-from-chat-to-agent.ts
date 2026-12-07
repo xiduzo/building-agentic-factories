@@ -24,6 +24,17 @@ export const FACTS_02 = {
     value: "At least one widely used harness",
     volatility: "fast",
   },
+  "m02.decision-model": {
+    asOf: "2026-09",
+    reviewedAt: "2026-12-07",
+    source: {
+      read: "2026-12-07",
+      standing: "primary",
+      url: "https://docs.typesafe.ai/concepts/system-one.md",
+    },
+    value: "A decision model",
+    volatility: "fast",
+  },
   "m02.lowest-complexity": {
     asOf: "2026-02",
     reviewedAt: "2026-12-04",

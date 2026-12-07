@@ -763,6 +763,33 @@ const flowGaps = (scene: Scene): string[] => {
   return gaps;
 };
 
+const HISTORY_NAME = /^history$/iu;
+
+/**
+ * A history goes with each call. A figure that shows an app save to its
+ * history also shows the history go back to that app, so the reader sees
+ * that the app sends all of it again. The link can be dashed, for a call
+ * that leaves the history out.
+ */
+const historyProblems = (step: Step): string[] => {
+  const nodes = new Map(step.scene.nodes.map((node) => [node.id, node]));
+  return step.scene.links.flatMap((link) => {
+    const to = nodes.get(link.to);
+    const saves =
+      nodes.get(link.from)?.kind === "app" &&
+      to?.kind === "repository" &&
+      HISTORY_NAME.test(to.label);
+    const sent = step.scene.links.some(
+      (other) => other.from === link.to && other.to === link.from
+    );
+    return saves && !sent
+      ? [
+          `step "${step.id}": "${link.from}" saves to the history "${link.to}", and no link sends that history back to "${link.from}"`,
+        ]
+      : [];
+  });
+};
+
 const flowProblems = (step: Step): string[] => [
   ...flowGaps(step.scene).map((gap) => `step "${step.id}": ${gap}`),
   ...(step.lever === undefined ? [] : sceneChangesOf(step.lever)).flatMap(
@@ -772,6 +799,53 @@ const flowProblems = (step: Step): string[] => [
       )
   ),
 ];
+
+/**
+ * The figure turns the grid: a column and a row run as the two slanted
+ * lines. Two parts the same number of columns and rows apart stand one
+ * above the other on the page, so a link between them runs straight up,
+ * through the name of the lower part and under the messages of the flow.
+ */
+const uprightLinks = (scene: Scene): string[] => {
+  const places = new Map(scene.nodes.map((node) => [node.id, node.at]));
+  return scene.links.flatMap((link) => {
+    const from = places.get(link.from);
+    const to = places.get(link.to);
+    if (from === undefined || to === undefined) {
+      return [];
+    }
+    const columns = to.x - from.x;
+    return columns !== 0 && columns === to.y - from.y
+      ? [
+          `link "${link.id}" joins "${link.from}" and "${link.to}" on a diagonal of the grid, so it runs straight up the page through a name; move a part`,
+        ]
+      : [];
+  });
+};
+
+/** No link runs straight up the page, in a step, a lever change or a question. */
+const layoutProblems = (lesson: Lesson): string[] =>
+  lesson.steps.flatMap((step, at) => {
+    const before = lesson.steps[at - 1];
+    const asked = step.predict?.scene;
+    return [
+      ...uprightLinks(step.scene).map(
+        (problem) => `step "${step.id}": ${problem}`
+      ),
+      ...(step.lever === undefined ? [] : sceneChangesOf(step.lever)).flatMap(
+        (change) =>
+          uprightLinks(alter(step.scene, change)).map(
+            (problem) => `step "${step.id}", a lever change: ${problem}`
+          )
+      ),
+      ...(asked === undefined || before === undefined
+        ? []
+        : uprightLinks(alter(before.scene, asked)).map(
+            (problem) =>
+              `step "${step.id}", the figure of its question: ${problem}`
+          )),
+    ];
+  });
 
 const duplicateStepIds = (lesson: Lesson): string[] => {
   const seen = new Set<string>();
@@ -800,6 +874,7 @@ export const lessonProblems = (
     ...duplicateStepIds(lesson),
     ...partProblems(lesson),
     ...askedSceneProblems(lesson),
+    ...layoutProblems(lesson),
     ...recallProblems(lesson),
     ...lengthCueProblems(lesson),
     ...recallTextProblems(lesson, facts),
@@ -817,6 +892,7 @@ export const lessonProblems = (
       ...harnessProblems(step),
       ...checkProblems(step),
       ...flowProblems(step),
+      ...historyProblems(step),
       ...noteProblems(step),
       ...check(step.scene).map((problem) => `step "${step.id}": ${problem}`)
     );

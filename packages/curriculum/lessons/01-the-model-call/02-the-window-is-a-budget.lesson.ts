@@ -98,12 +98,13 @@ export default defineLesson({
           note: "by train",
         }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "app", { label: "reply" })
+        link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
     {
@@ -189,13 +190,14 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("fills", "brochures", "input", { label: "are in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" }),
         packet("answer", "write", {
           at: 0.8,
           label: "wrong place",
@@ -270,13 +272,14 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("fills", "brochures", "input", { label: "are in" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "app", { label: "reply" })
+        link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
     {
@@ -406,7 +409,7 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("fills", "brochures", "input", {
@@ -415,7 +418,8 @@ export default defineLesson({
         }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "app", { label: "reply" })
+        link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
     {
@@ -506,13 +510,14 @@ export default defineLesson({
         }),
         link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { highlight: true, label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" }),
         packet("brief", "call", { label: "short brief", tone: "green" })
       ),
     },
@@ -567,13 +572,14 @@ export default defineLesson({
         }),
         link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { highlight: true, label: "is in" }),
         link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" }),
         packet("answer", "write", {
           at: 0.8,
           label: "right place",
@@ -775,13 +781,14 @@ export default defineLesson({
         }),
         link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "app", { label: "reply" })
+        link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
     {
@@ -826,13 +833,14 @@ export default defineLesson({
         }),
         link("pick", "brochures", "list", { label: "you pick" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("holds", "rule", "input", { label: "is in" }),
         link("listed", "list", "input", { label: "is in" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "app", { label: "reply" })
+        link("return", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
   ],

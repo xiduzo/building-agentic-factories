@@ -91,18 +91,18 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           highlight: true,
           label: "Commands",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "red",
@@ -156,7 +156,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent", note: "run my script" }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           highlight: true,
           label: "Commands",
@@ -164,13 +164,13 @@ export default defineLesson({
           tone: "red",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
           note: "read",
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           highlight: true,
           label: "Your keys",
@@ -234,14 +234,14 @@ export default defineLesson({
           label: "Sandbox",
           note: "writes: project",
         }),
-        tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
+        tool("shell", { at: [2, 1], block: "terminal", label: "Commands" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "red",
@@ -305,18 +305,18 @@ export default defineLesson({
           note: "writes: project",
         }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           label: "Commands",
           tone: "red",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           highlight: true,
           label: "Your keys",
@@ -368,14 +368,14 @@ export default defineLesson({
           label: "Sandbox",
           note: "files and network",
         }),
-        tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
+        tool("shell", { at: [2, 1], block: "terminal", label: "Commands" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "green",
@@ -470,7 +470,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("into"), hop("holds"), hop("outside")),
                 repository("login", {
-                  at: [2, 3],
+                  at: [3, 0],
                   block: "page",
                   highlight: true,
                   label: "Login file",
@@ -559,14 +559,14 @@ export default defineLesson({
           label: "Sandbox",
           note: "files and network",
         }),
-        tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
+        tool("shell", { at: [2, 1], block: "terminal", label: "Commands" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "green",
@@ -726,7 +726,7 @@ export default defineLesson({
           tone: "amber",
         }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           highlight: true,
           label: "Commands",
@@ -734,12 +734,12 @@ export default defineLesson({
           tone: "amber",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "green",
@@ -825,7 +825,7 @@ export default defineLesson({
           tone: "red",
         }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           highlight: true,
           label: "Commands",
@@ -833,12 +833,12 @@ export default defineLesson({
           tone: "red",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "green",
@@ -903,7 +903,7 @@ export default defineLesson({
                   hop("allowed")
                 ),
                 tool("shell", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "terminal",
                   highlight: true,
                   label: "Commands",
@@ -929,7 +929,7 @@ export default defineLesson({
               put: [
                 flow(hop("ask"), hop("into"), hop("holds"), hop("knock")),
                 tool("shell", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "terminal",
                   highlight: true,
                   label: "Commands",
@@ -967,18 +967,18 @@ export default defineLesson({
           tone: "green",
         }),
         tool("shell", {
-          at: [2, 2],
+          at: [2, 1],
           block: "terminal",
           label: "Commands",
           note: "fake key",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
           tone: "green",
@@ -991,7 +991,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("realkey", {
-          at: [4, 2],
+          at: [3, 2],
           block: "keycard",
           highlight: true,
           label: "Real key",
@@ -1038,14 +1038,14 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
-        tool("shell", { at: [2, 2], block: "terminal", label: "Commands" }),
+        tool("shell", { at: [2, 1], block: "terminal", label: "Commands" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project folder",
         }),
         repository("keys", {
-          at: [3, 3],
+          at: [2, 0],
           block: "keycard",
           label: "Your keys",
         }),

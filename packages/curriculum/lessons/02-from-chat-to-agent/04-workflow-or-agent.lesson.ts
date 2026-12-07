@@ -2,6 +2,7 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   check,
+  decider,
   flow,
   harness,
   hop,
@@ -21,7 +22,7 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "workflow-or-agent",
-  minutes: 10,
+  minutes: 11,
   module: "02-from-chat-to-agent",
   recall: [
     {
@@ -86,7 +87,7 @@ export default defineLesson({
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [2, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
         link("ask", "mails", "agent", { label: "mail" }),
         link("run", "agent", "orders", { label: "runs" }),
         link("result", "orders", "agent", { label: "result" }),
@@ -106,7 +107,7 @@ export default defineLesson({
           at: "rule",
           text: "Before you choose a design, ask a simpler question: does this job need a model at all? Many mails only ask where a parcel is. A fixed rule can find the order number, read the status and send a set reply.",
         },
-        "A rule or a plain program costs almost nothing, gives the same result each time and is easy to check. Keep the model for the work that needs a reader or a writer.",
+        "A rule or a plain program costs almost nothing, gives the same result each time and is easy to check. Keep the model for the work that needs a reader or a writer: the rule passes every other mail to the agent.",
         `${fact("m02.lowest-complexity")} says it in one line: use the lowest level of complexity that reliably meets your requirements.`,
       ],
       callout:
@@ -127,20 +128,24 @@ export default defineLesson({
             reading: "this needs a model",
             scene: {
               put: [
-                flow(hop("ask"), hop("back", "mood")),
-                agent("agent", {
+                flow(hop("in"), hop("rest", "mood?"), hop("back", "mood")),
+                script("rule", {
                   at: [1, 1],
+                  label: "Fixed rule",
+                  note: "passes it on",
+                }),
+                agent("agent", {
+                  at: [2, 1],
                   highlight: true,
                   label: "Agent",
                   note: "reads the mood",
                   tone: "green",
                 }),
-                script("rule", { at: [0, 2], label: "Fixed rule" }),
-                link("simple", "mails", "rule", {
-                  dashed: true,
-                  label: "parcel?",
+                link("rest", "rule", "agent", {
+                  highlight: true,
+                  label: "the rest",
                 }),
-                packet("job", "ask", { label: "mood?" }),
+                packet("job", "rest", { label: "mood?" }),
               ],
             },
           },
@@ -149,21 +154,29 @@ export default defineLesson({
             reading: "a plain program does it better",
             scene: {
               put: [
-                flow(hop("simple"), hop("told", "total")),
+                flow(
+                  hop("in"),
+                  hop("look", "order?"),
+                  hop("status", "prices"),
+                  hop("sent", "total")
+                ),
                 script("rule", {
-                  at: [0, 2],
+                  at: [1, 1],
                   highlight: true,
                   label: "Fixed rule",
                   note: "adds exactly",
                   tone: "green",
                 }),
                 agent("agent", {
-                  at: [1, 1],
+                  at: [2, 1],
                   label: "Agent",
                   note: "not needed",
                 }),
-                link("ask", "mails", "agent", { dashed: true, label: "mail" }),
-                packet("job", "simple", { label: "total", tone: "green" }),
+                link("rest", "rule", "agent", {
+                  dashed: true,
+                  label: "the rest",
+                }),
+                packet("job", "sent", { label: "total", tone: "green" }),
               ],
             },
           },
@@ -173,24 +186,29 @@ export default defineLesson({
             scene: {
               put: [
                 flow(
-                  hop("ask"),
+                  hop("in"),
+                  hop("rest", "mail"),
                   hop("run", "find"),
                   hop("result", "order"),
                   hop("back", "draft")
                 ),
-                agent("agent", {
+                script("rule", {
                   at: [1, 1],
+                  label: "Fixed rule",
+                  note: "passes it on",
+                }),
+                agent("agent", {
+                  at: [2, 1],
                   highlight: true,
                   label: "Agent",
                   note: "writes",
                   tone: "green",
                 }),
-                script("rule", { at: [0, 2], label: "Fixed rule" }),
-                link("simple", "mails", "rule", {
-                  dashed: true,
-                  label: "parcel?",
+                link("rest", "rule", "agent", {
+                  highlight: true,
+                  label: "the rest",
                 }),
-                packet("job", "ask", { label: "draft" }),
+                packet("job", "rest", { label: "draft" }),
               ],
             },
           },
@@ -201,29 +219,33 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
-        human("you", { at: [2, 1] }),
-        agent("agent", { at: [1, 1], label: "Agent" }),
-        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         script("rule", {
-          at: [0, 2],
+          at: [1, 1],
           highlight: true,
           label: "Fixed rule",
           note: "parcel mails",
           tone: "green",
         }),
-        link("ask", "mails", "agent", { label: "mail" }),
-        link("back", "agent", "you", { label: "draft" }),
-        link("simple", "mails", "rule", { highlight: true, label: "parcel?" }),
-        link("told", "rule", "mails", { label: "set reply" }),
+        agent("agent", { at: [2, 1], label: "Agent" }),
+        human("you", { at: [3, 1] }),
+        human("customer", { at: [1, 0], label: "Customer" }),
+        tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
+        link("in", "mails", "rule", { label: "mail" }),
+        link("look", "rule", "orders", { label: "reads" }),
+        link("status", "orders", "rule", { label: "status" }),
+        link("sent", "rule", "customer", {
+          highlight: true,
+          label: "set reply",
+        }),
+        link("rest", "rule", "agent", { label: "the rest" }),
         link("run", "agent", "orders", { label: "runs" }),
         link("result", "orders", "agent", { label: "result" }),
+        link("back", "agent", "you", { label: "draft" }),
         flow(
-          hop("simple"),
-          hop("told"),
-          hop("ask"),
-          hop("run", "find"),
-          hop("result", "order"),
-          hop("back", "draft")
+          hop("in"),
+          hop("look", "parcel?"),
+          hop("status", "status"),
+          hop("sent", "set reply")
         )
       ),
     },
@@ -268,16 +290,18 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
-        human("you", { at: [2, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        script("rule", { at: [1, 1], label: "Fixed rule" }),
+        human("you", { at: [3, 1] }),
+        harness("harness", { at: [2, 1], label: "Harness" }),
         model("model", {
-          at: [2, 0],
+          at: [3, 0],
           highlight: true,
           note: "which step now?",
           tone: "red",
         }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        link("ask", "mails", "harness", { label: "mail" }),
+        link("in", "mails", "rule", { label: "mail" }),
+        link("rest", "rule", "harness", { label: "the rest" }),
         link("back", "harness", "you", { label: "draft" }),
         link("call", "harness", "model", { highlight: true, label: "call" }),
         link("return", "model", "harness", { label: "reply" }),
@@ -285,7 +309,8 @@ export default defineLesson({
         link("result", "orders", "harness", { dashed: true, label: "result" }),
         packet("again", "call", { label: "again", tone: "red" }),
         flow(
-          hop("ask"),
+          hop("in"),
+          hop("rest", "mail"),
           hop("call", "call"),
           hop("return", "reply"),
           hop("call", "again"),
@@ -311,22 +336,25 @@ export default defineLesson({
       label: "Who owns the order of the steps",
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
-        human("you", { at: [2, 1] }),
+        script("rule", { at: [1, 1], label: "Fixed rule" }),
+        human("you", { at: [3, 1] }),
         harness("harness", {
-          at: [1, 1],
+          at: [2, 1],
           label: "Harness",
           note: "does the step",
         }),
-        model("model", { at: [2, 0], highlight: true, note: "chooses" }),
+        model("model", { at: [3, 0], highlight: true, note: "chooses" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
-        link("ask", "mails", "harness", { label: "mail" }),
+        link("in", "mails", "rule", { label: "mail" }),
+        link("rest", "rule", "harness", { label: "the rest" }),
         link("back", "harness", "you", { label: "draft" }),
         link("call", "harness", "model", { label: "call" }),
         link("return", "model", "harness", { label: "reply" }),
         link("run", "harness", "orders", { dashed: true, label: "sometimes" }),
         link("result", "orders", "harness", { dashed: true, label: "result" }),
         flow(
-          hop("ask"),
+          hop("in"),
+          hop("rest", "mail"),
           hop("call", "call"),
           hop("return", "next step"),
           hop("call", "again"),
@@ -337,6 +365,10 @@ export default defineLesson({
     {
       body: [
         "Put the order of the steps in a program or in an automation tool. Step one calls the model: what kind of mail is this? Step two finds the order with no model. Step three calls the model one more time: draft the reply.",
+        {
+          at: "sort",
+          text: "The first call only decides. The code lists the kinds of mail, and a schema limits the reply to one of them. The model writes no free text, so the code can read the reply and send the mail on.",
+        },
         {
           at: "model",
           text: "This is a workflow. The workflow decides what happens next. The model does the steps that need a reader or a writer, and it never chooses the route.",
@@ -374,10 +406,15 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [4, 1] }),
-        station("sort", { at: [1, 1], highlight: true, label: "Sort" }),
+        script("sort", {
+          at: [1, 1],
+          highlight: true,
+          label: "Sort",
+          note: "picks from a list",
+        }),
         station("lookup", { at: [2, 1], highlight: true, label: "Find order" }),
-        station("draft", { at: [3, 1], highlight: true, label: "Draft" }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        script("draft", { at: [3, 1], highlight: true, label: "Draft" }),
+        model("model", { at: [3, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -388,15 +425,27 @@ export default defineLesson({
         link("second", "lookup", "draft"),
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
-        link("handed", "draft", "you", { label: "draft" })
+        link("handed", "draft", "you", { label: "draft" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("handed", "draft")
+        )
       ),
     },
     {
       body: [
-        "Now every mail takes two model calls and one search in the order system. Each call gets a small context and one clear job, so each call is easier to get right.",
+        "Now a mail takes two model calls and one search in the order system. Each call gets a small context and one clear job, so each call is easier to get right.",
         {
           at: "check",
-          text: "Between steps, code can check a result with no model. A check is code, so it gives the same answer every time. Here it stops each draft that does not name the order.",
+          text: "Between steps, code can check a result with no model. A check is code, so it gives the same answer every time. Here it sends back each draft that does not name the order, and the draft step calls the model one more time.",
         },
       ],
       callout:
@@ -407,7 +456,7 @@ export default defineLesson({
       lever: {
         goal: {
           found:
-            "Each mail takes two calls, so you can say the cost before the run. For the agent, six mails take between eighteen and fifty-four calls.",
+            "Each mail takes two calls, and one more for each draft that the check sends back. So you can say the cost before the run. For the agent, six mails take between eighteen and fifty-four calls.",
           reading: 12,
         },
         kind: "dial",
@@ -419,42 +468,42 @@ export default defineLesson({
           {
             from: 1,
             put: [
-              model("model", { at: [2, 0], note: "two calls" }),
+              model("model", { at: [3, 0], note: "two calls" }),
               packet("reply", "out", { label: "one draft", tone: "green" }),
             ],
           },
           {
             from: 2,
             put: [
-              model("model", { at: [2, 0], note: "four calls" }),
+              model("model", { at: [3, 0], note: "four calls" }),
               packet("reply", "out", { label: "drafts", tone: "green" }),
             ],
           },
           {
             from: 3,
             put: [
-              model("model", { at: [2, 0], note: "six calls" }),
+              model("model", { at: [3, 0], note: "six calls" }),
               packet("reply", "out", { label: "drafts", tone: "green" }),
             ],
           },
           {
             from: 4,
             put: [
-              model("model", { at: [2, 0], note: "eight calls" }),
+              model("model", { at: [3, 0], note: "eight calls" }),
               packet("reply", "out", { label: "drafts", tone: "green" }),
             ],
           },
           {
             from: 5,
             put: [
-              model("model", { at: [2, 0], note: "ten calls" }),
+              model("model", { at: [3, 0], note: "ten calls" }),
               packet("reply", "out", { label: "drafts", tone: "green" }),
             ],
           },
           {
             from: 6,
             put: [
-              model("model", { at: [2, 0], note: "twelve calls" }),
+              model("model", { at: [3, 0], note: "twelve calls" }),
               packet("reply", "out", { label: "drafts", tone: "green" }),
             ],
           },
@@ -465,16 +514,16 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", { at: [1, 1], label: "Sort" }),
+        script("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
         check("check", {
           at: [4, 1],
           highlight: true,
           label: "Check",
           tone: "green",
         }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
         link("kind", "sort", "model", { label: "one call" }),
@@ -486,8 +535,169 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check", { highlight: true }),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
-        packet("reply", "out", { label: "draft", tone: "green" })
+        packet("reply", "out", { label: "draft", tone: "green" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("redo", "no order named"),
+          hop("write", "write again"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("passed", "draft")
+        )
+      ),
+    },
+    {
+      body: [
+        {
+          at: "sort",
+          text: "The sort step needs no text. It needs one answer from a list. A language model writes each reply piece by piece, and the schema only limits what it can write. That is a writer in the job of a picker.",
+        },
+        {
+          at: "decider",
+          text: `${fact("m02.decision-model")} is built for this job. You give it the mail and questions with fixed answers. For each question it returns one answer and a probability. It writes no text and calls no tool, so it is quick and costs little.`,
+        },
+        "The answer always fits the list, but it can be wrong: a mail that fits no kind still gets one. So give the list a kind named other. Your code can compare the probability with a limit and send an uncertain mail to a person.",
+      ],
+      callout:
+        "A step that only picks can use a model that only picks. A step that writes needs a language model.",
+      chapter: "technique",
+      id: "a-model-that-only-picks",
+      label: "A model that only picks",
+      lever: {
+        goal: {
+          found:
+            "A decision model writes no text, so it cannot draft the reply. Use it for the steps that only pick, and keep the language model for the steps that write.",
+          reading: "it cannot: this step writes text",
+        },
+        kind: "choice",
+        options: [
+          {
+            label: "Sort the mail",
+            reading: "it can: one answer from a list",
+            scene: {
+              put: [
+                decider("decider", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Decision model",
+                  note: "one answer from a list",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Find the order",
+            reading: "this step needs no model",
+            scene: {
+              put: [
+                flow(hop("first"), hop("look", "find"), hop("found", "order")),
+                decider("decider", {
+                  at: [1, 0],
+                  label: "Decision model",
+                  note: "not needed",
+                }),
+                station("lookup", {
+                  at: [2, 1],
+                  highlight: true,
+                  label: "Find order",
+                  note: "plain code",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+          {
+            label: "Draft the reply",
+            reading: "it cannot: this step writes text",
+            scene: {
+              put: [
+                flow(
+                  hop("second"),
+                  hop("write", "write"),
+                  hop("drafted", "draft"),
+                  hop("out", "draft"),
+                  hop("passed", "draft")
+                ),
+                decider("decider", {
+                  at: [1, 0],
+                  highlight: true,
+                  label: "Decision model",
+                  note: "writes no text",
+                  tone: "red",
+                }),
+                model("model", {
+                  at: [3, 0],
+                  highlight: true,
+                  note: "writes the draft",
+                  tone: "green",
+                }),
+              ],
+            },
+          },
+        ],
+        outcome: "Can a decision model do it",
+        prompt: "The step is",
+        task: "Pick each step. Find the step that a decision model cannot do.",
+      },
+      scene: scene(
+        queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
+        human("you", { at: [5, 1] }),
+        script("sort", {
+          at: [1, 1],
+          label: "Sort",
+          note: "asks one question",
+        }),
+        station("lookup", { at: [2, 1], label: "Find order" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
+        check("check", { at: [4, 1], label: "Check", tone: "green" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          highlight: true,
+          label: "Decision model",
+          note: "only picks",
+        }),
+        tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
+        link("in", "mails", "sort", { label: "mail" }),
+        link("kind", "sort", "decider", {
+          highlight: true,
+          label: "which kind?",
+        }),
+        link("sorted", "decider", "sort", { label: "kind" }),
+        link("first", "sort", "lookup"),
+        link("look", "lookup", "orders", { label: "runs" }),
+        link("found", "orders", "lookup", { label: "result" }),
+        link("second", "lookup", "draft"),
+        link("write", "draft", "model", { label: "one call" }),
+        link("drafted", "model", "draft", { label: "draft" }),
+        link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
+        link("passed", "check", "you", { label: "draft" }),
+        flow(
+          hop("in"),
+          hop("kind", "which kind?"),
+          hop("sorted", "question"),
+          hop("first"),
+          hop("look", "find"),
+          hop("found", "order"),
+          hop("second"),
+          hop("write", "write"),
+          hop("drafted", "draft"),
+          hop("out", "draft"),
+          hop("passed", "draft")
+        )
       ),
     },
     {
@@ -539,7 +749,7 @@ export default defineLesson({
             reading: "a router",
             scene: {
               put: [
-                station("sort", {
+                script("sort", {
                   at: [1, 1],
                   highlight: true,
                   label: "Sort",
@@ -555,17 +765,17 @@ export default defineLesson({
             reading: "parallel calls",
             scene: {
               put: [
-                station("sort", { at: [1, 1], label: "Sort" }),
+                script("sort", { at: [1, 1], label: "Sort" }),
                 station("complaints", { at: [1, 2], label: "Complaints" }),
                 link("route", "sort", "complaints", { label: "complaint" }),
-                station("review-one", {
+                script("review-one", {
                   at: [4, 0],
                   highlight: true,
                   label: "Review",
                   note: "same time",
                 }),
-                station("review-two", {
-                  at: [4, 2],
+                script("review-two", {
+                  at: [3, 2],
                   highlight: true,
                   label: "Review",
                   note: "same time",
@@ -583,20 +793,25 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", { at: [1, 1], highlight: true, label: "Sort" }),
+        script("sort", { at: [1, 1], highlight: true, label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", {
           at: [1, 2],
           highlight: true,
           label: "Complaints",
         }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          label: "Decision model",
+          note: "only picks",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
-        link("kind", "sort", "model", { label: "one call" }),
-        link("sorted", "model", "sort", { label: "kind" }),
+        link("kind", "sort", "decider", { label: "which kind?" }),
+        link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", {
           highlight: true,
@@ -608,6 +823,7 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" })
       ),
     },
@@ -640,7 +856,7 @@ export default defineLesson({
           {
             from: 1,
             put: [
-              station("draft", {
+              script("draft", {
                 at: [3, 1],
                 label: "Draft",
                 note: "written once",
@@ -665,7 +881,7 @@ export default defineLesson({
           {
             from: 4,
             put: [
-              station("draft", {
+              script("draft", {
                 at: [3, 1],
                 label: "Draft",
                 note: "written again",
@@ -691,9 +907,9 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", { at: [1, 1], label: "Sort" }),
+        script("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { note: "written again", at: [3, 1], label: "Draft" }),
+        script("draft", { note: "written again", at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", {
           at: [4, 1],
@@ -707,11 +923,16 @@ export default defineLesson({
           label: "Judge",
           note: "or write again",
         }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          label: "Decision model",
+          note: "only picks",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
-        link("kind", "sort", "model", { label: "one call" }),
-        link("sorted", "model", "sort", { label: "kind" }),
+        link("kind", "sort", "decider", { label: "which kind?" }),
+        link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
@@ -720,6 +941,7 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
         link("judged", "check", "judge", { highlight: true, label: "asks" })
       ),
@@ -763,7 +985,7 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", {
+        script("sort", {
           at: [1, 1],
           highlight: true,
           label: "Sort",
@@ -771,15 +993,20 @@ export default defineLesson({
           tone: "red",
         }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          label: "Decision model",
+          note: "only picks",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
-        link("kind", "sort", "model", { label: "one call" }),
-        link("sorted", "model", "sort", { label: "kind" }),
+        link("kind", "sort", "decider", { label: "which kind?" }),
+        link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { highlight: true, label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
@@ -788,6 +1015,7 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
         link("judged", "check", "judge", { label: "asks" }),
         packet("odd", "first", { label: "odd mail", tone: "red" })
@@ -810,7 +1038,7 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", {
+        script("sort", {
           at: [1, 1],
           highlight: true,
           label: "Sort",
@@ -818,15 +1046,23 @@ export default defineLesson({
           tone: "green",
         }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          label: "Decision model",
+          note: "only picks",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
-        link("kind", "sort", "model", { highlight: true, label: "one call" }),
-        link("sorted", "model", "sort", { label: "kind" }),
+        link("kind", "sort", "decider", {
+          highlight: true,
+          label: "which kind?",
+        }),
+        link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
@@ -835,6 +1071,7 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
         link("judged", "check", "judge", { label: "asks" })
       ),
@@ -853,17 +1090,22 @@ export default defineLesson({
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.5 }),
         human("you", { at: [5, 1] }),
-        station("sort", { at: [1, 1], label: "Sort" }),
+        script("sort", { at: [1, 1], label: "Sort" }),
         station("lookup", { at: [2, 1], label: "Find order" }),
-        station("draft", { at: [3, 1], label: "Draft" }),
+        script("draft", { at: [3, 1], label: "Draft" }),
         station("complaints", { at: [1, 2], label: "Complaints" }),
         check("check", { at: [4, 1], label: "Check", tone: "green" }),
         judge("judge", { at: [4, 0], label: "Judge" }),
-        model("model", { at: [2, 0], note: "does a step" }),
+        model("model", { at: [3, 0], note: "does a step" }),
+        decider("decider", {
+          at: [1, 0],
+          label: "Decision model",
+          note: "only picks",
+        }),
         tool("orders", { at: [2, 2], block: "table", label: "Order system" }),
         link("in", "mails", "sort", { label: "mail" }),
-        link("kind", "sort", "model", { label: "one call" }),
-        link("sorted", "model", "sort", { label: "kind" }),
+        link("kind", "sort", "decider", { label: "which kind?" }),
+        link("sorted", "decider", "sort", { label: "kind" }),
         link("first", "sort", "lookup", { label: "question" }),
         link("route", "sort", "complaints", { label: "complaint" }),
         link("look", "lookup", "orders", { label: "runs" }),
@@ -872,6 +1114,7 @@ export default defineLesson({
         link("write", "draft", "model", { label: "one call" }),
         link("drafted", "model", "draft", { label: "draft" }),
         link("out", "draft", "check"),
+        link("redo", "check", "draft", { label: "write again" }),
         link("passed", "check", "you", { label: "draft" }),
         link("judged", "check", "judge", { label: "asks" })
       ),

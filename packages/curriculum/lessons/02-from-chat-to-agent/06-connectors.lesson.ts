@@ -78,8 +78,8 @@ export default defineLesson({
       id: "three-systems-one-agent",
       label: "Three systems, one agent",
       scene: scene(
-        human("you", { at: [1, 1] }),
-        agent("agent", { at: [2, 1], label: "Agent" }),
+        human("you", { at: [2, 1] }),
+        agent("agent", { at: [3, 1], label: "Agent" }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -154,10 +154,10 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [4, 1] }),
+        human("you", { at: [2, 1] }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [5, 1] }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -177,7 +177,7 @@ export default defineLesson({
           note: "your tools",
         }),
         harness("other", {
-          at: [2, 3],
+          at: [1, 3],
           highlight: true,
           label: "Other harness",
           tone: "red",
@@ -254,7 +254,7 @@ export default defineLesson({
             from: 3,
             put: [
               harness("more", {
-                at: [3, 3],
+                at: [0, 3],
                 highlight: true,
                 label: "More harnesses",
                 note: "one more",
@@ -282,7 +282,7 @@ export default defineLesson({
             from: 4,
             put: [
               harness("more", {
-                at: [3, 3],
+                at: [0, 3],
                 highlight: true,
                 label: "More harnesses",
                 note: "two more",
@@ -310,7 +310,7 @@ export default defineLesson({
             from: 5,
             put: [
               harness("more", {
-                at: [3, 3],
+                at: [0, 3],
                 highlight: true,
                 label: "More harnesses",
                 note: "three more",
@@ -338,7 +338,7 @@ export default defineLesson({
             from: 6,
             put: [
               harness("more", {
-                at: [3, 3],
+                at: [0, 3],
                 highlight: true,
                 label: "More harnesses",
                 note: "four more",
@@ -391,14 +391,14 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [1, 1] }),
+        human("you", { at: [2, 1] }),
         harness("harness", {
           note: "same three",
-          at: [2, 1],
+          at: [3, 1],
           label: "Harness",
         }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [4, 1] }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.1 }),
+        model("model", { at: [5, 1] }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -420,7 +420,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
@@ -482,7 +482,7 @@ export default defineLesson({
             reading: "the connector",
             scene: {
               put: [
-                harness("harness", { at: [2, 1], label: "Harness" }),
+                harness("harness", { at: [3, 1], label: "Harness" }),
                 tool("calendar", {
                   at: [1, 2],
                   block: "calendar",
@@ -501,7 +501,7 @@ export default defineLesson({
             scene: {
               put: [
                 harness("harness", {
-                  at: [2, 1],
+                  at: [3, 1],
                   highlight: true,
                   label: "Harness",
                   note: "fills the context",
@@ -516,7 +516,7 @@ export default defineLesson({
             reading: "the connector",
             scene: {
               put: [
-                harness("harness", { at: [2, 1], label: "Harness" }),
+                harness("harness", { at: [3, 1], label: "Harness" }),
                 tool("calendar", {
                   at: [1, 2],
                   block: "calendar",
@@ -536,9 +536,9 @@ export default defineLesson({
             reading: "the model",
             scene: {
               put: [
-                harness("harness", { at: [2, 1], label: "Harness" }),
+                harness("harness", { at: [3, 1], label: "Harness" }),
                 model("model", {
-                  at: [4, 1],
+                  at: [5, 1],
                   highlight: true,
                   note: "only asks",
                 }),
@@ -559,19 +559,19 @@ export default defineLesson({
         task: "Pick each action. Find the one action that the model does.",
       },
       scene: scene(
-        human("you", { at: [1, 1] }),
+        human("you", { at: [2, 1] }),
         harness("harness", {
-          at: [2, 1],
+          at: [3, 1],
           highlight: true,
           label: "Harness",
         }),
         contextWindow("input", {
           note: "tool lists",
-          at: [3, 1],
+          at: [4, 1],
           label: "Context",
           level: 0.4,
         }),
-        model("model", { at: [4, 1] }),
+        model("model", { at: [5, 1] }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -590,7 +590,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", {
@@ -648,10 +648,10 @@ export default defineLesson({
       id: "what-a-connector-brings",
       label: "What a connector brings",
       scene: scene(
-        human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.4 }),
-        model("model", { at: [4, 1] }),
+        human("you", { at: [2, 1] }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.4 }),
+        model("model", { at: [5, 1] }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -673,7 +673,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -752,7 +752,7 @@ export default defineLesson({
             scene: {
               put: [
                 model("model", {
-                  at: [4, 1],
+                  at: [5, 1],
                   highlight: true,
                   note: "no calendar",
                   tone: "red",
@@ -776,14 +776,14 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [3, 1],
+                  at: [4, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.25,
                   note: "twenty tools",
                   tone: "green",
                 }),
-                model("model", { at: [4, 1], note: "picks well" }),
+                model("model", { at: [5, 1], note: "picks well" }),
                 packet("lists", "call", { label: "one list", tone: "green" }),
               ],
             },
@@ -795,7 +795,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [3, 1],
+                  at: [4, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.5,
@@ -813,7 +813,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [3, 1],
+                  at: [4, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.5,
@@ -833,17 +833,17 @@ export default defineLesson({
         task: "The numbers are an example. Your task needs only the calendar. Find the fewest descriptions with which the task can still run.",
       },
       scene: scene(
-        human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
+        human("you", { at: [2, 1] }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
         contextWindow("input", {
-          at: [3, 1],
+          at: [4, 1],
           highlight: true,
           label: "Context",
           level: 0.7,
           note: "sixty tools",
           tone: "red",
         }),
-        model("model", { at: [4, 1], note: "which one?" }),
+        model("model", { at: [5, 1], note: "which one?" }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -862,7 +862,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -937,10 +937,10 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
-        model("model", { at: [4, 1], note: "follows it?" }),
+        human("you", { at: [2, 1] }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [5, 1], note: "follows it?" }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -961,7 +961,7 @@ export default defineLesson({
           note: "whose code?",
           tone: "red",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -1012,10 +1012,10 @@ export default defineLesson({
       id: "connected-is-not-agreed",
       label: "Connected is not agreed",
       scene: scene(
-        human("you", { at: [1, 1], note: "which number?" }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
-        model("model", { at: [4, 1], note: "picks one" }),
+        human("you", { at: [2, 1], note: "which number?" }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [5, 1], note: "picks one" }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -1038,7 +1038,7 @@ export default defineLesson({
           note: "accepted tasks",
           tone: "amber",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { highlight: true, label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),
@@ -1085,10 +1085,10 @@ export default defineLesson({
       id: "recap",
       label: "What to keep",
       scene: scene(
-        human("you", { at: [1, 1] }),
-        harness("harness", { at: [2, 1], label: "Harness" }),
-        contextWindow("input", { at: [3, 1], label: "Context", level: 0.7 }),
-        model("model", { at: [4, 1] }),
+        human("you", { at: [2, 1] }),
+        harness("harness", { at: [3, 1], label: "Harness" }),
+        contextWindow("input", { at: [4, 1], label: "Context", level: 0.7 }),
+        model("model", { at: [5, 1] }),
         tool("calendar", {
           at: [1, 2],
           block: "calendar",
@@ -1107,7 +1107,7 @@ export default defineLesson({
           label: "Files",
           note: "connector",
         }),
-        harness("other", { at: [2, 3], label: "Other harness" }),
+        harness("other", { at: [1, 3], label: "Other harness" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", { label: "uses" }),

@@ -514,7 +514,7 @@ export default defineLesson({
       },
       scene: scene(
         instructions("rules", {
-          at: [1, 0],
+          at: [3, 0],
           highlight: true,
           label: "When to ask",
           note: "three rules",
@@ -687,7 +687,7 @@ export default defineLesson({
         task: "The numbers are an example. For each kind of task, the team counts how many of ten past results were right. The agent acts alone only on a kind with a record at or above the dial. A wrong action costs much more time than a question. Find the cheapest setting.",
       },
       scene: scene(
-        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        instructions("rules", { at: [3, 0], label: "When to ask" }),
         queue("tasks", {
           at: [1, 1],
           label: "Task graph",
@@ -911,7 +911,7 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        instructions("rules", { at: [3, 0], label: "When to ask" }),
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
         repository("state", { at: [1, 2], label: "Saved state" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
@@ -972,7 +972,7 @@ export default defineLesson({
       id: "recap",
       label: "What to keep",
       scene: scene(
-        instructions("rules", { at: [1, 0], label: "When to ask" }),
+        instructions("rules", { at: [3, 0], label: "When to ask" }),
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
         repository("state", { at: [1, 2], label: "Saved state" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),

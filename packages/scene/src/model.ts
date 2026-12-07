@@ -21,6 +21,7 @@ export type Block =
   | "console"
   | "controls"
   | "core"
+  | "decider"
   | "crew"
   | "drum"
   | "envelope"

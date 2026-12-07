@@ -187,7 +187,7 @@ export default defineLesson({
         repository("repo", { at: [2, 1], label: "Repository" }),
         check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           highlight: true,
           label: "Scenarios",
@@ -240,7 +240,7 @@ export default defineLesson({
         repository("repo", { at: [2, 1], label: "Repository" }),
         check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           label: "Scenarios",
         }),
@@ -366,7 +366,7 @@ export default defineLesson({
         repository("repo", { at: [2, 1], label: "Repository" }),
         check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           label: "Scenarios",
         }),
@@ -497,7 +497,7 @@ export default defineLesson({
         repository("repo", { at: [2, 1], label: "Repository" }),
         check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           label: "Scenarios",
         }),
@@ -586,7 +586,7 @@ export default defineLesson({
         }),
         check("tests", { at: [3, 1], label: "Its own checks" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           highlight: true,
           label: "Known answers",
@@ -626,7 +626,7 @@ export default defineLesson({
         repository("repo", { at: [2, 1], label: "Repository" }),
         check("tests", { at: [3, 1], label: "Tests pass?" }),
         instructions("scenarios", {
-          at: [3, 0],
+          at: [4, 0],
           block: "checklist",
           label: "Scenarios",
         }),

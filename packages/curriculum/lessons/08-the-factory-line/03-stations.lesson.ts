@@ -229,7 +229,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("fix", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Agent: fix",
                   note: "needs judgment",
@@ -291,7 +291,7 @@ export default defineLesson({
           tone: "green",
         }),
         check("checks", { at: [4, 1], label: "Full checks" }),
-        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
@@ -337,7 +337,7 @@ export default defineLesson({
           note: "passed",
           tone: "green",
         }),
-        agent("fix", { at: [3, 2], label: "Agent: fix", note: "one failure" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix", note: "one failure" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
@@ -421,7 +421,7 @@ export default defineLesson({
           label: "File by number",
           tone: "green",
         }),
-        agent("explain", { at: [3, 2], label: "Agent: explain" }),
+        agent("explain", { at: [2, 2], label: "Agent: explain" }),
         queue("approvals", { at: [4, 1], label: "Approval queue", level: 0.4 }),
         human("approver", { at: [5, 1], label: "Clerk" }),
         link("ticket", "inbox", "match", { label: "invoice" }),
@@ -490,7 +490,7 @@ export default defineLesson({
                 tone: "amber",
               }),
               agent("fix", {
-                at: [3, 2],
+                at: [2, 2],
                 label: "Agent: fix",
                 note: "no second try",
               }),
@@ -507,7 +507,7 @@ export default defineLesson({
                 tone: "amber",
               }),
               agent("fix", {
-                at: [3, 2],
+                at: [2, 2],
                 label: "Agent: fix",
                 note: "no third try",
               }),
@@ -524,7 +524,7 @@ export default defineLesson({
                 tone: "red",
               }),
               agent("fix", {
-                at: [3, 2],
+                at: [2, 2],
                 label: "Agent: fix",
                 note: "tries again",
               }),
@@ -551,7 +551,7 @@ export default defineLesson({
                 tone: "red",
               }),
               agent("fix", {
-                at: [3, 2],
+                at: [2, 2],
                 label: "Agent: fix",
                 note: "tries again",
               }),
@@ -611,7 +611,7 @@ export default defineLesson({
           note: "two rounds, stop",
           tone: "amber",
         }),
-        agent("fix", { at: [3, 2], label: "Agent: fix", note: "no third try" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix", note: "no third try" }),
         human("reviewer", {
           at: [5, 1],
           highlight: true,
@@ -671,7 +671,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 queue("ends", {
-                  at: [5, 2],
+                  at: [4, 2],
                   highlight: false,
                   label: "Not shipped",
                   level: 0.4,
@@ -693,7 +693,7 @@ export default defineLesson({
             scene: {
               put: [
                 queue("ends", {
-                  at: [5, 2],
+                  at: [4, 2],
                   highlight: true,
                   label: "Not shipped",
                   level: 0.4,
@@ -718,7 +718,7 @@ export default defineLesson({
             scene: {
               put: [
                 queue("ends", {
-                  at: [5, 2],
+                  at: [4, 2],
                   highlight: true,
                   label: "Not shipped",
                   level: 0.4,
@@ -736,7 +736,7 @@ export default defineLesson({
             scene: {
               put: [
                 queue("ends", {
-                  at: [5, 2],
+                  at: [4, 2],
                   highlight: true,
                   label: "Not shipped",
                   level: 0.4,
@@ -765,10 +765,10 @@ export default defineLesson({
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
-        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer", note: "success" }),
         queue("ends", {
-          at: [5, 2],
+          at: [4, 2],
           highlight: true,
           label: "Not shipped",
           level: 0.4,
@@ -848,7 +848,7 @@ export default defineLesson({
           note: "back pressure",
           tone: "green",
         }),
-        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix" }),
         human("reviewer", {
           at: [5, 1],
           highlight: true,
@@ -856,7 +856,7 @@ export default defineLesson({
           note: "same time per review",
           tone: "amber",
         }),
-        queue("ends", { at: [5, 2], label: "Not shipped", level: 0.4 }),
+        queue("ends", { at: [4, 2], label: "Not shipped", level: 0.4 }),
         link("ticket", "tracker", "write", {
           highlight: true,
           label: "ticket",
@@ -930,10 +930,10 @@ export default defineLesson({
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
-        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("ends", {
-          at: [5, 2],
+          at: [4, 2],
           highlight: true,
           label: "Not shipped",
           level: 0.6,
@@ -973,9 +973,9 @@ export default defineLesson({
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
-        agent("fix", { at: [3, 2], label: "Agent: fix" }),
+        agent("fix", { at: [2, 2], label: "Agent: fix" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
-        queue("ends", { at: [5, 2], label: "Not shipped", level: 0.4 }),
+        queue("ends", { at: [4, 2], label: "Not shipped", level: 0.4 }),
         link("ticket", "tracker", "write", { label: "ticket" }),
         link("reads", "input", "write", { label: "reads" }),
         link("writes", "write", "input", { label: "writes" }),

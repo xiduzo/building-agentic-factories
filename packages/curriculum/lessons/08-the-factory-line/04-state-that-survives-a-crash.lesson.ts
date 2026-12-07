@@ -9,7 +9,7 @@ import {
   packet,
   queue,
   repository,
-  system,
+  station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -679,9 +679,8 @@ export default defineLesson({
             reading: "paid once: the second try finds the number",
             scene: {
               put: [
-                system("bank", {
+                station("bank", {
                   at: [4, 1],
-                  block: "filebox",
                   highlight: true,
                   label: "Payment step",
                   note: "already paid",
@@ -730,9 +729,8 @@ export default defineLesson({
           note: "entry missing",
           tone: "amber",
         }),
-        system("bank", {
+        station("bank", {
           at: [4, 1],
-          block: "filebox",
           highlight: true,
           label: "Payment step",
           note: "knows the number",
@@ -808,13 +806,12 @@ export default defineLesson({
           tone: "amber",
         }),
         human("approver", {
-          at: [3, 0],
+          at: [4, 0],
           label: "Approver",
           note: "one payment, once",
         }),
-        system("bank", {
+        station("bank", {
           at: [4, 1],
-          block: "filebox",
           highlight: true,
           label: "Payment step",
           note: "no answer in time",

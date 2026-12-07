@@ -305,7 +305,7 @@ export default defineLesson({
           tone: "red",
         }),
         tool("orders", { at: [1, 1], label: "Order lookup" }),
-        tool("policy", { at: [3, 1], label: "Policy lookup" }),
+        tool("policy", { at: [1, 2], label: "Policy lookup" }),
         instructions("record", {
           at: [2, 1],
           block: "sheets",

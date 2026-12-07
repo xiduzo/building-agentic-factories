@@ -99,7 +99,7 @@ export default defineLesson({
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
         guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
-          at: [2, 2],
+          at: [2, 0],
           highlight: true,
           label: "Reset part",
         }),
@@ -167,7 +167,7 @@ export default defineLesson({
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
         guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
-          at: [2, 2],
+          at: [2, 0],
           highlight: true,
           label: "Reset part",
           note: "a guess",
@@ -247,7 +247,7 @@ export default defineLesson({
         sandbox("box", { at: [1, 2], label: "Sandbox" }),
         guardrail("limit", { at: [1, 0], label: "Spending limit" }),
         station("reset", {
-          at: [2, 2],
+          at: [2, 0],
           highlight: true,
           label: "Reset part",
           note: "no load now",
@@ -620,7 +620,7 @@ export default defineLesson({
             scene: {
               put: [
                 station("reset", {
-                  at: [2, 2],
+                  at: [2, 0],
                   label: "Reset part",
                   note: "stale",
                   tone: "amber",

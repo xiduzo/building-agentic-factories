@@ -93,7 +93,7 @@ export default defineLesson({
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           highlight: true,
           label: "Library",
@@ -159,7 +159,7 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1], note: "misses it" }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           highlight: true,
           label: "Library",
@@ -201,12 +201,12 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1] }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
         }),
         repository("index", {
-          at: [3, 2],
+          at: [1, 3],
           block: "ledger",
           highlight: true,
           label: "Index",
@@ -264,7 +264,7 @@ export default defineLesson({
                 }),
                 model("model", { at: [3, 1], note: "right rule" }),
                 repository("index", {
-                  at: [3, 2],
+                  at: [1, 3],
                   block: "ledger",
                   highlight: true,
                   label: "Index",
@@ -286,7 +286,7 @@ export default defineLesson({
               put: [
                 model("model", { at: [3, 1], note: "no number" }),
                 repository("index", {
-                  at: [3, 2],
+                  at: [1, 3],
                   block: "ledger",
                   highlight: true,
                   label: "Index",
@@ -351,13 +351,13 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1], note: "old rule" }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
           note: "changed Monday",
         }),
         repository("index", {
-          at: [3, 2],
+          at: [1, 3],
           block: "ledger",
           highlight: true,
           label: "Index",
@@ -426,18 +426,18 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { at: [3, 1], note: "picks the files" }),
         tool("tools", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Search tools",
           tone: "green",
         }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           highlight: true,
           label: "Library",
         }),
-        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        repository("index", { at: [1, 3], block: "ledger", label: "Index" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
@@ -532,17 +532,17 @@ export default defineLesson({
           tone: "red",
         }),
         tool("tools", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Search tools",
           tone: "red",
         }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
         }),
-        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        repository("index", { at: [1, 3], block: "ledger", label: "Index" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { highlight: true, label: "call" }),
@@ -632,21 +632,21 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.2 }),
         model("model", { at: [3, 1], note: "answers early" }),
         tool("tools", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Search tools",
           note: "stops at one",
           tone: "red",
         }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           highlight: true,
           label: "Library",
           note: "memo unread",
           tone: "red",
         }),
-        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        repository("index", { at: [1, 3], block: "ledger", label: "Index" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
@@ -736,7 +736,7 @@ export default defineLesson({
               put: [
                 model("model", { at: [3, 1], note: "uses it often" }),
                 tool("tools", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Search tools",
                   note: "always loaded",
@@ -808,13 +808,13 @@ export default defineLesson({
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.15 }),
         model("model", { note: "searches", at: [3, 1] }),
-        tool("tools", { at: [1, 2], label: "Search tools" }),
+        tool("tools", { at: [0, 2], label: "Search tools" }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
         }),
-        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        repository("index", { at: [1, 3], block: "ledger", label: "Index" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("load", "file", "harness", { label: "loads" }),
         link("call", "harness", "input", { label: "call" }),
@@ -911,7 +911,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("index", {
-                  at: [3, 2],
+                  at: [1, 3],
                   block: "ledger",
                   highlight: true,
                   label: "Index",
@@ -942,7 +942,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("index", {
-                  at: [3, 2],
+                  at: [1, 3],
                   block: "ledger",
                   label: "Index",
                   note: "soon stale",
@@ -1005,18 +1005,18 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1] }),
         tool("tools", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Search tools",
           tone: "green",
         }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
         }),
         repository("index", {
-          at: [3, 2],
+          at: [1, 3],
           block: "ledger",
           highlight: true,
           label: "Index",
@@ -1077,13 +1077,13 @@ export default defineLesson({
           block: "filebox",
           label: "Tool shelf",
         }),
-        tool("tools", { at: [1, 2], label: "Search tools" }),
+        tool("tools", { at: [0, 2], label: "Search tools" }),
         repository("library", {
-          at: [2, 2],
+          at: [0, 3],
           block: "filebox",
           label: "Library",
         }),
-        repository("index", { at: [3, 2], block: "ledger", label: "Index" }),
+        repository("index", { at: [1, 3], block: "ledger", label: "Index" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("load", "file", "agent", { label: "loads" }),
         link("find", "agent", "shelf", { label: "searches" }),

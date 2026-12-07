@@ -108,7 +108,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], highlight: true, label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wa", { at: [4, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
         check("check", { at: [4, 1], label: "Site check" }),
@@ -174,7 +174,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner", note: "knows more" }),
-        agent("wa", { at: [3, 0], label: "Worker", note: "guesses" }),
+        agent("wa", { at: [4, 0], label: "Worker", note: "guesses" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "guesses" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "has a doubt" }),
         check("check", { at: [4, 1], label: "Site check" }),
@@ -328,7 +328,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wa", { at: [4, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
         check("check", { at: [4, 1], label: "Site check" }),
@@ -396,13 +396,13 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner", note: "trusts it" }),
         instructions("notes", {
-          at: [2, 0],
+          at: [2, 3],
           highlight: true,
           label: "Shared notes",
           note: "a guess, unmarked",
           tone: "red",
         }),
-        agent("wa", { at: [3, 0], label: "Worker", note: "guesses" }),
+        agent("wa", { at: [4, 0], label: "Worker", note: "guesses" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "reads it" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "reads it" }),
         check("check", { at: [4, 1], label: "Site check" }),
@@ -470,7 +470,7 @@ export default defineLesson({
                 tone: "green",
               }),
               agent("wa", {
-                at: [3, 0],
+                at: [4, 0],
                 label: "Worker",
                 note: "fixes header",
               }),
@@ -609,7 +609,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker", note: "fixes header" }),
+        agent("wa", { at: [4, 0], label: "Worker", note: "fixes header" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "fixes header" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "fixes header" }),
         check("check", {
@@ -659,7 +659,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker", note: "own page" }),
+        agent("wa", { at: [4, 0], label: "Worker", note: "own page" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "own page" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "the header" }),
         check("check", { at: [4, 1], label: "Site check", tone: "green" }),
@@ -707,7 +707,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wa", { at: [4, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
         instructions("contract", {
@@ -904,7 +904,7 @@ export default defineLesson({
           note: "a wrong plan",
           tone: "red",
         }),
-        agent("wa", { at: [3, 0], label: "Worker", note: "follows it" }),
+        agent("wa", { at: [4, 0], label: "Worker", note: "follows it" }),
         agent("wb", { at: [3, 1], label: "Worker", note: "follows it" }),
         agent("wc", { at: [3, 2], label: "Worker", note: "follows it" }),
         instructions("contract", { at: [4, 2], label: "Contract" }),
@@ -946,7 +946,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("planner", { at: [1, 1], label: "Planner" }),
-        agent("wa", { at: [3, 0], label: "Worker" }),
+        agent("wa", { at: [4, 0], label: "Worker" }),
         agent("wb", { at: [3, 1], label: "Worker" }),
         agent("wc", { at: [3, 2], label: "Worker" }),
         instructions("contract", { at: [4, 2], label: "Contract" }),

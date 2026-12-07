@@ -84,7 +84,7 @@ export default defineLesson({
         agent("checker", { at: [2, 1], label: "Approver agent" }),
         repository("main", { at: [3, 1], label: "Payment run" }),
         human("auditor", {
-          at: [4, 1],
+          at: [3, 0],
           highlight: true,
           label: "Auditor",
           note: "who approved?",
@@ -152,7 +152,7 @@ export default defineLesson({
           tone: "red",
         }),
         repository("main", { at: [3, 1], label: "Payment run" }),
-        human("auditor", { at: [4, 1], label: "Auditor", note: "nobody?" }),
+        human("auditor", { at: [3, 0], label: "Auditor", note: "nobody?" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("hand", "builder", "checker", { label: "draft run" }),
         link("merge", "checker", "main", {
@@ -201,7 +201,7 @@ export default defineLesson({
                   label: "approves",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "one party",
@@ -225,7 +225,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "one party",
@@ -241,7 +241,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("second", {
-                  at: [2, 0],
+                  at: [1, 2],
                   highlight: true,
                   label: "Second person",
                   tone: "green",
@@ -251,7 +251,7 @@ export default defineLesson({
                   label: "approves",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "two parties",
@@ -280,7 +280,7 @@ export default defineLesson({
           note: "same owner",
         }),
         repository("main", { at: [3, 1], label: "Payment run" }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("hand", "builder", "checker", { label: "draft run" }),
         link("merge", "checker", "main", { label: "approves" }),
@@ -312,13 +312,13 @@ export default defineLesson({
         agent("checker", { at: [2, 1], label: "Approver agent" }),
         repository("main", { at: [3, 1], label: "Payment run" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           highlight: true,
           label: "Audit trail",
           tone: "green",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("hand", "builder", "checker", { label: "draft run" }),
         link("merge", "checker", "main", { label: "approves" }),
@@ -365,7 +365,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("trail", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "ledger",
                   highlight: true,
                   label: "Audit trail",
@@ -373,7 +373,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "cannot follow",
@@ -388,7 +388,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("trail", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "ledger",
                   highlight: true,
                   label: "Audit trail",
@@ -396,7 +396,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "cannot follow",
@@ -411,7 +411,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("trail", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "ledger",
                   highlight: true,
                   label: "Audit trail",
@@ -419,7 +419,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "cannot follow",
@@ -434,7 +434,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("trail", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "ledger",
                   highlight: true,
                   label: "Audit trail",
@@ -442,7 +442,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "cannot follow",
@@ -457,7 +457,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "can follow",
@@ -485,14 +485,14 @@ export default defineLesson({
         }),
         repository("main", { at: [3, 1], label: "Payment run" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           highlight: true,
           label: "Audit trail",
           note: "steps, versions",
           tone: "green",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor", note: "can follow" }),
+        human("auditor", { at: [3, 0], label: "Auditor", note: "can follow" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("hand", "builder", "checker", { label: "draft run" }),
         link("merge", "checker", "main", { label: "approves" }),
@@ -538,7 +538,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "has an answer",
@@ -554,7 +554,7 @@ export default defineLesson({
               put: [
                 packet("orphan", "merge", { label: "no owner", tone: "red" }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "half an answer",
@@ -575,7 +575,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "half an answer",
@@ -597,7 +597,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 human("auditor", {
-                  at: [4, 1],
+                  at: [3, 0],
                   highlight: true,
                   label: "Auditor",
                   note: "no answer",
@@ -636,19 +636,19 @@ export default defineLesson({
         agent("builder", { at: [1, 1], label: "Payment agent" }),
         agent("checker", { at: [2, 1], label: "Approver agent" }),
         human("owner", {
-          at: [2, 0],
+          at: [1, 2],
           highlight: true,
           label: "Controller",
           tone: "green",
         }),
         repository("main", { at: [3, 1], label: "Payment run" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           label: "Audit trail",
         }),
         human("auditor", {
-          at: [4, 1],
+          at: [3, 0],
           label: "Auditor",
           note: "has an answer",
         }),
@@ -699,7 +699,7 @@ export default defineLesson({
         agent("builder", { at: [1, 1], label: "Builder" }),
         agent("checker", { at: [2, 1], label: "Reviewer agent" }),
         human("owner", {
-          at: [2, 0],
+          at: [1, 2],
           highlight: true,
           label: "Named owner",
           note: "cannot explain it",
@@ -713,11 +713,11 @@ export default defineLesson({
           tone: "red",
         }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           label: "Audit trail",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("hand", "builder", "checker", { label: "change" }),
         link("merge", "checker", "main", { dashed: true, label: "low risk" }),
@@ -762,7 +762,7 @@ export default defineLesson({
                   label: "explains",
                 }),
                 human("owner", {
-                  at: [2, 0],
+                  at: [1, 2],
                   label: "Named owner",
                   note: "skips it",
                   tone: "red",
@@ -784,7 +784,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("owner", {
-                  at: [2, 0],
+                  at: [1, 2],
                   highlight: true,
                   label: "Named owner",
                   note: "reads the intent",
@@ -811,18 +811,18 @@ export default defineLesson({
         agent("builder", { at: [1, 1], label: "Builder" }),
         agent("checker", { at: [2, 1], label: "Reviewer agent" }),
         human("owner", {
-          at: [2, 0],
+          at: [1, 2],
           highlight: true,
           label: "Named owner",
           note: "reads the intent",
         }),
         repository("main", { at: [3, 1], label: "Main code" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           label: "Audit trail",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("explain", "builder", "owner", {
           highlight: true,
@@ -889,18 +889,18 @@ export default defineLesson({
         }),
         agent("checker", { at: [2, 1], label: "Reviewer agent" }),
         human("owner", {
-          at: [2, 0],
+          at: [1, 2],
           highlight: true,
           label: "Named owner",
           note: "decides each choice",
         }),
         repository("main", { at: [3, 1], label: "Main code" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           label: "Audit trail",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("explain", "builder", "owner", {
           highlight: true,
@@ -930,14 +930,14 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.5 }),
         agent("builder", { at: [1, 1], label: "Builder" }),
         agent("checker", { at: [2, 1], label: "Reviewer agent" }),
-        human("owner", { at: [2, 0], label: "Named owner" }),
+        human("owner", { at: [1, 2], label: "Named owner" }),
         repository("main", { at: [3, 1], label: "Main code" }),
         repository("trail", {
-          at: [2, 2],
+          at: [2, 0],
           block: "ledger",
           label: "Audit trail",
         }),
-        human("auditor", { at: [4, 1], label: "Auditor" }),
+        human("auditor", { at: [3, 0], label: "Auditor" }),
         link("take", "tickets", "builder", { label: "takes" }),
         link("explain", "builder", "owner", { label: "explains" }),
         link("hand", "builder", "checker", { label: "change" }),

@@ -80,6 +80,20 @@ export const model = nodeKind({
   tone: "violet",
 });
 /**
+ * A decision model: a model that only picks. It reads a text and questions
+ * with fixed answers, and returns one answer and a probability for each.
+ * It writes no text and calls no tool. It has no settings of a call, so
+ * its block is the sealed block with a tick on its lid, not a star.
+ */
+export const decider = nodeKind({
+  block: "decider",
+  glyph: "M12 3l9 9l-9 9l-9-9zM8 12l3 3l5-6",
+  label: "Decision model",
+  name: "decider",
+  shape: "diamond",
+  tone: "violet",
+});
+/**
  * A program a person uses that calls a model: a chat app. It holds no loop
  * and no tools; a program that does is a harness.
  */
@@ -105,11 +119,13 @@ export const harness = nodeKind({
   tone: "blue",
 });
 /**
- * Plain code that decides a step without a model: a schedule, an
- * orchestrator, the scripts of a factory.
+ * Plain code: it runs the same way every time, and no model chooses what
+ * it does. A rule, a router, a schedule, an orchestrator, a step of a
+ * workflow. A step that needs a model has a link to that model. It is
+ * drawn as the machine, as a station is: all plain code has one block.
  */
 export const script = nodeKind({
-  block: "terminal",
+  block: "machine",
   glyph: "M4 5h16v14H4zM7 10l3 2l-3 2M12 15h5",
   label: "Script",
   name: "script",
@@ -161,7 +177,7 @@ export const queue = nodeKind({
   shape: "stack",
   tone: "neutral",
 });
-/** A fixed step of a factory line. */
+/** A fixed step of a factory line: plain code that calls no model. */
 export const station = nodeKind({
   block: "machine",
   glyph: "M4 19h16M6 19V10l4 3v-3l4 3V6h4v13",

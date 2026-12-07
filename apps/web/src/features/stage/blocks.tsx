@@ -158,6 +158,9 @@ const figure = (
 /** The four-pointed star of the model, from the kit's glyph. */
 const STAR = "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z";
 
+/** The tick on the lid of a decision model, in a box of 24 by 24. */
+const TICK = "M5 12.5l4.5 4.5L19 7.5";
+
 /** The loop on the plate under an agent's model, in a box of 62 by 62. */
 const LOOP =
   "M31 7A24 24 0 0 1 55 31M51 27l4 4l4-4M31 55A24 24 0 0 1 7 31M3 35l4-4l4 4";
@@ -663,6 +666,31 @@ const BLOCKS: Readonly<Record<Block, Draw>> = {
         top: (
           <g transform="translate(14 14) scale(1.5)">
             <g className="fig-turn fig-slow">{stroke(STAR, "fig-cut")}</g>
+          </g>
+        ),
+      },
+      "solid"
+    ),
+  ],
+
+  // A decision model: the sealed block with a black lid, and a tick on
+  // the lid where a language model has its star. It only picks.
+  decider: (site) => [
+    box(
+      site,
+      64,
+      64,
+      58,
+      {},
+      {
+        front: [
+          rules(0, 10, 64, 1, 0, "ik-line"),
+          area(22, 30, 20, 4, "ik-well"),
+        ],
+        side: rules(0, 10, 64, 1, 0, "ik-line"),
+        top: (
+          <g transform="translate(14 14) scale(1.5)">
+            {moving("fig-draw", "tick", stroke(TICK, "fig-cut"))}
           </g>
         ),
       },

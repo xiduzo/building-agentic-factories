@@ -94,7 +94,7 @@ export default defineLesson({
           label: "Create event",
         }),
         tool("change", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           label: "Change event",
         }),
@@ -172,7 +172,7 @@ export default defineLesson({
           tone: "red",
         }),
         tool("change", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           label: "Change event",
         }),
@@ -243,7 +243,7 @@ export default defineLesson({
           label: "Create event",
         }),
         tool("change", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           highlight: true,
           label: "Change event",
@@ -345,7 +345,7 @@ export default defineLesson({
                   label: "Create event",
                 }),
                 tool("change", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "calendar",
                   label: "Change event",
                 }),
@@ -420,7 +420,7 @@ export default defineLesson({
           label: "Schedule meeting",
         }),
         tool("move", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           highlight: true,
           label: "Move meeting",
@@ -477,7 +477,7 @@ export default defineLesson({
           block: "calendar",
           label: "Schedule meeting",
         }),
-        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { highlight: true, label: "call" }),
@@ -549,7 +549,7 @@ export default defineLesson({
           label: "Schedule meeting",
         }),
         tool("move", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           highlight: true,
           label: "Move meeting",
@@ -614,7 +614,7 @@ export default defineLesson({
           label: "Schedule meeting",
         }),
         tool("move", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           highlight: true,
           label: "Move meeting",
@@ -676,7 +676,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("move", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "calendar",
                   highlight: true,
                   label: "Move meeting",
@@ -702,7 +702,7 @@ export default defineLesson({
                   tone: "amber",
                 }),
                 tool("move", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "calendar",
                   highlight: true,
                   label: "Move meeting",
@@ -753,7 +753,7 @@ export default defineLesson({
           note: "fixed choices",
         }),
         tool("move", {
-          at: [2, 2],
+          at: [2, 0],
           block: "calendar",
           highlight: true,
           label: "Move meeting",
@@ -867,7 +867,7 @@ export default defineLesson({
                   label: "Create event",
                 }),
                 tool("change", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "calendar",
                   label: "Change event",
                 }),
@@ -908,7 +908,7 @@ export default defineLesson({
           block: "calendar",
           label: "Schedule meeting",
         }),
-        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "harness", { highlight: true, label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("call", "harness", "input", { label: "call" }),
@@ -949,7 +949,7 @@ export default defineLesson({
           block: "calendar",
           label: "Schedule meeting",
         }),
-        tool("move", { at: [2, 2], block: "calendar", label: "Move meeting" }),
+        tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("runmove", "agent", "move", { label: "runs" }),

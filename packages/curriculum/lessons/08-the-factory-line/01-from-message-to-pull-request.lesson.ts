@@ -91,7 +91,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
-        human("engineer", { at: [2, 2], label: "Engineer" }),
+        human("engineer", { at: [1, 2], label: "Engineer" }),
         machine("laptop", { at: [3, 2], label: "Her laptop" }),
         agent("agent", { at: [4, 1] }),
         repository("code", { at: [4, 0], label: "Shared code" }),
@@ -162,7 +162,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("engineer", {
-                  at: [2, 2],
+                  at: [1, 2],
                   label: "Engineer",
                   note: "away",
                 }),
@@ -181,7 +181,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("engineer", {
-                  at: [2, 2],
+                  at: [1, 2],
                   highlight: true,
                   label: "Engineer",
                   note: "watches",
@@ -201,7 +201,7 @@ export default defineLesson({
         human("you", { at: [0, 1], note: "waits" }),
         system("chat", { at: [1, 1], label: "Team chat", note: "two more" }),
         human("engineer", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Engineer",
           note: "may I?",
@@ -284,7 +284,7 @@ export default defineLesson({
                 }),
                 agent("agent", { at: [4, 1], note: "must ask", tone: "amber" }),
                 human("engineer", {
-                  at: [2, 2],
+                  at: [1, 2],
                   label: "Engineer",
                   note: "approves",
                 }),
@@ -299,7 +299,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("customers", {
-                  at: [2, 0],
+                  at: [3, 2],
                   label: "Customer data",
                   tone: "red",
                 }),
@@ -341,7 +341,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
-        human("engineer", { at: [2, 2], label: "Engineer", note: "free" }),
+        human("engineer", { at: [1, 2], label: "Engineer", note: "free" }),
         machine("machine", {
           at: [3, 1],
           highlight: true,
@@ -408,7 +408,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         human("engineer", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Engineer",
           note: "reads, merges",
@@ -502,7 +502,7 @@ export default defineLesson({
           note: "wait, ask or act",
           tone: "green",
         }),
-        human("engineer", { at: [2, 2], label: "Engineer", note: "decides" }),
+        human("engineer", { at: [1, 2], label: "Engineer", note: "decides" }),
         machine("machine", {
           at: [3, 1],
           label: "Fresh machine",
@@ -541,7 +541,7 @@ export default defineLesson({
         human("you", { at: [0, 1], note: "still waits" }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         script("schedule", { at: [1, 0], label: "Schedule" }),
-        human("engineer", { at: [2, 2], label: "Engineer" }),
+        human("engineer", { at: [1, 2], label: "Engineer" }),
         machine("machine", {
           at: [3, 1],
           highlight: true,
@@ -607,9 +607,9 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         script("schedule", { at: [1, 0], label: "Schedule" }),
-        human("engineer", { at: [2, 2], label: "Engineer" }),
+        human("engineer", { at: [1, 2], label: "Engineer" }),
         queue("pool", {
-          at: [2, 0],
+          at: [3, 0],
           highlight: true,
           label: "Warm pool",
           level: 0.6,
@@ -678,7 +678,7 @@ export default defineLesson({
             from: 0,
             put: [
               queue("pool", {
-                at: [2, 0],
+                at: [3, 0],
                 highlight: true,
                 label: "Warm pool",
                 note: "empty",
@@ -698,7 +698,7 @@ export default defineLesson({
             from: 1,
             put: [
               queue("pool", {
-                at: [2, 0],
+                at: [3, 0],
                 highlight: true,
                 label: "Warm pool",
                 note: "too few",
@@ -718,7 +718,7 @@ export default defineLesson({
             from: 3,
             put: [
               queue("pool", {
-                at: [2, 0],
+                at: [3, 0],
                 highlight: true,
                 label: "Warm pool",
                 note: "just enough",
@@ -744,9 +744,9 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         script("schedule", { at: [1, 0], label: "Schedule" }),
-        human("engineer", { at: [2, 2], label: "Engineer" }),
+        human("engineer", { at: [1, 2], label: "Engineer" }),
         queue("pool", {
-          at: [2, 0],
+          at: [3, 0],
           highlight: true,
           label: "Warm pool",
           level: 0.95,
@@ -794,8 +794,8 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         system("chat", { at: [1, 1], label: "Team chat" }),
         script("schedule", { at: [1, 0], label: "Schedule" }),
-        human("engineer", { at: [2, 2], label: "Engineer" }),
-        queue("pool", { at: [2, 0], label: "Warm pool", level: 0.6 }),
+        human("engineer", { at: [1, 2], label: "Engineer" }),
+        queue("pool", { at: [3, 0], label: "Warm pool", level: 0.6 }),
         machine("machine", {
           at: [3, 1],
           label: "Fresh machine",

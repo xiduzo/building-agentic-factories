@@ -116,7 +116,7 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   from the theme; the web app sets them as CSS variables in `index.css`,
   for light and dark.
 - The package has two layers. `core` knows nodes, links and packets. `kit`
-  holds the drawing vocabulary of this course: model, context window, app,
+  holds the drawing vocabulary of this course: model, decision model, context window, app,
   harness, agent, tool, script, system, machine, human, queue, station,
   check, judge, guardrail, sandbox, repository, instructions, setting. A new lesson uses the kit. A new
   kind of part is a change to the kit, with a spec. A new block is a smaller
@@ -149,8 +149,17 @@ toSvg(frame: Frame, view: View): string              // markup, the same on serv
   it is not `instructions`. Its `level` is where the value stands.
 - **Kinds that look alike stay apart.** An `app` is a program a person uses
   that calls a model, with no loop; a `harness` has the loop. A `script` is
-  plain code that decides a step without a model, such as a router. A `system` is outside the
-  factory: a ticket system, a bank. A `machine` is a computer; a `sandbox`
+  plain code that runs the same way every time, with no model that chooses
+  what it does: a rule, a router, a schedule, a step of a workflow. A
+  `station` is such code as a fixed step of a line, and it calls no model.
+  A `system` is outside the factory: a ticket system, a bank.
+  **Programs have two blocks.** The machine is all plain code, so a
+  `script` and a `station` share it; a step that needs a model has a link
+  to a model. The console is a program a person uses (`app`) or a system
+  outside the factory (`system`). A program that no person uses is never
+  an `app`, and stored data is a `repository`, never a `station`. The
+  terminal block is only the object of a tool that runs commands, and the
+  sign of code on a check. A `machine` is a computer; a `sandbox`
   is a closed place. A `tool` is an action: the stage draws the object it
   acts on, picked out of a small toolbox beside it, and the block it names
   is that object. The harness block is one cabinet of layers,
@@ -186,8 +195,10 @@ once.
   one who decides on it, and the verdict card in front: a script on a
   check, a model on a judge, and the block the part names for anyone else,
   as in `judge("approver", { block: "person" })`), a breaker for
-  a guardrail (its lever trips when it stops an action), a drum for stored state. Every kind has a block of its own, so a reader tells the
-  kinds apart by shape alone. A part names another block when its kind
+  a guardrail (its lever trips when it stops an action), a drum for stored state. A kind has a block of its own, so a reader tells the
+  kinds apart by shape, but for the two pairs that mean the same to a
+  reader: `script` and `station` (the machine), `app` and `system` (the
+  console). A part names another block when its kind
   covers things that look different: `repository("log", { block: "ledger" })`.
   For a tool the named block is the object picked out of its toolbox:
   `tool("cal", { block: "calendar" })`.
@@ -211,6 +222,12 @@ once.
   has its name under the line, the upper one above it. The flat SVG
   drawing does the same. A model that reads the context and writes into
   it has both links: `reads` from the context, `writes` back to it.
+- **No link runs straight up the page.** The figure turns the grid, so two
+  parts the same number of columns and rows apart (`[1, 1]` and `[2, 2]`)
+  stand one above the other. A link between them would run through the
+  name of the lower part and under its messages. A content rule refuses
+  it, in a step, a lever change and a question. Put the part beside its
+  neighbour (`[1, 2]` or `[2, 1]`) or across from it (`[2, 0]`, `[0, 2]`).
 - A block takes its state from its part: `level` fills a tray or a queue, a
   red tone fails a check or closes a guardrail. It names no colour: the state classes (`live`,
   `alarm`) and the tokens in `index.css` colour every block alike.

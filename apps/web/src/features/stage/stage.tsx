@@ -65,13 +65,18 @@ const NOTE_RISE = 9;
 const MARK_RADIUS = 11;
 /** How far the centre of a mark sits above the baseline of the name. */
 const MARK_LIFT = 30;
-const TAG_CHAR = 7.4;
+/** The width of one letter of a tag: the mono face is a wide one. */
+const TAG_CHAR = 8.4;
+/** The room in a tag on each side of its text. */
+const TAG_PAD = 10;
 
 /** What each kind of part is, for the caption when a reader points at it. */
 const KIND_TEXT: Readonly<Record<string, string>> = {
   agent: "a model and the harness that runs it on a task",
   app: "a program a person uses that calls a model",
   check: "code that passes or fails work, the same way every time",
+  decider:
+    "a model that only picks: one answer from a list, with a probability",
   guardrail: "a rule the harness applies before an action",
   harness: "the program that runs a model in a loop, with tools and guardrails",
   human: "a person",
@@ -82,9 +87,9 @@ const KIND_TEXT: Readonly<Record<string, string>> = {
   queue: "work that waits",
   repository: "stored code or stored state",
   sandbox: "a closed place where an agent may act",
-  script: "plain code that decides a step without a model",
+  script: "plain code: it runs the same way every time",
   setting: "a value the sender gives with a call",
-  station: "a fixed step of the line",
+  station: "a fixed step of the line: plain code, no model call",
   system: "a system outside the factory",
   tool: "an action an agent can call",
   window: "everything the model reads in one call",
@@ -492,11 +497,11 @@ function Tag({
       <rect
         className="fig-tag"
         height={19}
-        width={label.length * TAG_CHAR + 14}
+        width={label.length * TAG_CHAR + TAG_PAD * 2}
         x={lx + 14}
         y={ly - 17}
       />
-      <text className="fig-tag-text" x={lx + 21} y={ly - 4}>
+      <text className="fig-tag-text" x={lx + 14 + TAG_PAD} y={ly - 4}>
         {label}
       </text>
     </g>

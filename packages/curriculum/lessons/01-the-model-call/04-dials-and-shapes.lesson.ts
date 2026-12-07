@@ -1,6 +1,5 @@
 import { scene } from "@factories/scene/build";
 import {
-  app,
   contextWindow,
   guardrail,
   human,
@@ -8,6 +7,7 @@ import {
   model,
   packet,
   queue,
+  script,
   setting,
   system,
 } from "@factories/scene/kit";
@@ -81,7 +81,7 @@ export default defineLesson({
   steps: [
     {
       body: [
-        "Your team gets hundreds of customer mails each day. An app sends each mail to a model with three questions. What kind of mail is this? How urgent is it? Which order is it about?",
+        "Your team gets hundreds of customer mails each day. A program sends each mail to a model with three questions. What kind of mail is this? How urgent is it? Which order is it about?",
         {
           at: "tickets",
           text: "No person reads the reply. A program reads it: the ticket system, which files the mail for the correct colleague.",
@@ -94,7 +94,7 @@ export default defineLesson({
       label: "A program reads the reply",
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.3 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1], block: "core" }),
         system("tickets", { at: [1, 2], label: "Ticket system" }),
@@ -134,7 +134,7 @@ export default defineLesson({
           note: "too many",
           tone: "red",
         }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", {
           at: [3, 1],
@@ -196,7 +196,7 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.15 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         setting("effort", {
           at: [3, 0],
@@ -363,7 +363,7 @@ export default defineLesson({
           label: "Mails",
           level: 0.15,
         }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         setting("effort", {
           at: [3, 0],
@@ -432,7 +432,7 @@ export default defineLesson({
             scene: {
               put: [
                 setting("pick", {
-                  at: [2, 0],
+                  at: [4, 1],
                   highlight: true,
                   label: "Model",
                   level: 0.5,
@@ -453,7 +453,7 @@ export default defineLesson({
             scene: {
               put: [
                 setting("pick", {
-                  at: [2, 0],
+                  at: [4, 1],
                   highlight: true,
                   label: "Model",
                   level: 0,
@@ -500,10 +500,10 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         setting("pick", {
-          at: [2, 0],
+          at: [4, 1],
           highlight: true,
           label: "Model",
           level: 1,
@@ -602,7 +602,7 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1] }),
         system("tickets", {
@@ -671,7 +671,7 @@ export default defineLesson({
       },
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1] }),
         guardrail("schema", {
@@ -793,7 +793,7 @@ export default defineLesson({
           label: "Mails",
           level: 0.2,
         }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1] }),
         guardrail("schema", {
@@ -844,7 +844,7 @@ export default defineLesson({
       label: "Give the shape an exit",
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1], note: "points to the line" }),
         guardrail("schema", {
@@ -889,7 +889,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         queue("mails", { at: [0, 1], label: "Mails", level: 0.2 }),
-        app("app", { at: [1, 1], label: "App" }),
+        script("app", { at: [1, 1], label: "Program" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.04 }),
         model("model", { at: [3, 1] }),
         guardrail("schema", {

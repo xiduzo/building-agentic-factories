@@ -268,12 +268,12 @@ export default defineLesson({
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         model("model", { at: [2, 1] }),
         guardrail("guardrail", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Guardrail",
         }),
         tool("mail", {
-          at: [2, 2],
+          at: [1, 2],
           block: "envelope",
           label: "Mail",
           tone: "red",
@@ -317,7 +317,7 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("guardrail", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Guardrail",
                   note: "asks you",
@@ -332,7 +332,7 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("guardrail", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Guardrail",
                   note: "still asks",
@@ -353,7 +353,7 @@ export default defineLesson({
               put: [
                 human("you", { at: [0, 1] }),
                 guardrail("guardrail", {
-                  at: [1, 2],
+                  at: [0, 2],
                   label: "Guardrail",
                   note: "allows",
                   tone: "green",
@@ -380,12 +380,12 @@ export default defineLesson({
         agent("agent", { at: [1, 1], label: "Agent", note: "send it" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         guardrail("guardrail", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Guardrail",
         }),
         tool("mail", {
-          at: [2, 2],
+          at: [1, 2],
           block: "envelope",
           label: "Mail",
           tone: "red",
@@ -436,7 +436,7 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("guardrail", {
-                  at: [1, 2],
+                  at: [0, 2],
                   label: "Guardrail",
                   note: "sees nothing",
                 }),
@@ -450,7 +450,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("form", {
-                  at: [0, 2],
+                  at: [2, 1],
                   block: "page",
                   label: "Web form",
                 }),
@@ -477,12 +477,12 @@ export default defineLesson({
             scene: {
               put: [
                 tool("form", {
-                  at: [0, 2],
+                  at: [2, 1],
                   block: "page",
                   label: "Web form",
                 }),
                 guardrail("guardrail", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Guardrail",
                   note: "checks it",
@@ -535,18 +535,18 @@ export default defineLesson({
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         guardrail("guardrail", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Guardrail",
         }),
         tool("mail", {
-          at: [2, 2],
+          at: [1, 2],
           block: "envelope",
           label: "Mail",
           tone: "red",
         }),
         tool("form", {
-          at: [0, 2],
+          at: [2, 1],
           block: "page",
           highlight: true,
           label: "Web form",
@@ -580,9 +580,9 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        guardrail("guardrail", { at: [1, 2], label: "Guardrail" }),
+        guardrail("guardrail", { at: [0, 2], label: "Guardrail" }),
         tool("mail", {
-          at: [2, 2],
+          at: [1, 2],
           block: "envelope",
           label: "Mail",
           tone: "red",

@@ -419,7 +419,7 @@ export default defineLesson({
               put: [
                 packet("use", "hold", { label: "other job", tone: "red" }),
                 guardrail("narrow", {
-                  at: [2, 0],
+                  at: [1, 2],
                   block: "keycard",
                   highlight: true,
                   label: "Narrow key",
@@ -436,7 +436,7 @@ export default defineLesson({
               put: [
                 packet("use", "hold", { label: "much later", tone: "red" }),
                 guardrail("narrow", {
-                  at: [2, 0],
+                  at: [1, 2],
                   block: "keycard",
                   highlight: true,
                   label: "Narrow key",
@@ -497,7 +497,7 @@ export default defineLesson({
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
         agent("worker", { at: [1, 1], label: "Agent" }),
         guardrail("narrow", {
-          at: [2, 0],
+          at: [1, 2],
           block: "keycard",
           highlight: true,
           label: "Narrow key",
@@ -568,7 +568,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("broad", {
-                  at: [2, 0],
+                  at: [1, 2],
                   block: "keycard",
                   highlight: true,
                   label: "Broad key",
@@ -603,7 +603,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("broad", {
-                  at: [2, 0],
+                  at: [1, 2],
                   block: "keycard",
                   highlight: true,
                   label: "Broad key",
@@ -672,7 +672,7 @@ export default defineLesson({
         instructions("rules", { at: [1, 0], label: "Instruction file" }),
         agent("worker", { at: [1, 1], label: "Agent", note: "stops" }),
         guardrail("narrow", {
-          at: [2, 0],
+          at: [1, 2],
           block: "keycard",
           label: "Narrow key",
           note: "test only",
@@ -728,7 +728,7 @@ export default defineLesson({
           tone: "red",
         }),
         guardrail("narrow", {
-          at: [2, 0],
+          at: [1, 2],
           block: "keycard",
           label: "Narrow key",
         }),
@@ -903,7 +903,7 @@ export default defineLesson({
           note: "reviewed",
         }),
         guardrail("narrow", {
-          at: [2, 0],
+          at: [1, 2],
           block: "keycard",
           label: "Narrow key",
         }),

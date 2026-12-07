@@ -116,6 +116,21 @@ One pass of the loop: one call, and the tool results that follow it. In
 a chat, one message and the reply to it.
 _Avoid_: round, iteration, step (a step is one action in a task)
 
+**Decision model**:
+A model that only picks. It reads a text and questions with fixed
+answers, and for each question it returns one answer and a probability.
+It writes no text and calls no tool. The answer always fits the list,
+but it can be wrong.
+_Avoid_: classifier (a classifier is trained for one question),
+"language model" for a decision model, a product name
+
+**Workflow**:
+A program that fixes the order of the steps of a job. It calls a model
+for the steps that need one. The model does the work in a step and
+never chooses the next step.
+_Avoid_: pipeline, "agent" for a workflow, chain (a chain is one shape
+of a workflow)
+
 **Tool**:
 An action that the harness can do when the model asks for it: read a
 file, send a mail, search. The model writes the request. The harness

@@ -199,12 +199,12 @@ export default defineLesson({
           note: "your brief",
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Its context",
           level: 0.03,
         }),
-        agent("sub", { at: [3, 2], highlight: true, label: "Sub-agent" }),
+        agent("sub", { at: [2, 2], highlight: true, label: "Sub-agent" }),
         tool("docs", {
           at: [2, 3],
           block: "filebox",
@@ -256,12 +256,12 @@ export default defineLesson({
           tone: "green",
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           label: "Its context",
           level: 0.85,
           note: "old files",
         }),
-        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        agent("sub", { at: [2, 2], label: "Sub-agent" }),
         tool("docs", {
           at: [2, 3],
           block: "filebox",
@@ -324,7 +324,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Sub-agent",
                   note: "no goal",
@@ -357,14 +357,14 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("subinput", {
-                  at: [2, 2],
+                  at: [1, 2],
                   highlight: true,
                   label: "Its context",
                   level: 0.85,
                   note: "has the condition",
                 }),
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Sub-agent",
                   note: "picks a form",
@@ -379,7 +379,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("subinput", {
-                  at: [2, 2],
+                  at: [1, 2],
                   highlight: true,
                   label: "Its context",
                   level: 0.85,
@@ -387,7 +387,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Sub-agent",
                   note: "knows the goal",
@@ -476,7 +476,7 @@ export default defineLesson({
           note: "has the condition",
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Its context",
           level: 0.85,
@@ -484,7 +484,7 @@ export default defineLesson({
           tone: "red",
         }),
         agent("sub", {
-          at: [3, 2],
+          at: [2, 2],
           label: "Sub-agent",
           note: "never heard it",
         }),
@@ -557,7 +557,7 @@ export default defineLesson({
           {
             from: 0,
             put: [
-              agent("sub", { at: [3, 2], label: "Sub-agent", note: "not run" }),
+              agent("sub", { at: [2, 2], label: "Sub-agent", note: "not run" }),
               link("back", "sub", "input", { dashed: true, label: "summary" }),
               flow(hop("ask"), hop("read"), hop("write")),
             ],
@@ -568,7 +568,7 @@ export default defineLesson({
             from: 2,
             put: [
               agent("sub", {
-                at: [3, 2],
+                at: [2, 2],
                 highlight: true,
                 label: "Sub-agent",
                 note: "starts empty",
@@ -627,14 +627,14 @@ export default defineLesson({
           note: "totals only",
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Its context",
           level: 0.85,
           note: "the remark",
           tone: "amber",
         }),
-        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        agent("sub", { at: [2, 2], label: "Sub-agent" }),
         tool("docs", {
           at: [2, 3],
           block: "filebox",
@@ -692,7 +692,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Sub-agent",
                   note: "reads much",
@@ -734,7 +734,7 @@ export default defineLesson({
                 }),
                 flow(hop("ask"), hop("read"), hop("write")),
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   label: "Sub-agent",
                   note: "starts empty",
                   tone: "red",
@@ -749,7 +749,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("sub", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Sub-agent",
                   note: "reads much",
@@ -782,13 +782,13 @@ export default defineLesson({
           note: "small",
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           highlight: true,
           label: "Its context",
           level: 0.85,
           note: "also paid for",
         }),
-        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        agent("sub", { at: [2, 2], label: "Sub-agent" }),
         tool("docs", {
           at: [2, 3],
           block: "filebox",
@@ -837,11 +837,11 @@ export default defineLesson({
           level: 0.24,
         }),
         contextWindow("subinput", {
-          at: [2, 2],
+          at: [1, 2],
           label: "Its context",
           level: 0.03,
         }),
-        agent("sub", { at: [3, 2], label: "Sub-agent" }),
+        agent("sub", { at: [2, 2], label: "Sub-agent" }),
         tool("docs", { at: [2, 3], block: "filebox", label: "Project files" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("read", "input", "agent", { label: "reads" }),

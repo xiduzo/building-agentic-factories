@@ -89,7 +89,7 @@ export default defineLesson({
           block: "checklist",
           label: "Shared plan",
         }),
-        agent("a1", { at: [2, 0], label: "Agent" }),
+        agent("a1", { at: [3, 0], label: "Agent" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent" }),
         repository("main", { at: [5, 1], label: "Main line" }),
@@ -124,8 +124,8 @@ export default defineLesson({
           block: "checklist",
           label: "Shared plan",
         }),
-        guardrail("lock", { at: [1, 1], highlight: true, label: "Lock" }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "has the key" }),
+        guardrail("lock", { at: [0, 2], highlight: true, label: "Lock" }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "has the key" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent" }),
         repository("main", { at: [5, 1], label: "Main line" }),
@@ -172,7 +172,7 @@ export default defineLesson({
             from: 1,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "nobody waits",
@@ -185,7 +185,7 @@ export default defineLesson({
             from: 2,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "one waits",
@@ -198,7 +198,7 @@ export default defineLesson({
             from: 3,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "two wait",
@@ -210,7 +210,7 @@ export default defineLesson({
             from: 4,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "three wait",
@@ -229,7 +229,7 @@ export default defineLesson({
             from: 5,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "four wait",
@@ -242,7 +242,7 @@ export default defineLesson({
                 label: "wait",
                 tone: "red",
               }),
-              agent("a5", { at: [3, 0], label: "Agent", note: "waits" }),
+              agent("a5", { at: [1, 1], label: "Agent", note: "waits" }),
               link("try-5", "a5", "lock", { dashed: true, label: "waits" }),
               packet("wait-5", "try-5", {
                 at: 0.3,
@@ -255,7 +255,7 @@ export default defineLesson({
             from: 6,
             put: [
               guardrail("lock", {
-                at: [1, 1],
+                at: [0, 2],
                 highlight: true,
                 label: "Lock",
                 note: "five wait",
@@ -268,14 +268,14 @@ export default defineLesson({
                 label: "wait",
                 tone: "red",
               }),
-              agent("a5", { at: [3, 0], label: "Agent", note: "waits" }),
+              agent("a5", { at: [1, 1], label: "Agent", note: "waits" }),
               link("try-5", "a5", "lock", { dashed: true, label: "waits" }),
               packet("wait-5", "try-5", {
                 at: 0.3,
                 label: "wait",
                 tone: "red",
               }),
-              agent("a6", { at: [3, 2], label: "Agent", note: "waits" }),
+              agent("a6", { at: [0, 3], label: "Agent", note: "waits" }),
               link("try-6", "a6", "lock", { dashed: true, label: "waits" }),
               packet("wait-6", "try-6", {
                 at: 0.3,
@@ -295,13 +295,13 @@ export default defineLesson({
           label: "Shared plan",
         }),
         guardrail("lock", {
-          at: [1, 1],
+          at: [0, 2],
           highlight: true,
           label: "Lock",
           note: "held",
           tone: "red",
         }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "thinks" }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "thinks" }),
         agent("a2", { at: [2, 1], label: "Agent", note: "waits" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "waits" }),
         repository("main", { at: [5, 1], label: "Main line" }),
@@ -440,12 +440,12 @@ export default defineLesson({
           tone: "green",
         }),
         queue("mail", {
-          at: [1, 2],
+          at: [1, 3],
           highlight: true,
           label: "Mailboxes",
           level: 0.2,
         }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "search" }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "search" }),
         agent("a2", { at: [2, 1], label: "Agent", note: "the cart" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "gift option" }),
         repository("main", { at: [5, 1], label: "Main line" }),
@@ -494,7 +494,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("a1", {
-                  at: [2, 0],
+                  at: [3, 0],
                   highlight: true,
                   label: "Agent",
                   note: "not mine",
@@ -586,12 +586,12 @@ export default defineLesson({
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.6 }),
         queue("mail", {
-          at: [1, 2],
+          at: [1, 3],
           highlight: true,
           label: "Mailboxes",
           level: 0.4,
         }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "search" }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "search" }),
         agent("a2", {
           at: [2, 1],
           highlight: true,
@@ -666,8 +666,8 @@ export default defineLesson({
       },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
-        queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "tests pass" }),
+        queue("mail", { at: [1, 3], label: "Mailboxes", level: 0.2 }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "tests pass" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "tests pass" }),
         repository("main", {
@@ -724,7 +724,7 @@ export default defineLesson({
             reading: "the gift option merges, and the rename returns",
             scene: {
               put: [
-                agent("a1", { at: [2, 0], label: "Agent", note: "returned" }),
+                agent("a1", { at: [3, 0], label: "Agent", note: "returned" }),
                 agent("a3", { at: [2, 2], label: "Agent" }),
                 packet("change-1", "in-1", {
                   at: 0.2,
@@ -746,8 +746,8 @@ export default defineLesson({
       },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
-        queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
-        agent("a1", { at: [2, 0], label: "Agent" }),
+        queue("mail", { at: [1, 3], label: "Mailboxes", level: 0.2 }),
+        agent("a1", { at: [3, 0], label: "Agent" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "returned" }),
         queue("mq", {
@@ -846,8 +846,8 @@ export default defineLesson({
       },
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
-        queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "waits" }),
+        queue("mail", { at: [1, 3], label: "Mailboxes", level: 0.2 }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "waits" }),
         agent("a2", { at: [2, 1], label: "Agent", note: "waits" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "waits" }),
         queue("mq", {
@@ -1016,12 +1016,12 @@ export default defineLesson({
           level: 0.4,
         }),
         queue("mail", {
-          at: [1, 2],
+          at: [1, 3],
           highlight: true,
           label: "Mailboxes",
           level: 0.2,
         }),
-        agent("a1", { at: [2, 0], label: "Agent", note: "product list" }),
+        agent("a1", { at: [3, 0], label: "Agent", note: "product list" }),
         agent("a2", { at: [2, 1], label: "Agent", note: "bundles" }),
         agent("a3", { at: [2, 2], label: "Agent", note: "descriptions" }),
         queue("mq", {
@@ -1069,8 +1069,8 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         queue("tasks", { at: [0, 1], label: "Task list", level: 0.4 }),
-        queue("mail", { at: [1, 2], label: "Mailboxes", level: 0.2 }),
-        agent("a1", { at: [2, 0], label: "Agent" }),
+        queue("mail", { at: [1, 3], label: "Mailboxes", level: 0.2 }),
+        agent("a1", { at: [3, 0], label: "Agent" }),
         agent("a2", { at: [2, 1], label: "Agent" }),
         agent("a3", { at: [2, 2], label: "Agent" }),
         queue("mq", { at: [3, 1], label: "Merge queue", level: 0.5 }),

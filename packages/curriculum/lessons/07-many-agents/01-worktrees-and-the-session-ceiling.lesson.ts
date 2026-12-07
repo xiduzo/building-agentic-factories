@@ -130,7 +130,7 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.3 }),
         agent("first", { at: [2, 1], highlight: true, label: "Agent" }),
         agent("second", { at: [2, 0], highlight: true, label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("repo", {
           at: [4, 1],
           block: "filebox",
@@ -196,7 +196,7 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.3 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         agent("second", { at: [2, 0], label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -205,7 +205,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           highlight: true,
           label: "Worktree",
@@ -253,7 +253,7 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.3 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         agent("second", { at: [2, 0], label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -262,7 +262,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           label: "Worktree",
           note: "done",
@@ -407,7 +407,7 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.6 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         agent("second", { at: [2, 0], label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -415,7 +415,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           label: "Worktree",
           tone: "green",
@@ -590,7 +590,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "ledger",
           label: "Copy",
           tone: "green",
@@ -647,7 +647,7 @@ export default defineLesson({
         }),
         agent("first", { at: [2, 1], label: "Agent", note: "waits" }),
         agent("second", { at: [2, 0], label: "Agent", note: "waits" }),
-        agent("third", { at: [2, 2], label: "Agent", note: "waits" }),
+        agent("third", { at: [1, 2], label: "Agent", note: "waits" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -655,7 +655,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           label: "Worktree",
           tone: "green",
@@ -776,7 +776,7 @@ export default defineLesson({
                   note: "clean merge",
                   tone: "green",
                 }),
-                agent("third", { at: [2, 2], label: "Agent", note: "used" }),
+                agent("third", { at: [1, 2], label: "Agent", note: "used" }),
               ],
             },
           },
@@ -819,7 +819,7 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.95 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         agent("second", { at: [2, 0], label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
@@ -827,7 +827,7 @@ export default defineLesson({
           tone: "green",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           label: "Worktree",
           tone: "green",
@@ -871,14 +871,14 @@ export default defineLesson({
         queue("inbox", { at: [1, 1], label: "Waiting for you", level: 0.5 }),
         agent("first", { at: [2, 1], label: "Agent" }),
         agent("second", { at: [2, 0], label: "Agent" }),
-        agent("third", { at: [2, 2], label: "Agent" }),
+        agent("third", { at: [1, 2], label: "Agent" }),
         repository("copy-1", {
           at: [3, 1],
           block: "filebox",
           label: "Worktree",
         }),
         repository("copy-2", {
-          at: [3, 0],
+          at: [4, 0],
           block: "filebox",
           label: "Worktree",
         }),

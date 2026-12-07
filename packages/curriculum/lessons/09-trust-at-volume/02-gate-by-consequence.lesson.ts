@@ -90,8 +90,8 @@ export default defineLesson({
           level: 0.8,
           note: "all alike",
         }),
-        human("owner", { at: [2, 2], block: "team", label: "Reviewers" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        human("owner", { at: [2, 1], block: "team", label: "Reviewers" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("review", "changes", "owner", { label: "review" }),
         link("approve", "owner", "main", { label: "approve" })
@@ -139,14 +139,14 @@ export default defineLesson({
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.8 }),
         human("owner", {
-          at: [2, 2],
+          at: [2, 1],
           block: "team",
           highlight: true,
           label: "Reviewers",
           note: "two minutes each",
           tone: "red",
         }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("review", "changes", "owner", { label: "review" }),
         link("approve", "owner", "main", {
@@ -187,7 +187,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 repository("main", {
-                  at: [3, 1],
+                  at: [4, 1],
                   label: "Main code",
                   note: "money lost",
                   tone: "red",
@@ -205,7 +205,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 repository("main", {
-                  at: [3, 1],
+                  at: [4, 1],
                   label: "Main code",
                   note: "quick fix",
                   tone: "green",
@@ -220,7 +220,7 @@ export default defineLesson({
               put: [
                 packet("mistake", "approve", { label: "letter", tone: "red" }),
                 repository("main", {
-                  at: [3, 1],
+                  at: [4, 1],
                   label: "Main code",
                   note: "cannot recall",
                   tone: "red",
@@ -238,7 +238,7 @@ export default defineLesson({
                   tone: "red",
                 }),
                 repository("main", {
-                  at: [3, 1],
+                  at: [4, 1],
                   label: "Main code",
                   note: "all see it",
                   tone: "red",
@@ -260,8 +260,8 @@ export default defineLesson({
           level: 0.8,
           note: "not alike",
         }),
-        human("owner", { at: [2, 2], block: "team", label: "Reviewers" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        human("owner", { at: [2, 1], block: "team", label: "Reviewers" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("review", "changes", "owner", { label: "review" }),
         link("approve", "owner", "main", { label: "approve" })
@@ -323,7 +323,7 @@ export default defineLesson({
               put: [
                 packet("action", "wait", { label: "folder", tone: "green" }),
                 queue("bin", {
-                  at: [4, 1],
+                  at: [5, 1],
                   highlight: true,
                   label: "Delete waits",
                   level: 0.6,
@@ -358,7 +358,7 @@ export default defineLesson({
               put: [
                 packet("action", "review", { label: "mail", tone: "red" }),
                 human("owner", {
-                  at: [2, 2],
+                  at: [2, 1],
                   block: "team",
                   highlight: true,
                   label: "Reviewers",
@@ -400,8 +400,8 @@ export default defineLesson({
       scene: scene(
         agent("line", { at: [0, 0], label: "The line" }),
         queue("changes", { at: [0, 1], label: "Changes", level: 0.8 }),
-        human("owner", { at: [2, 2], block: "team", label: "Reviewers" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        human("owner", { at: [2, 1], block: "team", label: "Reviewers" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         repository("history", {
           at: [4, 0],
           block: "ledger",
@@ -410,7 +410,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("bin", {
-          at: [4, 1],
+          at: [5, 1],
           highlight: true,
           label: "Delete waits",
           level: 0.3,
@@ -566,9 +566,9 @@ export default defineLesson({
           highlight: true,
           label: "Router",
         }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
-        human("owner", { at: [2, 2], label: "Named owner" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
+        human("owner", { at: [2, 1], label: "Named owner" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { highlight: true, label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),
@@ -612,7 +612,7 @@ export default defineLesson({
             scene: {
               put: [
                 station("evidence", {
-                  at: [2, 0],
+                  at: [1, 2],
                   highlight: true,
                   label: "Evidence",
                   note: "all three",
@@ -626,7 +626,7 @@ export default defineLesson({
             scene: {
               put: [
                 station("evidence", {
-                  at: [2, 0],
+                  at: [1, 2],
                   label: "Evidence",
                   note: "a part fails",
                   tone: "red",
@@ -657,19 +657,19 @@ export default defineLesson({
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
         script("router", { at: [1, 1], label: "Router" }),
         station("evidence", {
-          at: [2, 0],
+          at: [1, 2],
           label: "Evidence",
           note: "tests, reviewer agent",
           tone: "green",
         }),
         human("owner", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Named owner",
           note: "reads fully",
           tone: "green",
         }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),
@@ -733,20 +733,20 @@ export default defineLesson({
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
         script("router", { at: [1, 1], label: "Router" }),
         station("evidence", {
-          at: [2, 0],
+          at: [1, 2],
           highlight: true,
           label: "Evidence",
           note: "scripts prove",
           tone: "green",
         }),
         agent("judge", {
-          at: [3, 0],
+          at: [2, 2],
           highlight: true,
           label: "Reviewer agent",
           note: "flags, never clears",
         }),
-        human("owner", { at: [2, 2], label: "Named owner", note: "decides" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        human("owner", { at: [2, 1], label: "Named owner", note: "decides" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),
@@ -788,7 +788,7 @@ export default defineLesson({
               put: [
                 packet("work", "high", { label: "payment" }),
                 human("owner", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Named owner",
                   note: "second approver",
@@ -804,7 +804,7 @@ export default defineLesson({
               put: [
                 packet("work", "high", { label: "news text" }),
                 human("owner", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Named owner",
                   note: "editor reads",
@@ -820,7 +820,7 @@ export default defineLesson({
               put: [
                 packet("work", "high", { label: "shortlist" }),
                 human("owner", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Named owner",
                   note: "oversees",
@@ -836,7 +836,7 @@ export default defineLesson({
               put: [
                 packet("work", "merge", { label: "spelling", tone: "green" }),
                 station("evidence", {
-                  at: [2, 0],
+                  at: [1, 2],
                   highlight: true,
                   label: "Evidence",
                   note: "enough",
@@ -890,19 +890,19 @@ export default defineLesson({
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
         script("router", { at: [1, 1], label: "Router" }),
         instructions("law", {
-          at: [1, 2],
+          at: [2, 0],
           highlight: true,
           label: "Law and controls",
           note: "a person, always",
         }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
         human("owner", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Named owner",
           note: "releases",
         }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),
@@ -975,9 +975,9 @@ export default defineLesson({
           tone: "red",
         }),
         script("router", { at: [1, 1], label: "Router" }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
-        human("owner", { at: [2, 2], label: "Named owner", note: "idle" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
+        human("owner", { at: [2, 1], label: "Named owner", note: "idle" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),
@@ -1014,11 +1014,11 @@ export default defineLesson({
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
         script("router", { at: [1, 1], label: "Router" }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
-        human("owner", { at: [2, 2], label: "Named owner" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
+        human("owner", { at: [2, 1], label: "Named owner" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         station("count", {
-          at: [4, 1],
+          at: [5, 1],
           highlight: true,
           label: "Count",
           note: "unread, incidents",
@@ -1089,17 +1089,17 @@ export default defineLesson({
           note: "widened in stages",
         }),
         script("router", { at: [1, 1], label: "Router" }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
         human("owner", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Named owner",
           note: "fewer overrides",
           tone: "amber",
         }),
-        repository("main", { at: [3, 1], label: "Main code" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
         station("count", {
-          at: [4, 1],
+          at: [5, 1],
           highlight: true,
           label: "Count",
           note: "independent sample",
@@ -1135,10 +1135,10 @@ export default defineLesson({
         queue("changes", { at: [0, 1], label: "Changes", level: 0.2 }),
         instructions("rules", { at: [1, 0], label: "Routing rules" }),
         script("router", { at: [1, 1], label: "Router" }),
-        station("evidence", { at: [2, 0], label: "Evidence" }),
-        human("owner", { at: [2, 2], label: "Named owner" }),
-        repository("main", { at: [3, 1], label: "Main code" }),
-        station("count", { at: [4, 1], label: "Count" }),
+        station("evidence", { at: [1, 2], label: "Evidence" }),
+        human("owner", { at: [2, 1], label: "Named owner" }),
+        repository("main", { at: [4, 1], label: "Main code" }),
+        station("count", { at: [5, 1], label: "Count" }),
         link("open", "line", "changes", { label: "opens" }),
         link("sort", "changes", "router", { label: "each" }),
         link("guide", "rules", "router", { label: "decide" }),

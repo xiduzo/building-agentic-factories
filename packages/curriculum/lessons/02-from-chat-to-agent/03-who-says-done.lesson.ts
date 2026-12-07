@@ -205,7 +205,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "done?", label: "Agent" }),
         judge("second", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Judge",
           note: "goal met?",
@@ -272,7 +272,7 @@ export default defineLesson({
                   hop("reply")
                 ),
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "sum matches",
@@ -305,7 +305,7 @@ export default defineLesson({
                   hop("reply", "not checked")
                 ),
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "cannot judge",
@@ -337,7 +337,7 @@ export default defineLesson({
                   hop("reply")
                 ),
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "counts regions",
@@ -388,7 +388,7 @@ export default defineLesson({
           label: "Order system",
         }),
         check("rule", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Done check",
           tone: "green",
@@ -472,7 +472,7 @@ export default defineLesson({
                   hop("reply")
                 ),
                 judge("second", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Judge",
                   note: "can be wrong",
@@ -493,7 +493,7 @@ export default defineLesson({
             scene: {
               put: [
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "every time",
@@ -514,14 +514,14 @@ export default defineLesson({
             scene: {
               put: [
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "counts",
                   tone: "green",
                 }),
                 agent("reviewer", {
-                  at: [3, 2],
+                  at: [3, 1],
                   highlight: true,
                   label: "Reviewer",
                   note: "judges",
@@ -540,9 +540,9 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
+        check("rule", { at: [2, 1], label: "Done check", tone: "green" }),
         agent("reviewer", {
-          at: [3, 2],
+          at: [3, 1],
           highlight: true,
           label: "Reviewer",
           note: "fresh context",
@@ -653,7 +653,7 @@ export default defineLesson({
                 agent("agent", { at: [1, 1], label: "Agent" }),
                 human("you", { at: [0, 1], note: "done" }),
                 check("rule", {
-                  at: [2, 2],
+                  at: [2, 1],
                   highlight: true,
                   label: "Done check",
                   note: "passes",
@@ -758,13 +758,13 @@ export default defineLesson({
           tone: "red",
         }),
         check("rule", {
-          at: [2, 2],
+          at: [2, 1],
           highlight: true,
           label: "Done check",
           note: "fails again",
           tone: "red",
         }),
-        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        agent("reviewer", { at: [3, 1], label: "Reviewer", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("run", "agent", "orders", { label: "runs" }),
@@ -813,10 +813,10 @@ export default defineLesson({
         human("you", { at: [0, 1], highlight: true, note: "approves" }),
         agent("agent", { at: [1, 1], note: "says ready", label: "Agent" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
-        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        check("rule", { at: [2, 1], label: "Done check", tone: "green" }),
+        agent("reviewer", { at: [3, 1], label: "Reviewer", tone: "green" }),
         repository("record", {
-          at: [2, 0],
+          at: [1, 0],
           block: "ledger",
           highlight: true,
           label: "Record of done",
@@ -870,8 +870,8 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         tool("orders", { at: [1, 2], block: "table", label: "Order system" }),
-        check("rule", { at: [2, 2], label: "Done check", tone: "green" }),
-        agent("reviewer", { at: [3, 2], label: "Reviewer", tone: "green" }),
+        check("rule", { at: [2, 1], label: "Done check", tone: "green" }),
+        agent("reviewer", { at: [3, 1], label: "Reviewer", tone: "green" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("run", "agent", "orders", { label: "runs" }),

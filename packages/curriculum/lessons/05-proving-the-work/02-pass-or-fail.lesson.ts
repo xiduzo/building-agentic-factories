@@ -437,7 +437,7 @@ export default defineLesson({
           tone: "red",
         }),
         instructions("status", {
-          at: [1, 2],
+          at: [1, 1],
           block: "checklist",
           label: "Task status",
           note: "done",

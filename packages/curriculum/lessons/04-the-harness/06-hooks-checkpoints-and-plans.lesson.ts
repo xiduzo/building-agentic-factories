@@ -91,9 +91,9 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent", note: "knows the rules" }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
         }),
@@ -201,7 +201,7 @@ export default defineLesson({
             scene: {
               put: [
                 judge("judge", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Judge",
                   note: "missed one",
@@ -230,7 +230,7 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("hook", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Hook",
                   note: "refuses",
@@ -241,7 +241,7 @@ export default defineLesson({
                   label: "request",
                 }),
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "as it was",
@@ -271,13 +271,13 @@ export default defineLesson({
         harness("harness", { at: [1, 1], label: "Harness" }),
         model("model", { at: [2, 1], highlight: true, note: "no tests run" }),
         tool("edit", {
-          at: [2, 2],
+          at: [1, 2],
           block: "filebox",
           highlight: true,
           label: "Edit files",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
           note: "tax file changed",
@@ -332,7 +332,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "already changed",
@@ -349,7 +349,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "already changed",
@@ -367,14 +367,14 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("hook", {
-                  at: [1, 2],
+                  at: [0, 2],
                   highlight: true,
                   label: "Hook",
                   note: "refuses",
                   tone: "green",
                 }),
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "as it was",
@@ -417,22 +417,22 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         guardrail("hook", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Hook",
           note: "before the edit",
           tone: "green",
         }),
         check("tests", {
-          at: [3, 1],
+          at: [2, 1],
           highlight: true,
           label: "Test hook",
           note: "after each edit",
           tone: "green",
         }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
         }),
@@ -494,7 +494,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("edit", {
-                  at: [2, 2],
+                  at: [1, 2],
                   block: "filebox",
                   label: "Edit files",
                   note: "no tests",
@@ -510,7 +510,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "tax file changed",
@@ -536,7 +536,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   label: "Project files",
                   note: "tax file changed",
@@ -563,26 +563,26 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent", note: "another way" }),
         guardrail("hook", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Hook",
           note: "refused",
           tone: "green",
         }),
         check("tests", {
-          at: [3, 1],
+          at: [2, 1],
           label: "Test hook",
           note: "runs the tests",
           tone: "green",
         }),
         tool("edit", {
-          at: [2, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Edit files",
           note: "then tests",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
         }),
@@ -644,17 +644,17 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "return" }),
         agent("agent", { at: [1, 1], label: "Agent", note: "all customers" }),
-        guardrail("hook", { at: [1, 2], label: "Hook" }),
+        guardrail("hook", { at: [0, 2], label: "Hook" }),
         check("tests", {
-          at: [3, 1],
+          at: [2, 1],
           highlight: true,
           label: "Test hook",
           note: "tests pass",
           tone: "green",
         }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           highlight: true,
           label: "Project files",
@@ -820,18 +820,18 @@ export default defineLesson({
           at: [1, 1],
           label: "Agent",
         }),
-        guardrail("hook", { at: [1, 2], label: "Hook" }),
-        check("tests", { at: [3, 1], label: "Test hook" }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        guardrail("hook", { at: [0, 2], label: "Hook" }),
+        check("tests", { at: [2, 1], label: "Test hook" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
           note: "as before",
           tone: "green",
         }),
         repository("saved", {
-          at: [3, 3],
+          at: [2, 3],
           highlight: true,
           label: "Saved copies",
           tone: "green",
@@ -895,17 +895,17 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "correct it" }),
         agent("agent", { at: [1, 1], label: "Agent", note: "try again?" }),
-        guardrail("hook", { at: [1, 2], label: "Hook" }),
-        check("tests", { at: [3, 1], label: "Test hook" }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        guardrail("hook", { at: [0, 2], label: "Hook" }),
+        check("tests", { at: [2, 1], label: "Test hook" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
           note: "as before",
           tone: "green",
         }),
-        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        repository("saved", { at: [2, 3], label: "Saved copies" }),
         tool("mail", {
           at: [2, 0],
           block: "envelope",
@@ -983,26 +983,26 @@ export default defineLesson({
           label: "Plan",
           tone: "green",
         }),
-        guardrail("hook", { at: [1, 2], label: "Hook" }),
-        check("tests", { at: [3, 1], label: "Test hook" }),
+        guardrail("hook", { at: [0, 2], label: "Hook" }),
+        check("tests", { at: [2, 1], label: "Test hook" }),
         tool("edit", {
-          at: [2, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Edit files",
           note: "blocked",
         }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
         }),
-        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        repository("saved", { at: [2, 3], label: "Saved copies" }),
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("propose", "agent", "plan", { highlight: true, label: "writes" }),
         link("review", "plan", "you", { highlight: true, label: "you read" }),
         guardrail("approval", {
-          at: [2, 3],
+          at: [0, 3],
           highlight: true,
           label: "Plan approval",
         }),
@@ -1050,7 +1050,7 @@ export default defineLesson({
             scene: {
               put: [
                 guardrail("hook", {
-                  at: [1, 2],
+                  at: [0, 2],
                   label: "Hook",
                   note: "enforces it",
                   tone: "green",
@@ -1070,7 +1070,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("saved", {
-                  at: [3, 3],
+                  at: [2, 3],
                   label: "Saved copies",
                   note: "rewinds them",
                   tone: "green",
@@ -1116,7 +1116,7 @@ export default defineLesson({
             scene: {
               put: [
                 repository("project", {
-                  at: [3, 2],
+                  at: [2, 2],
                   block: "filebox",
                   highlight: true,
                   label: "Project files",
@@ -1148,18 +1148,18 @@ export default defineLesson({
           label: "Plan",
           note: "approved",
         }),
-        guardrail("hook", { at: [1, 2], label: "Hook", note: "every step" }),
-        check("tests", { at: [3, 1], label: "Test hook" }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        guardrail("hook", { at: [0, 2], label: "Hook", note: "every step" }),
+        check("tests", { at: [2, 1], label: "Test hook" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           highlight: true,
           label: "Project files",
           note: "unchecked",
           tone: "amber",
         }),
-        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        repository("saved", { at: [2, 3], label: "Saved copies" }),
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("propose", "agent", "plan", { label: "writes" }),
@@ -1203,15 +1203,15 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("plan", { at: [1, 0], block: "checklist", label: "Plan" }),
-        guardrail("hook", { at: [1, 2], label: "Hook" }),
-        check("tests", { at: [3, 1], label: "Test hook" }),
-        tool("edit", { at: [2, 2], block: "filebox", label: "Edit files" }),
+        guardrail("hook", { at: [0, 2], label: "Hook" }),
+        check("tests", { at: [2, 1], label: "Test hook" }),
+        tool("edit", { at: [1, 2], block: "filebox", label: "Edit files" }),
         repository("project", {
-          at: [3, 2],
+          at: [2, 2],
           block: "filebox",
           label: "Project files",
         }),
-        repository("saved", { at: [3, 3], label: "Saved copies" }),
+        repository("saved", { at: [2, 3], label: "Saved copies" }),
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("propose", "agent", "plan", { label: "writes" }),

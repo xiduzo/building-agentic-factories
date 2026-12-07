@@ -9,7 +9,6 @@ import {
   packet,
   queue,
   repository,
-  station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -84,15 +83,16 @@ export default defineLesson({
       label: "A higher public score",
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", {
+        repository("board", {
           at: [1, 0],
+          block: "table",
           highlight: true,
           label: "Public scores",
           note: "new model wins",
         }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -138,8 +138,9 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", {
+        repository("board", {
           at: [1, 0],
+          block: "table",
           highlight: true,
           label: "Public scores",
           note: "faulty tasks",
@@ -147,7 +148,7 @@ export default defineLesson({
         }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -193,8 +194,9 @@ export default defineLesson({
             reading: "your factory",
             scene: {
               put: [
-                station("board", {
+                repository("board", {
                   at: [1, 0],
+                  block: "table",
                   highlight: true,
                   label: "Public scores",
                   note: "your setup",
@@ -211,8 +213,9 @@ export default defineLesson({
             reading: "a different setup",
             scene: {
               put: [
-                station("board", {
+                repository("board", {
                   at: [1, 0],
+                  block: "table",
                   highlight: true,
                   label: "Public scores",
                   note: "other setups",
@@ -253,8 +256,9 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", {
+        repository("board", {
           at: [1, 0],
+          block: "table",
           label: "Public scores",
           note: "other setups",
         }),
@@ -265,7 +269,7 @@ export default defineLesson({
           note: "your whole setup",
         }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -293,7 +297,11 @@ export default defineLesson({
       label: "Your own set, your own baseline",
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
+        repository("board", {
+          at: [1, 0],
+          block: "table",
+          label: "Public scores",
+        }),
         queue("tasks", {
           at: [1, 1],
           highlight: true,
@@ -309,7 +317,7 @@ export default defineLesson({
         }),
         judge("grader", { at: [3, 1], highlight: true, label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -363,7 +371,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
+        repository("board", {
+          at: [1, 0],
+          block: "table",
+          label: "Public scores",
+        }),
         queue("tasks", {
           at: [1, 1],
           highlight: true,
@@ -380,7 +392,7 @@ export default defineLesson({
           note: "outcome, not path",
         }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -493,7 +505,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
+        repository("board", {
+          at: [1, 0],
+          block: "table",
+          label: "Public scores",
+        }),
         queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.4 }),
         agent("factory", {
           at: [2, 1],
@@ -504,7 +520,7 @@ export default defineLesson({
         }),
         judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -558,7 +574,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
+        repository("board", {
+          at: [1, 0],
+          block: "table",
+          label: "Public scores",
+        }),
         instructions("update", {
           at: [2, 0],
           highlight: true,
@@ -576,7 +596,7 @@ export default defineLesson({
         }),
         judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -692,7 +712,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("board", { at: [1, 0], label: "Public scores" }),
+        repository("board", {
+          at: [1, 0],
+          block: "table",
+          label: "Public scores",
+        }),
         queue("tasks", {
           at: [1, 1],
           highlight: true,
@@ -703,7 +727,7 @@ export default defineLesson({
         }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
         human("users", {
-          at: [2, 2],
+          at: [1, 2],
           block: "team",
           highlight: true,
           label: "Real use",
@@ -711,7 +735,7 @@ export default defineLesson({
         }),
         judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -765,7 +789,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("users", {
-                  at: [2, 2],
+                  at: [1, 2],
                   block: "team",
                   highlight: true,
                   label: "Real use",
@@ -781,7 +805,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("users", {
-                  at: [2, 2],
+                  at: [1, 2],
                   block: "team",
                   highlight: true,
                   label: "Real use",
@@ -805,7 +829,7 @@ export default defineLesson({
                 }),
                 packet("share", "under", { label: "fault", tone: "red" }),
                 human("users", {
-                  at: [2, 2],
+                  at: [1, 2],
                   block: "team",
                   highlight: true,
                   label: "Real use",
@@ -827,7 +851,7 @@ export default defineLesson({
                 }),
                 packet("share", "under", { label: "fault", tone: "red" }),
                 human("users", {
-                  at: [2, 2],
+                  at: [1, 2],
                   block: "team",
                   highlight: true,
                   label: "Real use",
@@ -891,14 +915,14 @@ export default defineLesson({
         queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.6 }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
         human("users", {
-          at: [2, 2],
+          at: [1, 2],
           block: "team",
           label: "Real use",
           note: "watched",
         }),
         judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),
@@ -934,10 +958,10 @@ export default defineLesson({
         guardrail("rollout", { at: [2, 0], label: "Staged rollout" }),
         queue("tasks", { at: [1, 1], label: "Your tasks", level: 0.6 }),
         agent("factory", { at: [2, 1], label: "Your factory" }),
-        human("users", { at: [2, 2], block: "team", label: "Real use" }),
+        human("users", { at: [1, 2], block: "team", label: "Real use" }),
         judge("grader", { at: [3, 1], label: "Grader" }),
         repository("record", {
-          at: [3, 2],
+          at: [2, 2],
           block: "ledger",
           label: "Transcripts",
         }),

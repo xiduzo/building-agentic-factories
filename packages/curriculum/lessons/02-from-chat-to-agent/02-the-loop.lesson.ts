@@ -753,7 +753,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", {
-          at: [2, 1],
+          at: [1, 1],
           highlight: true,
           label: "Agent",
           note: "harness and model",
@@ -790,7 +790,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        agent("agent", { at: [2, 1], label: "Agent" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("calendar", { at: [1, 0], block: "calendar", label: "Calendar" }),
         tool("rooms", { at: [1, 2], block: "calendar", label: "Rooms" }),
         link("ask", "you", "agent", { label: "ask" }),

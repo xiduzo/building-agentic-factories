@@ -380,7 +380,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("review", {
-                  at: [3, 2],
+                  at: [2, 2],
                   highlight: true,
                   label: "Reviewer",
                   note: "writes too",
@@ -421,7 +421,7 @@ export default defineLesson({
         }),
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
         agent("review", {
-          at: [3, 2],
+          at: [2, 2],
           highlight: true,
           label: "Reviewer",
           tone: "blue",
@@ -463,7 +463,7 @@ export default defineLesson({
         }),
         agent("research", { at: [2, 0], label: "Researcher", tone: "blue" }),
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
-        agent("review", { at: [3, 2], label: "Reviewer", tone: "blue" }),
+        agent("review", { at: [2, 2], label: "Reviewer", tone: "blue" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         check("tests", { at: [5, 1], label: "Booking test", tone: "green" }),
         link("ask-1", "you", "writer", { label: "whole job" }),
@@ -542,7 +542,7 @@ export default defineLesson({
               }),
               link("e-1-rep", "extra-1", "writer", { label: "reports" }),
               agent("extra-2", {
-                at: [1, 0],
+                at: [0, 2],
                 label: "Reader",
                 note: "idle",
                 tone: "blue",
@@ -594,7 +594,7 @@ export default defineLesson({
         }),
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
         agent("review", {
-          at: [3, 2],
+          at: [2, 2],
           label: "Reviewer",
           note: "idle",
           tone: "blue",
@@ -627,7 +627,7 @@ export default defineLesson({
         agent("writer", { at: [2, 1], label: "Writer" }),
         agent("research", { at: [2, 0], label: "Researcher" }),
         tool("old", { at: [3, 0], block: "table", label: "Old system" }),
-        agent("review", { at: [3, 2], label: "Reviewer" }),
+        agent("review", { at: [2, 2], label: "Reviewer" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         check("tests", { at: [5, 1], label: "Booking test" }),
         link("ask-1", "you", "writer", { label: "whole job" }),

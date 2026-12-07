@@ -267,11 +267,12 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1], block: "core" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { highlight: true, label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { highlight: true, label: "save" }),
         packet("message", "call", { label: "history + new" })
       ),
     },
@@ -314,6 +315,10 @@ export default defineLesson({
                   note: "only the new",
                 }),
                 model("model", { at: [3, 1], block: "core", note: "no idea" }),
+                link("again", "history", "app", {
+                  dashed: true,
+                  label: "not sent",
+                }),
                 link("read", "input", "model", { label: "reads" }),
                 packet("message", "call", { label: "my name?", tone: "red" }),
               ],
@@ -362,11 +367,12 @@ export default defineLesson({
           note: "knows",
         }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { highlight: true, label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "app", { label: "reply" })
+        link("reply", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
     {
@@ -465,11 +471,12 @@ export default defineLesson({
         }),
         model("model", { at: [3, 1], block: "core" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { highlight: true, label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" }),
         packet("message", "call", {
           label: "whole chat",
           tone: "red",
@@ -498,11 +505,12 @@ export default defineLesson({
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
         model("model", { at: [3, 1], block: "core" }),
         link("ask", "you", "app", { label: "ask" }),
-        link("save", "app", "history", { label: "save" }),
+        link("again", "history", "app", { label: "sent again" }),
         link("call", "app", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
-        link("reply", "input", "app", { label: "reply" })
+        link("reply", "input", "app", { label: "reply" }),
+        link("save", "app", "history", { label: "save" })
       ),
     },
   ],

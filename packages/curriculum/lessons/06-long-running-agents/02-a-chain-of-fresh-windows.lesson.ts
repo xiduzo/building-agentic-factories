@@ -267,7 +267,7 @@ export default defineLesson({
           tone: "green",
         }),
         instructions("note", {
-          at: [3, 2],
+          at: [1, 2],
           highlight: true,
           label: "Progress note",
           tone: "green",
@@ -387,7 +387,7 @@ export default defineLesson({
           label: "Must-work list",
           note: "one marked",
         }),
-        instructions("note", { at: [3, 2], label: "Progress note" }),
+        instructions("note", { at: [1, 2], label: "Progress note" }),
         check("check", {
           at: [3, 1],
           highlight: true,
@@ -535,7 +535,7 @@ export default defineLesson({
           note: "ten not yet",
           tone: "green",
         }),
-        instructions("note", { at: [3, 2], label: "Progress note" }),
+        instructions("note", { at: [1, 2], label: "Progress note" }),
         check("check", { at: [3, 1], label: "Check", tone: "green" }),
         repository("repo", {
           at: [4, 1],
@@ -604,7 +604,7 @@ export default defineLesson({
           note: "all marked",
           tone: "red",
         }),
-        instructions("note", { at: [3, 2], label: "Progress note" }),
+        instructions("note", { at: [1, 2], label: "Progress note" }),
         check("check", {
           at: [3, 1],
           label: "Check",
@@ -651,7 +651,7 @@ export default defineLesson({
           block: "checklist",
           label: "Must-work list",
         }),
-        instructions("note", { at: [3, 2], label: "Progress note" }),
+        instructions("note", { at: [1, 2], label: "Progress note" }),
         check("check", { at: [3, 1], label: "Check" }),
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("ask", "you", "session", { label: "start" }),

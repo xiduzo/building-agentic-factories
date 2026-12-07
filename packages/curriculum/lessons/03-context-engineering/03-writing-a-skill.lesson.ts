@@ -164,7 +164,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -180,7 +180,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -196,7 +196,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -212,7 +212,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -294,7 +294,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "no skill yet", label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           highlight: true,
           label: "Test cases",
@@ -472,7 +472,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           label: "Test cases",
         }),
@@ -584,7 +584,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "update skill", label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           label: "Test cases",
         }),
@@ -637,7 +637,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -671,7 +671,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -732,7 +732,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "wrong steps", label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           highlight: true,
           label: "Test cases",
@@ -791,7 +791,7 @@ export default defineLesson({
                   note: "again Friday",
                 }),
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   label: "Test cases",
                   note: "no new ask",
@@ -815,7 +815,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("tests", {
-                  at: [0, 0],
+                  at: [1, 2],
                   block: "checklist",
                   highlight: true,
                   label: "Test cases",
@@ -842,7 +842,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           highlight: true,
           label: "Test cases",
@@ -883,7 +883,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("tests", {
-          at: [0, 0],
+          at: [1, 2],
           block: "checklist",
           label: "Test cases",
         }),

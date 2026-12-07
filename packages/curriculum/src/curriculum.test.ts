@@ -679,6 +679,30 @@ describe("a written flow", () => {
   });
 });
 
+describe("a history", () => {
+  const chat = [
+    human("you", { at: [0, 0] }),
+    app("app", { at: [1, 0] }),
+    repository("history", { at: [1, 1], label: "History" }),
+    link("ask", "you", "app"),
+    link("save", "app", "history"),
+  ];
+
+  it("refuses a history that an app saves and does not send again", () => {
+    expect(lessonProblems(withStep(1, { scene: scene(...chat) }), {})).toEqual([
+      'step "second": "app" saves to the history "history", and no link sends that history back to "app"',
+    ]);
+  });
+
+  it("accepts a history that goes back to the app, also on a dashed link", () => {
+    const sent = scene(
+      ...chat,
+      link("again", "history", "app", { dashed: true })
+    );
+    expect(lessonProblems(withStep(1, { scene: sent }), {})).toEqual([]);
+  });
+});
+
 describe("checks, judges and guardrails", () => {
   it("wants a judge drawn with its model, and a limit drawn as a guardrail", () => {
     const mixed = scene(
@@ -694,6 +718,30 @@ describe("checks, judges and guardrails", () => {
       guardrail("cap", { at: [1, 0], label: "Spending limit" })
     );
     expect(lessonProblems(withStep(1, { scene: kept }), {})).toEqual([]);
+  });
+});
+
+describe("the place of the parts", () => {
+  it("refuses a link that runs straight up the page", () => {
+    const upright = scene(
+      human("you", { at: [0, 0] }),
+      model("model", { at: [1, 1] }),
+      link("ask", "you", "model")
+    );
+    expect(lessonProblems(withStep(1, { scene: upright }), {})).toEqual([
+      'step "second": link "ask" joins "you" and "model" on a diagonal of the grid, so it runs straight up the page through a name; move a part',
+    ]);
+  });
+
+  it("accepts a link along the grid, and one that runs across the page", () => {
+    const flat = scene(
+      human("you", { at: [0, 1] }),
+      model("model", { at: [1, 1] }),
+      tool("search", { at: [2, 0], label: "Search" }),
+      link("ask", "you", "model"),
+      link("call", "model", "search")
+    );
+    expect(lessonProblems(withStep(1, { scene: flat }), {})).toEqual([]);
   });
 });
 

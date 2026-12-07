@@ -8,7 +8,6 @@ import {
   packet,
   queue,
   repository,
-  station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -87,7 +86,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           highlight: true,
           label: "Published figure",
           note: "one number",
@@ -123,20 +122,21 @@ export default defineLesson({
       label: "How the group makes the number",
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("suite", {
-          at: [1, 0],
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
           highlight: true,
           label: "Test tasks",
           note: "clear goal",
         }),
         human("expert", {
-          at: [2, 0],
+          at: [3, 0],
           highlight: true,
           label: "Skilled person",
           note: "timed",
         }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           label: "Published figure",
           note: "half succeed",
         }),
@@ -192,10 +192,14 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "five wrong" }),
-        station("suite", { at: [1, 0], label: "Test tasks" }),
-        human("expert", { at: [2, 0], label: "Skilled person" }),
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
+          label: "Test tasks",
+        }),
+        human("expert", { at: [3, 0], label: "Skilled person" }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           highlight: true,
           label: "Published figure",
           note: "half fail",
@@ -264,16 +268,20 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("suite", { at: [1, 0], label: "Test tasks" }),
-        human("expert", {
+        repository("suite", {
           at: [2, 0],
+          block: "checklist",
+          label: "Test tasks",
+        }),
+        human("expert", {
+          at: [3, 0],
           highlight: true,
           label: "Skilled person",
           note: "mostly estimated",
           tone: "red",
         }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           label: "Published figure",
           note: "human time",
         }),
@@ -311,14 +319,15 @@ export default defineLesson({
       label: "The range is very wide",
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("suite", {
-          at: [1, 0],
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
           label: "Test tasks",
           note: "few long ones",
         }),
-        human("expert", { at: [2, 0], label: "Skilled person" }),
+        human("expert", { at: [3, 0], label: "Skilled person" }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           highlight: true,
           label: "Published figure",
           note: "a wide range",
@@ -424,14 +433,15 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("suite", {
-          at: [1, 0],
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
           highlight: true,
           label: "Test tasks",
           note: "clean",
         }),
-        human("expert", { at: [2, 0], label: "Skilled person" }),
-        instructions("figure", { at: [3, 0], label: "Published figure" }),
+        human("expert", { at: [3, 0], label: "Skilled person" }),
+        instructions("figure", { at: [4, 0], label: "Published figure" }),
         queue("jobs", {
           at: [1, 1],
           highlight: true,
@@ -558,10 +568,14 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { note: "cut small", at: [0, 1] }),
-        station("suite", { at: [1, 0], label: "Test tasks" }),
-        human("expert", { at: [2, 0], label: "Skilled person" }),
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
+          label: "Test tasks",
+        }),
+        human("expert", { at: [3, 0], label: "Skilled person" }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           label: "Published figure",
           note: "direction",
         }),
@@ -641,7 +655,7 @@ export default defineLesson({
             from: 0,
             put: [
               instructions("figure", {
-                at: [3, 0],
+                at: [4, 0],
                 highlight: true,
                 label: "Published figure",
                 note: "up to date",
@@ -653,7 +667,7 @@ export default defineLesson({
             from: 1,
             put: [
               instructions("figure", {
-                at: [3, 0],
+                at: [4, 0],
                 highlight: true,
                 label: "Published figure",
                 note: "behind",
@@ -666,7 +680,7 @@ export default defineLesson({
             from: 3,
             put: [
               instructions("figure", {
-                at: [3, 0],
+                at: [4, 0],
                 highlight: true,
                 label: "Published figure",
                 note: "far behind",
@@ -689,14 +703,19 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "many hand-offs" }),
-        station("suite", { at: [1, 0], label: "Test tasks", note: "too easy" }),
-        human("expert", {
+        repository("suite", {
           at: [2, 0],
+          block: "checklist",
+          label: "Test tasks",
+          note: "too easy",
+        }),
+        human("expert", {
+          at: [3, 0],
           label: "Skilled person",
           note: "hard to find",
         }),
         instructions("figure", {
-          at: [3, 0],
+          at: [4, 0],
           highlight: true,
           label: "Published figure",
           note: "months old",
@@ -742,9 +761,13 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        station("suite", { at: [1, 0], label: "Test tasks" }),
-        human("expert", { at: [2, 0], label: "Skilled person" }),
-        instructions("figure", { at: [3, 0], label: "Published figure" }),
+        repository("suite", {
+          at: [2, 0],
+          block: "checklist",
+          label: "Test tasks",
+        }),
+        human("expert", { at: [3, 0], label: "Skilled person" }),
+        instructions("figure", { at: [4, 0], label: "Published figure" }),
         queue("jobs", { at: [1, 1], label: "Your jobs", level: 0.6 }),
         agent("agent", { at: [2, 1] }),
         check("check", { at: [3, 1], label: "Check" }),

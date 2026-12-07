@@ -422,7 +422,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Spec",
           note: "three answers",
@@ -485,7 +485,7 @@ export default defineLesson({
             scene: {
               put: [
                 instructions("spec", {
-                  at: [1, 0],
+                  at: [2, 0],
                   highlight: true,
                   label: "Spec",
                   note: "acceptance criteria",
@@ -526,7 +526,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], label: "HR" }),
         instructions("spec", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Spec",
           note: "for the summary",
@@ -593,7 +593,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         instructions("spec", {
           note: "new run reads it",
-          at: [1, 0],
+          at: [2, 0],
           label: "Spec",
         }),
         agent("agent", { at: [2, 1], note: "fresh start" }),
@@ -658,7 +658,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], label: "Finance" }),
         instructions("spec", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Spec",
           note: "invoice rules",
@@ -712,9 +712,9 @@ export default defineLesson({
       label: "Your turn: one order, two answers",
       scene: scene(
         human("you", { at: [0, 1], label: "Experts" }),
-        instructions("spec", { at: [1, 0], label: "Written rules" }),
+        instructions("spec", { at: [2, 0], label: "Written rules" }),
         agent("agent", { at: [2, 1], label: "Approval agent" }),
-        queue("orders", { at: [3, 0], label: "Orders", level: 0.4 }),
+        queue("orders", { at: [3, 1], label: "Orders", level: 0.4 }),
         system("check", { at: [4, 1], label: "Order system" }),
         link("write", "you", "spec", { label: "writes" }),
         link("reads", "spec", "agent", { label: "reads" }),
@@ -761,7 +761,7 @@ export default defineLesson({
             from: 1,
             put: [
               instructions("spec", {
-                at: [1, 0],
+                at: [2, 0],
                 label: "Spec",
                 note: "short",
                 tone: "green",
@@ -783,7 +783,7 @@ export default defineLesson({
             from: 3,
             put: [
               instructions("spec", {
-                at: [1, 0],
+                at: [2, 0],
                 highlight: true,
                 label: "Spec",
                 note: "long",
@@ -839,7 +839,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "still reading" }),
         instructions("spec", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Spec",
           note: "pages long",
@@ -882,7 +882,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("spec", {
-          at: [1, 0],
+          at: [2, 0],
           highlight: true,
           label: "Spec",
           note: "only source?",
@@ -927,7 +927,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        instructions("spec", { at: [1, 0], label: "Spec" }),
+        instructions("spec", { at: [2, 0], label: "Spec" }),
         agent("agent", { at: [2, 1] }),
         contextWindow("input", { at: [3, 0], label: "Context", level: 0.15 }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),

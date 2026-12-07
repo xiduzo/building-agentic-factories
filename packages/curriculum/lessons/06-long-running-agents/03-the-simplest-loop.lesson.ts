@@ -87,7 +87,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], note: "start" }),
         instructions("prompt", {
-          at: [1, 0],
+          at: [0, 2],
           label: "Prompt",
           note: "always the same",
         }),
@@ -128,7 +128,7 @@ export default defineLesson({
           tone: "red",
         }),
         instructions("prompt", {
-          at: [1, 0],
+          at: [0, 2],
           label: "Prompt",
           note: "always the same",
         }),
@@ -199,7 +199,7 @@ export default defineLesson({
       scene: scene(
         human("you", { note: "start once", at: [0, 1] }),
         instructions("prompt", {
-          at: [1, 0],
+          at: [0, 2],
           label: "Prompt",
           note: "always the same",
         }),
@@ -369,7 +369,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
-        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", {
           at: [1, 1],
           label: "Outer loop",
@@ -501,7 +501,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
@@ -641,7 +641,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "morning" }),
-        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
@@ -784,7 +784,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", {
           at: [1, 1],
           label: "Outer loop",
@@ -847,7 +847,7 @@ export default defineLesson({
           note: "watches, tunes",
         }),
         instructions("prompt", {
-          at: [1, 0],
+          at: [0, 2],
           highlight: true,
           label: "Prompt",
           note: "changed",
@@ -998,7 +998,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         instructions("prompt", {
-          at: [1, 0],
+          at: [0, 2],
           label: "Prompt",
           note: "same each week",
         }),
@@ -1051,7 +1051,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         human("you", { at: [0, 1] }),
-        instructions("prompt", { at: [1, 0], label: "Prompt" }),
+        instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
         contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),

@@ -8,7 +8,6 @@ import {
   queue,
   repository,
   script,
-  station,
 } from "@factories/scene/kit";
 import { defineLesson } from "../../src/define-lesson.ts";
 import { fact } from "../../src/facts.ts";
@@ -90,13 +89,13 @@ export default defineLesson({
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
         queue("review", {
-          at: [3, 2],
+          at: [3, 1],
           label: "Review queue",
           level: 1,
           tone: "red",
         }),
         human("reader", {
-          at: [4, 2],
+          at: [4, 1],
           highlight: true,
           label: "Reader",
           note: "skims",
@@ -128,9 +127,9 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
-        queue("review", { at: [3, 2], label: "Review queue", level: 1 }),
+        queue("review", { at: [3, 1], label: "Review queue", level: 1 }),
         human("reader", {
-          at: [4, 2],
+          at: [4, 1],
           highlight: true,
           label: "Reader",
           note: "light",
@@ -329,8 +328,9 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
-        station("evidence", {
+        repository("evidence", {
           at: [3, 0],
+          block: "filebox",
           highlight: true,
           label: "Evidence pack",
           tone: "green",
@@ -382,7 +382,7 @@ export default defineLesson({
                 }),
                 link("high", "risk", "review", { label: "high risk" }),
                 human("reader", {
-                  at: [4, 2],
+                  at: [4, 1],
                   label: "Reader",
                   note: "not needed",
                 }),
@@ -400,7 +400,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("reader", {
-                  at: [4, 2],
+                  at: [4, 1],
                   highlight: true,
                   label: "Reader",
                   note: "must release",
@@ -419,7 +419,7 @@ export default defineLesson({
             scene: {
               put: [
                 human("reader", {
-                  at: [4, 2],
+                  at: [4, 1],
                   highlight: true,
                   label: "Reader",
                   note: "must release",
@@ -442,7 +442,7 @@ export default defineLesson({
                   label: "with a label",
                 }),
                 human("reader", {
-                  at: [4, 2],
+                  at: [4, 1],
                   highlight: true,
                   label: "Reader",
                   note: "or a person",
@@ -488,20 +488,21 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
-        station("evidence", {
+        repository("evidence", {
           at: [3, 0],
+          block: "filebox",
           label: "Evidence pack",
           tone: "green",
         }),
         script("risk", {
-          at: [4, 0],
+          at: [5, 0],
           highlight: true,
           label: "Risk router",
           tone: "green",
         }),
-        queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
+        queue("review", { at: [3, 1], label: "Review queue", level: 0.2 }),
         human("reader", {
-          at: [4, 2],
+          at: [4, 1],
           highlight: true,
           label: "Reader",
           note: "named person",
@@ -536,15 +537,16 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
-        station("evidence", {
+        repository("evidence", {
           at: [3, 0],
+          block: "filebox",
           label: "Evidence pack",
           tone: "green",
         }),
-        script("risk", { at: [4, 0], label: "Risk router", tone: "green" }),
-        queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
+        script("risk", { at: [5, 0], label: "Risk router", tone: "green" }),
+        queue("review", { at: [3, 1], label: "Review queue", level: 0.2 }),
         human("reader", {
-          at: [4, 2],
+          at: [4, 1],
           highlight: true,
           label: "Reader",
           note: "still here",
@@ -575,14 +577,15 @@ export default defineLesson({
         queue("tickets", { at: [0, 1], label: "Tickets", level: 0.3 }),
         agent("builder", { at: [1, 1], block: "crew", label: "Agents" }),
         check("checks", { at: [2, 1], label: "Checks" }),
-        station("evidence", {
+        repository("evidence", {
           at: [3, 0],
+          block: "filebox",
           label: "Evidence pack",
           tone: "green",
         }),
-        script("risk", { at: [4, 0], label: "Risk router", tone: "green" }),
-        queue("review", { at: [3, 2], label: "Review queue", level: 0.2 }),
-        human("reader", { at: [4, 2], label: "Reader" }),
+        script("risk", { at: [5, 0], label: "Risk router", tone: "green" }),
+        queue("review", { at: [3, 1], label: "Review queue", level: 0.2 }),
+        human("reader", { at: [4, 1], label: "Reader" }),
         repository("main", { at: [5, 1], block: "page", label: "Product" }),
         link("take", "tickets", "builder"),
         link("build", "builder", "checks"),

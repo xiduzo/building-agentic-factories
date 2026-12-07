@@ -868,7 +868,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("handoff", {
-          at: [0, 0],
+          at: [0, 2],
           highlight: true,
           label: "Handoff",
           tone: "green",
@@ -1036,7 +1036,7 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         harness("harness", { at: [1, 1], label: "Harness" }),
         instructions("handoff", {
-          at: [0, 0],
+          at: [0, 2],
           highlight: true,
           label: "Handoff",
           note: "written text only",
@@ -1097,7 +1097,7 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
-        instructions("handoff", { at: [0, 0], label: "Handoff" }),
+        instructions("handoff", { at: [0, 2], label: "Handoff" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("notes", { at: [2, 0], label: "Notes" }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),

@@ -775,7 +775,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 0,
                 note: "none",
@@ -794,7 +794,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 0.2,
                 note: "one run",
@@ -817,7 +817,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 0.4,
                 note: "blocked, flawed",
@@ -840,7 +840,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 0.6,
                 note: "three runs",
@@ -863,7 +863,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 0.8,
                 note: "four runs",
@@ -886,7 +886,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 label: "Not merged",
                 level: 1,
                 note: "five runs",
@@ -950,7 +950,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("lost", {
-          at: [2, 2],
+          at: [2, 0],
           label: "Not merged",
           level: 0.6,
           note: "blocked, flawed",
@@ -1008,7 +1008,7 @@ export default defineLesson({
                 tone: "green",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 highlight: true,
                 label: "Not merged",
                 level: 0.3,
@@ -1033,7 +1033,7 @@ export default defineLesson({
                 tone: "amber",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 highlight: true,
                 label: "Not merged",
                 level: 0.6,
@@ -1058,7 +1058,7 @@ export default defineLesson({
                 tone: "red",
               }),
               queue("lost", {
-                at: [2, 2],
+                at: [2, 0],
                 highlight: true,
                 label: "Not merged",
                 level: 0.95,
@@ -1109,7 +1109,7 @@ export default defineLesson({
           note: "fewer",
         }),
         queue("lost", {
-          at: [2, 2],
+          at: [2, 0],
           highlight: true,
           label: "Not merged",
           level: 0.95,
@@ -1228,7 +1228,7 @@ export default defineLesson({
         }),
         queue("bill", { at: [5, 1], label: "Bill", level: 0.45 }),
         repository("merged", { at: [1, 2], label: "Merged" }),
-        queue("lost", { at: [2, 2], label: "Not merged", level: 0.6 }),
+        queue("lost", { at: [2, 0], label: "Not merged", level: 0.6 }),
         link("start", "people", "runs", { label: "times" }),
         link("loop", "runs", "harness", { label: "times" }),
         link("call", "harness", "model", { label: "times" }),
@@ -1322,7 +1322,7 @@ export default defineLesson({
             scene: {
               put: [
                 queue("lost", {
-                  at: [2, 2],
+                  at: [2, 0],
                   highlight: true,
                   label: "Rejected",
                   level: 0.4,
@@ -1399,7 +1399,7 @@ export default defineLesson({
           tone: "green",
         }),
         queue("lost", {
-          at: [2, 2],
+          at: [2, 0],
           label: "Rejected",
           level: 0.4,
           tone: "red",
@@ -1435,7 +1435,7 @@ export default defineLesson({
         }),
         queue("bill", { at: [5, 1], label: "Bill", level: 0.5 }),
         repository("merged", { at: [1, 2], label: "Merged" }),
-        queue("lost", { at: [2, 2], label: "Not merged", level: 0.6 }),
+        queue("lost", { at: [2, 0], label: "Not merged", level: 0.6 }),
         link("start", "people", "runs", { label: "times" }),
         link("loop", "runs", "harness", { label: "times" }),
         link("call", "harness", "model", { label: "times" }),

@@ -626,7 +626,7 @@ export default defineLesson({
           tone: "red",
         }),
         tool("mailbox", {
-          at: [2, 2],
+          at: [2, 0],
           block: "envelope",
           label: "Mailbox",
         }),
@@ -775,7 +775,7 @@ export default defineLesson({
             scene: {
               put: [
                 tool("mailbox", {
-                  at: [2, 2],
+                  at: [2, 0],
                   block: "envelope",
                   highlight: true,
                   label: "Mailbox",
@@ -830,7 +830,7 @@ export default defineLesson({
           tone: "green",
         }),
         tool("mailbox", {
-          at: [2, 2],
+          at: [2, 0],
           block: "envelope",
           highlight: true,
           label: "Mailbox",
@@ -896,7 +896,7 @@ export default defineLesson({
           note: "one client",
         }),
         tool("mailbox", {
-          at: [2, 2],
+          at: [2, 0],
           block: "envelope",
           label: "Mailbox",
           note: "off",
@@ -968,7 +968,7 @@ export default defineLesson({
           label: "Client folder",
         }),
         tool("mailbox", {
-          at: [2, 2],
+          at: [2, 0],
           block: "envelope",
           label: "Mailbox",
           note: "off",

@@ -4,6 +4,7 @@ import {
   app,
   check,
   contextWindow,
+  decider,
   guardrail,
   harness,
   human,
@@ -38,6 +39,7 @@ export const BLOCKS: Readonly<Record<string, NodePart>> = {
   Agent: agent("agent", HERE),
   "Chat app": app("chat-app", HERE),
   Check: check("check", HERE),
+  "Decision model": decider("decider", HERE),
   Context: contextWindow("context", { ...HERE, level: PART_FULL }),
   Guardrail: guardrail("guardrail", HERE),
   Harness: harness("harness", HERE),
@@ -155,7 +157,7 @@ export const EXTRAS: readonly Extra[] = [
   },
   {
     meaning:
-      "Plain code that decides a step without a model: a schedule, the code that starts the runs of a factory.",
+      "Plain code that runs the same way every time: a rule, a router, a schedule, a step of a workflow. No model chooses what it does.",
     name: "Script",
     part: script("script", HERE),
   },

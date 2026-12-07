@@ -707,7 +707,7 @@ export default defineLesson({
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.6 }),
         station("scope", {
-          at: [1, 2],
+          at: [0, 2],
           highlight: true,
           label: "Plan step",
           note: "not yet proven",
@@ -755,7 +755,7 @@ export default defineLesson({
       label: "Operating it",
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.5 }),
-        station("scope", { at: [1, 2], label: "Plan step", tone: "green" }),
+        station("scope", { at: [0, 2], label: "Plan step", tone: "green" }),
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
@@ -810,7 +810,7 @@ export default defineLesson({
       label: "What to keep",
       scene: scene(
         queue("issues", { at: [0, 1], label: "Issues", level: 0.5 }),
-        station("scope", { at: [1, 2], label: "Plan step", tone: "green" }),
+        station("scope", { at: [0, 2], label: "Plan step", tone: "green" }),
         agent("implement", { at: [1, 1], label: "Implement" }),
         agent("review", { at: [2, 1], label: "Review" }),
         agent("fix", { at: [3, 1], label: "Fix" }),
