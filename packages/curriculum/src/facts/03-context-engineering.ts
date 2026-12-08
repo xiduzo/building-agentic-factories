@@ -13,6 +13,17 @@ export const FACTS_03 = {
     value: "In one case from February 2026",
     volatility: "evergreen",
   },
+  "m03.eval-name": {
+    asOf: "2026-01",
+    reviewedAt: "2026-12-08",
+    source: {
+      read: "2026-12-08",
+      standing: "primary",
+      url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    },
+    value: "evaluation, or eval",
+    volatility: "evergreen",
+  },
   "m03.hybrid-fit": {
     asOf: "2025-09",
     reviewedAt: "2026-12-04",
@@ -81,9 +92,9 @@ export const FACTS_03 = {
   },
   "m03.skill-evals-first": {
     asOf: "2026-12",
-    reviewedAt: "2026-12-04",
+    reviewedAt: "2026-12-08",
     source: {
-      read: "2026-12-04",
+      read: "2026-12-08",
       standing: "primary",
       url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
     },

@@ -11,11 +11,11 @@ export default defineLesson({
   recall: [
     {
       answer:
-        "A run of the tests with no skill shows what fails today. The same tests show later that the skill works.",
+        "A run of the eval with no skill shows what fails today. The same eval shows later that the skill works.",
       options: [
         "The description that tells the model when to load it",
         "The steps, in the words that you say to the agent",
-        "The tests that show what the skill must fix",
+        "The eval that shows what the skill must fix",
       ],
       question:
         "You write a skill for a task that you explain each week. What do you write first?",
@@ -23,11 +23,11 @@ export default defineLesson({
       wrong: [
         {
           at: 0,
-          why: "The description matters, but without tests you cannot see if it loads the skill at the right moment.",
+          why: "The description matters, but without an eval you cannot see if it loads the skill at the right moment.",
         },
         {
           at: 1,
-          why: "Steps that you write first can repeat what the agent does right already. The tests show which steps the agent needs.",
+          why: "Steps that you write first can repeat what the agent does right already. The eval shows which steps the agent needs.",
         },
       ],
     },
@@ -133,41 +133,41 @@ export default defineLesson({
     {
       body: [
         {
-          at: "tests",
-          text: "Before you write the body, write the tests. Write a few asks that must load the skill: a client update, a status note, the Friday mail. Write a few near misses that must not: a contract mail, an offer.",
+          at: "eval",
+          text: `Before the body, write an ${fact("m03.eval-name")}: a small set of tasks that show if the skill works. A few asks must load the skill: a client update, a status note, the Friday mail. Near misses must not: a contract mail, an offer.`,
         },
         {
           at: "agent",
-          text: "Add one check of the result: the update holds no internal notes. Run all the tests now, with no skill. The failures show what the skill must fix.",
+          text: "Add one check of the result: the update holds no internal notes. Run the eval now, with no skill. The failures show what the skill must fix.",
         },
-        `One model maker gives the same advice in its guide for skills: write at least ${fact("m03.skill-evals-first")} tests before the long text. Then the skill solves real problems.`,
+        `One model maker gives the same advice in its guide for skills: write at least ${fact("m03.skill-evals-first")} tasks before the long text. Then the skill solves real problems.`,
       ],
       callout:
-        "Write the tests before the skill. Then you know what the skill must fix, and you see when it works.",
+        "Write the eval before the skill. Then you know what the skill must fix, and you see when it works.",
       chapter: "technique",
-      id: "write-the-tests-first",
-      label: "Write the tests first",
+      id: "write-the-eval-first",
+      label: "Write the eval first",
       lever: {
         goal: {
           found:
             "Asks that must load catch a skill that never loads. Near misses catch a skill that loads too often. The check catches a bad update.",
-          reading: "tests both sides and the result",
+          reading: "covers both sides and the result",
         },
         kind: "switches",
-        otherwise: "tests very little",
-        outcome: "The set of tests",
-        prompt: "In your tests",
+        otherwise: "covers very little",
+        outcome: "The eval",
+        prompt: "In your eval",
         rules: [
           {
             on: [0, 1, 2],
-            reading: "tests both sides and the result",
+            reading: "covers both sides and the result",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "all sides",
                   tone: "green",
                 }),
@@ -179,11 +179,11 @@ export default defineLesson({
             reading: "misses a skill that loads too often",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "no near misses",
                   tone: "red",
                 }),
@@ -195,11 +195,11 @@ export default defineLesson({
             reading: "misses a skill that never loads",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "no load asks",
                   tone: "red",
                 }),
@@ -211,11 +211,11 @@ export default defineLesson({
             reading: "misses a bad update",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "no result check",
                   tone: "red",
                 }),
@@ -264,11 +264,11 @@ export default defineLesson({
             },
           },
         ],
-        task: "Each switch is one kind of test. Find the set that catches each way in which the skill can fail.",
+        task: "Each switch is one kind of task in the eval. Find the set that catches each way in which the skill can fail.",
       },
       predict: {
         answer:
-          "A run with no skill shows what fails today, so you write only what fixes it. The same tests show later that the skill works.",
+          "A run with no skill shows what fails today, so you write only what fixes it. The same eval shows later that the skill works.",
         options: [
           "After you write the body",
           "Before you write the body",
@@ -277,37 +277,43 @@ export default defineLesson({
         partly: [
           {
             at: 2,
-            why: "A real ask that fails does become a test. But if you wait for it, you write the body with no view of what it must fix.",
+            why: "A real ask that fails does become a task in the eval. But if you wait for it, you write the body with no view of what it must fix.",
           },
         ],
         question:
-          "You want to write the Friday skill. When do you write the asks that test it?",
+          "You want to write the Friday skill. When do you write the eval: the tasks that show if the skill works?",
         right: 1,
         wrong: [
           {
             at: 0,
-            why: "Tests that come after the body only confirm what you wrote. They do not show which lines the agent needed.",
+            why: "An eval that comes after the body only confirms what you wrote. It does not show which lines the agent needed.",
           },
         ],
       },
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "no skill yet", label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
           highlight: true,
-          label: "Test cases",
+          label: "Eval tasks",
           note: "asks and near misses",
           tone: "green",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
-        link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", {
-          highlight: true,
-          label: "test asks",
+        instructions("skill", {
+          at: [2, 0],
+          label: "Update skill",
+          note: "not written yet",
         }),
-        link("load", "file", "agent", { label: "loads" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("try", "eval", "agent", {
+          highlight: true,
+          label: "eval asks",
+        }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { dashed: true, label: "must load" })
       ),
     },
     {
@@ -471,10 +477,10 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
-          label: "Test cases",
+          label: "Eval tasks",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
@@ -485,8 +491,9 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", { label: "test asks" }),
-        link("load", "file", "agent", { label: "loads" })
+        link("try", "eval", "agent", { label: "eval asks" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("line", "skill", "agent", { dashed: true, label: "must load" })
       ),
     },
     {
@@ -498,7 +505,7 @@ export default defineLesson({
         "Say what the skill does and when to use it, in the words of the person who asks. So: writes the weekly update for a client from the project sheet. Use it for a client update, a status note or the Friday mail.",
         {
           at: "agent",
-          text: "Run the tests again. The three asks load the skill, the near misses stay quiet, and the update holds no internal notes.",
+          text: "Run the eval again. The three asks load the skill, the near misses stay quiet, and the update holds no internal notes.",
         },
       ],
       callout:
@@ -583,10 +590,10 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "update skill", label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
-          label: "Test cases",
+          label: "Eval tasks",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", {
@@ -597,7 +604,7 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", { label: "test asks" }),
+        link("try", "eval", "agent", { label: "eval asks" }),
         link("load", "file", "agent", { label: "loads" }),
         link("line", "skill", "agent", { highlight: true, label: "loads" }),
         packet("body", "line", { label: "the steps", tone: "green" })
@@ -614,12 +621,12 @@ export default defineLesson({
           text: "The agent starts from the project sheet and forces a contract into one page. A broad description costs twice: the body uses room in the wrong tasks, and its steps steer the wrong work.",
         },
         {
-          at: "tests",
-          text: "Your tests catch this: the near misses now load the skill. Run each ask a few times. The model does not always choose the same way.",
+          at: "eval",
+          text: "Your eval catches this: the near misses now load the skill. Run each ask a few times. The model does not always choose the same way.",
         },
       ],
       callout:
-        "Test a description from both sides: the skill must load at the right moment, and stay quiet at the wrong moment.",
+        "Evaluate a description from both sides: the skill must load at the right moment, and stay quiet at the wrong moment.",
       chapter: "trade-off",
       id: "too-broad",
       label: "Too broad: it loads for everything",
@@ -636,11 +643,11 @@ export default defineLesson({
             reading: "loads for neither",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "load asks fail",
                   tone: "red",
                 }),
@@ -670,11 +677,11 @@ export default defineLesson({
             reading: "loads for the update only",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "all pass",
                   tone: "green",
                 }),
@@ -702,7 +709,7 @@ export default defineLesson({
         ],
         outcome: "The skill",
         prompt: "The description says",
-        task: "You test two asks: the Friday update and a contract mail. Pick each description. Find the description that passes both tests.",
+        task: "Your eval holds two asks: the Friday update and a contract mail. Pick each description. Find the description that passes both asks.",
       },
       predict: {
         answer:
@@ -731,11 +738,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], note: "wrong steps", label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
           highlight: true,
-          label: "Test cases",
+          label: "Eval tasks",
           note: "near misses fail",
           tone: "red",
         }),
@@ -748,7 +755,7 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", { label: "test asks" }),
+        link("try", "eval", "agent", { label: "eval asks" }),
         link("load", "file", "agent", { label: "loads" }),
         link("line", "skill", "agent", { highlight: true, label: "loads" }),
         packet("task", "ask", { label: "contract mail" }),
@@ -762,20 +769,20 @@ export default defineLesson({
           text: "The skill works, so it grows: a price list, the layout for the yearly review. As with the layers in the skills lesson, keep the usual steps in the body. Put the rare parts in files next to it.",
         },
         {
-          at: "tests",
-          text: "Run the tests after each change, to the description or to the body. A fix for one ask can break a different one.",
+          at: "eval",
+          text: "Run the eval after each change, to the description or to the body. A fix for one ask can break a different one.",
         },
-        "When a real ask fails, add it to the tests. A colleague asks for the weekly client summary, and the skill stays quiet. You add that ask to the tests, and then you fix the description.",
+        "When a real ask fails, add it to the eval. A colleague asks for the weekly client summary, and the skill stays quiet. You add that ask to the eval, and then you fix the description.",
       ],
       callout:
-        "The tests are part of the skill. Keep them next to it, and run them after every change.",
+        "The eval is part of the skill. Keep it next to the skill, and run it after every change.",
       chapter: "insight",
-      id: "change-then-test-again",
-      label: "Change it, then run the tests again",
+      id: "change-then-run-the-eval",
+      label: "Change it, then run the eval again",
       lever: {
         goal: {
           found:
-            "A fix in the chat helps one time. A test keeps the fix: each later change must pass that ask too.",
+            "A fix in the chat helps one time. A task in the eval keeps the fix: each later change must pass that ask too.",
           reading: "each later change must pass it",
         },
         kind: "choice",
@@ -790,10 +797,10 @@ export default defineLesson({
                   highlight: true,
                   note: "again Friday",
                 }),
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "no new ask",
                 }),
                 packet("fix", "ask", { label: "a fix", tone: "red" }),
@@ -802,23 +809,23 @@ export default defineLesson({
             spot: ["agent"],
           },
           {
-            label: "Add the ask to the tests",
+            label: "Add the ask to the eval",
             reading: "each later change must pass it",
             scene: {
               put: [packet("fix", "try", { label: "new ask", tone: "green" })],
             },
-            spot: ["tests"],
+            spot: ["eval"],
           },
           {
             label: "Write the skill again",
             reading: "new failures in other asks",
             scene: {
               put: [
-                instructions("tests", {
+                instructions("eval", {
                   at: [1, 2],
                   block: "checklist",
                   highlight: true,
-                  label: "Test cases",
+                  label: "Eval tasks",
                   note: "old asks fail",
                   tone: "red",
                 }),
@@ -841,11 +848,11 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
           highlight: true,
-          label: "Test cases",
+          label: "Eval tasks",
           note: "one more ask",
           tone: "green",
         }),
@@ -859,9 +866,9 @@ export default defineLesson({
           tone: "green",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", {
+        link("try", "eval", "agent", {
           highlight: true,
-          label: "test asks",
+          label: "eval asks",
         }),
         link("load", "file", "agent", { label: "loads" }),
         link("line", "skill", "agent", { label: "loads" }),
@@ -870,9 +877,9 @@ export default defineLesson({
     },
     {
       body: [
-        "A skill starts from a task that you explain again and again. Write the tests first: asks that must load it, near misses that must not, and a check of the result.",
+        "A skill starts from a task that you explain again and again. Write the eval first: asks that must load it, near misses that must not, and a check of the result.",
         "The body holds what you had to say, and nothing that the agent knew already. The description says what the skill does, when to use it and where it stops.",
-        "Run the tests after every change. When a real ask fails, add it to the tests.",
+        "Run the eval after every change. When a real ask fails, add it to the eval.",
       ],
       callout:
         "Next: find the right text at the moment that the task needs it, with search, retrieval and tools that load late.",
@@ -882,16 +889,16 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [1, 1], label: "Agent" }),
-        instructions("tests", {
+        instructions("eval", {
           at: [1, 2],
           block: "checklist",
-          label: "Test cases",
+          label: "Eval tasks",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         instructions("skill", { at: [2, 0], label: "Update skill" }),
         instructions("extra", { at: [3, 0], label: "Price list" }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("try", "tests", "agent", { label: "test asks" }),
+        link("try", "eval", "agent", { label: "eval asks" }),
         link("load", "file", "agent", { label: "loads" }),
         link("line", "skill", "agent", { dashed: true, label: "description" }),
         link("points", "skill", "extra", { dashed: true, label: "points to" })
