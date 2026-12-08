@@ -2,7 +2,6 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   check,
-  contextWindow,
   human,
   instructions,
   link,
@@ -91,7 +90,6 @@ export default defineLesson({
           label: "Prompt",
           note: "always the same",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -101,8 +99,6 @@ export default defineLesson({
         repository("repo", { at: [4, 1], label: "Repository" }),
         link("byhand", "you", "session", { label: "starts" }),
         link("typed", "prompt", "session", { label: "prompt" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("write", "session", "repo", { label: "saves" }),
         packet("go", "byhand", { label: "start" })
@@ -132,7 +128,6 @@ export default defineLesson({
           label: "Prompt",
           note: "always the same",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.02 }),
         agent("session", { at: [2, 1], label: "Agent", note: "idle" }),
         instructions("plan", {
           at: [2, 2],
@@ -146,8 +141,6 @@ export default defineLesson({
           label: "starts",
         }),
         link("typed", "prompt", "session", { label: "prompt" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("write", "session", "repo", { label: "saves" })
       ),
@@ -209,7 +202,6 @@ export default defineLesson({
           label: "Outer loop",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -223,8 +215,6 @@ export default defineLesson({
           highlight: true,
           label: "new run",
         }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("write", "session", "repo", { label: "saves" }),
         packet("again", "round", { label: "again", tone: "green" })
@@ -375,7 +365,6 @@ export default defineLesson({
           label: "Outer loop",
           note: "still going",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -392,8 +381,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("write", "session", "repo", { highlight: true, label: "saves" }),
         packet("fault", "write", { label: "fault", tone: "red" })
@@ -503,7 +490,6 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -521,8 +507,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { highlight: true, label: "tries" }),
         link("fail", "checks", "session", { label: "fails" }),
@@ -643,7 +627,6 @@ export default defineLesson({
         human("you", { at: [0, 1], note: "morning" }),
         instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -666,8 +649,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
         link("fail", "checks", "session", { label: "fails" }),
@@ -790,7 +771,6 @@ export default defineLesson({
           label: "Outer loop",
           note: "still going",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -814,8 +794,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
         link("fail", "checks", "session", { label: "fails" }),
@@ -853,7 +831,6 @@ export default defineLesson({
           note: "changed",
         }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -870,8 +847,6 @@ export default defineLesson({
         link("tune", "you", "prompt", { highlight: true, label: "tunes" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
         link("fail", "checks", "session", { label: "fails" }),
@@ -1009,7 +984,6 @@ export default defineLesson({
           note: "every Monday",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -1028,8 +1002,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { highlight: true, label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("data", "inputs", "session", { label: "reads" }),
         link("try", "session", "checks", { label: "tries" }),
@@ -1053,7 +1025,6 @@ export default defineLesson({
         human("you", { at: [0, 1] }),
         instructions("prompt", { at: [0, 2], label: "Prompt" }),
         script("loop", { at: [1, 1], label: "Outer loop" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.1 }),
         agent("session", { at: [2, 1], label: "Agent" }),
         instructions("plan", {
           at: [2, 2],
@@ -1065,8 +1036,6 @@ export default defineLesson({
         link("once", "you", "loop", { label: "once" }),
         link("feed", "prompt", "loop", { label: "prompt" }),
         link("round", "loop", "session", { label: "new run" }),
-        link("read", "input", "session", { label: "reads" }),
-        link("writes", "session", "input", { label: "writes" }),
         link("state", "plan", "session", { label: "reads first" }),
         link("try", "session", "checks", { label: "tries" }),
         link("fail", "checks", "session", { label: "fails" }),

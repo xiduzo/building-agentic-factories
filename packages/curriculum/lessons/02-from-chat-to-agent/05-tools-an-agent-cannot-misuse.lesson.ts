@@ -1,13 +1,10 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  contextWindow,
   flow,
-  harness,
   hop,
   human,
   link,
-  model,
   packet,
   tool,
 } from "@factories/scene/kit";
@@ -72,7 +69,7 @@ export default defineLesson({
       body: [
         "Your agent plans meetings. The calendar system has two dozen functions. You offered each function to the agent as a tool: list people, list events, create event, change event, delete event and many more.",
         {
-          at: "input",
+          at: "agent",
           text: "Every call describes all the tools, so the context is partly full before you ask a question. The drawing shows five tools.",
         },
       ],
@@ -83,9 +80,7 @@ export default defineLesson({
       label: "Every function becomes a tool",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.4 }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("people", { at: [1, 0], block: "table", label: "List people" }),
         tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
         tool("create", {
@@ -99,30 +94,19 @@ export default defineLesson({
           label: "Change event",
         }),
         tool("remove", {
-          at: [3, 2],
+          at: [2, 1],
           block: "calendar",
           label: "Delete event",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("read"),
-          hop("write"),
-          hop("return"),
-          hop("reply")
-        )
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        flow(hop("ask"), hop("reply"))
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "You ask: move the team meeting to Thursday. The model must pick one tool out of two dozen, and some of them sound alike.",
         },
         {
@@ -158,9 +142,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.45 }),
-        model("model", { at: [3, 1], note: "create?" }),
+        agent("agent", {
+          at: [1, 1],
+          label: "Agent",
+          note: "create?",
+        }),
         tool("people", { at: [1, 0], block: "table", label: "List people" }),
         tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
         tool("create", {
@@ -177,34 +163,22 @@ export default defineLesson({
           label: "Change event",
         }),
         tool("remove", {
-          at: [3, 2],
+          at: [2, 1],
           block: "calendar",
           label: "Delete event",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runcreate", "harness", "create", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runcreate", "agent", "create", {
           highlight: true,
           label: "runs",
         }),
-        link("resultcreate", "create", "harness", { label: "result" }),
+        link("resultcreate", "create", "agent", { label: "result" }),
         packet("twice", "runcreate", { label: "a second one", tone: "red" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runcreate"),
           hop("resultcreate", "created"),
-          hop("call", "result"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),
@@ -216,7 +190,7 @@ export default defineLesson({
           text: "The next time the model picks change event. That tool wants the meeting as a long code and the day as an exact date.",
         },
         {
-          at: "input",
+          at: "events",
           text: "List events returned thirty rows of codes. The model copies the wrong code and writes the day as next Thursday. The tool answers: error, invalid input. That tells the model nothing, so the model tries the same thing again.",
         },
       ],
@@ -227,14 +201,11 @@ export default defineLesson({
       label: "The right tool, with wrong values",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", {
-          at: [2, 1],
-          label: "Context",
-          level: 0.6,
-          note: "rows of codes",
+        agent("agent", {
+          at: [1, 1],
+          label: "Agent",
+          note: "tries again",
         }),
-        model("model", { at: [3, 1], note: "tries again" }),
         tool("people", { at: [1, 0], block: "table", label: "List people" }),
         tool("events", { at: [0, 2], block: "calendar", label: "List events" }),
         tool("create", {
@@ -251,36 +222,28 @@ export default defineLesson({
           tone: "red",
         }),
         tool("remove", {
-          at: [3, 2],
+          at: [2, 1],
           block: "calendar",
           label: "Delete event",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runchange", "harness", "change", {
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runchange", "agent", "change", {
           highlight: true,
           label: "runs",
         }),
-        link("resultchange", "change", "harness", { label: "result" }),
-        packet("result", "call", { label: "error", tone: "red" }),
+        link("resultchange", "change", "agent", { label: "result" }),
+        link("runevents", "agent", "events", { label: "runs" }),
+        link("resultevents", "events", "agent", { label: "result" }),
+        packet("result", "resultchange", { label: "error", tone: "red" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
+          hop("runevents", "list"),
+          hop("resultevents", "thirty rows"),
           hop("runchange"),
-          hop("resultchange", "error"),
-          hop("call", "error"),
-          hop("read"),
-          hop("write", "same again"),
-          hop("return", "same again"),
+          hop("resultchange", "error", "red"),
           hop("runchange", "again"),
-          hop("resultchange", "error")
+          hop("resultchange", "error", "red")
         )
       ),
     },
@@ -291,7 +254,7 @@ export default defineLesson({
           text: "Build tools for the jobs of the agent, and do not copy the functions of the system. One tool, schedule meeting, finds a free hour for the people that you name and books it. Another tool, move meeting, takes a title and a new day.",
         },
         {
-          at: "input",
+          at: "agent",
           text: "The work to join small steps now happens in the tool, in code. The model makes one choice among a small number of clear tools, and fewer descriptions fill the context.",
         },
         "Give each tool a clear name and a description that says when to use it and when not to. Tools that sound alike invite the wrong choice.",
@@ -314,23 +277,10 @@ export default defineLesson({
             reading: "five tool calls, and four mistakes in ten tasks",
             scene: {
               put: [
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("read"),
-                  hop("write"),
-                  hop("return"),
-                  hop("reply")
-                ),
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.45,
-                  note: "many tools",
-                  tone: "amber",
-                }),
-                model("model", {
-                  at: [3, 1],
+                flow(hop("ask"), hop("reply")),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   note: "more mistakes",
                   tone: "red",
                 }),
@@ -350,7 +300,7 @@ export default defineLesson({
                   label: "Change event",
                 }),
                 tool("remove", {
-                  at: [3, 2],
+                  at: [2, 1],
                   block: "calendar",
                   label: "Delete event",
                 }),
@@ -363,15 +313,12 @@ export default defineLesson({
             reading: "one tool call, and two mistakes in ten tasks",
             scene: {
               put: [
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.1,
-                  note: "few tools",
-                  tone: "green",
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "one call",
                 }),
-                model("model", { at: [3, 1], note: "one call" }),
-                link("runmove", "harness", "move", {
+                link("runmove", "agent", "move", {
                   highlight: true,
                   label: "runs",
                 }),
@@ -410,9 +357,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
@@ -425,26 +370,22 @@ export default defineLesson({
           highlight: true,
           label: "Move meeting",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { label: "runs" }),
+        link("resultmove", "move", "agent", { label: "result" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runmove", "move"),
           hop("resultmove"),
-          hop("call", "result"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),
@@ -452,7 +393,7 @@ export default defineLesson({
     {
       body: [
         {
-          at: "input",
+          at: "agent",
           text: "The harness puts the result of a tool in the context, and the model reads it. So return what a person wants to read: team meeting, Thursday at ten, room Oak, with Ana and Ben.",
         },
         "Omit internal codes that the model cannot use. Return little: the meeting that matches, and never the full calendar. A long result fills the context, costs more and hides the line that matters.",
@@ -464,41 +405,36 @@ export default defineLesson({
       label: "Results that carry meaning",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", {
-          at: [2, 1],
-          highlight: true,
-          label: "Context",
-          level: 0.12,
-        }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
           label: "Schedule meeting",
         }),
         tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
-        packet("result", "call", { label: "names, no codes", tone: "green" }),
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { label: "runs" }),
+        link("resultmove", "move", "agent", {
+          highlight: true,
+          label: "result",
+        }),
+        packet("result", "resultmove", {
+          label: "names, no codes",
+          tone: "green",
+        }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runmove", "move"),
           hop("resultmove"),
-          hop("call", "result"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("reply")
         )
       ),
@@ -540,9 +476,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.14 }),
-        model("model", { at: [3, 1], note: "corrects" }),
+        agent("agent", {
+          at: [1, 1],
+          label: "Agent",
+          note: "corrects",
+        }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
@@ -556,27 +494,26 @@ export default defineLesson({
           note: "says why",
           tone: "amber",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
-        packet("result", "call", { label: "give a later day" }),
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { label: "runs" }),
+        link("resultmove", "move", "agent", {
+          highlight: true,
+          label: "result",
+        }),
+        packet("result", "resultmove", { label: "give a later day" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runmove", "move"),
-          hop("resultmove", "error"),
-          hop("call", "error"),
-          hop("read"),
-          hop("write", "corrects"),
-          hop("return", "new request"),
+          hop("resultmove", "error", "red"),
           hop("runmove", "later day")
         )
       ),
@@ -589,7 +526,7 @@ export default defineLesson({
         },
         "A failure that a tool hides reads as success to the agent. The same happens when the harness cuts a long result, and the error was in the part that it removed.",
         {
-          at: "input",
+          at: "agent",
           text: "So make a tool fail loudly. The last lines of each result hold a short summary: failed, the room system did not answer. After that comes the place of the full log.",
         },
       ],
@@ -600,14 +537,11 @@ export default defineLesson({
       label: "Fail loudly",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", {
-          at: [2, 1],
-          highlight: true,
-          label: "Context",
-          level: 0.14,
+        agent("agent", {
+          at: [1, 1],
+          label: "Agent",
+          note: "sees no error",
         }),
-        model("model", { at: [3, 1], note: "sees the failure" }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
@@ -618,34 +552,30 @@ export default defineLesson({
           block: "calendar",
           highlight: true,
           label: "Move meeting",
-          note: "fails loudly",
-          tone: "amber",
+          note: "hides the failure",
+          tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
-        packet("result", "call", {
-          label: "failed, see the log",
-          tone: "amber",
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
         }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { label: "runs" }),
+        link("resultmove", "move", "agent", {
+          highlight: true,
+          label: "result",
+        }),
+        packet("result", "resultmove", { label: "empty result" }),
         flow(
           hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("runmove", "move"),
-          hop("resultmove", "failed"),
-          hop("call", "failed"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
-          hop("reply")
+          hop("resultmove", "empty"),
+          hop("reply", "moved")
         )
       ),
     },
@@ -683,10 +613,12 @@ export default defineLesson({
                   note: "real rooms only",
                   tone: "green",
                 }),
-                packet("answer", "runmove", {
-                  label: "room from list",
-                  tone: "green",
-                }),
+                flow(
+                  hop("ask"),
+                  hop("runmove", "room from list", "green"),
+                  hop("resultmove", "moved"),
+                  hop("reply")
+                ),
               ],
             },
           },
@@ -695,10 +627,11 @@ export default defineLesson({
             reading: "the model writes it, and a clear error guards it",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
-                  note: "fills the day",
+                  label: "Agent",
+                  note: "the model fills it",
                   tone: "amber",
                 }),
                 tool("move", {
@@ -709,10 +642,14 @@ export default defineLesson({
                   note: "checks the day",
                   tone: "amber",
                 }),
-                packet("answer", "runmove", {
-                  label: "new day",
-                  tone: "amber",
-                }),
+                flow(
+                  hop("ask"),
+                  hop("runmove", "a past day", "amber"),
+                  hop("resultmove", "give a later day", "red"),
+                  hop("runmove", "a later day"),
+                  hop("resultmove", "moved"),
+                  hop("reply")
+                ),
               ],
             },
           },
@@ -721,17 +658,19 @@ export default defineLesson({
             reading: "code writes it: the model cannot change it",
             scene: {
               put: [
-                harness("harness", {
+                agent("agent", {
                   at: [1, 1],
                   highlight: true,
-                  label: "Harness",
-                  note: "fills your name",
+                  label: "Agent",
+                  note: "code fills your name",
                   tone: "green",
                 }),
-                packet("answer", "runmove", {
-                  label: "your name",
-                  tone: "green",
-                }),
+                flow(
+                  hop("ask"),
+                  hop("runmove", "your name", "green"),
+                  hop("resultmove", "moved"),
+                  hop("reply")
+                ),
               ],
             },
           },
@@ -742,9 +681,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
-        model("model", { at: [3, 1] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("schedule", {
           at: [1, 2],
           block: "calendar",
@@ -759,35 +696,26 @@ export default defineLesson({
           label: "Move meeting",
           note: "fixed choices",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { highlight: true, label: "runs" }),
-        link("resultmove", "move", "harness", { label: "result" }),
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { highlight: true, label: "runs" }),
+        link("resultmove", "move", "agent", { label: "result" }),
         packet("answer", "reply", { label: "moved", tone: "green" }),
-        flow(
-          hop("ask"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
-          hop("runmove"),
-          hop("resultmove"),
-          hop("call", "result"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
-          hop("reply")
-        )
+        flow(hop("ask"), hop("runmove"), hop("resultmove"), hop("reply"))
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "You ask for a meeting every two weeks. No tool can do that. Each new kind of task is a tool that you must build.",
         },
         "Good tools also come from what you see. You run real tasks, read where the agent went wrong and change the tool. A fix that helps one model does not always help another.",
@@ -830,30 +758,22 @@ export default defineLesson({
               put: [
                 flow(
                   hop("ask"),
-                  hop("call", "call"),
-                  hop("read"),
-                  hop("write", "request"),
-                  hop("return", "request"),
-                  hop("runcreate", "create"),
-                  hop("resultcreate"),
-                  hop("call", "result"),
-                  hop("read"),
-                  hop("write", "answer"),
-                  hop("return", "answer"),
+                  hop("runevents", "list"),
+                  hop("resultevents", "free days"),
+                  hop("runcreate", "first week"),
+                  hop("resultcreate", "created"),
+                  hop("runcreate", "third week"),
+                  hop("resultcreate", "created"),
                   hop("reply")
                 ),
-                link("resultcreate", "create", "harness", { label: "result" }),
-                contextWindow("input", {
-                  at: [2, 1],
-                  label: "Context",
-                  level: 0.45,
-                  note: "many tools",
-                  tone: "amber",
-                }),
-                model("model", {
-                  at: [3, 1],
+                link("runevents", "agent", "events", { label: "runs" }),
+                link("resultevents", "events", "agent", { label: "result" }),
+                link("resultcreate", "create", "agent", { label: "result" }),
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
-                  note: "combines them",
+                  label: "Agent",
+                  note: "many calls, more mistakes",
                   tone: "amber",
                 }),
                 tool("events", {
@@ -872,17 +792,13 @@ export default defineLesson({
                   label: "Change event",
                 }),
                 tool("remove", {
-                  at: [3, 2],
+                  at: [2, 1],
                   block: "calendar",
                   label: "Delete event",
                 }),
-                link("runcreate", "harness", "create", {
+                link("runcreate", "agent", "create", {
                   highlight: true,
                   label: "runs",
-                }),
-                packet("twice", "runcreate", {
-                  label: "more mistakes",
-                  tone: "red",
                 }),
               ],
               take: ["schedule", "move"],
@@ -895,11 +811,10 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "every two weeks?" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.12 }),
-        model("model", {
-          at: [3, 1],
+        agent("agent", {
+          at: [1, 1],
           highlight: true,
+          label: "Agent",
           note: "no tool fits",
           tone: "red",
         }),
@@ -909,25 +824,22 @@ export default defineLesson({
           label: "Schedule meeting",
         }),
         tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
-        link("ask", "you", "harness", { highlight: true, label: "ask" }),
-        link("reply", "harness", "you", { label: "answer" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("runmove", "harness", "move", { dashed: true, label: "runs" }),
-        link("resultmove", "move", "harness", {
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
           dashed: true,
           label: "result",
         }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("read"),
-          hop("write", "no tool"),
-          hop("return", "no tool"),
-          hop("reply")
-        )
+        link("ask", "you", "agent", { highlight: true, label: "ask" }),
+        link("reply", "agent", "you", { label: "answer" }),
+        link("runmove", "agent", "move", { dashed: true, label: "runs" }),
+        link("resultmove", "move", "agent", {
+          dashed: true,
+          label: "result",
+        }),
+        flow(hop("ask"), hop("reply", "no tool"))
       ),
     },
     {
@@ -950,6 +862,14 @@ export default defineLesson({
           label: "Schedule meeting",
         }),
         tool("move", { at: [2, 0], block: "calendar", label: "Move meeting" }),
+        link("runschedule", "agent", "schedule", {
+          dashed: true,
+          label: "runs",
+        }),
+        link("resultschedule", "schedule", "agent", {
+          dashed: true,
+          label: "result",
+        }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("runmove", "agent", "move", { label: "runs" }),

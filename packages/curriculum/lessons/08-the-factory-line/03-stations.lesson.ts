@@ -327,7 +327,6 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", {
@@ -340,8 +339,6 @@ export default defineLesson({
         agent("fix", { at: [2, 2], label: "Agent: fix", note: "one failure" }),
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         link("ticket", "tracker", "write", { label: "ticket" }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { label: "change" }),
         link("clean", "format", "send", { label: "clean" }),
         link("push", "send", "checks", { label: "pushes" }),
@@ -408,7 +405,6 @@ export default defineLesson({
           highlight: true,
           label: "Agent: match",
         }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.2 }),
         station("totals", {
           at: [2, 1],
           highlight: true,
@@ -425,8 +421,6 @@ export default defineLesson({
         queue("approvals", { at: [4, 1], label: "Approval queue", level: 0.4 }),
         human("approver", { at: [5, 1], label: "Clerk" }),
         link("ticket", "inbox", "match", { label: "invoice" }),
-        link("reads", "input", "match", { label: "reads" }),
-        link("writes", "match", "input", { label: "writes" }),
         link("matched", "match", "totals", { label: "matched" }),
         link("adds", "totals", "filing", { label: "totals match" }),
         link("differs", "totals", "explain", {
@@ -601,7 +595,6 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", {
@@ -619,8 +612,6 @@ export default defineLesson({
           note: "takes the branch",
         }),
         link("ticket", "tracker", "write", { label: "ticket" }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { label: "change" }),
         link("clean", "format", "send", { label: "clean" }),
         link("push", "send", "checks", { label: "pushes" }),
@@ -700,10 +691,9 @@ export default defineLesson({
                   note: "flawed",
                   tone: "red",
                 }),
-                contextWindow("input", {
-                  at: [1, 0],
-                  label: "Context",
-                  level: 0.3,
+                agent("write", {
+                  at: [1, 1],
+                  label: "Agent: write",
                   note: "better instructions",
                   tone: "amber",
                 }),
@@ -761,7 +751,6 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
@@ -775,8 +764,6 @@ export default defineLesson({
           note: "flawed, blocked, manual",
         }),
         link("ticket", "tracker", "write", { label: "ticket" }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { label: "change" }),
         link("clean", "format", "send", { label: "clean" }),
         link("push", "send", "checks", { label: "pushes" }),
@@ -838,7 +825,6 @@ export default defineLesson({
           note: "forward pressure",
         }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", {
@@ -861,8 +847,6 @@ export default defineLesson({
           highlight: true,
           label: "ticket",
         }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { label: "change" }),
         link("clean", "format", "send", { label: "clean" }),
         link("push", "send", "checks", { label: "pushes" }),
@@ -926,7 +910,6 @@ export default defineLesson({
           note: "does not fit",
           tone: "amber",
         }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.2 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
@@ -941,8 +924,6 @@ export default defineLesson({
           tone: "amber",
         }),
         link("ticket", "tracker", "write", { label: "ticket" }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { dashed: true, label: "change" }),
         link("clean", "format", "send", { dashed: true, label: "clean" }),
         link("push", "send", "checks", { dashed: true, label: "pushes" }),
@@ -969,7 +950,6 @@ export default defineLesson({
       scene: scene(
         queue("tracker", { at: [0, 1], label: "Tracker", level: 0.5 }),
         agent("write", { at: [1, 1], label: "Agent: write" }),
-        contextWindow("input", { at: [1, 0], label: "Context", level: 0.3 }),
         station("format", { at: [2, 1], label: "Format, fast checks" }),
         station("send", { at: [3, 1], label: "Push" }),
         check("checks", { at: [4, 1], label: "Full checks" }),
@@ -977,8 +957,6 @@ export default defineLesson({
         human("reviewer", { at: [5, 1], label: "Engineer" }),
         queue("ends", { at: [4, 2], label: "Not shipped", level: 0.4 }),
         link("ticket", "tracker", "write", { label: "ticket" }),
-        link("reads", "input", "write", { label: "reads" }),
-        link("writes", "write", "input", { label: "writes" }),
         link("done", "write", "format", { label: "change" }),
         link("clean", "format", "send", { label: "clean" }),
         link("push", "send", "checks", { label: "pushes" }),

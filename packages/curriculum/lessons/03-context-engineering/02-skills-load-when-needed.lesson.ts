@@ -2,11 +2,9 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   contextWindow,
-  harness,
   human,
   instructions,
   link,
-  model,
   packet,
   repository,
 } from "@factories/scene/kit";
@@ -129,7 +127,7 @@ export default defineLesson({
                 note: "one procedure",
                 tone: "green",
               }),
-              model("model", { at: [3, 1], note: "uses all" }),
+              agent("agent", { at: [1, 1], label: "Agent", note: "uses all" }),
             ],
           },
           {
@@ -154,7 +152,12 @@ export default defineLesson({
                 note: "many pages",
                 tone: "red",
               }),
-              model("model", { at: [3, 1], note: "distracted", tone: "red" }),
+              agent("agent", {
+                at: [1, 1],
+                label: "Agent",
+                note: "distracted",
+                tone: "red",
+              }),
             ],
           },
         ],
@@ -164,7 +167,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -179,13 +182,10 @@ export default defineLesson({
           level: 0.45,
           tone: "red",
         }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
         packet("task", "ask", { label: "the report" })
       ),
     },
@@ -236,7 +236,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", {
           note: "short again",
           at: [1, 0],
@@ -250,13 +250,10 @@ export default defineLesson({
           note: "three folders",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
         link("list", "skills", "input", {
           dashed: true,
           label: "descriptions",
@@ -266,7 +263,7 @@ export default defineLesson({
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "You ask for the monthly report. The model reads the descriptions and sees that one skill fits. It asks the harness for that skill.",
         },
         {
@@ -302,7 +299,11 @@ export default defineLesson({
             reading: "the slide instructions",
             scene: {
               put: [
-                model("model", { at: [3, 1], note: "slide skill" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "slide skill",
+                }),
                 packet("skill", "list", { label: "slides", tone: "green" }),
               ],
             },
@@ -313,7 +314,11 @@ export default defineLesson({
             reading: "the release instructions",
             scene: {
               put: [
-                model("model", { at: [3, 1], note: "release skill" }),
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
+                  note: "release skill",
+                }),
                 packet("skill", "list", { label: "release", tone: "green" }),
               ],
             },
@@ -324,19 +329,15 @@ export default defineLesson({
             reading: "no instructions",
             scene: {
               put: [
-                harness("harness", {
-                  at: [1, 1],
-                  label: "Harness",
-                  note: "loads none",
-                }),
                 contextWindow("input", {
                   at: [2, 1],
                   label: "Context",
                   level: 0.08,
                 }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "no skill",
                 }),
                 link("list", "skills", "input", {
@@ -346,7 +347,7 @@ export default defineLesson({
               ],
               take: ["skill"],
             },
-            spot: ["model"],
+            spot: ["agent"],
           },
         ],
         outcome: "The harness loads",
@@ -382,7 +383,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { note: "loads one", at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "report skill" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", {
           note: "others wait",
@@ -396,13 +397,10 @@ export default defineLesson({
           label: "Context",
           level: 0.2,
         }),
-        model("model", { at: [3, 1], note: "report skill" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
         link("list", "skills", "input", { highlight: true, label: "loads" }),
         packet("skill", "list", { label: "report", tone: "green" })
       ),
@@ -426,7 +424,7 @@ export default defineLesson({
       label: "Layers inside a skill",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
         instructions("template", {
@@ -441,13 +439,10 @@ export default defineLesson({
           label: "Context",
           level: 0.26,
         }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
         link("list", "skills", "input", { label: "loads" }),
         link("holds", "skills", "template", {
           highlight: true,

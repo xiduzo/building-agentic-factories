@@ -123,6 +123,8 @@ export const isLastStep = (lesson: Lesson, state: PlayerState): boolean =>
 
 /** What the screen shows for a place in a lesson. */
 export interface View {
+  /** True when the figure plays the answer to the question of the step. */
+  readonly answers: boolean;
   /** The step before this one in the lesson: what "changed" compares with. */
   readonly before: Step;
   /** The step whose figure is on screen. */
@@ -138,7 +140,8 @@ export interface View {
 /**
  * While a question and its answer are on screen, the figure stays one step
  * back; the rest of the step then plays the change. A step that asks
- * nothing moves from the step the learner came from.
+ * nothing moves from the step the learner came from, and so does any step
+ * the learner comes back to from a later one.
  */
 export const viewOf = (
   lesson: Lesson,
@@ -151,8 +154,11 @@ export const viewOf = (
   const before = lesson.steps[state.step - 1] ?? step;
   const left = lesson.steps[state.from] ?? step;
   const held = holds(state);
+  // A learner who comes back from a later step sees no answer play.
+  const answers = step.predict !== undefined && state.from <= state.step;
   if (held) {
     return {
+      answers: false,
       before,
       drawn: before,
       drawnFrom: state.from === state.step ? before : left,
@@ -162,9 +168,10 @@ export const viewOf = (
     };
   }
   return {
+    answers,
     before,
     drawn: step,
-    drawnFrom: step.predict === undefined ? left : before,
+    drawnFrom: answers ? before : left,
     held,
     part: state.part,
     step,

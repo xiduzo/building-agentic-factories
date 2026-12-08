@@ -79,11 +79,8 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1] }),
-        contextWindow("input", { at: [3, 0], label: "Context", level: 0.1 }),
         repository("shop", { at: [4, 1], block: "page", label: "Shop" }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("holds", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("builds", "agent", "shop", { dashed: true, label: "builds" }),
         packet("request", "ask", { label: "add discount codes" })
       ),
@@ -129,7 +126,6 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1] }),
         agent("agent", { at: [2, 1], note: "done" }),
-        contextWindow("input", { at: [3, 0], label: "Context", level: 0.3 }),
         repository("shop", {
           at: [4, 1],
           block: "page",
@@ -139,8 +135,6 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("holds", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("builds", "agent", "shop", { highlight: true, label: "builds" }),
         packet("guess", "builds", { label: "guesses", tone: "red" })
       ),
@@ -237,7 +231,6 @@ export default defineLesson({
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "knows the rules" }),
         agent("agent", { at: [2, 1], note: "cannot see them" }),
-        contextWindow("input", { at: [3, 0], label: "Context", level: 0.3 }),
         repository("shop", {
           at: [4, 1],
           block: "page",
@@ -246,8 +239,6 @@ export default defineLesson({
           tone: "red",
         }),
         link("ask", "you", "agent", { label: "ask" }),
-        link("holds", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("builds", "agent", "shop", { label: "builds" })
       ),
     },

@@ -137,6 +137,14 @@ describe("the player", () => {
     expect(body?.drawnFrom).toBe(lesson.steps[predicted - 1]);
   });
 
+  it("draws a step with a question from the later step the learner came back from", () => {
+    const back = play(start(lesson, predicted + 1), { type: "back" });
+    const view = viewOf(lesson, back);
+    expect(view?.held).toBe(false);
+    expect(view?.drawn).toBe(lesson.steps[predicted]);
+    expect(view?.drawnFrom).toBe(lesson.steps[predicted + 1]);
+  });
+
   it("draws a step that asks nothing from the step the learner left", () => {
     const view = viewOf(lesson, play(start(lesson, 0), { type: "next" }));
     expect(view?.drawn).toBe(lesson.steps[1]);

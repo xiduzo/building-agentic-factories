@@ -4,13 +4,11 @@ import {
   check,
   flow,
   guardrail,
-  harness,
   hop,
   human,
   instructions,
   judge,
   link,
-  model,
   packet,
   repository,
   tool,
@@ -109,13 +107,10 @@ export default defineLesson({
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "Late in the task, the agent changes four files one after the other and runs no test. Then it also changes the tax file, because the discount seemed to need it.",
         },
-        {
-          at: "harness",
-          text: "Nothing stopped the agent. You know why from the first lesson of this module: the rules were advice that the model read. The harness did not know them.",
-        },
+        "Nothing stopped the agent. You know why from the first lesson of this module: the rules were advice that the model read. The harness did not know them.",
       ],
       callout:
         "A rule that only the model reads is a rule that the model can skip.",
@@ -159,18 +154,19 @@ export default defineLesson({
                   label: "Instruction file",
                   note: "skipped",
                 }),
-                link("load", "file", "harness", {
+                link("load", "file", "agent", {
                   dashed: true,
                   label: "loads",
                 }),
-                model("model", {
-                  at: [2, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "skipped the rule",
                 }),
               ],
             },
-            spot: ["model"],
+            spot: ["agent"],
           },
           {
             label: "A skill for tax work",
@@ -182,18 +178,19 @@ export default defineLesson({
                   label: "Tax skill",
                   note: "not loaded",
                 }),
-                link("load-skill", "skill", "harness", {
+                link("load-skill", "skill", "agent", {
                   dashed: true,
                   label: "if asked",
                 }),
-                model("model", {
-                  at: [2, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "did not ask",
                 }),
               ],
             },
-            spot: ["model"],
+            spot: ["agent"],
           },
           {
             label: "A judge reads each edit",
@@ -207,19 +204,15 @@ export default defineLesson({
                   note: "missed one",
                   tone: "amber",
                 }),
-                link("ask-judge", "harness", "judge", { label: "asks" }),
-                link("judged", "judge", "harness", { label: "verdict" }),
+                link("ask-judge", "agent", "judge", { label: "asks" }),
+                link("judged", "judge", "agent", { label: "verdict" }),
                 flow(
                   hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
                   hop("ask-judge"),
                   hop("judged", "allowed"),
                   hop("run"),
                   hop("change"),
-                  hop("result"),
-                  hop("call", "again"),
-                  hop("reply", "answer")
+                  hop("result")
                 ),
               ],
             },
@@ -236,7 +229,7 @@ export default defineLesson({
                   note: "refuses",
                   tone: "green",
                 }),
-                link("request", "harness", "hook", {
+                link("request", "agent", "hook", {
                   highlight: true,
                   label: "request",
                 }),
@@ -248,15 +241,10 @@ export default defineLesson({
                   tone: "green",
                 }),
                 packet("bad", "request", { label: "tax file", tone: "green" }),
-                flow(
-                  hop("ask"),
-                  hop("call"),
-                  hop("reply", "request"),
-                  hop("request")
-                ),
+                flow(hop("ask"), hop("request")),
               ],
             },
-            spot: ["harness", "edit"],
+            spot: ["agent", "edit"],
           },
         ],
         outcome: "The tax file rule",
@@ -268,8 +256,12 @@ export default defineLesson({
       label: "The rules were advice",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        model("model", { at: [2, 1], highlight: true, note: "no tests run" }),
+        agent("agent", {
+          at: [1, 1],
+          highlight: true,
+          label: "Agent",
+          note: "no tests run",
+        }),
         tool("edit", {
           at: [1, 2],
           block: "filebox",
@@ -284,24 +276,13 @@ export default defineLesson({
           tone: "red",
         }),
         tool("mail", { at: [2, 0], block: "envelope", label: "Mail" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "model", { label: "call" }),
-        link("reply", "model", "harness", { label: "reply" }),
-        link("run", "harness", "edit", { highlight: true, label: "runs" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("run", "agent", "edit", { highlight: true, label: "runs" }),
         link("change", "edit", "project", { label: "changes" }),
-        link("result", "edit", "harness", { label: "result" }),
-        link("send", "harness", "mail", { dashed: true, label: "runs" }),
+        link("result", "edit", "agent", { label: "result" }),
+        link("send", "agent", "mail", { dashed: true, label: "runs" }),
         packet("bad", "change", { label: "tax file", tone: "red" }),
-        flow(
-          hop("ask"),
-          hop("call"),
-          hop("reply", "request"),
-          hop("run"),
-          hop("change"),
-          hop("result"),
-          hop("call", "again"),
-          hop("reply", "answer")
-        )
+        flow(hop("ask"), hop("run"), hop("change"), hop("result"))
       ),
     },
     {

@@ -1,7 +1,6 @@
 import { scene } from "@factories/scene/build";
 import {
   agent,
-  contextWindow,
   flow,
   hop,
   human,
@@ -94,7 +93,6 @@ export default defineLesson({
           level: 0.8,
           note: "ready tasks",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", {
           at: [2, 1],
           highlight: true,
@@ -102,8 +100,6 @@ export default defineLesson({
         }),
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         packet("claim", "take", { label: "no receipt", tone: "amber" })
       ),
@@ -156,7 +152,6 @@ export default defineLesson({
           level: 0.1,
           note: "all closed",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1], note: "guesses" }),
         repository("out", {
           at: [4, 1],
@@ -167,8 +162,6 @@ export default defineLesson({
           tone: "red",
         }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { highlight: true, label: "returns" }),
         packet("guess", "ret", { label: "looks done", tone: "red" })
       ),
@@ -191,7 +184,6 @@ export default defineLesson({
       label: "A tool to ask a person",
       scene: scene(
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.8 }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1] }),
         tool("ask", {
           at: [2, 2],
@@ -202,13 +194,11 @@ export default defineLesson({
         human("person", { at: [3, 2], label: "Person", note: "owns it" }),
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { highlight: true, label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
         packet("question", "q", { label: "question, options", tone: "green" }),
-        flow(hop("take"), hop("read"), hop("writes"), hop("q"), hop("send"))
+        flow(hop("take"), hop("q"), hop("send"))
       ),
     },
     {
@@ -247,13 +237,6 @@ export default defineLesson({
             reading: "held the run open for hours, past its time limit",
             scene: {
               put: [
-                contextWindow("input", {
-                  at: [2, 0],
-                  label: "Context",
-                  level: 0.9,
-                  note: "held open",
-                  tone: "red",
-                }),
                 agent("agent", {
                   at: [2, 1],
                   note: "out of time",
@@ -261,8 +244,6 @@ export default defineLesson({
                 }),
                 flow(
                   hop("take"),
-                  hop("read"),
-                  hop("writes"),
                   hop("q"),
                   hop("send"),
                   hop("reply"),
@@ -294,8 +275,6 @@ export default defineLesson({
                 }),
                 flow(
                   hop("take"),
-                  hop("read"),
-                  hop("writes"),
                   hop("q"),
                   hop("send"),
                   hop("reply"),
@@ -328,8 +307,6 @@ export default defineLesson({
                 }),
                 flow(
                   hop("take"),
-                  hop("read"),
-                  hop("writes"),
                   hop("q"),
                   hop("save"),
                   hop("back", "waits"),
@@ -382,14 +359,11 @@ export default defineLesson({
           label: "Saved state",
           tone: "green",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1] }),
         tool("ask", { at: [2, 2], label: "Ask a person" }),
         human("person", { at: [3, 2], label: "Person", note: "answers later" }),
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
@@ -400,8 +374,6 @@ export default defineLesson({
         packet("answer", "reply", { label: "answer", tone: "green" }),
         flow(
           hop("take"),
-          hop("read"),
-          hop("writes"),
           hop("q"),
           hop("save"),
           hop("send"),
@@ -496,13 +468,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 link("q", "agent", "ask", { dashed: true, label: "asks" }),
-                flow(
-                  hop("rule"),
-                  hop("take"),
-                  hop("read"),
-                  hop("writes"),
-                  hop("ret")
-                ),
+                flow(hop("rule"), hop("take"), hop("ret")),
               ],
             },
             spot: ["out"],
@@ -527,15 +493,12 @@ export default defineLesson({
           note: "three waiting",
         }),
         repository("state", { at: [1, 2], label: "Saved state" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1] }),
         tool("ask", { at: [2, 2], label: "Ask a person" }),
         human("person", { at: [3, 2], label: "Person" }),
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("rule", "rules", "agent", { highlight: true, label: "reads" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
@@ -546,8 +509,6 @@ export default defineLesson({
         flow(
           hop("rule"),
           hop("take"),
-          hop("read"),
-          hop("writes"),
           hop("q"),
           hop("save"),
           hop("send"),
@@ -609,13 +570,7 @@ export default defineLesson({
                 note: "repairs",
                 tone: "red",
               }),
-              flow(
-                hop("rule"),
-                hop("take"),
-                hop("read"),
-                hop("writes"),
-                hop("ret")
-              ),
+              flow(hop("rule"), hop("take"), hop("ret")),
             ],
           },
           {
@@ -700,7 +655,6 @@ export default defineLesson({
           highlight: true,
           label: "Saved state",
         }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1] }),
         tool("ask", { at: [2, 2], label: "Ask a person" }),
         human("person", {
@@ -718,8 +672,6 @@ export default defineLesson({
         }),
         link("rule", "rules", "agent", { label: "reads" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
@@ -734,8 +686,6 @@ export default defineLesson({
         flow(
           hop("rule"),
           hop("take"),
-          hop("read"),
-          hop("writes"),
           hop("q"),
           hop("save"),
           hop("send"),
@@ -806,13 +756,7 @@ export default defineLesson({
                 note: "guesses ship",
                 tone: "red",
               }),
-              flow(
-                hop("rule"),
-                hop("take"),
-                hop("read"),
-                hop("writes"),
-                hop("ret")
-              ),
+              flow(hop("rule"), hop("take"), hop("ret")),
             ],
             take: ["many"],
           },
@@ -914,7 +858,6 @@ export default defineLesson({
         instructions("rules", { at: [3, 0], label: "When to ask" }),
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
         repository("state", { at: [1, 2], label: "Saved state" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1], note: "asks rarely" }),
         tool("ask", {
           at: [2, 2],
@@ -932,8 +875,6 @@ export default defineLesson({
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("rule", "rules", "agent", { label: "reads" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { label: "asks" }),
         link("send", "ask", "person", { highlight: true, label: "question" }),
@@ -948,8 +889,6 @@ export default defineLesson({
         flow(
           hop("rule"),
           hop("take"),
-          hop("read"),
-          hop("writes"),
           hop("q"),
           hop("save"),
           hop("send"),
@@ -975,15 +914,12 @@ export default defineLesson({
         instructions("rules", { at: [3, 0], label: "When to ask" }),
         queue("tasks", { at: [1, 1], label: "Task graph", level: 0.4 }),
         repository("state", { at: [1, 2], label: "Saved state" }),
-        contextWindow("input", { at: [2, 0], label: "Context", level: 0.2 }),
         agent("agent", { at: [2, 1] }),
         tool("ask", { at: [2, 2], label: "Ask a person" }),
         human("person", { at: [3, 2], label: "Person" }),
         repository("out", { at: [4, 1], block: "ledger", label: "Results" }),
         link("rule", "rules", "agent", { label: "reads" }),
         link("take", "tasks", "agent", { label: "takes" }),
-        link("read", "input", "agent", { label: "reads" }),
-        link("writes", "agent", "input", { label: "writes" }),
         link("ret", "agent", "out", { label: "returns" }),
         link("q", "agent", "ask", { label: "asks" }),
         link("send", "ask", "person", { label: "question" }),
@@ -994,8 +930,6 @@ export default defineLesson({
         flow(
           hop("rule"),
           hop("take"),
-          hop("read"),
-          hop("writes"),
           hop("q"),
           hop("save"),
           hop("send"),

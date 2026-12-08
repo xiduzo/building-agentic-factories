@@ -188,6 +188,7 @@ function KeptSoFar({ lesson }: { readonly lesson: Lesson }) {
               <Link
                 className="hover:text-signal font-medium text-pretty transition-colors"
                 params={{ lesson: lesson.id, step: String(index + 1) }}
+                resetScroll={false}
                 to="/learn/$lesson/$step"
               >
                 <Words text={step.callout} />
@@ -338,6 +339,7 @@ function Ticks({
             aria-label={`Step ${index + 1}: ${step.label}`}
             className="group flex h-8 items-center"
             params={{ lesson: lesson.id, step: String(index + 1) }}
+            resetScroll={false}
             title={step.label}
             to="/learn/$lesson/$step"
           >
@@ -602,6 +604,41 @@ const entry = (lesson: Lesson, step: number, from: number): Part => {
   return (step < from ? parts.at(-1) : parts[0]) ?? "body";
 };
 
+/**
+ * A new step, and the rest of a step after its question, start at the top
+ * of the text. The text scrolls there; it does not jump. Gives the ref for
+ * the text; `place` names what is on screen.
+ */
+const useTop = (place: string) => {
+  const text = useRef<HTMLElement>(null);
+  const placed = useRef(place);
+  useEffect(() => {
+    if (placed.current === place) {
+      return;
+    }
+    placed.current = place;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    // From lg up the text scrolls in its column; below that the page does.
+    text.current
+      ?.closest("[data-slot='scroll-area-viewport']")
+      ?.scrollTo({ behavior, top: 0 });
+    window.scrollTo({ behavior, top: 0 });
+  }, [place]);
+  return text;
+};
+
+/**
+ * The step whose question is settled when a step opens. A step that opens
+ * at its question has none: an answered question is then not asked again.
+ * A step that opens further on is settled, so the learner who goes back to
+ * its question can answer it again.
+ */
+const settledAt = (into: Part, key: string): string | undefined =>
+  into === "ask" ? undefined : key;
+
 interface LessonPlayerProps {
   readonly lesson: Lesson;
   /** The step in the address, counted from 0. */
@@ -630,14 +667,18 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   // A step with a fault to find: whether the learner found it, or went on.
   const [fault, setFault] = useState<"found" | "given" | undefined>(undefined);
   // The step whose stored answer was already put on screen, so that a
-  // learner who goes back to the question can ask it again.
+  // learner who goes back to the question can ask it again. A step that
+  // opens at its question forgets this: an answered question is not asked
+  // again on the way forward, however often the learner comes by.
   const [settled, setSettled] = useState<string | undefined>(undefined);
   const { change, work } = useWork();
   const key = keyOf(lesson, addressed);
   const pickedBefore = work.predicted[key];
   if (shown.step !== addressed) {
     setShown({ from: shown.step, step: addressed });
-    setPart(entry(lesson, addressed, shown.step));
+    const into = entry(lesson, addressed, shown.step);
+    setPart(into);
+    setSettled(settledAt(into, key));
     setPicked(pickedBefore);
     setPointed(undefined);
     setTried(undefined);
@@ -674,6 +715,7 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
       } else {
         navigate({
           params: { lesson: lesson.id, step: String(next.step + 1) },
+          resetScroll: false,
           to: "/learn/$lesson/$step",
         });
       }
@@ -732,10 +774,10 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   // What a step holds back comes first: the learner never walks past it
   // without seeing it.
   // A question with options must be answered: "Next" does not pass it.
+  // One the learner answered before shows that answer again.
+  const optioned = lesson.steps[state.step]?.predict?.options !== undefined;
   const blocked =
-    !recalling &&
-    part === "ask" &&
-    lesson.steps[state.step]?.predict?.options !== undefined;
+    !recalling && part === "ask" && optioned && pickedBefore === undefined;
   const goNext = useCallback(() => {
     if (blocked) {
       return;
@@ -745,14 +787,27 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
     } else if (hunting) {
       setFault("given");
     } else {
-      if (part === "ask") {
+      if (part === "ask" && optioned) {
+        setPicked(pickedBefore);
+      } else if (part === "ask") {
         // Looking at the answer of a question with no options answers it.
         setSettled(key);
         change((kept) => predict(kept, key, SHOWN));
       }
       apply({ type: "next" });
     }
-  }, [apply, blocked, change, hunting, key, part, recalled, recalling]);
+  }, [
+    apply,
+    blocked,
+    change,
+    hunting,
+    key,
+    optioned,
+    part,
+    pickedBefore,
+    recalled,
+    recalling,
+  ]);
   const reveal = useCallback(() => {
     setSettled(key);
     change((kept) => predict(kept, key, SHOWN));
@@ -790,6 +845,8 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
   // The numbers in the figure belong to the notes.
   const marks = useMemo(() => noteMarks(notes), [notes]);
 
+  const text = useTop(`${addressed}/${part === "body"}/${recalling}`);
+
   useEffect(() => {
     if (view !== undefined && !recalling) {
       complete(lesson.id, view.step.id);
@@ -819,8 +876,10 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
       const still = state.from === state.step;
       return { from: still ? question : opened(view.drawnFrom), to: question };
     }
+    // The change plays from the question, but for a learner who comes
+    // back from a later step: the figure moves from that step.
     return {
-      from: view.step.predict === undefined ? opened(view.drawnFrom) : question,
+      from: view.answers ? question : opened(view.drawnFrom),
       to: opened(view.drawn),
     };
   }, [moved, state.from, state.step, view]);
@@ -871,15 +930,14 @@ export function LessonPlayer({ lesson, step: addressed }: LessonPlayerProps) {
         {/*
          * From lg up the page is one screen high: the text scrolls in its
          * column and the figure stays in view. The scroll area reaches into
-         * the page margin so the numbers that hang left are not cut off. A
-         * new step starts at the top of its text.
+         * the page margin so the numbers that hang left are not cut off.
          */}
         <div className="grid gap-x-16 gap-y-8 pt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)]">
-          <ScrollArea
-            className="lg:-ml-12 lg:h-full"
-            key={`${lesson.id}/${step.id}/${view.held ? "asked" : "body"}`}
-          >
-            <article className="typeset typeset-lesson grid content-start gap-7 lg:pr-4 lg:pb-2 lg:pl-12">
+          <ScrollArea className="lg:-ml-12 lg:h-full">
+            <article
+              className="typeset typeset-lesson grid content-start gap-7 lg:pr-4 lg:pb-2 lg:pl-12"
+              ref={text}
+            >
               <Content
                 lesson={lesson}
                 notes={notes}

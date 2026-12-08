@@ -3,12 +3,10 @@ import {
   agent,
   contextWindow,
   flow,
-  harness,
   hop,
   human,
   instructions,
   link,
-  model,
   packet,
   tool,
 } from "@factories/scene/kit";
@@ -100,7 +98,7 @@ export default defineLesson({
           text: "Hours later the context almost fills the window. Most of it is old: full spreadsheets that the agent read before lunch. The harness sends each one again with every call.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "As the window lesson showed, the work gets worse long before the window is full. The agent repeats a comparison that it made before and confuses two regions.",
         },
       ],
@@ -131,27 +129,33 @@ export default defineLesson({
                 label: "Context",
                 level: 0.15,
               }),
-              model("model", { at: [3, 1], note: "on track" }),
-              packet("again", "call", { label: "your talk", tone: "green" }),
+              agent("agent", { at: [1, 1], label: "Agent", note: "on track" }),
+              packet("again", "write", { label: "your talk", tone: "green" }),
             ],
           },
           {
             from: 2,
             put: [
-              model("model", { at: [3, 1], note: "slips", tone: "amber" }),
-              packet("again", "call", { label: "old sheets", tone: "red" }),
+              agent("agent", {
+                at: [1, 1],
+                label: "Agent",
+                note: "slips",
+                tone: "amber",
+              }),
+              packet("again", "write", { label: "old sheets", tone: "red" }),
             ],
           },
           {
             from: 4,
             put: [
-              model("model", {
-                at: [3, 1],
+              agent("agent", {
+                at: [1, 1],
+                label: "Agent",
                 highlight: true,
                 note: "confuses regions",
                 tone: "red",
               }),
-              packet("again", "call", { label: "all of it", tone: "red" }),
+              packet("again", "write", { label: "all of it", tone: "red" }),
             ],
           },
         ],
@@ -161,7 +165,12 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", {
+          at: [1, 1],
+          label: "Agent",
+          note: "confuses regions",
+          tone: "red",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
           at: [2, 1],
@@ -171,37 +180,30 @@ export default defineLesson({
           note: "old results",
           tone: "red",
         }),
-        model("model", { at: [3, 1], note: "confuses regions", tone: "red" }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        packet("again", "call", { label: "all of it", tone: "red" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { highlight: true, label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        packet("again", "write", { label: "all of it", tone: "red" }),
         flow(
           hop("ask"),
           hop("load"),
-          hop("call", "call"),
+          hop("write"),
           hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer")
+          hop("write", "result"),
+          hop("read")
         )
       ),
     },
     {
       body: [
         {
-          at: "harness",
+          at: "agent",
           text: "The lightest fix: the harness removes old tool results from the context and puts a short marker in their place. Your messages and the words of the agent stay.",
         },
         {
@@ -220,10 +222,11 @@ export default defineLesson({
       label: "Clear old tool results",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", {
+        agent("agent", {
           at: [1, 1],
           highlight: true,
-          label: "Harness",
+          label: "Agent",
+          note: "clears results",
         }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
@@ -233,21 +236,18 @@ export default defineLesson({
           level: 0.5,
           note: "results cleared",
         }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { dashed: true, label: "again?" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { dashed: true, label: "again?" })
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "The session continues, and the window fills again, now with talk and decisions. So the harness asks the model for a summary of the session: the decisions, the state of the work and the open points.",
         },
         {
@@ -289,7 +289,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
           at: [2, 1],
@@ -299,30 +299,23 @@ export default defineLesson({
           note: "a summary",
           tone: "green",
         }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        packet("summary", "call", { label: "summary", tone: "green" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { highlight: true, label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        packet("summary", "write", { label: "summary", tone: "green" }),
         flow(
           hop("ask"),
           hop("load"),
-          hop("call", "summary"),
+          hop("write", "summary"),
           hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer")
+          hop("write", "result"),
+          hop("read")
         )
       ),
     },
@@ -333,7 +326,7 @@ export default defineLesson({
           text: "A summary is the guess of the model about what matters later. It kept the chapter plan and the open questions. It did not keep your sentence about the north region.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "Nothing warned you. The agent continues, reads the north figures and puts them in the report. For the agent nothing is wrong: the instruction is not in its context.",
         },
         `The stakes can be higher. ${fact("m03.compaction-lost-rule")}, a user told a mail agent: do not act before I say so. The large inbox started a compaction. The summary lost that instruction, and the agent started to delete the mail.`,
@@ -367,7 +360,13 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], note: "not warned" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", {
+          at: [1, 1],
+          highlight: true,
+          label: "Agent",
+          note: "uses north",
+          tone: "red",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", {
           at: [2, 1],
@@ -377,35 +376,23 @@ export default defineLesson({
           note: "line is gone",
           tone: "red",
         }),
-        model("model", {
-          at: [3, 1],
-          highlight: true,
-          note: "uses north",
-          tone: "red",
-        }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { highlight: true, label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { highlight: true, label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
         packet("north", "run", { label: "north figures", tone: "red" }),
         flow(
           hop("ask"),
           hop("load"),
-          hop("call", "call"),
+          hop("write"),
           hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
-          hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer")
+          hop("write", "result"),
+          hop("read")
         )
       ),
     },
@@ -738,8 +725,9 @@ export default defineLesson({
             reading: "does not know the purpose of the work",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   highlight: true,
                   note: "no purpose",
                   tone: "red",
@@ -753,8 +741,9 @@ export default defineLesson({
             reading: "does finished work again",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   highlight: true,
                   note: "redoes work",
                   tone: "red",
@@ -768,8 +757,9 @@ export default defineLesson({
             reading: "can make a rejected choice again",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   highlight: true,
                   note: "repeats a choice",
                   tone: "red",
@@ -783,8 +773,9 @@ export default defineLesson({
             reading: "does not know where to start",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   highlight: true,
                   note: "where to start?",
                   tone: "red",
@@ -797,8 +788,9 @@ export default defineLesson({
             reading: "continues from the right point",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
+                  label: "Agent",
                   highlight: true,
                   note: "continues",
                   tone: "green",
@@ -866,7 +858,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("handoff", {
           at: [0, 2],
           highlight: true,
@@ -883,33 +875,26 @@ export default defineLesson({
           note: "new session",
           tone: "green",
         }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("hand", "handoff", "harness", { highlight: true, label: "reads" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        link("note", "harness", "notes", { label: "writes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("hand", "handoff", "agent", { highlight: true, label: "reads" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        link("note", "agent", "notes", { label: "writes" }),
         packet("state", "hand", { label: "the state", tone: "green" }),
         flow(
           hop("ask"),
           hop("hand"),
           hop("load"),
-          hop("call", "call"),
+          hop("write"),
           hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
+          hop("write", "result"),
           hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("note")
         )
       ),
@@ -937,10 +922,10 @@ export default defineLesson({
             reading: "clear old tool results",
             scene: {
               put: [
-                harness("harness", {
+                agent("agent", {
                   at: [1, 1],
                   highlight: true,
-                  label: "Harness",
+                  label: "Agent",
                   note: "clears results",
                 }),
                 contextWindow("input", {
@@ -949,7 +934,7 @@ export default defineLesson({
                   level: 0.5,
                   note: "results cleared",
                 }),
-                link("run", "harness", "sheets", {
+                link("run", "agent", "sheets", {
                   dashed: true,
                   label: "again?",
                 }),
@@ -957,10 +942,8 @@ export default defineLesson({
                   hop("ask"),
                   hop("hand"),
                   hop("load"),
-                  hop("call"),
-                  hop("read"),
                   hop("write"),
-                  hop("return"),
+                  hop("read"),
                   hop("note")
                 ),
               ],
@@ -980,7 +963,7 @@ export default defineLesson({
                   note: "new session",
                   tone: "green",
                 }),
-                link("hand", "handoff", "harness", {
+                link("hand", "handoff", "agent", {
                   highlight: true,
                   label: "reads",
                 }),
@@ -994,10 +977,10 @@ export default defineLesson({
             reading: "compact the history",
             scene: {
               put: [
-                harness("harness", {
+                agent("agent", {
                   at: [1, 1],
                   highlight: true,
-                  label: "Harness",
+                  label: "Agent",
                   note: "compacts",
                 }),
                 contextWindow("input", {
@@ -1007,21 +990,17 @@ export default defineLesson({
                   note: "a summary",
                   tone: "green",
                 }),
-                packet("brief", "call", { label: "summary", tone: "green" }),
+                packet("brief", "write", { label: "summary", tone: "green" }),
                 flow(
                   hop("ask"),
                   hop("hand"),
                   hop("load"),
-                  hop("call", "summary"),
+                  hop("write", "summary"),
                   hop("read"),
-                  hop("write", "request"),
-                  hop("return", "request"),
                   hop("run"),
                   hop("result"),
-                  hop("call", "again"),
+                  hop("write", "result"),
                   hop("read"),
-                  hop("write", "answer"),
-                  hop("return", "answer"),
                   hop("note")
                 ),
               ],
@@ -1034,7 +1013,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("handoff", {
           at: [0, 2],
           highlight: true,
@@ -1053,32 +1032,25 @@ export default defineLesson({
           note: "may be stale",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.06 }),
-        model("model", { at: [3, 1] }),
         tool("sheets", { at: [1, 2], block: "table", label: "Spreadsheets" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("hand", "handoff", "harness", { label: "reads" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("run", "harness", "sheets", { label: "runs" }),
-        link("result", "sheets", "harness", { label: "result" }),
-        link("note", "harness", "notes", { label: "writes" }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("hand", "handoff", "agent", { label: "reads" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("write", "agent", "input", { label: "writes" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("run", "agent", "sheets", { label: "runs" }),
+        link("result", "sheets", "agent", { label: "result" }),
+        link("note", "agent", "notes", { label: "writes" }),
         flow(
           hop("ask"),
           hop("hand"),
           hop("load"),
-          hop("call", "call"),
+          hop("write"),
           hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
           hop("run"),
           hop("result"),
-          hop("call", "again"),
+          hop("write", "result"),
           hop("read"),
-          hop("write", "answer"),
-          hop("return", "answer"),
           hop("note")
         )
       ),

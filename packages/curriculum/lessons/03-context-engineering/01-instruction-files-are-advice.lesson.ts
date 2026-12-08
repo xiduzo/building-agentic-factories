@@ -3,12 +3,10 @@ import {
   agent,
   contextWindow,
   flow,
-  harness,
   hop,
   human,
   instructions,
   link,
-  model,
   packet,
   tool,
 } from "@factories/scene/kit";
@@ -81,14 +79,11 @@ export default defineLesson({
       label: "Every session starts empty",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.02 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" })
       ),
     },
     {
@@ -98,7 +93,7 @@ export default defineLesson({
           text: "So you explain the rules, and you do this in every session. Our tone is plain. The product has this name. Ask me before you send.",
         },
         {
-          at: "model",
+          at: "agent",
           text: "The model sees only the rules that you typed in this session. Without a rule, the agent does what seems likely, and you correct it again.",
         },
       ],
@@ -123,9 +118,10 @@ export default defineLesson({
             reading: "follows all three rules",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "follows all",
                   tone: "green",
                 }),
@@ -143,9 +139,10 @@ export default defineLesson({
                   label: "Context",
                   level: 0.02,
                 }),
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "guesses all",
                   tone: "red",
                 }),
@@ -157,9 +154,10 @@ export default defineLesson({
             reading: "guesses where a rule is absent",
             scene: {
               put: [
-                model("model", {
-                  at: [3, 1],
+                agent("agent", {
+                  at: [1, 1],
                   highlight: true,
+                  label: "Agent",
                   note: "guesses a part",
                   tone: "red",
                 }),
@@ -172,14 +170,14 @@ export default defineLesson({
             label: "Our tone is plain",
             on: false,
             scene: {
-              put: [packet("tone-rule", "call", { at: 0.2, label: "tone" })],
+              put: [packet("tone-rule", "write", { at: 0.2, label: "tone" })],
             },
           },
           {
             label: "The product name",
             on: true,
             scene: {
-              put: [packet("name-rule", "call", { at: 0.5, label: "name" })],
+              put: [packet("name-rule", "write", { at: 0.5, label: "name" })],
             },
           },
           {
@@ -187,7 +185,7 @@ export default defineLesson({
             on: true,
             scene: {
               put: [
-                packet("send-rule", "call", { at: 0.8, label: "ask first" }),
+                packet("send-rule", "write", { at: 0.8, label: "ask first" }),
               ],
             },
           },
@@ -196,14 +194,11 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1], highlight: true, note: "again" }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.08 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { highlight: true, label: "ask" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
+        link("ask", "you", "agent", { highlight: true, label: "ask" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
         packet("rules", "ask", { label: "the rules", tone: "red" })
       ),
     },
@@ -214,7 +209,7 @@ export default defineLesson({
           text: "Write the rules once, in a file. This is an instruction file. Most harnesses read a file with a fixed name. Chat apps call the same thing project instructions or custom instructions.",
         },
         {
-          at: "harness",
+          at: "agent",
           text: "The harness reads that file at the start of every session. It puts the file at the top of the context.",
         },
       ],
@@ -254,26 +249,23 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
           label: "Instruction file",
         }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1] }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { highlight: true, label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { highlight: true, label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" })
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "Now a new session starts with your rules in it. The agent writes in your tone and asks before it sends.",
         },
         {
@@ -288,16 +280,18 @@ export default defineLesson({
       label: "It is there every time",
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", {
+          at: [1, 1],
+          highlight: true,
+          label: "Agent",
+          note: "your tone",
+        }),
         instructions("file", { at: [1, 0], label: "Instruction file" }),
         contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", { at: [3, 1], highlight: true, note: "your tone" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
-        link("read", "input", "model", { highlight: true, label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { highlight: true, label: "reads" }),
+        link("write", "agent", "input", { label: "writes" })
       ),
     },
     {
@@ -368,7 +362,7 @@ export default defineLesson({
                   note: "worth it",
                   tone: "green",
                 }),
-                model("model", { at: [3, 1], note: "follows" }),
+                agent("agent", { at: [1, 1], label: "Agent", note: "follows" }),
               ],
             },
             spot: ["file"],
@@ -452,7 +446,7 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
+        agent("agent", { at: [1, 1], label: "Agent", note: "skims" }),
         instructions("file", {
           at: [1, 0],
           highlight: true,
@@ -467,19 +461,16 @@ export default defineLesson({
           level: 0.45,
           tone: "red",
         }),
-        model("model", { at: [3, 1], note: "skims" }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { highlight: true, label: "call" }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" })
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { highlight: true, label: "writes" })
       ),
     },
     {
       body: [
         {
-          at: "model",
+          at: "agent",
           text: "There is a second limit, and a short file does not remove it. The model reads the file as it reads all of the context: as text. It usually does what the text says, but nothing forces it.",
         },
         {
@@ -515,15 +506,13 @@ export default defineLesson({
                   block: "envelope",
                   label: "Send mail",
                 }),
-                link("out", "harness", "send", { dashed: true, label: "runs" }),
+                link("out", "agent", "send", { dashed: true, label: "runs" }),
                 packet("unread", "ask", { label: "fix the tone" }),
                 flow(
                   hop("ask"),
                   hop("load"),
-                  hop("call", "call"),
-                  hop("read"),
-                  hop("write", "draft"),
-                  hop("return", "draft")
+                  hop("write", "rules"),
+                  hop("read", "rules")
                 ),
               ],
             },
@@ -539,15 +528,13 @@ export default defineLesson({
                   block: "envelope",
                   label: "Send mail",
                 }),
-                link("out", "harness", "send", { dashed: true, label: "runs" }),
+                link("out", "agent", "send", { dashed: true, label: "runs" }),
                 packet("unread", "ask", { label: "fix the name" }),
                 flow(
                   hop("ask"),
                   hop("load"),
-                  hop("call", "call"),
-                  hop("read"),
-                  hop("write", "draft"),
-                  hop("return", "draft")
+                  hop("write", "rules"),
+                  hop("read", "rules")
                 ),
               ],
             },
@@ -601,18 +588,17 @@ export default defineLesson({
       },
       scene: scene(
         human("you", { at: [0, 1] }),
-        harness("harness", { at: [1, 1], label: "Harness" }),
-        instructions("file", { at: [1, 0], label: "Instruction file" }),
-        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
-        model("model", {
-          at: [3, 1],
+        agent("agent", {
+          at: [1, 1],
           highlight: true,
+          label: "Agent",
           note: "may ignore",
           tone: "red",
         }),
-        link("ask", "you", "harness", { label: "ask" }),
-        link("load", "file", "harness", { label: "loads" }),
-        link("call", "harness", "input", { label: "call" }),
+        instructions("file", { at: [1, 0], label: "Instruction file" }),
+        contextWindow("input", { at: [2, 1], label: "Context", level: 0.1 }),
+        link("ask", "you", "agent", { label: "ask" }),
+        link("load", "file", "agent", { label: "loads" }),
         tool("send", {
           at: [1, 2],
           block: "envelope",
@@ -620,18 +606,15 @@ export default defineLesson({
           label: "Send mail",
           tone: "red",
         }),
-        link("read", "input", "model", { label: "reads" }),
-        link("write", "model", "input", { label: "writes" }),
-        link("return", "input", "harness", { label: "reply" }),
-        link("out", "harness", "send", { highlight: true, label: "runs" }),
+        link("read", "input", "agent", { label: "reads" }),
+        link("write", "agent", "input", { label: "writes" }),
+        link("out", "agent", "send", { highlight: true, label: "runs" }),
         packet("unread", "out", { label: "unread text", tone: "red" }),
         flow(
           hop("ask"),
           hop("load"),
-          hop("call", "call"),
-          hop("read"),
-          hop("write", "request"),
-          hop("return", "request"),
+          hop("write", "rules"),
+          hop("read", "rules"),
           hop("out")
         )
       ),

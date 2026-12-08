@@ -441,7 +441,7 @@ export const nextLesson = (lessonId: string): Lesson | undefined => {
  * written, but they are not open to the public: the built course shows them
  * as "being made". Move this id forward when you have checked more lessons.
  */
-export const CHECKED_UNTIL = "workflow-or-agent";
+export const CHECKED_UNTIL = "tools-an-agent-cannot-misuse";
 
 /** True for a lesson that a person checked: it is open to the public. */
 export const isChecked = (lessonId: string): boolean => {
