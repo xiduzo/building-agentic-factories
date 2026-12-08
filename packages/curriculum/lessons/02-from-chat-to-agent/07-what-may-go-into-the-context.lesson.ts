@@ -6,6 +6,7 @@ import {
   flow,
   hop,
   human,
+  instructions,
   link,
   model,
   packet,
@@ -18,7 +19,7 @@ import { fact } from "../../src/facts.ts";
 export default defineLesson({
   difficulty: "beginner",
   id: "what-may-go-into-the-context",
-  minutes: 9,
+  minutes: 10,
   module: "02-from-chat-to-agent",
   recall: [
     {
@@ -384,8 +385,92 @@ export default defineLesson({
           text: "The fix is the same as for attention in the window lesson: send what the call needs and omit the rest. Here the rest is not only noise. It is a risk.",
         },
         {
+          at: "extract",
+          text: "Do not paste the file. Make an extract: take from the file only what the letter needs, the reasons from the interview. Write Candidate A in place of the real name, and put the name in the letter yourself after the reply.",
+        },
+        {
           at: "letter",
-          text: "Write Candidate A in place of the real name, and put the name in the letter yourself. Use the chat app that your organization approved, on its business plan.",
+          text: "The file stays with you. The note from the doctor and the address are not in this call, so the provider cannot keep them.",
+        },
+      ],
+      callout:
+        "For each part of the file, ask: does this task need it? Send that part, and keep the rest with you.",
+      chapter: "technique",
+      id: "make-an-extract",
+      label: "Make an extract, and keep the file",
+      predict: {
+        answer:
+          "The note from the doctor and the address. A stand-in name hides only the name. The other parts of the file are personal data too, and together they can point to one person.",
+        options: [
+          "Nothing personal: the file has no name now",
+          "The note from the doctor and the address",
+          "The real name: the model can find it again",
+        ],
+        question:
+          "She writes Candidate A in place of the name, and then pastes the rest of the full file. What can the provider still have after the call?",
+        right: 1,
+        wrong: [
+          {
+            at: 0,
+            why: "The name is not the only personal data in the file. The note from the doctor and the address went with the call.",
+          },
+          {
+            at: 2,
+            why: "The model cannot know a name that is not in the context. But the other parts of the file went with the call.",
+          },
+        ],
+      },
+      scene: scene(
+        human("you", { at: [0, 1], label: "HR adviser" }),
+        repository("letter", {
+          at: [1, 0],
+          block: "page",
+          label: "Candidate file",
+          note: "the rest stays out",
+          tone: "neutral",
+        }),
+        instructions("extract", {
+          at: [2, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Extract",
+          note: "reasons, no name",
+          tone: "green",
+        }),
+        app("chat", { at: [1, 1], label: "Chat app" }),
+        contextWindow("input", {
+          at: [2, 1],
+          highlight: true,
+          label: "Context",
+          level: 0.05,
+          tone: "green",
+        }),
+        model("model", { at: [3, 1] }),
+        repository("store", {
+          at: [3, 0],
+          block: "server",
+          label: "Provider",
+        }),
+        link("ask", "you", "chat", { label: "ask" }),
+        link("pick", "letter", "extract", { label: "you pick" }),
+        link("listed", "extract", "input", { label: "is in" }),
+        link("call", "chat", "input", { highlight: true, label: "call" }),
+        link("read", "input", "model", { label: "reads" }),
+        link("write", "model", "input", { label: "writes" }),
+        link("reply", "input", "chat", { label: "reply" }),
+        link("keep", "model", "store", { label: "keeps?" }),
+        packet("file", "listed", { label: "Candidate A", tone: "green" })
+      ),
+    },
+    {
+      body: [
+        {
+          at: "extract",
+          text: "Now build the extract yourself. Each part that you add to it goes to the provider with the call.",
+        },
+        {
+          at: "chat",
+          text: "Use the chat app that your organization approved, on its business plan. Then the contract of the organization decides what the provider keeps, and not a setting that a person can forget.",
         },
       ],
       callout:
@@ -402,13 +487,20 @@ export default defineLesson({
         kind: "switches",
         otherwise: "only the interview notes, with no name",
         outcome: "What leaves your hands",
-        prompt: "In the context for this letter",
+        prompt: "The extract holds",
         rules: [
           {
             off: [0],
             reading: "too little: the letter has no reasons",
             scene: {
               put: [
+                instructions("extract", {
+                  at: [2, 0],
+                  block: "checklist",
+                  label: "Extract",
+                  note: "empty",
+                  tone: "red",
+                }),
                 model("model", { at: [3, 1], note: "no reasons", tone: "red" }),
               ],
               take: ["file"],
@@ -528,9 +620,16 @@ export default defineLesson({
         repository("letter", {
           at: [1, 0],
           block: "page",
-          highlight: true,
           label: "Candidate file",
-          note: "notes only",
+          note: "the rest stays out",
+          tone: "neutral",
+        }),
+        instructions("extract", {
+          at: [2, 0],
+          block: "checklist",
+          highlight: true,
+          label: "Extract",
+          note: "reasons, no name",
           tone: "green",
         }),
         app("chat", {
@@ -552,13 +651,14 @@ export default defineLesson({
           label: "Provider",
         }),
         link("ask", "you", "chat", { label: "ask" }),
-        link("paste", "letter", "chat", { label: "pasted" }),
+        link("pick", "letter", "extract", { label: "you pick" }),
+        link("listed", "extract", "input", { label: "is in" }),
         link("call", "chat", "input", { label: "call" }),
         link("read", "input", "model", { label: "reads" }),
         link("write", "model", "input", { label: "writes" }),
         link("reply", "input", "chat", { label: "reply" }),
         link("keep", "model", "store", { label: "keeps?" }),
-        packet("file", "paste", { label: "Candidate A", tone: "green" })
+        packet("file", "listed", { label: "Candidate A", tone: "green" })
       ),
     },
     {
@@ -911,7 +1011,7 @@ export default defineLesson({
       body: [
         "When a model runs at a provider, everything in the context goes to that provider. Then the text is out of your hands. The plan and its settings decide what the provider keeps.",
         "A paste of personal data into a tool that your organization did not approve can be a breach that it must report. A connector fetches data with your rights.",
-        "Send what the call needs. Omit names or use stand-in names, use approved tools only, and disable connectors that the job does not need. Then check where the reply goes.",
+        "Do not paste a full file. Make an extract of what the call needs, with stand-in names. Use approved tools only, and disable connectors that the job does not need. Then check where the reply goes.",
       ],
       callout: "Next: standing rules that the agent reads in every session.",
       chapter: "recap",
