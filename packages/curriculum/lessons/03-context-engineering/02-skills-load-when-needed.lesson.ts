@@ -2,6 +2,8 @@ import { scene } from "@factories/scene/build";
 import {
   agent,
   contextWindow,
+  flow,
+  hop,
   human,
   instructions,
   link,
@@ -186,7 +188,14 @@ export default defineLesson({
         link("load", "file", "agent", { label: "loads" }),
         link("read", "input", "agent", { label: "reads" }),
         link("write", "agent", "input", { label: "writes" }),
-        packet("task", "ask", { label: "the report" })
+        packet("task", "ask", { label: "the report" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("load", "procedures"),
+          hop("write", "procedures"),
+          hop("read", "procedures")
+        )
       ),
     },
     {
@@ -254,10 +263,14 @@ export default defineLesson({
         link("load", "file", "agent", { label: "loads" }),
         link("read", "input", "agent", { label: "reads" }),
         link("write", "agent", "input", { label: "writes" }),
-        link("list", "skills", "input", {
-          dashed: true,
-          label: "descriptions",
-        })
+        link("list", "skills", "agent", { label: "descriptions" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("list"),
+          hop("write", "descriptions"),
+          hop("read", "descriptions")
+        )
       ),
     },
     {
@@ -290,6 +303,17 @@ export default defineLesson({
             scene: {
               put: [
                 packet("skill", "list", { label: "report", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("list", "descriptions"),
+                  hop("write", "descriptions"),
+                  hop("read", "descriptions"),
+                  hop("pick", "report skill"),
+                  hop("list", "instructions"),
+                  hop("write", "instructions"),
+                  hop("read", "instructions")
+                ),
               ],
             },
             spot: ["skills", "input"],
@@ -305,6 +329,17 @@ export default defineLesson({
                   note: "slide skill",
                 }),
                 packet("skill", "list", { label: "slides", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("list", "descriptions"),
+                  hop("write", "descriptions"),
+                  hop("read", "descriptions"),
+                  hop("pick", "slide skill"),
+                  hop("list", "instructions"),
+                  hop("write", "instructions"),
+                  hop("read", "instructions")
+                ),
               ],
             },
             spot: ["skills", "input"],
@@ -320,6 +355,17 @@ export default defineLesson({
                   note: "release skill",
                 }),
                 packet("skill", "list", { label: "release", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("list", "descriptions"),
+                  hop("write", "descriptions"),
+                  hop("read", "descriptions"),
+                  hop("pick", "release skill"),
+                  hop("list", "instructions"),
+                  hop("write", "instructions"),
+                  hop("read", "instructions")
+                ),
               ],
             },
             spot: ["skills", "input"],
@@ -340,10 +386,18 @@ export default defineLesson({
                   label: "Agent",
                   note: "no skill",
                 }),
-                link("list", "skills", "input", {
+                link("pick", "agent", "skills", {
                   dashed: true,
-                  label: "descriptions",
+                  label: "asks for",
                 }),
+                link("list", "skills", "agent", { label: "descriptions" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("list"),
+                  hop("write", "descriptions"),
+                  hop("read", "descriptions")
+                ),
               ],
               take: ["skill"],
             },
@@ -401,8 +455,20 @@ export default defineLesson({
         link("load", "file", "agent", { label: "loads" }),
         link("read", "input", "agent", { label: "reads" }),
         link("write", "agent", "input", { label: "writes" }),
-        link("list", "skills", "input", { highlight: true, label: "loads" }),
-        packet("skill", "list", { label: "report", tone: "green" })
+        link("pick", "agent", "skills", { label: "asks for" }),
+        link("list", "skills", "agent", { highlight: true, label: "loads" }),
+        packet("skill", "list", { label: "report", tone: "green" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("list", "descriptions"),
+          hop("write", "descriptions"),
+          hop("read", "descriptions"),
+          hop("pick", "report skill"),
+          hop("list", "instructions"),
+          hop("write", "instructions"),
+          hop("read", "instructions")
+        )
       ),
     },
     {
@@ -443,12 +509,19 @@ export default defineLesson({
         link("load", "file", "agent", { label: "loads" }),
         link("read", "input", "agent", { label: "reads" }),
         link("write", "agent", "input", { label: "writes" }),
-        link("list", "skills", "input", { label: "loads" }),
+        link("list", "skills", "agent", { label: "loads" }),
         link("holds", "skills", "template", {
           highlight: true,
           label: "holds",
         }),
-        link("late", "template", "input", { dashed: true, label: "read late" })
+        link("late", "template", "input", { dashed: true, label: "read late" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("list", "instructions"),
+          hop("write", "instructions"),
+          hop("read", "instructions")
+        )
       ),
     },
     {
@@ -528,7 +601,15 @@ export default defineLesson({
                   note: "a match",
                   tone: "green",
                 }),
+                link("pick", "agent", "skills", { label: "asks for" }),
                 packet("skill", "list", { label: "report", tone: "green" }),
+                flow(
+                  hop("ask"),
+                  hop("load"),
+                  hop("list", "descriptions"),
+                  hop("pick", "report skill"),
+                  hop("list", "instructions")
+                ),
               ],
             },
             spot: ["skills", "agent"],
@@ -586,11 +667,9 @@ export default defineLesson({
         }),
         link("ask", "you", "agent", { label: "ask" }),
         link("load", "file", "agent", { label: "loads" }),
-        link("list", "skills", "agent", {
-          dashed: true,
-          label: "descriptions",
-        }),
-        link("byname", "you", "skills", { dashed: true, label: "by name" })
+        link("list", "skills", "agent", { label: "descriptions" }),
+        link("pick", "agent", "skills", { dashed: true, label: "asks for" }),
+        flow(hop("ask"), hop("load"), hop("list", "descriptions"))
       ),
     },
     {
@@ -611,10 +690,21 @@ export default defineLesson({
         repository("skills", { at: [2, 0], block: "filebox", label: "Skills" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("load", "file", "agent", { label: "loads" }),
-        link("list", "skills", "agent", {
-          dashed: true,
-          label: "descriptions",
-        })
+        instructions("template", {
+          at: [3, 0],
+          label: "Template",
+          note: "when a step needs it",
+        }),
+        link("list", "skills", "agent", { label: "loads" }),
+        link("pick", "agent", "skills", { label: "asks for" }),
+        link("holds", "skills", "template", { label: "holds" }),
+        flow(
+          hop("ask"),
+          hop("load"),
+          hop("list", "descriptions"),
+          hop("pick", "one skill"),
+          hop("list", "instructions")
+        )
       ),
     },
   ],
