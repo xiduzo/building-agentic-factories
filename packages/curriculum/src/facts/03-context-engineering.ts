@@ -35,6 +35,17 @@ export const FACTS_03 = {
     value: "about four times as much",
     volatility: "evergreen",
   },
+  "m03.instruction-file-name": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-08",
+    source: {
+      read: "2026-12-08",
+      standing: "primary",
+      url: "https://agents.md",
+    },
+    value: "AGENTS.md",
+    volatility: "evergreen",
+  },
   "m03.memory-poisoning": {
     asOf: "2026-06",
     reviewedAt: "2026-12-04",

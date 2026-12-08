@@ -36,6 +36,12 @@ export interface Site {
    * window is too full.
    */
   readonly alarm: boolean;
+  /**
+   * For a harness or an agent: its context stands beside it as a part of
+   * its own, so the cabinet shows no context layer. A figure must not show
+   * the same context twice.
+   */
+  readonly apart?: boolean;
   /** The centre of the pad. */
   readonly cx: number;
   readonly cy: number;
@@ -194,10 +200,52 @@ const small = (
 /** How high one layer of the cabinet is: the history, and the context. */
 const LAYER = (RACK_HEIGHT - 4) / 2;
 
-/** The history: lines that were saved, as in the ledger. */
+/** The space between two messages of a history. `index.css` slides by it. */
+const SAY_GAP = 3;
+
+/**
+ * The messages of a chat: short lines, from the left and from the right in
+ * turn. While the part works the chat slides up by a message and its
+ * reply: the two at the top go out and two new ones come in at the bottom.
+ * The two lines above the first one show only in that slide.
+ */
+const chat = (
+  x: number,
+  y: number,
+  width: number,
+  count: number
+): ReactNode => {
+  const lines = Array.from({ length: count + 2 }, (_, index) => {
+    const line = index - 2;
+    const length = width * (index % 2 === 0 ? 0.65 : 0.45);
+    const start = index % 2 === 0 ? x : x + width - length;
+    const d = `M${start} ${y + line * SAY_GAP}h${length}`;
+    const late = index % 2 === 1 ? " fig-late" : "";
+    let part = "";
+    if (line < 0) {
+      part = ` fig-say-out${late}`;
+    } else if (line >= count - 2) {
+      part = ` fig-say-in${late}`;
+    }
+    return <path className={`fig-fine${part}`} d={d} key={d} />;
+  });
+  return (
+    <g className="fig-say" key="chat">
+      {lines}
+    </g>
+  );
+};
+
+/** The history: the messages that were saved, as a chat. */
 const historyFront = (): ReactNode[] => [
   area(6, 6, 54, 12, "ik-well"),
-  rules(11, 9, 44, 3, 3, "fig-fine"),
+  chat(11, 9, 44, 3),
+];
+
+/** The history alone, when it is the one layer of the cabinet. */
+const tallHistoryFront = (): ReactNode[] => [
+  area(6, 6, 54, 2 * LAYER - 12, "ik-well"),
+  chat(11, 9, 44, 11),
 ];
 
 /** The context: the bar that fills, as in the tray. `level` is how full. */
@@ -262,13 +310,31 @@ const hungTools = (site: Site): Solid[] => [
 ];
 
 /**
+ * The layers of the cabinet. With its context apart, the cabinet keeps
+ * only the history: one layer, as high as the two.
+ */
+const layers = (site: Site): Solid[] =>
+  site.apart === true
+    ? [box(site, 66, 54, 2 * LAYER, { z: 4 }, { front: tallHistoryFront() })]
+    : [
+        box(site, 66, 54, LAYER, { z: 4 }, { front: historyFront() }),
+        box(
+          site,
+          66,
+          54,
+          LAYER,
+          { z: 4 + LAYER },
+          { front: contextFront(site) }
+        ),
+      ];
+
+/**
  * The cabinet of a harness: a foot, a layer for the history and a layer
  * for the context on it, and the tools on its side.
  */
 const cabinet = (site: Site): Solid[] => [
   box(site, 74, 62, 4),
-  box(site, 66, 54, LAYER, { z: 4 }, { front: historyFront() }),
-  box(site, 66, 54, LAYER, { z: 4 + LAYER }, { front: contextFront(site) }),
+  ...layers(site),
   ...hungTools(site),
 ];
 

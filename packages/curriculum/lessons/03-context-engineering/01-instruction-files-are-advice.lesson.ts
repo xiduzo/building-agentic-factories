@@ -206,7 +206,7 @@ export default defineLesson({
       body: [
         {
           at: "file",
-          text: "Write the rules once, in a file. This is an instruction file. Most harnesses read a file with a fixed name. Chat apps call the same thing project instructions or custom instructions.",
+          text: `Write the rules once, in a file. This is an instruction file. Most harnesses read a file with a fixed name. A common name is ${fact("m03.instruction-file-name")}. Chat apps call the same thing project instructions or custom instructions.`,
         },
         {
           at: "agent",

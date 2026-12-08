@@ -7,6 +7,7 @@ import {
   EMPTY,
   isComplete,
   parse,
+  resumeStep,
 } from "./progress";
 
 const [first] = LESSONS;
@@ -38,6 +39,20 @@ describe("progress", () => {
     expect(isComplete(EMPTY, lesson)).toBe(false);
     expect(isComplete(all, lesson)).toBe(true);
     expect(completedSteps(all, lesson)).toBe(lesson.steps.length);
+  });
+
+  it("opens a lesson at the step the learner is on", () => {
+    const [one, two] = lesson.steps;
+    if (one === undefined || two === undefined) {
+      throw new Error("the lesson has fewer than two steps");
+    }
+    expect(resumeStep(EMPTY, lesson)).toBe(1);
+    const started = completeStep(EMPTY, lesson.id, one.id);
+    expect(resumeStep(started, lesson)).toBe(1);
+    expect(resumeStep(completeStep(started, lesson.id, two.id), lesson)).toBe(
+      2
+    );
+    expect(resumeStep(all, lesson)).toBe(lesson.steps.length);
   });
 
   it("makes a lesson incomplete again when it gains a step", () => {

@@ -14,7 +14,11 @@ import {
 } from "@/features/course/numbering";
 import { isOpen } from "@/features/course/open";
 import type { Progress } from "@/features/progress/progress";
-import { completedSteps, isComplete } from "@/features/progress/progress";
+import {
+  completedSteps,
+  isComplete,
+  resumeStep,
+} from "@/features/progress/progress";
 import { useProgress } from "@/features/progress/store";
 
 export const Route = createFileRoute("/map")({
@@ -81,7 +85,10 @@ function PublishedRow({
       className="-mx-2 flex-nowrap items-baseline gap-2.5 px-2 py-1.5"
       render={
         <Link
-          params={{ lesson: lesson.id, step: "1" }}
+          params={{
+            lesson: lesson.id,
+            step: complete ? "1" : String(resumeStep(progress, lesson)),
+          }}
           to="/learn/$lesson/$step"
         />
       }
@@ -189,9 +196,11 @@ const hereOf = (progress: Progress): Here | undefined => {
         isOpen(lesson.id) &&
         !isComplete(progress, lesson)
       ) {
-        const step =
-          progress.last?.lesson === lesson.id ? progress.last.step : "1";
-        return { lesson, module, step };
+        return {
+          lesson,
+          module,
+          step: String(resumeStep(progress, lesson)),
+        };
       }
     }
   }

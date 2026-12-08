@@ -49,6 +49,13 @@ export const completedSteps = (progress: Progress, lesson: Lesson): number => {
   return lesson.steps.filter((step) => done.includes(step.id)).length;
 };
 
+/**
+ * The step to open a lesson at, counted from 1 as in the address: the step
+ * the map names in "step X of Y", and the first step of a lesson not started.
+ */
+export const resumeStep = (progress: Progress, lesson: Lesson): number =>
+  Math.max(1, completedSteps(progress, lesson));
+
 const isStringList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 

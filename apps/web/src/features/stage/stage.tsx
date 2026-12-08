@@ -189,8 +189,37 @@ const isLit = (
   });
 };
 
+/** A node of the frame, as the stage shows it. */
+type Shown = FrameNode & { readonly apart?: boolean };
+
+/**
+ * The parts whose settings change now: those that a message from a setting
+ * part reaches. A model moves its slider and its knob for this only, not
+ * each time it works.
+ */
+const setsOf = (
+  current: Frame,
+  flow: number | undefined
+): ReadonlySet<string> => {
+  const settings = new Set(
+    current.nodes
+      .filter((node) => node.kind === "setting")
+      .map((node) => node.id)
+  );
+  const turns = turnsOf(current);
+  return new Set(
+    current.links
+      .filter(
+        (link) =>
+          settings.has(link.from) &&
+          pulseState(turns.byLink.get(link.id), flow).hit
+      )
+      .map((link) => link.to)
+  );
+};
+
 /** The failed form of each verdict station, kept so the part draws once. */
-const FAILED = new WeakMap<FrameNode, FrameNode>();
+const FAILED = new WeakMap<Shown, Shown>();
 
 /**
  * A verdict station whose last outcome is negative: red, with a cross on
@@ -198,10 +227,10 @@ const FAILED = new WeakMap<FrameNode, FrameNode>();
  * when a later outcome passes. Without a flow it shows the failure at once.
  */
 const failed = (
-  node: FrameNode,
+  node: Shown,
   verdicts: readonly Verdict[] | undefined,
   flow: number | undefined
-): FrameNode => {
+): Shown => {
   const last =
     flow === undefined
       ? verdicts?.find((each) => each.red)
@@ -213,7 +242,7 @@ const failed = (
   if (known !== undefined) {
     return known;
   }
-  const red: FrameNode = { ...node, highlight: true, tone: "red" };
+  const red: Shown = { ...node, highlight: true, tone: "red" };
   FAILED.set(node, red);
   return red;
 };
@@ -310,13 +339,16 @@ function Solid({
   lit,
   node,
   pointing,
+  sets,
 }: {
+  /** Whether a setting part sets the settings of the part now. */
+  readonly sets: boolean;
   /** Whether the part sends a request to a tool now. */
   readonly calls: boolean;
   readonly hit: boolean;
   /** Whether the highlight of the part shows now. */
   readonly lit: boolean;
-  readonly node: FrameNode;
+  readonly node: Shown;
   readonly pointing: Pointing;
 }) {
   const { focus, onFocus, onLeave } = pointing;
@@ -346,7 +378,8 @@ function Solid({
           classOf(node, lit),
           focusClass(node.id, pointing),
           hit && "hit",
-          calls && "calls"
+          calls && "calls",
+          sets && "sets"
         )}
         opacity={node.opacity}
         transform={`translate(0 ${-lift})`}
@@ -364,7 +397,7 @@ function Caption({
   pointing,
 }: {
   readonly lit: boolean;
-  readonly node: FrameNode;
+  readonly node: Shown;
   readonly mark: number;
   readonly pointing: Pointing;
 }) {
@@ -735,6 +768,51 @@ const linkMarks = (
   return { hits, labels, links };
 };
 
+/** The form of each part whose context stands apart, so the part draws once. */
+const APART = new WeakMap<FrameNode, Shown>();
+
+/** The blocks that can show their context as a layer or as a part beside them. */
+const SHOWS_CONTEXT: ReadonlySet<string> = new Set(["agent", "rack"]);
+
+/** The ids of the harnesses and agents with a link to a context of their own. */
+const apartOf = (
+  current: Frame,
+  byId: ReadonlyMap<string, FrameNode>
+): ReadonlySet<string> => {
+  const ids = new Set<string>();
+  for (const link of current.links) {
+    const from = byId.get(link.from);
+    const to = byId.get(link.to);
+    if (from === undefined || to === undefined) {
+      continue;
+    }
+    if (SHOWS_CONTEXT.has(from.block) && to.block === "tray") {
+      ids.add(from.id);
+    }
+    if (SHOWS_CONTEXT.has(to.block) && from.block === "tray") {
+      ids.add(to.id);
+    }
+  }
+  return ids;
+};
+
+/**
+ * A harness or an agent with its context beside it shows no context layer:
+ * a figure must not show the same context twice.
+ */
+const parted = (node: FrameNode, apart: ReadonlySet<string>): Shown => {
+  if (!apart.has(node.id)) {
+    return node;
+  }
+  const known = APART.get(node);
+  if (known !== undefined) {
+    return known;
+  }
+  const shown: Shown = { ...node, apart: true };
+  APART.set(node, shown);
+  return shown;
+};
+
 /** The blocks that hold a context in them: a layer that fills as a tray. */
 const HOLDS_CONTEXT: ReadonlySet<string> = new Set(["agent", "crew", "rack"]);
 
@@ -745,12 +823,12 @@ const HOLDS_CONTEXT: ReadonlySet<string> = new Set(["agent", "crew", "rack"]);
  * messages that run into that block.
  */
 const filled = (
-  part: FrameNode,
+  part: Shown,
   current: Frame,
-  byId: ReadonlyMap<string, FrameNode>,
+  byId: ReadonlyMap<string, Shown>,
   flow: number | undefined
-): FrameNode => {
-  const held = HOLDS_CONTEXT.has(part.block);
+): Shown => {
+  const held = HOLDS_CONTEXT.has(part.block) && part.apart !== true;
   const node = held && part.level <= 0 ? { ...part, level: HELD_FILL } : part;
   if (flow === undefined || !(held || node.block === "tray")) {
     return node;
@@ -788,7 +866,7 @@ const carrierLabel = (
 /** The run of every link whose two parts are in the frame, by link id. */
 const runsOf = (
   current: Frame,
-  byId: ReadonlyMap<string, FrameNode>
+  byId: ReadonlyMap<string, Shown>
 ): ReadonlyMap<string, Run> => {
   const twoWay = twoWayOf(current.links);
   const runs = new Map<string, Run>();
@@ -821,12 +899,15 @@ function Drawing({
 }) {
   const byId = new Map(current.nodes.map((node) => [node.id, node]));
   const verdicts = verdictsOf(current);
+  const apart = apartOf(current, byId);
   const nodes = current.nodes
+    .map((node) => parted(node, apart))
     .map((node) => filled(node, current, byId, flow))
     .map((node) => failed(node, verdicts.get(node.id), flow))
     .toSorted((a, b) => a.at.x + a.at.y - (b.at.x + b.at.y));
   const runs = runsOf(current, byId);
   const calls = callsOf(current, flow);
+  const sets = setsOf(current, flow);
   const { hits, labels, links } = linkMarks(
     current,
     runs,
@@ -890,6 +971,7 @@ function Drawing({
           lit={lit(node)}
           node={node}
           pointing={pointing}
+          sets={sets.has(node.id)}
         />
       ))}
       {labels}

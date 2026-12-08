@@ -165,7 +165,7 @@ export const stud = (
     <circle className="ik-face" cx={x + out} cy={y + out} r={r} />
     <circle className="ik-edge" cx={x + out} cy={y + out} r={r} />
     <g
-      className="fig-twist"
+      className="fig-twist-wall"
       style={{ transformOrigin: `${x + out}px ${y + out}px` }}
     >
       <path className="ik-line" d={`M${x + out} ${y + out}v${-r * 0.7}`} />

@@ -1,5 +1,6 @@
 import type { NodePart } from "@factories/scene/model";
 import { Plate } from "react-isokit";
+import { OutsideLink } from "@/components/outside-link";
 import { boundsOf, PartBody } from "@/features/stage/parts";
 import GLOSSARY from "../../../../../GLOSSARY.md?raw";
 import type { Example } from "./figures";
@@ -50,14 +51,13 @@ function Examples({ examples }: { readonly examples: readonly Example[] }) {
       <ul className="grid gap-0.5 text-sm">
         {examples.map((example) => (
           <li key={example.source.url}>
-            <a
-              className="text-signal font-medium underline underline-offset-2"
+            <OutsideLink
+              className="text-signal font-medium"
               href={example.source.url}
-              rel="noopener"
-              title={`As of ${example.asOf}`}
+              note={`As of ${example.asOf}`}
             >
               {example.value}
-            </a>
+            </OutsideLink>
             <span className="text-muted-foreground">: {example.note}</span>
           </li>
         ))}
@@ -74,14 +74,13 @@ function ReadMore({ pages }: { readonly pages: readonly Reading[] }) {
       <ul className="grid gap-1 text-sm">
         {pages.map((page) => (
           <li key={page.url}>
-            <a
-              className="text-signal font-medium underline underline-offset-2"
+            <OutsideLink
+              className="text-signal font-medium"
               href={page.url}
-              rel="noopener"
-              title={`We read this page on ${page.read}`}
+              note={`We read this page on ${page.read}`}
             >
               {page.title}
-            </a>
+            </OutsideLink>
             <span className="text-muted-foreground">
               , {page.by}: {page.note}
             </span>

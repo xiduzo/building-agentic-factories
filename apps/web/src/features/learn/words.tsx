@@ -7,6 +7,7 @@ import { cn } from "@factories/ui/lib/utils";
 import { Check, Minus, X } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect } from "react";
+import { OutsideLink } from "@/components/outside-link";
 
 const FACT = /\{\{fact:(?<id>[a-z0-9.-]+)\}\}/u;
 const registry: FactRegistry = FACTS;
@@ -47,14 +48,9 @@ export function Words({ text }: { readonly text: string }) {
     <>
       {text.slice(0, match.index)}
       {entry === undefined ? null : (
-        <a
-          className="underline decoration-dotted"
-          href={entry.source.url}
-          rel="noopener"
-          title={`As of ${entry.asOf}`}
-        >
+        <OutsideLink href={entry.source.url} note={`As of ${entry.asOf}`}>
           {entry.value}
-        </a>
+        </OutsideLink>
       )}
       <Words text={rest} />
     </>

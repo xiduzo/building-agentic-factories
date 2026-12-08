@@ -52,6 +52,18 @@ describe("the blocks of the kit", () => {
     }
   });
 
+  it.each(["agent", "rack"] as const)(
+    "%s with its context apart has one layer less and the same height",
+    (block) => {
+      const whole = boundsOf(block, site(1, false));
+      const parted = boundsOf(block, { ...site(1, false), apart: true });
+      const top = (bounds: typeof whole) =>
+        Math.max(...bounds.map((bound) => bound.z + bound.h));
+      expect(parted.length).toBe(whole.length - 1);
+      expect(top(parted)).toBe(top(whole));
+    }
+  );
+
   it("draws a fuller tray and a longer queue for a higher level", () => {
     for (const block of ["tray", "queue"] as const) {
       expect(boundsOf(block, site(1, false)).length).toBeGreaterThan(

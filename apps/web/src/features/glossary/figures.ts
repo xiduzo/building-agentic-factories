@@ -99,6 +99,11 @@ export const EXAMPLES: Readonly<Record<string, readonly Example[]>> = {
       "https://agents.md",
       "an open format for an instruction file"
     ),
+    seen(
+      "CLAUDE.md",
+      "https://code.claude.com/docs/en/memory",
+      "the instruction file of one coding harness"
+    ),
   ],
   Model: [
     seen(
