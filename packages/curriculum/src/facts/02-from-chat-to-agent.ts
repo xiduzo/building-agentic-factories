@@ -2,6 +2,17 @@ import type { FactRegistry } from "./model.ts";
 
 /** The facts of module 02-from-chat-to-agent. Every id starts with "m02.". */
 export const FACTS_02 = {
+  "m02.connector-standard-name": {
+    asOf: "2026-12",
+    reviewedAt: "2026-12-08",
+    source: {
+      read: "2026-12-08",
+      standing: "primary",
+      url: "https://modelcontextprotocol.io/docs/getting-started/intro",
+    },
+    value: "Model Context Protocol, or MCP for short",
+    volatility: "fast",
+  },
   "m02.connector-standard-stateless": {
     asOf: "2026-07",
     reviewedAt: "2026-12-04",

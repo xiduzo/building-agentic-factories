@@ -70,30 +70,30 @@ export default defineLesson({
     {
       body: [
         "Your agent must plan your week. For that it needs your calendar, the tracker where your team keeps its tasks, and your files.",
-        "Each system needs tools, and somebody must write them. You write a set for each system, shaped as the last lesson showed.",
+        "The agent reaches a system only through tools. Suppose that nobody made tools for these three systems. Then you write a set for each system, shaped as the last lesson showed.",
       ],
       callout:
-        "A tool does not come with the system. Somebody writes it for the harness.",
+        "An agent reaches a system only through tools. Somebody must make them: you, or the maker of the system.",
       chapter: "setup",
       id: "three-systems-one-agent",
       label: "Three systems, one agent",
       scene: scene(
-        human("you", { at: [2, 1] }),
-        agent("agent", { at: [3, 1], label: "Agent" }),
+        human("you", { at: [0, 2] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "your tools",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "your tools",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Files",
           note: "your tools",
@@ -154,28 +154,28 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [2, 1] }),
-        agent("agent", { at: [3, 1], label: "Agent" }),
+        human("you", { at: [0, 2] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "your tools",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "your tools",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Files",
           note: "your tools",
         }),
         agent("other", {
-          at: [1, 3],
+          at: [4, 1],
           highlight: true,
           label: "Her agent",
           tone: "red",
@@ -212,6 +212,7 @@ export default defineLesson({
           at: "calendar",
           text: "For the calendar, somebody now builds one connector: a small program that offers the tools of the calendar in the agreed way. Often the maker of the system builds it. Every harness that follows the standard can use it.",
         },
+        `The standard in wide use is the ${fact("m02.connector-standard-name")}. People often use that short name for a connector too.`,
       ],
       callout:
         "One connector for each system, one standard for all harnesses. Somebody does the work one time.",
@@ -222,7 +223,7 @@ export default defineLesson({
         goal: {
           found:
             "The number of connectors stays at three. One connector for each system works in every harness that follows the standard.",
-          reading: "three connectors, in place of eighteen sets",
+          reading: "three connectors, in place of twelve sets",
         },
         kind: "dial",
         min: 2,
@@ -232,22 +233,19 @@ export default defineLesson({
           "three connectors, in place of six sets",
           "three connectors, in place of nine sets",
           "three connectors, in place of twelve sets",
-          "three connectors, in place of fifteen sets",
-          "three connectors, in place of eighteen sets",
         ],
         scenes: [
           {
             from: 3,
             put: [
-              agent("more", {
-                at: [0, 3],
+              agent("third", {
+                at: [4, 2],
                 highlight: true,
-                label: "More agents",
-                note: "one more",
+                label: "Third agent",
               }),
-              link("morecalendar", "more", "calendar", { label: "uses" }),
-              link("moretracker", "more", "tracker", { label: "uses" }),
-              link("morefiles", "more", "files", { label: "uses" }),
+              link("thirdcalendar", "third", "calendar", { label: "uses" }),
+              link("thirdtracker", "third", "tracker", { label: "uses" }),
+              link("thirdfiles", "third", "files", { label: "uses" }),
               flow(
                 hop("ask"),
                 hop("mycalendar", "read"),
@@ -259,55 +257,22 @@ export default defineLesson({
           {
             from: 4,
             put: [
-              agent("more", {
-                at: [0, 3],
+              agent("third", {
+                at: [4, 2],
                 highlight: true,
-                label: "More agents",
-                note: "two more",
+                label: "Third agent",
               }),
-              link("morecalendar", "more", "calendar", { label: "uses" }),
-              link("moretracker", "more", "tracker", { label: "uses" }),
-              link("morefiles", "more", "files", { label: "uses" }),
-              flow(
-                hop("ask"),
-                hop("mycalendar", "read"),
-                hop("calendarresult"),
-                hop("reply")
-              ),
-            ],
-          },
-          {
-            from: 5,
-            put: [
-              agent("more", {
-                at: [0, 3],
+              link("thirdcalendar", "third", "calendar", { label: "uses" }),
+              link("thirdtracker", "third", "tracker", { label: "uses" }),
+              link("thirdfiles", "third", "files", { label: "uses" }),
+              agent("fourth", {
+                at: [4, 0],
                 highlight: true,
-                label: "More agents",
-                note: "three more",
+                label: "Fourth agent",
               }),
-              link("morecalendar", "more", "calendar", { label: "uses" }),
-              link("moretracker", "more", "tracker", { label: "uses" }),
-              link("morefiles", "more", "files", { label: "uses" }),
-              flow(
-                hop("ask"),
-                hop("mycalendar", "read"),
-                hop("calendarresult"),
-                hop("reply")
-              ),
-            ],
-          },
-          {
-            from: 6,
-            put: [
-              agent("more", {
-                at: [0, 3],
-                highlight: true,
-                label: "More agents",
-                note: "four more",
-              }),
-              link("morecalendar", "more", "calendar", { label: "uses" }),
-              link("moretracker", "more", "tracker", { label: "uses" }),
-              link("morefiles", "more", "files", { label: "uses" }),
+              link("fourthcalendar", "fourth", "calendar", { label: "uses" }),
+              link("fourthtracker", "fourth", "tracker", { label: "uses" }),
+              link("fourthfiles", "fourth", "files", { label: "uses" }),
               flow(
                 hop("ask"),
                 hop("mycalendar", "read"),
@@ -345,34 +310,34 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [2, 1] }),
+        human("you", { at: [0, 2] }),
         agent("agent", {
-          at: [3, 1],
+          at: [1, 1],
           label: "Agent",
           note: "same three",
         }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           highlight: true,
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           highlight: true,
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           highlight: true,
           label: "Files",
           note: "connector",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
@@ -422,9 +387,9 @@ export default defineLesson({
             reading: "the connector",
             scene: {
               put: [
-                harness("harness", { at: [3, 1], label: "Harness" }),
+                harness("harness", { at: [1, 1], label: "Harness" }),
                 tool("calendar", {
-                  at: [1, 2],
+                  at: [1, 0],
                   block: "calendar",
                   highlight: true,
                   label: "Calendar",
@@ -441,7 +406,7 @@ export default defineLesson({
             scene: {
               put: [
                 harness("harness", {
-                  at: [3, 1],
+                  at: [1, 1],
                   highlight: true,
                   label: "Harness",
                   note: "fills the context",
@@ -456,9 +421,9 @@ export default defineLesson({
             reading: "the connector",
             scene: {
               put: [
-                harness("harness", { at: [3, 1], label: "Harness" }),
+                harness("harness", { at: [1, 1], label: "Harness" }),
                 tool("calendar", {
-                  at: [1, 2],
+                  at: [1, 0],
                   block: "calendar",
                   highlight: true,
                   label: "Calendar",
@@ -476,9 +441,9 @@ export default defineLesson({
             reading: "the model",
             scene: {
               put: [
-                harness("harness", { at: [3, 1], label: "Harness" }),
+                harness("harness", { at: [1, 1], label: "Harness" }),
                 model("model", {
-                  at: [5, 1],
+                  at: [0, 0],
                   highlight: true,
                   note: "only asks",
                 }),
@@ -499,38 +464,38 @@ export default defineLesson({
         task: "Pick each action. Find the one action that the model does.",
       },
       scene: scene(
-        human("you", { at: [2, 1] }),
+        human("you", { at: [0, 2] }),
         harness("harness", {
-          at: [3, 1],
+          at: [1, 1],
           highlight: true,
           label: "Harness",
         }),
         contextWindow("input", {
           note: "tool lists",
-          at: [4, 1],
+          at: [0, 1],
           label: "Context",
           level: 0.4,
         }),
-        model("model", { at: [5, 1] }),
+        model("model", { at: [0, 0] }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Files",
           note: "connector",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "harness", { label: "ask" }),
         link("reply", "harness", "you", { label: "answer" }),
         link("mycalendar", "harness", "calendar", {
@@ -576,11 +541,11 @@ export default defineLesson({
     {
       body: [
         "A connector can offer three things. It offers tools, which do something in the system. It offers data to read, for example a file or a record. And it offers ready-made requests from its maker, which you pick like a menu item.",
-        `Your agent now reaches calendar, tracker and files, and you wrote no tool. ${fact("m02.screen-agents")} also use the browser or the screen, with no connector. That is riskier: on a screen, the agent can do all that you can do there.`,
         {
           at: "other",
-          text: "Your colleague adds the same three connectors to her harness.",
+          text: "Your agent now reaches calendar, tracker and files, and you wrote no tool. Your colleague adds the same three connectors to her harness.",
         },
+        `A connector is not the only way. An agent that can run commands can use the command-line program of a system. ${fact("m02.screen-agents")} use the browser or the screen. That is riskier: there the agent can do all that you can do.`,
       ],
       callout:
         "Tools to act, data to read, ready-made requests: a connector offers them all in the same agreed way.",
@@ -588,30 +553,30 @@ export default defineLesson({
       id: "what-a-connector-brings",
       label: "What a connector brings",
       scene: scene(
-        human("you", { at: [2, 1] }),
-        agent("agent", { at: [3, 1], label: "Agent" }),
+        human("you", { at: [0, 2] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           highlight: true,
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           highlight: true,
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           highlight: true,
           label: "Files",
           note: "connector",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
@@ -670,7 +635,7 @@ export default defineLesson({
             scene: {
               put: [
                 agent("agent", {
-                  at: [3, 1],
+                  at: [1, 1],
                   highlight: true,
                   label: "Agent",
                   note: "no calendar",
@@ -693,7 +658,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [4, 1],
+                  at: [0, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.25,
@@ -701,7 +666,7 @@ export default defineLesson({
                   tone: "green",
                 }),
                 agent("agent", {
-                  at: [3, 1],
+                  at: [1, 1],
                   label: "Agent",
                   note: "picks well",
                 }),
@@ -716,7 +681,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [4, 1],
+                  at: [0, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.5,
@@ -737,7 +702,7 @@ export default defineLesson({
             scene: {
               put: [
                 contextWindow("input", {
-                  at: [4, 1],
+                  at: [0, 1],
                   highlight: true,
                   label: "Context",
                   level: 0.5,
@@ -760,14 +725,14 @@ export default defineLesson({
         task: "The numbers are an example. Your task needs only the calendar. Find the fewest descriptions with which the task can still run.",
       },
       scene: scene(
-        human("you", { at: [2, 1] }),
+        human("you", { at: [0, 2] }),
         agent("agent", {
-          at: [3, 1],
+          at: [1, 1],
           label: "Agent",
           note: "which one?",
         }),
         contextWindow("input", {
-          at: [4, 1],
+          at: [0, 1],
           highlight: true,
           label: "Context",
           level: 0.7,
@@ -775,24 +740,24 @@ export default defineLesson({
           tone: "red",
         }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Files",
           note: "connector",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
@@ -861,34 +826,34 @@ export default defineLesson({
         ],
       },
       scene: scene(
-        human("you", { at: [2, 1] }),
+        human("you", { at: [0, 2] }),
         agent("agent", {
-          at: [3, 1],
+          at: [1, 1],
           label: "Agent",
           note: "follows it?",
         }),
-        contextWindow("input", { at: [4, 1], label: "Context", level: 0.7 }),
+        contextWindow("input", { at: [0, 1], label: "Context", level: 0.7 }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           highlight: true,
           label: "Files",
           note: "whose code?",
           tone: "red",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
@@ -933,20 +898,20 @@ export default defineLesson({
       id: "connected-is-not-agreed",
       label: "Connected is not agreed",
       scene: scene(
-        human("you", { at: [2, 1], note: "which number?" }),
+        human("you", { at: [0, 2], note: "which number?" }),
         agent("agent", {
-          at: [3, 1],
+          at: [1, 1],
           label: "Agent",
           note: "picks one",
         }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           highlight: true,
           label: "Tracker",
@@ -954,14 +919,14 @@ export default defineLesson({
           tone: "amber",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           highlight: true,
           label: "Files",
           note: "accepted tasks",
           tone: "amber",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { highlight: true, label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
@@ -996,27 +961,27 @@ export default defineLesson({
       id: "recap",
       label: "What to keep",
       scene: scene(
-        human("you", { at: [2, 1] }),
-        agent("agent", { at: [3, 1], label: "Agent" }),
+        human("you", { at: [0, 2] }),
+        agent("agent", { at: [1, 1], label: "Agent" }),
         tool("calendar", {
-          at: [1, 2],
+          at: [1, 0],
           block: "calendar",
           label: "Calendar",
           note: "connector",
         }),
         tool("tracker", {
-          at: [2, 2],
+          at: [2, 1],
           block: "table",
           label: "Tracker",
           note: "connector",
         }),
         tool("files", {
-          at: [3, 2],
+          at: [1, 2],
           block: "filebox",
           label: "Files",
           note: "connector",
         }),
-        agent("other", { at: [1, 3], label: "Her agent" }),
+        agent("other", { at: [4, 1], label: "Her agent" }),
         link("ask", "you", "agent", { label: "ask" }),
         link("reply", "agent", "you", { label: "answer" }),
         link("mycalendar", "agent", "calendar", { label: "uses" }),
