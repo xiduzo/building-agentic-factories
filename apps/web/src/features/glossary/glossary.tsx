@@ -1,4 +1,5 @@
 import type { NodePart } from "@factories/scene/model";
+import { Link } from "@tanstack/react-router";
 import { Plate } from "react-isokit";
 import { OutsideLink } from "@/components/outside-link";
 import { boundsOf, PartBody } from "@/features/stage/parts";
@@ -219,6 +220,16 @@ export function Glossary() {
         <div className="border-t border-b py-5">
           <ReadMore pages={COLLECTIONS} />
         </div>
+        <p className="text-muted-foreground max-w-prose pt-6 text-pretty">
+          Every page the course stands on is on one list, grouped by module:{" "}
+          <Link
+            className="text-foreground font-medium underline underline-offset-4"
+            to="/sources"
+          >
+            all sources
+          </Link>
+          .
+        </p>
       </section>
     </main>
   );

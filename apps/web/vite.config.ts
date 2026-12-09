@@ -20,12 +20,13 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({
       // The course is prerendered: the course map, Practice, the glossary,
-      // and every step of every lesson that is open to the public. The
-      // list comes from the course itself.
+      // the sources and every step of every lesson that is open to the
+      // public. The list comes from the course itself.
       pages: [
         { path: "/" },
         { path: "/practice" },
         { path: "/glossary" },
+        { path: "/sources" },
         ...LESSONS.filter((lesson) => isChecked(lesson.id)).flatMap((lesson) =>
           lesson.steps.map((_step, index) => ({
             path: `/learn/${lesson.id}/${index + 1}`,
